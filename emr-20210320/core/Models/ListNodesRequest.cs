@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
 {
     public class ListNodesRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the cluster.</para>
+        /// <para>The cluster ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string ClusterId { get; set; }
 
         /// <summary>
-        /// <para>The number of maximum number of records to obtain at a time. Valid values: 1 to 100.</para>
+        /// <para>The maximum number of entries to return per request. Valid values: 1 to 100.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>Marks the current position where reading starts. If you set this value to null, you can start from the beginning.</para>
+        /// <para>The token that specifies the starting position for the query. Leave this parameter empty to start the query from the beginning.</para>
         /// 
         /// <b>Example:</b>
         /// <para>DD6B1B2A-5837-5237-ABE4-FF0C89568980</para>
@@ -41,20 +41,20 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The IDs of node groups.</para>
+        /// <para>The IDs of the node groups.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>DD6B1B2A-5837-5237-ABE4-FF0C89568980</para>
+        /// <para>[&quot;ng-869471354ecd****&quot;]</para>
         /// </summary>
         [NameInMap("NodeGroupIds")]
         [Validation(Required=false)]
         public List<string> NodeGroupIds { get; set; }
 
         /// <summary>
-        /// <para>An array that consists of information about the ID of the node.</para>
+        /// <para>The IDs of the nodes.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>c-b933c5aac8fe****</para>
+        /// <para>[&quot;i-bp1cudc25w2bfwl5****&quot;]</para>
         /// </summary>
         [NameInMap("NodeIds")]
         [Validation(Required=false)]
@@ -64,14 +64,14 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         /// <para>The names of the nodes.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>20</para>
+        /// <para>[&quot;core1-1&quot;]</para>
         /// </summary>
         [NameInMap("NodeNames")]
         [Validation(Required=false)]
         public List<string> NodeNames { get; set; }
 
         /// <summary>
-        /// <para>The status of the node.</para>
+        /// <para>The states of the nodes.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[&quot;CREATED&quot;]</para>
@@ -81,7 +81,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public List<string> NodeStates { get; set; }
 
         /// <summary>
-        /// <para>The private IP address.</para>
+        /// <para>The private IP addresses.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[&quot;172.12.0.91&quot;]</para>
@@ -91,7 +91,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public List<string> PrivateIps { get; set; }
 
         /// <summary>
-        /// <para>The public IP address.</para>
+        /// <para>The public IP addresses.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[&quot;120.13.14.38&quot;]</para>
@@ -101,7 +101,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public List<string> PublicIps { get; set; }
 
         /// <summary>
-        /// <para>The ID of the region in which you want to create the instance.</para>
+        /// <para>The region ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -112,7 +112,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The tags.</para>
+        /// <para>The tags bound to the nodes.</para>
         /// </summary>
         [NameInMap("Tags")]
         [Validation(Required=false)]

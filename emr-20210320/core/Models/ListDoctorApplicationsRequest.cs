@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
 {
     public class ListDoctorApplicationsRequest : TeaModel {
         /// <summary>
-        /// <para>The IDs of jobs that are submitted to YARN.</para>
+        /// <para>The IDs of the tasks submitted to YARN. This parameter is used to filter the task list.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>null</para>
+        /// <para>[&quot;application_1643475036865_******&quot;]</para>
         /// </summary>
         [NameInMap("AppIds")]
         [Validation(Required=false)]
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string ClusterId { get; set; }
 
         /// <summary>
-        /// <para>Specify the date in the ISO 8601 standard. For example, 2023-01-01 represents January 1, 2023.</para>
+        /// <para>The date and time in ISO 8601 format. Example: 2023-01-01 represents January 1, 2023.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string DateTime { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries to return on each page.</para>
+        /// <para>The maximum number of records to return per request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -52,7 +52,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination token that is used in the request to retrieve a new page of results.</para>
+        /// <para>The token that marks the starting position for reading.</para>
         /// 
         /// <b>Example:</b>
         /// <para>DD6B1B2A-5837-5237-ABE4-FF0C89568980</para>
@@ -62,22 +62,15 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The field that you use to sort the query results. Valid values:</para>
+        /// <para>The sort field. Valid values:</para>
         /// <ol>
-        /// <item><description><para>startTime: the time when the job starts</para>
-        /// </description></item>
-        /// <item><description><para>endTime: the time when the job ends</para>
-        /// </description></item>
-        /// <item><description><para>vcoreUtilization: the vCPU utilization of the job</para>
-        /// </description></item>
-        /// <item><description><para>memUtilization: the memory usage of the job</para>
-        /// </description></item>
-        /// <item><description><para>vcoreSeconds: the aggregated number of vCPUs that are allocated to the job multiplied by the number of seconds the job has been running</para>
-        /// </description></item>
-        /// <item><description><para>memSeconds: the aggregated amount of memory that is allocated to the job multiplied by the number of seconds the job has been running</para>
-        /// </description></item>
-        /// <item><description><para>score: the score of the job</para>
-        /// </description></item>
+        /// <item><description>startTime: the task start time</description></item>
+        /// <item><description>endTime: the task end time</description></item>
+        /// <item><description>vcoreUtilization: the task CPU utilization</description></item>
+        /// <item><description>memUtilization: the task memory utilization</description></item>
+        /// <item><description>vcoreSeconds: the task CPU usage</description></item>
+        /// <item><description>memSeconds: the task memory usage</description></item>
+        /// <item><description>score: the task score</description></item>
         /// </ol>
         /// 
         /// <b>Example:</b>
@@ -88,11 +81,11 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string OrderBy { get; set; }
 
         /// <summary>
-        /// <para>The order in which you want to sort the query results. Valid values:</para>
+        /// <para>The sort direction. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>ASC: the ascending order</para>
+        /// <item><description><para>ASC: ascending order</para>
         /// </description></item>
-        /// <item><description><para>DESC: the descending order</para>
+        /// <item><description><para>DESC: descending order</para>
         /// </description></item>
         /// </list>
         /// 
@@ -104,10 +97,10 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string OrderType { get; set; }
 
         /// <summary>
-        /// <para>The YARN queues to which the jobs are submitted.</para>
+        /// <para>The list of YARN queues to which the tasks were submitted. This parameter is used to filter the task list.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>null</para>
+        /// <para>[&quot;DW&quot;]</para>
         /// </summary>
         [NameInMap("Queues")]
         [Validation(Required=false)]
@@ -125,20 +118,20 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The YARN engines to which the jobs are submitted.</para>
+        /// <para>The list of engines used for the tasks submitted to YARN. This parameter is used to filter the task list.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>null</para>
+        /// <para>[&quot;SPARK&quot;]</para>
         /// </summary>
         [NameInMap("Types")]
         [Validation(Required=false)]
         public List<string> Types { get; set; }
 
         /// <summary>
-        /// <para>The users who submit the jobs.</para>
+        /// <para>The list of users who submitted the tasks. This parameter is used to filter the task list.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>null</para>
+        /// <para>[&quot;DW&quot;]</para>
         /// </summary>
         [NameInMap("Users")]
         [Validation(Required=false)]

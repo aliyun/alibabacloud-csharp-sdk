@@ -10,12 +10,10 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
 {
     public class ScalingRule : TeaModel {
         /// <summary>
-        /// <para>The type of the scaling activity. This parameter is required. Valid values:</para>
+        /// <para>The scaling activity type. This parameter is required. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>SCALE_OUT: scale-out.</para>
-        /// </description></item>
-        /// <item><description><para>SCALE_IN: scale-in.</para>
-        /// </description></item>
+        /// <item><description>SCALE_OUT: scale-out.</description></item>
+        /// <item><description>SCALE_IN: scale-in.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -27,7 +25,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string ActivityType { get; set; }
 
         /// <summary>
-        /// <para>The adjustment value. This parameter is required and must be a positive integer. It specifies the number of instances to add for a scale-out activity or remove for a scale-in activity.</para>
+        /// <para>The adjustment value. This parameter is required and must be a positive number that represents the number of instances to scale out or scale in.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -38,14 +36,15 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public int? AdjustmentValue { get; set; }
 
         /// <summary>
-        /// <para>The configurations for load-based scaling.</para>
+        /// <para>The load-based scaling description.</para>
+        /// <para>
         /// </summary>
         [NameInMap("MetricsTrigger")]
         [Validation(Required=false)]
         public MetricsTrigger MetricsTrigger { get; set; }
 
         /// <summary>
-        /// <para>The minimum number of instances to add during a scale-out activity.</para>
+        /// <para>The minimum delivery quantity for scale-out.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -55,7 +54,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public int? MinAdjustmentValue { get; set; }
 
         /// <summary>
-        /// <para>The name of the rule. This parameter is required and cannot be an empty string.</para>
+        /// <para>The rule name. This parameter is required and cannot be an empty string.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -66,19 +65,18 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string RuleName { get; set; }
 
         /// <summary>
-        /// <para>The configurations for time-based scaling.</para>
+        /// <para>The time-based scaling description.</para>
+        /// <para>
         /// </summary>
         [NameInMap("TimeTrigger")]
         [Validation(Required=false)]
         public TimeTrigger TimeTrigger { get; set; }
 
         /// <summary>
-        /// <para>The type of the scaling rule. This parameter is required. Valid values:</para>
+        /// <para>The scaling rule type. This parameter is required. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>TIME_TRIGGER: time-based scaling.</para>
-        /// </description></item>
-        /// <item><description><para>METRICS_TRIGGER: load-based scaling.</para>
-        /// </description></item>
+        /// <item><description>TIME_TRIGGER: time-based scaling.</description></item>
+        /// <item><description>METRICS_TRIGGER: load-based scaling.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

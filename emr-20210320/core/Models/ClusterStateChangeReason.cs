@@ -10,30 +10,19 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
 {
     public class ClusterStateChangeReason : TeaModel {
         /// <summary>
-        /// <para>The status code for the state change. Valid values:</para>
+        /// <para>The status code. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>UserRequest: A user request triggered the state change.</para>
-        /// </description></item>
-        /// <item><description><para>OutOfStock: The requested ECS instance type is out of stock.</para>
-        /// </description></item>
-        /// <item><description><para>NotAuthorized: The operation was denied due to insufficient permission.</para>
-        /// </description></item>
-        /// <item><description><para>QuotaExceeded: The request exceeded a service quota.</para>
-        /// </description></item>
-        /// <item><description><para>OperationDenied: The operation was denied.</para>
-        /// </description></item>
-        /// <item><description><para>AccountException: An account-related exception occurred.</para>
-        /// </description></item>
-        /// <item><description><para>NodeFailure: An ECS node failed.</para>
-        /// </description></item>
-        /// <item><description><para>BootstrapFailure: A bootstrap action failed.</para>
-        /// </description></item>
-        /// <item><description><para>ValidationFail: The request failed business logic validation.</para>
-        /// </description></item>
-        /// <item><description><para>ServiceFailure: A dependent service failed.</para>
-        /// </description></item>
-        /// <item><description><para>InternalError: An internal error occurred.</para>
-        /// </description></item>
+        /// <item><description>UserRequest: User request.</description></item>
+        /// <item><description>OutOfStock: The requested ECS instance type is out of stock.</description></item>
+        /// <item><description>NotAuthorized: Unauthorized.</description></item>
+        /// <item><description>QuotaExceeded: Quota exceeded.</description></item>
+        /// <item><description>OperationDenied: Operation denied.</description></item>
+        /// <item><description>AccountException: Account exception.</description></item>
+        /// <item><description>NodeFailure: ECS node failure.</description></item>
+        /// <item><description>BootstrapFailure: Bootstrap failure.</description></item>
+        /// <item><description>ValidationFail: Business logic validation failure.</description></item>
+        /// <item><description>ServiceFailure: Dependent service failure.</description></item>
+        /// <item><description>InternalError: Internal error.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -44,7 +33,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>A human-readable message detailing the cluster state change.</para>
+        /// <para>The status change message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>The requested resource is sold out in the specified zone, try other types of resources or other regions and zones.</para>

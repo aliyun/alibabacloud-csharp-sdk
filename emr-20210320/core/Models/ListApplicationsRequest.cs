@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
 {
     public class ListApplicationsRequest : TeaModel {
         /// <summary>
-        /// <para>The application names.</para>
+        /// <para>The list of application names.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>c-b933c5aac8fe****</para>
+        /// <para>[&quot;HDFS&quot;]</para>
         /// </summary>
         [NameInMap("ApplicationNames")]
         [Validation(Required=false)]
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string ClusterId { get; set; }
 
         /// <summary>
-        /// <para>The total number of pages.</para>
+        /// <para>The maximum number of results to return.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The page number of the next page returned.</para>
+        /// <para>The next token.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>

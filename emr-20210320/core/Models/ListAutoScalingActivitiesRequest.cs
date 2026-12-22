@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string ClusterId { get; set; }
 
         /// <summary>
-        /// <para>The end timestamp for querying the creation time of scaling activities. The unit is milliseconds.</para>
+        /// <para>The end timestamp for querying the creation time of scaling activities. Unit: milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1639718634819</para>
@@ -31,16 +31,16 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public long? EndTime { get; set; }
 
         /// <summary>
-        /// <para>The billing method of the instance. Valid values:</para>
+        /// <para>The billing types of the instances. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>ONDEMAND: Pay-as-you-go instance.</para>
-        /// </description></item>
-        /// <item><description><para>SPOT: Spot instance.The default value is null, which means all billing methods are selected.Example: [&quot;ONDEMAND&quot;, &quot;SPOT&quot;]</para>
-        /// </description></item>
+        /// <item><description>ONDEMAND: Pay-as-you-go instance.</description></item>
+        /// <item><description>SPOT: Spot instance.
+        /// Default value: null, which indicates all types.
+        /// Example: [&quot;ONDEMAND&quot;, &quot;SPOT&quot;]</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
-        /// <para>ONDEMAND</para>
+        /// <para>[&quot;ONDEMAND&quot;]</para>
         /// </summary>
         [NameInMap("InstanceChargeTypes")]
         [Validation(Required=false)]
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The token that marks the position from which the query starts.</para>
+        /// <para>The token that specifies the starting position for the query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>DD6B1B2A-5837-5237-ABE4-FF0C89568980</para>
@@ -88,7 +88,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The status of the scaling activity. The number of elements in the array can range from 1 to 20.</para>
+        /// <para>The states of the scaling activities. The number of array elements N ranges from 1 to 20.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[&quot;REJECTED&quot;,&quot;SUCCESSFUL&quot;]</para>
@@ -100,10 +100,8 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         /// <summary>
         /// <para>The type of the scaling activity. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>SCALE_OUT: Scale-out.</para>
-        /// </description></item>
-        /// <item><description><para>SCALE_IN: Scale-in.</para>
-        /// </description></item>
+        /// <item><description>SCALE_OUT: Scale-out.</description></item>
+        /// <item><description>SCALE_IN: Scale-in.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -114,6 +112,8 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string ScalingActivityType { get; set; }
 
         /// <summary>
+        /// <para>The elastic policy type.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>MANAGED</para>
         /// </summary>
@@ -132,7 +132,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string ScalingRuleName { get; set; }
 
         /// <summary>
-        /// <para>The start timestamp for querying the creation time of scaling activities. The unit is milliseconds.</para>
+        /// <para>The start timestamp for querying the creation time of scaling activities. Unit: milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1639714634819</para>

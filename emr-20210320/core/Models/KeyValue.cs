@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
 {
     public class KeyValue : TeaModel {
         /// <summary>
-        /// <para>键。</para>
+        /// <para>The key.</para>
         /// 
         /// <b>Example:</b>
         /// <para>key</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string Key { get; set; }
 
         /// <summary>
-        /// <para>值。</para>
+        /// <para>The value.</para>
         /// 
         /// <b>Example:</b>
         /// <para>value</para>

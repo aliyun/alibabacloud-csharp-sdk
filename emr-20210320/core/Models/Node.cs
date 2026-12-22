@@ -10,12 +10,10 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
 {
     public class Node : TeaModel {
         /// <summary>
-        /// <para>Whether auto-renewal is enabled for the node. Valid values:</para>
+        /// <para>Specifies whether auto-renewal is enabled for the node. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>true: Auto-renewal is enabled.</para>
-        /// </description></item>
-        /// <item><description><para>false: Auto-renewal is disabled.</para>
-        /// </description></item>
+        /// <item><description>true: Auto-renewal is enabled.</description></item>
+        /// <item><description>false: Auto-renewal is disabled.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -36,7 +34,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public int? AutoRenewDuration { get; set; }
 
         /// <summary>
-        /// <para>The unit of the auto-renewal duration.</para>
+        /// <para>The unit of the auto-renewal duration for the node.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Month</para>
@@ -46,7 +44,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string AutoRenewDurationUnit { get; set; }
 
         /// <summary>
-        /// <para>The creation time of the node.</para>
+        /// <para>The time when the node was created.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1603728394857</para>
@@ -56,7 +54,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public long? CreateTime { get; set; }
 
         /// <summary>
-        /// <para>The expiration time of the node.</para>
+        /// <para>The time when the node expires.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1603728394857</para>
@@ -66,7 +64,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public long? ExpireTime { get; set; }
 
         /// <summary>
-        /// <para>The instance type of the node. This corresponds to an ECS instance type. You can call the ECS <a href="https://help.aliyun.com/document_detail/25620.html">DescribeInstanceTypes</a> operation to query the available instance types.</para>
+        /// <para>The instance type, which corresponds to the ECS instance type. You can call the <a href="https://help.aliyun.com/document_detail/25620.html">DescribeInstanceTypes</a> operation of ECS to retrieve available instance types.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ecs.g7.xlarge</para>
@@ -76,14 +74,15 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string InstanceType { get; set; }
 
         /// <summary>
-        /// <para>The maintenance status of the node. Valid values:</para>
+        /// <para>The O&amp;M mode status. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>ON: The node is in maintenance mode.</para>
-        /// </description></item>
-        /// <item><description><para>OFF: The node is not in maintenance mode.</para>
-        /// </description></item>
+        /// <item><description>ON: The node is in O&amp;M mode.</description></item>
+        /// <item><description>OFF: The node is not in O&amp;M mode.</description></item>
         /// </list>
-        /// <para>If this parameter is empty, the node is not in maintenance mode.</para>
+        /// <para>An empty value indicates that the node is not in O&amp;M mode.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>ON</para>
         /// </summary>
         [NameInMap("MaintenanceStatus")]
         [Validation(Required=false)]
@@ -102,12 +101,9 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         /// <summary>
         /// <para>The type of the node group. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>MASTER: A master node group.</para>
-        /// </description></item>
-        /// <item><description><para>CORE: A core node group.</para>
-        /// </description></item>
-        /// <item><description><para>TASK: A task node group.</para>
-        /// </description></item>
+        /// <item><description>MASTER: master node group</description></item>
+        /// <item><description>CORE: core node group</description></item>
+        /// <item><description>TASK: task node group</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -138,20 +134,14 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string NodeName { get; set; }
 
         /// <summary>
-        /// <para>The state of the node. Valid values:</para>
+        /// <para>The status of the node. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>Pending: The node is being created.</para>
-        /// </description></item>
-        /// <item><description><para>Starting: The node is starting up.</para>
-        /// </description></item>
-        /// <item><description><para>Running: The node is operational and running services.</para>
-        /// </description></item>
-        /// <item><description><para>Stopping: The node is shutting down.</para>
-        /// </description></item>
-        /// <item><description><para>Stopped: The node is powered off.</para>
-        /// </description></item>
-        /// <item><description><para>Terminated: The node has been permanently deleted.</para>
-        /// </description></item>
+        /// <item><description>Pending: The node is being created.</description></item>
+        /// <item><description>Starting: The node is starting.</description></item>
+        /// <item><description>Running: The node is running.</description></item>
+        /// <item><description>Stopping: The node is stopping.</description></item>
+        /// <item><description>Stopped: The node is stopped.</description></item>
+        /// <item><description>Terminated: The node is terminated.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -162,7 +152,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string NodeState { get; set; }
 
         /// <summary>
-        /// <para>The private IP address of the node.</para>
+        /// <para>The private IP address.</para>
         /// 
         /// <b>Example:</b>
         /// <para><c>10.10.**.**</c></para>
@@ -172,7 +162,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string PrivateIp { get; set; }
 
         /// <summary>
-        /// <para>The public IP address of the node.</para>
+        /// <para>The public IP address.</para>
         /// 
         /// <b>Example:</b>
         /// <para>42.1.1.**</para>
@@ -182,7 +172,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string PublicIp { get; set; }
 
         /// <summary>
-        /// <para>The ID of the zone.</para>
+        /// <para>The zone ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-beijing-h</para>

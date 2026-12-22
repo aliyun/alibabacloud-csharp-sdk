@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
 {
     public class AckNodeSelector : TeaModel {
         /// <summary>
-        /// <para>污点列表。</para>
+        /// <para>The list of node labels.</para>
         /// </summary>
         [NameInMap("Labels")]
         [Validation(Required=false)]
         public List<AckNodeSelectorLabels> Labels { get; set; }
         public class AckNodeSelectorLabels : TeaModel {
             /// <summary>
-            /// <para>标签键。</para>
+            /// <para>The label key.</para>
             /// 
             /// <b>Example:</b>
             /// <para>emr</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
             public string Key { get; set; }
 
             /// <summary>
-            /// <para>标签值。</para>
+            /// <para>The label value.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -39,21 +39,24 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         }
 
         /// <summary>
-        /// <para>污点列表。</para>
+        /// <para>The list of node taints.</para>
         /// </summary>
         [NameInMap("Taints")]
         [Validation(Required=false)]
         public List<AckNodeSelectorTaints> Taints { get; set; }
         public class AckNodeSelectorTaints : TeaModel {
             /// <summary>
-            /// <para>污点效果。</para>
+            /// <para>The taint effect.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>NoSchedule</para>
             /// </summary>
             [NameInMap("Effect")]
             [Validation(Required=false)]
             public string Effect { get; set; }
 
             /// <summary>
-            /// <para>污点键。</para>
+            /// <para>The taint key.</para>
             /// 
             /// <b>Example:</b>
             /// <para>emr</para>
@@ -63,7 +66,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
             public string Key { get; set; }
 
             /// <summary>
-            /// <para>污点值。</para>
+            /// <para>The taint value.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>

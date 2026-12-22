@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
 {
     public class SpotBidPrice : TeaModel {
         /// <summary>
-        /// <para>The maximum hourly bid price for the instance, with up to three decimal places. This parameter applies only when <c>SpotStrategy</c> is set to <c>SpotWithPriceLimit</c>.</para>
+        /// <para>The maximum hourly bid price for the instance. The value supports up to three decimal places. This parameter takes effect only when the SpotStrategy parameter is set to SpotWithPriceLimit.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1000.0</para>

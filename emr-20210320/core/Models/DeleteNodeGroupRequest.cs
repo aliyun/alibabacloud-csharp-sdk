@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         /// <para>The description.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>机器组不再需要</para>
+        /// <para>The node group is no longer needed</para>
         /// </summary>
         [NameInMap("Description")]
         [Validation(Required=false)]
@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string NodeGroupId { get; set; }
 
         /// <summary>
-        /// <para>The region ID. You can call <a href="url">ListRegions</a> to query available regions.</para>
+        /// <para>The region ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

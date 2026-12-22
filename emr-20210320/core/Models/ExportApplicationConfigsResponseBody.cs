@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
             public string ConfigFileName { get; set; }
 
             /// <summary>
-            /// <para>The file content. The content is Base64-encoded.</para>
+            /// <para>The file content, encoded in Base64.</para>
             /// 
             /// <b>Example:</b>
             /// <para>export key=value</para>

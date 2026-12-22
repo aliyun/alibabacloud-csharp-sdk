@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string ClusterId { get; set; }
 
         /// <summary>
-        /// <para>The maximum and minimum value constraints for the cluster.</para>
+        /// <para>The maximum and minimum value constraints of the cluster.</para>
         /// </summary>
         [NameInMap("Constraints")]
         [Validation(Required=false)]

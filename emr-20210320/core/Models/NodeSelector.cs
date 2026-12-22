@@ -12,9 +12,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         /// <term><b>Obsolete</b></term>
         /// 
         /// <summary>
-        /// <remarks>
-        /// <para>This parameter is deprecated. Use <c>NodeGroupIds</c> instead.</para>
-        /// </remarks>
+        /// <para><b>[Deprecated]</b> This parameter is deprecated and replaced by the NodeGroupIds parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ng-869471354ecd****</para>
@@ -25,7 +23,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string NodeGroupId { get; set; }
 
         /// <summary>
-        /// <para>The IDs of the node groups to select.</para>
+        /// <para>The array of node group IDs.</para>
         /// </summary>
         [NameInMap("NodeGroupIds")]
         [Validation(Required=false)]
@@ -34,9 +32,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         /// <term><b>Obsolete</b></term>
         /// 
         /// <summary>
-        /// <remarks>
-        /// <para>This parameter is deprecated. Use <c>NodeGroupNames</c> instead.</para>
-        /// </remarks>
+        /// <para><b>[Deprecated]</b> This parameter is deprecated and replaced by NodeGroupNames.</para>
         /// 
         /// <b>Example:</b>
         /// <para>master-1</para>
@@ -47,14 +43,14 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string NodeGroupName { get; set; }
 
         /// <summary>
-        /// <para>The names of the node groups to select.</para>
+        /// <para>The array of node group names.</para>
         /// </summary>
         [NameInMap("NodeGroupNames")]
         [Validation(Required=false)]
         public List<string> NodeGroupNames { get; set; }
 
         /// <summary>
-        /// <para>The types of node groups to select. This parameter applies only when <c>NodeSelectType</c> is set to <c>NODE_GROUP</c> and <c>NodeGroupIds</c> is not specified. The array can contain up to 10 elements.</para>
+        /// <para>The node group types. This parameter takes effect when NodeSelectType is set to NODE_GROUP and the NodeGroupId parameter is empty. Valid values of N: 0 to 10.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[&quot;CORE&quot;,&quot;TASK&quot;]</para>
@@ -64,7 +60,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public List<string> NodeGroupTypes { get; set; }
 
         /// <summary>
-        /// <para>The names of the nodes to select. This parameter applies only when <c>NodeSelectType</c> is set to <c>NODE</c>.</para>
+        /// <para>The list of node names. This parameter takes effect when NodeSelectType is set to NODE.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[&quot;core1-1&quot;]</para>
@@ -76,12 +72,9 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         /// <summary>
         /// <para>The node selection type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><c>CLUSTER</c>: Selects all nodes in the cluster.</para>
-        /// </description></item>
-        /// <item><description><para><c>NODE_GROUP</c>: Selects nodes by their node group.</para>
-        /// </description></item>
-        /// <item><description><para><c>NODE</c>: Selects specific nodes by name.</para>
-        /// </description></item>
+        /// <item><description>CLUSTER: cluster</description></item>
+        /// <item><description>NODE_GROUP: node group</description></item>
+        /// <item><description>NODE: node</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

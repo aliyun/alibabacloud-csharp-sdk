@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string ClusterId { get; set; }
 
         /// <summary>
-        /// <para>The query date.</para>
+        /// <para>The date in YYYY-MM-DD format.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string DateTime { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries to return on each page.</para>
+        /// <para>The maximum number of records to return per request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination token that is used in the request to retrieve a new page of results.</para>
+        /// <para>The token that indicates the starting position for reading.</para>
         /// 
         /// <b>Example:</b>
         /// <para>DD6B1B2A-5837-5237-ABE4-FF0C89568980</para>
@@ -52,9 +52,9 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The field that you use to sort the query results. Valid value:</para>
+        /// <para>The field by which to sort. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>regionCount: the number of regions.</description></item>
+        /// <item><description>regionCount: The number of regions.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -65,10 +65,12 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string OrderBy { get; set; }
 
         /// <summary>
-        /// <para>The order in which you want to sort the query results. Valid value:</para>
+        /// <para>The sort order. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>ASC: in ascending order</description></item>
-        /// <item><description>DESC: in descending order</description></item>
+        /// <item><description><para>ASC: Ascending order.</para>
+        /// </description></item>
+        /// <item><description><para>DESC: Descending order.</para>
+        /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -90,10 +92,10 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The RegionServer hosts.</para>
+        /// <para>The list of RegionServer hosts.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>null</para>
+        /// <para>[&quot;emr-worker-4.cluster-20****&quot;]</para>
         /// </summary>
         [NameInMap("RegionServerHosts")]
         [Validation(Required=false)]

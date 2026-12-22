@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
 {
     public class ApplicationConfig : TeaModel {
         /// <summary>
-        /// <para>The name of the application. You can view the application names of each EMR version on the cluster creation page in the EMR console.</para>
+        /// <para>The application name. You can view the list of application names for each EMR release on the cluster creation page in the EMR console.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string ApplicationName { get; set; }
 
         /// <summary>
-        /// <para>The name of the configuration file.</para>
+        /// <para>The configuration file name.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string ConfigFileName { get; set; }
 
         /// <summary>
-        /// <para>The key of the configuration item.</para>
+        /// <para>The configuration item key.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -43,7 +43,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string ConfigItemKey { get; set; }
 
         /// <summary>
-        /// <para>The value of the configuration item.</para>
+        /// <para>The configuration item value.</para>
         /// 
         /// <b>Example:</b>
         /// <para>3600s</para>
@@ -53,10 +53,10 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string ConfigItemValue { get; set; }
 
         /// <summary>
-        /// <para>The level at which you want to apply the configurations. Valid values:</para>
+        /// <para>The configuration scope. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>CLUSTER</description></item>
-        /// <item><description>NODE_GROUP</description></item>
+        /// <item><description>CLUSTER: Cluster level.</description></item>
+        /// <item><description>NODE_GROUP: Node group level.</description></item>
         /// </list>
         /// <para>Default value: CLUSTER.</para>
         /// 
@@ -68,7 +68,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string ConfigScope { get; set; }
 
         /// <summary>
-        /// <para>The node group ID. This parameter takes effect only when the ConfigScope parameter is set to NODE_GROUP. The NodeGroupId parameter has a higher priority than the NodeGroupName parameter.</para>
+        /// <para>The node group ID. This parameter takes effect when ConfigScope is set to NODE_GROUP. The NodeGroupId parameter takes precedence over NodeGroupName.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ng-869471354ecd****</para>
@@ -78,7 +78,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string NodeGroupId { get; set; }
 
         /// <summary>
-        /// <para>The name of the node group. This parameter takes effect only when the ConfigScope parameter is set to NODE_GROUP and the NodeGroupId parameter is not configured.</para>
+        /// <para>The node group name. This parameter takes effect when ConfigScope is set to NODE_GROUP and NodeGroupId is empty.</para>
         /// 
         /// <b>Example:</b>
         /// <para>core-1</para>

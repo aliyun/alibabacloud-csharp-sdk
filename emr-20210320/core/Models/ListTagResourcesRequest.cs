@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public List<string> ResourceIds { get; set; }
 
         /// <summary>
-        /// <para>The resource type. Set the value to \<c>cluster\\</c>.</para>
+        /// <para>The resource type. Set the value to `cluster`.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

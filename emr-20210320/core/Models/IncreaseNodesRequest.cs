@@ -10,22 +10,20 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
 {
     public class IncreaseNodesRequest : TeaModel {
         /// <summary>
-        /// <para>The application configurations. The number of array elements can range from 1 to 1,000.</para>
+        /// <para>The application configurations. The value of N (the number of array elements) ranges from 1 to 1000.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Month</para>
+        /// <para>[{&quot;ApplicationName&quot;:&quot;HDFS&quot;,&quot;ConfigFileName&quot;:&quot;hdfs-site.xml&quot;,&quot;ConfigItemKey&quot;:&quot;dfs.namenode.checkpoint.period&quot;,&quot;ConfigItemValue&quot;:&quot;3600s&quot;}]</para>
         /// </summary>
         [NameInMap("ApplicationConfigs")]
         [Validation(Required=false)]
         public List<ApplicationConfig> ApplicationConfigs { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to automatically pay for the order. This parameter is effective only when the PaymentType of the node group is Subscription. Valid values:</para>
+        /// <para>Specifies whether to enable automatic payment for the order involved in this scale-out operation. This parameter takes effect only when the PaymentType parameter of the node group is set to Subscription. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>true: Automatically pays for the order.</para>
-        /// </description></item>
-        /// <item><description><para>false: Does not automatically pay for the order.</para>
-        /// </description></item>
+        /// <item><description>true: Enables automatic payment for the order involved in this operation.</description></item>
+        /// <item><description>false: Disables automatic payment for the order involved in this operation.</description></item>
         /// </list>
         /// <para>Default value: false.</para>
         /// 
@@ -37,12 +35,10 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public bool? AutoPayOrder { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable auto-renewal for the added nodes. The default value is false. Valid values:</para>
+        /// <para>Specifies whether to enable auto-renewal for the nodes added in this scale-out operation. Default value: false. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>true: Enables auto-renewal.</para>
-        /// </description></item>
-        /// <item><description><para>false: Disables auto-renewal.</para>
-        /// </description></item>
+        /// <item><description>true: Enables auto-renewal.</description></item>
+        /// <item><description>false: Disables auto-renewal.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -64,7 +60,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string ClusterId { get; set; }
 
         /// <summary>
-        /// <para>The number of nodes to add. Valid values: 1 to 500.</para>
+        /// <para>The number of nodes. The number of incremental nodes for this scale-out operation. Valid values: 1 to 500.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -75,20 +71,21 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public int? IncreaseNodeCount { get; set; }
 
         /// <summary>
-        /// <para>The minimum number of nodes to add in this scale-out operation. The value must be between 1 and 500.</para>
+        /// <para>The minimum number of nodes accepted for this scale-out operation. Valid values: 1 to 500.</para>
         /// <list type="bullet">
-        /// <item><description><para>If you set this parameter and the available ECS inventory is less than IncreaseNodeCount, the system attempts to create at least the number of nodes specified by MinIncreaseNodeCount. The scale-out flow is then marked as <c>PARTIAL_COMPLETED</c>.</para>
-        /// </description></item>
-        /// <item><description><para>If you do not set this parameter and the available ECS inventory is less than IncreaseNodeCount, the scale-out flow fails and is marked as <c>FAILED</c>.</para>
-        /// </description></item>
+        /// <item><description>If this parameter is specified and the ECS inventory is less than the value of IncreaseNodeCount, the scale-out process attempts to create the number of nodes specified by MinIncreaseNodeCount, and the process status is displayed as partially successful PARTIAL_COMPLETED.</description></item>
+        /// <item><description>If this parameter is not specified and the ECS inventory is less than the value of IncreaseNodeCount, the scale-out process fails and the status is displayed as failed FAILED.</description></item>
         /// </list>
+        /// 
+        /// <b>Example:</b>
+        /// <para>1</para>
         /// </summary>
         [NameInMap("MinIncreaseNodeCount")]
         [Validation(Required=false)]
         public int? MinIncreaseNodeCount { get; set; }
 
         /// <summary>
-        /// <para>The ID of the node group to scale out.</para>
+        /// <para>The node group ID. The target node group to scale out.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -99,7 +96,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string NodeGroupId { get; set; }
 
         /// <summary>
-        /// <para>The subscription duration. If PaymentDurationUnit is set to Month, valid values are 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 48, and 60.</para>
+        /// <para>The payment duration. When the PaymentDurationUnit parameter is set to Month, valid values are 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 48, and 60.</para>
         /// 
         /// <b>Example:</b>
         /// <para>12</para>
@@ -109,9 +106,9 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public int? PaymentDuration { get; set; }
 
         /// <summary>
-        /// <para>The unit of the subscription duration. Valid values:</para>
+        /// <para>The unit of the payment duration. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>Month: The unit is month.</description></item>
+        /// <item><description>Month: Month.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -121,6 +118,9 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         [Validation(Required=false)]
         public string PaymentDurationUnit { get; set; }
 
+        /// <summary>
+        /// <para>The list of coupons.</para>
+        /// </summary>
         [NameInMap("Promotions")]
         [Validation(Required=false)]
         public List<Promotion> Promotions { get; set; }

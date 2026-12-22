@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
 {
     public class GetDoctorHiveDatabaseResponseBody : TeaModel {
         /// <summary>
-        /// <para>The analysis results of the Hive database.</para>
+        /// <para>The Hive database analysis data.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
             public GetDoctorHiveDatabaseResponseBodyDataAnalysis Analysis { get; set; }
             public class GetDoctorHiveDatabaseResponseBodyDataAnalysis : TeaModel {
                 /// <summary>
-                /// <para>The score for the file sizes of the Hive database.</para>
+                /// <para>The file size score of the Hive database.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>85</para>
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 public int? HiveDistributionScore { get; set; }
 
                 /// <summary>
-                /// <para>The score for the data formats of the Hive database.</para>
+                /// <para>The format score of the Hive database.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>85</para>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 public int? HiveFormatScore { get; set; }
 
                 /// <summary>
-                /// <para>The score for the access frequency of the Hive database.</para>
+                /// <para>The access frequency score of the Hive database.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>85</para>
@@ -66,14 +66,14 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
             }
 
             /// <summary>
-            /// <para>The information from the perspective of storage formats.</para>
+            /// <para>The storage format information.</para>
             /// </summary>
             [NameInMap("Formats")]
             [Validation(Required=false)]
             public List<GetDoctorHiveDatabaseResponseBodyDataFormats> Formats { get; set; }
             public class GetDoctorHiveDatabaseResponseBodyDataFormats : TeaModel {
                 /// <summary>
-                /// <para>The daily increment of data in the format.</para>
+                /// <para>The daily increase in the data volume of the format.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1000</para>
@@ -93,7 +93,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 public string FormatName { get; set; }
 
                 /// <summary>
-                /// <para>The proportion of the data in the format.</para>
+                /// <para>The proportion of the format.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0.5</para>
@@ -103,7 +103,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 public float? FormatRatio { get; set; }
 
                 /// <summary>
-                /// <para>The amount of data in the format.</para>
+                /// <para>The data volume of the format.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1000</para>
@@ -113,7 +113,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 public long? FormatSize { get; set; }
 
                 /// <summary>
-                /// <para>The day-to-day growth rate of data in the format.</para>
+                /// <para>The day-over-day growth ratio of the data volume of the format.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0.5</para>
@@ -123,7 +123,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 public float? FormatSizeDayGrowthRatio { get; set; }
 
                 /// <summary>
-                /// <para>The unit of the amount of data in the format.</para>
+                /// <para>The unit of the data volume for the format.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>MB</para>
@@ -142,7 +142,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
             public GetDoctorHiveDatabaseResponseBodyDataMetrics Metrics { get; set; }
             public class GetDoctorHiveDatabaseResponseBodyDataMetrics : TeaModel {
                 /// <summary>
-                /// <para>The daily increment of the amount of cold data. Cold data refers to data that is not accessed for more than 30 days but is accessed in previous 90 days.</para>
+                /// <para>The daily increment in the size of cold data. Cold data refers to data that has not been accessed within the last 30 days but has been accessed within the last 90 days.</para>
                 /// </summary>
                 [NameInMap("ColdDataDayGrowthSize")]
                 [Validation(Required=false)]
@@ -191,7 +191,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 }
 
                 /// <summary>
-                /// <para>The proportion of cold data. Cold data refers to data that is not accessed for more than 30 days but is accessed in previous 90 days.</para>
+                /// <para>The proportion of cold data size. Cold data refers to data that has not been accessed within the last 30 days but has been accessed within the last 90 days.</para>
                 /// </summary>
                 [NameInMap("ColdDataRatio")]
                 [Validation(Required=false)]
@@ -240,7 +240,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 }
 
                 /// <summary>
-                /// <para>The amount of cold data. Cold data refers to data that is not accessed for more than 30 days but is accessed in previous 90 days.</para>
+                /// <para>The size of cold data. Cold data refers to data that has not been accessed within the last 30 days but has been accessed within the last 90 days.</para>
                 /// </summary>
                 [NameInMap("ColdDataSize")]
                 [Validation(Required=false)]
@@ -289,7 +289,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 }
 
                 /// <summary>
-                /// <para>The day-to-day growth rate of the amount of cold data. Cold data refers to data that is not accessed for more than 30 days but is accessed in previous 90 days.</para>
+                /// <para>The day-over-day growth ratio of the size of cold data. Cold data refers to data that has not been accessed within the last 30 days but has been accessed within the last 90 days.</para>
                 /// </summary>
                 [NameInMap("ColdDataSizeDayGrowthRatio")]
                 [Validation(Required=false)]
@@ -338,7 +338,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 }
 
                 /// <summary>
-                /// <para>The number of empty files. Empty files are those with a size of 0 MB.</para>
+                /// <para>The number of empty files. Empty files are files with a size of 0 MB.</para>
                 /// </summary>
                 [NameInMap("EmptyFileCount")]
                 [Validation(Required=false)]
@@ -387,7 +387,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 }
 
                 /// <summary>
-                /// <para>The day-to-day growth rate of the number of empty files. Empty files are those with a size of 0 MB.</para>
+                /// <para>The day-over-day growth ratio of the number of empty files. Empty files are files with a size of 0 MB.</para>
                 /// </summary>
                 [NameInMap("EmptyFileCountDayGrowthRatio")]
                 [Validation(Required=false)]
@@ -436,7 +436,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 }
 
                 /// <summary>
-                /// <para>The daily increment of the number of empty files. Empty files are those with a size of 0 MB.</para>
+                /// <para>The daily increase in the number of empty files. Empty files refer to files with a size of 0 MB.</para>
                 /// </summary>
                 [NameInMap("EmptyFileDayGrowthCount")]
                 [Validation(Required=false)]
@@ -485,7 +485,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 }
 
                 /// <summary>
-                /// <para>The proportion of empty files. Empty files are those with a size of 0 MB.</para>
+                /// <para>The proportion of empty files. Empty files are files with a size of 0 MB.</para>
                 /// </summary>
                 [NameInMap("EmptyFileRatio")]
                 [Validation(Required=false)]
@@ -534,7 +534,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 }
 
                 /// <summary>
-                /// <para>The daily increment of the amount of very cold data. Very cold data refers to data that is not accessed for more than 90 days.</para>
+                /// <para>The daily increment in the size of frozen data. Frozen data refers to data that has not been accessed within the last 90 days.</para>
                 /// </summary>
                 [NameInMap("FreezeDataDayGrowthSize")]
                 [Validation(Required=false)]
@@ -583,7 +583,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 }
 
                 /// <summary>
-                /// <para>The proportion of very cold data. Very cold data refers to data that is not accessed for more than 90 days.</para>
+                /// <para>The proportion of frozen data size. Frozen data refers to data that has not been accessed within the last 90 days.</para>
                 /// </summary>
                 [NameInMap("FreezeDataRatio")]
                 [Validation(Required=false)]
@@ -632,7 +632,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 }
 
                 /// <summary>
-                /// <para>The amount of very cold data. Very cold data refers to data that is not accessed for more than 90 days.</para>
+                /// <para>The size of frozen data. Frozen data refers to data that has not been accessed within the last 90 days.</para>
                 /// </summary>
                 [NameInMap("FreezeDataSize")]
                 [Validation(Required=false)]
@@ -681,7 +681,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 }
 
                 /// <summary>
-                /// <para>The day-to-day growth rate of the amount of very cold data. Very cold data refers to data that is not accessed for more than 90 days.</para>
+                /// <para>The day-over-day growth ratio of the size of frozen data. Frozen data refers to data that has not been accessed within the last 90 days.</para>
                 /// </summary>
                 [NameInMap("FreezeDataSizeDayGrowthRatio")]
                 [Validation(Required=false)]
@@ -730,7 +730,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 }
 
                 /// <summary>
-                /// <para>The daily increment of the amount of hot data. Hot data refers to data that is accessed in previous seven days.</para>
+                /// <para>The daily increase in the size of hot data. Hot data refers to data that has been accessed within the last 7 days.</para>
                 /// </summary>
                 [NameInMap("HotDataDayGrowthSize")]
                 [Validation(Required=false)]
@@ -779,7 +779,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 }
 
                 /// <summary>
-                /// <para>The proportion of hot data. Hot data refers to data that is accessed in previous seven days.</para>
+                /// <para>The proportion of hot data size. Hot data refers to data that has been accessed within the last 7 days.</para>
                 /// </summary>
                 [NameInMap("HotDataRatio")]
                 [Validation(Required=false)]
@@ -828,7 +828,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 }
 
                 /// <summary>
-                /// <para>The amount of hot data. Hot data refers to data that is accessed in previous seven days.</para>
+                /// <para>The data volume of hot data. Hot data is data that has been accessed within the last 7 days.</para>
                 /// </summary>
                 [NameInMap("HotDataSize")]
                 [Validation(Required=false)]
@@ -877,7 +877,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 }
 
                 /// <summary>
-                /// <para>The day-to-day growth rate of the amount of hot data. Hot data refers to data that is accessed in previous seven days.</para>
+                /// <para>The day-over-day growth ratio of the size of hot data. Hot data refers to data that has been accessed within the last 7 days.</para>
                 /// </summary>
                 [NameInMap("HotDataSizeDayGrowthRatio")]
                 [Validation(Required=false)]
@@ -926,7 +926,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 }
 
                 /// <summary>
-                /// <para>The number of large files. Large files are those with a size greater than 1 GB.</para>
+                /// <para>The number of large files. Large files are files larger than 1 GB.</para>
                 /// </summary>
                 [NameInMap("LargeFileCount")]
                 [Validation(Required=false)]
@@ -975,7 +975,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 }
 
                 /// <summary>
-                /// <para>The day-to-day growth rate of the number of large files. Large files are those with a size greater than 1 GB.</para>
+                /// <para>The day-over-day growth ratio of the number of large files. Large files are files that are 1 GB or larger.</para>
                 /// </summary>
                 [NameInMap("LargeFileCountDayGrowthRatio")]
                 [Validation(Required=false)]
@@ -1024,7 +1024,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 }
 
                 /// <summary>
-                /// <para>The daily increment of the number of large files. Large files are those with a size greater than 1 GB.</para>
+                /// <para>The daily increase in the number of large files. Large files refer to files larger than 1 GB.</para>
                 /// </summary>
                 [NameInMap("LargeFileDayGrowthCount")]
                 [Validation(Required=false)]
@@ -1073,7 +1073,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 }
 
                 /// <summary>
-                /// <para>The proportion of large files. Large files are those with a size greater than 1 GB.</para>
+                /// <para>The proportion of large files. Large files are files larger than 1 GB.</para>
                 /// </summary>
                 [NameInMap("LargeFileRatio")]
                 [Validation(Required=false)]
@@ -1122,7 +1122,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 }
 
                 /// <summary>
-                /// <para>The number of medium files. Medium files are those with a size greater than or equal to 128 MB and less than or equal to 1 GB.</para>
+                /// <para>The number of medium files. Medium files are files between 128 MB and 1 GB in size.</para>
                 /// </summary>
                 [NameInMap("MediumFileCount")]
                 [Validation(Required=false)]
@@ -1171,7 +1171,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 }
 
                 /// <summary>
-                /// <para>The day-to-day growth rate of the number of medium files. Medium files are those with a size greater than or equal to 128 MB and less than or equal to 1 GB.</para>
+                /// <para>The day-over-day growth ratio of the number of medium files. Medium files are files larger than 128 MB but smaller than 1 GB.</para>
                 /// </summary>
                 [NameInMap("MediumFileCountDayGrowthRatio")]
                 [Validation(Required=false)]
@@ -1220,7 +1220,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 }
 
                 /// <summary>
-                /// <para>The daily increment of the number of medium files. Medium files are those with a size greater than or equal to 128 MB and less than or equal to 1 GB.</para>
+                /// <para>The daily increase in the number of medium files. Medium files refer to files larger than 128 MB but smaller than 1 GB.</para>
                 /// </summary>
                 [NameInMap("MediumFileDayGrowthCount")]
                 [Validation(Required=false)]
@@ -1269,7 +1269,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 }
 
                 /// <summary>
-                /// <para>The proportion of medium files. Medium files are those with a size greater than or equal to 128 MB and less than or equal to 1 GB.</para>
+                /// <para>The proportion of medium files. Medium files are files between 128 MB and 1 GB in size.</para>
                 /// </summary>
                 [NameInMap("MediumFileRatio")]
                 [Validation(Required=false)]
@@ -1367,7 +1367,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 }
 
                 /// <summary>
-                /// <para>The number of small files. Small files are those with a size greater than or equal to 10 MB and less than 128 MB.</para>
+                /// <para>The number of small files. Small files are files between 10 MB and 128 MB in size.</para>
                 /// </summary>
                 [NameInMap("SmallFileCount")]
                 [Validation(Required=false)]
@@ -1416,7 +1416,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 }
 
                 /// <summary>
-                /// <para>The day-to-day growth rate of the number of small files. Small files are those with a size greater than or equal to 10 MB and less than 128 MB.</para>
+                /// <para>The day-over-day growth ratio of the number of small files. Small files are files larger than 10 MB but smaller than 128 MB.</para>
                 /// </summary>
                 [NameInMap("SmallFileCountDayGrowthRatio")]
                 [Validation(Required=false)]
@@ -1465,7 +1465,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 }
 
                 /// <summary>
-                /// <para>The daily increment of the number of small files. Small files are those with a size greater than or equal to 10 MB and less than 128 MB.</para>
+                /// <para>The daily increase in the number of small files. Small files refer to files larger than 10 MB but smaller than 128 MB.</para>
                 /// </summary>
                 [NameInMap("SmallFileDayGrowthCount")]
                 [Validation(Required=false)]
@@ -1514,7 +1514,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 }
 
                 /// <summary>
-                /// <para>The proportion of small files. Small files are those with a size greater than or equal to 10 MB and less than 128 MB.</para>
+                /// <para>The proportion of small files. Small files are files between 10 MB and 128 MB in size.</para>
                 /// </summary>
                 [NameInMap("SmallFileRatio")]
                 [Validation(Required=false)]
@@ -1612,7 +1612,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 }
 
                 /// <summary>
-                /// <para>The number of very small files. Very small files are those with a size greater than 0 MB and less than 10 MB.</para>
+                /// <para>The number of tiny files. Tiny files are files larger than 0 MB and smaller than 10 MB in size.</para>
                 /// </summary>
                 [NameInMap("TinyFileCount")]
                 [Validation(Required=false)]
@@ -1661,7 +1661,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 }
 
                 /// <summary>
-                /// <para>The day-to-day growth rate of the number of very small files. Very small files are those with a size greater than 0 MB and less than 10 MB.</para>
+                /// <para>The day-over-day growth ratio of the number of tiny files. Tiny files are files larger than 0 MB but smaller than 10 MB.</para>
                 /// </summary>
                 [NameInMap("TinyFileCountDayGrowthRatio")]
                 [Validation(Required=false)]
@@ -1710,7 +1710,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 }
 
                 /// <summary>
-                /// <para>The daily increment of the number of very small files. Very small files are those with a size greater than 0 MB and less than 10 MB.</para>
+                /// <para>The daily increase in the number of tiny files. Tiny files refer to files larger than 0 MB but smaller than 10 MB.</para>
                 /// </summary>
                 [NameInMap("TinyFileDayGrowthCount")]
                 [Validation(Required=false)]
@@ -1759,7 +1759,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 }
 
                 /// <summary>
-                /// <para>The proportion of very small files. Very small files are those with a size greater than 0 MB and less than 10 MB.</para>
+                /// <para>The proportion of tiny files. Tiny files are files larger than 0 MB and smaller than 10 MB in size.</para>
                 /// </summary>
                 [NameInMap("TinyFileRatio")]
                 [Validation(Required=false)]
@@ -1808,7 +1808,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 }
 
                 /// <summary>
-                /// <para>The daily incremental of the total amount of data.</para>
+                /// <para>The daily increment in the total data size.</para>
                 /// </summary>
                 [NameInMap("TotalDataDayGrowthSize")]
                 [Validation(Required=false)]
@@ -1857,7 +1857,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 }
 
                 /// <summary>
-                /// <para>The total amount of data.</para>
+                /// <para>The total data size.</para>
                 /// </summary>
                 [NameInMap("TotalDataSize")]
                 [Validation(Required=false)]
@@ -1906,7 +1906,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 }
 
                 /// <summary>
-                /// <para>The day-to-day growth rate of the total data volume.</para>
+                /// <para>The day-over-day growth ratio of the total data size.</para>
                 /// </summary>
                 [NameInMap("TotalDataSizeDayGrowthRatio")]
                 [Validation(Required=false)]
@@ -2004,7 +2004,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 }
 
                 /// <summary>
-                /// <para>The day-to-day growth rate of the total number of files.</para>
+                /// <para>The day-over-day growth ratio of the total number of files.</para>
                 /// </summary>
                 [NameInMap("TotalFileCountDayGrowthRatio")]
                 [Validation(Required=false)]
@@ -2053,7 +2053,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 }
 
                 /// <summary>
-                /// <para>The daily increment of the total number of files.</para>
+                /// <para>The daily increase in the total number of files.</para>
                 /// </summary>
                 [NameInMap("TotalFileDayGrowthCount")]
                 [Validation(Required=false)]
@@ -2102,7 +2102,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 }
 
                 /// <summary>
-                /// <para>The daily increment of the amount of warm data. Warm data refers to data that is not accessed for more than 7 days but is accessed in previous 30 days.</para>
+                /// <para>The daily increase in the size of warm data. Warm data refers to data that has not been accessed within the last 7 days but has been accessed within the last 30 days.</para>
                 /// </summary>
                 [NameInMap("WarmDataDayGrowthSize")]
                 [Validation(Required=false)]
@@ -2151,7 +2151,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 }
 
                 /// <summary>
-                /// <para>The proportion of warm data. Warm data refers to data that is not accessed for more than 7 days but is accessed in previous 30 days.</para>
+                /// <para>The proportion of warm data size. Warm data refers to data that has not been accessed within the last 7 days but has been accessed within the last 30 days.</para>
                 /// </summary>
                 [NameInMap("WarmDataRatio")]
                 [Validation(Required=false)]
@@ -2200,7 +2200,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 }
 
                 /// <summary>
-                /// <para>The amount of warm data. Warm data refers to data that is not accessed for more than 7 days but is accessed in previous 30 days.</para>
+                /// <para>The size of warm data. Warm data refers to data that has not been accessed within the last 7 days but has been accessed within the last 30 days.</para>
                 /// </summary>
                 [NameInMap("WarmDataSize")]
                 [Validation(Required=false)]
@@ -2249,7 +2249,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 }
 
                 /// <summary>
-                /// <para>The day-to-day growth rate of the amount of warm data. Warm data refers to data that is not accessed for more than 7 days but is accessed in previous 30 days.</para>
+                /// <para>The day-over-day growth ratio of the size of warm data. Warm data refers to data that has not been accessed within the last 7 days but has been accessed within the last 30 days.</para>
                 /// </summary>
                 [NameInMap("WarmDataSizeDayGrowthRatio")]
                 [Validation(Required=false)]

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
 {
     public class GetDoctorReportComponentSummaryRequest : TeaModel {
         /// <summary>
-        /// <para>Cluster ID.</para>
+        /// <para>The cluster ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,20 +21,14 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string ClusterId { get; set; }
 
         /// <summary>
-        /// <para>Select component filter type. Values:</para>
+        /// <para>The component filter type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>compute</para>
-        /// </description></item>
-        /// <item><description><para>hive</para>
-        /// </description></item>
-        /// <item><description><para>hdfs</para>
-        /// </description></item>
-        /// <item><description><para>yarn</para>
-        /// </description></item>
-        /// <item><description><para>oss</para>
-        /// </description></item>
-        /// <item><description><para>hbase</para>
-        /// </description></item>
+        /// <item><description>compute </description></item>
+        /// <item><description>hive</description></item>
+        /// <item><description>hdfs</description></item>
+        /// <item><description>yarn</description></item>
+        /// <item><description>oss</description></item>
+        /// <item><description>hbase</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -46,7 +40,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string ComponentType { get; set; }
 
         /// <summary>
-        /// <para>Report date.</para>
+        /// <para>The date in the YYYY-MM-DD format.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -57,7 +51,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string DateTime { get; set; }
 
         /// <summary>
-        /// <para>Region ID.</para>
+        /// <para>The region ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

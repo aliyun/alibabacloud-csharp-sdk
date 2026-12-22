@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
 {
     public class ListDoctorComputeSummaryResponseBody : TeaModel {
         /// <summary>
-        /// <para>The details of resource usage.</para>
+        /// <para>The details of the resources.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public List<ListDoctorComputeSummaryResponseBodyData> Data { get; set; }
         public class ListDoctorComputeSummaryResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The resource analysis results.</para>
+            /// <para>The resource analysis.</para>
             /// </summary>
             [NameInMap("Analysis")]
             [Validation(Required=false)]
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 public long? NeedAttentionJobCount { get; set; }
 
                 /// <summary>
-                /// <para>The score for jobs.</para>
+                /// <para>The resource job score.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>56</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 public int? Score { get; set; }
 
                 /// <summary>
-                /// <para>The day-to-day growth rate of the score for jobs.</para>
+                /// <para>The day-over-day growth ratio of the resource job score.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0.03</para>
@@ -86,7 +86,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
             }
 
             /// <summary>
-            /// <para>The name of the resource whose details are obtained based on the value of ComponentTypes. For example, if the value of ComponentTypes is Queue, the value of this parameter is a queue, such as DW.</para>
+            /// <para>The resource details obtained based on ComponentTypes. For example, if ComponentTypes is set to Queue, this parameter corresponds to the name of a specific queue, such as the DW queue.</para>
             /// 
             /// <b>Example:</b>
             /// <para>DW</para>
@@ -96,21 +96,21 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
             public string ComponentName { get; set; }
 
             /// <summary>
-            /// <para>The metric information.</para>
+            /// <para>The metric data.</para>
             /// </summary>
             [NameInMap("Metrics")]
             [Validation(Required=false)]
             public ListDoctorComputeSummaryResponseBodyDataMetrics Metrics { get; set; }
             public class ListDoctorComputeSummaryResponseBodyDataMetrics : TeaModel {
                 /// <summary>
-                /// <para>The total memory consumption over time in seconds.</para>
+                /// <para>The total memory usage of the resource.</para>
                 /// </summary>
                 [NameInMap("MemSeconds")]
                 [Validation(Required=false)]
                 public ListDoctorComputeSummaryResponseBodyDataMetricsMemSeconds MemSeconds { get; set; }
                 public class ListDoctorComputeSummaryResponseBodyDataMetricsMemSeconds : TeaModel {
                     /// <summary>
-                    /// <para>The description of the metric.</para>
+                    /// <para>The metric description.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>Total memory usage over time in seconds</para>
@@ -120,7 +120,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                     public string Description { get; set; }
 
                     /// <summary>
-                    /// <para>The name of the metric.</para>
+                    /// <para>The metric name.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>memSeconds</para>
@@ -130,7 +130,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                     public string Name { get; set; }
 
                     /// <summary>
-                    /// <para>The unit of the metric.</para>
+                    /// <para>The metric unit.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>MB * Sec</para>
@@ -140,7 +140,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                     public string Unit { get; set; }
 
                     /// <summary>
-                    /// <para>The value of the metric.</para>
+                    /// <para>The metric value.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>12312312</para>
@@ -152,14 +152,14 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 }
 
                 /// <summary>
-                /// <para>The day-to-day growth rate of the total memory consumption over time in seconds.</para>
+                /// <para>The day-over-day growth ratio of the total memory usage of the resource.</para>
                 /// </summary>
                 [NameInMap("MemSecondsDayGrowthRatio")]
                 [Validation(Required=false)]
                 public ListDoctorComputeSummaryResponseBodyDataMetricsMemSecondsDayGrowthRatio MemSecondsDayGrowthRatio { get; set; }
                 public class ListDoctorComputeSummaryResponseBodyDataMetricsMemSecondsDayGrowthRatio : TeaModel {
                     /// <summary>
-                    /// <para>The description of the metric.</para>
+                    /// <para>The metric description.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>Growth ratio of memory usage in seconds per day</para>
@@ -169,7 +169,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                     public string Description { get; set; }
 
                     /// <summary>
-                    /// <para>The name of the metric.</para>
+                    /// <para>The metric name.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>memSecondsDayGrowthRatio</para>
@@ -179,7 +179,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                     public string Name { get; set; }
 
                     /// <summary>
-                    /// <para>The unit of the metric.</para>
+                    /// <para>The metric unit.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>“”</para>
@@ -189,7 +189,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                     public string Unit { get; set; }
 
                     /// <summary>
-                    /// <para>The value of the metric.</para>
+                    /// <para>The metric value.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>0.36</para>
@@ -201,14 +201,14 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 }
 
                 /// <summary>
-                /// <para>The average memory usage.</para>
+                /// <para>The average memory utilization of the resource.</para>
                 /// </summary>
                 [NameInMap("MemUtilization")]
                 [Validation(Required=false)]
                 public ListDoctorComputeSummaryResponseBodyDataMetricsMemUtilization MemUtilization { get; set; }
                 public class ListDoctorComputeSummaryResponseBodyDataMetricsMemUtilization : TeaModel {
                     /// <summary>
-                    /// <para>The description of the metric.</para>
+                    /// <para>The metric description.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>Ratio of used memory to total available memory</para>
@@ -218,7 +218,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                     public string Description { get; set; }
 
                     /// <summary>
-                    /// <para>The name of the metric.</para>
+                    /// <para>The metric name.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>memUtilization</para>
@@ -228,7 +228,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                     public string Name { get; set; }
 
                     /// <summary>
-                    /// <para>The unit of the metric.</para>
+                    /// <para>The metric unit.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>“”</para>
@@ -238,7 +238,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                     public string Unit { get; set; }
 
                     /// <summary>
-                    /// <para>The value of the metric.</para>
+                    /// <para>The metric value.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>0.82</para>
@@ -250,14 +250,14 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 }
 
                 /// <summary>
-                /// <para>The total amount of data read from the file system.</para>
+                /// <para>The total amount of data read from the file system by the resource.</para>
                 /// </summary>
                 [NameInMap("ReadSize")]
                 [Validation(Required=false)]
                 public ListDoctorComputeSummaryResponseBodyDataMetricsReadSize ReadSize { get; set; }
                 public class ListDoctorComputeSummaryResponseBodyDataMetricsReadSize : TeaModel {
                     /// <summary>
-                    /// <para>The description of the metric.</para>
+                    /// <para>The metric description.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>Total cumulative size of data read in megabytes (MB)</para>
@@ -267,7 +267,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                     public string Description { get; set; }
 
                     /// <summary>
-                    /// <para>The name of the metric.</para>
+                    /// <para>The metric name.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>readSize</para>
@@ -277,7 +277,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                     public string Name { get; set; }
 
                     /// <summary>
-                    /// <para>The unit of the metric.</para>
+                    /// <para>The metric unit.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>MB</para>
@@ -287,7 +287,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                     public string Unit { get; set; }
 
                     /// <summary>
-                    /// <para>The value of the metric.</para>
+                    /// <para>The metric value.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>504888659968</para>
@@ -299,14 +299,14 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 }
 
                 /// <summary>
-                /// <para>The total CPU consumption over time in seconds.</para>
+                /// <para>The total CPU usage of the resource.</para>
                 /// </summary>
                 [NameInMap("VcoreSeconds")]
                 [Validation(Required=false)]
                 public ListDoctorComputeSummaryResponseBodyDataMetricsVcoreSeconds VcoreSeconds { get; set; }
                 public class ListDoctorComputeSummaryResponseBodyDataMetricsVcoreSeconds : TeaModel {
                     /// <summary>
-                    /// <para>The description of the metric.</para>
+                    /// <para>The metric description.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>Total vcore usage over time in seconds</para>
@@ -316,7 +316,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                     public string Description { get; set; }
 
                     /// <summary>
-                    /// <para>The name of the metric.</para>
+                    /// <para>The metric name.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>vcoreSeconds</para>
@@ -326,7 +326,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                     public string Name { get; set; }
 
                     /// <summary>
-                    /// <para>The unit of the metric.</para>
+                    /// <para>The metric unit.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>VCores * Sec</para>
@@ -336,7 +336,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                     public string Unit { get; set; }
 
                     /// <summary>
-                    /// <para>The value of the metric.</para>
+                    /// <para>The metric value.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1231412</para>
@@ -348,14 +348,14 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 }
 
                 /// <summary>
-                /// <para>The day-to-day growth rate of the total CPU consumption over time in seconds.</para>
+                /// <para>The day-over-day growth ratio of the total CPU usage of the resource.</para>
                 /// </summary>
                 [NameInMap("VcoreSecondsDayGrowthRatio")]
                 [Validation(Required=false)]
                 public ListDoctorComputeSummaryResponseBodyDataMetricsVcoreSecondsDayGrowthRatio VcoreSecondsDayGrowthRatio { get; set; }
                 public class ListDoctorComputeSummaryResponseBodyDataMetricsVcoreSecondsDayGrowthRatio : TeaModel {
                     /// <summary>
-                    /// <para>The description of the metric.</para>
+                    /// <para>The metric description.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>Growth ratio of virtual core usage in seconds per day</para>
@@ -365,7 +365,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                     public string Description { get; set; }
 
                     /// <summary>
-                    /// <para>The name of the metric.</para>
+                    /// <para>The metric name.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>vcoreSecondsDayGrowthRatio</para>
@@ -375,7 +375,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                     public string Name { get; set; }
 
                     /// <summary>
-                    /// <para>The unit of the metric.</para>
+                    /// <para>The metric unit.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>“”</para>
@@ -385,7 +385,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                     public string Unit { get; set; }
 
                     /// <summary>
-                    /// <para>The value of the metric.</para>
+                    /// <para>The metric value.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>0.22</para>
@@ -397,14 +397,14 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 }
 
                 /// <summary>
-                /// <para>The average CPU utilization. The meaning is the same as the %CPU parameter in the output of the top command in Linux.</para>
+                /// <para>The average CPU utilization of the resource. This is equivalent to %CPU in Linux Top.</para>
                 /// </summary>
                 [NameInMap("VcoreUtilization")]
                 [Validation(Required=false)]
                 public ListDoctorComputeSummaryResponseBodyDataMetricsVcoreUtilization VcoreUtilization { get; set; }
                 public class ListDoctorComputeSummaryResponseBodyDataMetricsVcoreUtilization : TeaModel {
                     /// <summary>
-                    /// <para>The description of the metric.</para>
+                    /// <para>The metric description.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>Ratio of used vcore to total available cores</para>
@@ -414,7 +414,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                     public string Description { get; set; }
 
                     /// <summary>
-                    /// <para>The name of the metric.</para>
+                    /// <para>The metric name.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>vcoreUtilization</para>
@@ -424,7 +424,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                     public string Name { get; set; }
 
                     /// <summary>
-                    /// <para>The unit of the metric.</para>
+                    /// <para>The metric unit.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>“”</para>
@@ -434,7 +434,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                     public string Unit { get; set; }
 
                     /// <summary>
-                    /// <para>The value of the metric.</para>
+                    /// <para>The metric value.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>32.1</para>
@@ -446,14 +446,14 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 }
 
                 /// <summary>
-                /// <para>The total amount of data written to the file system.</para>
+                /// <para>The total amount of data written to the file system by the resource.</para>
                 /// </summary>
                 [NameInMap("WriteSize")]
                 [Validation(Required=false)]
                 public ListDoctorComputeSummaryResponseBodyDataMetricsWriteSize WriteSize { get; set; }
                 public class ListDoctorComputeSummaryResponseBodyDataMetricsWriteSize : TeaModel {
                     /// <summary>
-                    /// <para>The description of the metric.</para>
+                    /// <para>The metric description.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>Total cumulative size of data written in megabytes (MB)</para>
@@ -463,7 +463,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                     public string Description { get; set; }
 
                     /// <summary>
-                    /// <para>The name of the metric.</para>
+                    /// <para>The metric name.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>writeSize</para>
@@ -473,7 +473,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                     public string Name { get; set; }
 
                     /// <summary>
-                    /// <para>The unit of the metric.</para>
+                    /// <para>The metric unit.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>MB</para>
@@ -483,7 +483,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                     public string Unit { get; set; }
 
                     /// <summary>
-                    /// <para>The value of the metric.</para>
+                    /// <para>The metric value.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>6294093393920</para>
@@ -499,7 +499,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         }
 
         /// <summary>
-        /// <para>The maximum number of entries that are returned.</para>
+        /// <para>The maximum number of records returned in the current request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -509,7 +509,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>A pagination token.</para>
+        /// <para>The token that indicates the position of the returned data.</para>
         /// 
         /// <b>Example:</b>
         /// <para>DD6B1B2A-5837-5237-ABE4-FF0C89568980</para>
@@ -529,7 +529,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of entries returned.</para>
+        /// <para>The total number of records that meet the conditions of the current request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>

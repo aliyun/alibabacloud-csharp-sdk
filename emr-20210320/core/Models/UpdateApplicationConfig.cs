@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
 {
     public class UpdateApplicationConfig : TeaModel {
         /// <summary>
-        /// <para>A description of the modification.</para>
+        /// <para>The update description.</para>
         /// 
         /// <b>Example:</b>
         /// <para>dfs.namenode.checkpoint.period</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string ConfigDescription { get; set; }
 
         /// <summary>
-        /// <para>The name of the application configuration file.</para>
+        /// <para>The application configuration file name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>hdfs-site.xml</para>

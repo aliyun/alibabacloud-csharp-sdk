@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
 {
     public class TimeRange : TeaModel {
         /// <summary>
-        /// <para>结束时间。</para>
+        /// <para>The end time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1676441972000</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string EndTime { get; set; }
 
         /// <summary>
-        /// <para>起始时间。</para>
+        /// <para>The start time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1676441971000</para>

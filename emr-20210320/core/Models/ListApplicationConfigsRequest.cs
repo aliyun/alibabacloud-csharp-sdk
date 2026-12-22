@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string ConfigItemValue { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page.</para>
+        /// <para>The page size.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>
@@ -71,7 +71,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The page number of the next page returned.</para>
+        /// <para>The pagination token.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -91,7 +91,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string NodeGroupId { get; set; }
 
         /// <summary>
-        /// <para>The node ID.</para>
+        /// <para>The ID of the node.</para>
         /// 
         /// <b>Example:</b>
         /// <para>i-bp10h9rezawz1i4o****</para>

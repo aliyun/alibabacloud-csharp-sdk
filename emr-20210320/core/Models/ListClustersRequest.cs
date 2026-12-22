@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
 {
     public class ListClustersRequest : TeaModel {
         /// <summary>
-        /// <para>A list of cluster IDs. The number of array elements N can range from 1 to 100.</para>
+        /// <para>The list of cluster IDs. The array element count N ranges from 1 to 100.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>rg-acfmzabjyop****</para>
+        /// <para>[&quot;c-b933c5aac8fe****&quot;]</para>
         /// </summary>
         [NameInMap("ClusterIds")]
         [Validation(Required=false)]
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string ClusterName { get; set; }
 
         /// <summary>
-        /// <para>An array of cluster states. The number of array elements N can range from 1 to 100.</para>
+        /// <para>The array of cluster states. The array element count N ranges from 1 to 100.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[&quot;HADOOP&quot;]</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public List<string> ClusterStates { get; set; }
 
         /// <summary>
-        /// <para>A list of cluster types. The number of array elements N can range from 1 to 100.</para>
+        /// <para>The list of cluster types. The array element count N ranges from 1 to 100.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[&quot;c-b933c5aac8fe****&quot;]</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public List<string> ClusterTypes { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries to return on each page. Valid values: 1 to 100.</para>
+        /// <para>The maximum number of records to return in a single request. Valid values: 1 to 100.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The token that specifies the position from which to start the query. If you leave this parameter empty, the query starts from the beginning.</para>
+        /// <para>The position from which the read operation starts. If this parameter is left empty, the read operation starts from the beginning.</para>
         /// 
         /// <b>Example:</b>
         /// <para>eyJlY21OZXh0VG9rZW4iOiIxIiwidGFpaGFvTmV4dFRva2VuIjoiNTYiLCJ0YWloYW9OZXh0VG9rZW5JbnQiOjU2LCJlY21OZXh0VG9rZW5JbnQiOjF9</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The billing methods. The number of array elements N can be 1 or 2.</para>
+        /// <para>The billing methods. Valid values of N: 1 to 2.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[&quot;ECS&quot;]</para>
@@ -101,7 +101,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string ResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>A list of tags. The number of array elements N can range from 1 to 20.</para>
+        /// <para>The list of labels. The array element count N ranges from 1 to 20.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[&quot;PayAsYouGo&quot;]</para>

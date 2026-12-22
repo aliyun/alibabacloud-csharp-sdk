@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
 {
     public class ListDoctorJobsRequest : TeaModel {
         /// <summary>
-        /// <para>The IDs of the jobs that are submitted to YARN.</para>
+        /// <para>The IDs of the tasks submitted to YARN. This parameter is used to filter the task list.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>null</para>
+        /// <para>[&quot;application_1643475036865_******&quot;]</para>
         /// </summary>
         [NameInMap("AppIds")]
         [Validation(Required=false)]
@@ -31,14 +31,14 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string ClusterId { get; set; }
 
         /// <summary>
-        /// <para>The range of end time. You can filter jobs whose end time falls within the specified time range.</para>
+        /// <para>The end time range. This parameter is used to filter tasks whose end time falls within the specified range.</para>
         /// </summary>
         [NameInMap("EndRange")]
         [Validation(Required=false)]
         public ListDoctorJobsRequestEndRange EndRange { get; set; }
         public class ListDoctorJobsRequestEndRange : TeaModel {
             /// <summary>
-            /// <para>The end of the time range during which jobs ended. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC. Unit: milliseconds.</para>
+            /// <para>The end of the task end time range. The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1666865137099</para>
@@ -48,7 +48,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
             public long? EndTime { get; set; }
 
             /// <summary>
-            /// <para>The beginning of the time range during which jobs ended. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC. Unit: milliseconds.</para>
+            /// <para>The start of the task end time range. The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1679135111960</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         }
 
         /// <summary>
-        /// <para>The maximum number of entries to return on each page.</para>
+        /// <para>The maximum number of entries to return per page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination token that is used in the request to retrieve a new page of results.</para>
+        /// <para>The pagination token that specifies the position to start the query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>DD6B1B2A-5837-5237-ABE4-FF0C89568980</para>
@@ -80,10 +80,10 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The field that you use to sort the query results. Valid values:</para>
+        /// <para>The field by which to sort the results. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>vcoreSeconds: the aggregated number of vCPUs that are allocated to the job multiplied by the number of seconds the job has been running</description></item>
-        /// <item><description>memSeconds: the aggregated amount of memory that is allocated to the job multiplied by the number of seconds the job has been running</description></item>
+        /// <item><description>vcoreSeconds: the CPU usage of the task.</description></item>
+        /// <item><description>memSeconds: the memory usage of the task.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -94,10 +94,10 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string OrderBy { get; set; }
 
         /// <summary>
-        /// <para>The order in which you want to sort the query results. Valid values:</para>
+        /// <para>The sort order. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>ASC: the ascending order</description></item>
-        /// <item><description>DESC: the descending order</description></item>
+        /// <item><description>ASC: ascending order.</description></item>
+        /// <item><description>DESC: descending order.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -108,10 +108,10 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string OrderType { get; set; }
 
         /// <summary>
-        /// <para>The YARN queues to which the jobs are submitted.</para>
+        /// <para>The list of YARN queues to which the tasks were submitted. This parameter is used to filter the task list.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>null</para>
+        /// <para>[&quot;DW&quot;]</para>
         /// </summary>
         [NameInMap("Queues")]
         [Validation(Required=false)]
@@ -129,14 +129,14 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The range of start time. You can filter jobs whose start time falls within the specified time range.</para>
+        /// <para>The start time range. This parameter is used to filter tasks whose start time falls within the specified range.</para>
         /// </summary>
         [NameInMap("StartRange")]
         [Validation(Required=false)]
         public ListDoctorJobsRequestStartRange StartRange { get; set; }
         public class ListDoctorJobsRequestStartRange : TeaModel {
             /// <summary>
-            /// <para>The end of the time range during which jobs were submitted. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC. Unit: milliseconds.</para>
+            /// <para>The end of the task submission time range. The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1683340662020</para>
@@ -146,7 +146,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
             public long? EndTime { get; set; }
 
             /// <summary>
-            /// <para>The beginning of the time range during which jobs were submitted. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC. Unit: milliseconds.</para>
+            /// <para>The start of the task submission time range. The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1683340662016</para>
@@ -158,20 +158,20 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         }
 
         /// <summary>
-        /// <para>The YARN engines to which the jobs are submitted.</para>
+        /// <para>The list of compute engines used for the tasks submitted to YARN. This parameter is used to filter the task list.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>null</para>
+        /// <para>[&quot;SPARK&quot;]</para>
         /// </summary>
         [NameInMap("Types")]
         [Validation(Required=false)]
         public List<string> Types { get; set; }
 
         /// <summary>
-        /// <para>The users who submit the jobs.</para>
+        /// <para>The list of users who submitted the tasks. This parameter is used to filter the task list.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>null</para>
+        /// <para>[&quot;DW&quot;]</para>
         /// </summary>
         [NameInMap("Users")]
         [Validation(Required=false)]

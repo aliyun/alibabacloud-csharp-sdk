@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
 {
     public class ApiTemplate : TeaModel {
         /// <summary>
-        /// <para>The name of the API operation.</para>
+        /// <para>The API operation name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>CreateCluster</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string ApiName { get; set; }
 
         /// <summary>
-        /// <para>The parameters in the API operation template.</para>
+        /// <para>The template API operation parameters.</para>
         /// 
         /// <b>Example:</b>
         /// <para>content</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string ResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>The status of the template.</para>
+        /// <para>The template status.</para>
         /// 
         /// <b>Example:</b>
         /// <para>READY</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string TemplateId { get; set; }
 
         /// <summary>
-        /// <para>The name of the template.</para>
+        /// <para>The template name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>datalakeTest1</para>

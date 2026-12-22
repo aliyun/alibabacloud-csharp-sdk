@@ -21,14 +21,14 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string ClusterId { get; set; }
 
         /// <summary>
-        /// <para>The range of end time. You can filter jobs whose end time falls within the specified time range.</para>
+        /// <para>The end time range. This parameter is used to filter tasks whose end time falls within a specified time range.</para>
         /// </summary>
         [NameInMap("EndRange")]
         [Validation(Required=false)]
         public ListDoctorJobsStatsRequestEndRange EndRange { get; set; }
         public class ListDoctorJobsStatsRequestEndRange : TeaModel {
             /// <summary>
-            /// <para>The end of the time range during which jobs ended. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</para>
+            /// <para>The end of the task end time range. The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1680019200000</para>
@@ -38,7 +38,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
             public long? EndTime { get; set; }
 
             /// <summary>
-            /// <para>The beginning of the time range during which jobs ended. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</para>
+            /// <para>The start of the task end time range. The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1675180800000</para>
@@ -50,18 +50,18 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         }
 
         /// <summary>
-        /// <para>The fields that are used for grouping data.</para>
-        /// <para>Currently, only the first value is used for grouping data. Combinations of multiple values will be supported in the future.</para>
+        /// <para>The list of grouping fields.</para>
+        /// <para>Currently, only the first value is used. Multiple cross-grouping fields will be supported in the future.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>null</para>
+        /// <para>[&quot;type&quot;]</para>
         /// </summary>
         [NameInMap("GroupBy")]
         [Validation(Required=false)]
         public List<string> GroupBy { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries to return on each page.</para>
+        /// <para>The maximum number of records to return in a single request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -71,7 +71,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination token that is used in the request to retrieve a new page of results.</para>
+        /// <para>The pagination token that specifies the position from which to start reading.</para>
         /// 
         /// <b>Example:</b>
         /// <para>DD6B1B2A-5837-5237-ABE4-FF0C89568980</para>
@@ -81,10 +81,10 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The field that you use to sort the query results. Valid values:</para>
+        /// <para>The sort field. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>vcoreSeconds: the aggregated number of vCPUs that are allocated to the job multiplied by the number of seconds the job has been running</description></item>
-        /// <item><description>memSeconds: the aggregated amount of memory that is allocated to the job multiplied by the number of seconds the job has been running</description></item>
+        /// <item><description>vcoreSeconds: The CPU usage of the task.</description></item>
+        /// <item><description>memSeconds: The memory usage of the task.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -95,10 +95,10 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string OrderBy { get; set; }
 
         /// <summary>
-        /// <para>The order in which you want to sort the query results. Valid values:</para>
+        /// <para>The sort order. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>ASC: in ascending order</description></item>
-        /// <item><description>DESC: in descending order</description></item>
+        /// <item><description>ASC: Ascending order.</description></item>
+        /// <item><description>DESC: Descending order.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -120,14 +120,14 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The range of start time. You can filter jobs whose start time falls within the specified time range.</para>
+        /// <para>The start time range. This parameter is used to filter tasks whose start time falls within a specified time range.</para>
         /// </summary>
         [NameInMap("StartRange")]
         [Validation(Required=false)]
         public ListDoctorJobsStatsRequestStartRange StartRange { get; set; }
         public class ListDoctorJobsStatsRequestStartRange : TeaModel {
             /// <summary>
-            /// <para>The end of the time range during which jobs were submitted. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC. Unit: milliseconds.</para>
+            /// <para>The end of the task submission time range. The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1666406820000</para>
@@ -137,7 +137,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
             public long? EndTime { get; set; }
 
             /// <summary>
-            /// <para>The beginning of the time range during which jobs were submitted. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC. Unit: milliseconds.</para>
+            /// <para>The start of the task submission time range. The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1679036826987</para>

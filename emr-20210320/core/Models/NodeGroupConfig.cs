@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
 {
     public class NodeGroupConfig : TeaModel {
         /// <summary>
-        /// <para>The IDs of the additional security groups. In addition to the security group of the cluster, you can specify additional security groups for the node group. You can specify up to two security group IDs.</para>
+        /// <para>The additional security groups. These security groups are configured specifically for the node group in addition to the security groups configured for the cluster. Valid values of N: 0 to 2.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[&quot;sg-hp3abbae8lb6lmb1****&quot;]</para>
@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public List<string> AdditionalSecurityGroupIds { get; set; }
 
         /// <summary>
-        /// <para>The auto scaling policy.</para>
+        /// <para>The elastic scaling rules.</para>
         /// </summary>
         [NameInMap("AutoScalingPolicy")]
         [Validation(Required=false)]
         public AutoScalingPolicy AutoScalingPolicy { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to automatically create pay-as-you-go instances to meet the required capacity when the number of preemptible instances is insufficient. This parameter is effective only when <c>nodeResizeStrategy</c> is set to <c>COST_OPTIMIZED</c>.</para>
+        /// <para>Specifies whether to allow automatic creation of pay-as-you-go instances to meet the demand when nodeResizeStrategy is set to COST_OPTIMIZED and sufficient spot instances cannot be created due to price, inventory, or other reasons.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -37,21 +37,21 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public bool? CompensateWithOnDemand { get; set; }
 
         /// <summary>
-        /// <para>A list of custom component tags.</para>
+        /// <para>The custom components.</para>
         /// </summary>
         [NameInMap("ComponentTags")]
         [Validation(Required=false)]
         public List<string> ComponentTags { get; set; }
 
         /// <summary>
-        /// <para>The cost optimization settings.</para>
+        /// <para>The cost optimization mode configuration.</para>
         /// </summary>
         [NameInMap("CostOptimizedConfig")]
         [Validation(Required=false)]
         public CostOptimizedConfig CostOptimizedConfig { get; set; }
 
         /// <summary>
-        /// <para>The data disks. Currently, the array can contain only one data disk.</para>
+        /// <para>The data cloud disks. Currently, only one disk type is supported for data cloud disks. Valid values of N: 1.</para>
         /// </summary>
         [NameInMap("DataDisks")]
         [Validation(Required=false)]
@@ -60,14 +60,11 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         /// <summary>
         /// <para>The deployment set strategy. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><c>NONE</c>: No deployment sets are used.</para>
-        /// </description></item>
-        /// <item><description><para><c>CLUSTER</c>: The cluster-level deployment set is used.</para>
-        /// </description></item>
-        /// <item><description><para><c>NODE_GROUP</c>: The node group-level deployment set is used.</para>
-        /// </description></item>
+        /// <item><description>NONE: does not use a deployment set.</description></item>
+        /// <item><description>CLUSTER: uses a cluster-level deployment set.</description></item>
+        /// <item><description>NODE_GROUP: uses a node group-level deployment set.</description></item>
         /// </list>
-        /// <para>Default value: <c>NONE</c>.</para>
+        /// <para>Default value: NONE.</para>
         /// 
         /// <b>Example:</b>
         /// <para>NONE</para>
@@ -77,14 +74,12 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string DeploymentSetStrategy { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable graceful shutdown for the components in the node group. Valid values:</para>
+        /// <para>Specifies whether to enable graceful shutdown for the components deployed on the node group. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><c>true</c>: Enables graceful shutdown.</para>
-        /// </description></item>
-        /// <item><description><para><c>false</c>: Disables graceful shutdown.</para>
-        /// </description></item>
+        /// <item><description>true: enables graceful shutdown.</description></item>
+        /// <item><description>false: disables graceful shutdown.</description></item>
         /// </list>
-        /// <para>Default value: <c>false</c>.</para>
+        /// <para>Default value: false.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -94,7 +89,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public bool? GracefulShutdown { get; set; }
 
         /// <summary>
-        /// <para>The instance types. You can specify 1 to 100 instance types.</para>
+        /// <para>The node instance types. Valid values of N: 1 to 100.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[&quot;ecs.g6.xlarge&quot;]</para>
@@ -104,7 +99,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public List<string> InstanceTypes { get; set; }
 
         /// <summary>
-        /// <para>The number of nodes in the node group. Valid values: 1 to 1,000.</para>
+        /// <para>The number of nodes. Valid values: 1 to 1000.</para>
         /// 
         /// <b>Example:</b>
         /// <para>3</para>
@@ -114,7 +109,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public int? NodeCount { get; set; }
 
         /// <summary>
-        /// <para>The name of the node group. The name can be up to 128 characters in length and must be unique within the cluster.</para>
+        /// <para>The node group name. The name can be up to 128 characters in length and must be unique within the cluster.</para>
         /// 
         /// <b>Example:</b>
         /// <para>core-1</para>
@@ -124,14 +119,11 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string NodeGroupName { get; set; }
 
         /// <summary>
-        /// <para>The type of the node group. Valid values:</para>
+        /// <para>The node group type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><c>MASTER</c>: a master node group.</para>
-        /// </description></item>
-        /// <item><description><para><c>CORE</c>: a core node group.</para>
-        /// </description></item>
-        /// <item><description><para><c>TASK</c>: a task node group.</para>
-        /// </description></item>
+        /// <item><description>MASTER: management node group.</description></item>
+        /// <item><description>CORE: storage node group.</description></item>
+        /// <item><description>TASK: compute node group.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -145,12 +137,10 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         /// <summary>
         /// <para>The node scale-out strategy. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><c>COST_OPTIMIZED</c>: The cost-optimized strategy.</para>
-        /// </description></item>
-        /// <item><description><para><c>PRIORITY</c>: The priority-based strategy.</para>
-        /// </description></item>
+        /// <item><description>COST_OPTIMIZED: cost optimization strategy.</description></item>
+        /// <item><description>PRIORITY: priority strategy.</description></item>
         /// </list>
-        /// <para>Default value: <c>PRIORITY</c>.</para>
+        /// <para>Default value: PRIORITY.</para>
         /// 
         /// <b>Example:</b>
         /// <para>PRIORITY</para>
@@ -160,14 +150,12 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string NodeResizeStrategy { get; set; }
 
         /// <summary>
-        /// <para>The billing method of the node group. If you do not specify this parameter, the billing method of the cluster is used. Valid values:</para>
+        /// <para>The billing method of the node group. If you do not specify this parameter, the default value is the same as the billing method of the cluster. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><c>PayAsYouGo</c>: pay-as-you-go.</para>
-        /// </description></item>
-        /// <item><description><para><c>Subscription</c>: subscription.</para>
-        /// </description></item>
+        /// <item><description>PayAsYouGo: pay-as-you-go.</description></item>
+        /// <item><description>Subscription: subscription.</description></item>
         /// </list>
-        /// <para>Default value: <c>PayAsYouGo</c>.</para>
+        /// <para>Default value: PayAsYouGo.</para>
         /// 
         /// <b>Example:</b>
         /// <para>PayAsYouGo</para>
@@ -177,28 +165,26 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string PaymentType { get; set; }
 
         /// <summary>
-        /// <para>The private pool options. This parameter is effective only when you create pay-as-you-go instances.</para>
+        /// <para>The resource pool strategy used when creating instances. This parameter takes effect only when creating pay-as-you-go instances.</para>
         /// </summary>
         [NameInMap("PrivatePoolOptions")]
         [Validation(Required=false)]
         public PrivatePoolOptions PrivatePoolOptions { get; set; }
 
         /// <summary>
-        /// <para>The bid prices for the preemptible instances. This parameter is effective only when <c>SpotStrategy</c> is set to <c>SpotWithPriceLimit</c>. You can specify up to 100 bid prices.</para>
+        /// <para>The bid prices for spot instances. This parameter takes effect only when SpotStrategy is set to SpotWithPriceLimit. Valid values of N: 0 to 100.</para>
         /// </summary>
         [NameInMap("SpotBidPrices")]
         [Validation(Required=false)]
         public List<SpotBidPrice> SpotBidPrices { get; set; }
 
         /// <summary>
-        /// <para>If enabled, the auto scaling group attempts to create a new instance to replace a spot instance that is about to be reclaimed. This process is triggered when the auto scaling group receives a system message about the impending reclamation. Valid values:</para>
+        /// <para>Specifies whether to enable spot instance replenishment. After this feature is enabled, when a system message indicating that a spot instance will be reclaimed is received, the scaling group attempts to create a new instance to replace the spot instance to be reclaimed. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><c>true</c>: The auto scaling group attempts to replace a spot instance that is about to be reclaimed.</para>
-        /// </description></item>
-        /// <item><description><para><c>false</c>: The auto scaling group does not attempt to replace a spot instance that is about to be reclaimed.</para>
-        /// </description></item>
+        /// <item><description>true: enables spot instance replenishment.</description></item>
+        /// <item><description>false: disables spot instance replenishment.</description></item>
         /// </list>
-        /// <para>Default value: <c>false</c>.</para>
+        /// <para>Default value: false.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -208,16 +194,13 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public bool? SpotInstanceRemedy { get; set; }
 
         /// <summary>
-        /// <para>The preemption strategy for preemptible instances. Valid values:</para>
+        /// <para>The spot instance strategy. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><c>NoSpot</c>: pay-as-you-go instances.</para>
-        /// </description></item>
-        /// <item><description><para><c>SpotWithPriceLimit</c>: preemptible instances with a user-defined maximum hourly price.</para>
-        /// </description></item>
-        /// <item><description><para><c>SpotAsPriceGo</c>: preemptible instances that are automatically bid at the pay-as-you-go price.</para>
-        /// </description></item>
+        /// <item><description>NoSpot: regular pay-as-you-go instance.</description></item>
+        /// <item><description>SpotWithPriceLimit: spot instance with a maximum bid price.</description></item>
+        /// <item><description>SpotAsPriceGo: spot instance with an automatic bid price up to the pay-as-you-go price.</description></item>
         /// </list>
-        /// <para>Default value: <c>NoSpot</c>.</para>
+        /// <para>Default value: NoSpot.</para>
         /// 
         /// <b>Example:</b>
         /// <para>NoSpot</para>
@@ -227,21 +210,21 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string SpotStrategy { get; set; }
 
         /// <summary>
-        /// <para>The subscription settings of the node group. If you do not specify this parameter, the subscription settings of the cluster are used.</para>
+        /// <para>The subscription configuration of the node group. If you do not specify this parameter, the default value is the same as the subscription configuration of the cluster.</para>
         /// </summary>
         [NameInMap("SubscriptionConfig")]
         [Validation(Required=false)]
         public SubscriptionConfig SubscriptionConfig { get; set; }
 
         /// <summary>
-        /// <para>The system disk.</para>
+        /// <para>The system cloud disk.</para>
         /// </summary>
         [NameInMap("SystemDisk")]
         [Validation(Required=false)]
         public SystemDisk SystemDisk { get; set; }
 
         /// <summary>
-        /// <para>The vSwitch IDs. You can specify 1 to 20 vSwitch IDs.</para>
+        /// <para>The vSwitch IDs. Valid values of N: 1 to 20.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[&quot;vsw-hp35g7ya5ymw68mmg****&quot;]</para>
@@ -251,14 +234,12 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public List<string> VSwitchIds { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to assign a public IP address to the instances. Valid values:</para>
+        /// <para>Specifies whether to assign public IP addresses. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><c>true</c>: Assigns a public IP address.</para>
-        /// </description></item>
-        /// <item><description><para><c>false</c>: Does not assign a public IP address.</para>
-        /// </description></item>
+        /// <item><description>true: assigns public IP addresses.</description></item>
+        /// <item><description>false: does not assign public IP addresses.</description></item>
         /// </list>
-        /// <para>Default value: <c>false</c>.</para>
+        /// <para>Default value: false.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>

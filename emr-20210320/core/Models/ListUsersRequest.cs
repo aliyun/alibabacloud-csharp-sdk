@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string ClusterId { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries to return.</para>
+        /// <para>The maximum number of records to return per request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination token that is used in the request to retrieve a new page of results.</para>
+        /// <para>The token that indicates the starting position for reading.</para>
         /// 
         /// <b>Example:</b>
         /// <para>DD6B1B2A-5837-5237-ABE4-FF0C89568980</para>
@@ -62,7 +62,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string UserName { get; set; }
 
         /// <summary>
-        /// <para>The usernames. Number of elements in the array: 0 to 20.</para>
+        /// <para>The list of usernames. Valid values for N: 0 to 20.</para>
         /// </summary>
         [NameInMap("UserNames")]
         [Validation(Required=false)]

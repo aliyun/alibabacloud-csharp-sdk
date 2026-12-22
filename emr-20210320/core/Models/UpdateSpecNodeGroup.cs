@@ -9,12 +9,18 @@ using Tea;
 namespace AlibabaCloud.SDK.Emr20210320.Models
 {
     public class UpdateSpecNodeGroup : TeaModel {
+        /// <summary>
+        /// <para>The specification change type for node group instances. Valid values: UPGRADE (upgrade) and DOWNGRADE (downgrade).</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>UPGRADE</para>
+        /// </summary>
         [NameInMap("ModifyType")]
         [Validation(Required=false)]
         public string ModifyType { get; set; }
 
         /// <summary>
-        /// <para>新实例类型。</para>
+        /// <para>The new instance type.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -25,7 +31,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string NewInstanceType { get; set; }
 
         /// <summary>
-        /// <para>节点组ID。</para>
+        /// <para>The node group ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

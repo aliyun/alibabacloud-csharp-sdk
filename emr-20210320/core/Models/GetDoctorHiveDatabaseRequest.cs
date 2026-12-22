@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string ClusterId { get; set; }
 
         /// <summary>
-        /// <para>The database name.</para>
+        /// <para>The name of the database.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string DatabaseName { get; set; }
 
         /// <summary>
-        /// <para>The query date.</para>
+        /// <para>The date in the YYYY-MM-DD format.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

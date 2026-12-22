@@ -12,9 +12,6 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         /// <summary>
         /// <para>The list of application configurations.</para>
         /// <para>This parameter is required.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>CLUSTER</para>
         /// </summary>
         [NameInMap("ApplicationConfigs")]
         [Validation(Required=false)]
@@ -43,14 +40,11 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string ClusterId { get; set; }
 
         /// <summary>
-        /// <para>The operation on the configuration items. Valid values:</para>
+        /// <para>The configuration item action. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>ADD: Adds configuration items.</para>
-        /// </description></item>
-        /// <item><description><para>UPDATE: Updates configuration items.</para>
-        /// </description></item>
-        /// <item><description><para>DELETE: Deletes configuration items.</para>
-        /// </description></item>
+        /// <item><description>ADD: Add.</description></item>
+        /// <item><description>UPDATE: Update.</description></item>
+        /// <item><description>DELETE: Delete.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -61,12 +55,10 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string ConfigAction { get; set; }
 
         /// <summary>
-        /// <para>The scope of the configuration operation. Valid values:</para>
+        /// <para>The configuration scope. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>CLUSTER: The cluster level.</para>
-        /// </description></item>
-        /// <item><description><para>NODE_GROUP: The node group level.</para>
-        /// </description></item>
+        /// <item><description>CLUSTER: Cluster level.</description></item>
+        /// <item><description>NODE_GROUP: Node group level.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -107,8 +99,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string NodeId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to refresh the configurations.
-        /// The default value is true.</para>
+        /// <para>Specifies whether to refresh the configuration. Default value: true.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

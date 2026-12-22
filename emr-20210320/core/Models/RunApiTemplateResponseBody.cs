@@ -13,7 +13,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         /// <para>The content returned for the request.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{\&quot;clusterId\&quot;:\&quot;c-b7be171f1928****\&quot;,\&quot;operationId\&quot;:\&quot;op-61126efe629d****\&quot;}</para>
+        /// <para>{&quot;clusterId&quot;:&quot;c-b7be171f1928****&quot;,&quot;operationId&quot;:&quot;op-61126efe629d****&quot;}</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]

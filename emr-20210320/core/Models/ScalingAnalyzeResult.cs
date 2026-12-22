@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
 {
     public class ScalingAnalyzeResult : TeaModel {
         /// <summary>
-        /// <para>实际资源利用率。</para>
+        /// <para>The actual resource utilization.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0.12</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public float? ActualUsage { get; set; }
 
         /// <summary>
-        /// <para>理想资源用量。</para>
+        /// <para>The ideal resource usage.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0.12</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public float? IdealUsage { get; set; }
 
         /// <summary>
-        /// <para>固定资源释放核数（非master）core。</para>
+        /// <para>The number of released cores for fixed resources (non-master).</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public int? ReleaseCores { get; set; }
 
         /// <summary>
-        /// <para>固定资源保留核数（非master）core。</para>
+        /// <para>The number of reserved cores for fixed resources (non-master).</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

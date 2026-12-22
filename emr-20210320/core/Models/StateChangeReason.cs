@@ -10,14 +10,11 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
 {
     public class StateChangeReason : TeaModel {
         /// <summary>
-        /// <para>The status code. Possible values:</para>
+        /// <para>The status code. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>UserRequest: The state change was initiated by the user.</para>
-        /// </description></item>
-        /// <item><description><para>QuotaExceeded: A service or resource quota was exceeded.</para>
-        /// </description></item>
-        /// <item><description><para>InternalError: An internal error occurred.</para>
-        /// </description></item>
+        /// <item><description>UserRequest: user request</description></item>
+        /// <item><description>QuotaExceeded: quota exceeded</description></item>
+        /// <item><description>InternalError: internal error</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -28,7 +25,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>A message providing additional details about the status code.</para>
+        /// <para>The description.</para>
         /// 
         /// <b>Example:</b>
         /// <para>The instance type is required.</para>

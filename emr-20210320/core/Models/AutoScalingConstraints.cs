@@ -10,21 +10,21 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
 {
     public class AutoScalingConstraints : TeaModel {
         /// <summary>
-        /// <para>按负载伸缩指标单位描述。</para>
+        /// <para>The load-based scaling metric unit descriptions.</para>
         /// </summary>
         [NameInMap("AutoScalingMetricUnits")]
         [Validation(Required=false)]
         public List<MetricUnitValue> AutoScalingMetricUnits { get; set; }
 
         /// <summary>
-        /// <para>默认按负载弹性伸缩规则列表</para>
+        /// <para>The list of default load-based elastic scaling rules.</para>
         /// </summary>
         [NameInMap("DefaultMetricTriggeredRules")]
         [Validation(Required=false)]
         public List<ScalingRule> DefaultMetricTriggeredRules { get; set; }
 
         /// <summary>
-        /// <para>单次伸缩活动最大扩缩容节点数量。</para>
+        /// <para>The maximum number of nodes adjusted per scaling activity.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1000</para>
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public int? MaxAdjustmentValue { get; set; }
 
         /// <summary>
-        /// <para>按负载规则数量最大值。</para>
+        /// <para>The maximum number of load-based rules.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public int? MaxByLoadRuleCount { get; set; }
 
         /// <summary>
-        /// <para>按时间规则数量最大值。</para>
+        /// <para>The maximum number of time-based rules.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -54,21 +54,24 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public int? MaxByTimeRuleCount { get; set; }
 
         /// <summary>
-        /// <para>支持的按负载弹性伸缩指标Tag列表。</para>
+        /// <para>The list of supported load-based elastic scaling metric tags.</para>
         /// </summary>
         [NameInMap("SupportMetricTags")]
         [Validation(Required=false)]
         public List<AutoScalingConstraintsSupportMetricTags> SupportMetricTags { get; set; }
         public class AutoScalingConstraintsSupportMetricTags : TeaModel {
             /// <summary>
-            /// <para>指标名称。</para>
+            /// <para>The metric name.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>YarnRootAvailableMemoryUsage</para>
             /// </summary>
             [NameInMap("MetricName")]
             [Validation(Required=false)]
             public string MetricName { get; set; }
 
             /// <summary>
-            /// <para>指标Tag。</para>
+            /// <para>The metric tag.</para>
             /// </summary>
             [NameInMap("Tags")]
             [Validation(Required=false)]
@@ -77,7 +80,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         }
 
         /// <summary>
-        /// <para>支持的按负载弹性伸缩指标列表。</para>
+        /// <para>The list of supported load-based elastic scaling metrics.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[&quot;YarnRootAvailableMemoryUsage&quot;,&quot;YarnRootAvailableVcores&quot;]</para>
@@ -87,7 +90,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public List<string> SupportMetrics { get; set; }
 
         /// <summary>
-        /// <para>支持的弹性伸缩规则类型。</para>
+        /// <para>The supported elastic scaling rule types.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[&quot;TIME_TRIGGER&quot;,&quot;METRICS_TRIGGER&quot;]</para>

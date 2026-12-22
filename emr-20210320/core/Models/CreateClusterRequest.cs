@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
 {
     public class CreateClusterRequest : TeaModel {
         /// <summary>
-        /// <para>The application configurations. The number of array elements N must be in the range of 1 to 1000.</para>
+        /// <para>The application configurations. Valid values for the number of array elements N: 1 to 1000.</para>
         /// </summary>
         [NameInMap("ApplicationConfigs")]
         [Validation(Required=false)]
         public List<ApplicationConfig> ApplicationConfigs { get; set; }
 
         /// <summary>
-        /// <para>The list of applications. The number of array elements N must be in the range of 1 to 100.</para>
+        /// <para>The application list. Valid values for the number of array elements N: 1 to 100.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("Applications")]
@@ -25,14 +25,14 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public List<Application> Applications { get; set; }
 
         /// <summary>
-        /// <para>The array of bootstrap scripts. The number of array elements N must be in the range of 1 to 10.</para>
+        /// <para>The bootstrap script array. Valid values for the number of array elements N: 1 to 10.</para>
         /// </summary>
         [NameInMap("BootstrapScripts")]
         [Validation(Required=false)]
         public List<Script> BootstrapScripts { get; set; }
 
         /// <summary>
-        /// <para>The client token that is used to ensure the idempotence of the request. The results of multiple calls that use the same client token are the same. A maximum of one cluster can be created with the same client token.</para>
+        /// <para>The client token for idempotence. Calls with the same client token return the same result. A maximum of one cluster can be created for each client token.</para>
         /// 
         /// <b>Example:</b>
         /// <para>A7D960FA-6DBA-5E07-8746-A63E3E4D****</para>
@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>The cluster name. The name must be 1 to 128 characters in length. It must start with a letter or a Chinese character. It cannot start with http\:// or https\://. It can contain letters, digits, Chinese characters, colons (:), underscores (_), periods (.), and hyphens (-).</para>
+        /// <para>The cluster name. The name must be 1 to 128 characters in length. It must start with a letter or a Chinese character and cannot start with http:// or https://. It can contain Chinese characters, letters, digits, colons (:), underscores (_), periods (.), and hyphens (-).</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -55,20 +55,14 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         /// <summary>
         /// <para>The cluster type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>DATALAKE: new data lake.</para>
-        /// </description></item>
-        /// <item><description><para>OLAP: data analytics.</para>
-        /// </description></item>
-        /// <item><description><para>DATAFLOW: real-time data stream.</para>
-        /// </description></item>
-        /// <item><description><para>DATASERVING: data serving.</para>
-        /// </description></item>
-        /// <item><description><para>CUSTOM: custom cluster.</para>
-        /// </description></item>
-        /// <item><description><para>HADOOP: earlier-version data lake. We recommend that you use the new data lake.</para>
-        /// </description></item>
+        /// <item><description>DATALAKE: new data lake.</description></item>
+        /// <item><description>OLAP: data analytics.</description></item>
+        /// <item><description>DATAFLOW: real-time data streaming.</description></item>
+        /// <item><description>DATASERVING: data service.</description></item>
+        /// <item><description>CUSTOM: custom colocation cluster.</description></item>
+        /// <item><description>HADOOP: legacy data lake. We recommend that you use the new data lake instead.</description></item>
         /// </list>
-        /// <para>If you create an EMR cluster for the first time after 17:00 (UTC+8) on December 19, 2022, you cannot select HADOOP, DATA_SCIENCE, PRESTO, or ZOOKEEPER as the cluster type.</para>
+        /// <para>If you create an E-MapReduce (EMR) cluster for the first time after 17:00:00 on December 19, 2022 (UTC+8), you cannot select the HADOOP, DATA_SCIENCE, PRESTO, or ZOOKEEPER cluster type.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -81,10 +75,8 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         /// <summary>
         /// <para>Specifies whether to enable deletion protection for the cluster. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>true: enables deletion protection.</para>
-        /// </description></item>
-        /// <item><description><para>false: disables deletion protection.</para>
-        /// </description></item>
+        /// <item><description>true: enables deletion protection.</description></item>
+        /// <item><description>false: disables deletion protection.</description></item>
         /// </list>
         /// <para>Default value: false.</para>
         /// 
@@ -96,13 +88,12 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public bool? DeletionProtection { get; set; }
 
         /// <summary>
-        /// <para>The deployment mode of applications in the cluster. Valid values:</para>
+        /// <para>The application deployment mode in the cluster. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>NORMAL (default): non-high availability (HA) deployment. The cluster has one master node.</para>
-        /// </description></item>
-        /// <item><description><para>HA: HA deployment. An HA deployment requires at least three master nodes.</para>
-        /// </description></item>
+        /// <item><description>NORMAL: non-high-availability deployment. The cluster has one master node.</description></item>
+        /// <item><description>HA: high-availability deployment. High-availability deployment requires at least three master nodes.</description></item>
         /// </list>
+        /// <para>Default value: NORMAL.</para>
         /// 
         /// <b>Example:</b>
         /// <para>HA</para>
@@ -112,7 +103,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string DeployMode { get; set; }
 
         /// <summary>
-        /// <para>The description of the cluster.</para>
+        /// <para>The cluster description.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Emr cluster for ETL</para>
@@ -122,7 +113,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The node attributes. This parameter specifies the basic attributes of all Elastic Compute Service (ECS) nodes in the cluster.</para>
+        /// <para>The node attributes. The basic attributes of all Elastic Compute Service (ECS) nodes in the cluster.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("NodeAttributes")]
@@ -130,11 +121,11 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public NodeAttributes NodeAttributes { get; set; }
 
         /// <summary>
-        /// <para>The array of node group configurations. The number of array elements N must be in the range of 1 to 100.</para>
+        /// <para>The node group configuration array. Valid values for the number of array elements N: 1 to 100.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>NORMAL</para>
+        /// <para>[{&quot;NodeGroupType&quot;:&quot;CORE&quot;,&quot;NodeGroupName&quot;:&quot;core-1&quot;,&quot;NodeCount&quot;:3,&quot;InstanceTypes&quot;:[&quot;ecs.g7.2xlarge&quot;]}]</para>
         /// </summary>
         [NameInMap("NodeGroups")]
         [Validation(Required=false)]
@@ -143,10 +134,8 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         /// <summary>
         /// <para>The billing method. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>PayAsYouGo: pay-as-you-go.</para>
-        /// </description></item>
-        /// <item><description><para>Subscription: subscription.</para>
-        /// </description></item>
+        /// <item><description>PayAsYouGo: pay-as-you-go.</description></item>
+        /// <item><description>Subscription: subscription.</description></item>
         /// </list>
         /// <para>Default value: PayAsYouGo.</para>
         /// 
@@ -169,7 +158,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The EMR release version. You can find the EMR release versions on the EMR cluster purchase page.</para>
+        /// <para>The EMR release version. You can view the EMR release versions on the EMR cluster buy page.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -190,13 +179,12 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string ResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>The Kerberos security mode of the cluster. Valid values:</para>
+        /// <para>The Kerberos safe mode of the cluster. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>NORMAL (default): normal mode. Kerberos is disabled.</para>
-        /// </description></item>
-        /// <item><description><para>KERBEROS: Kerberos mode. Kerberos is enabled.</para>
-        /// </description></item>
+        /// <item><description>NORMAL: normal pattern. Kerberos is disabled.</description></item>
+        /// <item><description>KERBEROS: Kerberos pattern. Kerberos is enabled.</description></item>
         /// </list>
+        /// <para>Default value: NORMAL.</para>
         /// 
         /// <b>Example:</b>
         /// <para>NORMAL</para>
@@ -206,17 +194,17 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string SecurityMode { get; set; }
 
         /// <summary>
-        /// <para>The subscription configurations. This parameter is required if you set PaymentType to Subscription.</para>
+        /// <para>The subscription configuration. This parameter is required when PaymentType is set to Subscription.</para>
         /// </summary>
         [NameInMap("SubscriptionConfig")]
         [Validation(Required=false)]
         public SubscriptionConfig SubscriptionConfig { get; set; }
 
         /// <summary>
-        /// <para>The tags. The number of array elements N must be in the range of 0 to 20.</para>
+        /// <para>The tags. Valid values of N: 0 to 20.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>A7D960FA-6DBA-5E07-8746-A63E3E4D****</para>
+        /// <para>[{&quot;Key&quot;:&quot;department&quot;,&quot;Value&quot;:&quot;IT&quot;}]</para>
         /// </summary>
         [NameInMap("Tags")]
         [Validation(Required=false)]

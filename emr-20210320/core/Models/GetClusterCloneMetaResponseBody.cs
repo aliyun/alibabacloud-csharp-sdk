@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
 {
     public class GetClusterCloneMetaResponseBody : TeaModel {
         /// <summary>
-        /// <para>The clone metadata of the cluster.</para>
+        /// <para>The cluster clone metadata.</para>
         /// </summary>
         [NameInMap("ClusterCloneMeta")]
         [Validation(Required=false)]
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
             public List<Application> Applications { get; set; }
 
             /// <summary>
-            /// <para>An array of bootstrap scripts. The number of array elements N can be from 1 to 10.</para>
+            /// <para>The array of bootstrap scripts. The number of array elements N ranges from 1 to 10.</para>
             /// </summary>
             [NameInMap("BootstrapScripts")]
             [Validation(Required=false)]
@@ -48,7 +48,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
             public string ClusterId { get; set; }
 
             /// <summary>
-            /// <para>The cluster name.</para>
+            /// <para>The name of the cluster.</para>
             /// 
             /// <b>Example:</b>
             /// <para>emrtest</para>
@@ -60,22 +60,14 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
             /// <summary>
             /// <para>The state of the cluster. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>STARTING: The cluster is starting.</para>
-            /// </description></item>
-            /// <item><description><para>START_FAILED: The cluster failed to start.</para>
-            /// </description></item>
-            /// <item><description><para>BOOTSTRAPPING: The cluster is performing bootstrap actions.</para>
-            /// </description></item>
-            /// <item><description><para>RUNNING: The cluster is running.</para>
-            /// </description></item>
-            /// <item><description><para>TERMINATING: The cluster is being terminated.</para>
-            /// </description></item>
-            /// <item><description><para>TERMINATED: The cluster is terminated.</para>
-            /// </description></item>
-            /// <item><description><para>TERMINATED_WITH_ERRORS: The cluster is terminated due to an exception.</para>
-            /// </description></item>
-            /// <item><description><para>TERMINATE_FAILED: The cluster failed to be terminated.</para>
-            /// </description></item>
+            /// <item><description>STARTING: The cluster is starting.</description></item>
+            /// <item><description>START_FAILED: The cluster failed to start.</description></item>
+            /// <item><description>BOOTSTRAPPING: Bootstrap actions are being initialized.</description></item>
+            /// <item><description>RUNNING: The cluster is running.</description></item>
+            /// <item><description>TERMINATING: The cluster is terminating.</description></item>
+            /// <item><description>TERMINATED: The cluster is terminated.</description></item>
+            /// <item><description>TERMINATED_WITH_ERRORS: The cluster is terminated due to an exception.</description></item>
+            /// <item><description>TERMINATE_FAILED: The cluster failed to terminate.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -88,18 +80,12 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
             /// <summary>
             /// <para>The type of the cluster. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>DATALAKE: data lake.</para>
-            /// </description></item>
-            /// <item><description><para>OLAP: data analytics.</para>
-            /// </description></item>
-            /// <item><description><para>DATAFLOW: real-time data stream.</para>
-            /// </description></item>
-            /// <item><description><para>DATASERVING: data service.</para>
-            /// </description></item>
-            /// <item><description><para>CUSTOM: custom cluster.</para>
-            /// </description></item>
-            /// <item><description><para>HADOOP: Hadoop.</para>
-            /// </description></item>
+            /// <item><description>DATALAKE: new data lake</description></item>
+            /// <item><description>OLAP: data analytics</description></item>
+            /// <item><description>DATAFLOW: real-time data stream</description></item>
+            /// <item><description>DATASERVING: data service</description></item>
+            /// <item><description>CUSTOM: custom mixed-deployment cluster</description></item>
+            /// <item><description>HADOOP: legacy data lake</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -109,17 +95,18 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
             [Validation(Required=false)]
             public string ClusterType { get; set; }
 
+            /// <summary>
+            /// <para>The time zone for elastic scaling.</para>
+            /// </summary>
             [NameInMap("CollationTimeZone")]
             [Validation(Required=false)]
             public CollationTimeZone CollationTimeZone { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether deletion protection is enabled for the cluster. Valid values:</para>
+            /// <para>Specifies whether deletion protection is enabled for the cluster. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>true: Deletion protection is enabled.</para>
-            /// </description></item>
-            /// <item><description><para>false: Deletion protection is disabled.</para>
-            /// </description></item>
+            /// <item><description>true: Deletion protection is enabled.</description></item>
+            /// <item><description>false: Deletion protection is disabled.</description></item>
             /// </list>
             /// <para>Default value: false.</para>
             /// 
@@ -133,10 +120,8 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
             /// <summary>
             /// <para>The deployment mode of applications in the cluster. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>NORMAL: standard deployment.</para>
-            /// </description></item>
-            /// <item><description><para>HA: high-availability deployment.</para>
-            /// </description></item>
+            /// <item><description>NORMAL: non-high-availability deployment</description></item>
+            /// <item><description>HA: high-availability deployment</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -147,7 +132,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
             public string DeployMode { get; set; }
 
             /// <summary>
-            /// <para>The EMR server role.</para>
+            /// <para>The EMR service role.</para>
             /// 
             /// <b>Example:</b>
             /// <para>AliyunEMRDefaultRole</para>
@@ -157,12 +142,10 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
             public string EmrDefaultRole { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the application configurations can be passed in when you clone a HADOOP cluster. Valid values:</para>
+            /// <para>Specifies whether a HADOOP cluster supports passing application configurations when creating a cluster by cloning. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>False: Not supported.</para>
-            /// </description></item>
-            /// <item><description><para>True: Supported.</para>
-            /// </description></item>
+            /// <item><description>False: not supported</description></item>
+            /// <item><description>True: supported</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -180,7 +163,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
             public NodeAttributes NodeAttributes { get; set; }
 
             /// <summary>
-            /// <para>An array of node group configurations. The number of array elements N can be from 1 to 100.</para>
+            /// <para>The array of node group configurations. The number of array elements N ranges from 1 to 100.</para>
             /// </summary>
             [NameInMap("NodeGroups")]
             [Validation(Required=false)]
@@ -189,10 +172,8 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
             /// <summary>
             /// <para>The billing method. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>PayAsYouGo: pay-as-you-go.</para>
-            /// </description></item>
-            /// <item><description><para>Subscription: subscription.</para>
-            /// </description></item>
+            /// <item><description>PayAsYouGo: pay-as-you-go</description></item>
+            /// <item><description>Subscription: subscription</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -213,7 +194,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
             public string RegionId { get; set; }
 
             /// <summary>
-            /// <para>The EMR release.</para>
+            /// <para>The EMR release version.</para>
             /// 
             /// <b>Example:</b>
             /// <para>EMR-5.6.0</para>
@@ -223,7 +204,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
             public string ReleaseVersion { get; set; }
 
             /// <summary>
-            /// <para>The resource group ID.</para>
+            /// <para>The ID of the resource group.</para>
             /// 
             /// <b>Example:</b>
             /// <para>rg-acfmzabjyop****</para>
@@ -233,7 +214,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
             public string ResourceGroupId { get; set; }
 
             /// <summary>
-            /// <para>The Auto Scaling policies for each node group in the cluster.</para>
+            /// <para>The elastic scaling policies for each node group in the cluster.</para>
             /// </summary>
             [NameInMap("ScalingPolicies")]
             [Validation(Required=false)]
@@ -250,7 +231,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 public string ClusterId { get; set; }
 
                 /// <summary>
-                /// <para>The constraints on the maximum and minimum number of nodes in the node group.</para>
+                /// <para>The maximum and minimum constraints on the number of nodes in the node group.</para>
                 /// </summary>
                 [NameInMap("Constraints")]
                 [Validation(Required=false)]
@@ -267,7 +248,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                     public int? MaxCapacity { get; set; }
 
                     /// <summary>
-                    /// <para>The maximum number of pay-as-you-go instances.</para>
+                    /// <para>The maximum on-demand capacity.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>200</para>
@@ -289,7 +270,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 }
 
                 /// <summary>
-                /// <para>The node group ID.</para>
+                /// <para>The ID of the node group.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>ng-869471354ecd****</para>
@@ -299,7 +280,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 public string NodeGroupId { get; set; }
 
                 /// <summary>
-                /// <para>The node group name.</para>
+                /// <para>The name of the node group.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>emr-etltask</para>
@@ -309,7 +290,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 public string NodeGroupName { get; set; }
 
                 /// <summary>
-                /// <para>The scaling policy ID.</para>
+                /// <para>The ID of the scaling policy.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>asp-asduwe23znl***</para>
@@ -320,13 +301,16 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
 
                 /// <summary>
                 /// <para>The type of the elastic policy.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>AUTO</para>
                 /// </summary>
                 [NameInMap("ScalingPolicyType")]
                 [Validation(Required=false)]
                 public string ScalingPolicyType { get; set; }
 
                 /// <summary>
-                /// <para>The list of scaling rules.</para>
+                /// <para>The list of elastic scaling rules.</para>
                 /// </summary>
                 [NameInMap("ScalingRules")]
                 [Validation(Required=false)]
@@ -335,10 +319,8 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                     /// <summary>
                     /// <para>The type of the scaling activity. This parameter is required. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description><para>SCALE_OUT: scale-out.</para>
-                    /// </description></item>
-                    /// <item><description><para>SCALE_IN: scale-in.</para>
-                    /// </description></item>
+                    /// <item><description>SCALE_OUT: scale-out</description></item>
+                    /// <item><description>SCALE_IN: scale-in</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -349,7 +331,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                     public string ActivityType { get; set; }
 
                     /// <summary>
-                    /// <para>The adjustment value. This parameter is required. It must be a positive integer. It specifies the number of instances to add or remove.</para>
+                    /// <para>The adjustment value. This parameter is required and must be a positive integer that represents the number of instances to be added or removed.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>100</para>
@@ -359,14 +341,14 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                     public int? AdjustmentValue { get; set; }
 
                     /// <summary>
-                    /// <para>The description of the metric-based scaling rule.</para>
+                    /// <para>The description of metric-based scaling.</para>
                     /// </summary>
                     [NameInMap("MetricsTrigger")]
                     [Validation(Required=false)]
                     public MetricsTrigger MetricsTrigger { get; set; }
 
                     /// <summary>
-                    /// <para>The name of the scaling rule.</para>
+                    /// <para>The name of the elastic scaling rule.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>scaling-out-memory</para>
@@ -376,7 +358,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                     public string RuleName { get; set; }
 
                     /// <summary>
-                    /// <para>The description of the time-based scaling rule.</para>
+                    /// <para>The description of time-based scaling.</para>
                     /// </summary>
                     [NameInMap("TimeTrigger")]
                     [Validation(Required=false)]
@@ -385,10 +367,8 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                     /// <summary>
                     /// <para>The type of the scaling rule. This parameter is required. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description><para>TIME_TRIGGER: time-based scaling.</para>
-                    /// </description></item>
-                    /// <item><description><para>METRICS_TRIGGER: metric-based scaling.</para>
-                    /// </description></item>
+                    /// <item><description>TIME_TRIGGER: time-based scaling</description></item>
+                    /// <item><description>METRICS_TRIGGER: metric-based scaling</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -403,12 +383,10 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
             }
 
             /// <summary>
-            /// <para>The Kerberos security mode of the cluster. Valid values:</para>
+            /// <para>The Kerberos safe mode of the cluster. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>NORMAL: The Kerberos mode is disabled.</para>
-            /// </description></item>
-            /// <item><description><para>KERBEROS: The Kerberos mode is enabled.</para>
-            /// </description></item>
+            /// <item><description>NORMAL: normal pattern, Kerberos is not enabled.</description></item>
+            /// <item><description>KERBEROS: Kerberos pattern is enabled.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

@@ -10,7 +10,14 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
 {
     public class AutoRenewInstance : TeaModel {
         /// <summary>
-        /// <para>自动续费。</para>
+        /// <para>Specifies whether to enable auto-renewal. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description><para>true: Enabled.</para>
+        /// </description></item>
+        /// <item><description><para>false: Disabled.</para>
+        /// </description></item>
+        /// </list>
+        /// <para>Default value: false.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -20,7 +27,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public bool? AutoRenew { get; set; }
 
         /// <summary>
-        /// <para>自动续费时长。</para>
+        /// <para>The auto-renewal duration. If AutoRenewDurationUnit is set to Month, valid values are 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, and 36.</para>
         /// 
         /// <b>Example:</b>
         /// <para>12</para>
@@ -30,7 +37,13 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public int? AutoRenewDuration { get; set; }
 
         /// <summary>
-        /// <para>自动付费时长单位。</para>
+        /// <para>The unit of the auto-renewal duration. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description><para>Month: months.</para>
+        /// </description></item>
+        /// <item><description><para>Year: years.</para>
+        /// </description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>Month</para>
@@ -40,7 +53,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string AutoRenewDurationUnit { get; set; }
 
         /// <summary>
-        /// <para>emr实例自动续费时长。</para>
+        /// <para>The auto-renewal duration for EMR instances. This parameter takes effect only for Hadoop clusters. If EmrAutoRenewDurationUnit is set to Month, valid values are 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, and 36.</para>
         /// 
         /// <b>Example:</b>
         /// <para>12</para>
@@ -50,7 +63,13 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public int? EmrAutoRenewDuration { get; set; }
 
         /// <summary>
-        /// <para>emr实例自动续费时长单位。</para>
+        /// <para>The unit of the auto-renewal duration for EMR instances. This parameter takes effect only for Hadoop clusters. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description><para>Month: months.</para>
+        /// </description></item>
+        /// <item><description><para>Year: years.</para>
+        /// </description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>Month</para>
@@ -60,7 +79,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string EmrAutoRenewDurationUnit { get; set; }
 
         /// <summary>
-        /// <para>节点ID。</para>
+        /// <para>The node ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

@@ -10,61 +10,61 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
 {
     public class ListDoctorHBaseTablesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The data returned.</para>
+        /// <para>The response data.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public List<ListDoctorHBaseTablesResponseBodyData> Data { get; set; }
         public class ListDoctorHBaseTablesResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The diagnosis result.</para>
+            /// <para>The diagnostic result.</para>
             /// </summary>
             [NameInMap("Analysis")]
             [Validation(Required=false)]
             public ListDoctorHBaseTablesResponseBodyDataAnalysis Analysis { get; set; }
             public class ListDoctorHBaseTablesResponseBodyDataAnalysis : TeaModel {
                 /// <summary>
-                /// <para>The regions that have read hotspot issues.</para>
+                /// <para>The list of read hotspot regions.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>null</para>
+                /// <para>[&quot;5f019e8cf7c16be9768634cb99ccbe05&quot;]</para>
                 /// </summary>
                 [NameInMap("ReadRequestHotspotRegionList")]
                 [Validation(Required=false)]
                 public List<string> ReadRequestHotspotRegionList { get; set; }
 
                 /// <summary>
-                /// <para>The description of read imbalance.</para>
+                /// <para>The description of the read request imbalance.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>ead request unbalance is &lt;p class=\&quot;report-detail-topic\&quot;&gt;表分区总数量为15，分区平均读请求数量为764361，以下分区存在读请求热点访问：</para>&lt;ul class=\&quot;report-detail-ul\&quot;&gt;&lt;li class=\&quot;.report-detail-li\&quot;&gt;RegionServer： emr-worker-2 Region Id： f1c922d41529785e21b61cf4c672b98a 读请求数量： 1543919</description></item>&lt;li class=\&quot;.report-detail-li\&quot;&gt;RegionServer： emr-worker-2 Region Id： 5f019e8cf7c16be9768634cb99ccbe05 读请求数量： 1512817</description></item>&lt;li class=\&quot;.report-detail-li\&quot;&gt;RegionServer： emr-worker-2 Region Id： d113992fea3a457f60b8b8aa5d6fa037 读请求数量： 1504293</description></item></list>&lt;p style=\&quot;line-height： 16px; font-size： 16px; margin： 0 auto\&quot;&gt;&nbsp;</para></para>
+                /// <para>Read request unbalance is &lt;p class=&quot;report-detail-topic&quot;&gt;The total number of table partitions is 15, and the average number of read requests per partition is 764361. The following partitions have read request hotspots:</para>&lt;ul class=&quot;report-detail-ul&quot;&gt;&lt;li class=&quot;.report-detail-li&quot;&gt;RegionServer: emr-worker-2 Region Id: f1c922d41529785e21b61cf4c672b98a Number of read requests: 1543919</description></item>&lt;li class=&quot;.report-detail-li&quot;&gt;RegionServer: emr-worker-2 Region Id: 5f019e8cf7c16be9768634cb99ccbe05 Number of read requests: 1512817</description></item>&lt;li class=&quot;.report-detail-li&quot;&gt;RegionServer: emr-worker-2 Region Id: d113992fea3a457f60b8b8aa5d6fa037 Number of read requests: 1504293</description></item></list>&lt;p style=&quot;line-height: 16px; font-size: 16px; margin: 0 auto&quot;&gt;&nbsp;</para></para>
                 /// </summary>
                 [NameInMap("ReadRequestUnbalanceSuggestion")]
                 [Validation(Required=false)]
                 public string ReadRequestUnbalanceSuggestion { get; set; }
 
                 /// <summary>
-                /// <para>The regions that have read/write hotspot issues.</para>
+                /// <para>The list of read and write hotspot regions.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>null</para>
+                /// <para>[&quot;5f019e8cf7c16be9768634cb99ccbe05&quot;]</para>
                 /// </summary>
                 [NameInMap("RequestHotspotRegionList")]
                 [Validation(Required=false)]
                 public List<string> RequestHotspotRegionList { get; set; }
 
                 /// <summary>
-                /// <para>The description of read/write imbalance.</para>
+                /// <para>The description of the read and write request imbalance.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>ead request unbalance is &lt;p class=\&quot;report-detail-topic\&quot;&gt;表分区总数量为15，分区平均读请求数量为764361，以下分区存在读请求热点访问：</para>&lt;ul class=\&quot;report-detail-ul\&quot;&gt;&lt;li class=\&quot;.report-detail-li\&quot;&gt;RegionServer： emr-worker-2 Region Id： f1c922d41529785e21b61cf4c672b98a 读请求数量： 1543919</description></item>&lt;li class=\&quot;.report-detail-li\&quot;&gt;RegionServer： emr-worker-2 Region Id： 5f019e8cf7c16be9768634cb99ccbe05 读请求数量： 1512817</description></item>&lt;li class=\&quot;.report-detail-li\&quot;&gt;RegionServer： emr-worker-2 Region Id： d113992fea3a457f60b8b8aa5d6fa037 读请求数量： 1504293</description></item></list>&lt;p style=\&quot;line-height： 16px; font-size： 16px; margin： 0 auto\&quot;&gt;&nbsp;</para></para>
+                /// <para>Read request unbalance is &lt;p class=&quot;report-detail-topic&quot;&gt;The total number of table partitions is 15, and the average number of read requests per partition is 764361. The following partitions have read request hotspots:</para>&lt;ul class=&quot;report-detail-ul&quot;&gt;&lt;li class=&quot;.report-detail-li&quot;&gt;RegionServer: emr-worker-2 Region Id: f1c922d41529785e21b61cf4c672b98a Number of read requests: 1543919</description></item>&lt;li class=&quot;.report-detail-li&quot;&gt;RegionServer: emr-worker-2 Region Id: 5f019e8cf7c16be9768634cb99ccbe05 Number of read requests: 1512817</description></item>&lt;li class=&quot;.report-detail-li&quot;&gt;RegionServer: emr-worker-2 Region Id: d113992fea3a457f60b8b8aa5d6fa037 Number of read requests: 1504293</description></item></list>&lt;p style=&quot;line-height: 16px; font-size: 16px; margin: 0 auto&quot;&gt;&nbsp;</para></para>
                 /// </summary>
                 [NameInMap("RequestUnbalanceSuggestion")]
                 [Validation(Required=false)]
                 public string RequestUnbalanceSuggestion { get; set; }
 
                 /// <summary>
-                /// <para>The score of the table.</para>
+                /// <para>The table score.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>67</para>
@@ -74,20 +74,20 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 public int? TableScore { get; set; }
 
                 /// <summary>
-                /// <para>The regions that have write hotspot issues.</para>
+                /// <para>The list of write hotspot regions.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>null</para>
+                /// <para>[&quot;5f019e8cf7c16be9768634cb99ccbe05&quot;]</para>
                 /// </summary>
                 [NameInMap("WriteRequestHotspotRegionList")]
                 [Validation(Required=false)]
                 public List<string> WriteRequestHotspotRegionList { get; set; }
 
                 /// <summary>
-                /// <para>The description of write imbalance.</para>
+                /// <para>The description of the write request imbalance.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>write request unbalance is &lt;p class=\&quot;report-detail-topic\&quot;&gt;表分区总数量为15，分区平均写请求数量为786142，以下分区存在写请求热点访问：</para>&lt;ul class=\&quot;report-detail-ul\&quot;&gt;&lt;li class=\&quot;.report-detail-li\&quot;&gt;RegionServer： emr-worker-2 Region Id： f1c922d41529785e21b61cf4c672b98a 写请求数量： 1588305</description></item>&lt;li class=\&quot;.report-detail-li\&quot;&gt;RegionServer： emr-worker-2 Region Id： 5f019e8cf7c16be9768634cb99ccbe05 写请求数量： 1556984</description></item>&lt;li class=\&quot;.report-detail-li\&quot;&gt;RegionServer： emr-worker-2 Region Id： d113992fea3a457f60b8b8aa5d6fa037 写请求数量： 1548764</description></item></list>&lt;p style=\&quot;line-height： 16px; font-size： 16px; margin： 0 auto\&quot;&gt;&nbsp;</para></para>
+                /// <para>Write request unbalance is &lt;p class=&quot;report-detail-topic&quot;&gt;The total number of table partitions is 15, and the average number of write requests per partition is 786142. The following partitions have write request hotspots:</para>&lt;ul class=&quot;report-detail-ul&quot;&gt;&lt;li class=&quot;.report-detail-li&quot;&gt;RegionServer: emr-worker-2 Region Id: f1c922d41529785e21b61cf4c672b98a Number of write requests: 1588305</description></item>&lt;li class=&quot;.report-detail-li&quot;&gt;RegionServer: emr-worker-2 Region Id: 5f019e8cf7c16be9768634cb99ccbe05 Number of write requests: 1556984</description></item>&lt;li class=&quot;.report-detail-li&quot;&gt;RegionServer: emr-worker-2 Region Id: d113992fea3a457f60b8b8aa5d6fa037 Number of write requests: 1548764</description></item></list>&lt;p style=&quot;line-height: 16px; font-size: 16px; margin: 0 auto&quot;&gt;&nbsp;</para></para>
                 /// </summary>
                 [NameInMap("WriteRequestUnbalanceSuggestion")]
                 [Validation(Required=false)]
@@ -103,7 +103,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
             public ListDoctorHBaseTablesResponseBodyDataMetrics Metrics { get; set; }
             public class ListDoctorHBaseTablesResponseBodyDataMetrics : TeaModel {
                 /// <summary>
-                /// <para>The number of days during which the table was not accessed.</para>
+                /// <para>The number of days the table has not been accessed.</para>
                 /// </summary>
                 [NameInMap("ColdAccessDay")]
                 [Validation(Required=false)]
@@ -152,7 +152,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 }
 
                 /// <summary>
-                /// <para>The number of consecutive days without access to data before the data is considered as very cold data.</para>
+                /// <para>The configured number of access days for cold data.</para>
                 /// </summary>
                 [NameInMap("ColdConfigDay")]
                 [Validation(Required=false)]
@@ -250,7 +250,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 }
 
                 /// <summary>
-                /// <para>The total number of read requests for the table in a day.</para>
+                /// <para>The total number of daily read requests for the table.</para>
                 /// </summary>
                 [NameInMap("DailyReadRequest")]
                 [Validation(Required=false)]
@@ -299,7 +299,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 }
 
                 /// <summary>
-                /// <para>The daily increment ratio of the number of read requests in a day.</para>
+                /// <para>The daily growth ratio of the daily read request count.</para>
                 /// </summary>
                 [NameInMap("DailyReadRequestDayGrowthRatio")]
                 [Validation(Required=false)]
@@ -348,7 +348,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 }
 
                 /// <summary>
-                /// <para>The total number of write requests for the table in a day.</para>
+                /// <para>The total number of daily write requests for the table.</para>
                 /// </summary>
                 [NameInMap("DailyWriteRequest")]
                 [Validation(Required=false)]
@@ -397,7 +397,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 }
 
                 /// <summary>
-                /// <para>The daily increment ratio of the number of write requests in a day.</para>
+                /// <para>The daily growth ratio of the daily write request count.</para>
                 /// </summary>
                 [NameInMap("DailyWriteRequestDayGrowthRatio")]
                 [Validation(Required=false)]
@@ -446,7 +446,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 }
 
                 /// <summary>
-                /// <para>The number of consecutive days without access to data before the data was considered as very cold data.</para>
+                /// <para>The configured number of access days for frozen data.</para>
                 /// </summary>
                 [NameInMap("FreezeConfigDay")]
                 [Validation(Required=false)]
@@ -495,7 +495,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 }
 
                 /// <summary>
-                /// <para>The size of very cold data.</para>
+                /// <para>The size of frozen data.</para>
                 /// </summary>
                 [NameInMap("FreezeDataSize")]
                 [Validation(Required=false)]
@@ -593,7 +593,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 }
 
                 /// <summary>
-                /// <para>The localization rate.</para>
+                /// <para>The locality rate.</para>
                 /// </summary>
                 [NameInMap("Locality")]
                 [Validation(Required=false)]
@@ -642,7 +642,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 }
 
                 /// <summary>
-                /// <para>The read balancing degree.</para>
+                /// <para>The read request balance.</para>
                 /// </summary>
                 [NameInMap("ReadRequestBalance")]
                 [Validation(Required=false)]
@@ -691,7 +691,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 }
 
                 /// <summary>
-                /// <para>The balancing degree.</para>
+                /// <para>The region balance.</para>
                 /// </summary>
                 [NameInMap("RegionBalance")]
                 [Validation(Required=false)]
@@ -789,7 +789,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 }
 
                 /// <summary>
-                /// <para>The daily increment ratio of the number of regions.</para>
+                /// <para>The daily growth ratio of the region count.</para>
                 /// </summary>
                 [NameInMap("RegionCountDayGrowthRatio")]
                 [Validation(Required=false)]
@@ -887,7 +887,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 }
 
                 /// <summary>
-                /// <para>The request balancing degree.</para>
+                /// <para>The request balance.</para>
                 /// </summary>
                 [NameInMap("RequestBalance")]
                 [Validation(Required=false)]
@@ -936,7 +936,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 }
 
                 /// <summary>
-                /// <para>The number of StoreFiles.</para>
+                /// <para>The number of store files.</para>
                 /// </summary>
                 [NameInMap("StoreFileCount")]
                 [Validation(Required=false)]
@@ -985,7 +985,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 }
 
                 /// <summary>
-                /// <para>The daily increment ratio of the number of StoreFiles.</para>
+                /// <para>The daily growth ratio of the store file count.</para>
                 /// </summary>
                 [NameInMap("StoreFileCountDayGrowthRatio")]
                 [Validation(Required=false)]
@@ -1083,7 +1083,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 }
 
                 /// <summary>
-                /// <para>The daily increment ratio of the table size.</para>
+                /// <para>The daily growth ratio of the table size.</para>
                 /// </summary>
                 [NameInMap("TableSizeDayGrowthRatio")]
                 [Validation(Required=false)]
@@ -1113,7 +1113,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                     /// <para>The unit of the metric.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>\&quot;&quot;</para>
+                    /// <para>&quot;&quot;</para>
                     /// </summary>
                     [NameInMap("Unit")]
                     [Validation(Required=false)]
@@ -1132,7 +1132,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 }
 
                 /// <summary>
-                /// <para>The number of consecutive days without access to data before the data is considered as cold data.</para>
+                /// <para>The configured number of access days for warm data.</para>
                 /// </summary>
                 [NameInMap("WarmConfigDay")]
                 [Validation(Required=false)]
@@ -1230,14 +1230,14 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 }
 
                 /// <summary>
-                /// <para>The write balancing degree.</para>
+                /// <para>The write request balance.</para>
                 /// </summary>
                 [NameInMap("WriteRequestBalance")]
                 [Validation(Required=false)]
                 public ListDoctorHBaseTablesResponseBodyDataMetricsWriteRequestBalance WriteRequestBalance { get; set; }
                 public class ListDoctorHBaseTablesResponseBodyDataMetricsWriteRequestBalance : TeaModel {
                     /// <summary>
-                    /// <para>The description of the metric.</para>
+                    /// <para>The metric description.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>The balance of distributing write requests</para>
@@ -1293,7 +1293,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         }
 
         /// <summary>
-        /// <para>The maximum number of entries returned.</para>
+        /// <para>The maximum number of records returned for the current request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -1303,7 +1303,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The page number of the next page returned.</para>
+        /// <para>The position of the returned data.</para>
         /// 
         /// <b>Example:</b>
         /// <para>DD6B1B2A-5837-5237-ABE4-FF0C89568980</para>
@@ -1313,7 +1313,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>DD6B1B2A-5837-5237-ABE4-FF0C8944****</para>
@@ -1323,7 +1323,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of entries returned.</para>
+        /// <para>The total number of records that meet the request conditions.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
 {
     public class ScalingRuleV1 : TeaModel {
         /// <summary>
-        /// <para>调整类型。</para>
+        /// <para>The adjustment type.</para>
         /// 
         /// <b>Example:</b>
         /// <para>QUANTITY_CHANGE_IN_CAPACITY</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string AdjustmentType { get; set; }
 
         /// <summary>
-        /// <para>调整值,正数为扩容,负数为缩容。</para>
+        /// <para>The adjustment value. A positive value indicates scale-out, and a negative value indicates scale-in.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public int? AdjustmentValue { get; set; }
 
         /// <summary>
-        /// <para>冷却时间,单位秒。</para>
+        /// <para>The cooldown time in seconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>4</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public int? CoolDownTime { get; set; }
 
         /// <summary>
-        /// <para>规则名称。</para>
+        /// <para>The rule name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>tule1</para>
@@ -50,14 +50,14 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string RuleName { get; set; }
 
         /// <summary>
-        /// <para>规则参数。</para>
+        /// <para>The rule parameters.</para>
         /// </summary>
         [NameInMap("RuleParam")]
         [Validation(Required=false)]
         public ScalingRuleV1RuleParam RuleParam { get; set; }
         public class ScalingRuleV1RuleParam : TeaModel {
             /// <summary>
-            /// <para>[负载触发参数] 比较符。</para>
+            /// <para>[Load trigger parameter] The comparison operator.</para>
             /// 
             /// <b>Example:</b>
             /// <remarks>
@@ -68,7 +68,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
             public string ComparisonOperator { get; set; }
 
             /// <summary>
-            /// <para>[负载触发参数] 统计次数。</para>
+            /// <para>[Load trigger parameter] The evaluation count.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -78,7 +78,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
             public int? EvaluationCount { get; set; }
 
             /// <summary>
-            /// <para>[时间调度参数] 周期类型周期过期时间。</para>
+            /// <para>[Time scheduling parameter] The recurrence expiration time.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -88,7 +88,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
             public int? LaunchExpirationTime { get; set; }
 
             /// <summary>
-            /// <para>[时间调度参数] 周期类型周期开始时间。</para>
+            /// <para>[Time scheduling parameter] The start time of the period.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2021-09-15T04:02Z</para>
@@ -98,7 +98,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
             public string LaunchTime { get; set; }
 
             /// <summary>
-            /// <para>[负载触发参数] 度量名称。</para>
+            /// <para>[Load trigger parameter] The metric name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>YarnRootAvailableVCores</para>
@@ -108,7 +108,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
             public string MetricName { get; set; }
 
             /// <summary>
-            /// <para>[负载触发参数] 统计时长,单位分钟。</para>
+            /// <para>[Load trigger parameter] The statistical period in minutes.</para>
             /// 
             /// <b>Example:</b>
             /// <para>5</para>
@@ -118,7 +118,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
             public int? Period { get; set; }
 
             /// <summary>
-            /// <para>[时间调度参数] 周期类型周期结束时间。</para>
+            /// <para>[Time scheduling parameter] The end time of the recurrence.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2021-09-16T05:02Z</para>
@@ -128,7 +128,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
             public string RecurrenceEndTime { get; set; }
 
             /// <summary>
-            /// <para>[时间调度参数] 周期类型。</para>
+            /// <para>[Time scheduling parameter] The recurrence type.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Daily</para>
@@ -138,7 +138,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
             public string RecurrenceType { get; set; }
 
             /// <summary>
-            /// <para>[时间调度参数] 周期类型周期值。</para>
+            /// <para>[Time scheduling parameter] The recurrence value.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -148,7 +148,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
             public string RecurrenceValue { get; set; }
 
             /// <summary>
-            /// <para>[负载触发参数] 统计方式。</para>
+            /// <para>[Load trigger parameter] The statistical method.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Average</para>
@@ -158,7 +158,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
             public string Statistics { get; set; }
 
             /// <summary>
-            /// <para>[负载触发参数] 阈值。</para>
+            /// <para>[Load trigger parameter] The threshold.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -170,7 +170,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         }
 
         /// <summary>
-        /// <para>规则类型。</para>
+        /// <para>The rule type.</para>
         /// 
         /// <b>Example:</b>
         /// <para>BY_LOAD</para>
@@ -180,7 +180,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string RuleType { get; set; }
 
         /// <summary>
-        /// <para>弹性规则配置ID。</para>
+        /// <para>The ID of the elastic scaling rule configuration.</para>
         /// 
         /// <b>Example:</b>
         /// <para>SCB-DCD96BCCFED1****</para>

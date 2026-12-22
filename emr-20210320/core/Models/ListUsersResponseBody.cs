@@ -12,12 +12,10 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         /// <term><b>Obsolete</b></term>
         /// 
         /// <summary>
-        /// <para>Indicates whether the user is an admin user. Valid values:</para>
+        /// <para>Indicates whether the user is an administrator. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>true</para>
-        /// </description></item>
-        /// <item><description><para>false</para>
-        /// </description></item>
+        /// <item><description>true</description></item>
+        /// <item><description>false</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -29,7 +27,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public bool? IsAdmin { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries returned.</para>
+        /// <para>The maximum number of records returned in the current request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -39,7 +37,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>A pagination token. It can be used in the next request to retrieve a new page of results.</para>
+        /// <para>The token that indicates the position of the read data.</para>
         /// 
         /// <b>Example:</b>
         /// <para>DD6B1B2A-5837-5237-ABE4-FF0C89568980</para>
@@ -59,7 +57,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of entries returned.</para>
+        /// <para>The total number of records that meet the request conditions.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -69,14 +67,14 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public int? TotalCount { get; set; }
 
         /// <summary>
-        /// <para>The users.</para>
+        /// <para>The list of users.</para>
         /// </summary>
         [NameInMap("Users")]
         [Validation(Required=false)]
         public List<ListUsersResponseBodyUsers> Users { get; set; }
         public class ListUsersResponseBodyUsers : TeaModel {
             /// <summary>
-            /// <para>The creation time.</para>
+            /// <para>The creation time. The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1509338726362</para>
@@ -86,7 +84,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
             public long? CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The remarks.</para>
+            /// <para>The description.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Add test user</para>
@@ -96,7 +94,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>The Base64-encoded content of the keytab file.</para>
+            /// <para>The Base64-encoded keytab content.</para>
             /// 
             /// <b>Example:</b>
             /// <para>DBEDASDF==</para>
@@ -106,7 +104,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
             public string KeytabHex { get; set; }
 
             /// <summary>
-            /// <para>The Lightweight Directory Access Protocol (LDAP) link.</para>
+            /// <para>The LDAP URL.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ldap://master-1-1.c-c6ce2d16d118****.cn-hangzhou.emr.aliyuncs.com:10389</para>

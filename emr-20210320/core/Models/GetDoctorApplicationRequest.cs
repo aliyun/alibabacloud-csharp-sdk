@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
 {
     public class GetDoctorApplicationRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the job that is submitted to YARN.</para>
+        /// <para>The ID of the task submitted to YARN.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string ClusterId { get; set; }
 
         /// <summary>
-        /// <para>Specify the date in the ISO 8601 standard. For example, 2023-01-01 represents January 1, 2023.</para>
+        /// <para>The date and time in ISO 8601 format. Example: 2023-01-01 represents January 1, 2023.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

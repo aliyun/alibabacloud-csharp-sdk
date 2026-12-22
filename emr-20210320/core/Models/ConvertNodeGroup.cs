@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
 {
     public class ConvertNodeGroup : TeaModel {
         /// <summary>
-        /// <para>节点组ID。</para>
+        /// <para>The node group ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ng-869471354ecd****</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string NodeGroupId { get; set; }
 
         /// <summary>
-        /// <para>付费时长。</para>
+        /// <para>The billing duration.</para>
         /// 
         /// <b>Example:</b>
         /// <para>12</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public int? PaymentDuration { get; set; }
 
         /// <summary>
-        /// <para>付费时长单位。</para>
+        /// <para>The billing duration unit.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Month</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string PaymentDurationUnit { get; set; }
 
         /// <summary>
-        /// <para>付费类型。</para>
+        /// <para>The billing method.</para>
         /// 
         /// <b>Example:</b>
         /// <para>PayAsYouGo</para>

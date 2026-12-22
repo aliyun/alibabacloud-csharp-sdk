@@ -10,12 +10,10 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
 {
     public class Script : TeaModel {
         /// <summary>
-        /// <para>The execution failure strategy. Valid values:</para>
+        /// <para>The execution failure policy. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><c>FAILED_CONTINUE</c>: If the script fails, cluster creation or scaling continues.</para>
-        /// </description></item>
-        /// <item><description><para><c>FAILED_BLOCK</c>: If the script fails, cluster creation or scaling is blocked.</para>
-        /// </description></item>
+        /// <item><description>FAILED_CONTINUE: Does not block cluster creation or cluster scaling upon failure.</description></item>
+        /// <item><description>FAILED_BLOCK: Blocks cluster creation or cluster scaling upon failure.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -26,12 +24,11 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string ExecutionFailStrategy { get; set; }
 
         /// <summary>
-        /// <para>The execution timing for the script. Valid values:</para>
+        /// <para>The execution timing of the script. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><c>BEFORE_INSTALL</c>: The script runs before applications are installed.</para>
-        /// </description></item>
-        /// <item><description><para><c>AFTER_STARTED</c>: The script runs after applications start.</para>
-        /// </description></item>
+        /// <item><description>BEFORE_INSTALL: Before the application is installed.</description></item>
+        /// <item><description>BEFORE_START: Before the application is started.</description></item>
+        /// <item><description>AFTER_STARTED: After the application is started.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -42,7 +39,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string ExecutionMoment { get; set; }
 
         /// <summary>
-        /// <para>Specifies the nodes on which the script runs.</para>
+        /// <para>The node selector.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("NodeSelector")]
@@ -53,7 +50,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         /// 
         /// <summary>
         /// <remarks>
-        /// <para>This parameter is deprecated. Scripts run in the order they are defined.</para>
+        /// <para><b>[Deprecated]</b> Scripts are executed in the order in which they are defined.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -65,7 +62,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public int? Priority { get; set; }
 
         /// <summary>
-        /// <para>The optional script execution arguments.</para>
+        /// <para>The execution parameters of the script. Optional.</para>
         /// 
         /// <b>Example:</b>
         /// <para>-host 10.0.10.5 -m 30</para>
@@ -75,18 +72,18 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string ScriptArgs { get; set; }
 
         /// <summary>
-        /// <para>The required script name. The name must be 1 to 64 characters long and start with a letter or a Chinese character. It cannot start with <c>http://</c> or <c>https://</c>. It can contain Chinese characters, letters, numbers, underscores (<c>_</c>), or hyphens (<c>-</c>).</para>
+        /// <para>The name of the script. Required. The name must be 1 to 64 characters in length and must start with a letter or a Chinese character. It cannot start with http:// or https://. It can contain Chinese characters, English letters, digits, underscores (_), and hyphens (-).</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>脚本名-1</para>
+        /// <para>ScriptName-1</para>
         /// </summary>
         [NameInMap("ScriptName")]
         [Validation(Required=false)]
         public string ScriptName { get; set; }
 
         /// <summary>
-        /// <para>The required path to the script in Object Storage Service (OSS). The path must start with <c>oss://</c>.</para>
+        /// <para>The OSS path of the script. Required. Must start with oss://.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

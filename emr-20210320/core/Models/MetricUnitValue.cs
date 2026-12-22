@@ -10,14 +10,20 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
 {
     public class MetricUnitValue : TeaModel {
         /// <summary>
-        /// <para>指标名称。</para>
+        /// <para>The metric name.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>YarnRootAvailableMemoryUsage</para>
         /// </summary>
         [NameInMap("MetricName")]
         [Validation(Required=false)]
         public string MetricName { get; set; }
 
         /// <summary>
-        /// <para>指标单位。</para>
+        /// <para>The metric unit.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>%</para>
         /// </summary>
         [NameInMap("MetricUnit")]
         [Validation(Required=false)]

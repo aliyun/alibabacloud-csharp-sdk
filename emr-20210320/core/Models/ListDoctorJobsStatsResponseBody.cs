@@ -10,21 +10,21 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
 {
     public class ListDoctorJobsStatsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The summary of job information.</para>
+        /// <para>The list of task summary information.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public List<ListDoctorJobsStatsResponseBodyData> Data { get; set; }
         public class ListDoctorJobsStatsResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The total number of jobs.</para>
+            /// <para>The total number of tasks.</para>
             /// </summary>
             [NameInMap("AppsCount")]
             [Validation(Required=false)]
             public ListDoctorJobsStatsResponseBodyDataAppsCount AppsCount { get; set; }
             public class ListDoctorJobsStatsResponseBodyDataAppsCount : TeaModel {
                 /// <summary>
-                /// <para>The description of the metric.</para>
+                /// <para>The metric description.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Total apps count</para>
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 public string Description { get; set; }
 
                 /// <summary>
-                /// <para>The name of the metric.</para>
+                /// <para>The metric name.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>appsCount</para>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 public string Name { get; set; }
 
                 /// <summary>
-                /// <para>The unit of the metric.</para>
+                /// <para>The metric unit.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>&quot;&quot;</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 public string Unit { get; set; }
 
                 /// <summary>
-                /// <para>The value of the metric.</para>
+                /// <para>The metric value.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>123</para>
@@ -66,14 +66,14 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
             }
 
             /// <summary>
-            /// <para>The aggregated amount of memory that is allocated to the job multiplied by the number of seconds the job has been running.</para>
+            /// <para>The total memory usage.</para>
             /// </summary>
             [NameInMap("MemSeconds")]
             [Validation(Required=false)]
             public ListDoctorJobsStatsResponseBodyDataMemSeconds MemSeconds { get; set; }
             public class ListDoctorJobsStatsResponseBodyDataMemSeconds : TeaModel {
                 /// <summary>
-                /// <para>The description of the metric.</para>
+                /// <para>The metric description.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Total memory usage over time in seconds</para>
@@ -83,7 +83,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 public string Description { get; set; }
 
                 /// <summary>
-                /// <para>The name of the metric.</para>
+                /// <para>The metric name.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>memSeconds</para>
@@ -93,7 +93,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 public string Name { get; set; }
 
                 /// <summary>
-                /// <para>The unit of the metric.</para>
+                /// <para>The metric unit.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>MB * Sec</para>
@@ -103,7 +103,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 public string Unit { get; set; }
 
                 /// <summary>
-                /// <para>The value of the metric.</para>
+                /// <para>The metric value.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>12312312</para>
@@ -115,7 +115,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
             }
 
             /// <summary>
-            /// <para>The YARN queue to which the job was submitted.</para>
+            /// <para>The YARN queue to which the task is submitted.</para>
             /// 
             /// <b>Example:</b>
             /// <para>DW</para>
@@ -125,7 +125,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
             public string Queue { get; set; }
 
             /// <summary>
-            /// <para>The type of the compute engine.</para>
+            /// <para>The computing engine type.</para>
             /// 
             /// <b>Example:</b>
             /// <para>SPARK</para>
@@ -135,7 +135,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
             public string Type { get; set; }
 
             /// <summary>
-            /// <para>The username that is used to submit the job.</para>
+            /// <para>The username of the user who submitted the task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>DW</para>
@@ -145,14 +145,14 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
             public string User { get; set; }
 
             /// <summary>
-            /// <para>The aggregated number of vCPUs that are allocated to the job multiplied by the number of seconds the job has been running.</para>
+            /// <para>The total CPU usage.</para>
             /// </summary>
             [NameInMap("VcoreSeconds")]
             [Validation(Required=false)]
             public ListDoctorJobsStatsResponseBodyDataVcoreSeconds VcoreSeconds { get; set; }
             public class ListDoctorJobsStatsResponseBodyDataVcoreSeconds : TeaModel {
                 /// <summary>
-                /// <para>The description of the metric.</para>
+                /// <para>The metric description.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Total vcore usage over time in seconds</para>
@@ -162,7 +162,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 public string Description { get; set; }
 
                 /// <summary>
-                /// <para>The name of the metric.</para>
+                /// <para>The metric name.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>vcoreSeconds</para>
@@ -172,7 +172,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 public string Name { get; set; }
 
                 /// <summary>
-                /// <para>The unit of the metric.</para>
+                /// <para>The metric unit.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>VCores * Sec</para>
@@ -182,7 +182,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 public string Unit { get; set; }
 
                 /// <summary>
-                /// <para>The value of the metric.</para>
+                /// <para>The metric value.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>11123</para>
@@ -196,7 +196,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         }
 
         /// <summary>
-        /// <para>The maximum number of entries returned.</para>
+        /// <para>The maximum number of records returned in the current request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -206,7 +206,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>A pagination token.</para>
+        /// <para>The pagination token that indicates the position from which to start the next read.</para>
         /// 
         /// <b>Example:</b>
         /// <para>DD6B1B2A-5837-5237-ABE4-FF0C89568980</para>
@@ -226,7 +226,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of entries returned.</para>
+        /// <para>The total number of records that meet the request conditions.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>

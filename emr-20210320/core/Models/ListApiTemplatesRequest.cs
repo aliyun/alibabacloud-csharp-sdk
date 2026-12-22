@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
 {
     public class ListApiTemplatesRequest : TeaModel {
         /// <summary>
-        /// <para>The API operation name.</para>
+        /// <para>The name of the API operation.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string ApiName { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of records to return in a single request.</para>
+        /// <para>The maximum number of records to return per request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The starting position for the read operation.</para>
+        /// <para>The token that specifies the position from which to start reading.</para>
         /// 
         /// <b>Example:</b>
         /// <para>DD6B1B2A-5837-5237-ABE4-FF0C89568980</para>
@@ -62,7 +62,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string ResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>The cluster template ID.</para>
+        /// <para>The ID of the cluster template.</para>
         /// 
         /// <b>Example:</b>
         /// <para>at-41b4c6a0fc63****</para>
@@ -72,7 +72,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string TemplateId { get; set; }
 
         /// <summary>
-        /// <para>A list of API template IDs.</para>
+        /// <para>The list of API template IDs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[&quot;AT-****&quot;]</para>

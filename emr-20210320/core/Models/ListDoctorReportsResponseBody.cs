@@ -10,68 +10,24 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
 {
     public class ListDoctorReportsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The reports.</para>
+        /// <para>The list of reports.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public List<ListDoctorReportsResponseBodyData> Data { get; set; }
         public class ListDoctorReportsResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The component types.</para>
-            /// <para>Valid values:</para>
-            /// <list type="bullet">
-            /// <item><description><para>compute</para>
-            /// <!-- -->
-            /// 
-            /// <!-- -->
-            /// 
-            /// <!-- -->
-            /// </description></item>
-            /// <item><description><para>hive</para>
-            /// <!-- -->
-            /// 
-            /// <!-- -->
-            /// 
-            /// <!-- -->
-            /// </description></item>
-            /// <item><description><para>hdfs</para>
-            /// <!-- -->
-            /// 
-            /// <!-- -->
-            /// 
-            /// <!-- -->
-            /// </description></item>
-            /// <item><description><para>yarn</para>
-            /// <!-- -->
-            /// 
-            /// <!-- -->
-            /// 
-            /// <!-- -->
-            /// </description></item>
-            /// <item><description><para>oss</para>
-            /// <!-- -->
-            /// 
-            /// <!-- -->
-            /// 
-            /// <!-- -->
-            /// </description></item>
-            /// <item><description><para>hbase</para>
-            /// <!-- -->
-            /// 
-            /// <!-- -->
-            /// 
-            /// <!-- --></description></item>
-            /// </list>
+            /// <para>The list of component types.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>null</para>
+            /// <para>[&quot;compute&quot;]</para>
             /// </summary>
             [NameInMap("ComponentTypes")]
             [Validation(Required=false)]
             public List<string> ComponentTypes { get; set; }
 
             /// <summary>
-            /// <para>The date on which the report was generated.</para>
+            /// <para>The date of the report. The format is YYYY-MM-DD.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2023-06-29</para>
@@ -98,10 +54,10 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 public int? Score { get; set; }
 
                 /// <summary>
-                /// <para>The optimization suggestion.</para>
+                /// <para>The optimization suggestions.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <h3>Compute health score: 88. The cluster is in healthy state. Keep it up.</h3><list type="bullet"><item><description><b>Compute task scan</b><list type="bullet"><item><description>Scanned 1518 compute tasks in the cluster: <span style=\\"color: #D93026;\\">209 tasks in unhealthy state</span>, <span style=\\"color: #F1A600;\\">596 tasks in sub-healthy state</span>, <span style=\\"color: #1E8E3E;\\">713 tasks in healthy state</span>.</description></item></list><list type="bullet"><item><description>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1518 Tez tasks with a weighted average score of 88. Memory usage accounts for 100.0% of the cluster, CPU usage accounts for 100.0% of the cluster. 209 tasks are in unhealthy state, 596 tasks are in sub-healthy state.</description></item></list><list type="bullet">Click \\"View Details\\" in the task detail list below to view specific issues and solutions. The \\"Low-Score Task Compute Memory Time (GB*Sec) Top 20\\" table is sorted by memory time usage. Large tasks may have a greater impact on the overall cluster, so prioritize them.</list><item><description><b><span style=\\"color: #D93026;\\">Low memory utilization</span></b><list type="bullet"><item><description>Overall cluster memory utilization is 47.8%, which is relatively low. Compute resources are being wasted. Prioritize optimizing TOP tasks with high memory compute time but low memory utilization.</description></item></list><list type="bullet"><item><description>Tez jobs have an average memory utilization of 47.8%.</description></item></list></description></item></list>
+                /// <h3> The compute health score is 88. The cluster is in a healthy state. Keep it up. </h3><list type="bullet"><item><description><b>Compute task scan</b><list type="bullet"><item><description>A total of 1,518 compute tasks in the cluster were scanned, including <span style=\"\"color: #D93026; \"\">209 tasks in an unhealthy state</span>, <span style=\"\"color: #F1A600; \"\">596 tasks in a sub-healthy state</span>, and <span style=\"\"color: #1E8E3E; \"\">713 tasks in a healthy state</span>. </list><list type="bullet">Details:<item><description>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;There are 1,518 Tez tasks with a weighted average score of 88. The memory usage accounts for 100.0% of the overall cluster, and the CPU usage accounts for 100.0% of the overall cluster. Among them, 209 tasks are in an unhealthy state and 596 tasks are in a sub-healthy state.</description></item></list><list type="bullet">You can click \"\"View Details\"\" in the task details list below to view specific issues and solutions. The \"\"Top 20 Low-score Tasks by Memory Compute Time (GB*Sec)\"\" table is sorted by memory compute time. Because large tasks may have a greater impact on the overall cluster, prioritize them.</list><item><description><b><span style=\"\"color: #D93026; \"\">Low memory utilization</span></b><list type="bullet"><item><description>The overall memory utilization of the cluster is 47.8%, which is relatively low. This indicates a waste of compute resources. Prioritize optimizing the top tasks that have large memory compute time and low memory utilization.</list><list type="bullet"><item><description>Among them, the average memory utilization of Tez jobs is 47.8%. </list></list>
                 /// </summary>
                 [NameInMap("Suggestion")]
                 [Validation(Required=false)]
@@ -111,7 +67,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 /// <para>The summary of the report.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <h4>[Compute Check] Compute health score: 88. Good health. Keep it up.</h4><p style=\\"text-indent:2em\\">Most tasks in the cluster are in healthy state.</para><p style=\\"text-indent:2em\\">Cluster memory utilization: 47.8%, relatively low.</para>
+                /// <h4> [Compute Detection] The compute health score is 88, which indicates good health. Keep up the good work. </h4><p style=\"\"text-indent:2em\"\">Most tasks in the cluster remain in a healthy state. </para><p style=\"\"text-indent:2em\"\">The memory utilization of the cluster is 47.8%, which is relatively low. </para>
                 /// </summary>
                 [NameInMap("Summary")]
                 [Validation(Required=false)]
@@ -122,7 +78,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         }
 
         /// <summary>
-        /// <para>The maximum number of entries returned.</para>
+        /// <para>The maximum number of records returned in the current request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -132,7 +88,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>A pagination token.</para>
+        /// <para>The token that indicates the position of the returned data.</para>
         /// 
         /// <b>Example:</b>
         /// <para>DD6B1B2A-5837-5237-ABE4-FF0C89568980</para>
@@ -152,7 +108,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of entries returned.</para>
+        /// <para>The total number of records that meet the request conditions.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>

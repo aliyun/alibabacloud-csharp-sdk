@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
 {
     public class MetricsTrigger : TeaModel {
         /// <summary>
-        /// <para>The logical relationship between multiple metrics. Valid values:</para>
+        /// <para>The multi-metric logical relationship. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>And</description></item>
-        /// <item><description>Or (default)</description></item>
+        /// <item><description>And: AND.</description></item>
+        /// <item><description>Or: OR. Default value.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -24,14 +24,14 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string ConditionLogicOperator { get; set; }
 
         /// <summary>
-        /// <para>The trigger conditions for the metric.</para>
+        /// <para>The list of metric trigger conditions.</para>
         /// </summary>
         [NameInMap("Conditions")]
         [Validation(Required=false)]
         public List<TriggerCondition> Conditions { get; set; }
 
         /// <summary>
-        /// <para>The cooldown interval. Unit: seconds. Valid values: 0 to 10800.</para>
+        /// <para>The cooldown period. Unit: seconds. Valid values: 0 to 10800.</para>
         /// 
         /// <b>Example:</b>
         /// <para>300</para>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public int? CoolDownInterval { get; set; }
 
         /// <summary>
-        /// <para>The number of times that the statistics are collected. This parameter is required. Valid values: 1 to 5.</para>
+        /// <para>The evaluation count. This parameter is required. Valid values: 1 to 5.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -52,14 +52,14 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public int? EvaluationCount { get; set; }
 
         /// <summary>
-        /// <para>The limits on time.</para>
+        /// <para>The time constraints.</para>
         /// </summary>
         [NameInMap("TimeConstraints")]
         [Validation(Required=false)]
         public List<TimeConstraint> TimeConstraints { get; set; }
 
         /// <summary>
-        /// <para>The time window for statistics. This parameter is required. Unit: seconds. Valid values: 30 to 1800.</para>
+        /// <para>The time window. This parameter is required. Unit: seconds. Valid values: 30 to 1800.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

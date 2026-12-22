@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
 {
     public class ListApplicationsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The applications.</para>
+        /// <para>The list of applications.</para>
         /// </summary>
         [NameInMap("Applications")]
         [Validation(Required=false)]
         public List<ListApplicationsResponseBodyApplications> Applications { get; set; }
         public class ListApplicationsResponseBodyApplications : TeaModel {
             /// <summary>
-            /// <para>The application name.</para>
+            /// <para>The name of the application.</para>
             /// 
             /// <b>Example:</b>
             /// <para>HDFS</para>
@@ -27,12 +27,12 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
             public string ApplicationName { get; set; }
 
             /// <summary>
-            /// <para>The status of the applications. Valid values:</para>
+            /// <para>The aggregation operation status of component instances. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>STOPPED: At least one application is in the Stopped state.</description></item>
-            /// <item><description>RUNNING: All applications are in the Running state.</description></item>
+            /// <item><description>STOPPED: At least one component instance is in the STOPPED state. </description></item>
+            /// <item><description>RUNNING: All component instances are in the RUNNING state.</description></item>
             /// </list>
-            /// <para>This parameter is returned only for DataLake, OLAP, Dataflow, DataServing, and custom clusters. For other types of clusters, no value is returned for this parameter.</para>
+            /// <para>This parameter is valid only for DATALAKE, OLAP, DATAFLOW, DATASERVING, and CUSTOM clusters. For other cluster types, an empty value is returned.</para>
             /// 
             /// <b>Example:</b>
             /// <para>RUNNING</para>
@@ -55,7 +55,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
             public string ApplicationVersion { get; set; }
 
             /// <summary>
-            /// <para>The community edition.</para>
+            /// <para>The community version.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2.8.5</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         }
 
         /// <summary>
-        /// <para>The number of entries per page.</para>
+        /// <para>The maximum number of entries returned per page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The page number of the next page returned.</para>
+        /// <para>The next token.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of pages.</para>
+        /// <para>The maximum number of results to return.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>

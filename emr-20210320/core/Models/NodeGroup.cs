@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
 {
     public class NodeGroup : TeaModel {
         /// <summary>
-        /// <para>The additional security group IDs.</para>
+        /// <para>The security group IDs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[&quot;sg-hp3abbae8lb6lmb1****&quot;]</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public List<string> AdditionalSecurityGroupIds { get; set; }
 
         /// <summary>
-        /// <para>Applies only when <c>NodeResizeStrategy</c> is set to <c>COST_OPTIMIZED</c>. If set to <c>true</c>, the system creates Pay-As-You-Go instances to meet the target capacity if it fails to create enough spot instances due to price or inventory constraints.</para>
+        /// <para>Specifies whether to automatically create pay-as-you-go instances to meet the required number of ECS instances when the nodeResizeStrategy parameter is set to COST_OPTIMIZED and sufficient spot instances cannot be created due to price or inventory constraints.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -30,30 +30,27 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public bool? CompensateWithOnDemand { get; set; }
 
         /// <summary>
-        /// <para>The configurations of the cost-optimized mode.</para>
+        /// <para>The configuration of the cost optimization mode.</para>
         /// </summary>
         [NameInMap("CostOptimizedConfig")]
         [Validation(Required=false)]
         public CostOptimizedConfig CostOptimizedConfig { get; set; }
 
         /// <summary>
-        /// <para>The data disks.</para>
+        /// <para>The data cloud disks.</para>
         /// </summary>
         [NameInMap("DataDisks")]
         [Validation(Required=false)]
         public List<DataDisk> DataDisks { get; set; }
 
         /// <summary>
-        /// <para>The Deployment Set strategy. Valid values:</para>
+        /// <para>The deployment set strategy. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>NONE: Does not use a Deployment Set.</para>
-        /// </description></item>
-        /// <item><description><para>CLUSTER: Uses a cluster-level Deployment Set.</para>
-        /// </description></item>
-        /// <item><description><para>NODE_GROUP: Uses a node group-level Deployment Set.</para>
-        /// </description></item>
+        /// <item><description>NONE: Does not use a deployment set.</description></item>
+        /// <item><description>CLUSTER: Uses a cluster-level deployment set.</description></item>
+        /// <item><description>NODE_GROUP: Uses a node group-level deployment set.</description></item>
         /// </list>
-        /// <para>Default: <c>NONE</c>.</para>
+        /// <para>Default value: NONE.</para>
         /// 
         /// <b>Example:</b>
         /// <para>NONE</para>
@@ -63,12 +60,10 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string DeploymentSetStrategy { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable graceful shutdown for components deployed in the node group. Valid values:</para>
+        /// <para>Specifies whether to enable graceful shutdown for components deployed on the node group. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>true: Enables graceful shutdown.</para>
-        /// </description></item>
-        /// <item><description><para>false: Disables graceful shutdown.</para>
-        /// </description></item>
+        /// <item><description>true: Enables graceful shutdown.</description></item>
+        /// <item><description>false: Disables graceful shutdown.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -79,7 +74,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public bool? GracefulShutdown { get; set; }
 
         /// <summary>
-        /// <para>The instance types.</para>
+        /// <para>The collection of instance types.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[&quot;ecs.g6.4xlarge&quot;]</para>
@@ -89,7 +84,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public List<string> InstanceTypes { get; set; }
 
         /// <summary>
-        /// <para>The node group ID.</para>
+        /// <para>The ID of the node group.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ng-869471354ecd****</para>
@@ -99,7 +94,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string NodeGroupId { get; set; }
 
         /// <summary>
-        /// <para>The node group name.</para>
+        /// <para>The name of the node group.</para>
         /// 
         /// <b>Example:</b>
         /// <para>core-1</para>
@@ -121,14 +116,10 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         /// <summary>
         /// <para>The type of the node group. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>MASTER: A master node.</para>
-        /// </description></item>
-        /// <item><description><para>CORE: A core node.</para>
-        /// </description></item>
-        /// <item><description><para>TASK: A task node.</para>
-        /// </description></item>
-        /// <item><description><para>GATEWAY: A gateway node. This value is not applicable to DATALAKE, OLAP, or DATASERVING clusters.</para>
-        /// </description></item>
+        /// <item><description>MASTER: Master node.</description></item>
+        /// <item><description>CORE: Core node.</description></item>
+        /// <item><description>TASK: Task node.</description></item>
+        /// <item><description>GATEWAY: Gateway node. This value is not supported for DATALAKE, OLAP, and DATASERVING.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -139,11 +130,10 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string NodeGroupType { get; set; }
 
         /// <summary>
+        /// <para>The node scale-out strategy. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>COST_OPTIMIZED: The cost-optimized strategy.</para>
-        /// </description></item>
-        /// <item><description><para>PRIORITY: The priority-based strategy.</para>
-        /// </description></item>
+        /// <item><description>COST_OPTIMIZED: Cost optimization strategy.</description></item>
+        /// <item><description>PRIORITY: Priority strategy.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -154,7 +144,11 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string NodeResizeStrategy { get; set; }
 
         /// <summary>
-        /// <para>The payment type. Valid values are <c>Subscription</c> for the subscription billing method and <c>PayAsYouGo</c> for the Pay-As-You-Go billing method.</para>
+        /// <para>The billing method. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>Subscription: Subscription.</description></item>
+        /// <item><description>PayAsYouGo: Pay-as-you-go.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>Subscription</para>
@@ -164,7 +158,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string PaymentType { get; set; }
 
         /// <summary>
-        /// <para>The private pool options.</para>
+        /// <para>The private pool settings for the node group.</para>
         /// </summary>
         [NameInMap("PrivatePoolOptions")]
         [Validation(Required=false)]
@@ -181,21 +175,19 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public int? RunningNodeCount { get; set; }
 
         /// <summary>
-        /// <para>The bid prices for the spot instances. This parameter is effective only when <c>SpotStrategy</c> is set to <c>SpotWithPriceLimit</c>. The array can contain 0 to 100 elements.</para>
+        /// <para>The bid prices for spot instances. This parameter takes effect only when the SpotStrategy parameter is set to SpotWithPriceLimit. The number of array elements N ranges from 0 to 100.</para>
         /// </summary>
         [NameInMap("SpotBidPrices")]
         [Validation(Required=false)]
         public List<SpotBidPrice> SpotBidPrices { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable spot instance remedy. If enabled, the scaling group attempts to create a new instance to replace a spot instance that is about to be reclaimed. Valid values:</para>
+        /// <para>Specifies whether to enable spot instance replenishment. If this feature is enabled, the scaling group attempts to create new instances to replace spot instances that are about to be reclaimed when a system message about the reclamation is received. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>true: Enables spot instance remedy.</para>
-        /// </description></item>
-        /// <item><description><para>false: Disables spot instance remedy.</para>
-        /// </description></item>
+        /// <item><description>true: Enables spot instance replenishment.</description></item>
+        /// <item><description>false: Disables spot instance replenishment.</description></item>
         /// </list>
-        /// <para>Default: <c>false</c>.</para>
+        /// <para>Default value: false.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -205,16 +197,13 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public bool? SpotInstanceRemedy { get; set; }
 
         /// <summary>
-        /// <para>The policy for using spot instances. Valid values:</para>
+        /// <para>The usage policy for spot instances. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>NoSpot: No spot instances are used.</para>
-        /// </description></item>
-        /// <item><description><para>SpotWithPriceLimit: Spot instances are created with a user-defined maximum bid price.</para>
-        /// </description></item>
-        /// <item><description><para>SpotAsPriceGo: The system automatically bids for spot instances. The bid price does not exceed the price of a Pay-As-You-Go instance.</para>
-        /// </description></item>
+        /// <item><description>NoSpot: Does not use spot instances.</description></item>
+        /// <item><description>SpotWithPriceLimit: Uses spot instances with a custom maximum price.</description></item>
+        /// <item><description>SpotAsPriceGo: Uses spot instances with an automatically adjusted maximum price that does not exceed the price of pay-as-you-go instances.</description></item>
         /// </list>
-        /// <para>Default: <c>NoSpot</c>.</para>
+        /// <para>Default value: NoSpot.</para>
         /// 
         /// <b>Example:</b>
         /// <para>NoSpot</para>
@@ -227,14 +216,14 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         /// <para>The reason for the state change.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>手动重启</para>
+        /// <para>Manual restart</para>
         /// </summary>
         [NameInMap("StateChangeReason")]
         [Validation(Required=false)]
         public NodeGroupStateChangeReason StateChangeReason { get; set; }
 
         /// <summary>
-        /// <para>The node group state.</para>
+        /// <para>The state of the node group.</para>
         /// 
         /// <b>Example:</b>
         /// <para>CREATED</para>
@@ -244,14 +233,14 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>The system disk.</para>
+        /// <para>The system cloud disk.</para>
         /// </summary>
         [NameInMap("SystemDisk")]
         [Validation(Required=false)]
         public SystemDisk SystemDisk { get; set; }
 
         /// <summary>
-        /// <para>The VSwitch IDs.</para>
+        /// <para>The collection of vSwitch IDs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[&quot;vsw-hp35g7ya5ymw68mmg****&quot;]</para>

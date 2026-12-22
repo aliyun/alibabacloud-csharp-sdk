@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
 {
     public class ListDoctorJobsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The information about the jobs.</para>
+        /// <para>The task list information.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public List<ListDoctorJobsResponseBodyData> Data { get; set; }
         public class ListDoctorJobsResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The ID of the job that was submitted to YARN.</para>
+            /// <para>The ID of the task submitted to YARN.</para>
             /// 
             /// <b>Example:</b>
             /// <para>application_1607584549220_*****</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
             public string AppId { get; set; }
 
             /// <summary>
-            /// <para>The name of the job.</para>
+            /// <para>The name of the task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>tpcds</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
             public string AppName { get; set; }
 
             /// <summary>
-            /// <para>The total running time of the job. Unit: milliseconds.</para>
+            /// <para>The total running time of the task, in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>242</para>
@@ -47,13 +47,13 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
             public long? ElapsedTime { get; set; }
 
             /// <summary>
-            /// <para>The final state of the job. Valid values:</para>
+            /// <para>The final execution status of the application. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>SUCCEEDED</description></item>
-            /// <item><description>FAILED</description></item>
-            /// <item><description>KILLED</description></item>
-            /// <item><description>ENDED</description></item>
-            /// <item><description>UNDEFINED</description></item>
+            /// <item><description>SUCCEEDED: The application succeeded.</description></item>
+            /// <item><description>FAILED: The application failed.</description></item>
+            /// <item><description>KILLED: The application was killed.</description></item>
+            /// <item><description>ENDED: The application ended.</description></item>
+            /// <item><description>UNDEFINED: The status is undefined.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
             public string FinalStatus { get; set; }
 
             /// <summary>
-            /// <para>The end time of the job. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC. Unit: milliseconds.</para>
+            /// <para>The time when the task was finished. The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1683690929000</para>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
             public long? FinishTime { get; set; }
 
             /// <summary>
-            /// <para>The time when the job was started. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC. Unit: milliseconds.</para>
+            /// <para>The time when the task was started. The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1672148400000</para>
@@ -84,14 +84,14 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
             public long? LaunchTime { get; set; }
 
             /// <summary>
-            /// <para>The data about the metrics.</para>
+            /// <para>The metric data.</para>
             /// </summary>
             [NameInMap("Metrics")]
             [Validation(Required=false)]
             public ListDoctorJobsResponseBodyDataMetrics Metrics { get; set; }
             public class ListDoctorJobsResponseBodyDataMetrics : TeaModel {
                 /// <summary>
-                /// <para>The amount of memory consumed.</para>
+                /// <para>The memory usage.</para>
                 /// </summary>
                 [NameInMap("MemSeconds")]
                 [Validation(Required=false)]
@@ -191,7 +191,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
             }
 
             /// <summary>
-            /// <para>The YARN queue to which the job was submitted.</para>
+            /// <para>The YARN queue to which the task was submitted.</para>
             /// 
             /// <b>Example:</b>
             /// <para>DW</para>
@@ -201,7 +201,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
             public string Queue { get; set; }
 
             /// <summary>
-            /// <para>The time when the job was submitted. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC. Unit: milliseconds.</para>
+            /// <para>The time when the task was submitted. The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1675180800000</para>
@@ -211,11 +211,11 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
             public long? StartTime { get; set; }
 
             /// <summary>
-            /// <para>The running state of the job. Valid values:</para>
+            /// <para>The execution state of the application. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>FINISHED</description></item>
-            /// <item><description>FAILED</description></item>
-            /// <item><description>KILLED</description></item>
+            /// <item><description>FINISHED: The application is finished.</description></item>
+            /// <item><description>FAILED: The application failed.</description></item>
+            /// <item><description>KILLED: The application was killed.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -236,7 +236,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
             public string Type { get; set; }
 
             /// <summary>
-            /// <para>The username that was used to submit the job.</para>
+            /// <para>The username of the user who submitted the task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>DW</para>
@@ -248,7 +248,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         }
 
         /// <summary>
-        /// <para>The maximum number of entries returned.</para>
+        /// <para>The maximum number of entries returned in the current request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -258,7 +258,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>A pagination token.</para>
+        /// <para>The pagination token that indicates the position of the next query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>DD6B1B2A-5837-5237-ABE4-FF0C89568980</para>
@@ -278,7 +278,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of entries returned.</para>
+        /// <para>The total number of entries that meet the query conditions.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>

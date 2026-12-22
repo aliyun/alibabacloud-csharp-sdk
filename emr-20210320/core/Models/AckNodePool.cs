@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
 {
     public class AckNodePool : TeaModel {
         /// <summary>
-        /// <para>节点池ID。</para>
+        /// <para>The node pool ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>npe76629caa1b14a73bf3e47c6d481****</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string NodePoolId { get; set; }
 
         /// <summary>
-        /// <para>ACK节点选择器。</para>
+        /// <para>The ACK node selector.</para>
         /// </summary>
         [NameInMap("NodeSelector")]
         [Validation(Required=false)]

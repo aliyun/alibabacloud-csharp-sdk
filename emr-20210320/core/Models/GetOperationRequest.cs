@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
 {
     public class GetOperationRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the cluster that you want to query.</para>
+        /// <para>The cluster ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -22,7 +22,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
 
         /// <summary>
         /// <para>The operation ID.</para>
-        /// <para>References:</para>
+        /// <para>Reference values:</para>
         /// <list type="bullet">
         /// <item><description><a href="https://help.aliyun.com/document_detail/454393.html">CreateCluster</a></description></item>
         /// <item><description><a href="https://help.aliyun.com/document_detail/454397.html">IncreaseNodes</a></description></item>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string OperationId { get; set; }
 
         /// <summary>
-        /// <para>The district ID.</para>
+        /// <para>The region ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

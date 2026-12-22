@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string ClusterType { get; set; }
 
         /// <summary>
-        /// <para>Specifies the deployment mode.</para>
+        /// <para>The deployment mode.</para>
         /// 
         /// <b>Example:</b>
         /// <para>HA</para>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string InstanceType { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the instance type is for an instance type change. A value of true indicates an instance type change.</para>
+        /// <para>Specifies whether to change the specifications.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>

@@ -10,21 +10,27 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
 {
     public class OperationData : TeaModel {
         /// <summary>
-        /// <para>The number of units actually delivered.</para>
+        /// <para>actualDeliveredAmounts</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>10</para>
         /// </summary>
         [NameInMap("actualDeliveredAmounts")]
         [Validation(Required=false)]
         public int? ActualDeliveredAmounts { get; set; }
 
         /// <summary>
-        /// <para>The IDs of instances that could not be refunded.</para>
+        /// <para>The list of instance IDs for which refunds failed.</para>
         /// </summary>
         [NameInMap("failedRefundInstanceIds")]
         [Validation(Required=false)]
         public List<string> FailedRefundInstanceIds { get; set; }
 
         /// <summary>
-        /// <para>The number of units requested.</para>
+        /// <para>toBeDeliveredAmounts</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>5</para>
         /// </summary>
         [NameInMap("toBeDeliveredAmounts")]
         [Validation(Required=false)]

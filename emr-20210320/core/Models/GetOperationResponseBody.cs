@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
 {
     public class GetOperationResponseBody : TeaModel {
         /// <summary>
-        /// <para>The operation that was performed.</para>
+        /// <para>The operation.</para>
         /// </summary>
         [NameInMap("Operation")]
         [Validation(Required=false)]
         public Operation Operation { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>9E3A7161-EB7B-172B-8D18-FFB06BA3896A</para>

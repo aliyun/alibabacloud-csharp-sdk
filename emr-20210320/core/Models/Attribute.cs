@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
 {
     public class Attribute : TeaModel {
         /// <summary>
-        /// <para>键。</para>
+        /// <para>The key.</para>
         /// 
         /// <b>Example:</b>
         /// <para>currentYarnRangerPluginState</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string Key { get; set; }
 
         /// <summary>
-        /// <para>值。</para>
+        /// <para>The value.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

@@ -10,12 +10,10 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
 {
     public class NodeAttributes : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to enable encryption for the data disk. For more information, see &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/ecs/user-guide/encrypt-a-data-disk">Encrypt a data disk</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/ecs/user-guide/encryption-overview">Encrypt a data disk</a>. Valid values:</para>
+        /// <para>Specifies whether to enable encryption for the data cloud disk. For more information, see &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/ecs/user-guide/encrypt-a-data-disk">Encrypt encrypted data cloud disk</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/ecs/user-guide/encryption-overview">Encrypt encrypted data cloud disk</a>. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>true: Enables encryption.</para>
-        /// </description></item>
-        /// <item><description><para>false (default): Disables encryption.</para>
-        /// </description></item>
+        /// <item><description>true: Enables encryption.</description></item>
+        /// <item><description>false: Disables encryption. This is the default value.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -26,7 +24,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public bool? DataDiskEncrypted { get; set; }
 
         /// <summary>
-        /// <para>The ID of the KMS key for the data disk.</para>
+        /// <para>The KMS key ID for the data cloud disk.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0e478b7a-4262-4802-b8cb-00d3fb40****</para>
@@ -36,7 +34,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string DataDiskKMSKeyId { get; set; }
 
         /// <summary>
-        /// <para>The SSH key pair for logging on to the ECS instances.</para>
+        /// <para>The ECS SSH logon key.</para>
         /// 
         /// <b>Example:</b>
         /// <para>emr_login</para>
@@ -46,7 +44,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string KeyPairName { get; set; }
 
         /// <summary>
-        /// <para>The password of the root user for the master node. This parameter is left empty in the response of an API call.</para>
+        /// <para>The root password of the master node. This parameter is returned as empty in API responses.</para>
         /// 
         /// <b>Example:</b>
         /// <para>EAQ#86****</para>
@@ -56,8 +54,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string MasterRootPassword { get; set; }
 
         /// <summary>
-        /// <para>The RAM role that is attached to the ECS instances to access other cloud resources.
-        /// Default value: AliyunECSInstanceForEMRRole.</para>
+        /// <para>The RAM role bound for ECS resource access. Default value: AliyunECSInstanceForEMRRole.</para>
         /// 
         /// <b>Example:</b>
         /// <para>AliyunECSInstanceForEMRRole</para>
@@ -67,7 +64,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string RamRole { get; set; }
 
         /// <summary>
-        /// <para>The ID of the security group. EMR supports only basic security groups and does not support enterprise security groups.</para>
+        /// <para>The security group ID. EMR supports only common security groups and does not support advanced security groups.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -78,12 +75,10 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string SecurityGroupId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable disk encryption for the system disk. Valid values:</para>
+        /// <para>Specifies whether to enable encryption for the system cloud disk. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>true: Enables encryption.</para>
-        /// </description></item>
-        /// <item><description><para>false (default): Disables encryption.</para>
-        /// </description></item>
+        /// <item><description>true: Enables encryption.</description></item>
+        /// <item><description>false: Disables encryption. This is the default value.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -94,7 +89,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public bool? SystemDiskEncrypted { get; set; }
 
         /// <summary>
-        /// <para>The ID of the KMS key.</para>
+        /// <para>The KMS key ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0e478b7a-4262-4802-b8cb-00d3fb40****</para>
@@ -104,7 +99,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string SystemDiskKMSKeyId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the VPC.</para>
+        /// <para>The VPC ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -115,7 +110,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string VpcId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the zone.</para>
+        /// <para>The zone ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

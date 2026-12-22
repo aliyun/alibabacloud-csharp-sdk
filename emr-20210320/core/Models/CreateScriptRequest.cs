@@ -34,10 +34,8 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         /// <summary>
         /// <para>The script type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>BOOTSTRAP: an ECS instance bootstrap script.</para>
-        /// </description></item>
-        /// <item><description><para>NORMAL: a normal script.</para>
-        /// </description></item>
+        /// <item><description>BOOTSTRAP: bootstrap script for ECS instances</description></item>
+        /// <item><description>NORMAL: normal script</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -57,7 +55,10 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public List<Script> Scripts { get; set; }
 
         /// <summary>
-        /// <para>The timeout period for manually executing the script. This parameter is not supported for bootstrap scripts.</para>
+        /// <para>The timeout period for manually executing a script, in seconds. Valid values: 1 to 300. Default value: 180. This parameter is not supported for bootstrap scripts.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>180</para>
         /// </summary>
         [NameInMap("TimeoutSecs")]
         [Validation(Required=false)]

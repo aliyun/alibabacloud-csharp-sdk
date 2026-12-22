@@ -27,17 +27,21 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         [Validation(Required=false)]
         public string ClusterId { get; set; }
 
+        /// <summary>
+        /// <para>The configuration scope. Valid values: CLUSTER, NODE_GROUP, NODE, and ALL.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>CLUSTER</para>
+        /// </summary>
         [NameInMap("ConfigScope")]
         [Validation(Required=false)]
         public string ConfigScope { get; set; }
 
         /// <summary>
-        /// <para>The mode for exporting service configurations. Valid values:</para>
+        /// <para>The export mode for service configurations. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>MODIFICATION</para>
-        /// </description></item>
-        /// <item><description><para>ALL</para>
-        /// </description></item>
+        /// <item><description>MODIFICATION</description></item>
+        /// <item><description>ALL</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -48,12 +52,10 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string ExportMode { get; set; }
 
         /// <summary>
-        /// <para>The file format of the exported application configurations. Valid values:</para>
+        /// <para>The file format for exporting application configurations. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>JSON</para>
-        /// </description></item>
-        /// <item><description><para>XML</para>
-        /// </description></item>
+        /// <item><description>JSON</description></item>
+        /// <item><description>XML</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -63,10 +65,16 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         [Validation(Required=false)]
         public string FileFormat { get; set; }
 
+        /// <summary>
+        /// <para>The list of node group IDs.</para>
+        /// </summary>
         [NameInMap("NodeGroupIds")]
         [Validation(Required=false)]
         public List<string> NodeGroupIds { get; set; }
 
+        /// <summary>
+        /// <para>The list of node IDs.</para>
+        /// </summary>
         [NameInMap("NodeIds")]
         [Validation(Required=false)]
         public List<string> NodeIds { get; set; }

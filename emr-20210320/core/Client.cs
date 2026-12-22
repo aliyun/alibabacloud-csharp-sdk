@@ -18,6 +18,9 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            this._productId = "Emr";
+            AlibabaCloud.GatewayPop.Client gatewayClient = new AlibabaCloud.GatewayPop.Client();
+            this._spi = gatewayClient;
             this._endpointRule = "regional";
             this._endpointMap = new Dictionary<string, string>
             {
@@ -63,21 +66,6 @@ namespace AlibabaCloud.SDK.Emr20210320
                 {"cn-zhengzhou-nebula-1", "emr.aliyuncs.com"},
                 {"eu-west-1-oxs", "emr.aliyuncs.com"},
                 {"rus-west-1-pop", "emr.aliyuncs.com"},
-                {"us-east-1", "emr.us-east-1.aliyuncs.com"},
-                {"me-east-1", "emr.me-east-1.aliyuncs.com"},
-                {"me-central-1", "emr.me-central-1.aliyuncs.com"},
-                {"eu-west-1", "emr.eu-west-1.aliyuncs.com"},
-                {"eu-central-1", "emr.eu-central-1.aliyuncs.com"},
-                {"cn-zhangjiakou", "emr.cn-zhangjiakou.aliyuncs.com"},
-                {"cn-wulanchabu", "emr.cn-wulanchabu.aliyuncs.com"},
-                {"cn-qingdao", "emr.cn-qingdao.aliyuncs.com"},
-                {"cn-huhehaote", "emr.cn-huhehaote.aliyuncs.com"},
-                {"cn-hongkong", "emr.cn-hongkong.aliyuncs.com"},
-                {"cn-heyuan-acdr-1", "emr.cn-heyuan-acdr-1.aliyuncs.com"},
-                {"cn-chengdu", "emr.cn-chengdu.aliyuncs.com"},
-                {"ap-southeast-5", "emr.ap-southeast-5.aliyuncs.com"},
-                {"ap-southeast-3", "emr.ap-southeast-3.aliyuncs.com"},
-                {"ap-northeast-1", "emr.ap-northeast-1.aliyuncs.com"},
             };
             CheckConfig(config);
             this._endpoint = GetEndpoint("emr", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
@@ -663,7 +651,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a bootstrap script or a regular cluster script.</para>
+        /// <para>Creates a bootstrap script or a script for common clusters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -721,7 +709,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a bootstrap script or a regular cluster script.</para>
+        /// <para>Creates a bootstrap script or a script for common clusters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -779,7 +767,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a bootstrap script or a regular cluster script.</para>
+        /// <para>Creates a bootstrap script or a script for common clusters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -797,7 +785,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a bootstrap script or a regular cluster script.</para>
+        /// <para>Creates a bootstrap script or a script for common clusters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -971,7 +959,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Scales in a target node group.</para>
+        /// <para>Scales in the specified node group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1037,7 +1025,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Scales in a target node group.</para>
+        /// <para>Scales in the specified node group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1103,7 +1091,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Scales in a target node group.</para>
+        /// <para>Scales in the specified node group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1121,7 +1109,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Scales in a target node group.</para>
+        /// <para>Scales in the specified node group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1411,7 +1399,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a created cluster node group.</para>
+        /// <para>Deletes a cluster node group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1465,7 +1453,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a created cluster node group.</para>
+        /// <para>Deletes a cluster node group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1519,7 +1507,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a created cluster node group.</para>
+        /// <para>Deletes a cluster node group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1537,7 +1525,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a created cluster node group.</para>
+        /// <para>Deletes a cluster node group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1871,7 +1859,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Exports the configurations of a specified service in a cluster.</para>
+        /// <para>Exports the specified service configurations of a cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1941,7 +1929,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Exports the configurations of a specified service in a cluster.</para>
+        /// <para>Exports the specified service configurations of a cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2011,7 +1999,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Exports the configurations of a specified service in a cluster.</para>
+        /// <para>Exports the specified service configurations of a cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2029,7 +2017,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Exports the configurations of a specified service in a cluster.</para>
+        /// <para>Exports the specified service configurations of a cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2047,7 +2035,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the detailed configuration information about an API operation template.</para>
+        /// <para>Retrieves the detailed configuration information of a specific API template.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2093,7 +2081,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the detailed configuration information about an API operation template.</para>
+        /// <para>Retrieves the detailed configuration information of a specific API template.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2139,7 +2127,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the detailed configuration information about an API operation template.</para>
+        /// <para>Retrieves the detailed configuration information of a specific API template.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2157,7 +2145,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the detailed configuration information about an API operation template.</para>
+        /// <para>Retrieves the detailed configuration information of a specific API template.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2331,7 +2319,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of an Auto Scaling activity.</para>
+        /// <para>Retrieves the details of an elastic scaling activity.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2381,7 +2369,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of an Auto Scaling activity.</para>
+        /// <para>Retrieves the details of an elastic scaling activity.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2431,7 +2419,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of an Auto Scaling activity.</para>
+        /// <para>Retrieves the details of an elastic scaling activity.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2449,7 +2437,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of an Auto Scaling activity.</para>
+        /// <para>Retrieves the details of an elastic scaling activity.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2467,7 +2455,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a custom Auto Scaling policy.</para>
+        /// <para>Queries the custom elastic scaling policy.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2517,7 +2505,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a custom Auto Scaling policy.</para>
+        /// <para>Queries the custom elastic scaling policy.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2567,7 +2555,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a custom Auto Scaling policy.</para>
+        /// <para>Queries the custom elastic scaling policy.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2585,7 +2573,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a custom Auto Scaling policy.</para>
+        /// <para>Queries the custom elastic scaling policy.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2603,7 +2591,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the details of a cluster.</para>
+        /// <para>Retrieves the details of a cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2649,7 +2637,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the details of a cluster.</para>
+        /// <para>Retrieves the details of a cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2695,7 +2683,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the details of a cluster.</para>
+        /// <para>Retrieves the details of a cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2713,7 +2701,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the details of a cluster.</para>
+        /// <para>Retrieves the details of a cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2731,7 +2719,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the clone metadata of an E-MapReduce (EMR) cluster. You can use this metadata to quickly create a cluster by calling the CreateCluster operation.</para>
+        /// <para>Retrieves the metadata for cloning an EMR cluster to facilitate quick cluster creation by using the CreateCluster API.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2777,7 +2765,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the clone metadata of an E-MapReduce (EMR) cluster. You can use this metadata to quickly create a cluster by calling the CreateCluster operation.</para>
+        /// <para>Retrieves the metadata for cloning an EMR cluster to facilitate quick cluster creation by using the CreateCluster API.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2823,7 +2811,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the clone metadata of an E-MapReduce (EMR) cluster. You can use this metadata to quickly create a cluster by calling the CreateCluster operation.</para>
+        /// <para>Retrieves the metadata for cloning an EMR cluster to facilitate quick cluster creation by using the CreateCluster API.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2841,7 +2829,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the clone metadata of an E-MapReduce (EMR) cluster. You can use this metadata to quickly create a cluster by calling the CreateCluster operation.</para>
+        /// <para>Retrieves the metadata for cloning an EMR cluster to facilitate quick cluster creation by using the CreateCluster API.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2859,7 +2847,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains job analysis information on E-MapReduce (EMR) Doctor.</para>
+        /// <para>Retrieves task analysis information through EMR Doctor.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -2918,7 +2906,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains job analysis information on E-MapReduce (EMR) Doctor.</para>
+        /// <para>Retrieves task analysis information through EMR Doctor.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -2977,7 +2965,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains job analysis information on E-MapReduce (EMR) Doctor.</para>
+        /// <para>Retrieves task analysis information through EMR Doctor.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -3000,7 +2988,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains job analysis information on E-MapReduce (EMR) Doctor.</para>
+        /// <para>Retrieves task analysis information through EMR Doctor.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -3187,7 +3175,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the metrics of an HBase cluster.</para>
+        /// <para>Retrieves the cluster-level metrics for an HBase cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -3242,7 +3230,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the metrics of an HBase cluster.</para>
+        /// <para>Retrieves the cluster-level metrics for an HBase cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -3297,7 +3285,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the metrics of an HBase cluster.</para>
+        /// <para>Retrieves the cluster-level metrics for an HBase cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -3320,7 +3308,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the metrics of an HBase cluster.</para>
+        /// <para>Retrieves the cluster-level metrics for an HBase cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -3343,12 +3331,12 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Get HBase Region information.</para>
+        /// <para>Retrieves HBase region information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>List Doctor HBase Regions</para>
+        /// <para>list Doctor HBaseRegions</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3402,12 +3390,12 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Get HBase Region information.</para>
+        /// <para>Retrieves HBase region information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>List Doctor HBase Regions</para>
+        /// <para>list Doctor HBaseRegions</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3461,12 +3449,12 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Get HBase Region information.</para>
+        /// <para>Retrieves HBase region information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>List Doctor HBase Regions</para>
+        /// <para>list Doctor HBaseRegions</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3484,12 +3472,12 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Get HBase Region information.</para>
+        /// <para>Retrieves HBase region information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>List Doctor HBase Regions</para>
+        /// <para>list Doctor HBaseRegions</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3507,7 +3495,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the information about an HBase region server.</para>
+        /// <para>Retrieves HBase RegionServer information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -3566,7 +3554,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the information about an HBase region server.</para>
+        /// <para>Retrieves HBase RegionServer information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -3625,7 +3613,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the information about an HBase region server.</para>
+        /// <para>Retrieves HBase RegionServer information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -3648,7 +3636,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the information about an HBase region server.</para>
+        /// <para>Retrieves HBase RegionServer information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -3671,7 +3659,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Get HBase Table information.</para>
+        /// <para>Retrieves HBase table information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -3730,7 +3718,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Get HBase Table information.</para>
+        /// <para>Retrieves HBase table information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -3789,7 +3777,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Get HBase Table information.</para>
+        /// <para>Retrieves HBase table information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -3812,7 +3800,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Get HBase Table information.</para>
+        /// <para>Retrieves HBase table information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -4311,7 +4299,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the analysis results of a Hive database.</para>
+        /// <para>Retrieves the dimension analysis results of a Hive database.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -4370,7 +4358,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the analysis results of a Hive database.</para>
+        /// <para>Retrieves the dimension analysis results of a Hive database.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -4429,7 +4417,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the analysis results of a Hive database.</para>
+        /// <para>Retrieves the dimension analysis results of a Hive database.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -4452,7 +4440,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the analysis results of a Hive database.</para>
+        /// <para>Retrieves the dimension analysis results of a Hive database.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -4795,12 +4783,12 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtain the analysis result report of a specified component from EMR Doctor.</para>
+        /// <para>Retrieves the analysis report for a specified component in EMR Doctor.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>get specify component\&quot;s report analysis by EMR Doctor</para>
+        /// <para>get specify component\&quot;s report analysis by emr doctor</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4854,12 +4842,12 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtain the analysis result report of a specified component from EMR Doctor.</para>
+        /// <para>Retrieves the analysis report for a specified component in EMR Doctor.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>get specify component\&quot;s report analysis by EMR Doctor</para>
+        /// <para>get specify component\&quot;s report analysis by emr doctor</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4913,12 +4901,12 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtain the analysis result report of a specified component from EMR Doctor.</para>
+        /// <para>Retrieves the analysis report for a specified component in EMR Doctor.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>get specify component\&quot;s report analysis by EMR Doctor</para>
+        /// <para>get specify component\&quot;s report analysis by emr doctor</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4936,12 +4924,12 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtain the analysis result report of a specified component from EMR Doctor.</para>
+        /// <para>Retrieves the analysis report for a specified component in EMR Doctor.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>get specify component\&quot;s report analysis by EMR Doctor</para>
+        /// <para>get specify component\&quot;s report analysis by emr doctor</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5087,12 +5075,12 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a node group.</para>
+        /// <para>Retrieves the details of a node group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the details of a node group.</para>
+        /// <para>Retrieves the details of a node group.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5142,12 +5130,12 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a node group.</para>
+        /// <para>Retrieves the details of a node group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the details of a node group.</para>
+        /// <para>Retrieves the details of a node group.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5197,12 +5185,12 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a node group.</para>
+        /// <para>Retrieves the details of a node group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the details of a node group.</para>
+        /// <para>Retrieves the details of a node group.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5220,12 +5208,12 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a node group.</para>
+        /// <para>Retrieves the details of a node group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the details of a node group.</para>
+        /// <para>Retrieves the details of a node group.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5243,7 +5231,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Gets the details of an asynchronous operation.</para>
+        /// <para>Retrieves the details of an asynchronous operation.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5293,7 +5281,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Gets the details of an asynchronous operation.</para>
+        /// <para>Retrieves the details of an asynchronous operation.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5343,7 +5331,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Gets the details of an asynchronous operation.</para>
+        /// <para>Retrieves the details of an asynchronous operation.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5361,7 +5349,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Gets the details of an asynchronous operation.</para>
+        /// <para>Retrieves the details of an asynchronous operation.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5379,7 +5367,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Scales out a target node group.</para>
+        /// <para>Scales out the target node group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5461,7 +5449,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Scales out a target node group.</para>
+        /// <para>Scales out the target node group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5543,7 +5531,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Scales out a target node group.</para>
+        /// <para>Scales out the target node group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5561,7 +5549,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Scales out a target node group.</para>
+        /// <para>Scales out the target node group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5723,7 +5711,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists API templates.</para>
+        /// <para>Queries API templates.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5793,7 +5781,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists API templates.</para>
+        /// <para>Queries API templates.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5863,7 +5851,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists API templates.</para>
+        /// <para>Queries API templates.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5881,7 +5869,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists API templates.</para>
+        /// <para>Queries API templates.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5899,7 +5887,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the configurations of the application.</para>
+        /// <para>Queries the application configuration items of a specified cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -5982,7 +5970,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the configurations of the application.</para>
+        /// <para>Queries the application configuration items of a specified cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -6065,7 +6053,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the configurations of the application.</para>
+        /// <para>Queries the application configuration items of a specified cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -6088,7 +6076,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the configurations of the application.</para>
+        /// <para>Queries the application configuration items of a specified cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -6111,7 +6099,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of applications.</para>
+        /// <para>Queries the list of applications.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6169,7 +6157,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of applications.</para>
+        /// <para>Queries the list of applications.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6227,7 +6215,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of applications.</para>
+        /// <para>Queries the list of applications.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6245,7 +6233,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of applications.</para>
+        /// <para>Queries the list of applications.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6263,7 +6251,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists Auto Scaling activities.</para>
+        /// <para>Queries auto scaling activities.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6349,7 +6337,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists Auto Scaling activities.</para>
+        /// <para>Queries auto scaling activities.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6435,7 +6423,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists Auto Scaling activities.</para>
+        /// <para>Queries auto scaling activities.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6453,7 +6441,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists Auto Scaling activities.</para>
+        /// <para>Queries auto scaling activities.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6471,7 +6459,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists EMR clusters.</para>
+        /// <para>Queries EMR clusters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6549,7 +6537,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists EMR clusters.</para>
+        /// <para>Queries EMR clusters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6627,7 +6615,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists EMR clusters.</para>
+        /// <para>Queries EMR clusters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6645,7 +6633,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists EMR clusters.</para>
+        /// <para>Queries EMR clusters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6855,7 +6843,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of components.</para>
+        /// <para>Queries the list of components.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6921,7 +6909,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of components.</para>
+        /// <para>Queries the list of components.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6987,7 +6975,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of components.</para>
+        /// <para>Queries the list of components.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7005,7 +6993,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of components.</para>
+        /// <para>Queries the list of components.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7023,7 +7011,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the analysis results of multiple jobs on E-MapReduce (EMR) Doctor.</para>
+        /// <para>Retrieves the analysis results of batch tasks from EMR Doctor.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -7110,7 +7098,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the analysis results of multiple jobs on E-MapReduce (EMR) Doctor.</para>
+        /// <para>Retrieves the analysis results of batch tasks from EMR Doctor.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -7197,7 +7185,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the analysis results of multiple jobs on E-MapReduce (EMR) Doctor.</para>
+        /// <para>Retrieves the analysis results of batch tasks from EMR Doctor.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -7220,7 +7208,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the analysis results of multiple jobs on E-MapReduce (EMR) Doctor.</para>
+        /// <para>Retrieves the analysis results of batch tasks from EMR Doctor.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -7243,7 +7231,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the information about resource usage by resource type in a cluster on E-MapReduce (EMR) Doctor.</para>
+        /// <para>Retrieves the cluster resource usage in batches based on filter conditions by using EMR Doctor.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -7318,7 +7306,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the information about resource usage by resource type in a cluster on E-MapReduce (EMR) Doctor.</para>
+        /// <para>Retrieves the cluster resource usage in batches based on filter conditions by using EMR Doctor.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -7393,7 +7381,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the information about resource usage by resource type in a cluster on E-MapReduce (EMR) Doctor.</para>
+        /// <para>Retrieves the cluster resource usage in batches based on filter conditions by using EMR Doctor.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -7416,7 +7404,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the information about resource usage by resource type in a cluster on E-MapReduce (EMR) Doctor.</para>
+        /// <para>Retrieves the cluster resource usage in batches based on filter conditions by using EMR Doctor.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -7439,7 +7427,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the information about multiple HBase RegionServers at a time.</para>
+        /// <para>Retrieves HBase RegionServer information in batches.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -7514,7 +7502,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the information about multiple HBase RegionServers at a time.</para>
+        /// <para>Retrieves HBase RegionServer information in batches.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -7589,7 +7577,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the information about multiple HBase RegionServers at a time.</para>
+        /// <para>Retrieves HBase RegionServer information in batches.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -7612,7 +7600,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the information about multiple HBase RegionServers at a time.</para>
+        /// <para>Retrieves HBase RegionServer information in batches.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -7635,7 +7623,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the information about multiple HBase tables at a time.</para>
+        /// <para>Retrieves information about multiple HBase tables.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -7710,7 +7698,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the information about multiple HBase tables at a time.</para>
+        /// <para>Retrieves information about multiple HBase tables.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -7785,7 +7773,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the information about multiple HBase tables at a time.</para>
+        /// <para>Retrieves information about multiple HBase tables.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -7808,7 +7796,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the information about multiple HBase tables at a time.</para>
+        /// <para>Retrieves information about multiple HBase tables.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -8223,7 +8211,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the analysis results of multiple Hive databases at a time.</para>
+        /// <para>Retrieves the dimension analysis results of Hive databases in batches.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -8298,7 +8286,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the analysis results of multiple Hive databases at a time.</para>
+        /// <para>Retrieves the dimension analysis results of Hive databases in batches.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -8373,7 +8361,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the analysis results of multiple Hive databases at a time.</para>
+        /// <para>Retrieves the dimension analysis results of Hive databases in batches.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -8396,7 +8384,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the analysis results of multiple Hive databases at a time.</para>
+        /// <para>Retrieves the dimension analysis results of Hive databases in batches.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -8419,7 +8407,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the analysis results of multiple Hive tables at a time on E-MapReduce (EMR) Doctor.</para>
+        /// <para>Retrieves Hive table analysis results in batches by using EMR Doctor.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -8494,7 +8482,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the analysis results of multiple Hive tables at a time on E-MapReduce (EMR) Doctor.</para>
+        /// <para>Retrieves Hive table analysis results in batches by using EMR Doctor.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -8569,7 +8557,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the analysis results of multiple Hive tables at a time on E-MapReduce (EMR) Doctor.</para>
+        /// <para>Retrieves Hive table analysis results in batches by using EMR Doctor.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -8592,7 +8580,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the analysis results of multiple Hive tables at a time on E-MapReduce (EMR) Doctor.</para>
+        /// <para>Retrieves Hive table analysis results in batches by using EMR Doctor.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -8615,7 +8603,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the basic running information about multiple jobs at a time on E-MapReduce (EMR) Doctor.</para>
+        /// <para>Retrieves the basic execution information of multiple tasks by using EMR Doctor.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -8706,7 +8694,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the basic running information about multiple jobs at a time on E-MapReduce (EMR) Doctor.</para>
+        /// <para>Retrieves the basic execution information of multiple tasks by using EMR Doctor.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -8797,7 +8785,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the basic running information about multiple jobs at a time on E-MapReduce (EMR) Doctor.</para>
+        /// <para>Retrieves the basic execution information of multiple tasks by using EMR Doctor.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -8820,7 +8808,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the basic running information about multiple jobs at a time on E-MapReduce (EMR) Doctor.</para>
+        /// <para>Retrieves the basic execution information of multiple tasks by using EMR Doctor.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -8843,7 +8831,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the summary of basic running information about multiple jobs at a time on E-MapReduce (EMR) Doctor.</para>
+        /// <para>Retrieves the basic execution summary of tasks in batches by using EMR Doctor.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -8922,7 +8910,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the summary of basic running information about multiple jobs at a time on E-MapReduce (EMR) Doctor.</para>
+        /// <para>Retrieves the basic execution summary of tasks in batches by using EMR Doctor.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -9001,7 +8989,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the summary of basic running information about multiple jobs at a time on E-MapReduce (EMR) Doctor.</para>
+        /// <para>Retrieves the basic execution summary of tasks in batches by using EMR Doctor.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -9024,7 +9012,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the summary of basic running information about multiple jobs at a time on E-MapReduce (EMR) Doctor.</para>
+        /// <para>Retrieves the basic execution summary of tasks in batches by using EMR Doctor.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -9047,7 +9035,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the overall analysis result reports of E-MapReduce (EMR) Doctor at a time.</para>
+        /// <para>Retrieves the overall analysis reports of EMR Doctor in batches.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -9106,7 +9094,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the overall analysis result reports of E-MapReduce (EMR) Doctor at a time.</para>
+        /// <para>Retrieves the overall analysis reports of EMR Doctor in batches.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -9165,7 +9153,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the overall analysis result reports of E-MapReduce (EMR) Doctor at a time.</para>
+        /// <para>Retrieves the overall analysis reports of EMR Doctor in batches.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -9188,7 +9176,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the overall analysis result reports of E-MapReduce (EMR) Doctor at a time.</para>
+        /// <para>Retrieves the overall analysis reports of EMR Doctor in batches.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -9595,7 +9583,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the node list of an EMR cluster.</para>
+        /// <para>Queries the nodes in an EMR cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9677,7 +9665,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the node list of an EMR cluster.</para>
+        /// <para>Queries the nodes in an EMR cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9759,7 +9747,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the node list of an EMR cluster.</para>
+        /// <para>Queries the nodes in an EMR cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9777,7 +9765,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the node list of an EMR cluster.</para>
+        /// <para>Queries the nodes in an EMR cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9791,6 +9779,238 @@ namespace AlibabaCloud.SDK.Emr20210320
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await ListNodesWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the operations of a specified cluster.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListOperationsRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListOperationsResponse
+        /// </returns>
+        public ListOperationsResponse ListOperationsWithOptions(ListOperationsRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClusterId))
+            {
+                query["ClusterId"] = request.ClusterId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EndTime))
+            {
+                query["EndTime"] = request.EndTime;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                query["MaxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                query["NextToken"] = request.NextToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OperateUserId))
+            {
+                query["OperateUserId"] = request.OperateUserId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OperationIds))
+            {
+                query["OperationIds"] = request.OperationIds;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OperationState))
+            {
+                query["OperationState"] = request.OperationState;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OperationStates))
+            {
+                query["OperationStates"] = request.OperationStates;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OperationType))
+            {
+                query["OperationType"] = request.OperationType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ParentActivityId))
+            {
+                query["ParentActivityId"] = request.ParentActivityId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StartTime))
+            {
+                query["StartTime"] = request.StartTime;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StatusSummary))
+            {
+                query["StatusSummary"] = request.StatusSummary;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Tags))
+            {
+                query["Tags"] = request.Tags;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TargetResourceType))
+            {
+                query["TargetResourceType"] = request.TargetResourceType;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListOperations",
+                Version = "2021-03-20",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListOperationsResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the operations of a specified cluster.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListOperationsRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListOperationsResponse
+        /// </returns>
+        public async Task<ListOperationsResponse> ListOperationsWithOptionsAsync(ListOperationsRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClusterId))
+            {
+                query["ClusterId"] = request.ClusterId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EndTime))
+            {
+                query["EndTime"] = request.EndTime;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                query["MaxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                query["NextToken"] = request.NextToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OperateUserId))
+            {
+                query["OperateUserId"] = request.OperateUserId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OperationIds))
+            {
+                query["OperationIds"] = request.OperationIds;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OperationState))
+            {
+                query["OperationState"] = request.OperationState;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OperationStates))
+            {
+                query["OperationStates"] = request.OperationStates;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OperationType))
+            {
+                query["OperationType"] = request.OperationType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ParentActivityId))
+            {
+                query["ParentActivityId"] = request.ParentActivityId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StartTime))
+            {
+                query["StartTime"] = request.StartTime;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StatusSummary))
+            {
+                query["StatusSummary"] = request.StatusSummary;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Tags))
+            {
+                query["Tags"] = request.Tags;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TargetResourceType))
+            {
+                query["TargetResourceType"] = request.TargetResourceType;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListOperations",
+                Version = "2021-03-20",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListOperationsResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the operations of a specified cluster.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListOperationsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListOperationsResponse
+        /// </returns>
+        public ListOperationsResponse ListOperations(ListOperationsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return ListOperationsWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the operations of a specified cluster.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListOperationsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListOperationsResponse
+        /// </returns>
+        public async Task<ListOperationsResponse> ListOperationsAsync(ListOperationsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await ListOperationsWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -9951,7 +10171,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the bootstrap or normal scripts of an EMR cluster.</para>
+        /// <para>Queries the bootstrap or common scripts of an EMR cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10021,7 +10241,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the bootstrap or normal scripts of an EMR cluster.</para>
+        /// <para>Queries the bootstrap or common scripts of an EMR cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10091,7 +10311,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the bootstrap or normal scripts of an EMR cluster.</para>
+        /// <para>Queries the bootstrap or common scripts of an EMR cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10109,7 +10329,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the bootstrap or normal scripts of an EMR cluster.</para>
+        /// <para>Queries the bootstrap or common scripts of an EMR cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10287,12 +10507,12 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a user.</para>
+        /// <para>Queries users.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries a user.</para>
+        /// <para>Queries users.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10354,12 +10574,12 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a user.</para>
+        /// <para>Queries users.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries a user.</para>
+        /// <para>Queries users.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10421,12 +10641,12 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a user.</para>
+        /// <para>Queries users.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries a user.</para>
+        /// <para>Queries users.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10444,12 +10664,12 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a user.</para>
+        /// <para>Queries users.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries a user.</para>
+        /// <para>Queries users.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10637,6 +10857,11 @@ namespace AlibabaCloud.SDK.Emr20210320
             return await PutAutoScalingPolicyWithOptionsAsync(request, runtime);
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Configures a managed elastic scaling policy.</para>
+        /// </summary>
+        /// 
         /// <param name="request">
         /// PutManagedScalingPolicyRequest
         /// </param>
@@ -10682,6 +10907,11 @@ namespace AlibabaCloud.SDK.Emr20210320
             return TeaModel.ToObject<PutManagedScalingPolicyResponse>(CallApi(params_, req, runtime));
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Configures a managed elastic scaling policy.</para>
+        /// </summary>
+        /// 
         /// <param name="request">
         /// PutManagedScalingPolicyRequest
         /// </param>
@@ -10727,6 +10957,11 @@ namespace AlibabaCloud.SDK.Emr20210320
             return TeaModel.ToObject<PutManagedScalingPolicyResponse>(await CallApiAsync(params_, req, runtime));
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Configures a managed elastic scaling policy.</para>
+        /// </summary>
+        /// 
         /// <param name="request">
         /// PutManagedScalingPolicyRequest
         /// </param>
@@ -10740,6 +10975,11 @@ namespace AlibabaCloud.SDK.Emr20210320
             return PutManagedScalingPolicyWithOptions(request, runtime);
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Configures a managed elastic scaling policy.</para>
+        /// </summary>
+        /// 
         /// <param name="request">
         /// PutManagedScalingPolicyRequest
         /// </param>
@@ -11224,7 +11464,7 @@ namespace AlibabaCloud.SDK.Emr20210320
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>RunCluster is an upgraded version of CreateCluster. It uses HTTPS POST requests and supports larger parameter values. For complex parameters, such as objects and arrays, RunCluster uses the JSON format. This improves compatibility with command-line interface (CLI) tools.</para>
+        /// <para>RunCluster is an upgraded version of CreateCluster. It uses HTTPS POST requests and supports longer parameter content. For complex parameters such as objects and arrays, RunCluster uses the JSON format, making it more friendly to CLI tools.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -11379,7 +11619,7 @@ namespace AlibabaCloud.SDK.Emr20210320
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>RunCluster is an upgraded version of CreateCluster. It uses HTTPS POST requests and supports larger parameter values. For complex parameters, such as objects and arrays, RunCluster uses the JSON format. This improves compatibility with command-line interface (CLI) tools.</para>
+        /// <para>RunCluster is an upgraded version of CreateCluster. It uses HTTPS POST requests and supports longer parameter content. For complex parameters such as objects and arrays, RunCluster uses the JSON format, making it more friendly to CLI tools.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -11534,7 +11774,7 @@ namespace AlibabaCloud.SDK.Emr20210320
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>RunCluster is an upgraded version of CreateCluster. It uses HTTPS POST requests and supports larger parameter values. For complex parameters, such as objects and arrays, RunCluster uses the JSON format. This improves compatibility with command-line interface (CLI) tools.</para>
+        /// <para>RunCluster is an upgraded version of CreateCluster. It uses HTTPS POST requests and supports longer parameter content. For complex parameters such as objects and arrays, RunCluster uses the JSON format, making it more friendly to CLI tools.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -11557,7 +11797,7 @@ namespace AlibabaCloud.SDK.Emr20210320
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>RunCluster is an upgraded version of CreateCluster. It uses HTTPS POST requests and supports larger parameter values. For complex parameters, such as objects and arrays, RunCluster uses the JSON format. This improves compatibility with command-line interface (CLI) tools.</para>
+        /// <para>RunCluster is an upgraded version of CreateCluster. It uses HTTPS POST requests and supports longer parameter content. For complex parameters such as objects and arrays, RunCluster uses the JSON format, making it more friendly to CLI tools.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12051,7 +12291,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the configurations of an application.</para>
+        /// <para>Updates the application configuration.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12137,7 +12377,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the configurations of an application.</para>
+        /// <para>Updates the application configuration.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12223,7 +12463,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the configurations of an application.</para>
+        /// <para>Updates the application configuration.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12241,7 +12481,7 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the configurations of an application.</para>
+        /// <para>Updates the application configuration.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12411,12 +12651,12 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables or disables auto-renewal for an EMR cluster and its Elastic Compute Service (ECS) instances.</para>
+        /// <para>Modifies the auto-renewal attributes of an EMR cluster and its ECS instances, specifically enabling or disabling auto-renewal.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure you understand the billing methods and <a href="https://www.aliyun.com/price/product?spm=openapi-amp.newDocPublishment.0.0.d54d281ftXTbvg#/emapreduce/detail/emrpre">pricing</a> of E-MapReduce. Note: Auto-renewal is different from manual renewal. If an instance has expired or will expire the next day, you must perform a manual renewal first.</para>
+        /// <para>Make sure that you are familiar with the billing methods and <a href="https://help.aliyun.com/document_detail/447478.html">pricing</a> of E-MapReduce before you call this operation. Note: Auto-renewal does not take effect immediately. If your instance has expired or will expire tomorrow, manually renew the instance first.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12482,12 +12722,12 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables or disables auto-renewal for an EMR cluster and its Elastic Compute Service (ECS) instances.</para>
+        /// <para>Modifies the auto-renewal attributes of an EMR cluster and its ECS instances, specifically enabling or disabling auto-renewal.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure you understand the billing methods and <a href="https://www.aliyun.com/price/product?spm=openapi-amp.newDocPublishment.0.0.d54d281ftXTbvg#/emapreduce/detail/emrpre">pricing</a> of E-MapReduce. Note: Auto-renewal is different from manual renewal. If an instance has expired or will expire the next day, you must perform a manual renewal first.</para>
+        /// <para>Make sure that you are familiar with the billing methods and <a href="https://help.aliyun.com/document_detail/447478.html">pricing</a> of E-MapReduce before you call this operation. Note: Auto-renewal does not take effect immediately. If your instance has expired or will expire tomorrow, manually renew the instance first.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12553,12 +12793,12 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables or disables auto-renewal for an EMR cluster and its Elastic Compute Service (ECS) instances.</para>
+        /// <para>Modifies the auto-renewal attributes of an EMR cluster and its ECS instances, specifically enabling or disabling auto-renewal.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure you understand the billing methods and <a href="https://www.aliyun.com/price/product?spm=openapi-amp.newDocPublishment.0.0.d54d281ftXTbvg#/emapreduce/detail/emrpre">pricing</a> of E-MapReduce. Note: Auto-renewal is different from manual renewal. If an instance has expired or will expire the next day, you must perform a manual renewal first.</para>
+        /// <para>Make sure that you are familiar with the billing methods and <a href="https://help.aliyun.com/document_detail/447478.html">pricing</a> of E-MapReduce before you call this operation. Note: Auto-renewal does not take effect immediately. If your instance has expired or will expire tomorrow, manually renew the instance first.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12576,12 +12816,12 @@ namespace AlibabaCloud.SDK.Emr20210320
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables or disables auto-renewal for an EMR cluster and its Elastic Compute Service (ECS) instances.</para>
+        /// <para>Modifies the auto-renewal attributes of an EMR cluster and its ECS instances, specifically enabling or disabling auto-renewal.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure you understand the billing methods and <a href="https://www.aliyun.com/price/product?spm=openapi-amp.newDocPublishment.0.0.d54d281ftXTbvg#/emapreduce/detail/emrpre">pricing</a> of E-MapReduce. Note: Auto-renewal is different from manual renewal. If an instance has expired or will expire the next day, you must perform a manual renewal first.</para>
+        /// <para>Make sure that you are familiar with the billing methods and <a href="https://help.aliyun.com/document_detail/447478.html">pricing</a> of E-MapReduce before you call this operation. Note: Auto-renewal does not take effect immediately. If your instance has expired or will expire tomorrow, manually renew the instance first.</para>
         /// </description>
         /// 
         /// <param name="request">

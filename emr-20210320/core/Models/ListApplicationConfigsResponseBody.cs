@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
 {
     public class ListApplicationConfigsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The application configurations.</para>
+        /// <para>The list of application configurations.</para>
         /// </summary>
         [NameInMap("ApplicationConfigs")]
         [Validation(Required=false)]
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
             public string ApplicationName { get; set; }
 
             /// <summary>
-            /// <para>The status of the configuration value.</para>
+            /// <para>The effective status of the configuration value.</para>
             /// 
             /// <b>Example:</b>
             /// <para>EFFECT</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
             public string ConfigItemValue { get; set; }
 
             /// <summary>
-            /// <para>The creation time.</para>
+            /// <para>The time when the configuration item was created. The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1628589439114</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
             public long? CreateTime { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the configurations are custom.</para>
+            /// <para>Indicates whether the configuration is custom.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
             public string InitValue { get; set; }
 
             /// <summary>
-            /// <para>The person who modified the configurations.</para>
+            /// <para>The user who modified the configuration item.</para>
             /// 
             /// <b>Example:</b>
             /// <para>170906468757****</para>
@@ -117,7 +117,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
             public string Modifier { get; set; }
 
             /// <summary>
-            /// <para>The node group ID.</para>
+            /// <para>The ID of the node group.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ng-d555335ced5****</para>
@@ -127,7 +127,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
             public string NodeGroupId { get; set; }
 
             /// <summary>
-            /// <para>The node ID.</para>
+            /// <para>The ID of the node.</para>
             /// 
             /// <b>Example:</b>
             /// <para>i-bp18y0ng3qqxog4mw****</para>
@@ -137,7 +137,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
             public string NodeId { get; set; }
 
             /// <summary>
-            /// <para>The update time.</para>
+            /// <para>The time when the configuration item was updated. The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1628589439114</para>
@@ -149,7 +149,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         }
 
         /// <summary>
-        /// <para>The number of entries per page.</para>
+        /// <para>The page size.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>
@@ -159,7 +159,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The page number of the next page returned.</para>
+        /// <para>The pagination token.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -169,7 +169,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>9E3A7161-EB7B-172B-8D18-FFB06BA3****</para>
@@ -179,7 +179,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of pages returned.</para>
+        /// <para>The total number of entries.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>

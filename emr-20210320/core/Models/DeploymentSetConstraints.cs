@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
 {
     public class DeploymentSetConstraints : TeaModel {
         /// <summary>
-        /// <para>默认值。</para>
+        /// <para>The default value.</para>
         /// 
         /// <b>Example:</b>
         /// <para>CLUSTER</para>
@@ -20,22 +20,24 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string DefaultValue { get; set; }
 
         /// <summary>
+        /// <para>Specifies whether the deployment set constraint policy is enabled. Valid values: ENABLED and DISABLED.</para>
+        /// 
         /// <b>Example:</b>
-        /// <para>是否启用部署集限制策略</para>
+        /// <para>ENABLED</para>
         /// </summary>
         [NameInMap("EnableState")]
         [Validation(Required=false)]
         public string EnableState { get; set; }
 
         /// <summary>
-        /// <para>替换策略。</para>
+        /// <para>The replacement strategy.</para>
         /// </summary>
         [NameInMap("ReplacementStrategy")]
         [Validation(Required=false)]
         public ReplacementStrategy ReplacementStrategy { get; set; }
 
         /// <summary>
-        /// <para>枚举值。</para>
+        /// <para>The enumeration values.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[&quot;CLUSTER&quot;,&quot;NODE_GROUP&quot;,&quot;NONE&quot;]</para>

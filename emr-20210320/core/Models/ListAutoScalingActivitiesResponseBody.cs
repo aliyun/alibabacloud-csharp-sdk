@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
 {
     public class ListAutoScalingActivitiesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The maximum number of entries returned for this request.</para>
+        /// <para>The maximum number of records returned for this request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The token that is used to start the next query.</para>
+        /// <para>The position of the returned data.</para>
         /// 
         /// <b>Example:</b>
         /// <para>DD6B1B2A-5837-5237-ABE4-FF0C89568980</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>DD6B1B2A-5837-5237-ABE4-FF0C8944****</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The list of scaling activities.</para>
+        /// <para>The scaling activity list.</para>
         /// </summary>
         [NameInMap("ScalingActivities")]
         [Validation(Required=false)]
@@ -57,16 +57,12 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
             public string ActivityId { get; set; }
 
             /// <summary>
-            /// <para>The status of the scaling activity. Valid values:</para>
+            /// <para>The state of the scaling activity. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>REJECTED: The scaling activity is rejected.</para>
-            /// </description></item>
-            /// <item><description><para>SUCCESSFUL: The scaling activity is successful.</para>
-            /// </description></item>
-            /// <item><description><para>FAILED: The scaling activity failed.</para>
-            /// </description></item>
-            /// <item><description><para>IN_PROGRESS: The scaling activity is in progress.</para>
-            /// </description></item>
+            /// <item><description>REJECTED: Rejected.</description></item>
+            /// <item><description>SUCCESSFUL: Successful.</description></item>
+            /// <item><description>FAILED: Failed.</description></item>
+            /// <item><description>IN_PROGRESS: In progress.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -79,10 +75,8 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
             /// <summary>
             /// <para>The type of the scaling activity. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>SCALE_OUT: Scale-out.</para>
-            /// </description></item>
-            /// <item><description><para>SCALE_IN: Scale-in.</para>
-            /// </description></item>
+            /// <item><description>SCALE_OUT: Scale-out.</description></item>
+            /// <item><description>SCALE_IN: Scale-in.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -113,7 +107,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>The end time of the scaling activity. The unit is milliseconds.</para>
+            /// <para>The end time of the scaling activity. Unit: milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1639715634819</para>
@@ -123,7 +117,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
             public long? EndTime { get; set; }
 
             /// <summary>
-            /// <para>The number of instances to be added or removed in this scaling activity.</para>
+            /// <para>The expected number of instances to be scaled.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -132,11 +126,16 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
             [Validation(Required=false)]
             public int? ExpectNum { get; set; }
 
+            /// <summary>
+            /// <para>The details of the instance types.</para>
+            /// </summary>
             [NameInMap("InstanceTypeDetails")]
             [Validation(Required=false)]
             public List<ListAutoScalingActivitiesResponseBodyScalingActivitiesInstanceTypeDetails> InstanceTypeDetails { get; set; }
             public class ListAutoScalingActivitiesResponseBodyScalingActivitiesInstanceTypeDetails : TeaModel {
                 /// <summary>
+                /// <para>The name of the instance type.</para>
+                /// 
                 /// <b>Example:</b>
                 /// <para>ecs.g6.xlarge</para>
                 /// </summary>
@@ -144,16 +143,28 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 [Validation(Required=false)]
                 public string InstanceType { get; set; }
 
+                /// <summary>
+                /// <para>The list of pay-as-you-go instance IDs.</para>
+                /// </summary>
                 [NameInMap("OnDemandInstanceIds")]
                 [Validation(Required=false)]
                 public List<string> OnDemandInstanceIds { get; set; }
 
+                /// <summary>
+                /// <para>The list of spot instance IDs.</para>
+                /// </summary>
                 [NameInMap("SpotInstanceIds")]
                 [Validation(Required=false)]
                 public List<string> SpotInstanceIds { get; set; }
 
             }
 
+            /// <summary>
+            /// <para>The number of instances for each instance type.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>{&quot;ecs.r6.xlarge&quot;:2}</para>
+            /// </summary>
             [NameInMap("InstanceTypeToNum")]
             [Validation(Required=false)]
             public Dictionary<string, int?> InstanceTypeToNum { get; set; }
@@ -179,7 +190,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
             public string NodeGroupName { get; set; }
 
             /// <summary>
-            /// <para>The operation ID.</para>
+            /// <para>The ID of the operation.</para>
             /// 
             /// <b>Example:</b>
             /// <para>op-13c37a77c505****</para>
@@ -189,6 +200,8 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
             public string OperationId { get; set; }
 
             /// <summary>
+            /// <para>The type of the policy.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>PRIORITY</para>
             /// </summary>
@@ -207,7 +220,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
             public string RuleName { get; set; }
 
             /// <summary>
-            /// <para>The start time of the scaling activity. The unit is milliseconds.</para>
+            /// <para>The start time of the scaling activity. Unit: milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1639714634819</para>
@@ -219,7 +232,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         }
 
         /// <summary>
-        /// <para>The total number of entries that meet the query conditions.</para>
+        /// <para>The total number of entries that meet the request conditions.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>

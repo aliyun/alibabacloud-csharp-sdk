@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
 {
     public class ListComponentsRequest : TeaModel {
         /// <summary>
-        /// <para>The application name.</para>
+        /// <para>The list of application names.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>20</para>
+        /// <para>[&quot;KNOX&quot;]</para>
         /// </summary>
         [NameInMap("ApplicationNames")]
         [Validation(Required=false)]
@@ -41,17 +41,17 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public List<string> ComponentNames { get; set; }
 
         /// <summary>
-        /// <para>The list of component status.</para>
+        /// <para>The list of component states.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>null</para>
+        /// <para>[&quot;INSTALLED&quot;]</para>
         /// </summary>
         [NameInMap("ComponentStates")]
         [Validation(Required=false)]
         public List<string> ComponentStates { get; set; }
 
         /// <summary>
-        /// <para>The number of entries to return on each page.</para>
+        /// <para>The maximum number of data records to return.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination token that is used in the next request to retrieve a new page of results. If you leave this parameter empty, the query starts from the beginning.</para>
+        /// <para>The pagination token that specifies the starting position of the query. An empty value indicates that the query starts from the beginning.</para>
         /// 
         /// <b>Example:</b>
         /// <para>&quot;&quot;</para>
@@ -71,7 +71,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The region ID. You can call the <a href="url">ListRegions</a> view.</para>
+        /// <para>The region ID. You can call ListRegions to query available regions.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

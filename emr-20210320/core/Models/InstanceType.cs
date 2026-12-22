@@ -12,10 +12,8 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         /// <summary>
         /// <para>The CPU architecture. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><c>X86</c>: X86 architecture.</para>
-        /// </description></item>
-        /// <item><description><para><c>ARM</c>: ARM architecture.</para>
-        /// </description></item>
+        /// <item><description>X86: x86 architecture.</description></item>
+        /// <item><description>ARM: ARM architecture.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -26,7 +24,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string CpuArchitecture { get; set; }
 
         /// <summary>
-        /// <para>The number of vCPUs.</para>
+        /// <para>The number of vCPU cores.</para>
         /// 
         /// <b>Example:</b>
         /// <para>4</para>
@@ -36,38 +34,23 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public int? CpuCore { get; set; }
 
         /// <summary>
-        /// <para>The instance category. Valid values:</para>
+        /// <para>The instance type category. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><c>General-purpose</c>: A general-purpose instance type.</para>
-        /// </description></item>
-        /// <item><description><para><c>Compute-optimized</c>: A compute-optimized instance type.</para>
-        /// </description></item>
-        /// <item><description><para><c>Memory-optimized</c>: A memory-optimized instance type.</para>
-        /// </description></item>
-        /// <item><description><para><c>Big data</c>: A big data instance type.</para>
-        /// </description></item>
-        /// <item><description><para><c>Local SSDs</c>: A local SSD instance type.</para>
-        /// </description></item>
-        /// <item><description><para><c>High Clock Speed</c>: A high clock speed instance type.</para>
-        /// </description></item>
-        /// <item><description><para><c>Enhanced</c>: An enhanced instance type.</para>
-        /// </description></item>
-        /// <item><description><para><c>Shared</c>: A shared instance type.</para>
-        /// </description></item>
-        /// <item><description><para><c>Compute-optimized with GPU</c>: A compute-optimized instance type with GPUs.</para>
-        /// </description></item>
-        /// <item><description><para><c>Visual Compute-optimized</c>: A visual compute-optimized instance type.</para>
-        /// </description></item>
-        /// <item><description><para><c>Heterogeneous Service</c>: A heterogeneous service instance type.</para>
-        /// </description></item>
-        /// <item><description><para><c>Compute-optimized with FPGA</c>: A compute-optimized instance type with FPGAs.</para>
-        /// </description></item>
-        /// <item><description><para><c>Compute-optimized with NPU</c>: A compute-optimized instance type with NPUs.</para>
-        /// </description></item>
-        /// <item><description><para><c>ECS Bare Metal</c>: An ECS Bare Metal instance.</para>
-        /// </description></item>
-        /// <item><description><para><c>Super Computing Cluster</c>: A supercomputing cluster instance type.</para>
-        /// </description></item>
+        /// <item><description>General-purpose: General-purpose.</description></item>
+        /// <item><description>Compute-optimized: Compute-optimized.</description></item>
+        /// <item><description>Memory-optimized: Memory-optimized.</description></item>
+        /// <item><description>Big data: Big data.</description></item>
+        /// <item><description>Local SSDs: Local SSD.</description></item>
+        /// <item><description>High Clock Speed: High frequency.</description></item>
+        /// <item><description>Enhanced: Enhanced.</description></item>
+        /// <item><description>Shared: Shared.</description></item>
+        /// <item><description>Compute-optimized with GPU: GPU computing.</description></item>
+        /// <item><description>Visual Compute-optimized: Visual compute-optimized.</description></item>
+        /// <item><description>Heterogeneous Service: Heterogeneous service.</description></item>
+        /// <item><description>Compute-optimized with FPGA: FPGA-accelerated compute-optimized.</description></item>
+        /// <item><description>Compute-optimized with NPU: NPU-accelerated compute-optimized.</description></item>
+        /// <item><description>ECS Bare Metal: Elastic Compute Service Bare Metal Server.</description></item>
+        /// <item><description>Super Computing Cluster: Super Computing Cluster.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -78,7 +61,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string InstanceCategory { get; set; }
 
         /// <summary>
-        /// <para>The ECS instance type. For more information, see <a href="https://help.aliyun.com/document_detail/25378.html">Instance type families</a>.</para>
+        /// <para>The ECS instance type. For more information, see ECS <a href="https://help.aliyun.com/document_detail/25378.html">instance families</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ecs.g6.large</para>
@@ -88,7 +71,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string InstanceType_ { get; set; }
 
         /// <summary>
-        /// <para>The instance type family. For valid values, see the ECS documentation for <a href="https://help.aliyun.com/document_detail/25621.html">DescribeInstanceTypeFamilies</a>.</para>
+        /// <para>The instance type family to which the instance type belongs. For valid values, see the ECS documentation <a href="https://help.aliyun.com/document_detail/25621.html">DescribeInstanceTypeFamilies</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ecs.g6</para>
@@ -108,7 +91,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public int? LocalStorageAmount { get; set; }
 
         /// <summary>
-        /// <para>The capacity of each local disk attached to the instance, in GiB.</para>
+        /// <para>The capacity of a single local disk attached to the instance. Unit: GiB.</para>
         /// 
         /// <b>Example:</b>
         /// <para>40</para>
@@ -117,6 +100,12 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         [Validation(Required=false)]
         public long? LocalStorageCapacity { get; set; }
 
+        /// <summary>
+        /// <para>The modification type of the instance type compared to the original instance type. A value of UPGRADE indicates an upgrade, and a value of DOWNGRADE indicates a downgrade.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>UPGRADE</para>
+        /// </summary>
         [NameInMap("ModifyType")]
         [Validation(Required=false)]
         public string ModifyType { get; set; }
@@ -124,10 +113,8 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         /// <summary>
         /// <para>Specifies whether the instance type is I/O optimized. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><c>true</c>: The instance type is I/O optimized.</para>
-        /// </description></item>
-        /// <item><description><para><c>false</c>: The instance type is not I/O optimized.</para>
-        /// </description></item>
+        /// <item><description>true: I/O optimized.</description></item>
+        /// <item><description>false: Not I/O optimized.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

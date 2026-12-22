@@ -10,6 +10,8 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
 {
     public class HealthSummary : TeaModel {
         /// <summary>
+        /// <para>The bad count.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>2</para>
         /// </summary>
@@ -18,6 +20,8 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public long? BadCount { get; set; }
 
         /// <summary>
+        /// <para>The good count.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>2</para>
         /// </summary>
@@ -26,6 +30,8 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public long? GoodCount { get; set; }
 
         /// <summary>
+        /// <para>The none count.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>0</para>
         /// </summary>
@@ -34,6 +40,8 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public long? NoneCount { get; set; }
 
         /// <summary>
+        /// <para>The stopped count.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>2</para>
         /// </summary>
@@ -42,6 +50,8 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public long? StoppedCount { get; set; }
 
         /// <summary>
+        /// <para>The total count of component instances.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>8</para>
         /// </summary>
@@ -50,6 +60,8 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public long? TotalCount { get; set; }
 
         /// <summary>
+        /// <para>The unknown count.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>0</para>
         /// </summary>
@@ -58,6 +70,8 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public long? UnknownCount { get; set; }
 
         /// <summary>
+        /// <para>The warning count.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>2</para>
         /// </summary>

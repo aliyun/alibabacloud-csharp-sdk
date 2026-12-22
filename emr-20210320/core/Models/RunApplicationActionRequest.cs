@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         /// <para>The description of the execution.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Running description</para>
+        /// <para>运行描述</para>
         /// </summary>
         [NameInMap("Description")]
         [Validation(Required=false)]

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
 {
     public class ManagedScalingConstraints : TeaModel {
         /// <summary>
-        /// <para>The maximum number of nodes in a node group.</para>
+        /// <para>The maximum value.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2000</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public int? MaxOnDemandCapacity { get; set; }
 
         /// <summary>
-        /// <para>The minimum number of nodes in a node group.</para>
+        /// <para>The minimum value.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>

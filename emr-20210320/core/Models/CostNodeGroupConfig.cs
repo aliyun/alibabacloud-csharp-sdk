@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
 {
     public class CostNodeGroupConfig : TeaModel {
         /// <summary>
-        /// <para>实例类型列表。</para>
+        /// <para>The list of instance types.</para>
         /// </summary>
         [NameInMap("InstanceTypes")]
         [Validation(Required=false)]
         public List<CostInstanceType> InstanceTypes { get; set; }
 
         /// <summary>
-        /// <para>最大节点数限制。</para>
+        /// <para>The maximum number of nodes allowed.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public int? MaximalNodeCount { get; set; }
 
         /// <summary>
-        /// <para>最小节点数限制。</para>
+        /// <para>The minimum number of nodes allowed.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public int? MinimalNodeCount { get; set; }
 
         /// <summary>
-        /// <para>节点数。</para>
+        /// <para>The number of nodes.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -46,16 +46,22 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         [Validation(Required=false)]
         public int? NodeCount { get; set; }
 
+        /// <summary>
+        /// <para>The name of the node group.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>master-1-1</para>
+        /// </summary>
         [NameInMap("NodeGroupName")]
         [Validation(Required=false)]
         public string NodeGroupName { get; set; }
 
         /// <summary>
-        /// <para>节点组类型。取值范围：</para>
+        /// <para>The node group type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>MASTER：管理类型节点组。</description></item>
-        /// <item><description>CORE：存储类型节点组。</description></item>
-        /// <item><description>TASK：计算类型节点组。</description></item>
+        /// <item><description>MASTER: management node group.</description></item>
+        /// <item><description>CORE: storage node group.</description></item>
+        /// <item><description>TASK: compute node group.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -66,7 +72,10 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string NodeGroupType { get; set; }
 
         /// <summary>
-        /// <para>付费类型。</para>
+        /// <para>The billing method.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>PayAsYouGo</para>
         /// </summary>
         [NameInMap("PaymentType")]
         [Validation(Required=false)]

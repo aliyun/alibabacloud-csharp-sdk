@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
 {
     public class ConfigEffectActions : TeaModel {
         /// <summary>
-        /// <para>配置生效动作。</para>
+        /// <para>The configuration effective action.</para>
         /// 
         /// <b>Example:</b>
         /// <para>restart</para>
@@ -20,10 +20,10 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string ConfigEffectAction { get; set; }
 
         /// <summary>
-        /// <para>配置生效配置文件。</para>
+        /// <para>The effective configuration files.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>null</para>
+        /// <para>[&quot;hdfs-site.xml&quot;]</para>
         /// </summary>
         [NameInMap("ConfigFiles")]
         [Validation(Required=false)]

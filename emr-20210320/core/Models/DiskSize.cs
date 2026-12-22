@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
 {
     public class DiskSize : TeaModel {
         /// <summary>
-        /// <para>磁盘类型。</para>
+        /// <para>The cloud disk type.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string Category { get; set; }
 
         /// <summary>
-        /// <para>单位GB。</para>
+        /// <para>The cloud disk size in GB.</para>
         /// 
         /// <b>Example:</b>
         /// <para>80</para>

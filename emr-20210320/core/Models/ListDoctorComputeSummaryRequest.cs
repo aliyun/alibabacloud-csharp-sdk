@@ -21,23 +21,23 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string ClusterId { get; set; }
 
         /// <summary>
-        /// <para>The resource types, which are used to filter query results. Valid values:</para>
+        /// <para>The type of resource to filter. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>engine: filters results by engine.</description></item>
-        /// <item><description>queue: filters results by queue.</description></item>
-        /// <item><description>cluster: displays the results at the cluster level.</description></item>
+        /// <item><description>engine: Filters results by engine type.</description></item>
+        /// <item><description>queue: Filters results by queue.</description></item>
+        /// <item><description>cluster: Displays results for the entire cluster.</description></item>
         /// </list>
-        /// <para>If you do not specify this parameter, the information at the cluster level is displayed by default. Currently, only one resource type is supported. If you specify multiple resource types, the first resource type is used by default.</para>
+        /// <para>If you do not specify this parameter, the information about the entire cluster is displayed by default. Only a single resource type is supported. If you specify multiple resource types, only the first one takes effect.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>null</para>
+        /// <para>[&quot;queue&quot;]</para>
         /// </summary>
         [NameInMap("ComponentTypes")]
         [Validation(Required=false)]
         public List<string> ComponentTypes { get; set; }
 
         /// <summary>
-        /// <para>Specify the date in the ISO 8601 standard. For example, 2023-01-01 represents January 1, 2023.</para>
+        /// <para>The date and time in ISO 8601 format. Example: 2023-01-01 represents January 1, 2023.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -48,7 +48,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string DateTime { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries to return on each page.</para>
+        /// <para>The maximum number of records to return in a single request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -58,7 +58,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination token that is used in the request to retrieve a new page of results.</para>
+        /// <para>The token that indicates the position from which to start reading.</para>
         /// 
         /// <b>Example:</b>
         /// <para>DD6B1B2A-5837-5237-ABE4-FF0C89568980</para>
@@ -68,22 +68,22 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The basis on which you want to sort the query results. Valid values:</para>
+        /// <para>The sort field. Valid values:</para>
         /// <ol>
-        /// <item><description>vcoreSeconds: the total CPU consumption over time in seconds.</description></item>
-        /// <item><description>memSeconds: the total memory consumption over time in seconds.</description></item>
-        /// <item><description>vcoreUtilization: the average CPU utilization. The meaning is the same as the %CPU parameter in the output of the top command in Linux.</description></item>
-        /// <item><description>memUtilization: the average memory usage.</description></item>
-        /// <item><description>vcoreSecondsDayGrowthRatio: the day-to-day growth rate of the total CPU consumption over time in seconds.</description></item>
-        /// <item><description>memSecondsDayGrowthRatio: the day-to-day growth rate of the total memory consumption over time in seconds.</description></item>
-        /// <item><description>readSize: the total amount of data read from the file system.</description></item>
-        /// <item><description>writeSize: the total amount of data written to the file system.</description></item>
-        /// <item><description>healthyJobCount: the total number of healthy jobs.</description></item>
-        /// <item><description>subHealthyJobCount: the total number of sub-healthy jobs.</description></item>
-        /// <item><description>unhealthyJobCount: the total number of unhealthy jobs.</description></item>
-        /// <item><description>needAttentionJobCount: the total number of jobs that require attention.</description></item>
-        /// <item><description>score: the score for jobs.</description></item>
-        /// <item><description>scoreDayGrowthRatio: the day-to-day growth rate of the score for jobs.</description></item>
+        /// <item><description>vcoreSeconds: The total CPU usage of the resource.</description></item>
+        /// <item><description>memSeconds: The total memory usage of the resource.</description></item>
+        /// <item><description>vcoreUtilization: The average CPU utilization of the resource. This is equivalent to %CPU in Linux Top.</description></item>
+        /// <item><description>memUtilization: The average memory utilization of the resource.</description></item>
+        /// <item><description>vcoreSecondsDayGrowthRatio: The day-over-day growth ratio of the total CPU usage of the resource.</description></item>
+        /// <item><description>memSecondsDayGrowthRatio: The day-over-day growth ratio of the total memory usage of the resource.</description></item>
+        /// <item><description>readSize: The total amount of data read from the file system by the resource.</description></item>
+        /// <item><description>writeSize: The total amount of data written to the file system by the resource.</description></item>
+        /// <item><description>healthyJobCount: The total number of healthy jobs.</description></item>
+        /// <item><description>subHealthyJobCount: The total number of sub-healthy jobs.</description></item>
+        /// <item><description>unhealthyJobCount: The total number of unhealthy jobs.</description></item>
+        /// <item><description>needAttentionJobCount: The total number of jobs that require attention.</description></item>
+        /// <item><description>score: The resource job score.</description></item>
+        /// <item><description>scoreDayGrowthRatio: The day-over-day growth ratio of the resource job score.</description></item>
         /// </ol>
         /// 
         /// <b>Example:</b>
@@ -94,10 +94,12 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string OrderBy { get; set; }
 
         /// <summary>
-        /// <para>The order in which you want to sort the query results. Valid values:</para>
+        /// <para>The sort order. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>ASC: in ascending order.</description></item>
-        /// <item><description>DESC: in descending order.</description></item>
+        /// <item><description><para>ASC: ascending order</para>
+        /// </description></item>
+        /// <item><description><para>DESC: descending order</para>
+        /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

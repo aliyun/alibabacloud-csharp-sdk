@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string ClusterId { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries to return on each page.</para>
+        /// <para>The maximum number of records to return in a single request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -52,14 +52,20 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the cluster script. This parameter is valid only for NORMAL scripts.</para>
+        /// <para>The ID of the cluster script. This parameter is only applicable to NORMAL scripts.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>cs-bf25219d103043a0820613e32781****</para>
         /// </summary>
         [NameInMap("ScriptId")]
         [Validation(Required=false)]
         public string ScriptId { get; set; }
 
         /// <summary>
-        /// <para>The name of the cluster script. This parameter is valid only for NORMAL scripts and supports fuzzy search.</para>
+        /// <para>The name of the cluster script. This parameter is only applicable to NORMAL scripts and supports fuzzy search.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>script-A</para>
         /// </summary>
         [NameInMap("ScriptName")]
         [Validation(Required=false)]
@@ -68,10 +74,8 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         /// <summary>
         /// <para>The type of the cluster script. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>BOOTSTRAP: a bootstrap script.</para>
-        /// </description></item>
-        /// <item><description><para>NORMAL: a normal cluster script.</para>
-        /// </description></item>
+        /// <item><description>BOOTSTRAP: Bootstrap script.</description></item>
+        /// <item><description>NORMAL: Script for common clusters.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

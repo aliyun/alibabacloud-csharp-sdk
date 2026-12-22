@@ -10,16 +10,12 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
 {
     public class SystemDisk : TeaModel {
         /// <summary>
-        /// <para>The type of the system disk. Valid values:</para>
+        /// <para>The disk category. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><c>cloud_efficiency</c>: Ultra Disk.</para>
-        /// </description></item>
-        /// <item><description><para><c>cloud_ssd</c>: SSD Cloud Disk.</para>
-        /// </description></item>
-        /// <item><description><para><c>cloud_essd</c>: ESSD.</para>
-        /// </description></item>
-        /// <item><description><para><c>cloud</c>: Basic Disk.</para>
-        /// </description></item>
+        /// <item><description>cloud_efficiency: Ultra disk.</description></item>
+        /// <item><description>cloud_ssd: Standard SSD.</description></item>
+        /// <item><description>cloud_essd: ESSD.</description></item>
+        /// <item><description>cloud: Basic disk.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -31,7 +27,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string Category { get; set; }
 
         /// <summary>
-        /// <para>Specifies the number of system disks on each node. Default value: 1.</para>
+        /// <para>The number of system cloud disks per node. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -41,17 +37,14 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public int? Count { get; set; }
 
         /// <summary>
-        /// <para>The performance level of the ESSD. This parameter is valid only when <c>Category</c> is set to <c>cloud_essd</c>. Valid values:</para>
+        /// <para>The settings for the performance level (PL) when an ESSD is used as the system cloud disk. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><c>PL0</c>: Up to 10,000 random read/write IOPS per disk.</para>
-        /// </description></item>
-        /// <item><description><para><c>PL1</c> (default): Up to 50,000 random read/write IOPS per disk.</para>
-        /// </description></item>
-        /// <item><description><para><c>PL2</c>: Up to 100,000 random read/write IOPS per disk.</para>
-        /// </description></item>
-        /// <item><description><para><c>PL3</c>: Up to 1,000,000 random read/write IOPS per disk.</para>
-        /// </description></item>
+        /// <item><description>PL0: A single disk delivers up to 10,000 random read/write IOPS.</description></item>
+        /// <item><description>PL1 (default): A single disk delivers up to 50,000 random read/write IOPS.</description></item>
+        /// <item><description>PL2: A single disk delivers up to 100,000 random read/write IOPS.</description></item>
+        /// <item><description>PL3: A single disk delivers up to 1,000,000 random read/write IOPS.</description></item>
         /// </list>
+        /// <para>Default value: PL1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>PL1</para>
@@ -61,7 +54,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string PerformanceLevel { get; set; }
 
         /// <summary>
-        /// <para>The size of the system disk, in GB.</para>
+        /// <para>The size of the disk. Unit: GB.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

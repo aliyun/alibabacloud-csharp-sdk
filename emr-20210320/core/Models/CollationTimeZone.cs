@@ -10,6 +10,8 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
 {
     public class CollationTimeZone : TeaModel {
         /// <summary>
+        /// <para>The current UTC offset.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>UTC+08:00</para>
         /// </summary>
@@ -18,6 +20,8 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string CurrentTimeOffset { get; set; }
 
         /// <summary>
+        /// <para>The IANA time zone identifier.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>Asia/Shanghai</para>
         /// </summary>

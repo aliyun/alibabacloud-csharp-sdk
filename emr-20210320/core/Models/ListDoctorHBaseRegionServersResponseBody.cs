@@ -24,14 +24,14 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
             public ListDoctorHBaseRegionServersResponseBodyDataMetrics Metrics { get; set; }
             public class ListDoctorHBaseRegionServersResponseBodyDataMetrics : TeaModel {
                 /// <summary>
-                /// <para>The average garbage collection (GC) duration.</para>
+                /// <para>The average garbage collection (GC) time.</para>
                 /// </summary>
                 [NameInMap("AvgGc")]
                 [Validation(Required=false)]
                 public ListDoctorHBaseRegionServersResponseBodyDataMetricsAvgGc AvgGc { get; set; }
                 public class ListDoctorHBaseRegionServersResponseBodyDataMetricsAvgGc : TeaModel {
                     /// <summary>
-                    /// <para>The description of the metric.</para>
+                    /// <para>The metric description.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>The efficiency of garbage collection in the system</para>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                     public string Description { get; set; }
 
                     /// <summary>
-                    /// <para>The name of the metric.</para>
+                    /// <para>The metric name.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>avgGc</para>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                     public string Name { get; set; }
 
                     /// <summary>
-                    /// <para>The unit of the metric.</para>
+                    /// <para>The metric unit.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>&quot;&quot;</para>
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                     public string Unit { get; set; }
 
                     /// <summary>
-                    /// <para>The value of the metric.</para>
+                    /// <para>The metric value.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>37.9</para>
@@ -73,14 +73,14 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 }
 
                 /// <summary>
-                /// <para>The cache hit ratio.</para>
+                /// <para>The cache ratio.</para>
                 /// </summary>
                 [NameInMap("CacheRatio")]
                 [Validation(Required=false)]
                 public ListDoctorHBaseRegionServersResponseBodyDataMetricsCacheRatio CacheRatio { get; set; }
                 public class ListDoctorHBaseRegionServersResponseBodyDataMetricsCacheRatio : TeaModel {
                     /// <summary>
-                    /// <para>The description of the metric.</para>
+                    /// <para>The metric description.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>Ratio of the BlockCache memory size</para>
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                     public string Description { get; set; }
 
                     /// <summary>
-                    /// <para>The name of the metric.</para>
+                    /// <para>The metric name.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>cacheRatio</para>
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                     public string Name { get; set; }
 
                     /// <summary>
-                    /// <para>The unit of the metric.</para>
+                    /// <para>The metric unit.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>&quot;&quot;</para>
@@ -110,7 +110,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                     public string Unit { get; set; }
 
                     /// <summary>
-                    /// <para>The value of the metric.</para>
+                    /// <para>The metric value.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>96.7</para>
@@ -122,14 +122,14 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 }
 
                 /// <summary>
-                /// <para>The number of daily read requests.</para>
+                /// <para>The daily number of read requests.</para>
                 /// </summary>
                 [NameInMap("DailyReadRequest")]
                 [Validation(Required=false)]
                 public ListDoctorHBaseRegionServersResponseBodyDataMetricsDailyReadRequest DailyReadRequest { get; set; }
                 public class ListDoctorHBaseRegionServersResponseBodyDataMetricsDailyReadRequest : TeaModel {
                     /// <summary>
-                    /// <para>The description of the metric.</para>
+                    /// <para>The metric description.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>Number of read requests per day</para>
@@ -139,7 +139,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                     public string Description { get; set; }
 
                     /// <summary>
-                    /// <para>The name of the metric.</para>
+                    /// <para>The metric name.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>dailyReadRequest</para>
@@ -149,7 +149,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                     public string Name { get; set; }
 
                     /// <summary>
-                    /// <para>The unit of the metric.</para>
+                    /// <para>The metric unit.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>&quot;&quot;</para>
@@ -159,7 +159,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                     public string Unit { get; set; }
 
                     /// <summary>
-                    /// <para>The value of the metric.</para>
+                    /// <para>The metric value.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>42571</para>
@@ -171,14 +171,14 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 }
 
                 /// <summary>
-                /// <para>The growth rate of the number of daily read requests.</para>
+                /// <para>The daily growth rate of read requests.</para>
                 /// </summary>
                 [NameInMap("DailyReadRequestDayGrowthRatio")]
                 [Validation(Required=false)]
                 public ListDoctorHBaseRegionServersResponseBodyDataMetricsDailyReadRequestDayGrowthRatio DailyReadRequestDayGrowthRatio { get; set; }
                 public class ListDoctorHBaseRegionServersResponseBodyDataMetricsDailyReadRequestDayGrowthRatio : TeaModel {
                     /// <summary>
-                    /// <para>The description of the metric.</para>
+                    /// <para>The metric description.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>The growth rate of daily read request quantity.</para>
@@ -188,7 +188,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                     public string Description { get; set; }
 
                     /// <summary>
-                    /// <para>The name of the metric.</para>
+                    /// <para>The metric name.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>dailyReadRequestDayGrowthRatio</para>
@@ -198,7 +198,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                     public string Name { get; set; }
 
                     /// <summary>
-                    /// <para>The unit of the metric.</para>
+                    /// <para>The metric unit.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>&quot;&quot;</para>
@@ -208,7 +208,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                     public string Unit { get; set; }
 
                     /// <summary>
-                    /// <para>The value of the metric.</para>
+                    /// <para>The metric value.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1.0</para>
@@ -220,14 +220,14 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 }
 
                 /// <summary>
-                /// <para>The number of daily write requests.</para>
+                /// <para>The daily number of write requests.</para>
                 /// </summary>
                 [NameInMap("DailyWriteRequest")]
                 [Validation(Required=false)]
                 public ListDoctorHBaseRegionServersResponseBodyDataMetricsDailyWriteRequest DailyWriteRequest { get; set; }
                 public class ListDoctorHBaseRegionServersResponseBodyDataMetricsDailyWriteRequest : TeaModel {
                     /// <summary>
-                    /// <para>The description of the metric.</para>
+                    /// <para>The metric description.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>Number of write requests per day</para>
@@ -237,7 +237,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                     public string Description { get; set; }
 
                     /// <summary>
-                    /// <para>The name of the metric.</para>
+                    /// <para>The metric name.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>dailyWriteRequest</para>
@@ -247,7 +247,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                     public string Name { get; set; }
 
                     /// <summary>
-                    /// <para>The unit of the metric.</para>
+                    /// <para>The metric unit.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>&quot;&quot;</para>
@@ -257,7 +257,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                     public string Unit { get; set; }
 
                     /// <summary>
-                    /// <para>The value of the metric.</para>
+                    /// <para>The metric value.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>23124</para>
@@ -269,14 +269,14 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 }
 
                 /// <summary>
-                /// <para>The growth rate of the number of daily write requests.</para>
+                /// <para>The daily growth rate of write requests.</para>
                 /// </summary>
                 [NameInMap("DailyWriteRequestDayGrowthRatio")]
                 [Validation(Required=false)]
                 public ListDoctorHBaseRegionServersResponseBodyDataMetricsDailyWriteRequestDayGrowthRatio DailyWriteRequestDayGrowthRatio { get; set; }
                 public class ListDoctorHBaseRegionServersResponseBodyDataMetricsDailyWriteRequestDayGrowthRatio : TeaModel {
                     /// <summary>
-                    /// <para>The description of the metric.</para>
+                    /// <para>The metric description.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>The growth rate of daily write request quantity.</para>
@@ -286,7 +286,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                     public string Description { get; set; }
 
                     /// <summary>
-                    /// <para>The name of the metric.</para>
+                    /// <para>The metric name.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>dailyWriteRequestDayGrowthRatio</para>
@@ -296,7 +296,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                     public string Name { get; set; }
 
                     /// <summary>
-                    /// <para>The unit of the metric.</para>
+                    /// <para>The metric unit.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>&quot;&quot;</para>
@@ -306,7 +306,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                     public string Unit { get; set; }
 
                     /// <summary>
-                    /// <para>The value of the metric.</para>
+                    /// <para>The metric value.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1.0</para>
@@ -325,7 +325,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 public ListDoctorHBaseRegionServersResponseBodyDataMetricsRegionCount RegionCount { get; set; }
                 public class ListDoctorHBaseRegionServersResponseBodyDataMetricsRegionCount : TeaModel {
                     /// <summary>
-                    /// <para>The description of the metric.</para>
+                    /// <para>The metric description.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>Number of regions count</para>
@@ -335,7 +335,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                     public string Description { get; set; }
 
                     /// <summary>
-                    /// <para>The name of the metric.</para>
+                    /// <para>The metric name.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>regionCount</para>
@@ -345,7 +345,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                     public string Name { get; set; }
 
                     /// <summary>
-                    /// <para>The unit of the metric.</para>
+                    /// <para>The metric unit.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>&quot;&quot;</para>
@@ -355,7 +355,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                     public string Unit { get; set; }
 
                     /// <summary>
-                    /// <para>The value of the metric.</para>
+                    /// <para>The metric value.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>81</para>
@@ -374,7 +374,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 public ListDoctorHBaseRegionServersResponseBodyDataMetricsTotalReadRequest TotalReadRequest { get; set; }
                 public class ListDoctorHBaseRegionServersResponseBodyDataMetricsTotalReadRequest : TeaModel {
                     /// <summary>
-                    /// <para>The description of the metric.</para>
+                    /// <para>The metric description.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>Total number of read requests</para>
@@ -384,7 +384,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                     public string Description { get; set; }
 
                     /// <summary>
-                    /// <para>The name of the metric.</para>
+                    /// <para>The metric name.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>totalReadRequest</para>
@@ -394,7 +394,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                     public string Name { get; set; }
 
                     /// <summary>
-                    /// <para>The unit of the metric.</para>
+                    /// <para>The metric unit.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>&quot;&quot;</para>
@@ -404,7 +404,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                     public string Unit { get; set; }
 
                     /// <summary>
-                    /// <para>The value of the metric.</para>
+                    /// <para>The metric value.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>170500567</para>
@@ -416,14 +416,14 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 }
 
                 /// <summary>
-                /// <para>The cumulative number of all requests.</para>
+                /// <para>The cumulative total number of requests.</para>
                 /// </summary>
                 [NameInMap("TotalRequest")]
                 [Validation(Required=false)]
                 public ListDoctorHBaseRegionServersResponseBodyDataMetricsTotalRequest TotalRequest { get; set; }
                 public class ListDoctorHBaseRegionServersResponseBodyDataMetricsTotalRequest : TeaModel {
                     /// <summary>
-                    /// <para>The description of the metric.</para>
+                    /// <para>The metric description.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>Total number of requests</para>
@@ -433,7 +433,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                     public string Description { get; set; }
 
                     /// <summary>
-                    /// <para>The name of the metric.</para>
+                    /// <para>The metric name.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>totalRequest</para>
@@ -443,7 +443,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                     public string Name { get; set; }
 
                     /// <summary>
-                    /// <para>The unit of the metric.</para>
+                    /// <para>The metric unit.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>&quot;&quot;</para>
@@ -453,7 +453,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                     public string Unit { get; set; }
 
                     /// <summary>
-                    /// <para>The value of the metric.</para>
+                    /// <para>The metric value.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>89499511</para>
@@ -472,7 +472,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                 public ListDoctorHBaseRegionServersResponseBodyDataMetricsTotalWriteRequest TotalWriteRequest { get; set; }
                 public class ListDoctorHBaseRegionServersResponseBodyDataMetricsTotalWriteRequest : TeaModel {
                     /// <summary>
-                    /// <para>The description of the metric.</para>
+                    /// <para>The metric description.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>Total number of write requests</para>
@@ -482,7 +482,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                     public string Description { get; set; }
 
                     /// <summary>
-                    /// <para>The name of the metric.</para>
+                    /// <para>The metric name.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>totalWriteRequest</para>
@@ -492,7 +492,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                     public string Name { get; set; }
 
                     /// <summary>
-                    /// <para>The unit of the metric.</para>
+                    /// <para>The metric unit.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>&quot;&quot;</para>
@@ -502,7 +502,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
                     public string Unit { get; set; }
 
                     /// <summary>
-                    /// <para>The value of the metric.</para>
+                    /// <para>The metric value.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>30109837</para>
@@ -528,7 +528,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         }
 
         /// <summary>
-        /// <para>The maximum number of entries that are returned.</para>
+        /// <para>The maximum number of records returned in this request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -538,7 +538,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>A pagination token.</para>
+        /// <para>The token that indicates the position of the returned data.</para>
         /// 
         /// <b>Example:</b>
         /// <para>DD6B1B2A-5837-5237-ABE4-FF0C89568980</para>
@@ -558,7 +558,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of entries returned.</para>
+        /// <para>The total number of records that meet the request conditions.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>

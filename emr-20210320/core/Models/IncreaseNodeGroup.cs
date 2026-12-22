@@ -10,17 +10,17 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
 {
     public class IncreaseNodeGroup : TeaModel {
         /// <summary>
-        /// <para>描述。</para>
+        /// <para>The description.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>描述</para>
+        /// <para>Description</para>
         /// </summary>
         [NameInMap("Description")]
         [Validation(Required=false)]
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>节点数量。</para>
+        /// <para>The number of nodes.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public int? NodeCount { get; set; }
 
         /// <summary>
-        /// <para>节点组ID。</para>
+        /// <para>The node group ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string NodeGroupId { get; set; }
 
         /// <summary>
-        /// <para>付费时长。</para>
+        /// <para>The billing duration.</para>
         /// 
         /// <b>Example:</b>
         /// <para>12</para>
@@ -52,7 +52,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public int? PaymentDuration { get; set; }
 
         /// <summary>
-        /// <para>付费时长单位。</para>
+        /// <para>The billing duration unit.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Month</para>
@@ -62,7 +62,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string PaymentDurationUnit { get; set; }
 
         /// <summary>
-        /// <para>虚拟机交换机ID。</para>
+        /// <para>The vSwitch ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>vsw-hp35g7ya5ymw68mmg****</para>

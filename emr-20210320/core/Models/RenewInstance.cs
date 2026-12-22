@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
 {
     public class RenewInstance : TeaModel {
         /// <summary>
-        /// <para>emr实例续费时长。</para>
+        /// <para>The EMR instance renewal duration.</para>
         /// 
         /// <b>Example:</b>
         /// <para>12</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public int? EmrRenewDuration { get; set; }
 
         /// <summary>
-        /// <para>emr实例续费时长单位。</para>
+        /// <para>The EMR instance renewal duration unit.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Month</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string EmrRenewDurationUnit { get; set; }
 
         /// <summary>
-        /// <para>节点ID。</para>
+        /// <para>The node ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>续费时长。</para>
+        /// <para>The renewal duration.</para>
         /// 
         /// <b>Example:</b>
         /// <para>12</para>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public int? RenewDuration { get; set; }
 
         /// <summary>
-        /// <para>付费时长单位。</para>
+        /// <para>The billing duration unit.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Month</para>

@@ -30,24 +30,16 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string ClusterName { get; set; }
 
         /// <summary>
-        /// <para>The cluster state. Valid values:</para>
+        /// <para>The cluster status. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><c>STARTING</c>: The cluster is starting.</para>
-        /// </description></item>
-        /// <item><description><para><c>START_FAILED</c>: The cluster failed to start.</para>
-        /// </description></item>
-        /// <item><description><para><c>BOOTSTRAPPING</c>: The cluster is running bootstrap actions.</para>
-        /// </description></item>
-        /// <item><description><para><c>RUNNING</c>: The cluster is running.</para>
-        /// </description></item>
-        /// <item><description><para><c>TERMINATING</c>: The cluster is terminating.</para>
-        /// </description></item>
-        /// <item><description><para><c>TERMINATED</c>: The cluster is terminated.</para>
-        /// </description></item>
-        /// <item><description><para><c>TERMINATED_WITH_ERRORS</c>: The cluster terminated due to errors.</para>
-        /// </description></item>
-        /// <item><description><para><c>TERMINATE_FAILED</c>: The cluster failed to terminate.</para>
-        /// </description></item>
+        /// <item><description>STARTING: Starting.</description></item>
+        /// <item><description>START_FAILED: Start failed.</description></item>
+        /// <item><description>BOOTSTRAPPING: Bootstrap action initialization.</description></item>
+        /// <item><description>RUNNING: Running.</description></item>
+        /// <item><description>TERMINATING: Terminating.</description></item>
+        /// <item><description>TERMINATED: Terminated.</description></item>
+        /// <item><description>TERMINATED_WITH_ERRORS: Terminated due to exceptions.</description></item>
+        /// <item><description>TERMINATE_FAILED: Termination failed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -60,18 +52,12 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         /// <summary>
         /// <para>The cluster type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><c>DATALAKE</c>: New data lake.</para>
-        /// </description></item>
-        /// <item><description><para><c>OLAP</c>: Data analysis.</para>
-        /// </description></item>
-        /// <item><description><para><c>DATAFLOW</c>: Real-time data flow.</para>
-        /// </description></item>
-        /// <item><description><para><c>DATASERVING</c>: Data serving.</para>
-        /// </description></item>
-        /// <item><description><para><c>CUSTOM</c>: Custom cluster.</para>
-        /// </description></item>
-        /// <item><description><para><c>HADOOP</c>: Legacy data lake.</para>
-        /// </description></item>
+        /// <item><description>DATALAKE: New-version data lake.</description></item>
+        /// <item><description>OLAP: Data analytics.</description></item>
+        /// <item><description>DATAFLOW: Real-time data stream.</description></item>
+        /// <item><description>DATASERVING: Data serving.</description></item>
+        /// <item><description>CUSTOM: Custom hybrid cluster.</description></item>
+        /// <item><description>HADOOP: Legacy data lake.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -82,7 +68,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string ClusterType { get; set; }
 
         /// <summary>
-        /// <para>The time when the cluster was created. The time is a Unix timestamp in milliseconds.</para>
+        /// <para>The timestamp when the cluster was created. The value is the total number of milliseconds from January 1, 1970 (00:00:00 GMT) to the time when the cluster was created.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1592837465784</para>
@@ -92,7 +78,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public long? CreateTime { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether deletion protection is enabled for the cluster.</para>
+        /// <para>The deletion protection.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -102,12 +88,10 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public bool? DeletionProtection { get; set; }
 
         /// <summary>
-        /// <para>The application deployment mode. Valid values:</para>
+        /// <para>The application deployment mode of the cluster. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><c>NORMAL</c>: Standard deployment.</para>
-        /// </description></item>
-        /// <item><description><para><c>HA</c>: High-availability deployment.</para>
-        /// </description></item>
+        /// <item><description>NORMAL: Non-high-availability deployment.</description></item>
+        /// <item><description>HA: High-availability deployment.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -128,7 +112,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The default role for E-MapReduce.</para>
+        /// <para>The EMR default role.</para>
         /// 
         /// <b>Example:</b>
         /// <para>AliyunEMRDefaultRole</para>
@@ -138,7 +122,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string EmrDefaultRole { get; set; }
 
         /// <summary>
-        /// <para>The time when the cluster was deleted. The time is a Unix timestamp in milliseconds.</para>
+        /// <para>The timestamp when the cluster was deleted. The value is the total number of milliseconds from January 1, 1970 (00:00:00 GMT) to the time when the cluster was deleted.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1592837465784</para>
@@ -148,7 +132,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public long? EndTime { get; set; }
 
         /// <summary>
-        /// <para>The time when the cluster is scheduled to expire. The time is a Unix timestamp in milliseconds.</para>
+        /// <para>The timestamp when the cluster expires. The value is the total number of milliseconds from January 1, 1970 (00:00:00 GMT) to the time when the cluster expires.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1592837465784</para>
@@ -165,12 +149,10 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public NodeAttributes NodeAttributes { get; set; }
 
         /// <summary>
-        /// <para>The billing method. Valid values:</para>
+        /// <para>The payment type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><c>PayAsYouGo</c>: Pay-as-you-go.</para>
-        /// </description></item>
-        /// <item><description><para><c>Subscription</c>: Subscription.</para>
-        /// </description></item>
+        /// <item><description>PayAsYouGo: Pay-as-you-go.</description></item>
+        /// <item><description>Subscription: Subscription.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -181,7 +163,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string PaymentType { get; set; }
 
         /// <summary>
-        /// <para>The time when the cluster became ready. The time is a Unix timestamp in milliseconds.</para>
+        /// <para>The UNIX timestamp when the cluster became active. The value is the total number of milliseconds from January 1, 1970 (00:00:00 GMT) to the available time of the cluster.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1592837465784</para>
@@ -191,7 +173,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public long? ReadyTime { get; set; }
 
         /// <summary>
-        /// <para>The ID of the region.</para>
+        /// <para>The region ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou</para>
@@ -201,7 +183,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The release version of E-MapReduce.</para>
+        /// <para>The EMR release version.</para>
         /// 
         /// <b>Example:</b>
         /// <para>EMR-5.8.0</para>
@@ -211,7 +193,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string ReleaseVersion { get; set; }
 
         /// <summary>
-        /// <para>The ID of the resource group.</para>
+        /// <para>The resource group ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rg-acfmzabjyop****</para>
@@ -221,12 +203,10 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string ResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>The security mode of the cluster. Valid values:</para>
+        /// <para>The Kerberos safe mode pattern of the cluster. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><c>NORMAL</c>: Kerberos is disabled.</para>
-        /// </description></item>
-        /// <item><description><para><c>KERBEROS</c>: Kerberos is enabled.</para>
-        /// </description></item>
+        /// <item><description>NORMAL: Normal pattern. Kerberos is not enabled.</description></item>
+        /// <item><description>KERBEROS: Kerberos pattern is enabled.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -237,7 +217,7 @@ namespace AlibabaCloud.SDK.Emr20210320.Models
         public string SecurityMode { get; set; }
 
         /// <summary>
-        /// <para>The reason for the cluster state change.</para>
+        /// <para>The reason for the cluster status change.</para>
         /// </summary>
         [NameInMap("StateChangeReason")]
         [Validation(Required=false)]
