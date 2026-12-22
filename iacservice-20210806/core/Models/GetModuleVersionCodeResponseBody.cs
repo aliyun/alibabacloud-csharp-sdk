@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
 {
     public class GetModuleVersionCodeResponseBody : TeaModel {
         /// <summary>
-        /// <para>The temporary download URL for the specified template version archive.</para>
+        /// <para>The temporary download URL for the archive of the specified template version.</para>
         /// 
         /// <b>Example:</b>
         /// <para>http:xx</para>
