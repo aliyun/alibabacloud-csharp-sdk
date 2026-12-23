@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
 {
     public class DescribeAtiAgentRegisterInfoMarketRequest : TeaModel {
         /// <summary>
-        /// <para>The endpoint domain name through which the agent provides services externally.</para>
+        /// <para>The domain name of the endpoint that the agent uses to provide external services.</para>
         /// 
         /// <b>Example:</b>
         /// <para>example.com</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string AgentVersion { get; set; }
 
         /// <summary>
-        /// <para>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</para>
+        /// <para>Ensures the idempotence of the request. You can generate a value on your client to ensure that the value is unique across different requests. The ClientToken parameter supports only ASCII characters and can be up to 64 characters in length.</para>
         /// 
         /// <b>Example:</b>
         /// <para>eyJhbGciOiJIUzI1NiIsInR5cC.....</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries to return in this request.</para>
+        /// <para>The maximum number of entries to return for this request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination token for the next query.</para>
+        /// <para>The token used to start the next query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>4698691</para>
@@ -59,6 +59,17 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         [Validation(Required=false)]
         public string NextToken { get; set; }
 
+        /// <summary>
+        /// <para>The trust and authentication level of the agent. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>BASIC: Basic authentication.</description></item>
+        /// <item><description>ENHANCED: Enhanced authentication.</description></item>
+        /// <item><description>HIGHEST: Highest authentication.</description></item>
+        /// </list>
+        /// 
+        /// <b>Example:</b>
+        /// <para>BASIC</para>
+        /// </summary>
         [NameInMap("TrustLevel")]
         [Validation(Required=false)]
         public string TrustLevel { get; set; }

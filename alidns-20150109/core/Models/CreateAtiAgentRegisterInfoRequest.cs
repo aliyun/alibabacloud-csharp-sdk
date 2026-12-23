@@ -13,7 +13,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         /// <para>The description of the agent capabilities.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>支付服务</para>
+        /// <para>Payment service</para>
         /// </summary>
         [NameInMap("AgentDescription")]
         [Validation(Required=false)]
@@ -24,14 +24,14 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>测试Agent</para>
+        /// <para>TestAgent</para>
         /// </summary>
         [NameInMap("AgentDisplayName")]
         [Validation(Required=false)]
         public string AgentDisplayName { get; set; }
 
         /// <summary>
-        /// <para>The endpoint domain name through which the agent provides services.</para>
+        /// <para>The domain name of the endpoint that the agent uses to provide external services.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -41,6 +41,12 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         [Validation(Required=false)]
         public string AgentHost { get; set; }
 
+        /// <summary>
+        /// <para>The subdomain of the agent endpoint. This is required only in shared domain name mode and is used to uniquely identify the agent under the shared parent domain name.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>agent.example.com</para>
+        /// </summary>
         [NameInMap("AgentSubHost")]
         [Validation(Required=false)]
         public string AgentSubHost { get; set; }
@@ -57,7 +63,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string AgentVersion { get; set; }
 
         /// <summary>
-        /// <para>Provides idempotency. Within 3 minutes, the same value takes effect only once.</para>
+        /// <para>Ensures idempotency. The same value takes effect only once within 3 minutes.</para>
         /// 
         /// <b>Example:</b>
         /// <para>eyJhbGciOiJIUzI1NiIsInR5cC.....</para>
@@ -66,6 +72,12 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         [Validation(Required=false)]
         public string ClientToken { get; set; }
 
+        /// <summary>
+        /// <para>The domain name mode of the agent, which is used to determine the relationship between the access hostname and the identity hostname. In independent domain name mode, the two are the same. In shared domain name mode, an additional subdomain must be used as the identity hostname.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>INDEPENDENT</para>
+        /// </summary>
         [NameInMap("DomainMode")]
         [Validation(Required=false)]
         public string DomainMode { get; set; }
@@ -75,16 +87,18 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>[{\&quot;EndpointValue\&quot;:\&quot;<a href="http://www.baidu.com%5C%5C%22,%5C%5C%22EndpointType%5C%5C%22:%5C%5C%22http%5C%5C%22%7D%5D">http://www.baidu.com\\&quot;,\\&quot;EndpointType\\&quot;:\\&quot;http\\&quot;}]</a></para>
+        /// <para>[{&quot;AgentUrl&quot;:&quot;<a href="https://www.example.com/mcp%22,%22Protocol%22:%22A2A%22,%22Transports%22:%5B%22STREAMABLE-HTTP%22%5D%7D%5D">https://www.example.com/mcp&quot;,&quot;Protocol&quot;:&quot;A2A&quot;,&quot;Transports&quot;:[&quot;STREAMABLE-HTTP&quot;]}]</a></para>
         /// </summary>
         [NameInMap("Endpoints")]
         [Validation(Required=false)]
         public List<CreateAtiAgentRegisterInfoRequestEndpoints> Endpoints { get; set; }
         public class CreateAtiAgentRegisterInfoRequestEndpoints : TeaModel {
             /// <summary>
-            /// <para>The actual service address of the agent endpoint, which is the HTTPS entry point where the agent runs online. This is a required field with a maximum of 500 characters.</para>
-            /// <para>Example: <a href="https://my-agent.example.com/mcp">https://my-agent.example.com/mcp</a></para>
-            /// <para>After a caller discovers this agent through DNS, it can use this URL to initiate a connection directly. This is the address where the agent is actually online.</para>
+            /// <para>The actual service address of the agent endpoint, which is the HTTPS entry point for the online agent. This field is required and can be up to 500 characters in length.</para>
+            /// <list type="bullet">
+            /// <item><description>Example: <a href="https://my-agent.example.com/mcp">https://my-agent.example.com/mcp</a></description></item>
+            /// </list>
+            /// <para>Purpose: After a caller discovers the agent through DNS, the caller can use this URL to initiate a connection directly. This is the actual online address of the agent.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="https://www.example.com/mcp">https://www.example.com/mcp</a></para>
@@ -94,9 +108,9 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
             public string AgentUrl { get; set; }
 
             /// <summary>
-            /// <para>An optional URL that points to the metadata description file of the agent (typically in JSON format). This allows other agents or clients to automatically discover the agent capabilities before connecting, including:</para>
+            /// <para>An optional URL that points to the metadata description file of the agent, which is typically in JSON format. Purpose: This URL allows other agents or clients to automatically discover the capability descriptions of the agent before connecting, including:</para>
             /// <list type="bullet">
-            /// <item><description>Functions supported by the agent</description></item>
+            /// <item><description>Features supported by the agent</description></item>
             /// <item><description>Input/output formats</description></item>
             /// <item><description>Version information</description></item>
             /// <item><description>Other capability declarations</description></item>
@@ -105,18 +119,18 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
             /// <b>Example:</b>
             /// <para>// <a href="https://my-agent.example.com/.well-known/agent.json">https://my-agent.example.com/.well-known/agent.json</a>
             /// {
-            ///   &quot;name&quot;: &quot;智能客服助手&quot;,
+            ///   &quot;name&quot;: &quot;Smart Customer Service Assistant&quot;,
             ///   &quot;version&quot;: &quot;1.2.0&quot;,
             ///   &quot;protocol&quot;: &quot;MCP&quot;,
-            ///   &quot;description&quot;: &quot;提供产品咨询、订单查询、售后服务的智能客服Agent&quot;,
+            ///   &quot;description&quot;: &quot;An intelligent customer service agent that provides product consultation, order inquiry, and after-sales services.&quot;,
             ///   &quot;capabilities&quot;: {
             ///     &quot;tools&quot;: [
-            ///       { &quot;name&quot;: &quot;order_query&quot;, &quot;description&quot;: &quot;查询订单状态&quot; },
-            ///       { &quot;name&quot;: &quot;product_search&quot;, &quot;description&quot;: &quot;搜索产品信息&quot; },
-            ///       { &quot;name&quot;: &quot;refund_request&quot;, &quot;description&quot;: &quot;发起退款申请&quot; }
+            ///       { &quot;name&quot;: &quot;order_query&quot;, &quot;description&quot;: &quot;Query order status&quot; },
+            ///       { &quot;name&quot;: &quot;product_search&quot;, &quot;description&quot;: &quot;Search product information&quot; },
+            ///       { &quot;name&quot;: &quot;refund_request&quot;, &quot;description&quot;: &quot;Initiate a refund request&quot; }
             ///     ],
             ///     &quot;resources&quot;: [
-            ///       { &quot;uri&quot;: &quot;faq://knowledge-base&quot;, &quot;description&quot;: &quot;FAQ知识库&quot; }
+            ///       { &quot;uri&quot;: &quot;faq://knowledge-base&quot;, &quot;description&quot;: &quot;FAQ knowledge base&quot; }
             ///     ]
             ///   },
             ///   &quot;endpoint&quot;: {
@@ -134,14 +148,14 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
             public string MetadataUrl { get; set; }
 
             /// <summary>
-            /// <para>The communication protocol standard that the agent endpoint follows. This determines how the invoker interacts with the agent.</para>
-            /// <para>Valid values:</para>
+            /// <para>Specifies the communication protocol standard that the agent endpoint follows, which determines how callers interact with the agent:
+            /// Protocol | Description</para>
             /// <list type="bullet">
-            /// <item><description>MCP: Model Context Protocol, an agent tool invocation protocol developed by Anthropic.</description></item>
-            /// <item><description>A2A: Agent-to-Agent Protocol, a cross-agent communication protocol developed by Google.</description></item>
+            /// <item><description>MCP: Model Context Protocol, an agent tool calling protocol introduced by Anthropic.</description></item>
+            /// <item><description>A2A: Agent-to-Agent Protocol, a cross-agent communication protocol introduced by Google.</description></item>
             /// <item><description>OpenAPI: Standard RESTful API specification (Swagger/OpenAPI).</description></item>
             /// </list>
-            /// <para>When other agents or clients see this protocol identity, they know which method to use to communicate with the agent. For example, MCP uses the MCP SDK, A2A uses the A2A SDK, and OpenAPI uses standard HTTP requests.</para>
+            /// <para>Purpose: Other agents or clients use this protocol identifier to determine how to communicate with the agent. For example, the MCP protocol uses the MCP SDK, A2A uses the A2A SDK, and OpenAPI uses standard HTTP requests.</para>
             /// 
             /// <b>Example:</b>
             /// <para>A2A</para>
@@ -151,10 +165,10 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
             public string Protocol { get; set; }
 
             /// <summary>
-            /// <para>The transport methods.</para>
+            /// <para>The transport method.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>STREAMABLE-HTTP</para>
+            /// <para>[&quot;STREAMABLE-HTTP&quot;]</para>
             /// </summary>
             [NameInMap("Transports")]
             [Validation(Required=false)]
@@ -163,7 +177,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         }
 
         /// <summary>
-        /// <para>The ID of the verified registrant. Obtain this ID by invoking the identity verification API operation or from the ATS console.</para>
+        /// <para>The ID of the real-name verified registrant. Obtain this ID by calling the real-name verification API operation or from the ATS console.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

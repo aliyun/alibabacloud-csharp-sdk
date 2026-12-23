@@ -9,6 +9,12 @@ using Tea;
 namespace AlibabaCloud.SDK.Alidns20150109.Models
 {
     public class DescribeIspFlushCacheRemainQuotaRequest : TeaModel {
+        /// <summary>
+        /// <para>The language of the response. Valid values: zh for Chinese, en for English.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>zh</para>
+        /// </summary>
         [NameInMap("Lang")]
         [Validation(Required=false)]
         public string Lang { get; set; }

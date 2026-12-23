@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public DescribeAtiRegistrantResponseBodyAccessDeniedDetail AccessDeniedDetail { get; set; }
         public class DescribeAtiRegistrantResponseBodyAccessDeniedDetail : TeaModel {
             /// <summary>
-            /// <para>The unauthorized operation that was attempted.</para>
+            /// <para>The unauthorized action that was attempted.</para>
             /// 
             /// <b>Example:</b>
             /// <para>RemoveRspDomainServerHoldStatusForGatewayOte</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
             public string AuthAction { get; set; }
 
             /// <summary>
-            /// <para>The display name of the authorization principal.</para>
+            /// <para>The display name of the authorized principal.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2015555733387XXXX</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
             public string AuthPrincipalDisplayName { get; set; }
 
             /// <summary>
-            /// <para>The owner ID of the authorization principal.</para>
+            /// <para>The ID of the owner of the authorized principal.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10469733312XXX</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
             public string AuthPrincipalType { get; set; }
 
             /// <summary>
-            /// <para>The encrypted complete diagnostic message.</para>
+            /// <para>The encoded complete diagnostic message.</para>
             /// 
             /// <b>Example:</b>
             /// <para>AQEAAAAAaNIARXXXXUQwNjE0LUQzN0XXXXVEQy1BQzExLTMzXXXXNTkxRjk1Ng==</para>
@@ -67,10 +67,10 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
             public string EncodedDiagnosticMessage { get; set; }
 
             /// <summary>
-            /// <para>The reason for the authentication failure. Valid values:</para>
+            /// <para>The cause of the authentication failure. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>ExplicitDeny: explicit deny.</description></item>
-            /// <item><description>ImplicitDeny: implicit deny.</description></item>
+            /// <item><description>ExplicitDeny: Explicit denial.</description></item>
+            /// <item><description>ImplicitDeny: Implicit denial.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -113,7 +113,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string City { get; set; }
 
         /// <summary>
-        /// <para>The creation time (UNIX timestamp).</para>
+        /// <para>The creation time (timestamp).</para>
         /// 
         /// <b>Example:</b>
         /// <para>1533773400000</para>
@@ -123,7 +123,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string CreateTimestamp { get; set; }
 
         /// <summary>
-        /// <para>The document number of the registrant. The number can be up to 50 characters in length.</para>
+        /// <para>The identity document number of the registrant. The number can be up to 50 characters in length.</para>
         /// 
         /// <b>Example:</b>
         /// <para>110123456789122341</para>
@@ -133,7 +133,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string DocumentCode { get; set; }
 
         /// <summary>
-        /// <para>The document type of the registrant. For more information, see the appendix on document types.</para>
+        /// <para>The type of the identity document of the registrant. For more information, see the appendix for identity document types.</para>
         /// 
         /// <b>Example:</b>
         /// <para>SFZ</para>
@@ -143,7 +143,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string DocumentType { get; set; }
 
         /// <summary>
-        /// <para>The email address. The address can be up to 300 characters in length.</para>
+        /// <para>The email address. The email address can be up to 300 characters in length.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="mailto:example@example.com">example@example.com</a></para>
@@ -163,7 +163,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The phone number of the registrant. The number can be up to 128 characters in length. If the country is China and the number is not a mobile phone number, the area code must match the city.</para>
+        /// <para>The phone number of the registrant. The phone number can be up to 128 characters in length. If the country is China, the area code for non-mobile phone numbers must match the city.</para>
         /// 
         /// <b>Example:</b>
         /// <para>13112345678</para>
@@ -183,7 +183,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string RegistrantId { get; set; }
 
         /// <summary>
-        /// <para>The reason why the real-name verification was rejected.</para>
+        /// <para>The reason for real-name verification rejection.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Subject to the actual response</para>
@@ -203,21 +203,21 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The state or province.</para>
+        /// <para>The province or state.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Zhejiang</para>
+        /// <para>Zhejiang Province</para>
         /// </summary>
         [NameInMap("State")]
         [Validation(Required=false)]
         public string State { get; set; }
 
         /// <summary>
-        /// <para>The real-name verification status. Valid values:</para>
+        /// <para>The real-name verification review status. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>Approved.</description></item>
-        /// <item><description>Under review.</description></item>
-        /// <item><description>Rejected.</description></item>
+        /// <item><description>Approved</description></item>
+        /// <item><description>Under review</description></item>
+        /// <item><description>Rejected</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -228,7 +228,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>The street address.</para>
+        /// <para>The street.</para>
         /// 
         /// <b>Example:</b>
         /// <para>xx District, xx Street</para>
@@ -238,7 +238,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string Street { get; set; }
 
         /// <summary>
-        /// <para>The update time (UNIX timestamp).</para>
+        /// <para>The update time (timestamp).</para>
         /// 
         /// <b>Example:</b>
         /// <para>1527690629357</para>

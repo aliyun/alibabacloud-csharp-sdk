@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public long? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of logs returned on the current page.</para>
+        /// <para>The number of log entries returned in the current query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>
@@ -72,7 +72,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of logs.</para>
+        /// <para>The total number of log entries.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>

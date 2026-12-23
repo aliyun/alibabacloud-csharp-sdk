@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
 {
     public class DescribeInterAuthStatisticsZoneOverviewRequest : TeaModel {
         /// <summary>
-        /// <para>The statistical period. Valid values: DAY, WEEK, and MONTH.</para>
+        /// <para>The statistical period.</para>
         /// 
         /// <b>Example:</b>
         /// <para>DAY、WEEK、MONTH</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string OverviewPeriod { get; set; }
 
         /// <summary>
-        /// <para>The region.</para>
+        /// <para>The service region.</para>
         /// 
         /// <b>Example:</b>
         /// <para>DescribeInterAuthStatisticsZoneOverview</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string ServerRegion { get; set; }
 
         /// <summary>
-        /// <para>The name of the zone.</para>
+        /// <para>The zone name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cheng.suow.cc</para>

@@ -10,11 +10,11 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
 {
     public class UpdateCloudGtmGlobalAlertShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The language of the response. Valid values:</para>
+        /// <para>The language in which the response is returned. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><c>zh-CN</c>: Chinese</para>
+        /// <item><description><para>zh-CN: Chinese.</para>
         /// </description></item>
-        /// <item><description><para><c>en-US</c>: English</para>
+        /// <item><description><para>en-US: English.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -26,21 +26,21 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string AcceptLanguage { get; set; }
 
         /// <summary>
-        /// <para>A list of alert configurations.</para>
+        /// <para>The list of alert configurations.</para>
         /// </summary>
         [NameInMap("AlertConfig")]
         [Validation(Required=false)]
         public string AlertConfigShrink { get; set; }
 
         /// <summary>
-        /// <para>A list of alert notification groups.</para>
+        /// <para>The list of alert notification groups.</para>
         /// </summary>
         [NameInMap("AlertGroup")]
         [Validation(Required=false)]
         public string AlertGroupShrink { get; set; }
 
         /// <summary>
-        /// <para>A client-generated token to ensure request idempotence. This token must be unique for each request, contain only ASCII characters, and be no more than 64 characters in length.</para>
+        /// <para>The client token that is used to ensure the idempotence of the request. You can customize the value of this parameter, but you must ensure that it is unique among different requests. The value can be up to 64 ASCII characters in length.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1ae05db4-10e7-11ef-b126-00163e24**22</para>

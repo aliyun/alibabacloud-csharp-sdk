@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public ListAtiRegistrantsResponseBodyAccessDeniedDetail AccessDeniedDetail { get; set; }
         public class ListAtiRegistrantsResponseBodyAccessDeniedDetail : TeaModel {
             /// <summary>
-            /// <para>The unauthorized operation that was attempted.</para>
+            /// <para>The unauthorized action that was attempted.</para>
             /// 
             /// <b>Example:</b>
             /// <para>AddRspDomainServerHoldStatusForGatewayOte</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
             public string AuthAction { get; set; }
 
             /// <summary>
-            /// <para>The display name of the authorization principal.</para>
+            /// <para>The display name of the authorized principal.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2015555733387XXXX</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
             public string AuthPrincipalDisplayName { get; set; }
 
             /// <summary>
-            /// <para>The owner ID of the authorization principal.</para>
+            /// <para>The ID of the owner of the authorized principal.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10469733312XXX</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
             public string AuthPrincipalType { get; set; }
 
             /// <summary>
-            /// <para>The encrypted complete diagnostic message.</para>
+            /// <para>The encoded complete diagnostic message.</para>
             /// 
             /// <b>Example:</b>
             /// <para>AQEAAAAAaNIARXXXXUQwNjE0LUQzN0XXXXVEQy1BQzExLTMzXXXXNTkxRjk1Ng==</para>
@@ -67,10 +67,10 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
             public string EncodedDiagnosticMessage { get; set; }
 
             /// <summary>
-            /// <para>The reason for the authentication failure. Valid values:</para>
+            /// <para>The cause of the authentication failure. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>ExplicitDeny: explicit deny.</description></item>
-            /// <item><description>ImplicitDeny: implicit deny.</description></item>
+            /// <item><description>ExplicitDeny: Explicit denial.</description></item>
+            /// <item><description>ImplicitDeny: Implicit denial.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -93,7 +93,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         }
 
         /// <summary>
-        /// <para>The maximum number of records to return in this request.</para>
+        /// <para>The maximum number of entries to return for the current request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>500</para>
@@ -113,7 +113,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The current page number. Minimum value: 1. Default value: 1.</para>
+        /// <para>The current page number. Pages start from page 1. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -123,7 +123,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of rows per page in a paged query. Maximum value: 100. Default value: 20.</para>
+        /// <para>The paging Settings for the number of entries to return on each page during a paged query. Maximum value: 100. Default value: 20.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>
@@ -199,7 +199,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of records.</para>
+        /// <para>The total number of entries.</para>
         /// 
         /// <b>Example:</b>
         /// <para>224</para>

@@ -10,7 +10,8 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
 {
     public class DescribeRecordLogsRequest : TeaModel {
         /// <summary>
-        /// <para>The domain name.&lt;props=&quot;china&quot;&gt;You can call the <a href="https://help.aliyun.com/document_detail/29751.html">DescribeDomains</a> operation to obtain the domain name.&lt;props=&quot;intl&quot;&gt;You can call the <a href="https://www.alibabacloud.com/help/en/dns/api-alidns-2015-01-09-describedomains">DescribeDomains</a> operation to obtain the domain name.</para>
+        /// <para>The domain name. &lt;props=&quot;china&quot;&gt;You can call the <a href="https://www.alibabacloud.com/help/en/dns/api-alidns-2015-01-09-describedomains">DescribeDomains</a> operation to query domain names.
+        /// &lt;props=&quot;intl&quot;&gt;You can call the <a href="https://www.alibabacloud.com/help/zh/dns/api-alidns-2015-01-09-describedomains?spm=a2c63.p38356.help-menu-search-29697.d_0">DescribeDomains</a> operation to query domain names.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +22,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string DomainName { get; set; }
 
         /// <summary>
-        /// <para>The keyword. The system searches for the keyword in the &quot;%KeyWord%&quot; pattern. The search is not case-sensitive.</para>
+        /// <para>The keyword. The search is performed in the <c>%KeyWord%</c> format and is case-insensitive.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test</para>
@@ -31,12 +32,10 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string KeyWord { get; set; }
 
         /// <summary>
-        /// <para>The language of the request and response. Default value: <b>zh</b>. Valid values:</para>
+        /// <para>Specifies the language for the request and response. Default value: <b>zh</b>. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>zh</b>: Chinese</para>
-        /// </description></item>
-        /// <item><description><para><b>en</b>: English</para>
-        /// </description></item>
+        /// <item><description><b>zh</b>: Chinese</description></item>
+        /// <item><description><b>en</b>: English</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -47,7 +46,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The page number. The value starts from <b>1</b>. Default value: <b>1</b>.</para>
+        /// <para>The number of the current page. Pages start from <b>1</b>. Default value: <b>1</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -57,7 +56,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public long? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries to return on each page. The maximum value is <b>100</b>. Default value: <b>20</b>.</para>
+        /// <para>The paging Settings for the number of entries to return on each page in a paged query. Maximum value: <b>100</b>. Default value: <b>20</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -67,7 +66,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public long? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The start of the time range to query. The format is <b>YYYY-MM-DD</b>.</para>
+        /// <para>The start time of the query. Format: <b>YYYY-MM-DD</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2015-12-12</para>
@@ -77,7 +76,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string StartDate { get; set; }
 
         /// <summary>
-        /// <para>The client IP address.</para>
+        /// <para>The IP address of the client.</para>
         /// 
         /// <b>Example:</b>
         /// <para>192.0.2.1</para>
@@ -87,7 +86,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string UserClientIp { get; set; }
 
         /// <summary>
-        /// <para>The end of the time range to query. The format is <b>YYYY-MM-DD</b>.</para>
+        /// <para>The end time of the query. Format: <b>YYYY-MM-DD</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2015-12-12</para>

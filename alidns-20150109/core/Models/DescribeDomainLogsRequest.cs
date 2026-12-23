@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
 {
     public class DescribeDomainLogsRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the domain name group. If you do not specify this parameter, all groups are queried.</para>
+        /// <para>The ID of the domain name group. If this parameter is left empty, all groups are queried.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2****</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string GroupId { get; set; }
 
         /// <summary>
-        /// <para>The keyword for the query. A case-insensitive \<c>contains\\</c> search is performed.</para>
+        /// <para>The keyword. The search is performed in the &quot;%KeyWord%&quot; format and is case-insensitive.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test</para>
@@ -30,14 +30,12 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string KeyWord { get; set; }
 
         /// <summary>
-        /// <para>The language of the request and response.</para>
+        /// <para>The language of the request and response messages.</para>
         /// <list type="bullet">
-        /// <item><description><para><b>zh</b>: Chinese</para>
-        /// </description></item>
-        /// <item><description><para><b>en</b>: English</para>
-        /// </description></item>
+        /// <item><description><b>zh</b>: Chinese</description></item>
+        /// <item><description><b>en</b>: English</description></item>
         /// </list>
-        /// <para>The default value is <b>zh</b>.</para>
+        /// <para>Default value: <b>zh</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>en</para>
@@ -47,7 +45,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The number of the page to return. The value starts from <b>1</b>. The default value is <b>1</b>.</para>
+        /// <para>The page number. Pages start from <b>1</b>. Default value: <b>1</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -57,7 +55,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public long? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries to return on each page. The maximum value is <b>100</b>. The default value is <b>20</b>.</para>
+        /// <para>The paging Settings for the number of entries per page in a paged query. Maximum value: <b>100</b>. Default value: <b>20</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -67,7 +65,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public long? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The start date. The format is <b>YYYY-MM-DD</b>.</para>
+        /// <para>The start time. Format: <b>YYYY-MM-DD</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2019-07-04</para>
@@ -77,14 +75,12 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string StartDate { get; set; }
 
         /// <summary>
-        /// <para>The type of content to query.</para>
+        /// <para>The content type to query.</para>
         /// <list type="bullet">
-        /// <item><description><para>domain: domain name</para>
-        /// </description></item>
-        /// <item><description><para>slavedns: secondary DNS</para>
-        /// </description></item>
+        /// <item><description>domain: Domain name</description></item>
+        /// <item><description>slavedns: Secondary DNS</description></item>
         /// </list>
-        /// <para>If you do not specify this parameter, all types are queried.</para>
+        /// <para>If this parameter is left empty, all types are queried.</para>
         /// 
         /// <b>Example:</b>
         /// <para>domain</para>
@@ -94,7 +90,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string Type { get; set; }
 
         /// <summary>
-        /// <para>The end date. The format is <b>YYYY-MM-DD</b>.</para>
+        /// <para>The end time. Format: <b>YYYY-MM-DD</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2019-07-04</para>

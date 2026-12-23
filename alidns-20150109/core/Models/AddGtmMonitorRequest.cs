@@ -14,14 +14,14 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxxx</para>
+        /// <para>hr****</para>
         /// </summary>
         [NameInMap("AddrPoolId")]
         [Validation(Required=false)]
         public string AddrPoolId { get; set; }
 
         /// <summary>
-        /// <para>The number of consecutive failed health checks.</para>
+        /// <para>The number of consecutive failures.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public int? EvaluationCount { get; set; }
 
         /// <summary>
-        /// <para>The health check interval. Unit: seconds. The value must be 60.</para>
+        /// <para>The health check interval. Unit: seconds. Valid value: 60.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -43,7 +43,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public int? Interval { get; set; }
 
         /// <summary>
-        /// <para>The list of monitoring nodes.</para>
+        /// <para>The list of monitoring city nodes.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("IspCityNode")]
@@ -52,7 +52,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public class AddGtmMonitorRequestIspCityNode : TeaModel {
             /// <summary>
             /// <para>The city code.</para>
-            /// <para>For more information about the valid values, see the response of the DescribeGtmMonitorAvailableConfig operation.</para>
+            /// <para>For valid values, refer to the response data of the DescribeGtmMonitorAvailableConfig operation.</para>
             /// 
             /// <b>Example:</b>
             /// <para>503</para>
@@ -62,12 +62,10 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
             public string CityCode { get; set; }
 
             /// <summary>
-            /// <para>For more information about the valid values, see the response of the DescribeGtmMonitorAvailableConfig operation.</para>
+            /// <para>For valid values, refer to the response data of the DescribeGtmMonitorAvailableConfig operation.</para>
             /// <list type="bullet">
-            /// <item><description><para>If GroupType is set to Border Gateway Protocol (BGP) or Overseas, you do not need to specify IspCityNode.N.IspCode. The default value is 465.</para>
-            /// </description></item>
-            /// <item><description><para>If GroupType is not set to BGP or Overseas, you must specify IspCityNode.N.IspCode. The value of IspCityNode.N.IspCode must be consistent with the value of IspCityNode.N.CityCode.</para>
-            /// </description></item>
+            /// <item><description>If GroupType is set to BGP or Overseas, IspCityNode.N.IspCode is optional and defaults to 465.</description></item>
+            /// <item><description>If GroupType is not set to BGP or Overseas, IspCityNode.N.IspCode is required and must be used in combination with IspCityNode.N.CityCode.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -90,56 +88,42 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The extended information. You must pass parameters based on the value of ProtocolType:</para>
-        /// <para>For HTTP and HTTPS:</para>
+        /// <para>The extension information. Pass parameters based on the protocol:</para>
+        /// <para>HTTP and HTTPS:</para>
         /// <list type="bullet">
-        /// <item><description><para>port: The health check port.</para>
-        /// </description></item>
-        /// <item><description><para>failureRate: The failure rate.</para>
-        /// </description></item>
-        /// <item><description><para>code: The return code. A response with a status code greater than this value is considered abnormal. Valid values: 400 and 500.</para>
-        /// </description></item>
-        /// <item><description><para>host: The host settings.</para>
-        /// </description></item>
-        /// <item><description><para>path: The URL path.</para>
-        /// </description></item>
+        /// <item><description>port: the Health Check Port.</description></item>
+        /// <item><description>failureRate: the failed rate.</description></item>
+        /// <item><description>code: the return code. A value greater than this is considered abnormal. Valid values: 400 and 500.</description></item>
+        /// <item><description>host: the host Settings.</description></item>
+        /// <item><description>path: the URL path.</description></item>
         /// </list>
-        /// <para>For PING:</para>
+        /// <para>PING:</para>
         /// <list type="bullet">
-        /// <item><description><para>packetNum: The number of ping packets.</para>
-        /// </description></item>
-        /// <item><description><para>packetLossRate: The packet loss rate.</para>
-        /// </description></item>
-        /// <item><description><para>failureRate: The failure rate.</para>
-        /// </description></item>
+        /// <item><description>packetNum: the number of ping packets.</description></item>
+        /// <item><description>packetLossRate: the packet loss rate.</description></item>
+        /// <item><description>failureRate: the failed rate.</description></item>
         /// </list>
-        /// <para>For TCP:</para>
+        /// <para>TCP:</para>
         /// <list type="bullet">
-        /// <item><description><para>port: The health check port.</para>
-        /// </description></item>
-        /// <item><description><para>failureRate: The failure rate.</para>
-        /// </description></item>
+        /// <item><description>port: the Health Check Port.</description></item>
+        /// <item><description>failureRate: the failed rate.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{\&quot;code\&quot;:200,\&quot;path\&quot;:\&quot;/index.htm\&quot;,\&quot;host\&quot;:\&quot;aliyun.com\&quot;}</para>
+        /// <para>{&quot;code&quot;:200,&quot;path&quot;:&quot;/index.htm&quot;,&quot;host&quot;:&quot;aliyun.com&quot;}</para>
         /// </summary>
         [NameInMap("MonitorExtendInfo")]
         [Validation(Required=false)]
         public string MonitorExtendInfo { get; set; }
 
         /// <summary>
-        /// <para>The health check protocol. Valid values:</para>
+        /// <para>The protocol used for the health check. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>HTTP</para>
-        /// </description></item>
-        /// <item><description><para>HTTPS</para>
-        /// </description></item>
-        /// <item><description><para>PING</para>
-        /// </description></item>
-        /// <item><description><para>TCP</para>
-        /// </description></item>
+        /// <item><description>HTTP</description></item>
+        /// <item><description>HTTPS</description></item>
+        /// <item><description>PING</description></item>
+        /// <item><description>TCP</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

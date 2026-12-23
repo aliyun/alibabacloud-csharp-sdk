@@ -10,7 +10,11 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
 {
     public class ListRecursionRecordsRequest : TeaModel {
         /// <summary>
-        /// <para>The status of the DNS record. Valid values: enable and <b>disable</b>.</para>
+        /// <para>The enabled status of the DNS record. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description><b>enable</b>: Enabled.</description></item>
+        /// <item><description><b>disable</b>: Disabled.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>enable</para>
@@ -20,7 +24,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string Enable { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of records to return for the current request.</para>
+        /// <para>The maximum number of entries to return for the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>
@@ -30,7 +34,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The token used to start the next query.</para>
+        /// <para>The token for the next query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>4698691</para>
@@ -40,7 +44,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The current page number. The value starts from 1. The default value is 1.</para>
+        /// <para>The page number. Pages start from 1. Default value: 1.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -51,7 +55,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries to return on each page. Maximum value: 100. Default value: 20.</para>
+        /// <para>The paging Settings for the number of entries per page in a paged query. Maximum value: 100. Default value: 20.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -62,7 +66,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The remarks.</para>
+        /// <para>The remark.</para>
         /// 
         /// <b>Example:</b>
         /// <para>remark</para>
@@ -72,11 +76,9 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string Remark { get; set; }
 
         /// <summary>
-        /// <para>The DNS line. The default value is <b>default</b>. For more information, see <a href="https://help.aliyun.com/document_detail/29807.html">DNS lines</a>.</para>
-        /// <para>&lt;props=&quot;china&quot;&gt;</para>
-        /// <para><a href="https://help.aliyun.com/document_detail/29807.html">DNS line enumeration</a></para>
-        /// <para>&lt;props=&quot;intl&quot;&gt;</para>
-        /// <para><a href="https://www.alibabacloud.com/help/en/doc-detail/29807.htm">DNS line enumeration</a></para>
+        /// <para>The DNS resolution line. Default value: <b>default</b>. For more information, see:</para>
+        /// <para>&lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/document_detail/29807.html">DNS resolution lines</a></para>
+        /// <para>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/doc-detail/29807.htm">DNS resolution lines</a></para>
         /// 
         /// <b>Example:</b>
         /// <para>default</para>
@@ -96,7 +98,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string Rr { get; set; }
 
         /// <summary>
-        /// <para>The time-to-live (TTL) in seconds. The default value is 60. Valid values are 5, 30, 60, 3600 (1 hour), 43200 (12 hours), and 86400 (24 hours).</para>
+        /// <para>The local cache time in seconds. Valid values: 5, 30, 60, 3600 (1 hour), 43200 (12 hours), and 86400 (24 hours). Default value: 60.</para>
         /// 
         /// <b>Example:</b>
         /// <para>60</para>
@@ -106,7 +108,15 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public int? Ttl { get; set; }
 
         /// <summary>
-        /// <para>The type of the DNS record. The following types are supported: A: Maps a domain name to an IPv4 address. AAAA: Maps a domain name to an IPv6 address. CNAME: An alias record that maps a domain name to another domain name. MX: A mail exchanger record that points a domain name to a mail server address. TXT: A text record that contains arbitrary, human-readable text. SRV: A service record that identifies a server for a specific service. This record type is common in directory management for Microsoft systems.</para>
+        /// <para>The type of the parse record. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>A: IPv4 record. Maps a domain name to an IPv4 address.</description></item>
+        /// <item><description>AAAA: IPv6 record. Maps a domain name to an IPv6 address.</description></item>
+        /// <item><description>CNAME: Canonical name record. Points a domain name to another domain name.</description></item>
+        /// <item><description>MX: Mail exchange record. Points a domain name to a mail server address.</description></item>
+        /// <item><description>TXT: Text record. An arbitrary readable text DNS record.</description></item>
+        /// <item><description>SRV: Server resource record. Used for the identity of a specific service used by a server, commonly used in folder management for Microsoft systems.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>A</para>
@@ -116,7 +126,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string Type { get; set; }
 
         /// <summary>
-        /// <para>The weight of the DNS record. The value ranges from 0 to 100.</para>
+        /// <para>The weight of the DNS record. Valid values: 0 to 100.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -126,7 +136,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public int? Weight { get; set; }
 
         /// <summary>
-        /// <para>The ID of the zone to which the DNS record belongs.</para>
+        /// <para>The zone ID of the DNS record.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

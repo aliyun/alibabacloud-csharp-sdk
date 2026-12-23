@@ -30,10 +30,10 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public int? AddressPoolNum { get; set; }
 
         /// <summary>
-        /// <para>The alert contact group.</para>
+        /// <para>The alert group.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>[\&quot;日常测试-研发组\&quot;]</para>
+        /// <para>[&quot;Daily Test-R&amp;D Team&quot;]</para>
         /// </summary>
         [NameInMap("AlertGroup")]
         [Validation(Required=false)]
@@ -50,12 +50,10 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string Cname { get; set; }
 
         /// <summary>
-        /// <para>The CNAME access mode. Valid values:</para>
+        /// <para>The access mode. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>SYSTEM_ASSIGN</b>: The system assigns a domain name.</para>
-        /// </description></item>
-        /// <item><description><para><b>CUSTOM</b>: You use a custom domain name.</para>
-        /// </description></item>
+        /// <item><description><b>SYSTEM_ASSIGN</b>: System-assigned.</description></item>
+        /// <item><description><b>CUSTOM</b>: Custom.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -66,7 +64,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string CnameMode { get; set; }
 
         /// <summary>
-        /// <para>The time when the instance was created.</para>
+        /// <para>The time when the instance was created. The time is displayed in UTC in the YYYY-MM-DDTHH:mmZ format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2018-06-06T11:34Z</para>
@@ -76,7 +74,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string CreateTime { get; set; }
 
         /// <summary>
-        /// <para>The time when the instance was created. This is a UNIX timestamp.</para>
+        /// <para>The creation time of the instance. The value is a UNIX timestamp.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1528284856000</para>
@@ -86,7 +84,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public long? CreateTimestamp { get; set; }
 
         /// <summary>
-        /// <para>The time when the instance expires.</para>
+        /// <para>The time when the instance expires. The time is displayed in UTC in the YYYY-MM-DDTHH:mmZ format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2018-06-06T11:34Z</para>
@@ -96,7 +94,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string ExpireTime { get; set; }
 
         /// <summary>
-        /// <para>The expiration time of the instance. This is a UNIX timestamp.</para>
+        /// <para>The time when the instance expires. The value is a UNIX timestamp.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1528284856000</para>
@@ -106,7 +104,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public long? ExpireTimestamp { get; set; }
 
         /// <summary>
-        /// <para>The ID of the GTM instance.</para>
+        /// <para>The GTM instance ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>gtm-cn-wwo3a3hbz**</para>
@@ -126,12 +124,10 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string InstanceName { get; set; }
 
         /// <summary>
-        /// <para>The load balancing policy.</para>
+        /// <para>The load balancing policy. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>ALL_RR</b>: round-robin</para>
-        /// </description></item>
-        /// <item><description><para><b>RATIO</b>: weighted round-robin</para>
-        /// </description></item>
+        /// <item><description><b>ALL_RR</b>: Round-robin.</description></item>
+        /// <item><description><b>RATIO</b>: Weighted round-robin.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -162,7 +158,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string ResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>The global TTL.</para>
+        /// <para>The global time-to-live (TTL).</para>
         /// 
         /// <b>Example:</b>
         /// <para>60</para>
@@ -172,7 +168,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public int? Ttl { get; set; }
 
         /// <summary>
-        /// <para>The custom domain name.</para>
+        /// <para>The user domain name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>dns-example.top</para>

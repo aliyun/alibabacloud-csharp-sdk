@@ -10,7 +10,11 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
 {
     public class SearchRecursionZonesShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The sort order. Valid values: <c>asc</c>: ascending. <c>desc</c>: descending.</para>
+        /// <para>The sort order. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>asc: ascending order.</description></item>
+        /// <item><description>desc: descending order.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>asc</para>
@@ -27,7 +31,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string EffectiveScopesShrink { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries to return. Valid values: <b>1</b> to <b>100</b>. Default value: <b>20</b>.</para>
+        /// <para>The number of entries to return per query. Valid values: <b>1</b> to <b>100</b>. Default value: <b>20</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>50</para>
@@ -37,7 +41,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The token to retrieve the next page of results.</para>
+        /// <para>The token for the next query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>4698691</para>
@@ -47,7 +51,11 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The sort field. Valid values: <c>UpdateTime</c>: the update time of the zone. <c>RecordCount</c>: the number of DNS records.</para>
+        /// <para>The field by which to sort the results. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>UpdateTime: update time.</description></item>
+        /// <item><description>RecordCount: number of DNS records.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>default</para>
@@ -57,7 +65,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string OrderBy { get; set; }
 
         /// <summary>
-        /// <para>The page number. Pages start at <b>1</b>. Default value: <b>1</b>.</para>
+        /// <para>The page number. Pages start from <b>1</b>. Default value: <b>1</b>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -68,7 +76,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries to return per page. Valid values: 1 to 100. Default value: 20.</para>
+        /// <para>The number of entries per page in the paging Settings for a paged query. Maximum value: 100. Default value: 20.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -79,7 +87,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The remark for the zone. Fuzzy search is supported.</para>
+        /// <para>The description of the address pool. Fuzzy search is supported for the description.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test</para>
@@ -89,7 +97,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string Remark { get; set; }
 
         /// <summary>
-        /// <para>The name of the zone.</para>
+        /// <para>The domain name (zone name).</para>
         /// 
         /// <b>Example:</b>
         /// <para>cheng.suow.cc</para>

@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
             public string AuthPrincipalDisplayName { get; set; }
 
             /// <summary>
-            /// <para>The owner ID of the authorization principal.</para>
+            /// <para>The ID of the owner of the authorization principal.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10469733312XXX</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
             public string AuthPrincipalType { get; set; }
 
             /// <summary>
-            /// <para>The encrypted complete diagnostic message.</para>
+            /// <para>The encoded complete diagnostic message.</para>
             /// 
             /// <b>Example:</b>
             /// <para>AQFohtp4aIbaeEXXXXQxNjFDLUIzMzgtNTXXXX05NkFCLUI2RkY5XXXXzAzQQ==</para>
@@ -67,10 +67,10 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
             public string EncodedDiagnosticMessage { get; set; }
 
             /// <summary>
-            /// <para>The reason for the authentication failure. Valid values:</para>
+            /// <para>The cause of the authentication failure. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>ExplicitDeny: explicit deny</description></item>
-            /// <item><description>ImplicitDeny: implicit deny</description></item>
+            /// <item><description>ExplicitDeny: Explicit denial.</description></item>
+            /// <item><description>ImplicitDeny: Implicit denial.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -165,7 +165,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         }
 
         /// <summary>
-        /// <para>The current page number. Minimum value: 1. Default value: 1.</para>
+        /// <para>The page number. Pages start from 1. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -195,7 +195,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of entries in the address list.</para>
+        /// <para>The total number of addresses in the address list.</para>
         /// 
         /// <b>Example:</b>
         /// <para>15</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
 {
     public class DescribeRecursionRecordResponseBody : TeaModel {
         /// <summary>
-        /// <para>The time when the record was created.</para>
+        /// <para>The creation time in UTC in the YYYY-MM-DDTHH:mmZ format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2024-03-23T13:09Z</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string CreateTime { get; set; }
 
         /// <summary>
-        /// <para>The timestamp that indicates when the record was created.</para>
+        /// <para>The creation timestamp.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1527690629357</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public long? CreateTimestamp { get; set; }
 
         /// <summary>
-        /// <para>The priority of the Mail Exchange (MX) record.</para>
+        /// <para>The priority of the MX record.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public int? Priority { get; set; }
 
         /// <summary>
-        /// <para>The record ID.</para>
+        /// <para>record ID</para>
         /// 
         /// <b>Example:</b>
         /// <para>1903634198947606528</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string RecordId { get; set; }
 
         /// <summary>
-        /// <para>The remarks.</para>
+        /// <para>The remark.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string Rr { get; set; }
 
         /// <summary>
-        /// <para>The Time to Live (TTL).</para>
+        /// <para>ttl</para>
         /// 
         /// <b>Example:</b>
         /// <para>60</para>
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public int? Ttl { get; set; }
 
         /// <summary>
-        /// <para>The type of the DNS record.</para>
+        /// <para>The DNS record type.</para>
         /// 
         /// <b>Example:</b>
         /// <para>A</para>
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string Type { get; set; }
 
         /// <summary>
-        /// <para>The time when the record was last updated.</para>
+        /// <para>The update time in UTC in the YYYY-MM-DDTHH:mmZ format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2024-03-29T13:20Z</para>
@@ -110,7 +110,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string UpdateTime { get; set; }
 
         /// <summary>
-        /// <para>The timestamp that indicates when the record was last updated.</para>
+        /// <para>The update timestamp.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1527690629357</para>
@@ -120,7 +120,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public long? UpdateTimestamp { get; set; }
 
         /// <summary>
-        /// <para>The value of the DNS record.</para>
+        /// <para>The DNS record value.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1.1.XX.XX</para>
@@ -140,7 +140,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public int? Weight { get; set; }
 
         /// <summary>
-        /// <para>The zone ID.</para>
+        /// <para>zone ID</para>
         /// 
         /// <b>Example:</b>
         /// <para>172635074000011</para>

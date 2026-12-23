@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
 {
     public class DescribeDnsGtmInstancesRequest : TeaModel {
         /// <summary>
-        /// <para>The keyword for the query. Fuzzy search by instance ID and instance name is supported.</para>
+        /// <para>The search keyword. Fuzzy match is supported for instance IDs and instance names.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string Keyword { get; set; }
 
         /// <summary>
-        /// <para>The language of the response. Default value: en. Valid values: en, zh, and ja.</para>
+        /// <para>The language of specific response parameters. Default value: en. Valid values: en, zh, and ja.</para>
         /// 
         /// <b>Example:</b>
         /// <para>en</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The number of the page to return. The value starts from <b>1</b>. Default value: <b>1</b>.</para>
+        /// <para>The number of the current page. Pages start from <b>1</b>. Default value: <b>1</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page. Maximum value: <b>100</b>. Default value: <b>20</b>.</para>
+        /// <para>The number of entries per page in a paging query. Maximum value: <b>100</b>. Default value: <b>20</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

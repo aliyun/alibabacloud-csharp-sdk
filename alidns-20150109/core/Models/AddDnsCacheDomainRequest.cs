@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
 {
     public class AddDnsCacheDomainRequest : TeaModel {
         /// <summary>
-        /// <para>The maximum TTL for cached data from an origin fetch. The value must be an integer from 30 to 86400.</para>
+        /// <para>The maximum time-to-live (TTL) for back-to-origin cached data. Valid values: 30 to 86400.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public int? CacheTtlMax { get; set; }
 
         /// <summary>
-        /// <para>The minimum time-to-live (TTL) for cached data from an origin fetch. The value must be an integer from 30 to 86400.</para>
+        /// <para>The minimum time-to-live (TTL) for back-to-origin cached data. Valid values: 30 to 86400.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -32,8 +32,8 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public int? CacheTtlMin { get; set; }
 
         /// <summary>
-        /// <para>The domain name.&lt;props=&quot;china&quot;&gt; Call the <a href="https://help.aliyun.com/en/dns/api-alidns-2015-01-09-describedomains">DescribeDomains</a> operation to query the domain name.
-        /// &lt;props=&quot;intl&quot;&gt;Call the <a href="https://www.alibabacloud.com/help/en/dns/api-alidns-2015-01-09-describedomains">DescribeDomains</a> operation to query the domain name.</para>
+        /// <para>The domain name. &lt;props=&quot;china&quot;&gt;You can call <a href="https://www.alibabacloud.com/help/en/dns/api-alidns-2015-01-09-describedomains">DescribeDomains</a> to obtain the domain name.
+        /// &lt;props=&quot;intl&quot;&gt;You can call <a href="https://www.alibabacloud.com/help/zh/dns/api-alidns-2015-01-09-describedomains?spm=a2c63.p38356.help-menu-search-29697.d_0">DescribeDomains</a> to obtain the domain name.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -44,8 +44,8 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string DomainName { get; set; }
 
         /// <summary>
-        /// <para>The ID of the authoritative proxy instance.&lt;props=&quot;china&quot;&gt; Call the <a href="https://help.aliyun.com/en/dns/api-alidns-2015-01-09-listcloudgtminstances">ListCloudGtmInstances</a> operation to query the instance ID.
-        /// &lt;props=&quot;intl&quot;&gt;Call the <a href="https://www.alibabacloud.com/help/en/dns/api-alidns-2015-01-09-listcloudgtminstances">ListCloudGtmInstances</a> operation to query the instance ID.</para>
+        /// <para>The ID of the authoritative DNS proxy domain name instance. &lt;props=&quot;china&quot;&gt;You can call <a href="https://www.alibabacloud.com/help/en/dns/api-alidns-2015-01-09-listcloudgtminstances">ListCloudGtmInstances</a> to obtain the instance ID.
+        /// &lt;props=&quot;intl&quot;&gt;You can call <a href="https://www.alibabacloud.com/help/zh/dns/api-alidns-2015-01-09-listcloudgtminstances?spm=a2c63.p38356.help-menu-search-29697.d_0">ListCloudGtmInstances</a> to obtain the instance ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -56,12 +56,11 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The language of the request and response. The default value is zh. Valid values:</para>
+        /// <para>Specifies the language of the request and response. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>zh</b>: Chinese</para>
-        /// </description></item>
-        /// <item><description><para><b>en</b>: English</para>
-        /// </description></item>
+        /// <item><description><b>zh</b>: Chinese.</description></item>
+        /// <item><description><b>en</b>: English.
+        /// Default value: <b>zh</b>.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -72,7 +71,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The remarks.</para>
+        /// <para>The remark.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test</para>
@@ -82,7 +81,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string Remark { get; set; }
 
         /// <summary>
-        /// <para>A list of origin DNS servers. You can specify up to 10 servers.</para>
+        /// <para>The list of origin DNS servers. A maximum of 10 records are supported.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("SourceDnsServer")]
@@ -101,7 +100,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
             public string Host { get; set; }
 
             /// <summary>
-            /// <para>The port of the origin DNS server.</para>
+            /// <para>The server port of the origin DNS server.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -114,7 +113,11 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         }
 
         /// <summary>
-        /// <para>SUPPORT: The origin server supports EDNS.</para>
+        /// <para>Specifies whether the origin server supports EDNS. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>NOT_SUPPORT: Not supported.</description></item>
+        /// <item><description>SUPPORT: Supported.</description></item>
+        /// </list>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -125,7 +128,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string SourceEdns { get; set; }
 
         /// <summary>
-        /// <para>The protocol used for origin fetch. Valid values: TCP and UDP. The default value is UDP.</para>
+        /// <para>The back-to-origin protocol. Valid values: TCP and UDP. Default value: UDP.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

@@ -10,7 +10,8 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
 {
     public class DescribeDnsProductInstanceRequest : TeaModel {
         /// <summary>
-        /// <para>The instance ID. &lt;props=&quot;china&quot;&gt;You can call <a href="https://help.aliyun.com/zh/dns/api-alidns-2015-01-09-describedomaininfo?spm=a2c4g.11186623.help-menu-search-29697.d_0">DescribeDomainInfo</a> to obtain the instance ID.&lt;props=&quot;intl&quot;&gt;You can call <a href="https://www.alibabacloud.com/help/zh/dns/api-alidns-2015-01-09-describedomaininfo?spm=a2c63.p38356.help-menu-search-29697.d_0">DescribeDomainInfo</a> to obtain the instance ID.</para>
+        /// <para>The instance ID. &lt;props=&quot;china&quot;&gt;You can retrieve the instance ID by calling <a href="https://www.alibabacloud.com/help/en/dns/api-alidns-2015-01-09-describedomaininfo">DescribeDomainInfo</a>.
+        /// &lt;props=&quot;intl&quot;&gt;You can retrieve the instance ID by calling <a href="https://www.alibabacloud.com/help/zh/dns/api-alidns-2015-01-09-describedomaininfo?spm=a2c63.p38356.help-menu-search-29697.d_0">DescribeDomainInfo</a>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -23,12 +24,10 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         /// <summary>
         /// <para>The language of the response. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>zh: Chinese</para>
-        /// </description></item>
-        /// <item><description><para>en: English</para>
-        /// </description></item>
+        /// <item><description>zh: Chinese</description></item>
+        /// <item><description>en: English</description></item>
         /// </list>
-        /// <para>Default: en</para>
+        /// <para>Default value: en.</para>
         /// 
         /// <b>Example:</b>
         /// <para>en</para>

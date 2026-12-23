@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
 {
     public class DescribeInternetDnsLogsRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the Public DNS configuration.</para>
+        /// <para>The ID of the dedicated configuration for Public DNS.</para>
         /// 
         /// <b>Example:</b>
         /// <para>51**4</para>
@@ -30,9 +30,9 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string DomainName { get; set; }
 
         /// <summary>
-        /// <para>The end of the time range to query. This is a UNIX timestamp in milliseconds.</para>
+        /// <para>The end time of the query. The value is a timestamp in milliseconds.</para>
         /// <remarks>
-        /// <para>Warning: If you specify a wide time range, many logs may be returned. This can cause a query timeout or inaccurate results.</para>
+        /// <para>Warning: If the query time span is large and the volume of DNS resolution logs for the queried domain name is excessive, the query may time out or return inaccurate results.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -43,12 +43,10 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public long? EndTimestamp { get; set; }
 
         /// <summary>
-        /// <para>The language of the response. Valid values:</para>
+        /// <para>The language of the returned value. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>zh: Chinese</para>
-        /// </description></item>
-        /// <item><description><para>en: English</para>
-        /// </description></item>
+        /// <item><description>zh: Chinese</description></item>
+        /// <item><description>en: English</description></item>
         /// </list>
         /// <para>Default value: en.</para>
         /// 
@@ -60,12 +58,10 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The module type.</para>
+        /// <para>The module type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>AUTHORITY (default): public authoritative DNS</para>
-        /// </description></item>
-        /// <item><description><para>RECURSION: public recursive DNS</para>
-        /// </description></item>
+        /// <item><description>AUTHORITY: Internet authoritative DNS (default).</description></item>
+        /// <item><description>RECURSION: Internet recursive DNS.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -86,7 +82,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries to return on each page.</para>
+        /// <para>The page size for paging in a paged query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -95,25 +91,26 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         [Validation(Required=false)]
         public int? PageSize { get; set; }
 
+        /// <summary>
+        /// <para>Specifies whether to enable precise sorting. The performance of imprecise sorting is higher than that of precise sorting. Default value: FALSE. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>FALSE: Imprecise sorting.</description></item>
+        /// <item><description>TRUE: Precise sorting.</description></item>
+        /// </list>
+        /// </summary>
         [NameInMap("PreciseSort")]
         [Validation(Required=false)]
         public bool? PreciseSort { get; set; }
 
         /// <summary>
-        /// <para>The query parameters.</para>
+        /// <para>The query parameters. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>sourceIp: the source IP address</para>
-        /// </description></item>
-        /// <item><description><para>queryNameFuzzy: the domain name (fuzzy match)</para>
-        /// </description></item>
-        /// <item><description><para>queryType: the record type</para>
-        /// </description></item>
-        /// <item><description><para>value: the resolution result</para>
-        /// </description></item>
-        /// <item><description><para>status: the status</para>
-        /// </description></item>
-        /// <item><description><para>serverIp: the IP address of the resolution server</para>
-        /// </description></item>
+        /// <item><description>sourceIp: The source IP address.</description></item>
+        /// <item><description>queryNameFuzzy: The domain name (fuzzy match).</description></item>
+        /// <item><description>queryType: The record type.</description></item>
+        /// <item><description>value: The DNS resolution result.</description></item>
+        /// <item><description>status: The status.</description></item>
+        /// <item><description>serverIp: The IP address of the DNS server.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -123,12 +120,18 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         [Validation(Required=false)]
         public string QueryCondition { get; set; }
 
+        /// <summary>
+        /// <para>The access protocol type for Internet recursive DNS resolution. Valid values: HTTPDNS and UDP.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>HTTPDNS</para>
+        /// </summary>
         [NameInMap("RecursionProtocolType")]
         [Validation(Required=false)]
         public string RecursionProtocolType { get; set; }
 
         /// <summary>
-        /// <para>The start of the time range to query. This is a UNIX timestamp in milliseconds.</para>
+        /// <para>The start time of the query. The value is a timestamp in milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1738848000000</para>

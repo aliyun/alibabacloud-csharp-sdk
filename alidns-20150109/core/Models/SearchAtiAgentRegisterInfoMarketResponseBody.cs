@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public SearchAtiAgentRegisterInfoMarketResponseBodyAccessDeniedDetail AccessDeniedDetail { get; set; }
         public class SearchAtiAgentRegisterInfoMarketResponseBodyAccessDeniedDetail : TeaModel {
             /// <summary>
-            /// <para>The unauthorized operation that was attempted.</para>
+            /// <para>The unauthorized action that was attempted.</para>
             /// 
             /// <b>Example:</b>
             /// <para>CreateUser</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
             public string AuthAction { get; set; }
 
             /// <summary>
-            /// <para>The display name of the authorization principal.</para>
+            /// <para>The display name of the authorized principal.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2015555733387XXXX</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
             public string AuthPrincipalDisplayName { get; set; }
 
             /// <summary>
-            /// <para>The owner ID of the authorization principal.</para>
+            /// <para>The ID of the authorized principal owner.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10469733312XXX</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
             public string AuthPrincipalType { get; set; }
 
             /// <summary>
-            /// <para>The encrypted diagnostic message.</para>
+            /// <para>The encoded complete diagnostic message.</para>
             /// 
             /// <b>Example:</b>
             /// <para>AQFohtp4aIbaeEXXXXQxNjFDLUIzMzgtNTXXXX05NkFCLUI2RkY5XXXXzAzQQ==</para>
@@ -67,10 +67,10 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
             public string EncodedDiagnosticMessage { get; set; }
 
             /// <summary>
-            /// <para>The reason for the authentication failure. Valid values:</para>
+            /// <para>The cause of the authentication failure. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>ExplicitDeny: explicit deny.</description></item>
-            /// <item><description>ImplicitDeny: implicit deny.</description></item>
+            /// <item><description>ExplicitDeny: explicit denial</description></item>
+            /// <item><description>ImplicitDeny: implicit denial</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -155,7 +155,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         }
 
         /// <summary>
-        /// <para>The number of entries per batch query.</para>
+        /// <para>The number of entries to return per query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>500</para>
@@ -165,7 +165,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination token for the next query.</para>
+        /// <para>The token used to start the next query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>4698691</para>
@@ -175,7 +175,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The current page number. Minimum value: <b>1</b>. Default value: <b>1</b>.</para>
+        /// <para>The page number. Pages start from page <b>1</b>. Default value: <b>1</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -185,7 +185,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page for the paged query. Settings: maximum value: <b>100</b>. Default value: <b>20</b>. This parameter controls paging behavior.</para>
+        /// <para>The paging Settings for the number of entries returned per page in a paged query. Maximum value: <b>100</b>. Default value: <b>20</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -195,7 +195,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The unique request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>6856BCF6-11D6-4D7E-AC53-FD579933522B</para>

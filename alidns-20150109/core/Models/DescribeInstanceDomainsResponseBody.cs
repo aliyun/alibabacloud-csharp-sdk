@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
 {
     public class DescribeInstanceDomainsResponseBody : TeaModel {
         /// <summary>
-        /// <para>A list of domain names attached to the instance.</para>
+        /// <para>The list of domain names bound to the instance.</para>
         /// </summary>
         [NameInMap("InstanceDomains")]
         [Validation(Required=false)]
         public List<DescribeInstanceDomainsResponseBodyInstanceDomains> InstanceDomains { get; set; }
         public class DescribeInstanceDomainsResponseBodyInstanceDomains : TeaModel {
             /// <summary>
-            /// <para>The time when the instance was created.</para>
+            /// <para>The time when the instance was created. The time is in UTC and follows the YYYY-MM-DDTHH:mmZ format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2020-03-09T02:15Z</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
             public string CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The UNIX timestamp that indicates when the instance was created.</para>
+            /// <para>The time when the instance was created. The value is a UNIX timestamp.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1583720154000</para>
@@ -49,7 +49,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         }
 
         /// <summary>
-        /// <para>The page number. The value starts from <b>1</b>. Default: <b>1</b>.</para>
+        /// <para>The page number. Pages start from <b>1</b>. Default value: <b>1</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -59,7 +59,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page. Maximum value: <b>100</b>. Default value: <b>20</b>.</para>
+        /// <para>The Settings for the number of entries per page in a paging query. Maximum value: <b>100</b>. Default value: <b>20</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>
@@ -69,7 +69,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The unique request ID.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>68386699-8B9E-4D5B-BC4C-75A28F6C2A00</para>

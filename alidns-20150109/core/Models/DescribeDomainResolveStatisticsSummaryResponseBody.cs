@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
 {
     public class DescribeDomainResolveStatisticsSummaryResponseBody : TeaModel {
         /// <summary>
-        /// <para>The page number. The value starts from 1. The default value is 1.</para>
+        /// <para>The page number. Pages start from <b>1</b>. Default value: <b>1</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries returned on each page. The maximum value is 100. The default value is 20.</para>
+        /// <para>The number of entries per page in the paging Settings for a paged query. Maximum value: <b>100</b>. Default value: <b>20</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The unique ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>6856BCF6-11D6-4D7E-AC53-FD579933522B</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public List<DescribeDomainResolveStatisticsSummaryResponseBodyStatistics> Statistics { get; set; }
         public class DescribeDomainResolveStatisticsSummaryResponseBodyStatistics : TeaModel {
             /// <summary>
-            /// <para>The number of requests.</para>
+            /// <para>The request volume.</para>
             /// 
             /// <b>Example:</b>
             /// <para>35509014</para>
@@ -67,12 +67,10 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
             public string DomainName { get; set; }
 
             /// <summary>
-            /// <para>The type of the domain name.</para>
+            /// <para>The domain name type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>PUBLIC: Authoritative domain name</para>
-            /// </description></item>
-            /// <item><description><para>CACHE: Authoritative proxy domain name</para>
-            /// </description></item>
+            /// <item><description>PUBLIC: authoritative hosted domain name.</description></item>
+            /// <item><description>CACHE: authoritative proxy domain name.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

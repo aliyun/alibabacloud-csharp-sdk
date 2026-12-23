@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string ScheduleZoneName { get; set; }
 
         /// <summary>
-        /// <para>The global Time to Live (TTL) in seconds. This is the TTL for the DNS record that resolves the access domain name to an address in an address pool. The TTL affects how long the DNS record is cached on a carrier\&quot;s Local DNS server.</para>
+        /// <para>The global Time to Live (TTL) in seconds. This is the TTL for the DNS record that resolves the access domain name to an address in an address pool. The TTL affects how long the DNS record is cached on a carrier&quot;s Local DNS server.</para>
         /// 
         /// <b>Example:</b>
         /// <para>60</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
 {
     public class AddDnsGtmAccessStrategyRequest : TeaModel {
         /// <summary>
-        /// <para>The collection of primary address pools.</para>
+        /// <para>The primary address pool group list.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("DefaultAddrPool")]
@@ -18,7 +18,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public List<AddDnsGtmAccessStrategyRequestDefaultAddrPool> DefaultAddrPool { get; set; }
         public class AddDnsGtmAccessStrategyRequestDefaultAddrPool : TeaModel {
             /// <summary>
-            /// <para>The ID of the address pool.</para>
+            /// <para>The ID of the address pool in the primary address pool group list.</para>
             /// 
             /// <b>Example:</b>
             /// <para>pool1</para>
@@ -28,7 +28,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
             public string Id { get; set; }
 
             /// <summary>
-            /// <para>The weight of the address pool.</para>
+            /// <para>The weight in the primary address pool group list.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -40,14 +40,11 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         }
 
         /// <summary>
-        /// <para>The type of the primary address pool.</para>
+        /// <para>The type of the primary address pool. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>IPV4</para>
-        /// </description></item>
-        /// <item><description><para>IPV6</para>
-        /// </description></item>
-        /// <item><description><para>DOMAIN</para>
-        /// </description></item>
+        /// <item><description>IPV4</description></item>
+        /// <item><description>IPV6</description></item>
+        /// <item><description>DOMAIN</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -59,12 +56,10 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string DefaultAddrPoolType { get; set; }
 
         /// <summary>
-        /// <para>The latency-based scheduling optimization for the primary address pool collection.</para>
+        /// <para>The latency-based resolution scheduling optimization for the primary address pool group. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>OPEN: enabled</para>
-        /// </description></item>
-        /// <item><description><para>CLOSE: disabled</para>
-        /// </description></item>
+        /// <item><description>OPEN: Enabled.</description></item>
+        /// <item><description>CLOSE: Disabled.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -75,12 +70,10 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string DefaultLatencyOptimization { get; set; }
 
         /// <summary>
-        /// <para>The load balancing policy for the primary address pool collection.</para>
+        /// <para>The load balancing policy of the primary address pool group. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>ALL_RR: returns all addresses.</para>
-        /// </description></item>
-        /// <item><description><para>RATIO: returns addresses by weight.</para>
-        /// </description></item>
+        /// <item><description>ALL_RR: Returns all addresses.</description></item>
+        /// <item><description>RATIO: Returns addresses based on weights.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -91,7 +84,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string DefaultLbaStrategy { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of addresses returned from the primary address pool collection.</para>
+        /// <para>The maximum number of addresses returned by the primary address pool group.</para>
         /// 
         /// <b>Example:</b>
         /// <para>3</para>
@@ -101,7 +94,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public int? DefaultMaxReturnAddrNum { get; set; }
 
         /// <summary>
-        /// <para>The minimum number of active addresses in the primary address pool collection.</para>
+        /// <para>The minimum number of available addresses in the primary address pool group.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -112,14 +105,14 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public int? DefaultMinAvailableAddrNum { get; set; }
 
         /// <summary>
-        /// <para>The collection of failover address pools. If a failover address pool collection is not configured, enter &quot;EMPTY&quot;.</para>
+        /// <para>The secondary address pool group. If no secondary address pool group is configured, enter EMPTY.</para>
         /// </summary>
         [NameInMap("FailoverAddrPool")]
         [Validation(Required=false)]
         public List<AddDnsGtmAccessStrategyRequestFailoverAddrPool> FailoverAddrPool { get; set; }
         public class AddDnsGtmAccessStrategyRequestFailoverAddrPool : TeaModel {
             /// <summary>
-            /// <para>The ID of the address pool.</para>
+            /// <para>The ID of the address pool in the secondary address pool group list.</para>
             /// 
             /// <b>Example:</b>
             /// <para>pool1</para>
@@ -129,7 +122,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
             public string Id { get; set; }
 
             /// <summary>
-            /// <para>The weight of the address pool.</para>
+            /// <para>The weight in the secondary address pool group list.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -141,14 +134,11 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         }
 
         /// <summary>
-        /// <para>The type of the failover address pool.</para>
+        /// <para>The type of the secondary address pool. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>IPV4</para>
-        /// </description></item>
-        /// <item><description><para>IPV6</para>
-        /// </description></item>
-        /// <item><description><para>DOMAIN</para>
-        /// </description></item>
+        /// <item><description>IPV4</description></item>
+        /// <item><description>IPV6</description></item>
+        /// <item><description>DOMAIN</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -159,12 +149,10 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string FailoverAddrPoolType { get; set; }
 
         /// <summary>
-        /// <para>The latency-based scheduling optimization for the failover address pool collection.</para>
+        /// <para>The latency-based resolution scheduling optimization for the secondary address pool group. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>OPEN: enabled</para>
-        /// </description></item>
-        /// <item><description><para>CLOSE: disabled</para>
-        /// </description></item>
+        /// <item><description>OPEN: Enabled.</description></item>
+        /// <item><description>CLOSE: Disabled.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -175,12 +163,10 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string FailoverLatencyOptimization { get; set; }
 
         /// <summary>
-        /// <para>The load balancing policy for the failover address pool collection.</para>
+        /// <para>The load balancing policy of the secondary address pool group. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>ALL_RR: returns all addresses.</para>
-        /// </description></item>
-        /// <item><description><para>RATIO: returns addresses by weight.</para>
-        /// </description></item>
+        /// <item><description>ALL_RR: Returns all addresses.</description></item>
+        /// <item><description>RATIO: Returns addresses based on weights.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -191,7 +177,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string FailoverLbaStrategy { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of addresses returned from the failover address pool collection.</para>
+        /// <para>The maximum number of addresses returned by the secondary address pool group.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -201,7 +187,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public int? FailoverMaxReturnAddrNum { get; set; }
 
         /// <summary>
-        /// <para>The minimum number of active addresses in the failover address pool collection.</para>
+        /// <para>The minimum number of available addresses in the secondary address pool group.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -222,7 +208,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The language of some returned parameters. Default value: en. Valid values: en, zh, and ja.</para>
+        /// <para>The language of some response parameters. Default value: en. Valid values: en, zh, and ja.</para>
         /// 
         /// <b>Example:</b>
         /// <para>en</para>
@@ -232,7 +218,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The source of the DNS request. For example, <c>[&quot;default&quot;, &quot;drpeng&quot;]</c> indicates a global policy and Dr. Peng Group.</para>
+        /// <para>The source of the resolution request. Example: <c>[&quot;default&quot;, &quot;drpeng&quot;]</c>, which indicates the global policy and Dr. Peng.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[&quot;default&quot;, &quot;drpeng&quot;]</para>
@@ -242,12 +228,10 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string Lines { get; set; }
 
         /// <summary>
-        /// <para>The type of the access policy.</para>
+        /// <para>The type of the access policy. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>GEO: a location-based access policy.</para>
-        /// </description></item>
-        /// <item><description><para>LATENCY: a latency-based access policy.</para>
-        /// </description></item>
+        /// <item><description>GEO: Geo-based access policy.</description></item>
+        /// <item><description>LATENCY: Latency-based access policy.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

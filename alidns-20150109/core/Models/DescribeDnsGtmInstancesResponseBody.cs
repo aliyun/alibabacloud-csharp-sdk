@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
 {
     public class DescribeDnsGtmInstancesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The list of Global Traffic Manager (GTM) instances.</para>
+        /// <para>The list of GTM instances.</para>
         /// </summary>
         [NameInMap("GtmInstances")]
         [Validation(Required=false)]
         public List<DescribeDnsGtmInstancesResponseBodyGtmInstances> GtmInstances { get; set; }
         public class DescribeDnsGtmInstancesResponseBodyGtmInstances : TeaModel {
             /// <summary>
-            /// <para>The configuration of the instance.</para>
+            /// <para>The configuration information of the instance.</para>
             /// </summary>
             [NameInMap("Config")]
             [Validation(Required=false)]
@@ -31,12 +31,10 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
                 public List<DescribeDnsGtmInstancesResponseBodyGtmInstancesConfigAlertConfig> AlertConfig { get; set; }
                 public class DescribeDnsGtmInstancesResponseBodyGtmInstancesConfigAlertConfig : TeaModel {
                     /// <summary>
-                    /// <para>Indicates whether DingTalk notifications are configured. Valid values:</para>
+                    /// <para>Specifies whether DingTalk alert notifications are configured. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description><para>true: configured</para>
-                    /// </description></item>
-                    /// <item><description><para>false or null: not configured</para>
-                    /// </description></item>
+                    /// <item><description>true: configured.</description></item>
+                    /// <item><description>false or null: not configured.</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -47,12 +45,10 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
                     public string DingtalkNotice { get; set; }
 
                     /// <summary>
-                    /// <para>Indicates whether email notifications are configured. Valid values:</para>
+                    /// <para>Specifies whether email notifications are configured. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description><para>true: configured</para>
-                    /// </description></item>
-                    /// <item><description><para>false or null: not configured</para>
-                    /// </description></item>
+                    /// <item><description>true: configured.</description></item>
+                    /// <item><description>false or null: not configured.</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -63,18 +59,13 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
                     public string EmailNotice { get; set; }
 
                     /// <summary>
-                    /// <para>The type of the alert event. Valid values:</para>
+                    /// <para>The alert event type. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description><para>ADDR_ALERT: The address is unavailable.</para>
-                    /// </description></item>
-                    /// <item><description><para>ADDR_RESUME: The address is restored.</para>
-                    /// </description></item>
-                    /// <item><description><para>ADDR_POOL_GROUP_UNAVAILABLE: The address pool collection is unavailable.</para>
-                    /// </description></item>
-                    /// <item><description><para>ADDR_POOL_GROUP_AVAILABLE: The address pool collection is restored.</para>
-                    /// </description></item>
-                    /// <item><description><para>ACCESS_STRATEGY_POOL_GROUP_SWITCH: A switchover occurs between the primary and secondary address pools.</para>
-                    /// </description></item>
+                    /// <item><description>ADDR_ALERT: address unavailable</description></item>
+                    /// <item><description>ADDR_RESUME: address recovered</description></item>
+                    /// <item><description>ADDR_POOL_GROUP_UNAVAILABLE: address pool group unavailable</description></item>
+                    /// <item><description>ADDR_POOL_GROUP_AVAILABLE: address pool group recovered</description></item>
+                    /// <item><description>ACCESS_STRATEGY_POOL_GROUP_SWITCH: primary and secondary address pool switchover</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -85,12 +76,10 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
                     public string NoticeType { get; set; }
 
                     /// <summary>
-                    /// <para>Indicates whether text message notifications are configured. Valid values:</para>
+                    /// <para>Specifies whether SMS notifications are configured. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description><para>true: configured</para>
-                    /// </description></item>
-                    /// <item><description><para>false or null: not configured</para>
-                    /// </description></item>
+                    /// <item><description>true: configured.</description></item>
+                    /// <item><description>false or null: not configured.</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -103,7 +92,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
                 }
 
                 /// <summary>
-                /// <para>The alert contact group. The value is a JSON-formatted list of strings.</para>
+                /// <para>The alert group. The value is a JSON array of strings.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>[&quot;test1&quot;,&quot;test2&quot;]</para>
@@ -113,9 +102,9 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
                 public string AlertGroup { get; set; }
 
                 /// <summary>
-                /// <para>The type of the CNAME domain name used for access. Valid value:</para>
+                /// <para>The CNAME access domain name type. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>PUBLIC: for Internet access</description></item>
+                /// <item><description>PUBLIC: public network.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -136,12 +125,10 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
                 public string InstanceName { get; set; }
 
                 /// <summary>
-                /// <para>The method to access the instance over the Internet using a CNAME record. Valid values:</para>
+                /// <para>The public CNAME access mode. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para>CUSTOM: custom</para>
-                /// </description></item>
-                /// <item><description><para>SYSTEM_ASSIGN: system-assigned (This feature is disabled.)</para>
-                /// </description></item>
+                /// <item><description>CUSTOM: custom.</description></item>
+                /// <item><description>SYSTEM_ASSIGN: system-assigned. This feature is disabled.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -152,7 +139,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
                 public string PublicCnameMode { get; set; }
 
                 /// <summary>
-                /// <para>The hostname for Internet access.</para>
+                /// <para>The hostname for public network access.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>test.rr</para>
@@ -162,7 +149,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
                 public string PublicRr { get; set; }
 
                 /// <summary>
-                /// <para>The user\&quot;s service domain name that is accessible over the Internet.</para>
+                /// <para>The public business domain name of the user.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>dns-example.top</para>
@@ -172,7 +159,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
                 public string PublicUserDomainName { get; set; }
 
                 /// <summary>
-                /// <para>The domain name used for Internet access.</para>
+                /// <para>The domain name for public network access.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>gtm-cn-wwo3a3hbz**.dns-example.top</para>
@@ -182,12 +169,10 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
                 public string PublicZoneName { get; set; }
 
                 /// <summary>
-                /// <para>The mode of the access policy. Valid values:</para>
+                /// <para>The access policy mode. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para>LATENCY: latency-based</para>
-                /// </description></item>
-                /// <item><description><para>GEO: geography-based</para>
-                /// </description></item>
+                /// <item><description>LATENCY: latency-based.</description></item>
+                /// <item><description>GEO: geolocation-based.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -198,7 +183,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
                 public string StrategyMode { get; set; }
 
                 /// <summary>
-                /// <para>The global TTL.</para>
+                /// <para>The global time-to-live (TTL).</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>60</para>
@@ -210,7 +195,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
             }
 
             /// <summary>
-            /// <para>The time when the instance was created.</para>
+            /// <para>The creation time of the instance. The time is displayed in UTC in the YYYY-MM-DDTHH:mmZ format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2020-10-14T06:58Z</para>
@@ -220,7 +205,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
             public string CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The timestamp that indicates when the instance was created.</para>
+            /// <para>The creation timestamp.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1602658709000</para>
@@ -230,7 +215,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
             public long? CreateTimestamp { get; set; }
 
             /// <summary>
-            /// <para>The time when the instance expires.</para>
+            /// <para>The time when the instance expires. The time is displayed in UTC in the YYYY-MM-DDTHH:mmZ format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2020-10-14T06:58Z</para>
@@ -240,7 +225,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
             public string ExpireTime { get; set; }
 
             /// <summary>
-            /// <para>The timestamp that indicates when the instance expires.</para>
+            /// <para>The UNIX timestamp of the time when the instance expires.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1602658709000</para>
@@ -260,9 +245,9 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
             public string InstanceId { get; set; }
 
             /// <summary>
-            /// <para>The billing method. Valid value:</para>
+            /// <para>The billing method. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>Subscription</description></item>
+            /// <item><description>Subscription: subscription.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -283,7 +268,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
             public string ResourceGroupId { get; set; }
 
             /// <summary>
-            /// <para>The total quota of text message notifications.</para>
+            /// <para>The total number of SMS notifications.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -293,7 +278,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
             public int? SmsQuota { get; set; }
 
             /// <summary>
-            /// <para>The total number of health check tasks.</para>
+            /// <para>The total number of probe tasks.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -310,7 +295,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
             public DescribeDnsGtmInstancesResponseBodyGtmInstancesUsedQuota UsedQuota { get; set; }
             public class DescribeDnsGtmInstancesResponseBodyGtmInstancesUsedQuota : TeaModel {
                 /// <summary>
-                /// <para>The total number of DingTalk messages that were sent.</para>
+                /// <para>The total number of sent DingTalk messages.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>100</para>
@@ -320,7 +305,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
                 public int? DingtalkUsedCount { get; set; }
 
                 /// <summary>
-                /// <para>The total number of emails that were sent.</para>
+                /// <para>The total number of sent emails.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>100</para>
@@ -330,7 +315,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
                 public int? EmailUsedCount { get; set; }
 
                 /// <summary>
-                /// <para>The total number of text messages that were sent.</para>
+                /// <para>The total number of sent SMS messages.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>100</para>
@@ -340,7 +325,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
                 public int? SmsUsedCount { get; set; }
 
                 /// <summary>
-                /// <para>The number of health check tasks that were created.</para>
+                /// <para>The number of created probe tasks.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>100</para>
@@ -364,7 +349,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         }
 
         /// <summary>
-        /// <para>The number of the page returned. The value starts from <b>1</b>. Default value: <b>1</b>.</para>
+        /// <para>The number of the current page. Pages start from <b>1</b>. Default value: <b>1</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -374,7 +359,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page. Maximum value: 100. Default value: 20.</para>
+        /// <para>The number of entries per page in a paging query. Maximum value: 100. Default value: 20.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -384,7 +369,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The unique request ID.</para>
+        /// <para>The unique ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>84314904-D047-4176-A0EC-256D7F68C7F5</para>

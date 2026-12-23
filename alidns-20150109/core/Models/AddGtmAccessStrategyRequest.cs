@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
 {
     public class AddGtmAccessStrategyRequest : TeaModel {
         /// <summary>
-        /// <para>The source of the DNS requests.</para>
+        /// <para>The source of the resolution request.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string AccessLines { get; set; }
 
         /// <summary>
-        /// <para>The ID of the primary address pool collection.</para>
+        /// <para>The ID of the primary address pool set.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -32,8 +32,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string DefaultAddrPoolId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the failover address pool collection.</para>
-        /// <para>If a failover address pool collection is not configured, set this parameter to <b>EMPTY</b>.</para>
+        /// <para>The ID of the failover address pool set. If no failover address pool set is configured, set this parameter to <b>EMPTY</b>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -69,7 +68,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>访问策略测试</para>
+        /// <para>Access policy test</para>
         /// </summary>
         [NameInMap("StrategyName")]
         [Validation(Required=false)]

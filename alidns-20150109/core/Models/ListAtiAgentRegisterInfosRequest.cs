@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
 {
     public class ListAtiAgentRegisterInfosRequest : TeaModel {
         /// <summary>
-        /// <para>The display name of the Agent.</para>
+        /// <para>The display name of the agent.</para>
         /// 
         /// <b>Example:</b>
         /// <para>TestAgent</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string AgentDisplayName { get; set; }
 
         /// <summary>
-        /// <para>The host address of the Agent.</para>
+        /// <para>The host address of the agent.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="http://www.example.com">www.example.com</a></para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string AgentHost { get; set; }
 
         /// <summary>
-        /// <para>The Agent ID, which is uniformly assigned by CNNIC after real-name verification. The AgentID serves as the unique identifier that binds the Agent to the verified registrant.</para>
+        /// <para>The agent ID. The ID is assigned by China Internet Network Information Center (CNNIC) after real-name verification. The agent ID serves as the unique identifier that binds the agent to the real-name verified registrant.</para>
         /// 
         /// <b>Example:</b>
         /// <para>liuq@azt400</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string AgentId { get; set; }
 
         /// <summary>
-        /// <para>The version of the Agent.</para>
+        /// <para>The version of the agent.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1.0.0</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string AgentVersion { get; set; }
 
         /// <summary>
-        /// <para>Ensures the idempotency of the request. Generate a parameter value from your client to ensure uniqueness across different requests. ClientToken supports only ASCII characters and cannot exceed 64 characters in length.</para>
+        /// <para>The client token that is used to ensure the idempotence of the request. You can generate the value on your client, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</para>
         /// 
         /// <b>Example:</b>
         /// <para>eyJhbGciOiJIUzI1NiIsInR5cC.....</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of records to return in this request.</para>
+        /// <para>The maximum number of entries to return for the current request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The token for the next query.</para>
+        /// <para>The token that is used to start the next query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>4698691</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The current page number. The start value is 1. Default value: 1.</para>
+        /// <para>The number of the page to return. Pages start from page 1. Default value: 1.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -91,7 +91,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The page size for the paging query.</para>
+        /// <para>The paging size of the paged query.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -102,7 +102,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The status of the Agent.</para>
+        /// <para>The status of the agent.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Active</para>

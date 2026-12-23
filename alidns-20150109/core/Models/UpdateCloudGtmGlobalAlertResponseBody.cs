@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
 {
     public class UpdateCloudGtmGlobalAlertResponseBody : TeaModel {
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The unique request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>B57C121B-A45F-44D8-A9B2-13E5A5044195</para>
@@ -20,12 +20,10 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the global alert configuration was successfully updated. Valid values:</para>
+        /// <para>Indicates whether the global alert configuration was updated. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><c>true</c>: The update was successful.</para>
-        /// </description></item>
-        /// <item><description><para><c>false</c>: The update failed.</para>
-        /// </description></item>
+        /// <item><description>true: The operation was successful.</description></item>
+        /// <item><description>false: The operation failed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

@@ -10,7 +10,11 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
 {
     public class SearchRecursionZonesRequest : TeaModel {
         /// <summary>
-        /// <para>The sort order. Valid values: <c>asc</c>: ascending. <c>desc</c>: descending.</para>
+        /// <para>The sort order. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>asc: ascending order.</description></item>
+        /// <item><description>desc: descending order.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>asc</para>
@@ -27,7 +31,10 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public List<SearchRecursionZonesRequestEffectiveScopes> EffectiveScopes { get; set; }
         public class SearchRecursionZonesRequestEffectiveScopes : TeaModel {
             /// <summary>
-            /// <para>The type of the effective scope. Valid value: <c>account</c>.</para>
+            /// <para>The effective scope type. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description>account: account.</description></item>
+            /// </list>
             /// 
             /// <b>Example:</b>
             /// <para>account</para>
@@ -37,7 +44,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
             public string EffectiveType { get; set; }
 
             /// <summary>
-            /// <para>A list of scope values that correspond to the specified <c>EffectiveType</c>. For example, if <c>EffectiveType</c> is set to <c>account</c>, this parameter contains a list of account IDs for users that use recursive resolution.</para>
+            /// <para>The list of effective scopes, which corresponds to the effective type. For the account type, this parameter corresponds to the list of account IDs of users who use recursive resolution.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[20003]</para>
@@ -49,7 +56,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         }
 
         /// <summary>
-        /// <para>The maximum number of entries to return. Valid values: <b>1</b> to <b>100</b>. Default value: <b>20</b>.</para>
+        /// <para>The number of entries to return per query. Valid values: <b>1</b> to <b>100</b>. Default value: <b>20</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>50</para>
@@ -59,7 +66,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The token to retrieve the next page of results.</para>
+        /// <para>The token for the next query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>4698691</para>
@@ -69,7 +76,11 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The sort field. Valid values: <c>UpdateTime</c>: the update time of the zone. <c>RecordCount</c>: the number of DNS records.</para>
+        /// <para>The field by which to sort the results. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>UpdateTime: update time.</description></item>
+        /// <item><description>RecordCount: number of DNS records.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>default</para>
@@ -79,7 +90,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string OrderBy { get; set; }
 
         /// <summary>
-        /// <para>The page number. Pages start at <b>1</b>. Default value: <b>1</b>.</para>
+        /// <para>The page number. Pages start from <b>1</b>. Default value: <b>1</b>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -90,7 +101,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries to return per page. Valid values: 1 to 100. Default value: 20.</para>
+        /// <para>The number of entries per page in the paging Settings for a paged query. Maximum value: 100. Default value: 20.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -101,7 +112,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The remark for the zone. Fuzzy search is supported.</para>
+        /// <para>The description of the address pool. Fuzzy search is supported for the description.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test</para>
@@ -111,7 +122,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string Remark { get; set; }
 
         /// <summary>
-        /// <para>The name of the zone.</para>
+        /// <para>The domain name (zone name).</para>
         /// 
         /// <b>Example:</b>
         /// <para>cheng.suow.cc</para>

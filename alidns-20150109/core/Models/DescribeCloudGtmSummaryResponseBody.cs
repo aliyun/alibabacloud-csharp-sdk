@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
 {
     public class DescribeCloudGtmSummaryResponseBody : TeaModel {
         /// <summary>
-        /// <para>The total number of instances in your account.</para>
+        /// <para>The total number of instances under the current account.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public int? InstanceTotalCount { get; set; }
 
         /// <summary>
-        /// <para>The total number of configured health check tasks.</para>
+        /// <para>The total number of monitoring tasks configured by the user.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public int? MonitorTaskTotalCount { get; set; }
 
         /// <summary>
-        /// <para>The quota on the number of health check tasks.</para>
+        /// <para>The quota for the number of monitoring tasks.</para>
         /// 
         /// <b>Example:</b>
         /// <para>101</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public int? MonitorTaskTotalQuota { get; set; }
 
         /// <summary>
-        /// <para>The unique request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>199C3699-9A7B-41A1-BB5A-F1E862D3CB38</para>

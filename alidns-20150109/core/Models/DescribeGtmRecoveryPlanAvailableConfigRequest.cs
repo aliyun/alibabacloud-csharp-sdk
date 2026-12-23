@@ -12,12 +12,10 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         /// <summary>
         /// <para>The language of the response. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>zh: Chinese</para>
-        /// </description></item>
-        /// <item><description><para>en: English</para>
-        /// </description></item>
+        /// <item><description>zh: Chinese.</description></item>
+        /// <item><description>en: English.</description></item>
         /// </list>
-        /// <para>Default: en</para>
+        /// <para>Default value: en.</para>
         /// 
         /// <b>Example:</b>
         /// <para>en</para>

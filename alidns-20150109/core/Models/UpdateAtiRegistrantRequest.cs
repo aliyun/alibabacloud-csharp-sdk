@@ -30,8 +30,8 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string City { get; set; }
 
         /// <summary>
-        /// <para>Ensures the idempotency of the request. Generate a parameter value from your client to ensure uniqueness across different requests. ClientToken supports only ASCII characters and cannot exceed 64 characters.</para>
-        /// <para>If you do not specify this parameter, the system automatically uses the RequestId of the API request as the ClientToken. The RequestId may differ for each API request.</para>
+        /// <para>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</para>
+        /// <para>If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request may be different.</para>
         /// 
         /// <b>Example:</b>
         /// <para>eyJhbGciOiJIUzI1NiIsInR5cC.....</para>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>The document number of the registrant. The number cannot exceed 50 characters in length.</para>
+        /// <para>The identity document number of the registrant. The number cannot exceed 50 characters in length.</para>
         /// 
         /// <b>Example:</b>
         /// <para>11011239900307663x</para>
@@ -51,17 +51,17 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string DocumentCode { get; set; }
 
         /// <summary>
-        /// <para>The document image of the registrant (Base64-encoded). The original file size must be between 50 KB and 3 MB.</para>
+        /// <para>The Base64-encoded image of the identity document of the registrant. The original file size must be 50 KB to 3 MB.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Document image</para>
+        /// <para>Identity document image</para>
         /// </summary>
         [NameInMap("DocumentImage")]
         [Validation(Required=false)]
         public string DocumentImage { get; set; }
 
         /// <summary>
-        /// <para>The document type of the registrant. For more information, see the appendix on document types.</para>
+        /// <para>The type of the identity document of the registrant. For more information, see the appendix for identity document types.</para>
         /// 
         /// <b>Example:</b>
         /// <para>SFZ</para>
@@ -71,7 +71,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string DocumentType { get; set; }
 
         /// <summary>
-        /// <para>The email address. The address cannot exceed 300 characters in length.</para>
+        /// <para>The email address. The email address cannot exceed 300 characters in length.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="mailto:example@example.com">example@example.com</a></para>
@@ -84,14 +84,14 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         /// <para>The name of the registrant. The name cannot exceed 255 characters in length.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Zhang XX</para>
+        /// <para>John Doe</para>
         /// </summary>
         [NameInMap("Name")]
         [Validation(Required=false)]
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The phone number of the registrant. The number cannot exceed 128 characters in length. If the country is China and the number is not a mobile phone number, the area code must match the city.</para>
+        /// <para>The phone number of the registrant. The phone number cannot exceed 128 characters in length. If the country is China, the area code for non-mobile phone numbers must match the city.</para>
         /// 
         /// <b>Example:</b>
         /// <para>13112345678</para>
@@ -111,17 +111,17 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string RegistrantId { get; set; }
 
         /// <summary>
-        /// <para>The state or province.</para>
+        /// <para>The state.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Zhejiang</para>
+        /// <para>Zhejiang Province</para>
         /// </summary>
         [NameInMap("State")]
         [Validation(Required=false)]
         public string State { get; set; }
 
         /// <summary>
-        /// <para>The street address.</para>
+        /// <para>The street.</para>
         /// 
         /// <b>Example:</b>
         /// <para>XX District, XX Street</para>

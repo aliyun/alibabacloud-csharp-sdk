@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
 {
     public class DescribeGtmInstanceRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the GTM instance.</para>
+        /// <para>The GTM instance ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to return additional information. The default value is <b>false</b>. If you set this parameter to <b>true</b>, the response includes AccessStrategyNum (the number of access policies) and AddressPoolNum (the number of address pools).</para>
+        /// <para>Specifies whether to return additional information. Default value: <b>false</b>. If this parameter is set to <b>true</b>, the number of access policies (AccessStrategyNum) and the number of address pools (AddressPoolNum) are returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>

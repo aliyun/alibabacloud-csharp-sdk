@@ -10,14 +10,11 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
 {
     public class DescribeGtmAccessStrategyResponseBody : TeaModel {
         /// <summary>
-        /// <para>The switchover policy for the address pool groups:</para>
+        /// <para>The switchover policy for address pool groups. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>AUTO</b>: Automatic switchover</para>
-        /// </description></item>
-        /// <item><description><para><b>DEFAULT</b>: Primary address pool group</para>
-        /// </description></item>
-        /// <item><description><para><b>FAILOVER</b>: Secondary address pool group</para>
-        /// </description></item>
+        /// <item><description><b>AUTO</b>: automatic switchover</description></item>
+        /// <item><description><b>DEFAULT</b>: primary address pool group</description></item>
+        /// <item><description><b>FAILOVER</b>: secondary address pool group</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -30,10 +27,8 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         /// <summary>
         /// <para>The access status. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>DEFAULT</b>: Normal. Access requests are routed to the primary address pool group.</para>
-        /// </description></item>
-        /// <item><description><para><b>FAILOVER</b>: Abnormal. Access requests are routed to the secondary address pool group.</para>
-        /// </description></item>
+        /// <item><description><b>DEFAULT</b>: Accesses the primary address pool group, which indicates a normal status.</description></item>
+        /// <item><description><b>FAILOVER</b>: Accesses the secondary address pool group, which indicates an abnormal status.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -46,12 +41,9 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         /// <summary>
         /// <para>The health check status of the primary address pool group. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>OPEN</b>: Enabled</para>
-        /// </description></item>
-        /// <item><description><para><b>CLOSE</b>: Disabled</para>
-        /// </description></item>
-        /// <item><description><para><b>UNCONFIGURED</b>: Not configured</para>
-        /// </description></item>
+        /// <item><description><b>OPEN</b>: enabled</description></item>
+        /// <item><description><b>CLOSE</b>: disabled</description></item>
+        /// <item><description><b>UNCONFIGURED</b>: not configured</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -65,7 +57,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         /// <para>The name of the primary address pool group.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>地址池1</para>
+        /// <para>Address pool 1</para>
         /// </summary>
         [NameInMap("DefaultAddrPoolName")]
         [Validation(Required=false)]
@@ -74,10 +66,8 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         /// <summary>
         /// <para>The availability status of the primary address pool group. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>AVAILABLE</b>: The address pool group is available.</para>
-        /// </description></item>
-        /// <item><description><para><b>NOT_AVAILABLE</b>: The address pool group is unavailable.</para>
-        /// </description></item>
+        /// <item><description><b>AVAILABLE</b>: available</description></item>
+        /// <item><description><b>NOT_AVAILABLE</b>: unavailable</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -88,7 +78,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string DefaultAddrPoolStatus { get; set; }
 
         /// <summary>
-        /// <para>The ID of the primary address pool group.</para>
+        /// <para>The ID of the secondary address pool group.</para>
         /// 
         /// <b>Example:</b>
         /// <para>hra0i1</para>
@@ -98,7 +88,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string DefultAddrPoolId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the secondary address pool group. If no secondary address pool group is configured, <b>EMPTY</b> is returned.</para>
+        /// <para>The ID of the secondary address pool group. If no secondary address pool group is configured, the value <b>EMPTY</b> is returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>hra0i2</para>
@@ -110,12 +100,9 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         /// <summary>
         /// <para>The health check status of the secondary address pool group. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>OPEN</b>: Enabled</para>
-        /// </description></item>
-        /// <item><description><para><b>CLOSE</b>: Disabled</para>
-        /// </description></item>
-        /// <item><description><para><b>UNCONFIGURED</b>: Not configured</para>
-        /// </description></item>
+        /// <item><description><b>OPEN</b>: enabled</description></item>
+        /// <item><description><b>CLOSE</b>: disabled</description></item>
+        /// <item><description><b>UNCONFIGURED</b>: not configured</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -129,7 +116,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         /// <para>The name of the secondary address pool group.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>地址池2</para>
+        /// <para>Address pool 2</para>
         /// </summary>
         [NameInMap("FailoverAddrPoolName")]
         [Validation(Required=false)]
@@ -138,10 +125,8 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         /// <summary>
         /// <para>The availability status of the secondary address pool group. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>AVAILABLE</b>: The address pool group is available.</para>
-        /// </description></item>
-        /// <item><description><para><b>NOT_AVAILABLE</b>: The address pool group is unavailable.</para>
-        /// </description></item>
+        /// <item><description><b>AVAILABLE</b>: available</description></item>
+        /// <item><description><b>NOT_AVAILABLE</b>: unavailable</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -152,7 +137,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string FailoverAddrPoolStatus { get; set; }
 
         /// <summary>
-        /// <para>The ID of the associated Global Traffic Manager (GTM) instance.</para>
+        /// <para>The associated GTM instance ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>gtm-cn-wwo3a3hbz**</para>
@@ -190,7 +175,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         }
 
         /// <summary>
-        /// <para>The unique request ID.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>BA1608CA-834C-4E63-8682-8AF0B11ED72D</para>
@@ -210,7 +195,10 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string StrategyId { get; set; }
 
         /// <summary>
-        /// <para>The policy mode. SELF_DEFINED indicates a custom policy.</para>
+        /// <para>The policy mode. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description><b>SELF_DEFINED</b>: custom</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>SELF_DEFINED</para>
@@ -220,10 +208,10 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string StrategyMode { get; set; }
 
         /// <summary>
-        /// <para>The name of the access policy.</para>
+        /// <para>The access policy name.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>全局</para>
+        /// <para>Global</para>
         /// </summary>
         [NameInMap("StrategyName")]
         [Validation(Required=false)]

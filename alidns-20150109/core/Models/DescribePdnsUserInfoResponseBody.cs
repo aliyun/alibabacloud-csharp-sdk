@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
 {
     public class DescribePdnsUserInfoResponseBody : TeaModel {
         /// <summary>
-        /// <para>The unique ID of the request.</para>
+        /// <para>The unique request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>FD552816-FCC8-4832-B4A2-2DA0C2BA1688</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public DescribePdnsUserInfoResponseBodyUserInfo UserInfo { get; set; }
         public class DescribePdnsUserInfoResponseBodyUserInfo : TeaModel {
             /// <summary>
-            /// <para>The enabled secure access type. INSECURE indicates non-encrypted access. SECURE indicates encrypted access.</para>
+            /// <para>The enabled access security types. INSECURE indicates unencrypted access, and SECURE indicates encrypted access.</para>
             /// 
             /// <b>Example:</b>
             /// <para>SECURE</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
             public string AvailableAccessSecurityType { get; set; }
 
             /// <summary>
-            /// <para>The public recursive DNS services that are enabled.</para>
+            /// <para>The enabled Public DNS services.</para>
             /// 
             /// <b>Example:</b>
             /// <para>HTTP,HTTPS</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
             public string AvailableService { get; set; }
 
             /// <summary>
-            /// <para>The ID of the dedicated configuration for public recursive DNS.</para>
+            /// <para>The dedicated configuration ID for Public DNS.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1***1</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
             public long? PdnsId { get; set; }
 
             /// <summary>
-            /// <para>The SecretKey for configuring the UDP access IP address segment.</para>
+            /// <para>The SecretKey for configuring the IP address range for UDP access.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1c09*******</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
             public string SecretKey { get; set; }
 
             /// <summary>
-            /// <para>The type of the public recursive DNS service.</para>
+            /// <para>The service type of Public DNS.</para>
             /// 
             /// <b>Example:</b>
             /// <para>normal</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
             public string ServiceType { get; set; }
 
             /// <summary>
-            /// <para>The status of the public recursive DNS service.</para>
+            /// <para>The service status of Public DNS.</para>
             /// 
             /// <b>Example:</b>
             /// <para>AVAILABLE</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
             public string State { get; set; }
 
             /// <summary>
-            /// <para>The status of the switch for public recursive DNS traffic analysis.</para>
+            /// <para>The status of the network traffic analysis switch for public recursion.</para>
             /// 
             /// <b>Example:</b>
             /// <para>CLOSED</para>
@@ -97,7 +97,10 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
             public string StatisticSwitchStatus { get; set; }
 
             /// <summary>
-            /// <para>The public recursive DNS services that are shut down.</para>
+            /// <para>The disabled Public DNS services.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>ALL</para>
             /// </summary>
             [NameInMap("StoppedService")]
             [Validation(Required=false)]

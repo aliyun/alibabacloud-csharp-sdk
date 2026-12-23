@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
 {
     public class AddGtmRecoveryPlanRequest : TeaModel {
         /// <summary>
-        /// <para>The IDs of the faulty address pools.</para>
+        /// <para>The list of fault address pool IDs.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string FaultAddrPool { get; set; }
 
         /// <summary>
-        /// <para>The language of the user.</para>
+        /// <para>The user language.</para>
         /// 
         /// <b>Example:</b>
         /// <para>en</para>

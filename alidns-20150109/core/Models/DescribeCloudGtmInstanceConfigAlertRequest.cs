@@ -36,7 +36,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>The ID of the instance configuration. For the same access domain name and GTM instance, you can configure both A and AAAA records. This creates two instance configurations. \<c>ConfigId\\</c> uniquely identifies an instance configuration.</para>
+        /// <para>The ID of the instance configuration. For the same access domain name and GTM instance, you can configure both A and AAAA records. This creates two instance configurations. `ConfigId` uniquely identifies an instance configuration.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Config-000**11</para>

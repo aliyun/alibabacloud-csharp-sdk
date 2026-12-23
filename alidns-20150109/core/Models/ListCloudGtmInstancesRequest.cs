@@ -12,9 +12,9 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         /// <summary>
         /// <para>The language of the response. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>zh-CN: Chinese.</para>
+        /// <item><description><para>zh-CN: Chinese</para>
         /// </description></item>
-        /// <item><description><para>en-US: English.</para>
+        /// <item><description><para>en-US: English</para>
         /// </description></item>
         /// </list>
         /// 
@@ -26,6 +26,8 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string AcceptLanguage { get; set; }
 
         /// <summary>
+        /// <para>The billing method of the instance.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>postpay/prepay</para>
         /// </summary>
@@ -34,7 +36,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string ChargeType { get; set; }
 
         /// <summary>
-        /// <para>A client token that is used to ensure the idempotence of the request. Generate a unique value on the client. The token can contain only ASCII characters and cannot exceed 64 characters in length.</para>
+        /// <para>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must make sure that the value is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1ae05db4-10e7-11ef-b126-00163e24****</para>
@@ -44,7 +46,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>The ID of the GTM instance.</para>
+        /// <para>The GTM instance ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>gtm-cn-jmp3qnw****</para>
@@ -54,7 +56,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The name of the instance. This helps you identify the business purpose of the instance.</para>
+        /// <para>The name of the instance, which helps identify the business purpose of the instance.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test</para>
@@ -64,7 +66,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string InstanceName { get; set; }
 
         /// <summary>
-        /// <para>The page number. The value starts from <b>1</b>. The default value is <b>1</b>.</para>
+        /// <para>The page number. Starting value: <b>1</b>. Default value: <b>1</b>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -75,7 +77,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries to return on each page. The maximum value is <b>100</b>. The default value is <b>20</b>.</para>
+        /// <para>The paging Settings for a paged query specify the number of entries per page. Maximum value: <b>100</b>. Default value: <b>20</b>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

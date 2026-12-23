@@ -21,11 +21,11 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string DomainName { get; set; }
 
         /// <summary>
-        /// <para>The type of the domain name. This parameter is not case-sensitive. Valid values:</para>
+        /// <para>The domain name type. This parameter is case-insensitive. Valid values: </para>
         /// <list type="bullet">
-        /// <item><description><para>PUBLIC: authoritative domain name (default)</para>
+        /// <item><description><para>PUBLIC: authoritative hosted domain name (default).</para>
         /// </description></item>
-        /// <item><description><para>CACHE: proxy domain name</para>
+        /// <item><description><para>CACHE: authoritative proxy domain name.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -37,8 +37,8 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string DomainType { get; set; }
 
         /// <summary>
-        /// <para>The end date of the query. The format is <b>YYYY-MM-DD</b>.</para>
-        /// <para>The default value is the current day.</para>
+        /// <para>The end time of the query. Format: <b>YYYY-MM-DD</b>.</para>
+        /// <para>Default value: the current day.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2019-07-04</para>
@@ -48,7 +48,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string EndDate { get; set; }
 
         /// <summary>
-        /// <para>The keyword. The search is performed in the %KeyWord% format and is not case-sensitive.</para>
+        /// <para>The keyword. The search is performed in the &quot;%Keyword%&quot; pattern and is case-insensitive.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test</para>
@@ -58,14 +58,12 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string Keyword { get; set; }
 
         /// <summary>
-        /// <para>The language of the response. Valid values:</para>
+        /// <para>The language of the returned values. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>zh: Chinese</para>
-        /// </description></item>
-        /// <item><description><para>en: English</para>
-        /// </description></item>
+        /// <item><description>zh: Chinese.</description></item>
+        /// <item><description>en: English.</description></item>
         /// </list>
-        /// <para>The default value is en.</para>
+        /// <para>Default value: en.</para>
         /// 
         /// <b>Example:</b>
         /// <para>en</para>
@@ -75,7 +73,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The page number. The value starts from <b>1</b>. The default value is <b>1</b>.</para>
+        /// <para>The current page number. Pages start from <b>1</b>. Default value: <b>1</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -85,7 +83,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public long? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries to return on each page. The maximum value is <b>100</b>, the minimum value is <b>1</b>, and the default value is <b>20</b>.</para>
+        /// <para>The number of entries per page in the paging Settings for a paged query. Maximum value: <b>100</b>. Minimum value: <b>1</b>. Default value: <b>20</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -95,12 +93,10 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public long? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The search mode for the keyword. Valid values:</para>
+        /// <para>The search mode for keywords. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>LIKE</b>: fuzzy search (default)</para>
-        /// </description></item>
-        /// <item><description><para><b>EXACT</b>: exact match</para>
-        /// </description></item>
+        /// <item><description><b>LIKE</b>: fuzzy search (default).</description></item>
+        /// <item><description><b>EXACT</b>: exact search.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -111,8 +107,8 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string SearchMode { get; set; }
 
         /// <summary>
-        /// <para>The start date of the query. The format is <b>YYYY-MM-DD</b>.</para>
-        /// <para>You can query data only from the last 90 days. The value of <c>StartDate</c> must be greater than or equal to the current date minus 90 days.</para>
+        /// <para>The start time of the query. Format: <b>YYYY-MM-DD</b>.</para>
+        /// <para>You can only query records from the last 90 days. That is, StartDate &gt;= Now - 90.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -123,14 +119,11 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string StartDate { get; set; }
 
         /// <summary>
-        /// <para>The threshold for the number of DNS requests. This operation returns data for subdomains whose request count is less than or equal to this value.</para>
+        /// <para>The threshold for the number of DNS resolution requests. This parameter is used to query domain names whose number of resolution requests is less than or equal to the specified threshold. The value must be an integer greater than or equal to 0. Examples:</para>
         /// <list type="bullet">
-        /// <item><description><para>If you set this parameter to 100, subdomains with a request count from 1 to 100 are returned.</para>
-        /// </description></item>
-        /// <item><description><para>If you leave this parameter empty, all subdomains that have DNS requests are returned.</para>
-        /// </description></item>
-        /// <item><description><para>If you set this parameter to 0, subdomains with no DNS requests are returned. If a domain name is added on the current day and has no requests, you can query its data on the next day.</para>
-        /// </description></item>
+        /// <item><description>If you set this parameter to 100, the system queries domain names that have 100 or fewer resolution requests within the specified time period.</description></item>
+        /// <item><description>If you leave this parameter empty, the system queries all domain names that have resolution requests within the specified time period.</description></item>
+        /// <item><description>If you set this parameter to 0, the system queries domain names that have no resolution requests within the specified time period. If a domain name is added on the current day and has no requests, you can query it the next day.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

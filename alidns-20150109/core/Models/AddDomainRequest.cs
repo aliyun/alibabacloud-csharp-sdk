@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string DomainName { get; set; }
 
         /// <summary>
-        /// <para>The ID of the domain name group. If you do not specify this parameter, pass an empty string, or pass defaultGroup, the domain name is added to the default group. You can call the AddDomainGroup operation to obtain the group ID.</para>
+        /// <para>The ID of the domain name group. If this parameter is left empty, set to an empty string, or set to defaultGroup, the domain name is added to the default group. You can obtain the group ID by calling the AddDomainGroup operation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>defaultGroup</para>
@@ -33,10 +33,8 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         /// <summary>
         /// <para>The language of the response. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>zh: Chinese</para>
-        /// </description></item>
-        /// <item><description><para>en: English</para>
-        /// </description></item>
+        /// <item><description>zh: Chinese</description></item>
+        /// <item><description>en: English</description></item>
         /// </list>
         /// <para>Default value: en.</para>
         /// 
@@ -48,7 +46,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The ID of the resource group in Resource Management to which the domain name belongs. If you leave this parameter empty, the domain name is added to the default resource group.</para>
+        /// <para>The ID of the resource group to which the domain name belongs in Resource Management. If this parameter is left empty, the domain name belongs to the default resource group.</para>
         /// 
         /// <b>Example:</b>
         /// <para>******resourcegroupid</para>

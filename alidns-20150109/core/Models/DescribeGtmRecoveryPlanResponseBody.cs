@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
 {
     public class DescribeGtmRecoveryPlanResponseBody : TeaModel {
         /// <summary>
-        /// <para>The time when the disaster recovery plan was created.</para>
+        /// <para>The creation time in UTC. The format is YYYY-MM-DDTHH:mmZ.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2019-08-11T05:04Z</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string CreateTime { get; set; }
 
         /// <summary>
-        /// <para>The time when the disaster recovery plan was created. This value is a UNIX timestamp.</para>
+        /// <para>The timestamp of the creation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1565499867000</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public long? CreateTimestamp { get; set; }
 
         /// <summary>
-        /// <para>The number of abnormal address pools.</para>
+        /// <para>The number of faulty address pools.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>
@@ -88,7 +88,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         }
 
         /// <summary>
-        /// <para>The time when the disaster recovery plan was last executed.</para>
+        /// <para>The last execution time in UTC. The format is YYYY-MM-DDTHH:mmZ.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2019-08-11T05:04Z</para>
@@ -98,7 +98,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string LastExecuteTime { get; set; }
 
         /// <summary>
-        /// <para>The time when the disaster recovery plan was last executed. This value is a UNIX timestamp.</para>
+        /// <para>The timestamp of the last execution.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1565505898000</para>
@@ -108,7 +108,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public long? LastExecuteTimestamp { get; set; }
 
         /// <summary>
-        /// <para>The time when the disaster recovery plan was last rolled back. The value is a string that represents a UNIX timestamp.</para>
+        /// <para>The timestamp of the last rollback.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1565505919000</para>
@@ -118,7 +118,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string LastRollbackTime { get; set; }
 
         /// <summary>
-        /// <para>The time when the disaster recovery plan was last rolled back. This value is a UNIX timestamp.</para>
+        /// <para>The timestamp of the last rollback.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1565505898000</para>
@@ -148,7 +148,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public long? RecoveryPlanId { get; set; }
 
         /// <summary>
-        /// <para>The remarks.</para>
+        /// <para>The remark.</para>
         /// 
         /// <b>Example:</b>
         /// <para>remark-example</para>
@@ -158,7 +158,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string Remark { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0A5F4315-D6E8-435E-82DF-24F4C97D6999</para>
@@ -168,13 +168,13 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The status of the disaster recovery plan:</para>
+        /// <para>The status of the disaster recovery plan. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>UNEXECUTED: The disaster recovery plan is not executed.</para>
+        /// <item><description><para>UNEXECUTED: The disaster recovery domain name is not executed.</para>
         /// </description></item>
-        /// <item><description><para>EXECUTED: The disaster recovery plan is being executed.</para>
+        /// <item><description><para>EXECUTED: The disaster recovery domain name is executed.</para>
         /// </description></item>
-        /// <item><description><para>ROLLED_BACK: The disaster recovery plan is being rolled back.</para>
+        /// <item><description><para>ROLLED_BACK: The disaster recovery plan is rolled back.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -186,7 +186,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>The time when the disaster recovery plan was last updated.</para>
+        /// <para>The update time in UTC. The format is YYYY-MM-DDTHH:mmZ.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2024-03-29T13:20Z</para>
@@ -196,7 +196,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string UpdateTime { get; set; }
 
         /// <summary>
-        /// <para>The time when the disaster recovery plan was last updated. This value is a UNIX timestamp.</para>
+        /// <para>The timestamp of the update.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1565505898000</para>

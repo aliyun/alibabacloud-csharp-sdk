@@ -13,7 +13,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         /// <para>The description of the agent capabilities.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>支付服务</para>
+        /// <para>Payment service</para>
         /// </summary>
         [NameInMap("AgentDescription")]
         [Validation(Required=false)]
@@ -24,14 +24,14 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>测试Agent</para>
+        /// <para>TestAgent</para>
         /// </summary>
         [NameInMap("AgentDisplayName")]
         [Validation(Required=false)]
         public string AgentDisplayName { get; set; }
 
         /// <summary>
-        /// <para>The endpoint domain name through which the agent provides services.</para>
+        /// <para>The domain name of the endpoint that the agent uses to provide external services.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -41,6 +41,12 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         [Validation(Required=false)]
         public string AgentHost { get; set; }
 
+        /// <summary>
+        /// <para>The subdomain of the agent endpoint. This is required only in shared domain name mode and is used to uniquely identify the agent under the shared parent domain name.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>agent.example.com</para>
+        /// </summary>
         [NameInMap("AgentSubHost")]
         [Validation(Required=false)]
         public string AgentSubHost { get; set; }
@@ -57,7 +63,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string AgentVersion { get; set; }
 
         /// <summary>
-        /// <para>Provides idempotency. Within 3 minutes, the same value takes effect only once.</para>
+        /// <para>Ensures idempotency. The same value takes effect only once within 3 minutes.</para>
         /// 
         /// <b>Example:</b>
         /// <para>eyJhbGciOiJIUzI1NiIsInR5cC.....</para>
@@ -66,6 +72,12 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         [Validation(Required=false)]
         public string ClientToken { get; set; }
 
+        /// <summary>
+        /// <para>The domain name mode of the agent, which is used to determine the relationship between the access hostname and the identity hostname. In independent domain name mode, the two are the same. In shared domain name mode, an additional subdomain must be used as the identity hostname.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>INDEPENDENT</para>
+        /// </summary>
         [NameInMap("DomainMode")]
         [Validation(Required=false)]
         public string DomainMode { get; set; }
@@ -75,14 +87,14 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>[{\&quot;EndpointValue\&quot;:\&quot;<a href="http://www.baidu.com%5C%5C%22,%5C%5C%22EndpointType%5C%5C%22:%5C%5C%22http%5C%5C%22%7D%5D">http://www.baidu.com\\&quot;,\\&quot;EndpointType\\&quot;:\\&quot;http\\&quot;}]</a></para>
+        /// <para>[{&quot;AgentUrl&quot;:&quot;<a href="https://www.example.com/mcp%22,%22Protocol%22:%22A2A%22,%22Transports%22:%5B%22STREAMABLE-HTTP%22%5D%7D%5D">https://www.example.com/mcp&quot;,&quot;Protocol&quot;:&quot;A2A&quot;,&quot;Transports&quot;:[&quot;STREAMABLE-HTTP&quot;]}]</a></para>
         /// </summary>
         [NameInMap("Endpoints")]
         [Validation(Required=false)]
         public string EndpointsShrink { get; set; }
 
         /// <summary>
-        /// <para>The ID of the verified registrant. Obtain this ID by invoking the identity verification API operation or from the ATS console.</para>
+        /// <para>The ID of the real-name verified registrant. Obtain this ID by calling the real-name verification API operation or from the ATS console.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

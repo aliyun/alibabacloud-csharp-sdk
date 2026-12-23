@@ -132,7 +132,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         }
 
         /// <summary>
-        /// <para>The page number. The value starts from 1. The default value is 1.</para>
+        /// <para>The number of the current page. Pages start from 1. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -142,7 +142,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public long? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page. The maximum value is <b>100</b>. The default value is <b>20</b>.</para>
+        /// <para>The Settings for the number of entries per page in a paged query. The maximum value for paging is <b>100</b>. Default value: <b>20</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>
@@ -162,7 +162,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of domain names.</para>
+        /// <para>The total number of domain names in the list.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>

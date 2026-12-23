@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
 {
     public class DescribeTransferDomainsRequest : TeaModel {
         /// <summary>
-        /// <para>The domain name. Use this parameter to query the transfer records of a specific domain name.</para>
+        /// <para>The domain name. Specify a domain name to query its transfer records.</para>
         /// 
         /// <b>Example:</b>
         /// <para>example.top</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string DomainName { get; set; }
 
         /// <summary>
-        /// <para>The ID of the source account. Use this parameter to query the list of domain names transferred from this account to the current account.</para>
+        /// <para>The ID of the source account. Specify this parameter to view the list of domain names transferred from the specified account to the current account.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1*******</para>
@@ -30,11 +30,12 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public long? FromUserId { get; set; }
 
         /// <summary>
-        /// <para>The language of the response.</para>
-        /// <para>Valid values:</para>
-        /// <para>zh: Chinese</para>
-        /// <para>en: English</para>
-        /// <para>The default value is zh.</para>
+        /// <para>The language of the request and response. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>zh: Chinese.</description></item>
+        /// <item><description>en: English.
+        /// Default value: zh.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>en</para>
@@ -44,7 +45,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The page number. The value starts from 1. The default value is 1.</para>
+        /// <para>The number of the current page. Pages start from 1. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -54,7 +55,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public long? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page. The maximum value is 100. The default value is 20.</para>
+        /// <para>The Settings for the number of entries per page during paging in a paged query. Maximum value: 100. Default value: 20.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -64,7 +65,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public long? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The ID of the destination account. Use this parameter to query the list of domain names transferred from the current account to this account.</para>
+        /// <para>The ID of the destination account. Specify this parameter to view the list of domain names transferred from the current account to the specified account.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1*******</para>
@@ -74,12 +75,10 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public long? TargetUserId { get; set; }
 
         /// <summary>
-        /// <para>The type of transfer. Valid values:</para>
+        /// <para>The transfer type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>IN: The list of domain names transferred to the current account.</para>
-        /// </description></item>
-        /// <item><description><para>OUT: The list of domain names transferred from the current account.</para>
-        /// </description></item>
+        /// <item><description>IN: domain names transferred to the current account.</description></item>
+        /// <item><description>OUT: domain names transferred from the current account.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
 {
     public class AddRspDomainServerHoldStatusForGatewayRequest : TeaModel {
         /// <summary>
-        /// <para>An idempotency parameter.</para>
+        /// <para>The idempotency parameter.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -36,7 +36,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>实名认证通过，解除serverHold状态</para>
+        /// <para>Real-name verification passed, serverHold status removed</para>
         /// </summary>
         [NameInMap("StatusMsg")]
         [Validation(Required=false)]

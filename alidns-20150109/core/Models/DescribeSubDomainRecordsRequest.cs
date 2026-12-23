@@ -20,12 +20,10 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string DomainName { get; set; }
 
         /// <summary>
-        /// <para>The language of the request and response. Default value: <b>zh</b>. Valid values:</para>
+        /// <para>Specifies the language type for requests and responses. Default value: <b>zh</b>. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>zh</b>: Chinese</para>
-        /// </description></item>
-        /// <item><description><para><b>en</b>: English</para>
-        /// </description></item>
+        /// <item><description><b>zh</b>: Chinese.</description></item>
+        /// <item><description><b>en</b>: English.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -46,7 +44,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string Line { get; set; }
 
         /// <summary>
-        /// <para>The page number. The value starts from <b>1</b>. Default value: <b>1</b>.</para>
+        /// <para>The page number. Pages start from <b>1</b>. Default value: <b>1</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -56,7 +54,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public long? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries to return on each page. Maximum value: <b>100</b>. Default value: <b>20</b>.</para>
+        /// <para>The paging Settings for the number of entries per page in a paged query. Maximum value: <b>100</b>. Default value: <b>20</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -66,10 +64,10 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public long? PageSize { get; set; }
 
         /// <summary>
-        /// <para>For example, if you set SubDomain to a.www\.example.com:</para>
-        /// <para>If you do not specify DomainName, the system queries the DNS records for the hostname a.www of the domain name example.com.</para>
-        /// <para>If you set DomainName to www\.example.com, the system queries the DNS records for the hostname a of the domain name www\.example.com.</para>
-        /// <para>If you set DomainName to &quot;a.www\.example.com&quot;, the system queries the DNS records for the hostname @ of the domain name a.www\.example.com.</para>
+        /// <para><c>For example, if the SubDomain parameter is set to &quot;a.www.example.com&quot;:</c></para>
+        /// <para><c>If the DomainName parameter is left empty, the DNS records for the domain name example.com and the host record &quot;a.www&quot; are queried.</c>
+        /// <c>If the DomainName parameter is set to &quot;www.example.com&quot;, the DNS records for the domain name &quot;www.example.com&quot; and the host record &quot;a&quot; are queried.</c>
+        /// <c>If the DomainName parameter is set to &quot;a.www.example.com&quot;, the DNS records for the domain name &quot;a.www.example.com&quot; and the host record &quot;@&quot; are queried.</c></para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -80,8 +78,8 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string SubDomain { get; set; }
 
         /// <summary>
-        /// <para>The type of the DNS record. If you do not specify this parameter, all types of DNS records for the subdomain are returned.</para>
-        /// <para>The record types are case-insensitive and include the following: <b>A, MX, CNAME, TXT, REDIRECT_URL, FORWARD_URL, NS, AAAA, and SRV</b>.</para>
+        /// <para>The type of the DNS record. If you do not specify this parameter, all DNS record types for the subdomain are returned.</para>
+        /// <para>Valid DNS record types (case-insensitive): <b>A, MX, CNAME, TXT, REDIRECT_URL, FORWORD_URL, NS, AAAA, and SRV</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>MX</para>
@@ -91,7 +89,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string Type { get; set; }
 
         /// <summary>
-        /// <para>The client IP address.</para>
+        /// <para>The IP address of the client.</para>
         /// 
         /// <b>Example:</b>
         /// <para>192.0.2.0</para>

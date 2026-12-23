@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
 {
     public class DescribeDohUserInfoRequest : TeaModel {
         /// <summary>
-        /// <para>The end date of the query. Use the \<c>YYYY-MM-DD\\</c> format.</para>
+        /// <para>The end date of the query. Use the `YYYY-MM-DD` format.</para>
         /// <para>If you do not specify this parameter, the current date is used.</para>
         /// 
         /// <b>Example:</b>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The start date of the query. Use the \<c>YYYY-MM-DD\\</c> format.</para>
+        /// <para>The start date of the query. Use the `YYYY-MM-DD` format.</para>
         /// <para>You can query data from the last 90 days. The date must be within the last 90 days.</para>
         /// 
         /// <b>Example:</b>

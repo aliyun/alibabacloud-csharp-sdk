@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
 {
     public class DescribeDomainInfoRequest : TeaModel {
         /// <summary>
-        /// <para>The domain name. Call <a href="https://help.aliyun.com/document_detail/2357286.html">DescribeDomains</a> to obtain the domain name.</para>
+        /// <para>The domain name. You can call <a href="https://help.aliyun.com/document_detail/2357286.html">DescribeDomains</a> to obtain the domain name.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -23,10 +23,8 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         /// <summary>
         /// <para>The language of the response. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>zh: Chinese</para>
-        /// </description></item>
-        /// <item><description><para>en: English</para>
-        /// </description></item>
+        /// <item><description>zh: Chinese.</description></item>
+        /// <item><description>en: English.</description></item>
         /// </list>
         /// <para>Default value: en.</para>
         /// 
@@ -40,13 +38,11 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         /// <summary>
         /// <para>Specifies whether to return detailed attributes of the domain name. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>true</para>
-        /// </description></item>
-        /// <item><description><para>false</para>
-        /// </description></item>
+        /// <item><description>true: Returns detailed attributes.</description></item>
+        /// <item><description>false: Does not return detailed attributes.</description></item>
         /// </list>
-        /// <para>The default value is false.</para>
-        /// <para>If you set this parameter to <b>true</b>, the response includes the following parameters: lineType, minTtl, recordLineTreeJson, recordLines, lineCode, lineDisplayName, lineName, regionLines, and slaveDns.</para>
+        /// <para>Default value: false. Detailed attributes are not returned.</para>
+        /// <para>If the value is set to <b>true</b>, the following data is returned: lineType, minTtl, recordLineTreeJson, recordLines, lineCode, lineDisplayName, lineName, regionLines, and slaveDns.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

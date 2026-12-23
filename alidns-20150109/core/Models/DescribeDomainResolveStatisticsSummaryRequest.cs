@@ -12,10 +12,8 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         /// <summary>
         /// <para>The sort direction. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>DESC: descending</para>
-        /// </description></item>
-        /// <item><description><para>ASC: ascending</para>
-        /// </description></item>
+        /// <item><description>DESC: descending order.</description></item>
+        /// <item><description>ASC: ascending order.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -26,7 +24,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string Direction { get; set; }
 
         /// <summary>
-        /// <para>The end date. The format is yyyy-MM-dd. For example, 2023-03-13.</para>
+        /// <para>The end time. Specify the time in the yyyy-MM-dd format, such as 2023-03-13.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2023-03-01</para>
@@ -36,7 +34,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string EndDate { get; set; }
 
         /// <summary>
-        /// <para>The keyword. This parameter is used with SearchMode.</para>
+        /// <para>The keyword, used in conjunction with SearchMode.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test</para>
@@ -56,7 +54,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The page number. The value starts from 1. The default value is 1.</para>
+        /// <para>The page number. Pages start from 1. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -66,7 +64,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries to return on each page for a paged query. The maximum value is 1000. The minimum value is 1.</para>
+        /// <para>The number of entries per page in the paging Settings for a paged query. Maximum value: 1000. Minimum value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -78,10 +76,8 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         /// <summary>
         /// <para>The search mode of the keyword. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>LIKE: fuzzy search (default)</para>
-        /// </description></item>
-        /// <item><description><para>EXACT: exact match</para>
-        /// </description></item>
+        /// <item><description>LIKE: fuzzy search. This is the default value.</description></item>
+        /// <item><description>EXACT: exact search.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -92,7 +88,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string SearchMode { get; set; }
 
         /// <summary>
-        /// <para>The start date. The format is yyyy-MM-dd. For example, 2023-03-01.</para>
+        /// <para>The start time. Specify the time in the yyyy-MM-dd format, such as 2023-03-01.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -103,11 +99,13 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string StartDate { get; set; }
 
         /// <summary>
-        /// <para>The threshold for the number of DNS queries. This parameter filters domain names by query volume.</para>
-        /// <para>If you do not specify this parameter, the operation returns domain names with more than zero queries.</para>
-        /// <para>If you specify a value less than 0, the operation returns all domain names.</para>
-        /// <para>If you specify 0, the operation returns domain names with zero queries.</para>
-        /// <para>If you specify a value greater than 0, the operation returns domain names with a query volume up to this value.</para>
+        /// <para>The query condition for the resolution volume. You can use this parameter to query domain name lists and resolution volume data for different resolution volume categories.</para>
+        /// <list type="bullet">
+        /// <item><description>If you do not specify this parameter: queries data with a non-zero resolution volume.</description></item>
+        /// <item><description>If you specify a value less than 0: queries all data.</description></item>
+        /// <item><description>If you specify 0: queries data with no resolution volume.</description></item>
+        /// <item><description>If you specify a value greater than 0: queries domain names whose resolution volume does not exceed the specified value.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>-1</para>

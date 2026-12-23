@@ -91,7 +91,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         }
 
         /// <summary>
-        /// <para>The alert contact group. The value is a JSON-formatted \<c>List\\&lt;string&gt;\\</c>.</para>
+        /// <para>The alert contact group. The value is a JSON-formatted `List&lt;string&gt;`.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[&quot;test1&quot;,&quot;test2&quot;]</para>

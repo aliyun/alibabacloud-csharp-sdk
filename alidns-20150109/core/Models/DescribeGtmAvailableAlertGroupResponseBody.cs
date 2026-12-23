@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
 {
     public class DescribeGtmAvailableAlertGroupResponseBody : TeaModel {
         /// <summary>
-        /// <para>The available alert contact groups.</para>
+        /// <para>The available alert groups.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>[\&quot;研发组\&quot;,\&quot;GTM测试组\&quot;]</para>
+        /// <para>[&quot;R&amp;D Group&quot;,&quot;GTM Test Group&quot;]</para>
         /// </summary>
         [NameInMap("AvailableAlertGroup")]
         [Validation(Required=false)]

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
 {
     public class AddDomainRecordResponseBody : TeaModel {
         /// <summary>
-        /// <para>The ID of the DNS record.</para>
+        /// <para>The DNS record ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>999******</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string RecordId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>536E9CAD-DB30-4647-AC87-AA5CC38C5382</para>

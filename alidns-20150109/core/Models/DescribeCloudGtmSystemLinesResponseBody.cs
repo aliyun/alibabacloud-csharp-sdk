@@ -55,7 +55,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         /// <para>The data of the system lines in a tree structure. The complete data is not listed due to its large size.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>&quot;SystemLinesTree&quot;:&quot;[{\&quot;displayName\&quot;:\&quot;默认\&quot;,\&quot;id\&quot;:\&quot;default\&quot;,\&quot;isAvailable\&quot;:true,\&quot;name\&quot;:\&quot;默认\&quot;,\&quot;parentId\&quot;:\&quot;\&quot;}</para>
+        /// <para>&quot;SystemLinesTree&quot;:&quot;[{&quot;displayName&quot;:&quot;默认&quot;,&quot;id&quot;:&quot;default&quot;,&quot;isAvailable&quot;:true,&quot;name&quot;:&quot;默认&quot;,&quot;parentId&quot;:&quot;&quot;}</para>
         /// </summary>
         [NameInMap("SystemLinesTree")]
         [Validation(Required=false)]

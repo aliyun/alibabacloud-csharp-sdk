@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public int? CurPage { get; set; }
 
         /// <summary>
-        /// <para>The paginated data.</para>
+        /// <para>The paged data.</para>
         /// </summary>
         [NameInMap("PageData")]
         [Validation(Required=false)]
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
             public long? Count { get; set; }
 
             /// <summary>
-            /// <para>The domain name. Queries the transfer records of the specified domain name.</para>
+            /// <para>The domain name, used to query the transfer records of a specified domain name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>nervermsf.com</para>
@@ -87,16 +87,16 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
             public long? PreviousCount { get; set; }
 
             /// <summary>
-            /// <para>The protocol type of the DNS resolution query request. Valid values:</para>
+            /// <para>The protocol type of the DNS query request. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><para>UDP</para>
             /// </description></item>
-            /// <item><description><para>TCP.</para>
+            /// <item><description><para>TCP</para>
             /// </description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
-            /// <para>TCP%DF\&quot;</para>
+            /// <para>TCP%DF&quot;</para>
             /// </summary>
             [NameInMap("Protocol")]
             [Validation(Required=false)]
@@ -153,7 +153,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
             public string SourceIsp { get; set; }
 
             /// <summary>
-            /// <para>The source region for copying the image. If not specified, a random region is selected.</para>
+            /// <para>The source region of the image to be copied. If this parameter is not specified, a region is randomly selected.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-shenzhen</para>

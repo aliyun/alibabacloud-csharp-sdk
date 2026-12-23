@@ -11,8 +11,8 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
     public class DescribeDomainsRequest : TeaModel {
         /// <summary>
         /// <para>The ID of the domain name group.</para>
-        /// <para>If you leave this parameter empty or pass an empty string, all domain names are queried.</para>
-        /// <para>If you set this parameter to defaultGroup, domain names in the default group are queried.</para>
+        /// <para>If you leave this parameter empty or pass an empty string, the query is performed under all domain names.</para>
+        /// <para>If you pass defaultGroup, the query is performed under the default group.</para>
         /// 
         /// <b>Example:</b>
         /// <para>defaultGroup</para>
@@ -22,7 +22,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string GroupId { get; set; }
 
         /// <summary>
-        /// <para>The keyword. The search is performed in the %KeyWord% pattern and is not case-sensitive.</para>
+        /// <para>The keyword. The search is performed in the &quot;%KeyWord%&quot; pattern and is case-insensitive.</para>
         /// 
         /// <b>Example:</b>
         /// <para>com</para>
@@ -34,10 +34,8 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         /// <summary>
         /// <para>The language of the response. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>zh: Chinese</para>
-        /// </description></item>
-        /// <item><description><para>en: English</para>
-        /// </description></item>
+        /// <item><description>zh: Chinese.</description></item>
+        /// <item><description>en: English.</description></item>
         /// </list>
         /// <para>Default value: zh.</para>
         /// 
@@ -49,7 +47,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The page number. The value starts from <b>1</b>. The default value is <b>1</b>.</para>
+        /// <para>The number of the current page. Pages start from <b>1</b>. Default value: <b>1</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -59,7 +57,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public long? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page. The maximum value is <b>100</b>. The default value is <b>20</b>.</para>
+        /// <para>The Settings for the number of entries per page in a paged query. The maximum value for paging is <b>100</b>. Default value: <b>20</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -81,12 +79,10 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         /// <summary>
         /// <para>The search mode. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>LIKE</b>: fuzzy search</para>
-        /// </description></item>
-        /// <item><description><para><b>EXACT</b>: exact search</para>
-        /// </description></item>
+        /// <item><description><b>LIKE</b>: fuzzy search.</description></item>
+        /// <item><description><b>EXACT</b>: exact search.</description></item>
         /// </list>
-        /// <para>Default value: LIKE</para>
+        /// <para>Default value: LIKE.</para>
         /// 
         /// <b>Example:</b>
         /// <para>LIKE</para>
@@ -98,12 +94,12 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         /// <summary>
         /// <para>Specifies whether to query starred domain names. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>true</b></para>
+        /// <item><description><para><b>true</b>: yes.</para>
         /// </description></item>
-        /// <item><description><para><b>false</b></para>
+        /// <item><description><para><b>false</b>: <b>no</b>.</para>
         /// </description></item>
         /// </list>
-        /// <para>Default value: true</para>
+        /// <para>Default value: true.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

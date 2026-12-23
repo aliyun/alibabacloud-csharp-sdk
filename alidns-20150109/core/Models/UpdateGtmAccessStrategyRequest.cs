@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
 {
     public class UpdateGtmAccessStrategyRequest : TeaModel {
         /// <summary>
-        /// <para>The source of the DNS requests.</para>
+        /// <para>The source of the resolution request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[&quot;default&quot;, &quot;mobile&quot;]</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string AccessLines { get; set; }
 
         /// <summary>
-        /// <para>The ID of the primary address pool collection.</para>
+        /// <para>The ID of the primary address pool set.</para>
         /// 
         /// <b>Example:</b>
         /// <para>hrsix</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string DefaultAddrPoolId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the failover address pool collection.</para>
+        /// <para>The ID of the failover address pool set.</para>
         /// 
         /// <b>Example:</b>
         /// <para>hrsyw</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The ID of the access policy.</para>
+        /// <para>The policy ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -61,10 +61,10 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string StrategyId { get; set; }
 
         /// <summary>
-        /// <para>The name of the access policy.</para>
+        /// <para>The policy name.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>访问策略测试</para>
+        /// <para>Access policy test</para>
         /// </summary>
         [NameInMap("StrategyName")]
         [Validation(Required=false)]

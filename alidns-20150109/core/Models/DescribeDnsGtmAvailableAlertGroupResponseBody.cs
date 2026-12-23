@@ -13,7 +13,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         /// <para>The available alert contact groups.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>[\&quot;测试报警组\&quot;,\&quot;研发报警组\&quot;]</para>
+        /// <para>[&quot;测试报警组&quot;,&quot;研发报警组&quot;]</para>
         /// </summary>
         [NameInMap("AvailableAlertGroup")]
         [Validation(Required=false)]

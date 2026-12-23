@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
 {
     public class DescribeGtmInstanceStatusResponseBody : TeaModel {
         /// <summary>
-        /// <para>The number of unavailable addresses.</para>
+        /// <para>The number of faulty addresses.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public int? AddrPoolNotAvailableNum { get; set; }
 
         /// <summary>
-        /// <para>The unique request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>389DFFA3-77A5-4A9E-BF3D-147C6F98A5BA</para>
@@ -40,12 +40,10 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The status of the instance. Valid values:</para>
+        /// <para>The instance status. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>ALLOW: Operations are allowed.</para>
-        /// </description></item>
-        /// <item><description><para>DENY: Operations are denied.</para>
-        /// </description></item>
+        /// <item><description>ALLOW: Operations are allowed.</description></item>
+        /// <item><description>DENY: Operations are denied.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -56,12 +54,10 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>A list of reasons for the instance status. Valid values:</para>
+        /// <para>The list of reasons for the instance status. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>INSTANCE_OPERATE_BLACK_LIST: The instance is in a blacklist.</para>
-        /// </description></item>
-        /// <item><description><para>BETA_INSTANCE: The instance is in public preview.</para>
-        /// </description></item>
+        /// <item><description>INSTANCE_OPERATE_BLACK_LIST: The instance is blacklisted.</description></item>
+        /// <item><description>BETA_INSTANCE: The instance is in public preview.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -72,7 +68,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string StatusReason { get; set; }
 
         /// <summary>
-        /// <para>The number of access policies for which the active address pool is unavailable.</para>
+        /// <para>The number of access policies whose currently effective address pools are unavailable.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -82,7 +78,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public int? StrategyNotAvailableNum { get; set; }
 
         /// <summary>
-        /// <para>The number of access policies that are switched to the failover address pool.</para>
+        /// <para>The number of access policies that are switched to the secondary address pool.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>

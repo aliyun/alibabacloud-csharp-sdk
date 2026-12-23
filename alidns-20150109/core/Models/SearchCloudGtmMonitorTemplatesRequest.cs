@@ -12,10 +12,8 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         /// <summary>
         /// <para>The language of the response. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>zh-CN: Chinese</para>
-        /// </description></item>
-        /// <item><description><para>en-US (default): English</para>
-        /// </description></item>
+        /// <item><description>zh-CN: Chinese.</description></item>
+        /// <item><description>en-US: English. This is the default value.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -26,12 +24,10 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string AcceptLanguage { get; set; }
 
         /// <summary>
-        /// <para>The IP version of the detection points. An exact search is performed. Valid values:</para>
+        /// <para>The IP address type of the probe node for exact search. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>IPv4: This version is applicable when the target address is an IPv4 address.</para>
-        /// </description></item>
-        /// <item><description><para>IPv6: This version is applicable when the target address is an IPv6 address.</para>
-        /// </description></item>
+        /// <item><description>IPv4: Applicable when the destination address type is IPv4.</description></item>
+        /// <item><description>IPv6: Applicable when the destination address type is IPv6.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -42,7 +38,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string IpVersion { get; set; }
 
         /// <summary>
-        /// <para>The name of the health check template. A fuzzy search is performed based on the keyword that you enter.</para>
+        /// <para>The name of the health check template. Fuzzy search is performed based on the specified keyword.</para>
         /// 
         /// <b>Example:</b>
         /// <para>IPv4-Ping</para>
@@ -52,7 +48,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The current page number. The value starts from 1. The default value is 1.</para>
+        /// <para>The number of the current page. Pages start from 1. Default value: 1.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -63,7 +59,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries to return on each page for a paged query. The maximum value is <b>100</b>. The default value is <b>20</b>.</para>
+        /// <para>The Settings for the number of entries per page during paging in a paged query. Maximum value: <b>100</b>. Default value: <b>20</b>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -74,16 +70,12 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The protocol used for detection. An exact search is performed. Valid values:</para>
+        /// <para>The probe protocol type for exact search. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>ping</para>
-        /// </description></item>
-        /// <item><description><para>tcp</para>
-        /// </description></item>
-        /// <item><description><para>http</para>
-        /// </description></item>
-        /// <item><description><para>https</para>
-        /// </description></item>
+        /// <item><description>ping</description></item>
+        /// <item><description>tcp</description></item>
+        /// <item><description>http</description></item>
+        /// <item><description>https</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

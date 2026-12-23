@@ -10,7 +10,8 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
 {
     public class AddDnsGtmMonitorRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the address pool. You can call the <a href="https://www.alibabacloud.com/help/en/dns/api-alidns-2015-01-09-describednsgtminstanceaddresspools">DescribeDnsGtmInstanceAddressPools</a> operation to obtain the ID.</para>
+        /// <para>The ID of the address pool. &lt;props=&quot;china&quot;&gt;You can obtain the ID by calling the <a href="https://www.alibabacloud.com/help/en/dns/api-alidns-2015-01-09-describednsgtminstanceaddresspools">DescribeDnsGtmInstanceAddressPools</a> operation.
+        /// &lt;props=&quot;intl&quot;&gt;You can obtain the ID by calling the <a href="https://www.alibabacloud.com/help/zh/dns/api-alidns-2015-01-09-describednsgtminstanceaddresspools?spm=a2c63.p38356.help-menu-search-29697.d_0">DescribeDnsGtmInstanceAddressPools</a> operation.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -43,7 +44,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public int? Interval { get; set; }
 
         /// <summary>
-        /// <para>The list of monitoring nodes.</para>
+        /// <para>The list of monitoring city nodes.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("IspCityNode")]
@@ -61,7 +62,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
             public string CityCode { get; set; }
 
             /// <summary>
-            /// <para>The carrier code of the monitoring node.</para>
+            /// <para>The ISP code of the monitoring node.</para>
             /// 
             /// <b>Example:</b>
             /// <para>123</para>
@@ -73,7 +74,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         }
 
         /// <summary>
-        /// <para>The language of the response. Default value: en. Valid values: en, zh, and ja.</para>
+        /// <para>The language of specific response parameters. Default value: en. Valid values: en, zh, and ja.</para>
         /// 
         /// <b>Example:</b>
         /// <para>en</para>
@@ -83,75 +84,53 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The extended information. The parameters vary based on the protocol type.</para>
+        /// <para>The extension information, including the parameters required for health checks of different protocols:</para>
         /// <list type="bullet">
-        /// <item><description><para>HTTP or HTTPS</para>
+        /// <item><description><para>HTTP(S):</para>
         /// <list type="bullet">
-        /// <item><description><para>port: The health check port.</para>
-        /// </description></item>
-        /// <item><description><para>host: The Host header.</para>
-        /// </description></item>
-        /// <item><description><para>path: The URL path.</para>
-        /// </description></item>
-        /// <item><description><para>code: The health check is considered abnormal if the returned HTTP status code is greater than this value.</para>
-        /// </description></item>
-        /// <item><description><para>failureRate: The failure rate.</para>
-        /// </description></item>
-        /// <item><description><para>sni: Specifies whether to enable Server Name Indication (SNI). This parameter is used only when the health check protocol is HTTPS. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description><para>true</para>
-        /// </description></item>
-        /// <item><description><para>false</para>
-        /// </description></item>
+        /// <item><description>port: the Health Check Port.</description></item>
+        /// <item><description>host: the host Settings.</description></item>
+        /// <item><description>path: the URL path.</description></item>
+        /// <item><description>code: If the return code is greater than a certain value, the health check is considered failed.</description></item>
+        /// <item><description>failureRate: the failure rate.</description></item>
+        /// <item><description>sni: specifies whether to enable Server Name Indication (SNI). This parameter is valid only when the protocol is HTTPS. Valid values:<list type="bullet">
+        /// <item><description>true: enabled.</description></item>
+        /// <item><description>false: disabled.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><para>nodeType: The type of the monitoring node. This parameter is used when the address pool type is DOMAIN. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description><para>IPV4</para>
-        /// </description></item>
-        /// <item><description><para>IPV6</para>
-        /// </description></item>
+        /// <item><description>nodeType: the type of the health check monitoring node when the IPAM pool type is DOMAIN. Valid values:<list type="bullet">
+        /// <item><description>IPV4</description></item>
+        /// <item><description>IPV6</description></item>
         /// </list>
         /// </description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><para>PING</para>
+        /// <item><description><para>PING:</para>
         /// <list type="bullet">
-        /// <item><description><para>failureRate: The failure rate.</para>
-        /// </description></item>
-        /// <item><description><para>packetNum: The number of ping packets.</para>
-        /// </description></item>
-        /// <item><description><para>packetLossRate: The packet loss rate.</para>
-        /// </description></item>
-        /// <item><description><para>nodeType: The type of the monitoring node. This parameter is used when the address pool type is DOMAIN. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description><para>IPV4</para>
-        /// </description></item>
-        /// <item><description><para>IPV6</para>
-        /// </description></item>
+        /// <item><description>failureRate: the failure rate.</description></item>
+        /// <item><description>packetNum: the number of ping packets.</description></item>
+        /// <item><description>packetLossRate: the ping packet loss rate.</description></item>
+        /// <item><description>nodeType: the type of the health check monitoring node when the IPAM pool type is DOMAIN. Valid values:<list type="bullet">
+        /// <item><description>IPV4</description></item>
+        /// <item><description>IPV6</description></item>
         /// </list>
         /// </description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><para>TCP</para>
+        /// <item><description><para>TCP:</para>
         /// <list type="bullet">
-        /// <item><description><para>port: The health check port.</para>
-        /// </description></item>
-        /// <item><description><para>failureRate: The failure rate.</para>
-        /// </description></item>
-        /// <item><description><para>nodeType: The type of the monitoring node. This parameter is used when the address pool type is DOMAIN. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description><para>IPV4</para>
-        /// </description></item>
-        /// <item><description><para>IPV6</para>
-        /// </description></item>
+        /// <item><description>port: the Health Check Port.</description></item>
+        /// <item><description>failureRate: the failure rate.</description></item>
+        /// <item><description>nodeType: the type of the health check monitoring node when the IPAM pool type is DOMAIN. Valid values:<list type="bullet">
+        /// <item><description>IPV4</description></item>
+        /// <item><description>IPV6</description></item>
         /// </list>
         /// </description></item>
         /// </list>
         /// </description></item>
         /// </list>
         /// <remarks>
-        /// <para>This parameter must be a JSON string.</para>
+        /// <para>This field must be specified as a JSON character string.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -163,16 +142,12 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string MonitorExtendInfo { get; set; }
 
         /// <summary>
-        /// <para>The health check protocol. Valid values:</para>
+        /// <para>The protocol used for the health check. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>HTTP</para>
-        /// </description></item>
-        /// <item><description><para>HTTPS</para>
-        /// </description></item>
-        /// <item><description><para>PING</para>
-        /// </description></item>
-        /// <item><description><para>TCP</para>
-        /// </description></item>
+        /// <item><description>HTTP</description></item>
+        /// <item><description>HTTPS</description></item>
+        /// <item><description>PING</description></item>
+        /// <item><description>TCP</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

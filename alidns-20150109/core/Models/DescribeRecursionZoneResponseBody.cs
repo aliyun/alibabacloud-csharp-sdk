@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
 {
     public class DescribeRecursionZoneResponseBody : TeaModel {
         /// <summary>
-        /// <para>The time when the zone was created.</para>
+        /// <para>The creation time in UTC. The format is YYYY-MM-DDTHH:mmZ.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2018-06-06T11:34Z</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string CreateTime { get; set; }
 
         /// <summary>
-        /// <para>The UNIX timestamp that indicates when the zone was created.</para>
+        /// <para>The creation timestamp.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1533773400000</para>
@@ -86,9 +86,9 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         }
 
         /// <summary>
-        /// <para>Indicates whether recursive proxy for subdomains is enabled. Valid values:</para>
-        /// <para>zone: Disabled. If a non-existent subdomain is requested, an NXDOMAIN response is returned to indicate that the subdomain does not exist.
-        /// record: Enabled. If a non-existent subdomain is requested, the system queries the forwarding and recursion modules in sequence. The final query result is used to respond to the DNS request.</para>
+        /// <para>Specifies whether recursive proxy for subdomains is enabled. Valid values:</para>
+        /// <para>zone: Disabled. When a query is made for a non-existent subdomain under this domain name, NXDOMAIN is returned directly to indicate that the subdomain does not exist.
+        /// record: Enabled. When a query is made for a non-existent subdomain under this domain name, the system sequentially queries the forwarding and recursion modules, and responds to the DNS query with the final resolution result.</para>
         /// 
         /// <b>Example:</b>
         /// <para>record</para>
@@ -108,7 +108,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public int? RecordCount { get; set; }
 
         /// <summary>
-        /// <para>The remarks.</para>
+        /// <para>The remark.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test</para>
@@ -118,7 +118,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string Remark { get; set; }
 
         /// <summary>
-        /// <para>The unique ID of the request.</para>
+        /// <para>The unique identifier of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>6856BCF6-11D6-4D7E-AC53-FD579933522B</para>
@@ -128,7 +128,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The time when the zone was last updated.</para>
+        /// <para>The update time in UTC. The format is YYYY-MM-DDTHH:mmZ.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2018-01-03T08:57Z</para>
@@ -138,7 +138,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string UpdateTime { get; set; }
 
         /// <summary>
-        /// <para>The UNIX timestamp that indicates when the zone was last updated.</para>
+        /// <para>The update timestamp.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1527690629357</para>
@@ -158,7 +158,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string UserId { get; set; }
 
         /// <summary>
-        /// <para>The zone ID. This is the unique identifier of the zone.</para>
+        /// <para>The zone ID, which uniquely identifies the zone.</para>
         /// 
         /// <b>Example:</b>
         /// <para>169438909000011</para>
@@ -168,7 +168,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string ZoneId { get; set; }
 
         /// <summary>
-        /// <para>The name of the zone.</para>
+        /// <para>The zone name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cheng.suow.cc</para>

@@ -10,7 +10,8 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
 {
     public class AddCustomLineRequest : TeaModel {
         /// <summary>
-        /// <para>The domain name.&lt;props=&quot;china&quot;&gt;Call the <a href="https://help.aliyun.com/zh/dns/api-alidns-2015-01-09-describedomains?spm=a2c4g.11186623.help-menu-search-29697.d_0">DescribeDomains</a> operation to obtain the domain name.&lt;props=&quot;intl&quot;&gt;Call the <a href="https://www.alibabacloud.com/help/zh/dns/api-alidns-2015-01-09-describedomains?spm=a2c63.p38356.help-menu-search-29697.d_0">DescribeDomains</a> operation to obtain the domain name.</para>
+        /// <para>The domain name. &lt;props=&quot;china&quot;&gt;You can call the <a href="https://www.alibabacloud.com/help/en/dns/api-alidns-2015-01-09-describedomains">DescribeDomains</a> operation to query domain names.
+        /// &lt;props=&quot;intl&quot;&gt;You can call the <a href="https://www.alibabacloud.com/help/zh/dns/api-alidns-2015-01-09-describedomains?spm=a2c63.p38356.help-menu-search-29697.d_0">DescribeDomains</a> operation to query domain names.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -29,7 +30,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public List<AddCustomLineRequestIpSegment> IpSegment { get; set; }
         public class AddCustomLineRequestIpSegment : TeaModel {
             /// <summary>
-            /// <para>The end IP address of the segment.</para>
+            /// <para>The end IP address of the IP address segment.</para>
             /// 
             /// <b>Example:</b>
             /// <para>192.0.2.254</para>
@@ -39,7 +40,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
             public string EndIp { get; set; }
 
             /// <summary>
-            /// <para>The start IP address of the segment.</para>
+            /// <para>The start IP address of the IP address segment.</para>
             /// 
             /// <b>Example:</b>
             /// <para>192.0.2.0</para>
@@ -51,12 +52,10 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         }
 
         /// <summary>
-        /// <para>The language of the request and response. Default value: <b>zh</b>. Valid values:</para>
+        /// <para>Specifies the language of the request and response. Default value: <b>zh</b>. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>zh</b>: Chinese</para>
-        /// </description></item>
-        /// <item><description><para><b>en</b>: English</para>
-        /// </description></item>
+        /// <item><description><b>zh</b>: Chinese</description></item>
+        /// <item><description><b>en</b>: English</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -71,7 +70,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>北京线路</para>
+        /// <para>Beijing line</para>
         /// </summary>
         [NameInMap("LineName")]
         [Validation(Required=false)]

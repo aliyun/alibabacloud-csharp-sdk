@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
 {
     public class DescribeGtmMonitorConfigResponseBody : TeaModel {
         /// <summary>
-        /// <para>The time when the health check configuration was created.</para>
+        /// <para>The creation time in UTC. Format: YYYY-MM-DDTHH:mmZ.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2017-12-28T13:08Z</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string CreateTime { get; set; }
 
         /// <summary>
-        /// <para>The UNIX timestamp that indicates when the health check configuration was created.</para>
+        /// <para>The creation timestamp.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1527690629357</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public long? CreateTimestamp { get; set; }
 
         /// <summary>
-        /// <para>The number of consecutive health checks.</para>
+        /// <para>The number of consecutive checks.</para>
         /// 
         /// <b>Example:</b>
         /// <para>3</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public int? EvaluationCount { get; set; }
 
         /// <summary>
-        /// <para>The health check interval. Unit: seconds. The value is 60.</para>
+        /// <para>The health check interval in seconds. Valid value: 60.</para>
         /// 
         /// <b>Example:</b>
         /// <para>60</para>
@@ -96,46 +96,36 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string MonitorConfigId { get; set; }
 
         /// <summary>
-        /// <para>The extended information. The parameters vary based on the protocol.</para>
-        /// <para>For HTTP and HTTPS:</para>
+        /// <para>The extended information. Parameters vary based on the protocol:</para>
+        /// <para>HTTP and HTTPS:</para>
         /// <list type="bullet">
-        /// <item><description><para>port: The health check port.</para>
-        /// </description></item>
-        /// <item><description><para>failureRate: The failure rate.</para>
-        /// </description></item>
-        /// <item><description><para>code: The return code. A response is considered abnormal if its status code is greater than the specified value. Valid values: 400 and 500.</para>
-        /// </description></item>
-        /// <item><description><para>host: The Host header of the request.</para>
-        /// </description></item>
-        /// <item><description><para>path: The path of the URL.</para>
-        /// </description></item>
+        /// <item><description>port: The health check port.</description></item>
+        /// <item><description>failureRate: The failure rate.</description></item>
+        /// <item><description>code: The return code. A return code greater than this value is considered abnormal. Valid values: 400 and 500.</description></item>
+        /// <item><description>host: The host setting.</description></item>
+        /// <item><description>path: The URL path.</description></item>
         /// </list>
-        /// <para>For PING:</para>
+        /// <para>PING:</para>
         /// <list type="bullet">
-        /// <item><description><para>packetNum: The number of ping packets.</para>
-        /// </description></item>
-        /// <item><description><para>packetLossRate: The packet loss rate.</para>
-        /// </description></item>
-        /// <item><description><para>failureRate: The failure rate.</para>
-        /// </description></item>
+        /// <item><description>packetNum: The number of ping packets.</description></item>
+        /// <item><description>packetLossRate: The ping packet loss rate.</description></item>
+        /// <item><description>failureRate: The failure rate.</description></item>
         /// </list>
-        /// <para>For TCP:</para>
+        /// <para>TCP:</para>
         /// <list type="bullet">
-        /// <item><description><para>port: The health check port.</para>
-        /// </description></item>
-        /// <item><description><para>failureRate: The failure rate.</para>
-        /// </description></item>
+        /// <item><description>port: The health check port.</description></item>
+        /// <item><description>failureRate: The failure rate.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
-        /// <para>{\&quot;code\&quot;:200,\&quot;path\&quot;:\&quot;\\index.htm\&quot;,\&quot;host\&quot;:\&quot;aliyun.com\&quot;}</para>
+        /// <para>{&quot;code&quot;:200,&quot;path&quot;:&quot;\index.htm&quot;,&quot;host&quot;:&quot;aliyun.com&quot;}</para>
         /// </summary>
         [NameInMap("MonitorExtendInfo")]
         [Validation(Required=false)]
         public string MonitorExtendInfo { get; set; }
 
         /// <summary>
-        /// <para>The protocol used for the health check.</para>
+        /// <para>The health check protocol.</para>
         /// 
         /// <b>Example:</b>
         /// <para>HTTP</para>
@@ -155,7 +145,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The timeout period. Unit: milliseconds. Valid values: 2000, 3000, 5000, and 10000.</para>
+        /// <para>The timeout period in milliseconds. Valid values: 2000, 3000, 5000, and 10000.</para>
         /// 
         /// <b>Example:</b>
         /// <para>3000</para>
@@ -165,7 +155,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public int? Timeout { get; set; }
 
         /// <summary>
-        /// <para>The time when the health check configuration was last updated.</para>
+        /// <para>The update time in UTC. Format: YYYY-MM-DDTHH:mmZ.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2017-12-28T13:08Z</para>
@@ -175,7 +165,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string UpdateTime { get; set; }
 
         /// <summary>
-        /// <para>The UNIX timestamp that indicates when the health check configuration was last updated.</para>
+        /// <para>The update timestamp.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1527690629357</para>

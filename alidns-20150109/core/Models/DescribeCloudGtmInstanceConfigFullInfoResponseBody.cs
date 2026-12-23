@@ -10,15 +10,15 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
 {
     public class DescribeCloudGtmInstanceConfigFullInfoResponseBody : TeaModel {
         /// <summary>
-        /// <para>The load balancing policy for the address pools.</para>
+        /// <para>The load balancing policy among address pools. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>round_robin: Returns all address pools for any DNS request. The address pools are rotated in order for each request.</para>
+        /// <item><description><para>round_robin: round-robin. For DNS queries from any source, all address pools are returned, and the address pools are rotated and sorted each time.</para>
         /// </description></item>
-        /// <item><description><para>sequence: Returns the address pool with the smallest ordinal number for any DNS request. The ordinal number indicates the priority of the address pool. A smaller value indicates a higher priority. If the address pool with the smallest ordinal number is unavailable, the address pool with the next smallest ordinal number is returned.</para>
+        /// <item><description><para>sequence: sequence. For DNS queries from any source, the address pool with the smaller sequence number is returned. The sequence number indicates the priority of the address pool. A smaller sequence number indicates a higher priority. If the address pool with the smaller sequence number is unavailable, the address pool with the next smaller sequence number is returned.</para>
         /// </description></item>
-        /// <item><description><para>weight: Returns address pools based on the specified weight for each address pool.</para>
+        /// <item><description><para>weight: weight. You can set different weight values for each address pool to return address pools based on the weight ratio for DNS queries.</para>
         /// </description></item>
-        /// <item><description><para>source_nearest: Returns different address pools based on the source of the DNS requests. This implements proximity-based access for users.</para>
+        /// <item><description><para>source_nearest: nearest access. This is the intelligent DNS resolution feature. GTM can return different address pools based on the source of the DNS query to achieve nearest access for users.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -29,9 +29,6 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         [Validation(Required=false)]
         public string AddressPoolLbStrategy { get; set; }
 
-        /// <summary>
-        /// <para>The address pools.</para>
-        /// </summary>
         [NameInMap("AddressPools")]
         [Validation(Required=false)]
         public DescribeCloudGtmInstanceConfigFullInfoResponseBodyAddressPools AddressPools { get; set; }
@@ -220,28 +217,28 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         /// <para>The alert notification configuration.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>[{\&quot;NoticeType\&quot;:\&quot;addr_alert\&quot;,\&quot;SmsNotice\&quot;:true,\&quot;EmailNotice\&quot;:true,\&quot;DingtalkNotice\&quot;:true},{\&quot;NoticeType\&quot;:\&quot;addr_resume\&quot;,\&quot;SmsNotice\&quot;:true,\&quot;EmailNotice\&quot;:true,\&quot;DingtalkNotice\&quot;:true},{\&quot;NoticeType\&quot;:\&quot;addr_pool_unavailable\&quot;,\&quot;SmsNotice\&quot;:true,\&quot;EmailNotice\&quot;:true,\&quot;DingtalkNotice\&quot;:true},{\&quot;NoticeType\&quot;:\&quot;addr_pool_available\&quot;,\&quot;SmsNotice\&quot;:true,\&quot;EmailNotice\&quot;:true,\&quot;DingtalkNotice\&quot;:true}]&quot;</para>
+        /// <para>[{&quot;NoticeType&quot;:&quot;addr_alert&quot;,&quot;SmsNotice&quot;:true,&quot;EmailNotice&quot;:true,&quot;DingtalkNotice&quot;:true},{&quot;NoticeType&quot;:&quot;addr_resume&quot;,&quot;SmsNotice&quot;:true,&quot;EmailNotice&quot;:true,&quot;DingtalkNotice&quot;:true},{&quot;NoticeType&quot;:&quot;addr_pool_unavailable&quot;,&quot;SmsNotice&quot;:true,&quot;EmailNotice&quot;:true,&quot;DingtalkNotice&quot;:true},{&quot;NoticeType&quot;:&quot;addr_pool_available&quot;,&quot;SmsNotice&quot;:true,&quot;EmailNotice&quot;:true,&quot;DingtalkNotice&quot;:true}]&quot;</para>
         /// </summary>
         [NameInMap("AlertConfig")]
         [Validation(Required=false)]
         public string AlertConfig { get; set; }
 
         /// <summary>
-        /// <para>The alert group.</para>
+        /// <para>The alert notification group.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>[\&quot;云账号报警联系人\&quot;]</para>
+        /// <para>[&quot;Alibaba Cloud account alert contact&quot;]</para>
         /// </summary>
         [NameInMap("AlertGroup")]
         [Validation(Required=false)]
         public string AlertGroup { get; set; }
 
         /// <summary>
-        /// <para>The service availability status of the instance.</para>
+        /// <para>The service availability status of the domain name instance. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><c>available</c>: The instance is enabled and its health status is Normal. The service is available for the access domain name.</para>
+        /// <item><description><para>available: available. The domain name is <b>enabled</b> and its health status is <b>normal</b>. The service availability status of the access domain name is <b>available</b>.</para>
         /// </description></item>
-        /// <item><description><para><c>unavailable</c>: The instance is disabled or its health status is abnormal. The service is unavailable for the access domain name.</para>
+        /// <item><description><para>unavailable: unavailable. The domain name is <b>disabled</b> or its health status is <b>abnormal</b>. The service availability status of the access domain name is <b>unavailable</b>.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -253,11 +250,11 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string AvailableStatus { get; set; }
 
         /// <summary>
-        /// <para>The commodity code.</para>
+        /// <para>The commodity code. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>dns_gtm_public_cn: The commodity code for the China site (aliyun.com).</para>
+        /// <item><description><para>dns_gtm_public_cn: the commodity code for the China site.</para>
         /// </description></item>
-        /// <item><description><para>dns_gtm_public_intl: The commodity code for the international site (alibabacloud.com).</para>
+        /// <item><description><para>dns_gtm_public_intl: the commodity code for the international site.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -269,7 +266,8 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string CommodityCode { get; set; }
 
         /// <summary>
-        /// <para>The ID of the instance configuration. You can configure both A and AAAA records for the same access domain name and Global Traffic Manager (GTM) instance. In this case, the GTM instance has two configurations. The ConfigId uniquely identifies an instance configuration.</para>
+        /// <para>The ID of the domain name instance configuration.
+        /// If the same access domain name and the same GTM instance are configured with both A and AAAA records, two domain name instance configurations are generated for the GTM instance. The ConfigId uniquely identifies a domain name instance configuration.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Config-000****</para>
@@ -279,7 +277,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string ConfigId { get; set; }
 
         /// <summary>
-        /// <para>The time when the instance was created.</para>
+        /// <para>The time when the instance was created. The time is displayed in UTC in the YYYY-MM-DDTHH:mmZ format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2024-03-15T01:46Z</para>
@@ -289,7 +287,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string CreateTime { get; set; }
 
         /// <summary>
-        /// <para>The UNIX timestamp that indicates when the instance was created.</para>
+        /// <para>The timestamp of when the instance was created.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1527690629357</para>
@@ -299,11 +297,11 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public long? CreateTimestamp { get; set; }
 
         /// <summary>
-        /// <para>The enabled status of the instance.</para>
+        /// <para>The enablement status of the domain name instance. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>enable: The GTM instance is enabled and its intelligent scheduling policy is active.</para>
+        /// <item><description><para>enable: enabled. The intelligent scheduling policy of the GTM instance takes effect.</para>
         /// </description></item>
-        /// <item><description><para>disable: The GTM instance is disabled and its intelligent scheduling policy is inactive.</para>
+        /// <item><description><para>disable: disabled. The intelligent scheduling policy of the GTM instance is unavailable.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -315,13 +313,13 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string EnableStatus { get; set; }
 
         /// <summary>
-        /// <para>The health status of the instance.</para>
+        /// <para>The health status of the domain name instance. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>ok: Normal. All address pools referenced by the access domain name are available.</para>
+        /// <item><description><para>ok: normal. All address pools referenced by the access domain name are available.</para>
         /// </description></item>
-        /// <item><description><para>ok_alert: Warning. Some of the address pools referenced by the access domain name are unavailable. In this state, DNS requests are resolved to the available address pools, but not to the unavailable ones.</para>
+        /// <item><description><para>ok_alert: warning. Some address pools referenced by the access domain name are unavailable. In the warning state, available address pools are resolved normally, and unavailable address pools stop being resolved.</para>
         /// </description></item>
-        /// <item><description><para>exceptional: Abnormal. All address pools referenced by the access domain name are unavailable. In this case, DNS requests are resolved to the addresses in the non-empty address pool with the smallest ordinal number as a failover measure. This helps ensure that clients can receive DNS responses.</para>
+        /// <item><description><para>exceptional: abnormal. All address pools referenced by the access domain name are unavailable. In this case, addresses in the non-empty address pool with the smaller sequence number referenced by the instance are used for fallback resolution to help the client obtain the resolution result as much as possible.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -333,7 +331,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string HealthStatus { get; set; }
 
         /// <summary>
-        /// <para>The ID of the Global Traffic Manager 3.0 instance.</para>
+        /// <para>The instance ID of the Global Traffic Manager (GTM) 3.0.</para>
         /// 
         /// <b>Example:</b>
         /// <para>gtm-cn-wwo3a3h****</para>
@@ -343,7 +341,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The name of the GTM instance.</para>
+        /// <para>The name of the scheduling instance.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test</para>
@@ -353,7 +351,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string InstanceName { get; set; }
 
         /// <summary>
-        /// <para>The remarks on the instance configuration.</para>
+        /// <para>The remark of the domain name instance configuration.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test</para>
@@ -363,7 +361,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string Remark { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The unique request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>29D0F8F8-5499-4F6C-9FDC-1EE13BF55925</para>
@@ -373,7 +371,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The GTM access domain name. The format is ScheduleHostname + ScheduleZoneName.</para>
+        /// <para>The GTM access domain name. The format is the host record of the access domain name (the value of the ScheduleHostname parameter) plus the primary domain or subdomain (the value of the ScheduleZoneName parameter).</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="http://www.example.com">www.example.com</a></para>
@@ -393,13 +391,13 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string ScheduleHostname { get; set; }
 
         /// <summary>
-        /// <para>The DNS record type of the GTM access domain name.</para>
+        /// <para>The DNS record type of the scheduling domain name. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><para>A: IPv4 address</para>
         /// </description></item>
         /// <item><description><para>AAAA: IPv6 address</para>
         /// </description></item>
-        /// <item><description><para>CNAME: canonical name</para>
+        /// <item><description><para>CNAME: domain name</para>
         /// </description></item>
         /// </list>
         /// 
@@ -411,11 +409,11 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string ScheduleRrType { get; set; }
 
         /// <summary>
-        /// <para>The assignment mode of the access domain name.</para>
+        /// <para>The allocation mode for the access domain name. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>custom: You can customize the host record and associate it with a primary domain name or a subdomain name under the account to which the GTM instance belongs. This generates the access domain name.</para>
+        /// <item><description><para>custom: custom access domain name. You can specify a custom host record and associate it with the primary domain or subdomain under the account to which the GTM instance belongs to generate the access domain name.</para>
         /// </description></item>
-        /// <item><description><para>sys_assign: The system assigns a default access domain name. This feature is no longer supported. Do not select this mode.</para>
+        /// <item><description><para>sys_assign: system-allocated access domain name. This feature is no longer supported. Do not select this mode.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -427,7 +425,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string ScheduleZoneMode { get; set; }
 
         /// <summary>
-        /// <para>The primary domain name (example.com) or subdomain name (a.example.com) of the GTM access domain name. This is typically a domain name hosted in the authoritative zone of the Alibaba Cloud DNS console under the account to which the GTM instance belongs.</para>
+        /// <para>The primary domain (example.com) or subdomain (a.example.com) of the GTM access domain name. Generally, this is a domain name hosted in the authoritative resolution of the Alibaba Cloud DNS console under the account to which the GTM instance belongs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>example.com</para>
@@ -437,11 +435,11 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string ScheduleZoneName { get; set; }
 
         /// <summary>
-        /// <para>When the load balancing policy for address pools is sequence, this parameter specifies the service recovery mode for a resource that becomes available again.</para>
+        /// <para>The service mode when a preceding resource recovers from an exception and the load balancing policy among address pools is set to sequence. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>preemptive: The address pool with the smaller ordinal number is preferentially used.</para>
+        /// <item><description><para>preemptive: preemptive mode. When the preceding resource recovers, the address pool with the smaller sequence number is preferentially used.</para>
         /// </description></item>
-        /// <item><description><para>non_preemptive: The current address pool is still used.</para>
+        /// <item><description><para>non_preemptive: non-preemptive mode. When the preceding resource recovers, the current address pool is still used.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -453,7 +451,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string SequenceLbStrategyMode { get; set; }
 
         /// <summary>
-        /// <para>The global time to live (TTL) in seconds. This is the TTL value for the DNS records that map the access domain name to the addresses in the address pool. It affects the cache duration of the DNS records on carrier Local DNS servers. You can customize the TTL value.</para>
+        /// <para>The global time-to-live (TTL) in seconds. This is the TTL value for resolving the access domain name to the addresses in the address pool. It affects the cache duration of the DNS record in the local DNS of the ISP. Custom TTL values are supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>60</para>
@@ -463,7 +461,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public int? Ttl { get; set; }
 
         /// <summary>
-        /// <para>The time when the instance was last modified.</para>
+        /// <para>The time when the instance was last updated. The time is displayed in UTC in the YYYY-MM-DDTHH:mmZ format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2024-03-15T01:46Z</para>
@@ -473,7 +471,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string UpdateTime { get; set; }
 
         /// <summary>
-        /// <para>The UNIX timestamp that indicates when the instance was last modified.</para>
+        /// <para>The timestamp of when the instance was last updated.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1527690629357</para>
@@ -483,7 +481,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public long? UpdateTimestamp { get; set; }
 
         /// <summary>
-        /// <para>The edition of the Global Traffic Manager 3.0 instance.</para>
+        /// <para>The edition of the GTM 3.0 instance. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><para>standard: Standard Edition</para>
         /// </description></item>

@@ -10,7 +10,8 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
 {
     public class AddDomainRecordRequest : TeaModel {
         /// <summary>
-        /// <para>The domain name. Call the <a href="https://www.alibabacloud.com/help/dns/api-alidns-2015-01-09-describedomains?spm=a2c63.p38356.help-menu-search-29697.d_0">DescribeDomains</a> operation to query the domain name.</para>
+        /// <para>The domain name. &lt;props=&quot;china&quot;&gt;You can call the <a href="https://www.alibabacloud.com/help/en/dns/api-alidns-2015-01-09-describedomains">DescribeDomains</a> operation to query domain names.
+        /// &lt;props=&quot;intl&quot;&gt;You can call the <a href="https://www.alibabacloud.com/help/zh/dns/api-alidns-2015-01-09-describedomains?spm=a2c63.p38356.help-menu-search-29697.d_0">DescribeDomains</a> operation to query domain names.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,13 +22,11 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string DomainName { get; set; }
 
         /// <summary>
-        /// <para>The language of the request and response. Valid values:</para>
+        /// <para>Specifies the language of the request and response. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>zh</b>: Chinese</para>
-        /// </description></item>
-        /// <item><description><para><b>en</b>: English
-        /// The default value is <b>zh</b>.</para>
-        /// </description></item>
+        /// <item><description><b>zh</b>: Chinese.</description></item>
+        /// <item><description><b>en</b>: English.
+        /// Default value: <b>zh</b>.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -38,11 +37,9 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The DNS resolution line. The default value is <b>default</b>. For more information, see <a href="https://www.alibabacloud.com/help/doc-detail/29807.htm">DNS resolution lines</a>.</para>
-        /// <para>&lt;props=&quot;china&quot;&gt;</para>
-        /// <para><a href="https://help.aliyun.com/document_detail/29807.html">Resolution line enumeration</a></para>
-        /// <para>&lt;props=&quot;intl&quot;&gt;</para>
-        /// <para><a href="https://www.alibabacloud.com/help/zh/doc-detail/29807.htm">Resolution Line Enumeration</a></para>
+        /// <para>The DNS line. Default value: <b>default</b>. For more information, see:</para>
+        /// <para>&lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/document_detail/29807.html">DNS lines</a></para>
+        /// <para>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/doc-detail/29807.htm">DNS lines</a></para>
         /// 
         /// <b>Example:</b>
         /// <para>default</para>
@@ -53,7 +50,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
 
         /// <summary>
         /// <para>The priority of the MX record. Valid values: <c>[1,50]</c>.</para>
-        /// <para>This parameter is required if the record type is MX. A smaller value indicates a higher priority.</para>
+        /// <para>This parameter is required when the record type is MX. A lower value indicates a higher priority.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -75,11 +72,9 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string RR { get; set; }
 
         /// <summary>
-        /// <para>The time to live (TTL) value of the Domain Name System (DNS) record. Default value: 600. Unit: seconds. For more information, see the following topic:</para>
-        /// <para>&lt;props=&quot;china&quot;&gt;</para>
-        /// <para><a href="https://help.aliyun.com/document_detail/29806.html">TTL overview</a></para>
-        /// <para>&lt;props=&quot;intl&quot;&gt;</para>
-        /// <para>The time to live (TTL) of the DNS record. The default value is 600 seconds. For more information, see <a href="https://www.alibabacloud.com/help/doc-detail/29806.htm">TTL</a>.</para>
+        /// <para>The effective period of the parse. Default value: 600 seconds (10 minutes). For more information, see:</para>
+        /// <para>&lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/document_detail/29806.html">TTL definition</a></para>
+        /// <para>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/doc-detail/29806.htm">TTL definition</a></para>
         /// 
         /// <b>Example:</b>
         /// <para>600</para>
@@ -89,11 +84,9 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public long? TTL { get; set; }
 
         /// <summary>
-        /// <para>The type of the DNS record. For more information, see</para>
-        /// <para>&lt;props=&quot;china&quot;&gt;</para>
-        /// <para><a href="https://help.aliyun.com/document_detail/29805.html">DNS record type format</a></para>
-        /// <para>&lt;props=&quot;intl&quot;&gt;</para>
-        /// <para>The type of the DNS record. For more information, see <a href="https://www.alibabacloud.com/help/doc-detail/29805.htm">DNS record types</a>.</para>
+        /// <para>The DNS record type. For more information, see:</para>
+        /// <para>&lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/document_detail/29805.html">DNS record types</a></para>
+        /// <para>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/doc-detail/29805.htm">DNS record types</a></para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -104,7 +97,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string Type { get; set; }
 
         /// <summary>
-        /// <para>The IP address of the client.</para>
+        /// <para>The client IP address.</para>
         /// 
         /// <b>Example:</b>
         /// <para>192.0.2.1</para>

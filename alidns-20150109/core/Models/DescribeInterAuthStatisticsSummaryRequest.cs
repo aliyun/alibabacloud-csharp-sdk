@@ -12,7 +12,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         /// <summary>
         /// <para>The sort direction. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>DESC (default): descending order</para>
+        /// <item><description><para>DESC: descending order. This is the default value.</para>
         /// </description></item>
         /// <item><description><para>ASC: ascending order.</para>
         /// </description></item>
@@ -36,9 +36,9 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string DomainName { get; set; }
 
         /// <summary>
-        /// <para>The end time of the query. The value is a UNIX timestamp in milliseconds.</para>
+        /// <para>The end time of the query (timestamp, in milliseconds).</para>
         /// <remarks>
-        /// <para>Warning: If the query time range is large and the domain name has an excessive volume of resolution logs, the query may time out or return inaccurate results..</para>
+        /// <para>Warning: If the query time span is too large and the volume of resolution logs for the queried domain name is too high, the query may time out or return inaccurate results.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -49,7 +49,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public long? EndTimestamp { get; set; }
 
         /// <summary>
-        /// <para>Used for the report of subdomain names with sudden increases or decreases in request volume.</para>
+        /// <para>The growth type used in the report for subdomains with sudden spikes or drops in request volume.</para>
         /// 
         /// <b>Example:</b>
         /// <para>up
@@ -62,7 +62,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         /// <summary>
         /// <para>The sort parameter. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>createDate: sorts by creation time (default if left empty)</description></item>
+        /// <item><description>createDate: sorts by creation time. If this parameter is empty, the results are sorted by creation time by default.</description></item>
         /// <item><description>expireDate: sorts by expiration time.</description></item>
         /// </list>
         /// 
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string OrderBy { get; set; }
 
         /// <summary>
-        /// <para>The page number. The value starts from 1. Default value: 1.</para>
+        /// <para>The current page number. Pages start from 1. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -96,9 +96,9 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         /// <summary>
         /// <para>The sampling period. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>DAY: day</para>
+        /// <item><description><para>DAY: day.</para>
         /// </description></item>
-        /// <item><description><para>WEEK: week</para>
+        /// <item><description><para>WEEK: week.</para>
         /// </description></item>
         /// <item><description><para>MONTH: month.</para>
         /// </description></item>
@@ -132,7 +132,11 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string ServerRegion { get; set; }
 
         /// <summary>
-        /// <para>The route type. Valid values: cloud: cloud route. local: on-premises route.</para>
+        /// <para>The route type. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>cloud: cloud routes.</description></item>
+        /// <item><description>local: on-premises routes.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>File</para>
@@ -142,7 +146,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string SourceType { get; set; }
 
         /// <summary>
-        /// <para>The start time of the query. The value is a UNIX timestamp in milliseconds.</para>
+        /// <para>The start time of the query (timestamp, in milliseconds).</para>
         /// 
         /// <b>Example:</b>
         /// <para>1516779348000</para>
@@ -152,21 +156,23 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public long? StartTimestamp { get; set; }
 
         /// <summary>
-        /// <para>The type of statistical metric.</para>
+        /// <para>The type of the statistical metric.</para>
         /// 
         /// <b>Example:</b>
         /// <para>QTYPE_RATIO
-        /// 枚举值：
-        /// QTYPE_RATIO：DNS请求记录类型占比
-        /// RCODE_DOMAIN：否定应答域名TOP排行
-        /// RCODE_SOURCE_IP：某否定应答域名的请求源地址TOP排行
-        /// REQUEST_ZONE：域名请求量排行（zone级别）
-        /// REQUEST_DOMAIN：子域名请求量排行（domain name级别）
-        /// SOURCE_REGION：请求来源地域分布
-        /// SOURCE_ISP：请求来源运营商（ISP）分布
-        /// SOURCE_IP：请求源IP详情（含地域、运营商、占比）
-        /// LINE_HIT：解析线路命中详情
-        /// LINE_RATIO：解析线路流量占比</para>
+        /// Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>QTYPE_RATIO: the proportion of DNS request record types</description></item>
+        /// <item><description>RCODE_DOMAIN: the top domain names with negative responses</description></item>
+        /// <item><description>RCODE_SOURCE_IP: the top source IP addresses for a specific domain name with negative responses</description></item>
+        /// <item><description>REQUEST_ZONE: the ranking of domain name request volumes at the zone level</description></item>
+        /// <item><description>REQUEST_DOMAIN: the ranking of subdomain request volumes at the domain name level</description></item>
+        /// <item><description>SOURCE_REGION: the geographical distribution of request sources</description></item>
+        /// <item><description>SOURCE_ISP: the Internet Service Provider (ISP) distribution of request sources</description></item>
+        /// <item><description>SOURCE_IP: the details of source IP addresses, including region, ISP, and proportion</description></item>
+        /// <item><description>LINE_HIT: the details of resolution line hits</description></item>
+        /// <item><description>LINE_RATIO: the traffic proportion of resolution lines</description></item>
+        /// </list>
         /// </summary>
         [NameInMap("StatisticalType")]
         [Validation(Required=false)]

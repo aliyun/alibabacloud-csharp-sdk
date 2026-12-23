@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string GroupName { get; set; }
 
         /// <summary>
-        /// <para>The Punycode for the Chinese domain name. This parameter is returned only for Chinese domain names.</para>
+        /// <para>The Punycode of the domain name. This parameter is returned only for Chinese domain names.</para>
         /// 
         /// <b>Example:</b>
         /// <para>xn--fsq270a.com</para>

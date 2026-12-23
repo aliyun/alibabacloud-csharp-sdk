@@ -18,12 +18,10 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
-            this._endpointRule = "regional";
-            this._endpointMap = new Dictionary<string, string>
-            {
-                {"cn-hangzhou", "alidns.aliyuncs.com"},
-                {"public", "alidns.aliyuncs.com"},
-            };
+            this._productId = "Alidns";
+            AlibabaCloud.GatewayPop.Client gatewayClient = new AlibabaCloud.GatewayPop.Client();
+            this._spi = gatewayClient;
+            this._endpointRule = "central";
             CheckConfig(config);
             this._endpoint = GetEndpoint("alidns", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
         }
@@ -44,13 +42,13 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds a custom line for a domain name.</para>
+        /// <para>Adds a custom line to a domain name.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The end IP address of an IP address segment must be greater than or equal to its start IP address.
-        /// The IP address ranges of segments cannot overlap across any custom lines for the domain name.</para>
+        /// <para>The IP addresses in each IP address segment must meet the following condition: EndIp &gt;= StartIp.
+        /// The IP address ranges of all IP address segments in all custom lines under a domain name must not overlap.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -104,13 +102,13 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds a custom line for a domain name.</para>
+        /// <para>Adds a custom line to a domain name.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The end IP address of an IP address segment must be greater than or equal to its start IP address.
-        /// The IP address ranges of segments cannot overlap across any custom lines for the domain name.</para>
+        /// <para>The IP addresses in each IP address segment must meet the following condition: EndIp &gt;= StartIp.
+        /// The IP address ranges of all IP address segments in all custom lines under a domain name must not overlap.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -164,13 +162,13 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds a custom line for a domain name.</para>
+        /// <para>Adds a custom line to a domain name.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The end IP address of an IP address segment must be greater than or equal to its start IP address.
-        /// The IP address ranges of segments cannot overlap across any custom lines for the domain name.</para>
+        /// <para>The IP addresses in each IP address segment must meet the following condition: EndIp &gt;= StartIp.
+        /// The IP address ranges of all IP address segments in all custom lines under a domain name must not overlap.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -188,13 +186,13 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds a custom line for a domain name.</para>
+        /// <para>Adds a custom line to a domain name.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The end IP address of an IP address segment must be greater than or equal to its start IP address.
-        /// The IP address ranges of segments cannot overlap across any custom lines for the domain name.</para>
+        /// <para>The IP addresses in each IP address segment must meet the following condition: EndIp &gt;= StartIp.
+        /// The IP address ranges of all IP address segments in all custom lines under a domain name must not overlap.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -212,7 +210,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds a domain name to the DNS authoritative proxy service.</para>
+        /// <para>Adds an authoritative DNS proxy domain name based on the specified parameters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -286,7 +284,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds a domain name to the DNS authoritative proxy service.</para>
+        /// <para>Adds an authoritative DNS proxy domain name based on the specified parameters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -360,7 +358,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds a domain name to the DNS authoritative proxy service.</para>
+        /// <para>Adds an authoritative DNS proxy domain name based on the specified parameters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -378,7 +376,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds a domain name to the DNS authoritative proxy service.</para>
+        /// <para>Adds an authoritative DNS proxy domain name based on the specified parameters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -396,7 +394,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds an access strategy.</para>
+        /// <para>Creates an access policy.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -502,7 +500,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds an access strategy.</para>
+        /// <para>Creates an access policy.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -608,7 +606,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds an access strategy.</para>
+        /// <para>Creates an access policy.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -626,7 +624,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds an access strategy.</para>
+        /// <para>Creates an access policy.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -644,7 +642,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds an address pool.</para>
+        /// <para>Creates an address pool.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -734,7 +732,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds an address pool.</para>
+        /// <para>Creates an address pool.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -824,7 +822,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds an address pool.</para>
+        /// <para>Creates an address pool.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -842,7 +840,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds an address pool.</para>
+        /// <para>Creates an address pool.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -865,7 +863,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>**</para>
+        /// <hr>
         /// </description>
         /// 
         /// <param name="request">
@@ -940,7 +938,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>**</para>
+        /// <hr>
         /// </description>
         /// 
         /// <param name="request">
@@ -1015,7 +1013,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>**</para>
+        /// <hr>
         /// </description>
         /// 
         /// <param name="request">
@@ -1038,7 +1036,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>**</para>
+        /// <hr>
         /// </description>
         /// 
         /// <param name="request">
@@ -1056,12 +1054,14 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds a domain name.</para>
+        /// <para>Adds a domain name based on the specified parameters.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For more information, see &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/document_detail/67788.html">Domain name validity</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/doc-detail/67788.htm">Domain name validity</a>.</para>
+        /// <para>For information about domain name validity, see:
+        /// &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/document_detail/67788.html">Domain name validity</a>.
+        /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/doc-detail/67788.htm">Domain name validity</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1115,12 +1115,14 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds a domain name.</para>
+        /// <para>Adds a domain name based on the specified parameters.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For more information, see &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/document_detail/67788.html">Domain name validity</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/doc-detail/67788.htm">Domain name validity</a>.</para>
+        /// <para>For information about domain name validity, see:
+        /// &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/document_detail/67788.html">Domain name validity</a>.
+        /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/doc-detail/67788.htm">Domain name validity</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1174,12 +1176,14 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds a domain name.</para>
+        /// <para>Adds a domain name based on the specified parameters.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For more information, see &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/document_detail/67788.html">Domain name validity</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/doc-detail/67788.htm">Domain name validity</a>.</para>
+        /// <para>For information about domain name validity, see:
+        /// &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/document_detail/67788.html">Domain name validity</a>.
+        /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/doc-detail/67788.htm">Domain name validity</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1197,12 +1201,14 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds a domain name.</para>
+        /// <para>Adds a domain name based on the specified parameters.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For more information, see &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/document_detail/67788.html">Domain name validity</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/doc-detail/67788.htm">Domain name validity</a>.</para>
+        /// <para>For information about domain name validity, see:
+        /// &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/document_detail/67788.html">Domain name validity</a>.
+        /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/doc-detail/67788.htm">Domain name validity</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1220,7 +1226,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a backup for a domain based on the specified domain name and backup cycle.</para>
+        /// <para>Creates a backup for a domain name based on the specified domain name and backup cycle.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1270,7 +1276,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a backup for a domain based on the specified domain name and backup cycle.</para>
+        /// <para>Creates a backup for a domain name based on the specified domain name and backup cycle.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1320,7 +1326,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a backup for a domain based on the specified domain name and backup cycle.</para>
+        /// <para>Creates a backup for a domain name based on the specified domain name and backup cycle.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1338,7 +1344,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a backup for a domain based on the specified domain name and backup cycle.</para>
+        /// <para>Creates a backup for a domain name based on the specified domain name and backup cycle.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1356,7 +1362,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a domain name group.</para>
+        /// <para>Adds a domain name group based on the specified parameters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1402,7 +1408,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a domain name group.</para>
+        /// <para>Adds a domain name group based on the specified parameters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1448,7 +1454,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a domain name group.</para>
+        /// <para>Adds a domain name group based on the specified parameters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1466,7 +1472,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a domain name group.</para>
+        /// <para>Adds a domain name group based on the specified parameters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1484,7 +1490,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds a DNS record.</para>
+        /// <para>Adds a DNS record based on the specified parameters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1558,7 +1564,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds a DNS record.</para>
+        /// <para>Adds a DNS record based on the specified parameters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1632,7 +1638,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds a DNS record.</para>
+        /// <para>Adds a DNS record based on the specified parameters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1650,7 +1656,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds a DNS record.</para>
+        /// <para>Adds a DNS record based on the specified parameters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1668,7 +1674,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an access strategy based on the specified parameters.</para>
+        /// <para>Creates an access policy.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1730,7 +1736,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an access strategy based on the specified parameters.</para>
+        /// <para>Creates an access policy.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1792,7 +1798,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an access strategy based on the specified parameters.</para>
+        /// <para>Creates an access policy.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1810,7 +1816,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an access strategy based on the specified parameters.</para>
+        /// <para>Creates an access policy.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2044,7 +2050,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds a health check.</para>
+        /// <para>Creates a health check.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2114,7 +2120,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds a health check.</para>
+        /// <para>Creates a health check.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2184,7 +2190,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds a health check.</para>
+        /// <para>Creates a health check.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2202,7 +2208,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds a health check.</para>
+        /// <para>Creates a health check.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2220,7 +2226,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds a disaster recovery plan.</para>
+        /// <para>Creates a disaster recovery plan.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2274,7 +2280,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds a disaster recovery plan.</para>
+        /// <para>Creates a disaster recovery plan.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2328,7 +2334,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds a disaster recovery plan.</para>
+        /// <para>Creates a disaster recovery plan.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2346,7 +2352,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds a disaster recovery plan.</para>
+        /// <para>Creates a disaster recovery plan.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2364,16 +2370,16 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds an authoritative record for recursive resolution.</para>
+        /// <para>Creates a built-in authoritative resolution record for recursion parse.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>You can specify a domain name (DomainName), page number (PageNumber), and page size (PageSize) to retrieve the list of DNS records for that domain name.</description></item>
-        /// <item><description>To find DNS records that contain a specific keyword, you can specify the keyword for the host record (RRKeyWord), record type (TypeKeyWord), or record value (ValueKeyWord).</description></item>
-        /// <item><description>By default, the list of DNS records is sorted from newest to oldest.</description></item>
-        /// <item><description>You can specify a domain group ID (GroupId). The \<c>All Domains\\</c> group includes all domain names. The \<c>Default Group\\</c> includes domain names that are not assigned to a group.</description></item>
+        /// <item><description>You can specify the domain name (DomainName), page number (PageNumber), and number of entries per page (PageSize) to query the DNS record list of a domain name.</description></item>
+        /// <item><description>You can specify the host record keyword (RRKeyWord), record type keyword (TypeKeyWord), or record value keyword (ValueKeyWord) to query DNS records that contain the specified keyword.</description></item>
+        /// <item><description>By default, the DNS record list is sorted in descending order of the time when the records were added.</description></item>
+        /// <item><description>You can specify the ID of a domain name group (GroupId). All domain names represent all domain names, and the default group represents domain names that are not assigned to any group.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2452,16 +2458,16 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds an authoritative record for recursive resolution.</para>
+        /// <para>Creates a built-in authoritative resolution record for recursion parse.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>You can specify a domain name (DomainName), page number (PageNumber), and page size (PageSize) to retrieve the list of DNS records for that domain name.</description></item>
-        /// <item><description>To find DNS records that contain a specific keyword, you can specify the keyword for the host record (RRKeyWord), record type (TypeKeyWord), or record value (ValueKeyWord).</description></item>
-        /// <item><description>By default, the list of DNS records is sorted from newest to oldest.</description></item>
-        /// <item><description>You can specify a domain group ID (GroupId). The \<c>All Domains\\</c> group includes all domain names. The \<c>Default Group\\</c> includes domain names that are not assigned to a group.</description></item>
+        /// <item><description>You can specify the domain name (DomainName), page number (PageNumber), and number of entries per page (PageSize) to query the DNS record list of a domain name.</description></item>
+        /// <item><description>You can specify the host record keyword (RRKeyWord), record type keyword (TypeKeyWord), or record value keyword (ValueKeyWord) to query DNS records that contain the specified keyword.</description></item>
+        /// <item><description>By default, the DNS record list is sorted in descending order of the time when the records were added.</description></item>
+        /// <item><description>You can specify the ID of a domain name group (GroupId). All domain names represent all domain names, and the default group represents domain names that are not assigned to any group.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2540,16 +2546,16 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds an authoritative record for recursive resolution.</para>
+        /// <para>Creates a built-in authoritative resolution record for recursion parse.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>You can specify a domain name (DomainName), page number (PageNumber), and page size (PageSize) to retrieve the list of DNS records for that domain name.</description></item>
-        /// <item><description>To find DNS records that contain a specific keyword, you can specify the keyword for the host record (RRKeyWord), record type (TypeKeyWord), or record value (ValueKeyWord).</description></item>
-        /// <item><description>By default, the list of DNS records is sorted from newest to oldest.</description></item>
-        /// <item><description>You can specify a domain group ID (GroupId). The \<c>All Domains\\</c> group includes all domain names. The \<c>Default Group\\</c> includes domain names that are not assigned to a group.</description></item>
+        /// <item><description>You can specify the domain name (DomainName), page number (PageNumber), and number of entries per page (PageSize) to query the DNS record list of a domain name.</description></item>
+        /// <item><description>You can specify the host record keyword (RRKeyWord), record type keyword (TypeKeyWord), or record value keyword (ValueKeyWord) to query DNS records that contain the specified keyword.</description></item>
+        /// <item><description>By default, the DNS record list is sorted in descending order of the time when the records were added.</description></item>
+        /// <item><description>You can specify the ID of a domain name group (GroupId). All domain names represent all domain names, and the default group represents domain names that are not assigned to any group.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2568,16 +2574,16 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds an authoritative record for recursive resolution.</para>
+        /// <para>Creates a built-in authoritative resolution record for recursion parse.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>You can specify a domain name (DomainName), page number (PageNumber), and page size (PageSize) to retrieve the list of DNS records for that domain name.</description></item>
-        /// <item><description>To find DNS records that contain a specific keyword, you can specify the keyword for the host record (RRKeyWord), record type (TypeKeyWord), or record value (ValueKeyWord).</description></item>
-        /// <item><description>By default, the list of DNS records is sorted from newest to oldest.</description></item>
-        /// <item><description>You can specify a domain group ID (GroupId). The \<c>All Domains\\</c> group includes all domain names. The \<c>Default Group\\</c> includes domain names that are not assigned to a group.</description></item>
+        /// <item><description>You can specify the domain name (DomainName), page number (PageNumber), and number of entries per page (PageSize) to query the DNS record list of a domain name.</description></item>
+        /// <item><description>You can specify the host record keyword (RRKeyWord), record type keyword (TypeKeyWord), or record value keyword (ValueKeyWord) to query DNS records that contain the specified keyword.</description></item>
+        /// <item><description>By default, the DNS record list is sorted in descending order of the time when the records were added.</description></item>
+        /// <item><description>You can specify the ID of a domain name group (GroupId). All domain names represent all domain names, and the default group represents domain names that are not assigned to any group.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2756,14 +2762,14 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds the serverHold status to a specified domain name.</para>
+        /// <para>Adds the serverHold status information for a specific domain name.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>This API adds the serverHold property to a specified domain name.</description></item>
+        /// <item><description>This operation adds the serverHold attribute for a specified domain name.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2814,14 +2820,14 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds the serverHold status to a specified domain name.</para>
+        /// <para>Adds the serverHold status information for a specific domain name.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>This API adds the serverHold property to a specified domain name.</description></item>
+        /// <item><description>This operation adds the serverHold attribute for a specified domain name.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2872,14 +2878,14 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds the serverHold status to a specified domain name.</para>
+        /// <para>Adds the serverHold status information for a specific domain name.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>This API adds the serverHold property to a specified domain name.</description></item>
+        /// <item><description>This operation adds the serverHold attribute for a specified domain name.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2898,14 +2904,14 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds the serverHold status to a specified domain name.</para>
+        /// <para>Adds the serverHold status information for a specific domain name.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>This API adds the serverHold property to a specified domain name.</description></item>
+        /// <item><description>This operation adds the serverHold attribute for a specified domain name.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2924,14 +2930,14 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds the serverHold status for a specified domain name.</para>
+        /// <para>Adds the serverHold status information for a specific domain name.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Request description</h2>
+        /// <h2>Operation description</h2>
         /// <list type="bullet">
-        /// <item><description>Adds the serverHold status for a specified domain name.</description></item>
+        /// <item><description>This operation adds the serverHold status information for a specified domain name.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2982,14 +2988,14 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds the serverHold status for a specified domain name.</para>
+        /// <para>Adds the serverHold status information for a specific domain name.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Request description</h2>
+        /// <h2>Operation description</h2>
         /// <list type="bullet">
-        /// <item><description>Adds the serverHold status for a specified domain name.</description></item>
+        /// <item><description>This operation adds the serverHold status information for a specified domain name.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3040,14 +3046,14 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds the serverHold status for a specified domain name.</para>
+        /// <para>Adds the serverHold status information for a specific domain name.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Request description</h2>
+        /// <h2>Operation description</h2>
         /// <list type="bullet">
-        /// <item><description>Adds the serverHold status for a specified domain name.</description></item>
+        /// <item><description>This operation adds the serverHold status information for a specified domain name.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3066,14 +3072,14 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds the serverHold status for a specified domain name.</para>
+        /// <para>Adds the serverHold status information for a specific domain name.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Request description</h2>
+        /// <h2>Operation description</h2>
         /// <list type="bullet">
-        /// <item><description>Adds the serverHold status for a specified domain name.</description></item>
+        /// <item><description>This operation adds the serverHold status information for a specified domain name.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3408,14 +3414,14 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Changes the domain name that is attached to a Cloud DNS product.</para>
+        /// <para>Replaces the domain name bound to an Alibaba Cloud DNS instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description><b>You can call this operation to change the domain name that is attached to a Cloud DNS product. To detach a domain name, call this operation and leave the NewDomain parameter empty.</b></description></item>
-        /// <item><description><b>This operation applies to instances of earlier versions. If you use a new edition, such as Personal Edition, Enterprise Standard Edition, or Enterprise Ultimate Edition, call the BindInstanceDomains operation instead.</b></description></item>
+        /// <item><description><b>Call this operation regardless of whether the Alibaba Cloud DNS instance is currently bound to a domain name. To unbind a domain name from the instance, also call this operation and leave NewDomain empty.</b></description></item>
+        /// <item><description><b>This operation applies to legacy instances. For instances of new editions, such as Personal Edition, Enterprise Standard Edition, and Enterprise Ultimate Edition, call the BindInstanceDomains operation.</b></description></item>
         /// </list>
         /// </description>
         /// 
@@ -3474,14 +3480,14 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Changes the domain name that is attached to a Cloud DNS product.</para>
+        /// <para>Replaces the domain name bound to an Alibaba Cloud DNS instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description><b>You can call this operation to change the domain name that is attached to a Cloud DNS product. To detach a domain name, call this operation and leave the NewDomain parameter empty.</b></description></item>
-        /// <item><description><b>This operation applies to instances of earlier versions. If you use a new edition, such as Personal Edition, Enterprise Standard Edition, or Enterprise Ultimate Edition, call the BindInstanceDomains operation instead.</b></description></item>
+        /// <item><description><b>Call this operation regardless of whether the Alibaba Cloud DNS instance is currently bound to a domain name. To unbind a domain name from the instance, also call this operation and leave NewDomain empty.</b></description></item>
+        /// <item><description><b>This operation applies to legacy instances. For instances of new editions, such as Personal Edition, Enterprise Standard Edition, and Enterprise Ultimate Edition, call the BindInstanceDomains operation.</b></description></item>
         /// </list>
         /// </description>
         /// 
@@ -3540,14 +3546,14 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Changes the domain name that is attached to a Cloud DNS product.</para>
+        /// <para>Replaces the domain name bound to an Alibaba Cloud DNS instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description><b>You can call this operation to change the domain name that is attached to a Cloud DNS product. To detach a domain name, call this operation and leave the NewDomain parameter empty.</b></description></item>
-        /// <item><description><b>This operation applies to instances of earlier versions. If you use a new edition, such as Personal Edition, Enterprise Standard Edition, or Enterprise Ultimate Edition, call the BindInstanceDomains operation instead.</b></description></item>
+        /// <item><description><b>Call this operation regardless of whether the Alibaba Cloud DNS instance is currently bound to a domain name. To unbind a domain name from the instance, also call this operation and leave NewDomain empty.</b></description></item>
+        /// <item><description><b>This operation applies to legacy instances. For instances of new editions, such as Personal Edition, Enterprise Standard Edition, and Enterprise Ultimate Edition, call the BindInstanceDomains operation.</b></description></item>
         /// </list>
         /// </description>
         /// 
@@ -3566,14 +3572,14 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Changes the domain name that is attached to a Cloud DNS product.</para>
+        /// <para>Replaces the domain name bound to an Alibaba Cloud DNS instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description><b>You can call this operation to change the domain name that is attached to a Cloud DNS product. To detach a domain name, call this operation and leave the NewDomain parameter empty.</b></description></item>
-        /// <item><description><b>This operation applies to instances of earlier versions. If you use a new edition, such as Personal Edition, Enterprise Standard Edition, or Enterprise Ultimate Edition, call the BindInstanceDomains operation instead.</b></description></item>
+        /// <item><description><b>Call this operation regardless of whether the Alibaba Cloud DNS instance is currently bound to a domain name. To unbind a domain name from the instance, also call this operation and leave NewDomain empty.</b></description></item>
+        /// <item><description><b>This operation applies to legacy instances. For instances of new editions, such as Personal Edition, Enterprise Standard Edition, and Enterprise Ultimate Edition, call the BindInstanceDomains operation.</b></description></item>
         /// </list>
         /// </description>
         /// 
@@ -3932,7 +3938,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Registers an agent - Step 2: Generates a DNS record for domain ownership verification.</para>
+        /// <para>Generates DNS records for domain ownership verification in step 2 of agent registration.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3978,7 +3984,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Registers an agent - Step 2: Generates a DNS record for domain ownership verification.</para>
+        /// <para>Generates DNS records for domain ownership verification in step 2 of agent registration.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4024,7 +4030,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Registers an agent - Step 2: Generates a DNS record for domain ownership verification.</para>
+        /// <para>Generates DNS records for domain ownership verification in step 2 of agent registration.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4042,7 +4048,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Registers an agent - Step 2: Generates a DNS record for domain ownership verification.</para>
+        /// <para>Generates DNS records for domain ownership verification in step 2 of agent registration.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4060,7 +4066,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a real-name registrant.</para>
+        /// <para>Submits a registrant for real-name verification.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4142,7 +4148,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a real-name registrant.</para>
+        /// <para>Submits a registrant for real-name verification.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4224,7 +4230,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a real-name registrant.</para>
+        /// <para>Submits a registrant for real-name verification.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4242,7 +4248,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a real-name registrant.</para>
+        /// <para>Submits a registrant for real-name verification.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5060,7 +5066,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a public DNS AccessKey.</para>
+        /// <para>Creates a Public DNS AccessKey.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5106,7 +5112,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a public DNS AccessKey.</para>
+        /// <para>Creates a Public DNS AccessKey.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5152,7 +5158,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a public DNS AccessKey.</para>
+        /// <para>Creates a Public DNS AccessKey.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5170,7 +5176,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a public DNS AccessKey.</para>
+        /// <para>Creates a Public DNS AccessKey.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5188,7 +5194,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Create Public DNS UDP IP Address Segment</para>
+        /// <para>Creates a UDP IP address range for Public DNS.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5242,7 +5248,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Create Public DNS UDP IP Address Segment</para>
+        /// <para>Creates a UDP IP address range for Public DNS.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5296,7 +5302,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Create Public DNS UDP IP Address Segment</para>
+        /// <para>Creates a UDP IP address range for Public DNS.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5314,7 +5320,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Create Public DNS UDP IP Address Segment</para>
+        /// <para>Creates a UDP IP address range for Public DNS.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5332,7 +5338,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes Agent registration information.</para>
+        /// <para>Deletes the agent registration information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5378,7 +5384,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes Agent registration information.</para>
+        /// <para>Deletes the agent registration information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5424,7 +5430,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes Agent registration information.</para>
+        /// <para>Deletes the agent registration information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5442,7 +5448,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes Agent registration information.</para>
+        /// <para>Deletes the agent registration information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5460,7 +5466,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Revokes a verified registrant.</para>
+        /// <para>Revokes the real-name registration of a registrant.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5506,7 +5512,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Revokes a verified registrant.</para>
+        /// <para>Revokes the real-name registration of a registrant.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5552,7 +5558,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Revokes a verified registrant.</para>
+        /// <para>Revokes the real-name registration of a registrant.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5570,7 +5576,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Revokes a verified registrant.</para>
+        /// <para>Revokes the real-name registration of a registrant.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5724,7 +5730,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an address pool.</para>
+        /// <para>Deletes an IPAM pool based on the specified parameters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5774,7 +5780,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an address pool.</para>
+        /// <para>Deletes an IPAM pool based on the specified parameters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5824,7 +5830,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an address pool.</para>
+        /// <para>Deletes an IPAM pool based on the specified parameters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5842,7 +5848,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an address pool.</para>
+        /// <para>Deletes an IPAM pool based on the specified parameters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7904,7 +7910,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of Agent registration information.</para>
+        /// <para>Queries the details of an agent registration record.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7950,7 +7956,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of Agent registration information.</para>
+        /// <para>Queries the details of an agent registration record.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7996,7 +8002,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of Agent registration information.</para>
+        /// <para>Queries the details of an agent registration record.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8014,7 +8020,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of Agent registration information.</para>
+        /// <para>Queries the details of an agent registration record.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8032,7 +8038,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries agent information from the Agent marketplace for the SDK.</para>
+        /// <para>Queries the agent information for the SDK.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8094,7 +8100,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries agent information from the Agent marketplace for the SDK.</para>
+        /// <para>Queries the agent information for the SDK.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8156,7 +8162,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries agent information from the Agent marketplace for the SDK.</para>
+        /// <para>Queries the agent information for the SDK.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8174,7 +8180,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries agent information from the Agent marketplace for the SDK.</para>
+        /// <para>Queries the agent information for the SDK.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9428,7 +9434,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the global alert configuration for Global Traffic Manager (GTM).</para>
+        /// <para>Retrieves the global alert configuration.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9474,7 +9480,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the global alert configuration for Global Traffic Manager (GTM).</para>
+        /// <para>Retrieves the global alert configuration.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9520,7 +9526,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the global alert configuration for Global Traffic Manager (GTM).</para>
+        /// <para>Retrieves the global alert configuration.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9538,7 +9544,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the global alert configuration for Global Traffic Manager (GTM).</para>
+        /// <para>Retrieves the global alert configuration.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9700,7 +9706,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the full configuration of a GTM 3.0 access domain name, including alert settings, address pools, and address details.</para>
+        /// <para>Retrieves the complete configuration information of a Global Traffic Management (GTM) instance, including the access domain name, alert notifications, address pools, and detailed address information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9754,7 +9760,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the full configuration of a GTM 3.0 access domain name, including alert settings, address pools, and address details.</para>
+        /// <para>Retrieves the complete configuration information of a Global Traffic Management (GTM) instance, including the access domain name, alert notifications, address pools, and detailed address information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9808,7 +9814,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the full configuration of a GTM 3.0 access domain name, including alert settings, address pools, and address details.</para>
+        /// <para>Retrieves the complete configuration information of a Global Traffic Management (GTM) instance, including the access domain name, alert notifications, address pools, and detailed address information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9826,7 +9832,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the full configuration of a GTM 3.0 access domain name, including alert settings, address pools, and address details.</para>
+        /// <para>Retrieves the complete configuration information of a Global Traffic Management (GTM) instance, including the access domain name, alert notifications, address pools, and detailed address information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9970,6 +9976,11 @@ namespace AlibabaCloud.SDK.Alidns20150109
             return await DescribeCloudGtmMonitorTemplateWithOptionsAsync(request, runtime);
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the overview information of a GTM instance.</para>
+        /// </summary>
+        /// 
         /// <param name="request">
         /// DescribeCloudGtmSummaryRequest
         /// </param>
@@ -10007,6 +10018,11 @@ namespace AlibabaCloud.SDK.Alidns20150109
             return TeaModel.ToObject<DescribeCloudGtmSummaryResponse>(CallApi(params_, req, runtime));
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the overview information of a GTM instance.</para>
+        /// </summary>
+        /// 
         /// <param name="request">
         /// DescribeCloudGtmSummaryRequest
         /// </param>
@@ -10044,6 +10060,11 @@ namespace AlibabaCloud.SDK.Alidns20150109
             return TeaModel.ToObject<DescribeCloudGtmSummaryResponse>(await CallApiAsync(params_, req, runtime));
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the overview information of a GTM instance.</para>
+        /// </summary>
+        /// 
         /// <param name="request">
         /// DescribeCloudGtmSummaryRequest
         /// </param>
@@ -10057,6 +10078,11 @@ namespace AlibabaCloud.SDK.Alidns20150109
             return DescribeCloudGtmSummaryWithOptions(request, runtime);
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the overview information of a GTM instance.</para>
+        /// </summary>
+        /// 
         /// <param name="request">
         /// DescribeCloudGtmSummaryRequest
         /// </param>
@@ -10592,7 +10618,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries authoritative proxy domain names based on the specified parameters.</para>
+        /// <para>Queries the list of authoritative proxy domain names of a user based on a parameter query.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10646,7 +10672,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries authoritative proxy domain names based on the specified parameters.</para>
+        /// <para>Queries the list of authoritative proxy domain names of a user based on a parameter query.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10700,7 +10726,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries authoritative proxy domain names based on the specified parameters.</para>
+        /// <para>Queries the list of authoritative proxy domain names of a user based on a parameter query.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10718,7 +10744,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries authoritative proxy domain names based on the specified parameters.</para>
+        /// <para>Queries the list of authoritative proxy domain names of a user based on a parameter query.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10736,7 +10762,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the access strategies for a Global Traffic Manager (GTM) instance.</para>
+        /// <para>Retrieves the access policies of an instance by instance ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10794,7 +10820,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the access strategies for a Global Traffic Manager (GTM) instance.</para>
+        /// <para>Retrieves the access policies of an instance by instance ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10852,7 +10878,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the access strategies for a Global Traffic Manager (GTM) instance.</para>
+        /// <para>Retrieves the access policies of an instance by instance ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10870,7 +10896,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the access strategies for a Global Traffic Manager (GTM) instance.</para>
+        /// <para>Retrieves the access policies of an instance by instance ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10888,7 +10914,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a specified access strategy.</para>
+        /// <para>Retrieves the details of an access policy by using the access policy ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10934,7 +10960,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a specified access strategy.</para>
+        /// <para>Retrieves the details of an access policy by using the access policy ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10980,7 +11006,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a specified access strategy.</para>
+        /// <para>Retrieves the details of an access policy by using the access policy ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10998,7 +11024,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a specified access strategy.</para>
+        /// <para>Retrieves the details of an access policy by using the access policy ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11536,7 +11562,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of an instance based on the specified instance ID.</para>
+        /// <para>Retrieves the details of an instance by instance ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11582,7 +11608,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of an instance based on the specified instance ID.</para>
+        /// <para>Retrieves the details of an instance by instance ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11628,7 +11654,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of an instance based on the specified instance ID.</para>
+        /// <para>Retrieves the details of an instance by instance ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11646,7 +11672,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of an instance based on the specified instance ID.</para>
+        /// <para>Retrieves the details of an instance by instance ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11664,7 +11690,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of an address pool by its ID.</para>
+        /// <para>Retrieves the details of an address pool by address pool ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11710,7 +11736,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of an address pool by its ID.</para>
+        /// <para>Retrieves the details of an address pool by address pool ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11756,7 +11782,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of an address pool by its ID.</para>
+        /// <para>Retrieves the details of an address pool by address pool ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11774,7 +11800,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of an address pool by its ID.</para>
+        /// <para>Retrieves the details of an address pool by address pool ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11792,7 +11818,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the address pools of a Global Traffic Manager (GTM) instance.</para>
+        /// <para>Retrieves a list of address pools by GTM instance ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11846,7 +11872,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the address pools of a Global Traffic Manager (GTM) instance.</para>
+        /// <para>Retrieves a list of address pools by GTM instance ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11900,7 +11926,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the address pools of a Global Traffic Manager (GTM) instance.</para>
+        /// <para>Retrieves a list of address pools by GTM instance ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11918,7 +11944,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the address pools of a Global Traffic Manager (GTM) instance.</para>
+        /// <para>Retrieves a list of address pools by GTM instance ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12344,7 +12370,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the operation logs for an instance.</para>
+        /// <para>Retrieves a list of operation logs by instance ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12410,7 +12436,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the operation logs for an instance.</para>
+        /// <para>Retrieves a list of operation logs by instance ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12476,7 +12502,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the operation logs for an instance.</para>
+        /// <para>Retrieves a list of operation logs by instance ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12494,7 +12520,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the operation logs for an instance.</para>
+        /// <para>Retrieves a list of operation logs by instance ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12512,7 +12538,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the available configurations for DNS health checks.</para>
+        /// <para>Retrieves the configurable settings for DNS health checks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12554,7 +12580,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the available configurations for DNS health checks.</para>
+        /// <para>Retrieves the configurable settings for DNS health checks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12596,7 +12622,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the available configurations for DNS health checks.</para>
+        /// <para>Retrieves the configurable settings for DNS health checks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12614,7 +12640,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the available configurations for DNS health checks.</para>
+        /// <para>Retrieves the configurable settings for DNS health checks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12632,7 +12658,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the health check configuration for an address pool.</para>
+        /// <para>Retrieves the health check configuration of an address pool.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12678,7 +12704,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the health check configuration for an address pool.</para>
+        /// <para>Retrieves the health check configuration of an address pool.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12724,7 +12750,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the health check configuration for an address pool.</para>
+        /// <para>Retrieves the health check configuration of an address pool.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12742,7 +12768,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the health check configuration for an address pool.</para>
+        /// <para>Retrieves the health check configuration of an address pool.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12760,7 +12786,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a paid Alibaba Cloud DNS instance by its instance ID.</para>
+        /// <para>Retrieves the details of a paid Alibaba Cloud DNS instance based on the instance ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12810,7 +12836,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a paid Alibaba Cloud DNS instance by its instance ID.</para>
+        /// <para>Retrieves the details of a paid Alibaba Cloud DNS instance based on the instance ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12860,7 +12886,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a paid Alibaba Cloud DNS instance by its instance ID.</para>
+        /// <para>Retrieves the details of a paid Alibaba Cloud DNS instance based on the instance ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12878,7 +12904,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a paid Alibaba Cloud DNS instance by its instance ID.</para>
+        /// <para>Retrieves the details of a paid Alibaba Cloud DNS instance based on the instance ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12896,13 +12922,13 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of paid DNS product instances that match the specified parameters.</para>
+        /// <para>Queries paid DNS product instances based on the specified parameters.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para><b>If the response does not contain a domain name, the Alibaba Cloud DNS instance is not associated with any domain names.</b></para>
+        /// <para><b>If no domain name is included in the response parameters, it indicates that no domain name is bound to the Alibaba Cloud DNS product.</b></para>
         /// </remarks>
         /// </description>
         /// 
@@ -12973,13 +12999,13 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of paid DNS product instances that match the specified parameters.</para>
+        /// <para>Queries paid DNS product instances based on the specified parameters.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para><b>If the response does not contain a domain name, the Alibaba Cloud DNS instance is not associated with any domain names.</b></para>
+        /// <para><b>If no domain name is included in the response parameters, it indicates that no domain name is bound to the Alibaba Cloud DNS product.</b></para>
         /// </remarks>
         /// </description>
         /// 
@@ -13050,13 +13076,13 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of paid DNS product instances that match the specified parameters.</para>
+        /// <para>Queries paid DNS product instances based on the specified parameters.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para><b>If the response does not contain a domain name, the Alibaba Cloud DNS instance is not associated with any domain names.</b></para>
+        /// <para><b>If no domain name is included in the response parameters, it indicates that no domain name is bound to the Alibaba Cloud DNS product.</b></para>
         /// </remarks>
         /// </description>
         /// 
@@ -13075,13 +13101,13 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of paid DNS product instances that match the specified parameters.</para>
+        /// <para>Queries paid DNS product instances based on the specified parameters.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para><b>If the response does not contain a domain name, the Alibaba Cloud DNS instance is not associated with any domain names.</b></para>
+        /// <para><b>If no domain name is included in the response parameters, it indicates that no domain name is bound to the Alibaba Cloud DNS product.</b></para>
         /// </remarks>
         /// </description>
         /// 
@@ -14260,12 +14286,12 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries information about a specified domain name.</para>
+        /// <para>Queries the information about a specified domain name based on the parameter query.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>In this example, the domain name is bound to an instance of Alibaba Cloud DNS Ultimate Edition. For more information about line enumeration, see the RecordLines response parameter.</para>
+        /// <para>In this example, the instance bound to the domain name is Enterprise Ultimate Edition. For line enumeration information, refer to the return value of RecordLines.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14315,12 +14341,12 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries information about a specified domain name.</para>
+        /// <para>Queries the information about a specified domain name based on the parameter query.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>In this example, the domain name is bound to an instance of Alibaba Cloud DNS Ultimate Edition. For more information about line enumeration, see the RecordLines response parameter.</para>
+        /// <para>In this example, the instance bound to the domain name is Enterprise Ultimate Edition. For line enumeration information, refer to the return value of RecordLines.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14370,12 +14396,12 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries information about a specified domain name.</para>
+        /// <para>Queries the information about a specified domain name based on the parameter query.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>In this example, the domain name is bound to an instance of Alibaba Cloud DNS Ultimate Edition. For more information about line enumeration, see the RecordLines response parameter.</para>
+        /// <para>In this example, the instance bound to the domain name is Enterprise Ultimate Edition. For line enumeration information, refer to the return value of RecordLines.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14393,12 +14419,12 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries information about a specified domain name.</para>
+        /// <para>Queries the information about a specified domain name based on the parameter query.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>In this example, the domain name is bound to an instance of Alibaba Cloud DNS Ultimate Edition. For more information about line enumeration, see the RecordLines response parameter.</para>
+        /// <para>In this example, the instance bound to the domain name is Enterprise Ultimate Edition. For line enumeration information, refer to the return value of RecordLines.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14416,7 +14442,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the operation logs for a domain name based on the specified parameters.</para>
+        /// <para>Queries the operation logs of a domain name based on the specified parameters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14486,7 +14512,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the operation logs for a domain name based on the specified parameters.</para>
+        /// <para>Queries the operation logs of a domain name based on the specified parameters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14556,7 +14582,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the operation logs for a domain name based on the specified parameters.</para>
+        /// <para>Queries the operation logs of a domain name based on the specified parameters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14574,7 +14600,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the operation logs for a domain name based on the specified parameters.</para>
+        /// <para>Queries the operation logs of a domain name based on the specified parameters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15156,7 +15182,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the request volumes for all paid domain names in your account.</para>
+        /// <para>Queries the request volumes of all paid domain names under the account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15230,7 +15256,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the request volumes for all paid domain names in your account.</para>
+        /// <para>Queries the request volumes of all paid domain names under the account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15304,7 +15330,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the request volumes for all paid domain names in your account.</para>
+        /// <para>Queries the request volumes of all paid domain names under the account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15322,7 +15348,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the request volumes for all paid domain names in your account.</para>
+        /// <para>Queries the request volumes of all paid domain names under the account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15340,12 +15366,12 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the number of real-time requests for a specified primary domain name.</para>
+        /// <para>Queries the real-time request volume data for a specified primary domain name.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Real-time data is collected hourly.</para>
+        /// <para>The statistical dimension for real-time data is hourly.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15403,12 +15429,12 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the number of real-time requests for a specified primary domain name.</para>
+        /// <para>Queries the real-time request volume data for a specified primary domain name.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Real-time data is collected hourly.</para>
+        /// <para>The statistical dimension for real-time data is hourly.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15466,12 +15492,12 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the number of real-time requests for a specified primary domain name.</para>
+        /// <para>Queries the real-time request volume data for a specified primary domain name.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Real-time data is collected hourly.</para>
+        /// <para>The statistical dimension for real-time data is hourly.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15489,12 +15515,12 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the number of real-time requests for a specified primary domain name.</para>
+        /// <para>Queries the real-time request volume data for a specified primary domain name.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Real-time data is collected hourly.</para>
+        /// <para>The statistical dimension for real-time data is hourly.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15688,16 +15714,16 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of domain names based on specified parameters.</para>
+        /// <para>Queries the domain name list of the user based on a parameter query.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <ol>
-        /// <item><description>You can specify a page number (PageNumber) and page size (PageSize) to retrieve a paginated list of domain names.</description></item>
-        /// <item><description>You can specify a keyword (KeyWord) to query for domain names that contain the specified keyword.</description></item>
-        /// <item><description>By default, domain names are sorted in descending order of their creation time.</description></item>
-        /// <item><description>You can specify a domain name group ID (GroupId) to query for domain names in a specific group. This lets you retrieve all domain names or only the domain names that are not assigned to a group.</description></item>
+        /// <item><description>You can specify the page number (PageNumber) and the number of entries per page (PageSize) to retrieve the domain name list.</description></item>
+        /// <item><description>You can specify a keyword (KeyWord) to query domain names that contain the keyword.</description></item>
+        /// <item><description>By default, the domain name list is sorted in descending order of the time when the domain names were added.</description></item>
+        /// <item><description>You can specify a domain name group ID (GroupId). All domain names represent all domains, and the default group represents domain names that are not assigned to any group.</description></item>
         /// </ol>
         /// </description>
         /// 
@@ -15768,16 +15794,16 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of domain names based on specified parameters.</para>
+        /// <para>Queries the domain name list of the user based on a parameter query.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <ol>
-        /// <item><description>You can specify a page number (PageNumber) and page size (PageSize) to retrieve a paginated list of domain names.</description></item>
-        /// <item><description>You can specify a keyword (KeyWord) to query for domain names that contain the specified keyword.</description></item>
-        /// <item><description>By default, domain names are sorted in descending order of their creation time.</description></item>
-        /// <item><description>You can specify a domain name group ID (GroupId) to query for domain names in a specific group. This lets you retrieve all domain names or only the domain names that are not assigned to a group.</description></item>
+        /// <item><description>You can specify the page number (PageNumber) and the number of entries per page (PageSize) to retrieve the domain name list.</description></item>
+        /// <item><description>You can specify a keyword (KeyWord) to query domain names that contain the keyword.</description></item>
+        /// <item><description>By default, the domain name list is sorted in descending order of the time when the domain names were added.</description></item>
+        /// <item><description>You can specify a domain name group ID (GroupId). All domain names represent all domains, and the default group represents domain names that are not assigned to any group.</description></item>
         /// </ol>
         /// </description>
         /// 
@@ -15848,16 +15874,16 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of domain names based on specified parameters.</para>
+        /// <para>Queries the domain name list of the user based on a parameter query.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <ol>
-        /// <item><description>You can specify a page number (PageNumber) and page size (PageSize) to retrieve a paginated list of domain names.</description></item>
-        /// <item><description>You can specify a keyword (KeyWord) to query for domain names that contain the specified keyword.</description></item>
-        /// <item><description>By default, domain names are sorted in descending order of their creation time.</description></item>
-        /// <item><description>You can specify a domain name group ID (GroupId) to query for domain names in a specific group. This lets you retrieve all domain names or only the domain names that are not assigned to a group.</description></item>
+        /// <item><description>You can specify the page number (PageNumber) and the number of entries per page (PageSize) to retrieve the domain name list.</description></item>
+        /// <item><description>You can specify a keyword (KeyWord) to query domain names that contain the keyword.</description></item>
+        /// <item><description>By default, the domain name list is sorted in descending order of the time when the domain names were added.</description></item>
+        /// <item><description>You can specify a domain name group ID (GroupId). All domain names represent all domains, and the default group represents domain names that are not assigned to any group.</description></item>
         /// </ol>
         /// </description>
         /// 
@@ -15876,16 +15902,16 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of domain names based on specified parameters.</para>
+        /// <para>Queries the domain name list of the user based on a parameter query.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <ol>
-        /// <item><description>You can specify a page number (PageNumber) and page size (PageSize) to retrieve a paginated list of domain names.</description></item>
-        /// <item><description>You can specify a keyword (KeyWord) to query for domain names that contain the specified keyword.</description></item>
-        /// <item><description>By default, domain names are sorted in descending order of their creation time.</description></item>
-        /// <item><description>You can specify a domain name group ID (GroupId) to query for domain names in a specific group. This lets you retrieve all domain names or only the domain names that are not assigned to a group.</description></item>
+        /// <item><description>You can specify the page number (PageNumber) and the number of entries per page (PageSize) to retrieve the domain name list.</description></item>
+        /// <item><description>You can specify a keyword (KeyWord) to query domain names that contain the keyword.</description></item>
+        /// <item><description>By default, the domain name list is sorted in descending order of the time when the domain names were added.</description></item>
+        /// <item><description>You can specify a domain name group ID (GroupId). All domain names represent all domains, and the default group represents domain names that are not assigned to any group.</description></item>
         /// </ol>
         /// </description>
         /// 
@@ -15904,7 +15930,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the access policies for an instance.</para>
+        /// <para>Queries the access policies of the current instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15958,7 +15984,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the access policies for an instance.</para>
+        /// <para>Queries the access policies of the current instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16012,7 +16038,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the access policies for an instance.</para>
+        /// <para>Queries the access policies of the current instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16030,7 +16056,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the access policies for an instance.</para>
+        /// <para>Queries the access policies of the current instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16048,7 +16074,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of an access policy based on the policy ID.</para>
+        /// <para>Retrieves the details of an access policy based on the policy ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16094,7 +16120,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of an access policy based on the policy ID.</para>
+        /// <para>Retrieves the details of an access policy based on the policy ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16140,7 +16166,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of an access policy based on the policy ID.</para>
+        /// <para>Retrieves the details of an access policy based on the policy ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16158,7 +16184,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of an access policy based on the policy ID.</para>
+        /// <para>Retrieves the details of an access policy based on the policy ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16304,7 +16330,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of available alert contact groups for a Global Traffic Manager (GTM) instance.</para>
+        /// <para>Retrieves the list of available alert groups for a GTM instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16346,7 +16372,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of available alert contact groups for a Global Traffic Manager (GTM) instance.</para>
+        /// <para>Retrieves the list of available alert groups for a GTM instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16388,7 +16414,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of available alert contact groups for a Global Traffic Manager (GTM) instance.</para>
+        /// <para>Retrieves the list of available alert groups for a GTM instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16406,7 +16432,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of available alert contact groups for a Global Traffic Manager (GTM) instance.</para>
+        /// <para>Retrieves the list of available alert groups for a GTM instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16424,7 +16450,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a Global Traffic Manager (GTM) instance.</para>
+        /// <para>Retrieves the details of a GTM instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16474,7 +16500,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a Global Traffic Manager (GTM) instance.</para>
+        /// <para>Retrieves the details of a GTM instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16524,7 +16550,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a Global Traffic Manager (GTM) instance.</para>
+        /// <para>Retrieves the details of a GTM instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16542,7 +16568,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a Global Traffic Manager (GTM) instance.</para>
+        /// <para>Retrieves the details of a GTM instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16560,7 +16586,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Describes the details of an address pool.</para>
+        /// <para>Retrieves the details of an address pool.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16606,7 +16632,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Describes the details of an address pool.</para>
+        /// <para>Retrieves the details of an address pool.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16652,7 +16678,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Describes the details of an address pool.</para>
+        /// <para>Retrieves the details of an address pool.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16670,7 +16696,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Describes the details of an address pool.</para>
+        /// <para>Retrieves the details of an address pool.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16688,7 +16714,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Describes the address pools of a Global Traffic Manager (GTM) instance.</para>
+        /// <para>Retrieves the address pools of a Global Traffic Manager (GTM) instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16742,7 +16768,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Describes the address pools of a Global Traffic Manager (GTM) instance.</para>
+        /// <para>Retrieves the address pools of a Global Traffic Manager (GTM) instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16796,7 +16822,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Describes the address pools of a Global Traffic Manager (GTM) instance.</para>
+        /// <para>Retrieves the address pools of a Global Traffic Manager (GTM) instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16814,7 +16840,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Describes the address pools of a Global Traffic Manager (GTM) instance.</para>
+        /// <para>Retrieves the address pools of a Global Traffic Manager (GTM) instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16832,7 +16858,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the current status of an instance.</para>
+        /// <para>Retrieves the current status of an instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16878,7 +16904,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the current status of an instance.</para>
+        /// <para>Retrieves the current status of an instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16924,7 +16950,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the current status of an instance.</para>
+        /// <para>Retrieves the current status of an instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16942,7 +16968,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the current status of an instance.</para>
+        /// <para>Retrieves the current status of an instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17088,7 +17114,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries Global Traffic Manager (GTM) instances.</para>
+        /// <para>Queries the list of Global Traffic Manager (GTM) instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17150,7 +17176,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries Global Traffic Manager (GTM) instances.</para>
+        /// <para>Queries the list of Global Traffic Manager (GTM) instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17212,7 +17238,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries Global Traffic Manager (GTM) instances.</para>
+        /// <para>Queries the list of Global Traffic Manager (GTM) instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17230,7 +17256,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries Global Traffic Manager (GTM) instances.</para>
+        /// <para>Queries the list of Global Traffic Manager (GTM) instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17248,7 +17274,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of logs.</para>
+        /// <para>Retrieves a list of logs.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17314,7 +17340,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of logs.</para>
+        /// <para>Retrieves a list of logs.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17380,7 +17406,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of logs.</para>
+        /// <para>Retrieves a list of logs.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17398,7 +17424,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of logs.</para>
+        /// <para>Retrieves a list of logs.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17536,7 +17562,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the health check configuration for an address pool.</para>
+        /// <para>Retrieves the health check configuration of an address pool.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17582,7 +17608,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the health check configuration for an address pool.</para>
+        /// <para>Retrieves the health check configuration of an address pool.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17628,7 +17654,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the health check configuration for an address pool.</para>
+        /// <para>Retrieves the health check configuration of an address pool.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17646,7 +17672,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the health check configuration for an address pool.</para>
+        /// <para>Retrieves the health check configuration of an address pool.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17664,7 +17690,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a disaster recovery plan.</para>
+        /// <para>Queries the details of a disaster recovery plan.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17710,7 +17736,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a disaster recovery plan.</para>
+        /// <para>Queries the details of a disaster recovery plan.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17756,7 +17782,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a disaster recovery plan.</para>
+        /// <para>Queries the details of a disaster recovery plan.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17774,7 +17800,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a disaster recovery plan.</para>
+        /// <para>Queries the details of a disaster recovery plan.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17792,7 +17818,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Describes the available configurations for a disaster recovery plan.</para>
+        /// <para>Retrieves the available configurations for a disaster recovery plan.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17834,7 +17860,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Describes the available configurations for a disaster recovery plan.</para>
+        /// <para>Retrieves the available configurations for a disaster recovery plan.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17876,7 +17902,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Describes the available configurations for a disaster recovery plan.</para>
+        /// <para>Retrieves the available configurations for a disaster recovery plan.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17894,7 +17920,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Describes the available configurations for a disaster recovery plan.</para>
+        /// <para>Retrieves the available configurations for a disaster recovery plan.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17912,7 +17938,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of disaster recovery plans.</para>
+        /// <para>Retrieves a list of disaster recovery plans.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17966,7 +17992,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of disaster recovery plans.</para>
+        /// <para>Retrieves a list of disaster recovery plans.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18020,7 +18046,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of disaster recovery plans.</para>
+        /// <para>Retrieves a list of disaster recovery plans.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18038,7 +18064,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of disaster recovery plans.</para>
+        /// <para>Retrieves a list of disaster recovery plans.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18056,7 +18082,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of domain names that are attached to an instance.</para>
+        /// <para>Retrieves the list of domain names bound to an instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18114,7 +18140,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of domain names that are attached to an instance.</para>
+        /// <para>Retrieves the list of domain names bound to an instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18172,7 +18198,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of domain names that are attached to an instance.</para>
+        /// <para>Retrieves the list of domain names bound to an instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18190,7 +18216,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of domain names that are attached to an instance.</para>
+        /// <para>Retrieves the list of domain names bound to an instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18208,12 +18234,12 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a global overview of statistics for public authoritative DNS.</para>
+        /// <para>Queries the global overview of public authoritative resolution statistics.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Real-time data is aggregated hourly.</para>
+        /// <para>Only customers who are added to the whitelist can call this API operation. If you need to use this API operation, contact your Alibaba Cloud account manager or apply for whitelist access by submitting a ticket.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -18267,12 +18293,12 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a global overview of statistics for public authoritative DNS.</para>
+        /// <para>Queries the global overview of public authoritative resolution statistics.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Real-time data is aggregated hourly.</para>
+        /// <para>Only customers who are added to the whitelist can call this API operation. If you need to use this API operation, contact your Alibaba Cloud account manager or apply for whitelist access by submitting a ticket.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -18326,12 +18352,12 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a global overview of statistics for public authoritative DNS.</para>
+        /// <para>Queries the global overview of public authoritative resolution statistics.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Real-time data is aggregated hourly.</para>
+        /// <para>Only customers who are added to the whitelist can call this API operation. If you need to use this API operation, contact your Alibaba Cloud account manager or apply for whitelist access by submitting a ticket.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -18349,12 +18375,12 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a global overview of statistics for public authoritative DNS.</para>
+        /// <para>Queries the global overview of public authoritative resolution statistics.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Real-time data is aggregated hourly.</para>
+        /// <para>Only customers who are added to the whitelist can call this API operation. If you need to use this API operation, contact your Alibaba Cloud account manager or apply for whitelist access by submitting a ticket.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -18372,12 +18398,15 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Historical statistics for public authoritative DNS resolution</para>
+        /// <para>Queries the trends of public network authoritative parse statistics.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Real-time data statistics are aggregated hourly.</para>
+        /// <list type="bullet">
+        /// <item><description>The statistical dimension for real-time data is hourly.</description></item>
+        /// <item><description>This API operation can only be invoked by customers added to the whitelist. To use this API operation, contact your Alibaba Cloud account manager or submit a ticket to apply for whitelist access permissions.</description></item>
+        /// </list>
         /// </description>
         /// 
         /// <param name="request">
@@ -18443,12 +18472,15 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Historical statistics for public authoritative DNS resolution</para>
+        /// <para>Queries the trends of public network authoritative parse statistics.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Real-time data statistics are aggregated hourly.</para>
+        /// <list type="bullet">
+        /// <item><description>The statistical dimension for real-time data is hourly.</description></item>
+        /// <item><description>This API operation can only be invoked by customers added to the whitelist. To use this API operation, contact your Alibaba Cloud account manager or submit a ticket to apply for whitelist access permissions.</description></item>
+        /// </list>
         /// </description>
         /// 
         /// <param name="request">
@@ -18514,12 +18546,15 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Historical statistics for public authoritative DNS resolution</para>
+        /// <para>Queries the trends of public network authoritative parse statistics.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Real-time data statistics are aggregated hourly.</para>
+        /// <list type="bullet">
+        /// <item><description>The statistical dimension for real-time data is hourly.</description></item>
+        /// <item><description>This API operation can only be invoked by customers added to the whitelist. To use this API operation, contact your Alibaba Cloud account manager or submit a ticket to apply for whitelist access permissions.</description></item>
+        /// </list>
         /// </description>
         /// 
         /// <param name="request">
@@ -18537,12 +18572,15 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Historical statistics for public authoritative DNS resolution</para>
+        /// <para>Queries the trends of public network authoritative parse statistics.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Real-time data statistics are aggregated hourly.</para>
+        /// <list type="bullet">
+        /// <item><description>The statistical dimension for real-time data is hourly.</description></item>
+        /// <item><description>This API operation can only be invoked by customers added to the whitelist. To use this API operation, contact your Alibaba Cloud account manager or submit a ticket to apply for whitelist access permissions.</description></item>
+        /// </list>
         /// </description>
         /// 
         /// <param name="request">
@@ -18560,12 +18598,15 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the summary list of public authoritative parse statistics.</para>
+        /// <para>Queries the summary list of statistics information for public authoritative resolution.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Real-time data is aggregated by hour.</para>
+        /// <list type="bullet">
+        /// <item><description>The statistical dimension for real-time data is by hour.</description></item>
+        /// <item><description>This API operation can only be invoked by customers who have been added to the whitelist. If you need to use this API operation, contact your Alibaba Cloud account manager or submit a ticket to apply for whitelist access permissions.</description></item>
+        /// </list>
         /// </description>
         /// 
         /// <param name="request">
@@ -18659,12 +18700,15 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the summary list of public authoritative parse statistics.</para>
+        /// <para>Queries the summary list of statistics information for public authoritative resolution.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Real-time data is aggregated by hour.</para>
+        /// <list type="bullet">
+        /// <item><description>The statistical dimension for real-time data is by hour.</description></item>
+        /// <item><description>This API operation can only be invoked by customers who have been added to the whitelist. If you need to use this API operation, contact your Alibaba Cloud account manager or submit a ticket to apply for whitelist access permissions.</description></item>
+        /// </list>
         /// </description>
         /// 
         /// <param name="request">
@@ -18758,12 +18802,15 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the summary list of public authoritative parse statistics.</para>
+        /// <para>Queries the summary list of statistics information for public authoritative resolution.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Real-time data is aggregated by hour.</para>
+        /// <list type="bullet">
+        /// <item><description>The statistical dimension for real-time data is by hour.</description></item>
+        /// <item><description>This API operation can only be invoked by customers who have been added to the whitelist. If you need to use this API operation, contact your Alibaba Cloud account manager or submit a ticket to apply for whitelist access permissions.</description></item>
+        /// </list>
         /// </description>
         /// 
         /// <param name="request">
@@ -18781,12 +18828,15 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the summary list of public authoritative parse statistics.</para>
+        /// <para>Queries the summary list of statistics information for public authoritative resolution.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Real-time data is aggregated by hour.</para>
+        /// <list type="bullet">
+        /// <item><description>The statistical dimension for real-time data is by hour.</description></item>
+        /// <item><description>This API operation can only be invoked by customers who have been added to the whitelist. If you need to use this API operation, contact your Alibaba Cloud account manager or submit a ticket to apply for whitelist access permissions.</description></item>
+        /// </list>
         /// </description>
         /// 
         /// <param name="request">
@@ -18804,8 +18854,13 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a zone-level overview of statistics for public authoritative DNS.</para>
+        /// <para>Retrieves the zone dimension overview of statistics information for public authoritative resolution.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Only customers who have been added to the whitelist can invoke this API operation. To use this API operation, contact your Alibaba Cloud account manager or submit a ticket to apply for whitelist access permissions.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// DescribeInterAuthStatisticsZoneOverviewRequest
@@ -18854,8 +18909,13 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a zone-level overview of statistics for public authoritative DNS.</para>
+        /// <para>Retrieves the zone dimension overview of statistics information for public authoritative resolution.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Only customers who have been added to the whitelist can invoke this API operation. To use this API operation, contact your Alibaba Cloud account manager or submit a ticket to apply for whitelist access permissions.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// DescribeInterAuthStatisticsZoneOverviewRequest
@@ -18904,8 +18964,13 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a zone-level overview of statistics for public authoritative DNS.</para>
+        /// <para>Retrieves the zone dimension overview of statistics information for public authoritative resolution.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Only customers who have been added to the whitelist can invoke this API operation. To use this API operation, contact your Alibaba Cloud account manager or submit a ticket to apply for whitelist access permissions.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// DescribeInterAuthStatisticsZoneOverviewRequest
@@ -18922,8 +18987,13 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a zone-level overview of statistics for public authoritative DNS.</para>
+        /// <para>Retrieves the zone dimension overview of statistics information for public authoritative resolution.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Only customers who have been added to the whitelist can invoke this API operation. To use this API operation, contact your Alibaba Cloud account manager or submit a ticket to apply for whitelist access permissions.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// DescribeInterAuthStatisticsZoneOverviewRequest
@@ -18940,7 +19010,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Query parsing logs</para>
+        /// <para>Queries DNS resolution logs.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19022,7 +19092,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Query parsing logs</para>
+        /// <para>Queries DNS resolution logs.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19104,7 +19174,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Query parsing logs</para>
+        /// <para>Queries DNS resolution logs.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19122,7 +19192,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Query parsing logs</para>
+        /// <para>Queries DNS resolution logs.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19140,7 +19210,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of cache refresh instances.</para>
+        /// <para>Queries a list of cache refresh plans.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19210,7 +19280,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of cache refresh instances.</para>
+        /// <para>Queries a list of cache refresh plans.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19280,7 +19350,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of cache refresh instances.</para>
+        /// <para>Queries a list of cache refresh plans.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19298,7 +19368,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of cache refresh instances.</para>
+        /// <para>Queries a list of cache refresh plans.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19316,7 +19386,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the remaining number of cache refresh operations available.</para>
+        /// <para>Retrieves the remaining cache refresh quota.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19358,7 +19428,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the remaining number of cache refresh operations available.</para>
+        /// <para>Retrieves the remaining cache refresh quota.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19400,7 +19470,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the remaining number of cache refresh operations available.</para>
+        /// <para>Retrieves the remaining cache refresh quota.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19418,7 +19488,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the remaining number of cache refresh operations available.</para>
+        /// <para>Retrieves the remaining cache refresh quota.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19436,7 +19506,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a cache flush task.</para>
+        /// <para>Retrieves the details of a cache refresh task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19482,7 +19552,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a cache flush task.</para>
+        /// <para>Retrieves the details of a cache refresh task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19528,7 +19598,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a cache flush task.</para>
+        /// <para>Retrieves the details of a cache refresh task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19546,7 +19616,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a cache flush task.</para>
+        /// <para>Retrieves the details of a cache refresh task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19564,7 +19634,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of cache refresh tasks.</para>
+        /// <para>Retrieves a list of cache refresh tasks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19634,7 +19704,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of cache refresh tasks.</para>
+        /// <para>Retrieves a list of cache refresh tasks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19704,7 +19774,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of cache refresh tasks.</para>
+        /// <para>Retrieves a list of cache refresh tasks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19722,7 +19792,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of cache refresh tasks.</para>
+        /// <para>Retrieves a list of cache refresh tasks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19740,7 +19810,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the overview of Public DNS user data.</para>
+        /// <para>Retrieves an overview of Public DNS user data.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19790,7 +19860,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the overview of Public DNS user data.</para>
+        /// <para>Retrieves an overview of Public DNS user data.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19840,7 +19910,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the overview of Public DNS user data.</para>
+        /// <para>Retrieves an overview of Public DNS user data.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19858,7 +19928,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the overview of Public DNS user data.</para>
+        /// <para>Retrieves an overview of Public DNS user data.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19876,7 +19946,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Query the details of a public DNS AppKey</para>
+        /// <para>Retrieves the details of a Public DNS AppKey.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19926,7 +19996,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Query the details of a public DNS AppKey</para>
+        /// <para>Retrieves the details of a Public DNS AppKey.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19976,7 +20046,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Query the details of a public DNS AppKey</para>
+        /// <para>Retrieves the details of a Public DNS AppKey.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19994,7 +20064,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Query the details of a public DNS AppKey</para>
+        /// <para>Retrieves the details of a Public DNS AppKey.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20012,7 +20082,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of AppKeys of Public DNS</para>
+        /// <para>Retrieves the list of Public DNS AppKeys.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20054,7 +20124,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of AppKeys of Public DNS</para>
+        /// <para>Retrieves the list of Public DNS AppKeys.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20096,7 +20166,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of AppKeys of Public DNS</para>
+        /// <para>Retrieves the list of Public DNS AppKeys.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20114,7 +20184,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of AppKeys of Public DNS</para>
+        /// <para>Retrieves the list of Public DNS AppKeys.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20132,7 +20202,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the operation log list of Public DNS.</para>
+        /// <para>Queries the list of operation logs for Public DNS.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20202,7 +20272,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the operation log list of Public DNS.</para>
+        /// <para>Queries the list of operation logs for Public DNS.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20272,7 +20342,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the operation log list of Public DNS.</para>
+        /// <para>Queries the list of operation logs for Public DNS.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20290,7 +20360,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the operation log list of Public DNS.</para>
+        /// <para>Queries the list of operation logs for Public DNS.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20468,7 +20538,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the request statistics for a specified subdomain.</para>
+        /// <para>Queries the request volume statistics for a specified subdomain.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20538,7 +20608,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the request statistics for a specified subdomain.</para>
+        /// <para>Queries the request volume statistics for a specified subdomain.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20608,7 +20678,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the request statistics for a specified subdomain.</para>
+        /// <para>Queries the request volume statistics for a specified subdomain.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20626,7 +20696,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the request statistics for a specified subdomain.</para>
+        /// <para>Queries the request volume statistics for a specified subdomain.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20644,7 +20714,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of Public DNS threat logs.</para>
+        /// <para>Retrieves the list of public DNS threat logs.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20718,7 +20788,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of Public DNS threat logs.</para>
+        /// <para>Retrieves the list of public DNS threat logs.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20792,7 +20862,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of Public DNS threat logs.</para>
+        /// <para>Retrieves the list of public DNS threat logs.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20810,7 +20880,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of Public DNS threat logs.</para>
+        /// <para>Retrieves the list of public DNS threat logs.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20828,7 +20898,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves Public DNS threat statistics.</para>
+        /// <para>Retrieves threat statistics for Public DNS.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20882,7 +20952,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves Public DNS threat statistics.</para>
+        /// <para>Retrieves threat statistics for Public DNS.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20936,7 +21006,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves Public DNS threat statistics.</para>
+        /// <para>Retrieves threat statistics for Public DNS.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20954,7 +21024,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves Public DNS threat statistics.</para>
+        /// <para>Retrieves threat statistics for Public DNS.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20972,7 +21042,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the public DNS threat statistics list.</para>
+        /// <para>Retrieves the list of Public DNS threat statistics.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21062,7 +21132,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the public DNS threat statistics list.</para>
+        /// <para>Retrieves the list of Public DNS threat statistics.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21152,7 +21222,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the public DNS threat statistics list.</para>
+        /// <para>Retrieves the list of Public DNS threat statistics.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21170,7 +21240,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the public DNS threat statistics list.</para>
+        /// <para>Retrieves the list of Public DNS threat statistics.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21188,8 +21258,18 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of Public DNS UDP IP address ranges.</para>
+        /// <para>Retrieves the list of IP address segments bound to an enterprise recursive gateway.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <ol>
+        /// <item><description>You can specify the page number (PageNumber) and the number of entries per page (PageSize) to retrieve the domain name list.</description></item>
+        /// <item><description>You can specify a keyword (KeyWord) to query domain names that contain the keyword.</description></item>
+        /// <item><description>By default, the domain name list is sorted by the time when domain names were added, from the most recent to the earliest.</description></item>
+        /// <item><description>You can specify the ID of a domain name group (GroupId). All domain names represent all domain names, and the default group represents domain names that are not assigned to any group.</description></item>
+        /// </ol>
+        /// </description>
         /// 
         /// <param name="request">
         /// DescribePdnsUdpIpSegmentsRequest
@@ -21238,8 +21318,18 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of Public DNS UDP IP address ranges.</para>
+        /// <para>Retrieves the list of IP address segments bound to an enterprise recursive gateway.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <ol>
+        /// <item><description>You can specify the page number (PageNumber) and the number of entries per page (PageSize) to retrieve the domain name list.</description></item>
+        /// <item><description>You can specify a keyword (KeyWord) to query domain names that contain the keyword.</description></item>
+        /// <item><description>By default, the domain name list is sorted by the time when domain names were added, from the most recent to the earliest.</description></item>
+        /// <item><description>You can specify the ID of a domain name group (GroupId). All domain names represent all domain names, and the default group represents domain names that are not assigned to any group.</description></item>
+        /// </ol>
+        /// </description>
         /// 
         /// <param name="request">
         /// DescribePdnsUdpIpSegmentsRequest
@@ -21288,8 +21378,18 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of Public DNS UDP IP address ranges.</para>
+        /// <para>Retrieves the list of IP address segments bound to an enterprise recursive gateway.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <ol>
+        /// <item><description>You can specify the page number (PageNumber) and the number of entries per page (PageSize) to retrieve the domain name list.</description></item>
+        /// <item><description>You can specify a keyword (KeyWord) to query domain names that contain the keyword.</description></item>
+        /// <item><description>By default, the domain name list is sorted by the time when domain names were added, from the most recent to the earliest.</description></item>
+        /// <item><description>You can specify the ID of a domain name group (GroupId). All domain names represent all domain names, and the default group represents domain names that are not assigned to any group.</description></item>
+        /// </ol>
+        /// </description>
         /// 
         /// <param name="request">
         /// DescribePdnsUdpIpSegmentsRequest
@@ -21306,8 +21406,18 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of Public DNS UDP IP address ranges.</para>
+        /// <para>Retrieves the list of IP address segments bound to an enterprise recursive gateway.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <ol>
+        /// <item><description>You can specify the page number (PageNumber) and the number of entries per page (PageSize) to retrieve the domain name list.</description></item>
+        /// <item><description>You can specify a keyword (KeyWord) to query domain names that contain the keyword.</description></item>
+        /// <item><description>By default, the domain name list is sorted by the time when domain names were added, from the most recent to the earliest.</description></item>
+        /// <item><description>You can specify the ID of a domain name group (GroupId). All domain names represent all domain names, and the default group represents domain names that are not assigned to any group.</description></item>
+        /// </ol>
+        /// </description>
         /// 
         /// <param name="request">
         /// DescribePdnsUdpIpSegmentsRequest
@@ -21324,7 +21434,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves user information for Public DNS.</para>
+        /// <para>Retrieves the user information of Public DNS.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21366,7 +21476,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves user information for Public DNS.</para>
+        /// <para>Retrieves the user information of Public DNS.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21408,7 +21518,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves user information for Public DNS.</para>
+        /// <para>Retrieves the user information of Public DNS.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21426,7 +21536,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves user information for Public DNS.</para>
+        /// <para>Retrieves the user information of Public DNS.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21444,7 +21554,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the operation logs for the DNS records of a domain name.</para>
+        /// <para>Retrieves the DNS record operation logs for a domain name based on the specified parameters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21514,7 +21624,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the operation logs for the DNS records of a domain name.</para>
+        /// <para>Retrieves the DNS record operation logs for a domain name based on the specified parameters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21584,7 +21694,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the operation logs for the DNS records of a domain name.</para>
+        /// <para>Retrieves the DNS record operation logs for a domain name based on the specified parameters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21602,7 +21712,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the operation logs for the DNS records of a domain name.</para>
+        /// <para>Retrieves the DNS record operation logs for a domain name based on the specified parameters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -22000,7 +22110,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries statistics on the request volume for all subdomains of a specified domain name.</para>
+        /// <para>Queries the request volume statistics for all subdomains under a specified domain name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -22078,7 +22188,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries statistics on the request volume for all subdomains of a specified domain name.</para>
+        /// <para>Queries the request volume statistics for all subdomains under a specified domain name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -22156,7 +22266,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries statistics on the request volume for all subdomains of a specified domain name.</para>
+        /// <para>Queries the request volume statistics for all subdomains under a specified domain name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -22174,7 +22284,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries statistics on the request volume for all subdomains of a specified domain name.</para>
+        /// <para>Queries the request volume statistics for all subdomains under a specified domain name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -22192,7 +22302,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Describes a built-in authoritative DNS record used for recursive resolution.</para>
+        /// <para>Queries the details of built-in authoritative resolution parse records in HTTPDNS.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -22234,7 +22344,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Describes a built-in authoritative DNS record used for recursive resolution.</para>
+        /// <para>Queries the details of built-in authoritative resolution parse records in HTTPDNS.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -22276,7 +22386,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Describes a built-in authoritative DNS record used for recursive resolution.</para>
+        /// <para>Queries the details of built-in authoritative resolution parse records in HTTPDNS.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -22294,7 +22404,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Describes a built-in authoritative DNS record used for recursive resolution.</para>
+        /// <para>Queries the details of built-in authoritative resolution parse records in HTTPDNS.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -22312,12 +22422,12 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of an authoritative zone for recursive resolution.</para>
+        /// <para>Queries the details of a built-in authoritative zone in HTTPDNS.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Real-time data is measured hourly.</para>
+        /// <para>Real-time data is aggregated on an hourly basis.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -22359,12 +22469,12 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of an authoritative zone for recursive resolution.</para>
+        /// <para>Queries the details of a built-in authoritative zone in HTTPDNS.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Real-time data is measured hourly.</para>
+        /// <para>Real-time data is aggregated on an hourly basis.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -22406,12 +22516,12 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of an authoritative zone for recursive resolution.</para>
+        /// <para>Queries the details of a built-in authoritative zone in HTTPDNS.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Real-time data is measured hourly.</para>
+        /// <para>Real-time data is aggregated on an hourly basis.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -22429,12 +22539,12 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of an authoritative zone for recursive resolution.</para>
+        /// <para>Queries the details of a built-in authoritative zone in HTTPDNS.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Real-time data is measured hourly.</para>
+        /// <para>Real-time data is aggregated on an hourly basis.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -22452,7 +22562,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves all DNS records for a specific subdomain based on the specified parameters.</para>
+        /// <para>Queries all DNS records for a specified subdomain based on the input parameters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -22522,7 +22632,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves all DNS records for a specific subdomain based on the specified parameters.</para>
+        /// <para>Queries all DNS records for a specified subdomain based on the input parameters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -22592,7 +22702,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves all DNS records for a specific subdomain based on the specified parameters.</para>
+        /// <para>Queries all DNS records for a specified subdomain based on the input parameters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -22610,7 +22720,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves all DNS records for a specific subdomain based on the specified parameters.</para>
+        /// <para>Queries all DNS records for a specified subdomain based on the input parameters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -22628,7 +22738,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries all lines supported by Cloud DNS.</para>
+        /// <para>Queries all resolution lines supported by Alibaba Cloud DNS.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -22678,7 +22788,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries all lines supported by Cloud DNS.</para>
+        /// <para>Queries all resolution lines supported by Alibaba Cloud DNS.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -22728,7 +22838,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries all lines supported by Cloud DNS.</para>
+        /// <para>Queries all resolution lines supported by Alibaba Cloud DNS.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -22746,7 +22856,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries all lines supported by Cloud DNS.</para>
+        /// <para>Queries all resolution lines supported by Alibaba Cloud DNS.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -22908,7 +23018,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the domain names transferred between accounts based on the specified input parameters.</para>
+        /// <para>Queries the list of cross-account DNS transfers based on the specified parameters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -22974,7 +23084,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the domain names transferred between accounts based on the specified input parameters.</para>
+        /// <para>Queries the list of cross-account DNS transfers based on the specified parameters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -23040,7 +23150,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the domain names transferred between accounts based on the specified input parameters.</para>
+        /// <para>Queries the list of cross-account DNS transfers based on the specified parameters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -23058,7 +23168,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the domain names transferred between accounts based on the specified input parameters.</para>
+        /// <para>Queries the list of cross-account DNS transfers based on the specified parameters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -23496,7 +23606,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of Agent registration information.</para>
+        /// <para>Queries a list of agent registration records.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -23574,7 +23684,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of Agent registration information.</para>
+        /// <para>Queries a list of agent registration records.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -23652,7 +23762,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of Agent registration information.</para>
+        /// <para>Queries a list of agent registration records.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -23670,7 +23780,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of Agent registration information.</para>
+        /// <para>Queries a list of agent registration records.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -24590,6 +24700,11 @@ namespace AlibabaCloud.SDK.Alidns20150109
             return await ListCloudGtmAlertLogsWithOptionsAsync(request, runtime);
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the list of alert groups available to the user.</para>
+        /// </summary>
+        /// 
         /// <param name="request">
         /// ListCloudGtmAvailableAlertGroupsRequest
         /// </param>
@@ -24627,6 +24742,11 @@ namespace AlibabaCloud.SDK.Alidns20150109
             return TeaModel.ToObject<ListCloudGtmAvailableAlertGroupsResponse>(CallApi(params_, req, runtime));
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the list of alert groups available to the user.</para>
+        /// </summary>
+        /// 
         /// <param name="request">
         /// ListCloudGtmAvailableAlertGroupsRequest
         /// </param>
@@ -24664,6 +24784,11 @@ namespace AlibabaCloud.SDK.Alidns20150109
             return TeaModel.ToObject<ListCloudGtmAvailableAlertGroupsResponse>(await CallApiAsync(params_, req, runtime));
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the list of alert groups available to the user.</para>
+        /// </summary>
+        /// 
         /// <param name="request">
         /// ListCloudGtmAvailableAlertGroupsRequest
         /// </param>
@@ -24677,6 +24802,11 @@ namespace AlibabaCloud.SDK.Alidns20150109
             return ListCloudGtmAvailableAlertGroupsWithOptions(request, runtime);
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the list of alert groups available to the user.</para>
+        /// </summary>
+        /// 
         /// <param name="request">
         /// ListCloudGtmAvailableAlertGroupsRequest
         /// </param>
@@ -24692,7 +24822,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of instance configurations that contain access domain names and address pool information.</para>
+        /// <para>Queries the list of instance configurations, including access domain names and address pool information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -24766,7 +24896,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of instance configurations that contain access domain names and address pool information.</para>
+        /// <para>Queries the list of instance configurations, including access domain names and address pool information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -24840,7 +24970,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of instance configurations that contain access domain names and address pool information.</para>
+        /// <para>Queries the list of instance configurations, including access domain names and address pool information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -24858,7 +24988,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of instance configurations that contain access domain names and address pool information.</para>
+        /// <para>Queries the list of instance configurations, including access domain names and address pool information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -24876,7 +25006,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of GTM 3.0 instances based on the specified parameters.</para>
+        /// <para>Retrieves a list of Global Traffic Manager (GTM) 3.0 instances based on the specified parameters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -24942,7 +25072,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of GTM 3.0 instances based on the specified parameters.</para>
+        /// <para>Retrieves a list of Global Traffic Manager (GTM) 3.0 instances based on the specified parameters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -25008,7 +25138,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of GTM 3.0 instances based on the specified parameters.</para>
+        /// <para>Retrieves a list of Global Traffic Manager (GTM) 3.0 instances based on the specified parameters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -25026,7 +25156,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of GTM 3.0 instances based on the specified parameters.</para>
+        /// <para>Retrieves a list of Global Traffic Manager (GTM) 3.0 instances based on the specified parameters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -25044,7 +25174,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the health check monitoring nodes based on the specified input parameters.</para>
+        /// <para>Queries the list of health check probe nodes based on the specified parameters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -25090,7 +25220,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the health check monitoring nodes based on the specified input parameters.</para>
+        /// <para>Queries the list of health check probe nodes based on the specified parameters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -25136,7 +25266,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the health check monitoring nodes based on the specified input parameters.</para>
+        /// <para>Queries the list of health check probe nodes based on the specified parameters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -25154,7 +25284,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the health check monitoring nodes based on the specified input parameters.</para>
+        /// <para>Queries the list of health check probe nodes based on the specified parameters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -25172,7 +25302,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries health check templates based on the specified parameters.</para>
+        /// <para>Queries a list of health probe templates based on the specified parameters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -25234,7 +25364,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries health check templates based on the specified parameters.</para>
+        /// <para>Queries a list of health probe templates based on the specified parameters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -25296,7 +25426,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries health check templates based on the specified parameters.</para>
+        /// <para>Queries a list of health probe templates based on the specified parameters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -25314,7 +25444,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries health check templates based on the specified parameters.</para>
+        /// <para>Queries a list of health probe templates based on the specified parameters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -25332,7 +25462,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the built-in authoritative records for recursive resolution.</para>
+        /// <para>Queries the built-in authoritative resolution parse records of HTTPDNS.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -25418,7 +25548,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the built-in authoritative records for recursive resolution.</para>
+        /// <para>Queries the built-in authoritative resolution parse records of HTTPDNS.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -25504,7 +25634,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the built-in authoritative records for recursive resolution.</para>
+        /// <para>Queries the built-in authoritative resolution parse records of HTTPDNS.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -25522,7 +25652,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the built-in authoritative records for recursive resolution.</para>
+        /// <para>Queries the built-in authoritative resolution parse records of HTTPDNS.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -25540,16 +25670,16 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the zones that are used for recursive resolution of built-in authoritative domain names.</para>
+        /// <para>Queries the built-in authoritative zones of HTTPDNS.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Specify at least ResourceId.N or Tag.N (Tag.N.Key and Tag.N.Value) in your request to identify the resources to retrieve.</description></item>
-        /// <item><description>Tag.N is a resource tag that consists of a key-value pair. If you specify only Tag.N.Key, all tag values associated with the tag key are returned. An error is returned if you specify only Tag.N.Value.</description></item>
-        /// <item><description>If you specify both Tag.N and ResourceId.N to filter resources, only the resources that are specified by ResourceId.N and match all the specified key-value pairs are returned.</description></item>
-        /// <item><description>If you specify multiple tag key-value pairs, the resources that match all of them are returned.</description></item>
+        /// <item><description>Specify at least one of the ResourceId.N or Tag.N (Tag.N.Key and Tag.N.Value) parameters in the request to determine the objects to retrieve.</description></item>
+        /// <item><description>Tag.N is a tag of a resource and consists of a key-value pair. If you specify only Tag.N.Key, all tag values associated with the tag key are returned. If you specify only Tag.N.Value, an error is reported.</description></item>
+        /// <item><description>If you specify both Tag.N and ResourceId.N to filter tags, the ResourceId.N parameter must meet all the specified tag key-value pairs.</description></item>
+        /// <item><description>If you specify multiple tag key-value pairs, the returned resources contain all the specified key-value pairs.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -25612,16 +25742,16 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the zones that are used for recursive resolution of built-in authoritative domain names.</para>
+        /// <para>Queries the built-in authoritative zones of HTTPDNS.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Specify at least ResourceId.N or Tag.N (Tag.N.Key and Tag.N.Value) in your request to identify the resources to retrieve.</description></item>
-        /// <item><description>Tag.N is a resource tag that consists of a key-value pair. If you specify only Tag.N.Key, all tag values associated with the tag key are returned. An error is returned if you specify only Tag.N.Value.</description></item>
-        /// <item><description>If you specify both Tag.N and ResourceId.N to filter resources, only the resources that are specified by ResourceId.N and match all the specified key-value pairs are returned.</description></item>
-        /// <item><description>If you specify multiple tag key-value pairs, the resources that match all of them are returned.</description></item>
+        /// <item><description>Specify at least one of the ResourceId.N or Tag.N (Tag.N.Key and Tag.N.Value) parameters in the request to determine the objects to retrieve.</description></item>
+        /// <item><description>Tag.N is a tag of a resource and consists of a key-value pair. If you specify only Tag.N.Key, all tag values associated with the tag key are returned. If you specify only Tag.N.Value, an error is reported.</description></item>
+        /// <item><description>If you specify both Tag.N and ResourceId.N to filter tags, the ResourceId.N parameter must meet all the specified tag key-value pairs.</description></item>
+        /// <item><description>If you specify multiple tag key-value pairs, the returned resources contain all the specified key-value pairs.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -25684,16 +25814,16 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the zones that are used for recursive resolution of built-in authoritative domain names.</para>
+        /// <para>Queries the built-in authoritative zones of HTTPDNS.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Specify at least ResourceId.N or Tag.N (Tag.N.Key and Tag.N.Value) in your request to identify the resources to retrieve.</description></item>
-        /// <item><description>Tag.N is a resource tag that consists of a key-value pair. If you specify only Tag.N.Key, all tag values associated with the tag key are returned. An error is returned if you specify only Tag.N.Value.</description></item>
-        /// <item><description>If you specify both Tag.N and ResourceId.N to filter resources, only the resources that are specified by ResourceId.N and match all the specified key-value pairs are returned.</description></item>
-        /// <item><description>If you specify multiple tag key-value pairs, the resources that match all of them are returned.</description></item>
+        /// <item><description>Specify at least one of the ResourceId.N or Tag.N (Tag.N.Key and Tag.N.Value) parameters in the request to determine the objects to retrieve.</description></item>
+        /// <item><description>Tag.N is a tag of a resource and consists of a key-value pair. If you specify only Tag.N.Key, all tag values associated with the tag key are returned. If you specify only Tag.N.Value, an error is reported.</description></item>
+        /// <item><description>If you specify both Tag.N and ResourceId.N to filter tags, the ResourceId.N parameter must meet all the specified tag key-value pairs.</description></item>
+        /// <item><description>If you specify multiple tag key-value pairs, the returned resources contain all the specified key-value pairs.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -25712,16 +25842,16 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the zones that are used for recursive resolution of built-in authoritative domain names.</para>
+        /// <para>Queries the built-in authoritative zones of HTTPDNS.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Specify at least ResourceId.N or Tag.N (Tag.N.Key and Tag.N.Value) in your request to identify the resources to retrieve.</description></item>
-        /// <item><description>Tag.N is a resource tag that consists of a key-value pair. If you specify only Tag.N.Key, all tag values associated with the tag key are returned. An error is returned if you specify only Tag.N.Value.</description></item>
-        /// <item><description>If you specify both Tag.N and ResourceId.N to filter resources, only the resources that are specified by ResourceId.N and match all the specified key-value pairs are returned.</description></item>
-        /// <item><description>If you specify multiple tag key-value pairs, the resources that match all of them are returned.</description></item>
+        /// <item><description>Specify at least one of the ResourceId.N or Tag.N (Tag.N.Key and Tag.N.Value) parameters in the request to determine the objects to retrieve.</description></item>
+        /// <item><description>Tag.N is a tag of a resource and consists of a key-value pair. If you specify only Tag.N.Key, all tag values associated with the tag key are returned. If you specify only Tag.N.Value, an error is reported.</description></item>
+        /// <item><description>If you specify both Tag.N and ResourceId.N to filter tags, the ResourceId.N parameter must meet all the specified tag key-value pairs.</description></item>
+        /// <item><description>If you specify multiple tag key-value pairs, the returned resources contain all the specified key-value pairs.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -26372,12 +26502,12 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds or deletes domain names and DNS records in batches.</para>
+        /// <para>Performs batch operations to add or delete domain names and DNS records.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Use this operation for batch DNS tasks that do not require immediate execution.</para>
+        /// <para>Scenarios: You have a large number of parse operation nodes to execute, but do not require high efficiency for node execution.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -26427,12 +26557,12 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds or deletes domain names and DNS records in batches.</para>
+        /// <para>Performs batch operations to add or delete domain names and DNS records.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Use this operation for batch DNS tasks that do not require immediate execution.</para>
+        /// <para>Scenarios: You have a large number of parse operation nodes to execute, but do not require high efficiency for node execution.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -26482,12 +26612,12 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds or deletes domain names and DNS records in batches.</para>
+        /// <para>Performs batch operations to add or delete domain names and DNS records.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Use this operation for batch DNS tasks that do not require immediate execution.</para>
+        /// <para>Scenarios: You have a large number of parse operation nodes to execute, but do not require high efficiency for node execution.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -26505,12 +26635,12 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds or deletes domain names and DNS records in batches.</para>
+        /// <para>Performs batch operations to add or delete domain names and DNS records.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Use this operation for batch DNS tasks that do not require immediate execution.</para>
+        /// <para>Scenarios: You have a large number of parse operation nodes to execute, but do not require high efficiency for node execution.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -26528,7 +26658,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Pause Public DNS Service</para>
+        /// <para>Pauses the public DNS service.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -26574,7 +26704,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Pause Public DNS Service</para>
+        /// <para>Pauses the public DNS service.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -26620,7 +26750,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Pause Public DNS Service</para>
+        /// <para>Pauses the public DNS service.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -26638,7 +26768,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Pause Public DNS Service</para>
+        /// <para>Pauses the public DNS service.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -26800,7 +26930,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Delete Public DNS AppKey</para>
+        /// <para>Deletes a Public DNS AppKey.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -26846,7 +26976,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Delete Public DNS AppKey</para>
+        /// <para>Deletes a Public DNS AppKey.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -26892,7 +27022,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Delete Public DNS AppKey</para>
+        /// <para>Deletes a Public DNS AppKey.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -26910,7 +27040,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Delete Public DNS AppKey</para>
+        /// <para>Deletes a Public DNS AppKey.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -26928,7 +27058,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Remove Public DNS UDP IP Segment</para>
+        /// <para>Deletes the UDP IP address CIDR block of public DNS.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -26974,7 +27104,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Remove Public DNS UDP IP Segment</para>
+        /// <para>Deletes the UDP IP address CIDR block of public DNS.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -27020,7 +27150,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Remove Public DNS UDP IP Segment</para>
+        /// <para>Deletes the UDP IP address CIDR block of public DNS.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -27038,7 +27168,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Remove Public DNS UDP IP Segment</para>
+        /// <para>Deletes the UDP IP address CIDR block of public DNS.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -27548,7 +27678,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Replaces the address pools associated with an instance.</para>
+        /// <para>Replaces the address pools associated with an instance based on the specified parameters.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -27612,7 +27742,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Replaces the address pools associated with an instance.</para>
+        /// <para>Replaces the address pools associated with an instance based on the specified parameters.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -27676,7 +27806,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Replaces the address pools associated with an instance.</para>
+        /// <para>Replaces the address pools associated with an instance based on the specified parameters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -27694,7 +27824,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Replaces the address pools associated with an instance.</para>
+        /// <para>Replaces the address pools associated with an instance based on the specified parameters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -27712,7 +27842,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Resume Public DNS Service</para>
+        /// <para>Restores the public DNS service.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -27758,7 +27888,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Resume Public DNS Service</para>
+        /// <para>Restores the public DNS service.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -27804,7 +27934,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Resume Public DNS Service</para>
+        /// <para>Restores the public DNS service.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -27822,7 +27952,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Resume Public DNS Service</para>
+        /// <para>Restores the public DNS service.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -27988,7 +28118,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Revokes the registration information of an Agent.</para>
+        /// <para>Revokes the registration information of an agent.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -28042,7 +28172,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Revokes the registration information of an Agent.</para>
+        /// <para>Revokes the registration information of an agent.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -28096,7 +28226,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Revokes the registration information of an Agent.</para>
+        /// <para>Revokes the registration information of an agent.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -28114,7 +28244,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Revokes the registration information of an Agent.</para>
+        /// <para>Revokes the registration information of an agent.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -28132,7 +28262,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Revokes a real-name registrant.</para>
+        /// <para>Revokes the real-name verification for a registrant.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -28178,7 +28308,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Revokes a real-name registrant.</para>
+        /// <para>Revokes the real-name verification for a registrant.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -28224,7 +28354,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Revokes a real-name registrant.</para>
+        /// <para>Revokes the real-name verification for a registrant.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -28242,7 +28372,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Revokes a real-name registrant.</para>
+        /// <para>Revokes the real-name verification for a registrant.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -28388,7 +28518,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Searches for agents in the Agent Marketplace.</para>
+        /// <para>Searches for agents in the Agent Square.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -28462,7 +28592,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Searches for agents in the Agent Marketplace.</para>
+        /// <para>Searches for agents in the Agent Square.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -28536,7 +28666,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Searches for agents in the Agent Marketplace.</para>
+        /// <para>Searches for agents in the Agent Square.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -28554,7 +28684,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Searches for agents in the Agent Marketplace.</para>
+        /// <para>Searches for agents in the Agent Square.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -28988,7 +29118,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves instance configurations that match the specified parameters.</para>
+        /// <para>Searches for instance configurations based on the specified parameters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -29070,7 +29200,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves instance configurations that match the specified parameters.</para>
+        /// <para>Searches for instance configurations based on the specified parameters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -29152,7 +29282,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves instance configurations that match the specified parameters.</para>
+        /// <para>Searches for instance configurations based on the specified parameters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -29170,7 +29300,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves instance configurations that match the specified parameters.</para>
+        /// <para>Searches for instance configurations based on the specified parameters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -29188,7 +29318,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>This operation searches for instances based on specified parameters.</para>
+        /// <para>Queries a list of instances based on the specified parameters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -29254,7 +29384,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>This operation searches for instances based on specified parameters.</para>
+        /// <para>Queries a list of instances based on the specified parameters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -29320,7 +29450,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>This operation searches for instances based on specified parameters.</para>
+        /// <para>Queries a list of instances based on the specified parameters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -29338,7 +29468,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>This operation searches for instances based on specified parameters.</para>
+        /// <para>Queries a list of instances based on the specified parameters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -29356,7 +29486,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Searches for health check templates.</para>
+        /// <para>Queries the list of health check templates.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -29418,7 +29548,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Searches for health check templates.</para>
+        /// <para>Queries the list of health check templates.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -29480,7 +29610,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Searches for health check templates.</para>
+        /// <para>Queries the list of health check templates.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -29498,7 +29628,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Searches for health check templates.</para>
+        /// <para>Queries the list of health check templates.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -29516,7 +29646,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Searches for built-in authoritative DNS records used for recursive resolution.</para>
+        /// <para>Searches for the built-in authoritative resolution parse records of HTTPDNS.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -29614,7 +29744,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Searches for built-in authoritative DNS records used for recursive resolution.</para>
+        /// <para>Searches for the built-in authoritative resolution parse records of HTTPDNS.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -29712,7 +29842,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Searches for built-in authoritative DNS records used for recursive resolution.</para>
+        /// <para>Searches for the built-in authoritative resolution parse records of HTTPDNS.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -29730,7 +29860,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Searches for built-in authoritative DNS records used for recursive resolution.</para>
+        /// <para>Searches for the built-in authoritative resolution parse records of HTTPDNS.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -29748,16 +29878,16 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Searches for zones of built-in authoritative domain names used for recursive resolution.</para>
+        /// <para>Searches for built-in authoritative domain zones in HTTPDNS.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>To retrieve resources, you must specify at least <c>ResourceId.N</c> or <c>Tag.N</c> (<c>Tag.N.Key</c> and <c>Tag.N.Value</c>) in the request.</description></item>
-        /// <item><description><c>Tag.N</c> is a resource tag that consists of a key-value pair. If you specify only <c>Tag.N.Key</c>, all tag values associated with that key are returned. If you specify only <c>Tag.N.Value</c>, an error is returned.</description></item>
-        /// <item><description>If you specify both <c>Tag.N</c> and <c>ResourceId.N</c>, the operation returns only the resources that are identified by <c>ResourceId.N</c> and match all the specified tag key-value pairs.</description></item>
-        /// <item><description>If you specify multiple tag key-value pairs, only resources that match all of them are returned.</description></item>
+        /// <item><description>Specify at least the ResourceId.N or Tag.N (Tag.N.Key and Tag.N.Value) parameter in the request to determine the objects to retrieve.</description></item>
+        /// <item><description>Tag.N is a resource tag and consists of a key-value pair. If you specify only Tag.N.Key, all tag values associated with the tag key are returned. If you specify only Tag.N.Value, an error is returned.</description></item>
+        /// <item><description>If you specify both Tag.N and ResourceId.N to filter tags, the ResourceId.N values must meet all the specified tag key-value pairs.</description></item>
+        /// <item><description>If you specify multiple tag key-value pairs, the returned resources contain all the specified key-value pairs.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -29838,16 +29968,16 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Searches for zones of built-in authoritative domain names used for recursive resolution.</para>
+        /// <para>Searches for built-in authoritative domain zones in HTTPDNS.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>To retrieve resources, you must specify at least <c>ResourceId.N</c> or <c>Tag.N</c> (<c>Tag.N.Key</c> and <c>Tag.N.Value</c>) in the request.</description></item>
-        /// <item><description><c>Tag.N</c> is a resource tag that consists of a key-value pair. If you specify only <c>Tag.N.Key</c>, all tag values associated with that key are returned. If you specify only <c>Tag.N.Value</c>, an error is returned.</description></item>
-        /// <item><description>If you specify both <c>Tag.N</c> and <c>ResourceId.N</c>, the operation returns only the resources that are identified by <c>ResourceId.N</c> and match all the specified tag key-value pairs.</description></item>
-        /// <item><description>If you specify multiple tag key-value pairs, only resources that match all of them are returned.</description></item>
+        /// <item><description>Specify at least the ResourceId.N or Tag.N (Tag.N.Key and Tag.N.Value) parameter in the request to determine the objects to retrieve.</description></item>
+        /// <item><description>Tag.N is a resource tag and consists of a key-value pair. If you specify only Tag.N.Key, all tag values associated with the tag key are returned. If you specify only Tag.N.Value, an error is returned.</description></item>
+        /// <item><description>If you specify both Tag.N and ResourceId.N to filter tags, the ResourceId.N values must meet all the specified tag key-value pairs.</description></item>
+        /// <item><description>If you specify multiple tag key-value pairs, the returned resources contain all the specified key-value pairs.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -29928,16 +30058,16 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Searches for zones of built-in authoritative domain names used for recursive resolution.</para>
+        /// <para>Searches for built-in authoritative domain zones in HTTPDNS.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>To retrieve resources, you must specify at least <c>ResourceId.N</c> or <c>Tag.N</c> (<c>Tag.N.Key</c> and <c>Tag.N.Value</c>) in the request.</description></item>
-        /// <item><description><c>Tag.N</c> is a resource tag that consists of a key-value pair. If you specify only <c>Tag.N.Key</c>, all tag values associated with that key are returned. If you specify only <c>Tag.N.Value</c>, an error is returned.</description></item>
-        /// <item><description>If you specify both <c>Tag.N</c> and <c>ResourceId.N</c>, the operation returns only the resources that are identified by <c>ResourceId.N</c> and match all the specified tag key-value pairs.</description></item>
-        /// <item><description>If you specify multiple tag key-value pairs, only resources that match all of them are returned.</description></item>
+        /// <item><description>Specify at least the ResourceId.N or Tag.N (Tag.N.Key and Tag.N.Value) parameter in the request to determine the objects to retrieve.</description></item>
+        /// <item><description>Tag.N is a resource tag and consists of a key-value pair. If you specify only Tag.N.Key, all tag values associated with the tag key are returned. If you specify only Tag.N.Value, an error is returned.</description></item>
+        /// <item><description>If you specify both Tag.N and ResourceId.N to filter tags, the ResourceId.N values must meet all the specified tag key-value pairs.</description></item>
+        /// <item><description>If you specify multiple tag key-value pairs, the returned resources contain all the specified key-value pairs.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -29956,16 +30086,16 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Searches for zones of built-in authoritative domain names used for recursive resolution.</para>
+        /// <para>Searches for built-in authoritative domain zones in HTTPDNS.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>To retrieve resources, you must specify at least <c>ResourceId.N</c> or <c>Tag.N</c> (<c>Tag.N.Key</c> and <c>Tag.N.Value</c>) in the request.</description></item>
-        /// <item><description><c>Tag.N</c> is a resource tag that consists of a key-value pair. If you specify only <c>Tag.N.Key</c>, all tag values associated with that key are returned. If you specify only <c>Tag.N.Value</c>, an error is returned.</description></item>
-        /// <item><description>If you specify both <c>Tag.N</c> and <c>ResourceId.N</c>, the operation returns only the resources that are identified by <c>ResourceId.N</c> and match all the specified tag key-value pairs.</description></item>
-        /// <item><description>If you specify multiple tag key-value pairs, only resources that match all of them are returned.</description></item>
+        /// <item><description>Specify at least the ResourceId.N or Tag.N (Tag.N.Key and Tag.N.Value) parameter in the request to determine the objects to retrieve.</description></item>
+        /// <item><description>Tag.N is a resource tag and consists of a key-value pair. If you specify only Tag.N.Key, all tag values associated with the tag key are returned. If you specify only Tag.N.Value, an error is returned.</description></item>
+        /// <item><description>If you specify both Tag.N and ResourceId.N to filter tags, the ResourceId.N values must meet all the specified tag key-value pairs.</description></item>
+        /// <item><description>If you specify multiple tag key-value pairs, the returned resources contain all the specified key-value pairs.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -29984,7 +30114,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables or disables the network traffic analysis feature for a Global Traffic Manager (GTM) instance. After this feature is enabled, you can view resolution logs and statistical reports for the domain name. You can also use the intelligent alerting feature based on abnormal metrics, such as resolution success rate and sudden changes in queries per second (QPS). This improves the observability and operations and maintenance (O&amp;M) efficiency of the GTM instance.</para>
+        /// <para>Enables or disables the network traffic analysis feature for a Global Traffic Manager (GTM) instance on demand. After the feature is enabled, you can view the parse logs and statistical reports of the domain name, and use the intelligent alerting feature based on abnormal metrics such as parse success rate and QPS spikes. This comprehensively improves the observability and O&amp;M efficiency of GTM parse.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -30038,7 +30168,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables or disables the network traffic analysis feature for a Global Traffic Manager (GTM) instance. After this feature is enabled, you can view resolution logs and statistical reports for the domain name. You can also use the intelligent alerting feature based on abnormal metrics, such as resolution success rate and sudden changes in queries per second (QPS). This improves the observability and operations and maintenance (O&amp;M) efficiency of the GTM instance.</para>
+        /// <para>Enables or disables the network traffic analysis feature for a Global Traffic Manager (GTM) instance on demand. After the feature is enabled, you can view the parse logs and statistical reports of the domain name, and use the intelligent alerting feature based on abnormal metrics such as parse success rate and QPS spikes. This comprehensively improves the observability and O&amp;M efficiency of GTM parse.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -30092,7 +30222,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables or disables the network traffic analysis feature for a Global Traffic Manager (GTM) instance. After this feature is enabled, you can view resolution logs and statistical reports for the domain name. You can also use the intelligent alerting feature based on abnormal metrics, such as resolution success rate and sudden changes in queries per second (QPS). This improves the observability and operations and maintenance (O&amp;M) efficiency of the GTM instance.</para>
+        /// <para>Enables or disables the network traffic analysis feature for a Global Traffic Manager (GTM) instance on demand. After the feature is enabled, you can view the parse logs and statistical reports of the domain name, and use the intelligent alerting feature based on abnormal metrics such as parse success rate and QPS spikes. This comprehensively improves the observability and O&amp;M efficiency of GTM parse.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -30110,7 +30240,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables or disables the network traffic analysis feature for a Global Traffic Manager (GTM) instance. After this feature is enabled, you can view resolution logs and statistical reports for the domain name. You can also use the intelligent alerting feature based on abnormal metrics, such as resolution success rate and sudden changes in queries per second (QPS). This improves the observability and operations and maintenance (O&amp;M) efficiency of the GTM instance.</para>
+        /// <para>Enables or disables the network traffic analysis feature for a Global Traffic Manager (GTM) instance on demand. After the feature is enabled, you can view the parse logs and statistical reports of the domain name, and use the intelligent alerting feature based on abnormal metrics such as parse success rate and QPS spikes. This comprehensively improves the observability and O&amp;M efficiency of GTM parse.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -31140,7 +31270,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits Agent registration information.</para>
+        /// <para>Submits the agent registration information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -31194,7 +31324,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits Agent registration information.</para>
+        /// <para>Submits the agent registration information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -31248,7 +31378,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits Agent registration information.</para>
+        /// <para>Submits the agent registration information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -31266,7 +31396,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits Agent registration information.</para>
+        /// <para>Submits the agent registration information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -32164,7 +32294,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modify AppKey State</para>
+        /// <para>Modifies the status of an AppKey.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -32214,7 +32344,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modify AppKey State</para>
+        /// <para>Modifies the status of an AppKey.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -32264,7 +32394,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modify AppKey State</para>
+        /// <para>Modifies the status of an AppKey.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -32282,7 +32412,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modify AppKey State</para>
+        /// <para>Modifies the status of an AppKey.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -32300,7 +32430,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the registration information of an Agent.</para>
+        /// <para>Updates the registration information of an agent.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -32384,7 +32514,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the registration information of an Agent.</para>
+        /// <para>Updates the registration information of an agent.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -32468,7 +32598,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the registration information of an Agent.</para>
+        /// <para>Updates the registration information of an agent.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -32486,7 +32616,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the registration information of an Agent.</para>
+        /// <para>Updates the registration information of an agent.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -32504,7 +32634,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates alert settings.</para>
+        /// <para>Updates the alert settings.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -32554,7 +32684,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates alert settings.</para>
+        /// <para>Updates the alert settings.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -32604,7 +32734,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates alert settings.</para>
+        /// <para>Updates the alert settings.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -32622,7 +32752,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates alert settings.</para>
+        /// <para>Updates the alert settings.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -32640,7 +32770,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies a real-name registrant.</para>
+        /// <para>Modifies the real-name registrant.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -32726,7 +32856,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies a real-name registrant.</para>
+        /// <para>Modifies the real-name registrant.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -32812,7 +32942,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies a real-name registrant.</para>
+        /// <para>Modifies the real-name registrant.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -32830,7 +32960,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies a real-name registrant.</para>
+        /// <para>Modifies the real-name registrant.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -33692,7 +33822,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the load balancing policy of an address pool.</para>
+        /// <para>Modifies the load balancing policy of an address pool.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -33750,7 +33880,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the load balancing policy of an address pool.</para>
+        /// <para>Modifies the load balancing policy of an address pool.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -33808,7 +33938,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the load balancing policy of an address pool.</para>
+        /// <para>Modifies the load balancing policy of an address pool.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -33826,7 +33956,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the load balancing policy of an address pool.</para>
+        /// <para>Modifies the load balancing policy of an address pool.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -34132,7 +34262,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>更新全局流量管理告警设置</para>
+        /// <para>Updates the global traffic management alert settings.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -34196,7 +34326,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>更新全局流量管理告警设置</para>
+        /// <para>Updates the global traffic management alert settings.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -34260,7 +34390,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>更新全局流量管理告警设置</para>
+        /// <para>Updates the global traffic management alert settings.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -34278,7 +34408,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>更新全局流量管理告警设置</para>
+        /// <para>Updates the global traffic management alert settings.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -34294,6 +34424,11 @@ namespace AlibabaCloud.SDK.Alidns20150109
             return await UpdateCloudGtmGlobalAlertWithOptionsAsync(request, runtime);
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates the alert configuration of an instance.</para>
+        /// </summary>
+        /// 
         /// <param name="tmpReq">
         /// UpdateCloudGtmInstanceConfigAlertRequest
         /// </param>
@@ -34365,6 +34500,11 @@ namespace AlibabaCloud.SDK.Alidns20150109
             return TeaModel.ToObject<UpdateCloudGtmInstanceConfigAlertResponse>(CallApi(params_, req, runtime));
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates the alert configuration of an instance.</para>
+        /// </summary>
+        /// 
         /// <param name="tmpReq">
         /// UpdateCloudGtmInstanceConfigAlertRequest
         /// </param>
@@ -34436,6 +34576,11 @@ namespace AlibabaCloud.SDK.Alidns20150109
             return TeaModel.ToObject<UpdateCloudGtmInstanceConfigAlertResponse>(await CallApiAsync(params_, req, runtime));
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates the alert configuration of an instance.</para>
+        /// </summary>
+        /// 
         /// <param name="request">
         /// UpdateCloudGtmInstanceConfigAlertRequest
         /// </param>
@@ -34449,6 +34594,11 @@ namespace AlibabaCloud.SDK.Alidns20150109
             return UpdateCloudGtmInstanceConfigAlertWithOptions(request, runtime);
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates the alert configuration of an instance.</para>
+        /// </summary>
+        /// 
         /// <param name="request">
         /// UpdateCloudGtmInstanceConfigAlertRequest
         /// </param>
@@ -34632,14 +34782,14 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the enablement status of an instance configuration based on the input parameters.</para>
+        /// <para>Updates the enable status of an instance based on the specified parameters.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>If a domain name is <b>enabled</b> and its health status is <b>Normal</b>, the service associated with the access domain name is <b>active</b>.</description></item>
-        /// <item><description>If a domain name is <b>disabled</b> or its health status is <b>abnormal</b>, the service associated with the access domain name is <b>unavailable</b>.</description></item>
+        /// <item><description>If the domain name is <b>enabled</b> and the health status is <b>Normal</b>, the service availability status of the accessed domain name is <b>Available</b>.</description></item>
+        /// <item><description>If the domain name is <b>disabled</b> or the health status is <b>Abnormal</b>, the service availability status of the accessed domain name is <b>Unavailable</b>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -34698,14 +34848,14 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the enablement status of an instance configuration based on the input parameters.</para>
+        /// <para>Updates the enable status of an instance based on the specified parameters.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>If a domain name is <b>enabled</b> and its health status is <b>Normal</b>, the service associated with the access domain name is <b>active</b>.</description></item>
-        /// <item><description>If a domain name is <b>disabled</b> or its health status is <b>abnormal</b>, the service associated with the access domain name is <b>unavailable</b>.</description></item>
+        /// <item><description>If the domain name is <b>enabled</b> and the health status is <b>Normal</b>, the service availability status of the accessed domain name is <b>Available</b>.</description></item>
+        /// <item><description>If the domain name is <b>disabled</b> or the health status is <b>Abnormal</b>, the service availability status of the accessed domain name is <b>Unavailable</b>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -34764,14 +34914,14 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the enablement status of an instance configuration based on the input parameters.</para>
+        /// <para>Updates the enable status of an instance based on the specified parameters.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>If a domain name is <b>enabled</b> and its health status is <b>Normal</b>, the service associated with the access domain name is <b>active</b>.</description></item>
-        /// <item><description>If a domain name is <b>disabled</b> or its health status is <b>abnormal</b>, the service associated with the access domain name is <b>unavailable</b>.</description></item>
+        /// <item><description>If the domain name is <b>enabled</b> and the health status is <b>Normal</b>, the service availability status of the accessed domain name is <b>Available</b>.</description></item>
+        /// <item><description>If the domain name is <b>disabled</b> or the health status is <b>Abnormal</b>, the service availability status of the accessed domain name is <b>Unavailable</b>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -34790,14 +34940,14 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the enablement status of an instance configuration based on the input parameters.</para>
+        /// <para>Updates the enable status of an instance based on the specified parameters.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>If a domain name is <b>enabled</b> and its health status is <b>Normal</b>, the service associated with the access domain name is <b>active</b>.</description></item>
-        /// <item><description>If a domain name is <b>disabled</b> or its health status is <b>abnormal</b>, the service associated with the access domain name is <b>unavailable</b>.</description></item>
+        /// <item><description>If the domain name is <b>enabled</b> and the health status is <b>Normal</b>, the service availability status of the accessed domain name is <b>Available</b>.</description></item>
+        /// <item><description>If the domain name is <b>disabled</b> or the health status is <b>Abnormal</b>, the service availability status of the accessed domain name is <b>Unavailable</b>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -35126,6 +35276,11 @@ namespace AlibabaCloud.SDK.Alidns20150109
             return await UpdateCloudGtmInstanceConfigRemarkWithOptionsAsync(request, runtime);
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates the name of an instance.</para>
+        /// </summary>
+        /// 
         /// <param name="request">
         /// UpdateCloudGtmInstanceNameRequest
         /// </param>
@@ -35175,6 +35330,11 @@ namespace AlibabaCloud.SDK.Alidns20150109
             return TeaModel.ToObject<UpdateCloudGtmInstanceNameResponse>(CallApi(params_, req, runtime));
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates the name of an instance.</para>
+        /// </summary>
+        /// 
         /// <param name="request">
         /// UpdateCloudGtmInstanceNameRequest
         /// </param>
@@ -35224,6 +35384,11 @@ namespace AlibabaCloud.SDK.Alidns20150109
             return TeaModel.ToObject<UpdateCloudGtmInstanceNameResponse>(await CallApiAsync(params_, req, runtime));
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates the name of an instance.</para>
+        /// </summary>
+        /// 
         /// <param name="request">
         /// UpdateCloudGtmInstanceNameRequest
         /// </param>
@@ -35237,6 +35402,11 @@ namespace AlibabaCloud.SDK.Alidns20150109
             return UpdateCloudGtmInstanceNameWithOptions(request, runtime);
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates the name of an instance.</para>
+        /// </summary>
+        /// 
         /// <param name="request">
         /// UpdateCloudGtmInstanceNameRequest
         /// </param>
@@ -35454,6 +35624,11 @@ namespace AlibabaCloud.SDK.Alidns20150109
             return await UpdateCloudGtmMonitorTemplateWithOptionsAsync(request, runtime);
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Modifies the remark of a health check template.</para>
+        /// </summary>
+        /// 
         /// <param name="request">
         /// UpdateCloudGtmMonitorTemplateRemarkRequest
         /// </param>
@@ -35503,6 +35678,11 @@ namespace AlibabaCloud.SDK.Alidns20150109
             return TeaModel.ToObject<UpdateCloudGtmMonitorTemplateRemarkResponse>(CallApi(params_, req, runtime));
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Modifies the remark of a health check template.</para>
+        /// </summary>
+        /// 
         /// <param name="request">
         /// UpdateCloudGtmMonitorTemplateRemarkRequest
         /// </param>
@@ -35552,6 +35732,11 @@ namespace AlibabaCloud.SDK.Alidns20150109
             return TeaModel.ToObject<UpdateCloudGtmMonitorTemplateRemarkResponse>(await CallApiAsync(params_, req, runtime));
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Modifies the remark of a health check template.</para>
+        /// </summary>
+        /// 
         /// <param name="request">
         /// UpdateCloudGtmMonitorTemplateRemarkRequest
         /// </param>
@@ -35565,6 +35750,11 @@ namespace AlibabaCloud.SDK.Alidns20150109
             return UpdateCloudGtmMonitorTemplateRemarkWithOptions(request, runtime);
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Modifies the remark of a health check template.</para>
+        /// </summary>
+        /// 
         /// <param name="request">
         /// UpdateCloudGtmMonitorTemplateRemarkRequest
         /// </param>
@@ -35748,7 +35938,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the weight of a DNS record based on the specified parameters.</para>
+        /// <para>Updates the weight of a DNS record based on the specified parameters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -35802,7 +35992,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the weight of a DNS record based on the specified parameters.</para>
+        /// <para>Updates the weight of a DNS record based on the specified parameters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -35856,7 +36046,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the weight of a DNS record based on the specified parameters.</para>
+        /// <para>Updates the weight of a DNS record based on the specified parameters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -35874,7 +36064,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the weight of a DNS record based on the specified parameters.</para>
+        /// <para>Updates the weight of a DNS record based on the specified parameters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -37608,7 +37798,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates an access policy.</para>
+        /// <para>Updates an access policy based on the specified parameters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -37670,7 +37860,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates an access policy.</para>
+        /// <para>Updates an access policy based on the specified parameters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -37732,7 +37922,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates an access policy.</para>
+        /// <para>Updates an access policy based on the specified parameters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -37750,7 +37940,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates an access policy.</para>
+        /// <para>Updates an access policy based on the specified parameters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -38916,7 +39106,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the remarks for a built-in authoritative record in HTTPDNS.</para>
+        /// <para>Modifies the remark of a built-in authoritative resolution record in HTTPDNS.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -38966,7 +39156,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the remarks for a built-in authoritative record in HTTPDNS.</para>
+        /// <para>Modifies the remark of a built-in authoritative resolution record in HTTPDNS.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -39016,7 +39206,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the remarks for a built-in authoritative record in HTTPDNS.</para>
+        /// <para>Modifies the remark of a built-in authoritative resolution record in HTTPDNS.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -39034,7 +39224,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the remarks for a built-in authoritative record in HTTPDNS.</para>
+        /// <para>Modifies the remark of a built-in authoritative resolution record in HTTPDNS.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -39496,13 +39686,13 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the recursive proxy mode for a zone.</para>
+        /// <para>Modifies the recursive proxy mode for the built-in authoritative zone in recursive resolution.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The end IP address of each IP segment must be greater than or equal to the start IP address.
-        /// The IP address ranges of all IP segments for the domain name cannot overlap across custom lines.</para>
+        /// <para>The IP addresses in each IP address range must meet the following requirement: EndIp &gt;= StartIp.
+        /// The IP address ranges in all custom lines under a domain name must not overlap.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -39552,13 +39742,13 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the recursive proxy mode for a zone.</para>
+        /// <para>Modifies the recursive proxy mode for the built-in authoritative zone in recursive resolution.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The end IP address of each IP segment must be greater than or equal to the start IP address.
-        /// The IP address ranges of all IP segments for the domain name cannot overlap across custom lines.</para>
+        /// <para>The IP addresses in each IP address range must meet the following requirement: EndIp &gt;= StartIp.
+        /// The IP address ranges in all custom lines under a domain name must not overlap.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -39608,13 +39798,13 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the recursive proxy mode for a zone.</para>
+        /// <para>Modifies the recursive proxy mode for the built-in authoritative zone in recursive resolution.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The end IP address of each IP segment must be greater than or equal to the start IP address.
-        /// The IP address ranges of all IP segments for the domain name cannot overlap across custom lines.</para>
+        /// <para>The IP addresses in each IP address range must meet the following requirement: EndIp &gt;= StartIp.
+        /// The IP address ranges in all custom lines under a domain name must not overlap.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -39632,13 +39822,13 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the recursive proxy mode for a zone.</para>
+        /// <para>Modifies the recursive proxy mode for the built-in authoritative zone in recursive resolution.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The end IP address of each IP segment must be greater than or equal to the start IP address.
-        /// The IP address ranges of all IP segments for the domain name cannot overlap across custom lines.</para>
+        /// <para>The IP addresses in each IP address range must meet the following requirement: EndIp &gt;= StartIp.
+        /// The IP address ranges in all custom lines under a domain name must not overlap.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -39992,12 +40182,12 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the server-side status of a domain name.</para>
+        /// <para>Updates the status information of a specific domain name.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation updates the server-side status of a domain name.</para>
+        /// <para>This operation updates the server status of a domain name.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -40051,12 +40241,12 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the server-side status of a domain name.</para>
+        /// <para>Updates the status information of a specific domain name.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation updates the server-side status of a domain name.</para>
+        /// <para>This operation updates the server status of a domain name.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -40110,12 +40300,12 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the server-side status of a domain name.</para>
+        /// <para>Updates the status information of a specific domain name.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation updates the server-side status of a domain name.</para>
+        /// <para>This operation updates the server status of a domain name.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -40133,12 +40323,12 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the server-side status of a domain name.</para>
+        /// <para>Updates the status information of a specific domain name.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation updates the server-side status of a domain name.</para>
+        /// <para>This operation updates the server status of a domain name.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -40316,7 +40506,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Validates a UDP IP address segment for Public DNS.</para>
+        /// <para>Validates the UDP IP address ranges of Public DNS.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -40366,7 +40556,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Validates a UDP IP address segment for Public DNS.</para>
+        /// <para>Validates the UDP IP address ranges of Public DNS.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -40416,7 +40606,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Validates a UDP IP address segment for Public DNS.</para>
+        /// <para>Validates the UDP IP address ranges of Public DNS.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -40434,7 +40624,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Validates a UDP IP address segment for Public DNS.</para>
+        /// <para>Validates the UDP IP address ranges of Public DNS.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -40588,7 +40778,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Triggers an ACME pre-check.</para>
+        /// <para>Triggers an ACME precheck.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -40634,7 +40824,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Triggers an ACME pre-check.</para>
+        /// <para>Triggers an ACME precheck.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -40680,7 +40870,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Triggers an ACME pre-check.</para>
+        /// <para>Triggers an ACME precheck.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -40698,7 +40888,7 @@ namespace AlibabaCloud.SDK.Alidns20150109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Triggers an ACME pre-check.</para>
+        /// <para>Triggers an ACME precheck.</para>
         /// </summary>
         /// 
         /// <param name="request">

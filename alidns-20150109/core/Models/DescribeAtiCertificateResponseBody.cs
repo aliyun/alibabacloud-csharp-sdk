@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
 {
     public class DescribeAtiCertificateResponseBody : TeaModel {
         /// <summary>
-        /// <para>The access denied details. This field is returned only when RAM authentication fails.</para>
+        /// <para>The details of the access denied error. This field is returned only when RAM authentication fails.</para>
         /// </summary>
         [NameInMap("AccessDeniedDetail")]
         [Validation(Required=false)]
         public DescribeAtiCertificateResponseBodyAccessDeniedDetail AccessDeniedDetail { get; set; }
         public class DescribeAtiCertificateResponseBodyAccessDeniedDetail : TeaModel {
             /// <summary>
-            /// <para>The unauthorized operation that was attempted.</para>
+            /// <para>The unauthorized action that was attempted.</para>
             /// 
             /// <b>Example:</b>
             /// <para>CreateUser</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
             public string AuthAction { get; set; }
 
             /// <summary>
-            /// <para>The display name of the authorization principal.</para>
+            /// <para>The display name of the authenticated principal.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2015555733387XXXX</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
             public string AuthPrincipalDisplayName { get; set; }
 
             /// <summary>
-            /// <para>The owner ID of the authorization principal.</para>
+            /// <para>The ID of the owner of the authenticated principal.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10469733312XXX</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
             public string AuthPrincipalType { get; set; }
 
             /// <summary>
-            /// <para>The encrypted complete diagnostic message.</para>
+            /// <para>The encoded complete diagnostic message.</para>
             /// 
             /// <b>Example:</b>
             /// <para>AQEAAAAAaNIARXXXXUQwNjE0LUQzN0XXXXVEQy1BQzExLTMzXXXXNTkxRjk1Ng==</para>
@@ -67,10 +67,10 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
             public string EncodedDiagnosticMessage { get; set; }
 
             /// <summary>
-            /// <para>The reason for the authentication failure. Valid values:</para>
+            /// <para>The cause of the authentication failure. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>ExplicitDeny: Explicit deny.</description></item>
-            /// <item><description>ImplicitDeny: Implicit deny.</description></item>
+            /// <item><description>ExplicitDeny: explicit deny</description></item>
+            /// <item><description>ImplicitDeny: implicit deny</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -93,7 +93,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         }
 
         /// <summary>
-        /// <para>The agent host address.</para>
+        /// <para>The host address of the agent.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="http://www.example.com">www.example.com</a></para>
@@ -103,7 +103,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string AgentHost { get; set; }
 
         /// <summary>
-        /// <para>The agent ID. After CNNIC real-name authentication, CNNIC assigns a unified agent ID. The agent ID serves as the unique identifier that binds the agent to the real-name authenticated registrant.</para>
+        /// <para>The agent ID. After real-name verification by CNNIC, the agent ID is uniformly allocated by CNNIC. The agent ID serves as the unique identifier that binds the agent to the real-name verified registrant.</para>
         /// 
         /// <b>Example:</b>
         /// <para>csp01860716@5e0964fd-951c-4e45-b518-d09d4d2db8ca</para>
@@ -128,7 +128,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         /// <b>Example:</b>
         /// <para>-----BEGIN CERTIFICATE-----
         /// MIIDrzCCApegAwIBAgIQCDvgVpBCRrGhdWrJWZHHSjANBgkqhkiG9w0BAQUFAD...
-        /// （中间是一长串经过 Base64 编码的数据）
+        /// (A long string of Base64-encoded data in the middle)
         /// ...
         /// -----END CERTIFICATE-----</para>
         /// </summary>
@@ -139,8 +139,8 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         /// <summary>
         /// <para>The certificate type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>Server: server certificate.</description></item>
-        /// <item><description>Identity: identity certificate.</description></item>
+        /// <item><description>Server: server certificate</description></item>
+        /// <item><description>Identity: identity certificate</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -161,7 +161,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public long? CreateTimestamp { get; set; }
 
         /// <summary>
-        /// <para>The issuer information of the certificate, identified in Distinguished Names (DN) format.</para>
+        /// <para>The issuer information of the certificate, which is identified by a distinguished name (DN).</para>
         /// 
         /// <b>Example:</b>
         /// <para>DigiCert Inc</para>
@@ -191,7 +191,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string NotBefore { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The unique request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>29D0F8F8-5499-4F6C-9FDC-1EE13BF55925</para>
@@ -201,7 +201,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The Subject Alternative Name (SAN), which specifies additional identities for the certificate subject.</para>
+        /// <para>The subject alternative name (SAN) of the certificate.</para>
         /// 
         /// <b>Example:</b>
         /// <para>&quot;dNSName: example.com, dNSName: <a href="http://www.example.com">www.example.com</a>&quot;,</para>
@@ -211,7 +211,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string San { get; set; }
 
         /// <summary>
-        /// <para>The serial number that indicates the priority of the returned address. A smaller value indicates a higher priority.</para>
+        /// <para>The sequence number, which indicates the priority of the returned address. A smaller value indicates a higher priority.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -221,7 +221,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string SerialNumber { get; set; }
 
         /// <summary>
-        /// <para>The certificate source.</para>
+        /// <para>The source of the certificate.</para>
         /// 
         /// <b>Example:</b>
         /// <para>BYOC</para>
@@ -245,7 +245,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>The certificate subject (owner), identified in DN format.</para>
+        /// <para>The subject (owner) of the certificate, which is identified by a DN.</para>
         /// 
         /// <b>Example:</b>
         /// <para>acs:eventbridge:cn-hangzhou:1825725063814405:eventstreaming/dsadsad123213-trigger1</para>
@@ -255,7 +255,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string Subject { get; set; }
 
         /// <summary>
-        /// <para>The DNS TLSA record value that stores the certificate public key fingerprint.</para>
+        /// <para>The DNS TLSA record value that stores the public key fingerprint of the certificate.</para>
         /// 
         /// <b>Example:</b>
         /// <para>3 1 1 2ea103e8c5ba3466ff7f94cc28336b40ce7432e55a2fc37e86b65e55737c45662</para>

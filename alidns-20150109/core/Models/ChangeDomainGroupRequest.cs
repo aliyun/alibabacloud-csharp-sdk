@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         /// </description></item>
         /// <item><description><para>If GroupId is defaultGroup, the domain name is moved to the default group.</para>
         /// </description></item>
-        /// <item><description><para>If GroupId is a different value, the system checks if the group exists. If the group exists, the domain name\&quot;s group is updated. If the group does not exist, the group is not updated.</para>
+        /// <item><description><para>If GroupId is a different value, the system checks if the group exists. If the group exists, the domain name&quot;s group is updated. If the group does not exist, the group is not updated.</para>
         /// </description></item>
         /// </list>
         /// 

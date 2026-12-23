@@ -55,7 +55,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string RequestSource { get; set; }
 
         /// <summary>
-        /// <para>The host record. This is the prefix of a domain name. Common prefixes are www, @, \* for wildcard DNS, and mail for mailboxes.</para>
+        /// <para>The host record. This is the prefix of a domain name. Common prefixes are www, @, * for wildcard DNS, and mail for mailboxes.</para>
         /// <para>For example, to resolve @.example.com, set the host record to &quot;@&quot;. Do not leave it empty.</para>
         /// 
         /// <b>Example:</b>

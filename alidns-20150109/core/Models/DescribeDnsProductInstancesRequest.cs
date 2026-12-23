@@ -12,10 +12,8 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         /// <summary>
         /// <para>The sorting order. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>DESC: Descending order. This is the default value.</para>
-        /// </description></item>
-        /// <item><description><para>ASC: Ascending order.</para>
-        /// </description></item>
+        /// <item><description>DESC: descending order. If this parameter is left empty, the instances are sorted in descending order by default. </description></item>
+        /// <item><description>ASC: ascending order.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -26,11 +24,11 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string Direction { get; set; }
 
         /// <summary>
-        /// <para>The type of the domain name. This parameter is not case-sensitive. Valid values:</para>
+        /// <para>The domain name type. This parameter is not case-sensitive. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>PUBLIC: authoritative domain name (default)</para>
+        /// <item><description><para>PUBLIC: authoritative hosted domain name. Default value.</para>
         /// </description></item>
-        /// <item><description><para>CACHE: authoritative proxy domain name</para>
+        /// <item><description><para>CACHE: authoritative proxy domain name.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -44,12 +42,10 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         /// <summary>
         /// <para>The language of the response. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>zh: Chinese</para>
-        /// </description></item>
-        /// <item><description><para>en: English</para>
-        /// </description></item>
+        /// <item><description>zh: Chinese.</description></item>
+        /// <item><description>en: English.</description></item>
         /// </list>
-        /// <para>Default value: en</para>
+        /// <para>Default value: en.</para>
         /// 
         /// <b>Example:</b>
         /// <para>en</para>
@@ -59,12 +55,10 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The field to sort the results by. Valid values:</para>
+        /// <para>The sorting parameter. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>createDate: Sorts the results by creation time. This is the default value.</para>
-        /// </description></item>
-        /// <item><description><para>expireDate: Sorts the results by expiration time.</para>
-        /// </description></item>
+        /// <item><description>createDate: sorts by creation time. If this parameter is left empty, the instances are sorted by creation time by default.</description></item>
+        /// <item><description>expireDate: sorts by expiration time.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -85,7 +79,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public long? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries to return on each page. Maximum value: <b>100</b>. Default value: <b>20</b>.</para>
+        /// <para>The paging Settings for the number of entries to return on each page in a paged query. Maximum value: <b>100</b>. Default value: <b>20</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -95,7 +89,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public long? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The client\&quot;s IP address.</para>
+        /// <para>The IP address of the client.</para>
         /// 
         /// <b>Example:</b>
         /// <para>192.0.2.0</para>
@@ -105,7 +99,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string UserClientIp { get; set; }
 
         /// <summary>
-        /// <para>The edition code of the Alibaba Cloud DNS instance.</para>
+        /// <para>The code of the Alibaba Cloud DNS product.</para>
         /// 
         /// <b>Example:</b>
         /// <para>version1</para>

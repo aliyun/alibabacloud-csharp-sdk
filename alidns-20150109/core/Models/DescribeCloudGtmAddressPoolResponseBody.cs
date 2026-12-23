@@ -14,7 +14,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         /// <list type="bullet">
         /// <item><description><para>round_robin: For a DNS request from any source, all addresses are returned. The addresses are rotated in each response.</para>
         /// </description></item>
-        /// <item><description><para>sequence: For a DNS request from any source, the address with the highest priority is returned. Priority is determined by the \<c>SerialNumber\\</c>, where a smaller value indicates a higher priority. If the highest-priority address is unavailable, the address with the next highest priority is returned.</para>
+        /// <item><description><para>sequence: For a DNS request from any source, the address with the highest priority is returned. Priority is determined by the `SerialNumber`, where a smaller value indicates a higher priority. If the highest-priority address is unavailable, the address with the next highest priority is returned.</para>
         /// </description></item>
         /// <item><description><para>weight: A weight can be set for each address. DNS requests are resolved based on the specified weight ratio.</para>
         /// </description></item>
@@ -302,9 +302,9 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The service recovery mode for a primary address that becomes available again when the load balancing policy is set to \<c>sequence\\</c>. Valid values:</para>
+        /// <para>The service recovery mode for a primary address that becomes available again when the load balancing policy is set to `sequence`. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>preemptive: The system preferentially uses the address with a smaller \<c>SerialNumber\\</c>.</para>
+        /// <item><description><para>preemptive: The system preferentially uses the address with a smaller `SerialNumber`.</para>
         /// </description></item>
         /// <item><description><para>non_preemptive: The system continues to use the current address.</para>
         /// </description></item>

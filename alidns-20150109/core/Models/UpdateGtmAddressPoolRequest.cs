@@ -30,12 +30,9 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
             /// <summary>
             /// <para>The mode. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>SMART</b>: Intelligent return</para>
-            /// </description></item>
-            /// <item><description><para><b>ONLINE</b>: Always online</para>
-            /// </description></item>
-            /// <item><description><para><b>OFFLINE</b>: Always offline</para>
-            /// </description></item>
+            /// <item><description><b>SMART</b>: intelligent return</description></item>
+            /// <item><description><b>ONLINE</b>: always online</description></item>
+            /// <item><description><b>OFFLINE</b>: always offline</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -46,7 +43,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
             public string Mode { get; set; }
 
             /// <summary>
-            /// <para>The address.</para>
+            /// <para>The address in the address pool.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1.1.XX.XX</para>
@@ -79,7 +76,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The minimum number of active addresses in the address pool.</para>
+        /// <para>The minimum number of available addresses.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>
@@ -92,7 +89,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         /// <para>The name of the address pool.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>名称</para>
+        /// <para>Name</para>
         /// </summary>
         [NameInMap("Name")]
         [Validation(Required=false)]
@@ -101,10 +98,8 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         /// <summary>
         /// <para>The type of the address pool. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>IP: IPv4 addresses</para>
-        /// </description></item>
-        /// <item><description><para>DOMAIN: Domain names</para>
-        /// </description></item>
+        /// <item><description>IP: IPv4 address</description></item>
+        /// <item><description>DOMAIN: domain name</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

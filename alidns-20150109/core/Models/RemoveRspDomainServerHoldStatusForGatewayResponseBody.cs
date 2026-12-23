@@ -112,7 +112,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
             public string DomainName { get; set; }
 
             /// <summary>
-            /// <para>The domain\&quot;s serverHold status.</para>
+            /// <para>The domain&quot;s serverHold status.</para>
             /// 
             /// <b>Example:</b>
             /// <para>enable</para>

@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
 {
     public class DescribeDnsCacheDomainsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The list of domain names returned.</para>
+        /// <para>The list of domain names retrieved in this request.</para>
         /// </summary>
         [NameInMap("Domains")]
         [Validation(Required=false)]
         public List<DescribeDnsCacheDomainsResponseBodyDomains> Domains { get; set; }
         public class DescribeDnsCacheDomainsResponseBodyDomains : TeaModel {
             /// <summary>
-            /// <para>The maximum Time to Live (TTL) for cached data retrieved from the origin server. The value ranges from 30 to 86400.</para>
+            /// <para>The maximum time-to-live (TTL) of back-to-origin cached data. Valid values: 30 to 86400.</para>
             /// 
             /// <b>Example:</b>
             /// <para>86400</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
             public int? CacheTtlMax { get; set; }
 
             /// <summary>
-            /// <para>The minimum TTL for cached data retrieved from the origin server. The value ranges from 30 to 86400.</para>
+            /// <para>The minimum time-to-live (TTL) of back-to-origin cached data. Valid values: 30 to 86400.</para>
             /// 
             /// <b>Example:</b>
             /// <para>30</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
             public int? CacheTtlMin { get; set; }
 
             /// <summary>
-            /// <para>The time when the domain name was added.</para>
+            /// <para>The time when the domain name was added. The time is displayed in UTC in the YYYY-MM-DDTHH:mmZ format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2022-10-17T06:13Z</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
             public string CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The timestamp that indicates when the domain name was added.</para>
+            /// <para>The time when the domain name was added (timestamp).</para>
             /// 
             /// <b>Example:</b>
             /// <para>1660546144000</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
             public long? CreateTimestamp { get; set; }
 
             /// <summary>
-            /// <para>The ID of the authoritative proxy domain.</para>
+            /// <para>The ID of the authoritative proxy domain name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>00efd71a-770e-*****************</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
             public string DomainId { get; set; }
 
             /// <summary>
-            /// <para>The name of the authoritative proxy domain.</para>
+            /// <para>The name of the authoritative proxy domain name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>example.com</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
             public string DomainName { get; set; }
 
             /// <summary>
-            /// <para>The expiration time of the instance.</para>
+            /// <para>The expiration time of the instance. The time is displayed in UTC in the YYYY-MM-DDTHH:mmZ format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2022-12-02T16:00Z</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
             public string ExpireTime { get; set; }
 
             /// <summary>
-            /// <para>The timestamp that indicates when the instance expires.</para>
+            /// <para>The expiration time of the instance (timestamp).</para>
             /// 
             /// <b>Example:</b>
             /// <para>1692374400000</para>
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
             public long? ExpireTimestamp { get; set; }
 
             /// <summary>
-            /// <para>The ID of the authoritative proxy domain instance.</para>
+            /// <para>The instance ID of the authoritative proxy domain name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>i-7***</para>
@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
             public string InstanceId { get; set; }
 
             /// <summary>
-            /// <para>The remarks.</para>
+            /// <para>The remark.</para>
             /// 
             /// <b>Example:</b>
             /// <para>remark</para>
@@ -134,7 +134,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
                 public string Host { get; set; }
 
                 /// <summary>
-                /// <para>The port of the origin DNS server.</para>
+                /// <para>The Server Port of the origin DNS server.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>53</para>
@@ -146,7 +146,11 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
             }
 
             /// <summary>
-            /// <para>Indicates whether the origin server supports Extension Mechanisms for DNS (EDNS). Valid values: NOT_SUPPORT and SUPPORT.</para>
+            /// <para>Specifies whether the origin server supports EDNS. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description>NOT_SUPPORT: Not supported.</description></item>
+            /// <item><description>SUPPORT: Supported.</description></item>
+            /// </list>
             /// 
             /// <b>Example:</b>
             /// <para>SUPPORT</para>
@@ -156,7 +160,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
             public string SourceEdns { get; set; }
 
             /// <summary>
-            /// <para>The origin protocol. Valid values: TCP and UDP. The default value is UDP.</para>
+            /// <para>The back-to-origin protocol. Valid values: TCP and UDP. Default value: UDP.</para>
             /// 
             /// <b>Example:</b>
             /// <para>UDP</para>
@@ -166,7 +170,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
             public string SourceProtocol { get; set; }
 
             /// <summary>
-            /// <para>The time when the domain name was last updated.</para>
+            /// <para>The last update time. The time is displayed in UTC in the YYYY-MM-DDTHH:mmZ format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2023-05-22T03:40Z</para>
@@ -176,7 +180,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
             public string UpdateTime { get; set; }
 
             /// <summary>
-            /// <para>The timestamp that indicates when the domain name was last updated.</para>
+            /// <para>The last update time (timestamp).</para>
             /// 
             /// <b>Example:</b>
             /// <para>1671690491000</para>
@@ -198,7 +202,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         }
 
         /// <summary>
-        /// <para>The page number. The value starts from <b>1</b>. The default value is <b>1</b>.</para>
+        /// <para>The page number. Pages start from <b>1</b>. Default value: <b>1</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -208,7 +212,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public long? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page. The maximum value is 100. The default value is 20.</para>
+        /// <para>The paging Settings for the number of entries per page during a paged query. Maximum value: 100. Default value: 20.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>

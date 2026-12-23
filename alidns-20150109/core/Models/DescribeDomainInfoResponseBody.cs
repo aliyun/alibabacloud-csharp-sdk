@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
 {
     public class DescribeDomainInfoResponseBody : TeaModel {
         /// <summary>
-        /// <para>Indicates whether the domain name was registered with Alibaba Cloud.</para>
+        /// <para>Indicates whether the domain name is an Alibaba Cloud domain name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         }
 
         /// <summary>
-        /// <para>The time when the domain name was created.</para>
+        /// <para>The creation time. The time is displayed in UTC. Format: YYYY-MM-DDTHH:mmZ.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2015-12-12T09:23Z</para>
@@ -60,11 +60,11 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string DomainId { get; set; }
 
         /// <summary>
-        /// <para>The status of the logging feature.</para>
+        /// <para>The status of the log switch.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>CLOSE：关闭状态
-        /// OPEN：开启状态</para>
+        /// <para>CLOSE: Disabled status
+        /// OPEN: Enabling status</para>
         /// </summary>
         [NameInMap("DomainLoggingSwitchStatus")]
         [Validation(Required=false)]
@@ -101,7 +101,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string GroupName { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether blackhole filtering is activated for the domain name.</para>
+        /// <para>Indicates whether the domain name is under blackhole filtering.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -111,7 +111,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public bool? InBlackHole { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the domain name is being scrubbed.</para>
+        /// <para>Indicates whether the domain name is under traffic scrubbing.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -119,6 +119,16 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         [NameInMap("InClean")]
         [Validation(Required=false)]
         public bool? InClean { get; set; }
+
+        /// <summary>
+        /// <para>The time when the subscription instance expires. The time is displayed in UTC in the YYYY-MM-DDTHH:mmZ format.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>2015-12-12T09:23Z</para>
+        /// </summary>
+        [NameInMap("InstanceEndTime")]
+        [Validation(Required=false)]
+        public string InstanceEndTime { get; set; }
 
         /// <summary>
         /// <para>The ID of the Alibaba Cloud DNS instance.</para>
@@ -131,7 +141,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The type of the DNS request source line.</para>
+        /// <para>The type of the source line for DNS resolution requests.</para>
         /// 
         /// <b>Example:</b>
         /// <para>region_province</para>
@@ -151,7 +161,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public long? MinTtl { get; set; }
 
         /// <summary>
-        /// <para>The Punycode for the Chinese domain name.</para>
+        /// <para>The Punycode of the domain name. This parameter is returned only for Chinese domain names.</para>
         /// 
         /// <b>Example:</b>
         /// <para>example.com</para>
@@ -161,7 +171,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string PunyCode { get; set; }
 
         /// <summary>
-        /// <para>The list of DNS request source lines in a tree structure.</para>
+        /// <para>The tree-structured list of source lines for DNS resolution requests.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;default&quot;:{},&quot;unicom&quot;:{},&quot;telecom&quot;:{},&quot;mobile&quot;:{},&quot;edu&quot;:{},&quot;oversea&quot;:{},&quot;baidu&quot;:{},&quot;biying&quot;:{},&quot;google&quot;:{}}</para>
@@ -209,7 +219,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public bool? RegionLines { get; set; }
 
         /// <summary>
-        /// <para>The remarks.</para>
+        /// <para>The remark.</para>
         /// 
         /// <b>Example:</b>
         /// <para>remark</para>
@@ -239,7 +249,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string ResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether secondary DNS is supported.</para>
+        /// <para>Indicates whether secondary DNS is allowed.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -249,12 +259,10 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public bool? SlaveDns { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the queried domain is a hosted subdomain. Valid values:</para>
+        /// <para>Indicates whether the queried domain name is a hosted subdomain. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>true</para>
-        /// </description></item>
-        /// <item><description><para>false</para>
-        /// </description></item>
+        /// <item><description>true</description></item>
+        /// <item><description>false</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -267,12 +275,9 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         /// <summary>
         /// <para>The edition ID of Alibaba Cloud DNS. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>version_enterprise_advanced: Ultimate Edition</para>
-        /// </description></item>
-        /// <item><description><para>version_personal: Personal Edition</para>
-        /// </description></item>
-        /// <item><description><para>mianfei: Free Edition</para>
-        /// </description></item>
+        /// <item><description>version_enterprise_advanced: Enterprise Ultimate Edition.</description></item>
+        /// <item><description>version_personal: Personal Edition.</description></item>
+        /// <item><description>mianfei: Free Edition.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -283,10 +288,10 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string VersionCode { get; set; }
 
         /// <summary>
-        /// <para>The name of the Alibaba Cloud DNS edition.</para>
+        /// <para>The edition name of Alibaba Cloud DNS.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>企业旗舰版</para>
+        /// <para>Enterprise Ultimate Edition</para>
         /// </summary>
         [NameInMap("VersionName")]
         [Validation(Required=false)]

@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public int? AddrCount { get; set; }
 
         /// <summary>
-        /// <para>The ID of the address pool.</para>
+        /// <para>The address pool ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test*****</para>
@@ -82,7 +82,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         }
 
         /// <summary>
-        /// <para>The time when the address pool was created.</para>
+        /// <para>The creation time in UTC. The format is YYYY-MM-DDTHH:mmZ.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2017-12-28T13:08Z</para>
@@ -92,7 +92,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string CreateTime { get; set; }
 
         /// <summary>
-        /// <para>The time when the address pool was created. This value is a UNIX timestamp.</para>
+        /// <para>The creation timestamp.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1527690629357</para>
@@ -102,12 +102,10 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public long? CreateTimestamp { get; set; }
 
         /// <summary>
-        /// <para>The load balancing policy.</para>
+        /// <para>The load balancing policy. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>ALL_RR: Returns all addresses.</para>
-        /// </description></item>
-        /// <item><description><para>RATIO: Returns addresses by weight.</para>
-        /// </description></item>
+        /// <item><description>ALL_RR: Returns all addresses.</description></item>
+        /// <item><description>RATIO: Returns addresses based on weights.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -118,7 +116,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string LbaStrategy { get; set; }
 
         /// <summary>
-        /// <para>The ID of the health check configuration.</para>
+        /// <para>The monitoring configuration ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test1</para>
@@ -128,14 +126,11 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string MonitorConfigId { get; set; }
 
         /// <summary>
-        /// <para>The health check status of the address pool.</para>
+        /// <para>The monitoring status. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>OPEN: Enabled</para>
-        /// </description></item>
-        /// <item><description><para>CLOSE: Disabled</para>
-        /// </description></item>
-        /// <item><description><para>UNCONFIGURED: Not configured</para>
-        /// </description></item>
+        /// <item><description>OPEN: Enabled.</description></item>
+        /// <item><description>CLOSE: Disabled.</description></item>
+        /// <item><description>UNCONFIGURED: Unconfigured.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -166,14 +161,11 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The type of the address pool.</para>
+        /// <para>The type of the address pool. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>IPV4: IPv4 address</para>
-        /// </description></item>
-        /// <item><description><para>IPV6: IPv6 address</para>
-        /// </description></item>
-        /// <item><description><para>DOMAIN: Domain name</para>
-        /// </description></item>
+        /// <item><description>IPV4: IPv4 address.</description></item>
+        /// <item><description>IPV6: IPv6 address.</description></item>
+        /// <item><description>DOMAIN: Domain name.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -184,7 +176,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string Type { get; set; }
 
         /// <summary>
-        /// <para>The time when the address pool was last updated.</para>
+        /// <para>The update time in UTC. The format is YYYY-MM-DDTHH:mmZ.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2017-12-28T13:08Z</para>
@@ -194,7 +186,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string UpdateTime { get; set; }
 
         /// <summary>
-        /// <para>The time when the address pool was last updated. This value is a UNIX timestamp.</para>
+        /// <para>The update timestamp.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1527690629357</para>

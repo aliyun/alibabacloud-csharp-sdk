@@ -12,10 +12,8 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         /// <summary>
         /// <para>The language of the response. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>zh-CN</b>: Chinese.</para>
-        /// </description></item>
-        /// <item><description><para><b>en-US</b>: English.</para>
-        /// </description></item>
+        /// <item><description><b>zh-CN</b>: Chinese.</description></item>
+        /// <item><description><b>en-US</b>: English.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -26,6 +24,8 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string AcceptLanguage { get; set; }
 
         /// <summary>
+        /// <para>The billing method of the instance.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>prepay / postpay</para>
         /// </summary>
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string ChargeType { get; set; }
 
         /// <summary>
-        /// <para>The client token that is used to ensure the idempotence of the request. Make sure that the token is unique for each request. The token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see How to ensure idempotence.</para>
+        /// <para>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see How to ensure idempotence.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1ae05db4-10e7-11ef-b126-00163e24****</para>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>The ID of the Global Traffic Manager (GTM) 3.0 instance.</para>
+        /// <para>The instance ID of the Global Traffic Manager (GTM) 3.0.</para>
         /// 
         /// <b>Example:</b>
         /// <para>gtm-cn-wwo3a3h****</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The name of the scheduling instance. Fuzzy search is supported.</para>
+        /// <para>The name of the GTM instance. Fuzzy search is supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string InstanceName { get; set; }
 
         /// <summary>
-        /// <para>The number of the page to return. The value starts from 1. The default value is 1.</para>
+        /// <para>The number of the current page. Pages start from 1. Default value: 1.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -75,7 +75,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries to return on each page. The maximum value is <b>100</b>. The default value is <b>20</b>.</para>
+        /// <para>The paging Settings for the number of entries per page in a paged query. Maximum value: <b>100</b>. Default value: <b>20</b>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

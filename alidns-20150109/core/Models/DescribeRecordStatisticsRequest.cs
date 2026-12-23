@@ -66,7 +66,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The host record. For example, to resolve www\.example.com, set this parameter to www.</para>
+        /// <para>The host record. For example, to resolve www.example.com, set this parameter to www.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

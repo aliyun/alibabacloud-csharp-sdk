@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
 {
     public class ListAtiRegistrantsRequest : TeaModel {
         /// <summary>
-        /// <para>Ensures the idempotency of the request. Generate a parameter value from your client to ensure uniqueness across different requests. ClientToken supports only ASCII characters and cannot exceed 64 characters in length.</para>
+        /// <para>Ensures the idempotence of the request. Generate a unique value from your client to ensure that the value is unique across different requests. ClientToken supports only ASCII characters and can be up to 64 characters in length.</para>
         /// <list type="bullet">
-        /// <item><description>If you do not specify this parameter, the system automatically uses the RequestId of the API request as the ClientToken. The RequestId may differ for each API request.</description></item>
+        /// <item><description>If you do not specify this parameter, the system automatically uses the RequestId of the API request as the ClientToken. The RequestId of each API request may be different.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -23,7 +23,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of records to return in this request.</para>
+        /// <para>The maximum number of entries to return for the current request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>500</para>
@@ -36,7 +36,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         /// <para>The name of the real-name verified registrant.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>John Doe</para>
+        /// <para>Zhang xx</para>
         /// </summary>
         [NameInMap("Name")]
         [Validation(Required=false)]
@@ -53,7 +53,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The current page number. Minimum value: <b>1</b>. Default value: <b>1</b>.</para>
+        /// <para>The page number. Pages start from page <b>1</b>. Default value: <b>1</b>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of rows per page in a paged query. Maximum value: 100. Default value: 20.</para>
+        /// <para>The paging Settings for the number of entries to return on each page during a paged query. Maximum value: 100. Default value: 20.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -75,10 +75,10 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The real-name verification status. Valid values:</para>
+        /// <para>The real-name verification review status. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>Approved</description></item>
-        /// <item><description>Pending</description></item>
+        /// <item><description>Under review</description></item>
         /// <item><description>Rejected</description></item>
         /// </list>
         /// 

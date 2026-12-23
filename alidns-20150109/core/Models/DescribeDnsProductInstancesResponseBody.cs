@@ -154,11 +154,11 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         }
 
         /// <summary>
-        /// <para>The type of the domain name. Valid values:</para>
+        /// <para>The domain name type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>PUBLIC: authoritative domain name (default)</para>
+        /// <item><description><para>PUBLIC: authoritative hosted domain name. Default value.</para>
         /// </description></item>
-        /// <item><description><para>CACHE: authoritative proxy domain name</para>
+        /// <item><description><para>CACHE: authoritative proxy domain name.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -170,7 +170,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string DomainType { get; set; }
 
         /// <summary>
-        /// <para>The page number.</para>
+        /// <para>The page number. Pages start from <b>1</b>. Default value: <b>1</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -180,7 +180,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public long? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries on the current page.</para>
+        /// <para>The number of domain names returned by this query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>
@@ -190,7 +190,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public long? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The unique ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>536E9CAD-DB30-4647-AC87-AA5CC38xxxxx</para>
@@ -200,7 +200,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of instances that match the query.</para>
+        /// <para>The number of paid DNS product instances returned by the query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>

@@ -12,10 +12,8 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         /// <summary>
         /// <para>The language of the response. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>zh-CN: Chinese</para>
-        /// </description></item>
-        /// <item><description><para>en-US: English</para>
-        /// </description></item>
+        /// <item><description>zh-CN: Chinese.</description></item>
+        /// <item><description>en-US: English.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -26,18 +24,18 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string AcceptLanguage { get; set; }
 
         /// <summary>
-        /// <para>A list of alert configurations.</para>
+        /// <para>The list of alert configurations.</para>
         /// </summary>
         [NameInMap("AlertConfig")]
         [Validation(Required=false)]
         public List<UpdateCloudGtmInstanceConfigAlertRequestAlertConfig> AlertConfig { get; set; }
         public class UpdateCloudGtmInstanceConfigAlertRequestAlertConfig : TeaModel {
             /// <summary>
-            /// <para>Specifies whether to enable DingTalk notifications. Valid values:</para>
+            /// <para>Specifies whether to configure DingTalk alert notifications. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>true: Enabled. When an alert is triggered, a DingTalk message is sent.</para>
+            /// <item><description><para>true: Configured. A DingTalk notification is sent when an alert event occurs.</para>
             /// </description></item>
-            /// <item><description><para>false: Disabled.</para>
+            /// <item><description><para>false: Not configured.</para>
             /// </description></item>
             /// </list>
             /// 
@@ -49,11 +47,11 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
             public bool? DingtalkNotice { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to enable email notifications. Valid values:</para>
+            /// <para>Specifies whether to configure email alert notifications. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>true: Enabled. When an alert is triggered, an email is sent.</para>
+            /// <item><description><para>true: Configured. An email notification is sent when an alert event occurs.</para>
             /// </description></item>
-            /// <item><description><para>false: Disabled.</para>
+            /// <item><description><para>false: Not configured.</para>
             /// </description></item>
             /// </list>
             /// 
@@ -65,15 +63,15 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
             public bool? EmailNotice { get; set; }
 
             /// <summary>
-            /// <para>The type of alert event. Valid values:</para>
+            /// <para>The alert event type. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><para>addr_alert: The address is unavailable.</para>
             /// </description></item>
-            /// <item><description><para>addr_resume: The address has recovered.</para>
+            /// <item><description><para>addr_resume: The address recovers to active.</para>
             /// </description></item>
-            /// <item><description><para>addr_pool_unavailable: The address pool is unavailable.</para>
+            /// <item><description><para>addr_pool_unavailable: The IPAM pool is unavailable.</para>
             /// </description></item>
-            /// <item><description><para>addr_pool_available: The address pool has recovered.</para>
+            /// <item><description><para>addr_pool_available: The IPAM pool recovers to active.</para>
             /// </description></item>
             /// </list>
             /// 
@@ -85,14 +83,14 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
             public string NoticeType { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to enable text message notifications. Valid values:</para>
+            /// <para>Specifies whether to configure SMS alert notifications. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>true: Enabled. When an alert is triggered, a text message is sent.</para>
+            /// <item><description><para>true: Configured. An SMS notification is sent when an alert event occurs.</para>
             /// </description></item>
-            /// <item><description><para>false: Disabled.</para>
+            /// <item><description><para>false: Not configured.</para>
             /// </description></item>
             /// </list>
-            /// <para>Note: Text message notifications are supported only on the China site (aliyun.com).</para>
+            /// <para>SMS notifications are supported only on the China site and are not supported on the International site.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -104,18 +102,18 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         }
 
         /// <summary>
-        /// <para>A list of alert notification groups.</para>
+        /// <para>The list of alert notification groups.</para>
         /// </summary>
         [NameInMap("AlertGroup")]
         [Validation(Required=false)]
         public List<string> AlertGroup { get; set; }
 
         /// <summary>
-        /// <para>The alert configuration mode for the instance. Valid values:</para>
+        /// <para>The alert configuration mode of the instance. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>global: The instance inherits the global alert configuration.</para>
+        /// <item><description><para>global: Inherits the instance alert configuration. The instance uses the instance alert configuration.</para>
         /// </description></item>
-        /// <item><description><para>instance_config: The instance uses a custom alert configuration.</para>
+        /// <item><description><para>instance_config: Uses a custom alert configuration.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -127,7 +125,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string AlertMode { get; set; }
 
         /// <summary>
-        /// <para>A client-generated token that ensures the idempotence of the request. The client must generate a unique value for this parameter. The token can contain a maximum of 64 ASCII characters.</para>
+        /// <para>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token. Make sure that the token is unique among different requests. The token can contain a maximum of 64 ASCII characters.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1ae05db4-10e7-11ef-b126-00163e24**22</para>
@@ -137,7 +135,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>The ID of the domain name instance configuration. A GTM instance can have two configurations for the same access domain name if you configure both A and AAAA records. The ConfigId uniquely identifies a configuration.</para>
+        /// <para>The ID of the domain name instance configuration. You can configure both A and AAAA records for the same access domain name and GTM instance. In this case, two domain name instance configurations are generated for the GTM instance. The ConfigId uniquely identifies a domain name instance configuration.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Config-000**11</para>

@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
 {
     public class DescribeInterAuthStatisticsHistoryResponseBody : TeaModel {
         /// <summary>
-        /// <para>An array of data objects.</para>
+        /// <para>The list of returned data.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public List<DescribeInterAuthStatisticsHistoryResponseBodyData> Data { get; set; }
         public class DescribeInterAuthStatisticsHistoryResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The request count.</para>
+            /// <para>The number of requests.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -30,14 +30,14 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
             /// <para>The domain name.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>example.com</para>
+            /// <para><a href="http://www.example.com">www.example.com</a></para>
             /// </summary>
             [NameInMap("DomainName")]
             [Validation(Required=false)]
             public string DomainName { get; set; }
 
             /// <summary>
-            /// <para>The DNS query protocol.</para>
+            /// <para>The protocol type of the DNS resolution query request:</para>
             /// <list type="bullet">
             /// <item><description><para>UDP</para>
             /// </description></item>
@@ -53,7 +53,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
             public string Protocol { get; set; }
 
             /// <summary>
-            /// <para>The query type.</para>
+            /// <para>The request record type.</para>
             /// 
             /// <b>Example:</b>
             /// <para>A</para>
@@ -63,7 +63,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
             public string Qtype { get; set; }
 
             /// <summary>
-            /// <para>The success rate or ratio.</para>
+            /// <para>The success rate or proportion.</para>
             /// 
             /// <b>Example:</b>
             /// <para>100</para>
@@ -73,7 +73,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
             public long? Ratio { get; set; }
 
             /// <summary>
-            /// <para>The timestamp of the data point in milliseconds.</para>
+            /// <para>The statistical timestamp. Unit: milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1706716800000</para>
@@ -86,7 +86,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
             /// <para>The zone name.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>mt2.cn</para>
+            /// <para>example.com</para>
             /// </summary>
             [NameInMap("ZoneName")]
             [Validation(Required=false)]
@@ -95,7 +95,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>Id of the request</para>
         /// 
         /// <b>Example:</b>
         /// <para>6856BCF6-11D6-4D7E-AC53-FD579933522B</para>

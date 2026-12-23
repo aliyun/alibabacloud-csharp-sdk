@@ -10,11 +10,11 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
 {
     public class UpdateCloudGtmGlobalAlertRequest : TeaModel {
         /// <summary>
-        /// <para>The language of the response. Valid values:</para>
+        /// <para>The language in which the response is returned. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><c>zh-CN</c>: Chinese</para>
+        /// <item><description><para>zh-CN: Chinese.</para>
         /// </description></item>
-        /// <item><description><para><c>en-US</c>: English</para>
+        /// <item><description><para>en-US: English.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -26,19 +26,17 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string AcceptLanguage { get; set; }
 
         /// <summary>
-        /// <para>A list of alert configurations.</para>
+        /// <para>The list of alert configurations.</para>
         /// </summary>
         [NameInMap("AlertConfig")]
         [Validation(Required=false)]
         public List<UpdateCloudGtmGlobalAlertRequestAlertConfig> AlertConfig { get; set; }
         public class UpdateCloudGtmGlobalAlertRequestAlertConfig : TeaModel {
             /// <summary>
-            /// <para>Whether to send a DingTalk notification when an alert is triggered. Valid values:</para>
+            /// <para>Specifies whether to configure DingTalk alert notifications. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><c>true</c>: A DingTalk notification is sent.</para>
-            /// </description></item>
-            /// <item><description><para><c>false</c>: Do not send a DingTalk notification.</para>
-            /// </description></item>
+            /// <item><description>true: Configured. A DingTalk notification is sent when an alert is triggered.</description></item>
+            /// <item><description>false: Not configured.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -49,11 +47,11 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
             public bool? DingtalkNotice { get; set; }
 
             /// <summary>
-            /// <para>Whether to send an email notification when an alert is triggered. Valid values:</para>
+            /// <para>Specifies whether to configure email alert notifications. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><c>true</c>: An email notification is sent.</para>
+            /// <item><description><para>true: Configured. An email notification is sent when an alert is triggered.</para>
             /// </description></item>
-            /// <item><description><para><c>false</c> or <c>null</c>: Do not send an email notification.</para>
+            /// <item><description><para>false or null: Not configured.</para>
             /// </description></item>
             /// </list>
             /// 
@@ -67,13 +65,13 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
             /// <summary>
             /// <para>The alert event type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><c>addr_alert</c>: An address becomes unavailable.</para>
+            /// <item><description><para>addr_alert: The address is unavailable.</para>
             /// </description></item>
-            /// <item><description><para><c>addr_resume</c>: An address becomes available.</para>
+            /// <item><description><para>addr_resume: The address is available.</para>
             /// </description></item>
-            /// <item><description><para><c>addr_pool_unavailable</c>: An address pool becomes unavailable.</para>
+            /// <item><description><para>addr_pool_unavailable: The address pool is unavailable.</para>
             /// </description></item>
-            /// <item><description><para><c>addr_pool_available</c>: An address pool becomes available.</para>
+            /// <item><description><para>addr_pool_available: The address pool is available.</para>
             /// </description></item>
             /// </list>
             /// 
@@ -85,7 +83,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
             public string NoticeType { get; set; }
 
             /// <summary>
-            /// <para>The alert threshold for queries per second (QPS).</para>
+            /// <para>The queries per second (QPS) threshold.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -95,14 +93,12 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
             public long? QpsThreshold { get; set; }
 
             /// <summary>
-            /// <para>Whether to send a text message notification when an alert is triggered. Valid values:</para>
+            /// <para>Specifies whether to configure SMS alert notifications. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><c>true</c>: A text message notification is sent.</para>
-            /// </description></item>
-            /// <item><description><para><c>false</c> or <c>null</c>: Do not send a text message notification.</para>
-            /// </description></item>
+            /// <item><description>true: Configured. An SMS notification is sent when an alert is triggered.</description></item>
+            /// <item><description>false or null: Not configured.</description></item>
             /// </list>
-            /// <para>Text message notifications are available only on the China site.</para>
+            /// <para>SMS notifications are supported only on the Alibaba Cloud China site and are not supported on the Alibaba Cloud International site.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -112,7 +108,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
             public bool? SmsNotice { get; set; }
 
             /// <summary>
-            /// <para>The alert threshold.</para>
+            /// <para>The threshold. This parameter is supported only for spike and drop metrics.</para>
             /// 
             /// <b>Example:</b>
             /// <para>100</para>
@@ -124,14 +120,14 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         }
 
         /// <summary>
-        /// <para>A list of alert notification groups.</para>
+        /// <para>The list of alert notification groups.</para>
         /// </summary>
         [NameInMap("AlertGroup")]
         [Validation(Required=false)]
         public List<string> AlertGroup { get; set; }
 
         /// <summary>
-        /// <para>A client-generated token to ensure request idempotence. This token must be unique for each request, contain only ASCII characters, and be no more than 64 characters in length.</para>
+        /// <para>The client token that is used to ensure the idempotence of the request. You can customize the value of this parameter, but you must ensure that it is unique among different requests. The value can be up to 64 ASCII characters in length.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1ae05db4-10e7-11ef-b126-00163e24**22</para>

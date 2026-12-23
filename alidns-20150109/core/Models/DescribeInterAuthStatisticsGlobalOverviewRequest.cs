@@ -10,12 +10,10 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
 {
     public class DescribeInterAuthStatisticsGlobalOverviewRequest : TeaModel {
         /// <summary>
-        /// <para>The language of the returned availability zone names. Valid values:</para>
+        /// <para>Sets the language of the returned zone names. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>zh-CN</b>: Chinese.</para>
-        /// </description></item>
-        /// <item><description><para><b>en-US</b> (default): English.</para>
-        /// </description></item>
+        /// <item><description><b>zh-CN</b>: Chinese.</description></item>
+        /// <item><description><b>en-US</b> (default): English.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -26,7 +24,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string AcceptLanguage { get; set; }
 
         /// <summary>
-        /// <para>A unique, client-generated token to ensure the idempotence of the request. The token must be a string of ASCII characters and cannot exceed 64 characters in length.</para>
+        /// <para>Ensures the idempotence of the request. You can generate a parameter value from your client to ensure that the value is unique across different requests. The ClientToken parameter supports only ASCII characters and can be up to 64 characters in length.</para>
         /// 
         /// <b>Example:</b>
         /// <para>23445411234395894586....</para>
@@ -46,7 +44,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string OverviewPeriod { get; set; }
 
         /// <summary>
-        /// <para>The ID of the region.</para>
+        /// <para>The service region.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-beijing</para>

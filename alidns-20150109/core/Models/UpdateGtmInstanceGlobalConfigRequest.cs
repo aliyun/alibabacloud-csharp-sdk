@@ -16,7 +16,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         /// </remarks>
         /// 
         /// <b>Example:</b>
-        /// <para>[\&quot;研发组\&quot;]</para>
+        /// <para>[&quot;研发组&quot;]</para>
         /// </summary>
         [NameInMap("AlertGroup")]
         [Validation(Required=false)]

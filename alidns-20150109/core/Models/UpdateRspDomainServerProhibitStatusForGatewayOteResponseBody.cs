@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
 {
     public class UpdateRspDomainServerProhibitStatusForGatewayOteResponseBody : TeaModel {
         /// <summary>
-        /// <para>Detailed access-denied information. This field appears only when RAM authentication fails.</para>
+        /// <para>The details of the access denial. This field is returned only when RAM authentication fails.</para>
         /// </summary>
         [NameInMap("AccessDeniedDetail")]
         [Validation(Required=false)]
         public UpdateRspDomainServerProhibitStatusForGatewayOteResponseBodyAccessDeniedDetail AccessDeniedDetail { get; set; }
         public class UpdateRspDomainServerProhibitStatusForGatewayOteResponseBodyAccessDeniedDetail : TeaModel {
             /// <summary>
-            /// <para>The unauthorized operation that was attempted.</para>
+            /// <para>The unauthorized action that was attempted.</para>
             /// 
             /// <b>Example:</b>
             /// <para>UpdateRspDomainServerProhibitStatusForGatewayOte</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
             public string AuthAction { get; set; }
 
             /// <summary>
-            /// <para>Display name of the authenticated entity.</para>
+            /// <para>The display name of the authorized principal.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2015555733387XXXX</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
             public string AuthPrincipalDisplayName { get; set; }
 
             /// <summary>
-            /// <para>Owner ID of the authenticated entity.</para>
+            /// <para>The ID of the owner of the authorized principal.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10469733312XXX</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
             public string AuthPrincipalOwnerId { get; set; }
 
             /// <summary>
-            /// <para>Identity type.</para>
+            /// <para>The identity type.</para>
             /// 
             /// <b>Example:</b>
             /// <para>SubUser</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
             public string AuthPrincipalType { get; set; }
 
             /// <summary>
-            /// <para>Encrypted diagnostic message.</para>
+            /// <para>The encoded full diagnostic message.</para>
             /// 
             /// <b>Example:</b>
             /// <para>AQFohtp4aIbaeEXXXXQxNjFDLUIzMzgtNTXXXX05NkFCLUI2RkY5XXXXzAzQQ==</para>
@@ -67,12 +67,10 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
             public string EncodedDiagnosticMessage { get; set; }
 
             /// <summary>
-            /// <para>Reason for authentication failure. Valid values:</para>
+            /// <para>The cause of the authentication failure. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>ExplicitDeny</para>
-            /// </description></item>
-            /// <item><description><para>ImplicitDeny</para>
-            /// </description></item>
+            /// <item><description>ExplicitDeny: Explicitly denied.</description></item>
+            /// <item><description>ImplicitDeny: Implicitly denied.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -83,7 +81,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
             public string NoPermissionType { get; set; }
 
             /// <summary>
-            /// <para>Policy type.</para>
+            /// <para>The policy type.</para>
             /// 
             /// <b>Example:</b>
             /// <para>DlpSend</para>
@@ -95,14 +93,14 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         }
 
         /// <summary>
-        /// <para>List of returned data items.</para>
+        /// <para>The returned data.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public UpdateRspDomainServerProhibitStatusForGatewayOteResponseBodyData Data { get; set; }
         public class UpdateRspDomainServerProhibitStatusForGatewayOteResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>Domain name.</para>
+            /// <para>The domain name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>example.com</para>
@@ -112,14 +110,14 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
             public string DomainName { get; set; }
 
             /// <summary>
-            /// <para>Status information for the task</para>
+            /// <para>The task status information.</para>
             /// </summary>
             [NameInMap("StatusList")]
             [Validation(Required=false)]
             public List<UpdateRspDomainServerProhibitStatusForGatewayOteResponseBodyDataStatusList> StatusList { get; set; }
             public class UpdateRspDomainServerProhibitStatusForGatewayOteResponseBodyDataStatusList : TeaModel {
                 /// <summary>
-                /// <para>Domain name.</para>
+                /// <para>The domain name.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>example.com</para>
@@ -129,7 +127,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
                 public string DomainName { get; set; }
 
                 /// <summary>
-                /// <para>Current domain name status.</para>
+                /// <para>The current domain status.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>serverUpdateProhibited</para>
@@ -139,10 +137,10 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
                 public string Status { get; set; }
 
                 /// <summary>
-                /// <para>Description of the domain name status.</para>
+                /// <para>The domain status message.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>实名认证未通过，增加serverUpdateProhibited状态</para>
+                /// <para>Real-name verification failed, add the serverUpdateProhibited status</para>
                 /// </summary>
                 [NameInMap("StatusMsg")]
                 [Validation(Required=false)]
@@ -153,7 +151,11 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         }
 
         /// <summary>
-        /// <para>Indicates whether you can retry the request after failure. <c>true</c>: retry is allowed. <c>false</c>: retry is not allowed.</para>
+        /// <para>Indicates whether the request can be retried if it fails. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>true: The request can be retried.</description></item>
+        /// <item><description>false: The request cannot be retried.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -163,7 +165,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public bool? RecoverableError { get; set; }
 
         /// <summary>
-        /// <para>Unique ID of the request.</para>
+        /// <para>The unique ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0629502C-6224-5DC9-A8ED-2ED73A2E3931</para>
@@ -173,7 +175,11 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request succeeded. <c>true</c>: succeeded. <c>false</c>: failed.</para>
+        /// <para>Indicates whether the request is successful. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>true: Successful.</description></item>
+        /// <item><description>false: Failed.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

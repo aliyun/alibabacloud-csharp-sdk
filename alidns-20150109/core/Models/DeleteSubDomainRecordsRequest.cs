@@ -39,7 +39,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
 
         /// <summary>
         /// <para>The host record.</para>
-        /// <para>To resolve @.example.com, set the host record to \&quot;@\&quot; instead of leaving it empty.</para>
+        /// <para>To resolve @.example.com, set the host record to &quot;@&quot; instead of leaving it empty.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

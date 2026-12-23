@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
 {
     public class DescribeDnsGtmMonitorConfigResponseBody : TeaModel {
         /// <summary>
-        /// <para>The time when the configuration was created.</para>
+        /// <para>The creation time. The time is displayed in UTC in the YYYY-MM-DDTHH:mmZ format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2017-12-28T13:08Z</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string CreateTime { get; set; }
 
         /// <summary>
-        /// <para>The timestamp that indicates when the configuration was created.</para>
+        /// <para>The creation timestamp.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1527690629357</para>
@@ -96,68 +96,46 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string MonitorConfigId { get; set; }
 
         /// <summary>
-        /// <para>The extended information. The parameters vary by protocol.</para>
+        /// <para>The extended information. This includes the parameters required for health checks of different protocols:</para>
         /// <list type="bullet">
-        /// <item><description><para>For HTTP and HTTPS:</para>
+        /// <item><description><para>HTTP(S):</para>
         /// <list type="bullet">
-        /// <item><description><para>port: The health check port.</para>
-        /// </description></item>
-        /// <item><description><para>host: The Host header.</para>
-        /// </description></item>
-        /// <item><description><para>path: The URL path.</para>
-        /// </description></item>
-        /// <item><description><para>code: The expected HTTP status code.</para>
-        /// </description></item>
-        /// <item><description><para>failureRate: The failure rate.</para>
-        /// </description></item>
-        /// <item><description><para>sni: Specifies whether to enable Server Name Indication (SNI). This parameter is valid only when the protocol is set to HTTPS.</para>
-        /// <list type="bullet">
-        /// <item><description><para>true: enables SNI.</para>
-        /// </description></item>
-        /// <item><description><para>false: disables SNI.</para>
-        /// </description></item>
+        /// <item><description>port: Health Check Port.</description></item>
+        /// <item><description>host: the host setting.</description></item>
+        /// <item><description>path: the URL path.</description></item>
+        /// <item><description>code: the return code threshold.</description></item>
+        /// <item><description>failureRate: the failure rate.</description></item>
+        /// <item><description>sni: specifies whether to enable SNI. This parameter applies only to the HTTPS protocol.<list type="bullet">
+        /// <item><description>true: enabled.</description></item>
+        /// <item><description>false: disabled.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><para>nodeType: The type of the monitoring node for the health check when the address pool type is DOMAIN.</para>
-        /// <list type="bullet">
-        /// <item><description><para>IPV4</para>
-        /// </description></item>
-        /// <item><description><para>IPV6</para>
-        /// </description></item>
+        /// <item><description>nodeType: the type of the health check monitoring node when the address pool type is DOMAIN. Valid values:<list type="bullet">
+        /// <item><description>IPV4</description></item>
+        /// <item><description>IPV6</description></item>
         /// </list>
         /// </description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><para>For PING:</para>
+        /// <item><description><para>PING:</para>
         /// <list type="bullet">
-        /// <item><description><para>failureRate: The failure rate.</para>
-        /// </description></item>
-        /// <item><description><para>packetNum: The number of ping packets.</para>
-        /// </description></item>
-        /// <item><description><para>packetLossRate: The packet loss rate.</para>
-        /// </description></item>
-        /// <item><description><para>nodeType: The type of the monitoring node for the health check when the address pool type is DOMAIN.</para>
-        /// <list type="bullet">
-        /// <item><description><para>IPV4</para>
-        /// </description></item>
-        /// <item><description><para>IPV6</para>
-        /// </description></item>
+        /// <item><description>failureRate: the failure rate.</description></item>
+        /// <item><description>packetNum: the number of ping packets.</description></item>
+        /// <item><description>packetLossRate: the ping packet loss rate.</description></item>
+        /// <item><description>nodeType: the type of the health check monitoring node when the address pool type is DOMAIN. Valid values:<list type="bullet">
+        /// <item><description>IPV4</description></item>
+        /// <item><description>IPV6</description></item>
         /// </list>
         /// </description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><para>For TCP:</para>
+        /// <item><description><para>TCP:</para>
         /// <list type="bullet">
-        /// <item><description><para>port: The health check port.</para>
-        /// </description></item>
-        /// <item><description><para>failureRate: The failure rate.</para>
-        /// </description></item>
-        /// <item><description><para>nodeType: The type of the monitoring node for the health check when the address pool type is DOMAIN.</para>
-        /// <list type="bullet">
-        /// <item><description><para>IPV4</para>
-        /// </description></item>
-        /// <item><description><para>IPV6</para>
-        /// </description></item>
+        /// <item><description>port: Health Check Port.</description></item>
+        /// <item><description>failureRate: the failure rate.</description></item>
+        /// <item><description>nodeType: the type of the health check monitoring node when the address pool type is DOMAIN. Valid values:<list type="bullet">
+        /// <item><description>IPV4</description></item>
+        /// <item><description>IPV6</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -165,7 +143,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         /// </list>
         /// 
         /// <b>Example:</b>
-        /// <para>{\&quot;code\&quot;:200,\&quot;path\&quot;:\&quot;\\index.htm\&quot;,\&quot;host\&quot;:\&quot;aliyun.com\&quot;}</para>
+        /// <para>{&quot;code&quot;:200,&quot;path&quot;:&quot;\index.htm&quot;,&quot;host&quot;:&quot;aliyun.com&quot;}</para>
         /// </summary>
         [NameInMap("MonitorExtendInfo")]
         [Validation(Required=false)]
@@ -174,14 +152,10 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         /// <summary>
         /// <para>The health check protocol. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>HTTP</para>
-        /// </description></item>
-        /// <item><description><para>HTTPS</para>
-        /// </description></item>
-        /// <item><description><para>PING</para>
-        /// </description></item>
-        /// <item><description><para>TCP</para>
-        /// </description></item>
+        /// <item><description>HTTP</description></item>
+        /// <item><description>HTTPS</description></item>
+        /// <item><description>PING</description></item>
+        /// <item><description>TCP</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -192,7 +166,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string ProtocolType { get; set; }
 
         /// <summary>
-        /// <para>The unique request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>6856BCF6-11D6-4D7E-AC53-FD579933522B</para>
@@ -212,7 +186,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public int? Timeout { get; set; }
 
         /// <summary>
-        /// <para>The time when the configuration was last updated.</para>
+        /// <para>The update time. The time is displayed in UTC in the YYYY-MM-DDTHH:mmZ format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2018-01-03T08:57Z</para>
@@ -222,7 +196,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string UpdateTime { get; set; }
 
         /// <summary>
-        /// <para>The timestamp that indicates when the configuration was last updated.</para>
+        /// <para>The update timestamp.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1527690629357</para>

@@ -10,11 +10,11 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
 {
     public class UpdateCloudGtmAddressPoolLbStrategyRequest : TeaModel {
         /// <summary>
-        /// <para>The language of the response. Valid values:</para>
+        /// <para>The language in which the response is returned. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>zh-CN: Chinese</para>
+        /// <item><description><para>zh-CN: Chinese.</para>
         /// </description></item>
-        /// <item><description><para>en-US (default): English</para>
+        /// <item><description><para>en-US: English. This is the default value.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -26,15 +26,15 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string AcceptLanguage { get; set; }
 
         /// <summary>
-        /// <para>The load balancing policy for the addresses in the address pool.</para>
+        /// <para>The load balancing policy for addresses in the address pool. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>round_robin: Round robin. For each DNS query, all addresses are returned in a rotating order.</para>
+        /// <item><description><para>round_robin: Round-robin. Returns all addresses for DNS resolution requests from any source and rotates the order of all addresses each time.</para>
         /// </description></item>
-        /// <item><description><para>sequence: Sequence. The address with the highest priority is returned. Priority is determined by the ordinal number of an address. A smaller ordinal number indicates a higher priority. If an address is unavailable, the address with the next highest priority is returned.</para>
+        /// <item><description><para>sequence: Sequential. Returns the address with the smaller sequence number for DNS resolution requests from any source. The sequence number indicates the priority of the address. A smaller sequence number indicates a higher priority. If the address with the smaller sequence number is unavailable, the address with the next smaller sequence number is returned.</para>
         /// </description></item>
-        /// <item><description><para>weight: Weight. DNS queries are resolved based on the weight that you set for each address.</para>
+        /// <item><description><para>weight: Weighted. Allows you to set different weights for each address to return addresses based on the weight ratio for DNS resolution queries.</para>
         /// </description></item>
-        /// <item><description><para>source_nearest: Source nearest. This is an intelligent DNS resolution feature. GTM returns an address based on the source of the DNS query. This directs users to the nearest resource.</para>
+        /// <item><description><para>source_nearest: Nearest access. Uses the intelligent DNS resolution feature. Global Traffic Manager (GTM) returns different addresses based on the source of the DNS resolution request to achieve nearest access for users.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -46,7 +46,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string AddressLbStrategy { get; set; }
 
         /// <summary>
-        /// <para>The unique ID of the address pool.</para>
+        /// <para>The ID of the address pool.</para>
         /// 
         /// <b>Example:</b>
         /// <para>pool-89528023225442****</para>
@@ -56,7 +56,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string AddressPoolId { get; set; }
 
         /// <summary>
-        /// <para>A client-generated token that is used to ensure the idempotence of the request. The token must be unique for each request and can contain up to 64 ASCII characters.</para>
+        /// <para>The client token that is used to ensure the idempotence of the request. The client generates the token and must ensure that it is unique across different requests. The token can be up to 64 ASCII characters in length.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1ae05db4-10e7-11ef-b126-00163e24****</para>
@@ -66,11 +66,11 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>The recovery mode when the load balancing policy is \<c>sequence\\</c>.</para>
+        /// <para>The service mode for recovering preceding resources when the load balancing policy for addresses is set to sequence. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>preemptive: Preemptive mode. If a higher-priority address recovers, it is used preferentially.</para>
+        /// <item><description><para>preemptive: Preemptive mode. When a preceding resource recovers, the address with the smaller sequence number is preferentially used.</para>
         /// </description></item>
-        /// <item><description><para>non_preemptive: Non-preemptive mode. If a higher-priority address recovers, the current address continues to be used.</para>
+        /// <item><description><para>non_preemptive: Non-preemptive mode. When a preceding resource recovers, the current address is still used.</para>
         /// </description></item>
         /// </list>
         /// 

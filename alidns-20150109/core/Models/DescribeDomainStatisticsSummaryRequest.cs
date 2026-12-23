@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string EndDate { get; set; }
 
         /// <summary>
-        /// <para>The keyword. The search is performed in \<c>%KeyWord%\\</c> mode and is case-insensitive.</para>
+        /// <para>The keyword. The search is performed in `%KeyWord%` mode and is case-insensitive.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test</para>

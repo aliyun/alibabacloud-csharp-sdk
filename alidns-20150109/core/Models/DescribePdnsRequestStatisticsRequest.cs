@@ -20,8 +20,8 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string DomainName { get; set; }
 
         /// <summary>
-        /// <para>The end date of the query. Use the YYYY-MM-DD format.</para>
-        /// <para>The default value is the current date.</para>
+        /// <para>The end time of the query. Format: YYYY-MM-DD.</para>
+        /// <para>Default value: the current day.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2024-07-14</para>
@@ -31,12 +31,10 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string EndDate { get; set; }
 
         /// <summary>
-        /// <para>The language of the request and response. The default value is <b>zh</b>. Valid values:</para>
+        /// <para>Specifies the language of the request and response. Default value: <b>zh</b>. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>zh</b>: Chinese</para>
-        /// </description></item>
-        /// <item><description><para><b>en</b>: English</para>
-        /// </description></item>
+        /// <item><description><b>zh</b>: Chinese.</description></item>
+        /// <item><description><b>en</b>: English.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -47,7 +45,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The page number. The value starts from <b>1</b>. The default value is <b>1</b>.</para>
+        /// <para>The page number. Pages start from <b>1</b>. Default value: <b>1</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -57,7 +55,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public long? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries to return on each page for a paged query. The maximum value is 100. The default value is 20.</para>
+        /// <para>The paging Settings for the number of entries per page in a paged query. Maximum value: 100. Default value: 20.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -67,8 +65,8 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public long? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The start date of the query. Use the YYYY-MM-DD format.</para>
-        /// <para>You can query data from the last 90 days only.</para>
+        /// <para>The start time of the query. Format: YYYY-MM-DD.</para>
+        /// <para>You can only query records from the last 90 days.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2024-06-14</para>
@@ -78,7 +76,7 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string StartDate { get; set; }
 
         /// <summary>
-        /// <para>The subdomain for which to view statistics.</para>
+        /// <para>The subdomain name for which to query statistics.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="http://www.example.com">www.example.com</a></para>
@@ -88,11 +86,11 @@ namespace AlibabaCloud.SDK.Alidns20150109.Models
         public string SubDomain { get; set; }
 
         /// <summary>
-        /// <para>The type of request statistics to query. Valid values:</para>
+        /// <para>The type of request volume statistics to query. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>DOMAIN: queries statistics by domain name.</para>
+        /// <item><description><para>DOMAIN: query request volume statistics by domain name.</para>
         /// </description></item>
-        /// <item><description><para>SUB_DOMAIN: queries statistics by subdomain.</para>
+        /// <item><description><para>SUB_DOMAIN: query request volume statistics by subdomain name.</para>
         /// </description></item>
         /// </list>
         /// 
