@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
 {
     public class ListHttpApiOperationsRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the consumer authorization rule used to filter API operations. The response only includes authorized API operations.</para>
+        /// <para>The ID of the consumer authorization rule used to filter the API operation list. The response only includes authorized API operations.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cas-xxx</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string GatewayId { get; set; }
 
         /// <summary>
-        /// <para>The HTTP request method used to filter API operations.</para>
+        /// <para>The HTTP method used to filter API operations.</para>
         /// 
         /// <b>Example:</b>
         /// <para>GET</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string Method { get; set; }
 
         /// <summary>
-        /// <para>The exact name of the API operation used for the search.</para>
+        /// <para>The exact name used to search for API operations.</para>
         /// 
         /// <b>Example:</b>
         /// <para>getUserInfo</para>
@@ -112,7 +112,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         /// <term><b>Obsolete</b></term>
         /// 
         /// <summary>
-        /// <para>The ID of the environment. The response includes the list of authorization rules for a specified consumer in this environment for each API operation. You must also specify the withConsumerInfoById parameter.</para>
+        /// <para>The authorization rule list of the specified consumer in the specified environment is included in the response for each API operation. You must also specify the withConsumerInfoById field.</para>
         /// 
         /// <b>Example:</b>
         /// <para>env-xxx</para>
@@ -123,7 +123,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string WithConsumerInEnvironmentId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to include the list of authorization rules for a specified consumer in a specified environment for each API operation in the response. You must also specify the withConsumerInEnvironmentId parameter.</para>
+        /// <para>The authorization rule list of the specified consumer in the specified environment is included in the response for each API operation. You must also specify the withConsumerInEnvironmentId field.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cs-xxx</para>
@@ -133,7 +133,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string WithConsumerInfoById { get; set; }
 
         /// <summary>
-        /// <para>The ID of the plugin used to retrieve plugin release information.</para>
+        /// <para>The ID of the plugin used to retrieve the plugin release information.</para>
         /// 
         /// <b>Example:</b>
         /// <para>pl-xxx</para>

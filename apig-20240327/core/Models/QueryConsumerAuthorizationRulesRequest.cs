@@ -73,7 +73,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string EnvironmentId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the gateway. When provided, the server validates ownership and filters by the unique active default environment of this gateway. When provided together with environmentId, both must belong to the same gateway.</para>
+        /// <para>Gateway ID. When provided, the server validates ownership and filters by the unique active default environment of this gateway; when provided together with environmentId, both must belong to the same gateway.</para>
         /// 
         /// <b>Example:</b>
         /// <para>gw-xxxxxxxx</para>
@@ -83,7 +83,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string GatewayId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to group the results by API.</para>
+        /// <para>Specifies whether to group by API.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -123,7 +123,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string ParentResourceId { get; set; }
 
         /// <summary>
-        /// <para>The type of the authorized principal. Valid values: Consumer and ConsumerGroup.</para>
+        /// <para>The type of the authorized principal. Valid values: Consumer, ConsumerGroup.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ConsumerGroup</para>

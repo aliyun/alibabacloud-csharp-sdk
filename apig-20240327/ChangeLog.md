@@ -1,3 +1,7 @@
+2026-12-23 Version: 11.15.1
+- Update API ListConsumerConsoleSummaries: add response parameters Body.data.agentIdentityImportEnabled.
+
+
 2026-12-21 Version: 11.15.0
 - Support API GetModelConcurrencyLimit.
 - Support API UpdateModelConcurrencyLimit.

@@ -112,7 +112,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public EnvironmentInfo EnvironmentInfo { get; set; }
 
                 /// <summary>
-                /// <para>The expiration mode. Valid values: LongTerm and ShortTerm.</para>
+                /// <para>The expiration mode. Valid values: LongTerm, ShortTerm.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>ShortTerm</para>
@@ -149,7 +149,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public GatewayInfo GatewayInfo { get; set; }
 
                 /// <summary>
-                /// <para>The type of the authorized principal. Valid values: Consumer and ConsumerGroup.</para>
+                /// <para>The type of the authorized principal. Valid values: Consumer, ConsumerGroup.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>ConsumerGroup</para>

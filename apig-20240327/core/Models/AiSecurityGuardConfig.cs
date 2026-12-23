@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
 {
     public class AiSecurityGuardConfig : TeaModel {
         /// <summary>
-        /// <para>The size of the response buffer in KB. Default value: 1000. Valid values: 1 to 1500.</para>
+        /// <para>The response buffer size in KB. Default value: 1000. Valid values: 1 to 1500.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1000</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public bool? CheckResponseImage { get; set; }
 
         /// <summary>
-        /// <para>The bindings between consumers and security guardrail configurations. An empty array explicitly clears the pending configurations.</para>
+        /// <para>Matches consumers or consumer groups in sequence. The first match determines the guardrail configuration. An empty array clears the pending configuration.</para>
         /// 
         /// <b>if can be null:</b>
         /// <c>true</c>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public List<AiSecurityGuardConfigConsumerConfigBindings> ConsumerConfigBindings { get; set; }
         public class AiSecurityGuardConfigConsumerConfigBindings : TeaModel {
             /// <summary>
-            /// <para>The match type for consumer names. Valid values: exact (exact match), prefix (prefix match), regexp (regular expression match), and all (matches any consumer). Rules of the all type must be placed at the end of the binding list.</para>
+            /// <para>The match type. Valid values: exact (exact match), prefix (prefix match), regexp (regular expression), and all (global fallback). A maximum of one all rule is allowed, and it must be placed at the end.</para>
             /// 
             /// <b>Example:</b>
             /// <para>exact</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string MatchType { get; set; }
 
             /// <summary>
-            /// <para>The match condition for the consumer name. If matchType is exact, enter the full consumer name. If matchType is prefix, enter the name prefix. If matchType is regexp, enter a regular expression. The value cannot be empty for these three types. If matchType is all, the value must be an empty string.</para>
+            /// <para>The match name. For exact, enter the full consumer name or group name. For prefix, enter the name prefix. For regexp, enter a regular expression. Group rules compare group names individually. For all, enter an empty string.</para>
             /// 
             /// <b>Example:</b>
             /// <para>example-consumer</para>
@@ -90,7 +90,17 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The ID of the bound security guardrail configuration. This parameter cannot be empty. You can query the ID by calling the ListAiSecurityGuardConfigs operation and use the returned templateId.</para>
+            /// <para>The match subject. A value of consumer indicates a consumer, and consumer_group indicates a consumer group. If omitted, matching is performed on consumers. The all rule does not distinguish between match subjects.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>consumer_group</para>
+            /// </summary>
+            [NameInMap("subjectType")]
+            [Validation(Required=false)]
+            public string SubjectType { get; set; }
+
+            /// <summary>
+            /// <para>The ID of the bound security guardrail configuration. This field cannot be empty. You can query the ID by calling the ListAiSecurityGuardConfigs operation and use the returned templateId.</para>
             /// 
             /// <b>Example:</b>
             /// <para>apig_0123456789abcdef</para>
@@ -269,7 +279,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         }
 
         /// <summary>
-        /// <para>Specifies whether the entire security guardrail policy is populated by default for this query. Returns true only for synthesized policies. For existing policies, returns false or is not returned. This is a read-only field. It is ignored upon submission, is not saved, and does not affect the start or stop status.</para>
+        /// <para>Specifies whether the entire security guardrail policy is populated by default in this query. This field returns true only for synthesized policies. For existing policies, it returns false or is not returned. This is a read-only field. It is ignored upon submission, is not saved, and does not affect the start or stop status.</para>
         /// 
         /// <b>if can be null:</b>
         /// <c>true</c>
@@ -279,7 +289,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public bool? DefaultGenerated { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to use the long-term solution. If omitted or set to null, the original value is retained during an update.</para>
+        /// <para>Specifies whether to use the long-term solution. If this field is omitted or set to null, the original value is retained during an update.</para>
         /// 
         /// <b>if can be null:</b>
         /// <c>true</c>
@@ -289,7 +299,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public bool? LongTermEnabled { get; set; }
 
         /// <summary>
-        /// <para>The running status of the plug-in.</para>
+        /// <para>The running status of the plugin.</para>
         /// 
         /// <b>if can be null:</b>
         /// <c>true</c>
@@ -349,7 +359,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string RiskAlertLevel { get; set; }
 
         /// <summary>
-        /// <para>The list of risk dimension configurations. The system injects this list, which is generated by normalizing ConsumerRiskLevel.</para>
+        /// <para>The list of risk dimension configurations. This list is injected by the system and generated by normalizing ConsumerRiskLevel.</para>
         /// </summary>
         [NameInMap("riskConfig")]
         [Validation(Required=false)]
@@ -407,7 +417,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         }
 
         /// <summary>
-        /// <para>The address of the security guardrail service, which is the green-cip endpoint. If the gateway and the security guardrail are in the same region, use the VPC internal network address.</para>
+        /// <para>The address of the security guardrail service, which is the green-cip endpoint. If the gateway and the security guardrail are in the same region, use the VPC internal endpoint.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="https://green-cip-vpc.cn-shanghai.aliyuncs.com">https://green-cip-vpc.cn-shanghai.aliyuncs.com</a></para>

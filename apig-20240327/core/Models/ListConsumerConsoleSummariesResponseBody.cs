@@ -27,6 +27,16 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public ListConsumerConsoleSummariesResponseBodyData Data { get; set; }
         public class ListConsumerConsoleSummariesResponseBodyData : TeaModel {
             /// <summary>
+            /// <para>Indicates whether Agent Identity console import is enabled in the current region. Returns false if it is not enabled.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>true</para>
+            /// </summary>
+            [NameInMap("agentIdentityImportEnabled")]
+            [Validation(Required=false)]
+            public bool? AgentIdentityImportEnabled { get; set; }
+
+            /// <summary>
             /// <para>Specifies whether the query result is complete. A successful response returns a complete projection.</para>
             /// </summary>
             [NameInMap("complete")]

@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The list of API operations, including pagination information and API operation entries.</para>
+        /// <para>The API operation list data, which includes pagination information and API operation entries.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
@@ -76,7 +76,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The request ID, which is used to track the call.</para>
+        /// <para>The request ID, which is used to trace the call.</para>
         /// 
         /// <b>Example:</b>
         /// <para>585657D2-1C20-5B8A-AF17-D727C6490BE4</para>
