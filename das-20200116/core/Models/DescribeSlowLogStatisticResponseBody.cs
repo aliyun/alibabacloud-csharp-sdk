@@ -94,6 +94,16 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                     public string AccountName { get; set; }
 
                     /// <summary>
+                    /// <para>The application identifier. It is derived from the ali-das comment at the end of the SQL statement in the slow query log and is supported only by MySQL and PolarDB for MySQL engines.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>hdm-app</para>
+                    /// </summary>
+                    [NameInMap("App")]
+                    [Validation(Required=false)]
+                    public string App { get; set; }
+
+                    /// <summary>
                     /// <para>The average CPU time, in milliseconds.</para>
                     /// <remarks>
                     /// <para>Supported only by ApsaraDB RDS for SQL Server instances.</para>
