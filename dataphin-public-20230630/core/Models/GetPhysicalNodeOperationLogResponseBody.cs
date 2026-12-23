@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             /// <para>The log details.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>gquag: 据务数例业示qrti_dkgg务务，示示数务，数业业业业</para>
+            /// <para>test</para>
             /// </summary>
             [NameInMap("Context")]
             [Validation(Required=false)]

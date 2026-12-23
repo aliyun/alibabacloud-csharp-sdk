@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 /// <para>The name of the associated calendar. This can be empty if no calendar is associated.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>交易日历</para>
+                /// <para>Trading calendar</para>
                 /// </summary>
                 [NameInMap("CalendarName")]
                 [Validation(Required=false)]
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 /// <para>The business description of the statistical period.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>最近1天</para>
+                /// <para>Last 1 day</para>
                 /// </summary>
                 [NameInMap("Description")]
                 [Validation(Required=false)]

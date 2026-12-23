@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
 {
     public class CreateCompositeBizConditionRequest : TeaModel {
         /// <summary>
-        /// <para>Required. Pass this parameter as a JSON object. Example: {&quot;Name&quot;:&quot;paid_online&quot;,&quot;DisplayName&quot;:&quot;线上已支付&quot;,&quot;BizEntityId&quot;:202,&quot;Expression&quot;:&quot;is_paid AND is_online&quot;}. Replace the IDs, names, and expressions in the example with actual values.</para>
+        /// <para>Required. Pass this parameter as a JSON object. Example: {&quot;Name&quot;:&quot;paid_online&quot;,&quot;DisplayName&quot;:&quot;Paid online&quot;,&quot;BizEntityId&quot;:202,&quot;Expression&quot;:&quot;is_paid AND is_online&quot;}. Replace the IDs, names, and expressions in the example with actual values.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("Command")]
