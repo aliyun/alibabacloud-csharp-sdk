@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
         public string Service { get; set; }
 
         /// <summary>
-        /// <para>The set of parameters required by the moderation service. Specify the taskId of the moderation task to query. You can specify only one taskId at a time.</para>
+        /// <para>The parameter set required by the moderation service. Specify the taskId of the moderation task to query. You can specify only one taskId at a time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;taskId&quot;:&quot;au_f_8PoWiZKoLbczp5HRn69VdT-1y8@U5&quot;}</para>

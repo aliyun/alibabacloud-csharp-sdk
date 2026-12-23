@@ -10,20 +10,17 @@ namespace AlibabaCloud.SDK.Green20220302.Models
 {
     public class ImageAsyncModerationRequest : TeaModel {
         /// <summary>
-        /// <para>The moderation services supported by Image Moderation Enhancement Edition. Valid values:</para>
+        /// <para>The detection services supported by enhanced image detection. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>baselineCheck: General baseline check.</description></item>
-        /// <item><description>baselineCheck_pro: General baseline check - Professional Edition.</description></item>
-        /// <item><description>baselineCheck_cb: General baseline check - Overseas Edition.</description></item>
-        /// <item><description>tonalityImprove: Content governance moderation.</description></item>
-        /// <item><description>aigcCheck: AIGC image moderation.</description></item>
-        /// <item><description>profilePhotoCheck: Profile photo moderation.</description></item>
-        /// <item><description>advertisingCheck: Marketing material moderation.</description></item>
-        /// <item><description>liveStreamCheck: Video or live stream snapshot moderation.</description></item>
+        /// <item><description>postImageCheckByVL: image moderation service that integrates large and small models</description></item>
+        /// <item><description>postImageCheckByVL_cb: image moderation service that integrates large and small models (international edition)</description></item>
+        /// <item><description>adCheckByVL: ad traffic diversion detection service based on large models</description></item>
+        /// <item><description>baselineCheckByVL: general-purpose image moderation service based on large models</description></item>
+        /// <item><description>aigcDetector_explain: AI-generated image detection service (explainable edition)</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
-        /// <para>baselineCheck</para>
+        /// <para>postImageCheckByVL</para>
         /// </summary>
         [NameInMap("Service")]
         [Validation(Required=false)]

@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
         public TextModerationResponseBodyData Data { get; set; }
         public class TextModerationResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The account ID passed in the request parameters.</para>
+            /// <para>The account ID passed in the request parameters by the customer.</para>
             /// 
             /// <b>Example:</b>
             /// <para>123456</para>
@@ -39,7 +39,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
             /// <summary>
             /// <para>The data ID of the moderated object.</para>
             /// <remarks>
-            /// <para>If dataId is specified in the moderation request parameters, the corresponding dataId is returned.</para>
+            /// <para>If the dataId parameter is passed in the request parameters, the corresponding data ID is returned here.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
             public string Descriptions { get; set; }
 
             /// <summary>
-            /// <para>The device ID passed in the request parameters.</para>
+            /// <para>The device ID passed in the request parameters by the customer.</para>
             /// 
             /// <b>Example:</b>
             /// <para>device-demo-001</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                     /// <para>The output content.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>Normal. The text contains no risky content</para>
+                    /// <para>Normal. No risky content in the text</para>
                     /// </summary>
                     [NameInMap("outputText")]
                     [Validation(Required=false)]
@@ -100,8 +100,8 @@ namespace AlibabaCloud.SDK.Green20220302.Models
             /// <summary>
             /// <para>The labels. Multiple labels are separated by commas (,). Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>ad: advertisement</description></item>
-            /// <item><description>profanity: profanity</description></item>
+            /// <item><description>ad: advertising</description></item>
+            /// <item><description>profanity: abuse</description></item>
             /// <item><description>contraband: contraband</description></item>
             /// <item><description>sexual_content: pornography</description></item>
             /// <item><description>violence: violence and terrorism</description></item>
@@ -120,7 +120,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
             public string Labels { get; set; }
 
             /// <summary>
-            /// <para>The manual moderation task ID.</para>
+            /// <para>The ID of the manual moderation task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>xxxxx-xxxxx</para>
@@ -130,13 +130,13 @@ namespace AlibabaCloud.SDK.Green20220302.Models
             public string ManualTaskId { get; set; }
 
             /// <summary>
-            /// <para>The JSON string for cause identification, which contains the following fields:</para>
+            /// <para>The JSON string for cause location. The string contains the following fields:</para>
             /// <ol>
-            /// <item><description>riskTips: the fine-grained labels.</description></item>
-            /// <item><description>riskWords: the hit risk words.</description></item>
-            /// <item><description>adNums: the hit advertisement accounts.</description></item>
-            /// <item><description>customizedWords: the hit custom words.</description></item>
-            /// <item><description>customizedLibs: the names of the hit custom word libraries.</description></item>
+            /// <item><description>riskTips: the fine-grained labels</description></item>
+            /// <item><description>riskWords: the hit risk words</description></item>
+            /// <item><description>adNums: the hit advertising accounts</description></item>
+            /// <item><description>customizedWords: the hit custom words</description></item>
+            /// <item><description>customizedLibs: the names of the hit custom word libraries</description></item>
             /// <item><description>riskLevel: the risk level, which is returned based on the risk level recommended by the system. Valid values:</description></item>
             /// </ol>
             /// <list type="bullet">
@@ -155,7 +155,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
         }
 
         /// <summary>
-        /// <para>The response message returned for the request.</para>
+        /// <para>The response message of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>OK</para>

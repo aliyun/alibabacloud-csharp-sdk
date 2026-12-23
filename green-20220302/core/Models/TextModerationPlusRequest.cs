@@ -13,14 +13,14 @@ namespace AlibabaCloud.SDK.Green20220302.Models
         /// <para>The type of the moderation service.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>ugc_moderation_byllm</para>
+        /// <para>ugc_moderation_byllm_pro</para>
         /// </summary>
         [NameInMap("Service")]
         [Validation(Required=false)]
         public string Service { get; set; }
 
         /// <summary>
-        /// <para>The parameter set required for the moderation service. The value is a JSON string.</para>
+        /// <para>The parameter set required by the moderation service. The value is a JSON string.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{

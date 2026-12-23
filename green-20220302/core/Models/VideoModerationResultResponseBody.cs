@@ -27,14 +27,14 @@ namespace AlibabaCloud.SDK.Green20220302.Models
         public VideoModerationResultResponseBodyData Data { get; set; }
         public class VideoModerationResultResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The segmented moderation results for the audio in the video.</para>
+            /// <para>The audio moderation segment results for the video.</para>
             /// </summary>
             [NameInMap("AudioResult")]
             [Validation(Required=false)]
             public VideoModerationResultResponseBodyDataAudioResult AudioResult { get; set; }
             public class VideoModerationResultResponseBodyDataAudioResult : TeaModel {
                 /// <summary>
-                /// <para>The summary of audio labels.</para>
+                /// <para>The summary of audio tags.</para>
                 /// </summary>
                 [NameInMap("AudioSummarys")]
                 [Validation(Required=false)]
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                     public string Description { get; set; }
 
                     /// <summary>
-                    /// <para>The audio label in the video.</para>
+                    /// <para>The video audio tag.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>profanity</para>
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                     public string Label { get; set; }
 
                     /// <summary>
-                    /// <para>The number of times the label appears.</para>
+                    /// <para>The number of times the tag appears.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>8</para>
@@ -150,7 +150,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                     public string Labels { get; set; }
 
                     /// <summary>
-                    /// <para>The text moderation result.</para>
+                    /// <para>The text detection result.</para>
                     /// </summary>
                     [NameInMap("Result")]
                     [Validation(Required=false)]
@@ -174,7 +174,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                         public List<VideoModerationResultResponseBodyDataAudioResultSliceDetailsResultCustomizedHit> CustomizedHit { get; set; }
                         public class VideoModerationResultResponseBodyDataAudioResultSliceDetailsResultCustomizedHit : TeaModel {
                             /// <summary>
-                            /// <para>The custom word.</para>
+                            /// <para>The custom keywords.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>fxxk</para>
@@ -297,7 +297,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                     public string RiskLevel { get; set; }
 
                     /// <summary>
-                    /// <para>The details of the matched risk.</para>
+                    /// <para>The details of the matched risks.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>&quot;&quot;</para>
@@ -317,7 +317,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                     public string RiskWords { get; set; }
 
                     /// <summary>
-                    /// <para>The risk score. The default range is 0 to 99.</para>
+                    /// <para>The risk score. Default range: 0 to 99.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>5</para>
@@ -347,7 +347,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                     public long? StartTimestamp { get; set; }
 
                     /// <summary>
-                    /// <para>The transcribed text of the audio segment.</para>
+                    /// <para>The transcribed text of the audio for the segment.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>The weather is really nice today</para>
@@ -357,7 +357,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                     public string Text { get; set; }
 
                     /// <summary>
-                    /// <para>The temporary URL of the audio segment file.</para>
+                    /// <para>The temporary URL of the audio file for the segment.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para><a href="http://xxxx.abc.img">http://xxxx.abc.img</a></para>
@@ -367,6 +367,370 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                     public string Url { get; set; }
 
                 }
+
+            }
+
+            /// <summary>
+            /// <para>The cover result.</para>
+            /// </summary>
+            [NameInMap("CoverResult")]
+            [Validation(Required=false)]
+            public VideoModerationResultResponseBodyDataCoverResult CoverResult { get; set; }
+            public class VideoModerationResultResponseBodyDataCoverResult : TeaModel {
+                /// <summary>
+                /// <para>The error code.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>404</para>
+                /// </summary>
+                [NameInMap("ErrorCode")]
+                [Validation(Required=false)]
+                public int? ErrorCode { get; set; }
+
+                /// <summary>
+                /// <para>The error message for incremental data migration failure.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>image url is invalid</para>
+                /// </summary>
+                [NameInMap("ErrorMessage")]
+                [Validation(Required=false)]
+                public string ErrorMessage { get; set; }
+
+                /// <summary>
+                /// <para>The risk labels.</para>
+                /// </summary>
+                [NameInMap("Results")]
+                [Validation(Required=false)]
+                public List<VideoModerationResultResponseBodyDataCoverResultResults> Results { get; set; }
+                public class VideoModerationResultResponseBodyDataCoverResultResults : TeaModel {
+                    /// <summary>
+                    /// <para>Reserved field 1.</para>
+                    /// </summary>
+                    [NameInMap("AigcData")]
+                    [Validation(Required=false)]
+                    public VideoModerationResultResponseBodyDataCoverResultResultsAigcData AigcData { get; set; }
+                    public class VideoModerationResultResponseBodyDataCoverResultResultsAigcData : TeaModel {
+                        /// <summary>
+                        /// <para>The comprehensive large model forgery detection analysis report.</para>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <h4>General AIGC detection analysis</h4>
+                        /// <list type="bullet">
+                        /// <item><description><b>Tool rating</b>: Low (0.152)</description></item>
+                        /// <item><description><b>AI visible watermark</b>: None</description></item>
+                        /// <item><description><b>Visual key points</b>: The cover composition is natural, the lighting is consistent, and no structural distortions or logic faults common in AIGC are observed.</description></item>
+                        /// </list>
+                        /// </summary>
+                        [NameInMap("Explain")]
+                        [Validation(Required=false)]
+                        public string Explain { get; set; }
+
+                    }
+
+                    /// <summary>
+                    /// <para>The list of hits in the custom image library.</para>
+                    /// </summary>
+                    [NameInMap("CustomImage")]
+                    [Validation(Required=false)]
+                    public List<VideoModerationResultResponseBodyDataCoverResultResultsCustomImage> CustomImage { get; set; }
+                    public class VideoModerationResultResponseBodyDataCoverResultResultsCustomImage : TeaModel {
+                        /// <summary>
+                        /// <para>The ID of the matched custom image.</para>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>12345678</para>
+                        /// </summary>
+                        [NameInMap("ImageId")]
+                        [Validation(Required=false)]
+                        public string ImageId { get; set; }
+
+                        /// <summary>
+                        /// <para>The ID of the custom library.</para>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>1234</para>
+                        /// </summary>
+                        [NameInMap("LibId")]
+                        [Validation(Required=false)]
+                        public string LibId { get; set; }
+
+                    }
+
+                    /// <summary>
+                    /// <para>The logo information.</para>
+                    /// </summary>
+                    [NameInMap("LogoData")]
+                    [Validation(Required=false)]
+                    public List<VideoModerationResultResponseBodyDataCoverResultResultsLogoData> LogoData { get; set; }
+                    public class VideoModerationResultResponseBodyDataCoverResultResultsLogoData : TeaModel {
+                        /// <summary>
+                        /// <para>The location information of the identified figure.</para>
+                        /// </summary>
+                        [NameInMap("Location")]
+                        [Validation(Required=false)]
+                        public VideoModerationResultResponseBodyDataCoverResultResultsLogoDataLocation Location { get; set; }
+                        public class VideoModerationResultResponseBodyDataCoverResultResultsLogoDataLocation : TeaModel {
+                            /// <summary>
+                            /// <para>The height of the recognition area in pixels.</para>
+                            /// 
+                            /// <b>Example:</b>
+                            /// <para>120</para>
+                            /// </summary>
+                            [NameInMap("H")]
+                            [Validation(Required=false)]
+                            public int? H { get; set; }
+
+                            /// <summary>
+                            /// <para>The W value of the coordinate point.</para>
+                            /// 
+                            /// <b>Example:</b>
+                            /// <para>100</para>
+                            /// </summary>
+                            [NameInMap("W")]
+                            [Validation(Required=false)]
+                            public int? W { get; set; }
+
+                            /// <summary>
+                            /// <para>The distance from the top-left corner of the recognition area to the y-axis in pixels, with the top-left corner of the image as the coordinate origin.</para>
+                            /// 
+                            /// <b>Example:</b>
+                            /// <para>100</para>
+                            /// </summary>
+                            [NameInMap("X")]
+                            [Validation(Required=false)]
+                            public int? X { get; set; }
+
+                            /// <summary>
+                            /// <para>The distance from the top-left corner of the identified area to the x-axis, with the top-left corner of the image as the origin. Unit: pixels.</para>
+                            /// 
+                            /// <b>Example:</b>
+                            /// <para>80</para>
+                            /// </summary>
+                            [NameInMap("Y")]
+                            [Validation(Required=false)]
+                            public int? Y { get; set; }
+
+                        }
+
+                        /// <summary>
+                        /// <para>The confidence score, which ranges from 0 to 100 and is rounded to two decimal places.</para>
+                        /// </summary>
+                        [NameInMap("Logo")]
+                        [Validation(Required=false)]
+                        public List<VideoModerationResultResponseBodyDataCoverResultResultsLogoDataLogo> Logo { get; set; }
+                        public class VideoModerationResultResponseBodyDataCoverResultResultsLogoDataLogo : TeaModel {
+                            /// <summary>
+                            /// <para>The confidence score of the value.</para>
+                            /// 
+                            /// <b>Example:</b>
+                            /// <para>99</para>
+                            /// </summary>
+                            [NameInMap("Confidence")]
+                            [Validation(Required=false)]
+                            public long? Confidence { get; set; }
+
+                            /// <summary>
+                            /// <para>The label.</para>
+                            /// 
+                            /// <b>Example:</b>
+                            /// <para>pt_logotoSocialNetwork</para>
+                            /// </summary>
+                            [NameInMap("Label")]
+                            [Validation(Required=false)]
+                            public string Label { get; set; }
+
+                            /// <summary>
+                            /// <para>The display name of the service.</para>
+                            /// 
+                            /// <b>Example:</b>
+                            /// <para>Tiktok</para>
+                            /// </summary>
+                            [NameInMap("Name")]
+                            [Validation(Required=false)]
+                            public string Name { get; set; }
+
+                        }
+
+                    }
+
+                    /// <summary>
+                    /// <para>The code of the recognized public figure.</para>
+                    /// </summary>
+                    [NameInMap("PublicFigure")]
+                    [Validation(Required=false)]
+                    public List<VideoModerationResultResponseBodyDataCoverResultResultsPublicFigure> PublicFigure { get; set; }
+                    public class VideoModerationResultResponseBodyDataCoverResultResultsPublicFigure : TeaModel {
+                        /// <summary>
+                        /// <para>The code of the recognized public figure.</para>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>xxx001</para>
+                        /// </summary>
+                        [NameInMap("FigureId")]
+                        [Validation(Required=false)]
+                        public string FigureId { get; set; }
+
+                        /// <summary>
+                        /// <para>The name of the identified figure.</para>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>Zhang San</para>
+                        /// </summary>
+                        [NameInMap("FigureName")]
+                        [Validation(Required=false)]
+                        public string FigureName { get; set; }
+
+                        /// <summary>
+                        /// <para>The distance from the top-left corner of the identified area to the x-axis, with the top-left corner of the image as the origin. Unit: pixels.</para>
+                        /// </summary>
+                        [NameInMap("Location")]
+                        [Validation(Required=false)]
+                        public List<VideoModerationResultResponseBodyDataCoverResultResultsPublicFigureLocation> Location { get; set; }
+                        public class VideoModerationResultResponseBodyDataCoverResultResultsPublicFigureLocation : TeaModel {
+                            /// <summary>
+                            /// <para>The height of the text area. Unit: pixels.</para>
+                            /// 
+                            /// <b>Example:</b>
+                            /// <para>20</para>
+                            /// </summary>
+                            [NameInMap("H")]
+                            [Validation(Required=false)]
+                            public int? H { get; set; }
+
+                            /// <summary>
+                            /// <para>The W value of the coordinate point.</para>
+                            /// 
+                            /// <b>Example:</b>
+                            /// <para>20</para>
+                            /// </summary>
+                            [NameInMap("W")]
+                            [Validation(Required=false)]
+                            public int? W { get; set; }
+
+                            /// <summary>
+                            /// <para>The distance from the top-left corner of the face area to the y-axis in pixels, with the top-left corner of the image as the coordinate origin.</para>
+                            /// 
+                            /// <b>Example:</b>
+                            /// <para>20</para>
+                            /// </summary>
+                            [NameInMap("X")]
+                            [Validation(Required=false)]
+                            public int? X { get; set; }
+
+                            /// <summary>
+                            /// <para>The distance from the upper-left corner of the text area to the x-axis, with the upper-left corner of the image as the origin. Unit: pixels.</para>
+                            /// 
+                            /// <b>Example:</b>
+                            /// <para>20</para>
+                            /// </summary>
+                            [NameInMap("Y")]
+                            [Validation(Required=false)]
+                            public int? Y { get; set; }
+
+                        }
+
+                    }
+
+                    /// <summary>
+                    /// <para>The description corresponding to the label.</para>
+                    /// </summary>
+                    [NameInMap("Result")]
+                    [Validation(Required=false)]
+                    public List<VideoModerationResultResponseBodyDataCoverResultResultsResult> Result { get; set; }
+                    public class VideoModerationResultResponseBodyDataCoverResultResultsResult : TeaModel {
+                        /// <summary>
+                        /// <para>The confidence level of the label.</para>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>100</para>
+                        /// </summary>
+                        [NameInMap("Confidence")]
+                        [Validation(Required=false)]
+                        public float? Confidence { get; set; }
+
+                        /// <summary>
+                        /// <para>The label description.</para>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>Politics-related</para>
+                        /// </summary>
+                        [NameInMap("Description")]
+                        [Validation(Required=false)]
+                        public string Description { get; set; }
+
+                        /// <summary>
+                        /// <para>The label.</para>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>politics</para>
+                        /// </summary>
+                        [NameInMap("Label")]
+                        [Validation(Required=false)]
+                        public string Label { get; set; }
+
+                    }
+
+                    /// <summary>
+                    /// <para>The service.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>videoAigcDetector</para>
+                    /// </summary>
+                    [NameInMap("Service")]
+                    [Validation(Required=false)]
+                    public string Service { get; set; }
+
+                    /// <summary>
+                    /// <para>The text line and coordinate information.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>{&quot;ocrData&quot;:[&quot;Text in the image&quot;]}</para>
+                    /// </summary>
+                    [NameInMap("TextInImage")]
+                    [Validation(Required=false)]
+                    public Dictionary<string, object> TextInImage { get; set; }
+
+                    /// <summary>
+                    /// <para>The foundation model results.</para>
+                    /// </summary>
+                    [NameInMap("VlContent")]
+                    [Validation(Required=false)]
+                    public VideoModerationResultResponseBodyDataCoverResultResultsVlContent VlContent { get; set; }
+                    public class VideoModerationResultResponseBodyDataCoverResultResultsVlContent : TeaModel {
+                        /// <summary>
+                        /// <para>The output text of the foundation model.</para>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>The image displays a normal landscape with no violating content detected</para>
+                        /// </summary>
+                        [NameInMap("OutputText")]
+                        [Validation(Required=false)]
+                        public string OutputText { get; set; }
+
+                    }
+
+                }
+
+                /// <summary>
+                /// <para>The risk level.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>medium</para>
+                /// </summary>
+                [NameInMap("RiskLevel")]
+                [Validation(Required=false)]
+                public string RiskLevel { get; set; }
+
+                /// <summary>
+                /// <para>The status.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>Success</para>
+                /// </summary>
+                [NameInMap("Status")]
+                [Validation(Required=false)]
+                public string Status { get; set; }
 
             }
 
@@ -412,7 +776,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                         public string ContentProducer { get; set; }
 
                         /// <summary>
-                        /// <para>The name, ID, or code of the distribution platform. For services that provide artificial intelligence generated and synthesized content, this value can be the same as ContentProducer.</para>
+                        /// <para>The name, ID, or code of the distribution platform. For services that provide artificial intelligence generated or synthesized content, this value can be the same as ContentProducer.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>001191******M000100Y43</para>
@@ -422,13 +786,13 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                         public string ContentPropagator { get; set; }
 
                         /// <summary>
-                        /// <para>Indicates whether the content is generated by artificial intelligence. Valid values:</para>
+                        /// <para>Indicates whether the content is generated by AI. Valid values:</para>
                         /// <list type="bullet">
-                        /// <item><description><para>1: The content is produced by artificial intelligence content generation and synthesis.</para>
+                        /// <item><description><para>1: The content is generated or synthesized through artificial intelligence content generation.</para>
                         /// </description></item>
-                        /// <item><description><para>2: (For distribution platforms only) The content may be produced by artificial intelligence content generation and synthesis.</para>
+                        /// <item><description><para>2: (Distribution platforms only) The content may be generated or synthesized by artificial intelligence.</para>
                         /// </description></item>
-                        /// <item><description><para>3: (For distribution platforms only) The content is suspected to be produced by artificial intelligence content generation and synthesis.</para>
+                        /// <item><description><para>3: (Distribution platforms only) The content is suspected to be generated or synthesized through artificial intelligence content generation.</para>
                         /// </description></item>
                         /// </list>
                         /// 
@@ -450,7 +814,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                         public string ProduceID { get; set; }
 
                         /// <summary>
-                        /// <para>The content distribution ID, which is a unique identifier assigned by the distribution platform to the distributed synthesized content.</para>
+                        /// <para>The content propagation ID, which is a unique identifier assigned by the distribution platform to the distributed generated or synthesized content.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>123******456</para>
@@ -460,8 +824,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                         public string PropagateID { get; set; }
 
                         /// <summary>
-                        /// <para>The reserved field.</para>
-                        /// <para>This field can store information used by the synthetic content service provider to independently implement security protection and ensure the integrity of the content and identifiers. Secure storage and verification of key information can be implemented through a hash mechanism based on ContentProducer and ProduceID.</para>
+                        /// <para>The reserved field. This field can store information used by the generative synthesis service provider to independently carry out security protection and protect the integrity of the content and identifiers. Key information can be securely stored and verified through a hash mechanism based on ContentProducer and ProduceID.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>d41d**********427e</para>
@@ -471,8 +834,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                         public string ReservedCode1 { get; set; }
 
                         /// <summary>
-                        /// <para>The reserved field.</para>
-                        /// <para>This field can store information used by the content distribution service provider to independently implement security protection and ensure the integrity of the content and identifiers. Secure storage and verification of key information can be implemented through a hash mechanism based on ContentProducer and ProduceID.</para>
+                        /// <para>The reserved field. This field can store information used by the content distribution service provider to independently carry out security protection and protect the integrity of the content and identifiers. Key information can be securely stored and verified through a hash mechanism based on ContentProducer and ProduceID.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>d41d**********427e</para>
@@ -515,7 +877,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                 public int? FrameNum { get; set; }
 
                 /// <summary>
-                /// <para>The summary of labels for video frames.</para>
+                /// <para>The summary of video frame tags.</para>
                 /// </summary>
                 [NameInMap("FrameSummarys")]
                 [Validation(Required=false)]
@@ -532,7 +894,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                     public string Description { get; set; }
 
                     /// <summary>
-                    /// <para>The label of the video frame.</para>
+                    /// <para>The video frame tag.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>violent_armedForces</para>
@@ -542,7 +904,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                     public string Label { get; set; }
 
                     /// <summary>
-                    /// <para>The number of times the label appears.</para>
+                    /// <para>The number of times the tag appears.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>8</para>
@@ -554,14 +916,14 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                 }
 
                 /// <summary>
-                /// <para>The information about the captured video frames that contain matched labels.</para>
+                /// <para>The information about the video frames that contain matched tags.</para>
                 /// </summary>
                 [NameInMap("Frames")]
                 [Validation(Required=false)]
                 public List<VideoModerationResultResponseBodyDataFrameResultFrames> Frames { get; set; }
                 public class VideoModerationResultResponseBodyDataFrameResultFrames : TeaModel {
                     /// <summary>
-                    /// <para>The offset of the captured frame.</para>
+                    /// <para>The frame capture offset.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>338</para>
@@ -571,28 +933,28 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                     public float? Offset { get; set; }
 
                     /// <summary>
-                    /// <para>The details of the frame moderation result.</para>
+                    /// <para>The details of the frame detection results.</para>
                     /// </summary>
                     [NameInMap("Results")]
                     [Validation(Required=false)]
                     public List<VideoModerationResultResponseBodyDataFrameResultFramesResults> Results { get; set; }
                     public class VideoModerationResultResponseBodyDataFrameResultFramesResults : TeaModel {
                         /// <summary>
-                        /// <para>The AIGC-related detection results.</para>
+                        /// <para>The AIGC detection results.</para>
                         /// </summary>
                         [NameInMap("AigcData")]
                         [Validation(Required=false)]
                         public VideoModerationResultResponseBodyDataFrameResultFramesResultsAigcData AigcData { get; set; }
                         public class VideoModerationResultResponseBodyDataFrameResultFramesResultsAigcData : TeaModel {
                             /// <summary>
-                            /// <para>The corresponding detailed explanation.</para>
+                            /// <para>The detailed explanation.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <h4>General AIGC detection analysis</h4>
                             /// <list type="bullet">
                             /// <item><description><b>Tool rating</b>: Low (0.152)</description></item>
                             /// <item><description><b>AI visible watermark</b>: None</description></item>
-                            /// <item><description><b>Visual key points</b>: The certificate layout is standard, the font rendering is normal, and no structural distortions or logical errors common in AIGC are observed</description></item>
+                            /// <item><description><b>Visual key points</b>: The document layout is standard, the font rendering is normal, and no structural distortions or logic faults common in AIGC are observed.</description></item>
                             /// </list>
                             /// </summary>
                             [NameInMap("Explain")]
@@ -602,7 +964,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                         }
 
                         /// <summary>
-                        /// <para>The information about the matched custom image library.</para>
+                        /// <para>The information about the matched custom image library, returned when a custom image library is matched.</para>
                         /// </summary>
                         [NameInMap("CustomImage")]
                         [Validation(Required=false)]
@@ -631,7 +993,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                         }
 
                         /// <summary>
-                        /// <para>The logo information returned when a logo is detected in the video.</para>
+                        /// <para>The logo information, returned when the video contains a logo.</para>
                         /// </summary>
                         [NameInMap("LogoData")]
                         [Validation(Required=false)]
@@ -694,7 +1056,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                             public List<VideoModerationResultResponseBodyDataFrameResultFramesResultsLogoDataLogo> Logo { get; set; }
                             public class VideoModerationResultResponseBodyDataFrameResultFramesResultsLogoDataLogo : TeaModel {
                                 /// <summary>
-                                /// <para>The confidence score. Valid values: 0 to 100. The score is accurate to two decimal places.</para>
+                                /// <para>The confidence score, which ranges from 0 to 100 and is rounded to two decimal places.</para>
                                 /// 
                                 /// <b>Example:</b>
                                 /// <para>99</para>
@@ -714,7 +1076,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                                 public string Label { get; set; }
 
                                 /// <summary>
-                                /// <para>The logo name.</para>
+                                /// <para>The name of the logo.</para>
                                 /// 
                                 /// <b>Example:</b>
                                 /// <para>** Satellite TV</para>
@@ -728,7 +1090,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                         }
 
                         /// <summary>
-                        /// <para>The recognized public figure when a specific person is detected in the video.</para>
+                        /// <para>The code of the recognized public figure, returned when the video contains a specific public figure.</para>
                         /// </summary>
                         [NameInMap("PublicFigure")]
                         [Validation(Required=false)]
@@ -782,7 +1144,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                                 public int? W { get; set; }
 
                                 /// <summary>
-                                /// <para>The x-coordinate of the starting point.</para>
+                                /// <para>The X-coordinate of the starting point.</para>
                                 /// 
                                 /// <b>Example:</b>
                                 /// <para>111</para>
@@ -792,7 +1154,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                                 public int? X { get; set; }
 
                                 /// <summary>
-                                /// <para>The y-coordinate of the starting point.</para>
+                                /// <para>The Y-coordinate of the starting point.</para>
                                 /// 
                                 /// <b>Example:</b>
                                 /// <para>222</para>
@@ -806,14 +1168,14 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                         }
 
                         /// <summary>
-                        /// <para>The details of the matched result.</para>
+                        /// <para>The details of the matched results.</para>
                         /// </summary>
                         [NameInMap("Result")]
                         [Validation(Required=false)]
                         public List<VideoModerationResultResponseBodyDataFrameResultFramesResultsResult> Result { get; set; }
                         public class VideoModerationResultResponseBodyDataFrameResultFramesResultsResult : TeaModel {
                             /// <summary>
-                            /// <para>The confidence score. Valid values: 0 to 100. The score is accurate to two decimal places.</para>
+                            /// <para>The confidence score, which ranges from 0 to 100 and is rounded to two decimal places.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>50</para>
@@ -833,7 +1195,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                             public string Description { get; set; }
 
                             /// <summary>
-                            /// <para>The category of the moderation result.</para>
+                            /// <para>The classification of the detection result.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>bloody</para>
@@ -845,7 +1207,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                         }
 
                         /// <summary>
-                        /// <para>The type of the image moderation service.</para>
+                        /// <para>The image moderation service type.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>tonalityImprove</para>
@@ -858,21 +1220,21 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                         /// <para>The text information in the matched image.</para>
                         /// 
                         /// <b>Example:</b>
-                        /// <para>{&quot;OcrDatas&quot;:[&quot;Great Wall Ora&quot;]}</para>
+                        /// <para>{&quot;OcrDatas&quot;:[&quot;Great Wall ORA&quot;]}</para>
                         /// </summary>
                         [NameInMap("TextInImage")]
                         [Validation(Required=false)]
                         public Dictionary<string, object> TextInImage { get; set; }
 
                         /// <summary>
-                        /// <para>The large model results.</para>
+                        /// <para>The foundation model results.</para>
                         /// </summary>
                         [NameInMap("VlContent")]
                         [Validation(Required=false)]
                         public VideoModerationResultResponseBodyDataFrameResultFramesResultsVlContent VlContent { get; set; }
                         public class VideoModerationResultResponseBodyDataFrameResultFramesResultsVlContent : TeaModel {
                             /// <summary>
-                            /// <para>The output text of the large model.</para>
+                            /// <para>The output text of the foundation model.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>in the picture XXX</para>
@@ -906,7 +1268,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                     public string RiskLevel { get; set; }
 
                     /// <summary>
-                    /// <para>The temporary URL of the captured frame image.</para>
+                    /// <para>The temporary access URL of the captured frame image.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para><a href="http://xxxx.abc.jpg">http://xxxx.abc.jpg</a></para>
@@ -999,6 +1361,182 @@ namespace AlibabaCloud.SDK.Green20220302.Models
             [Validation(Required=false)]
             public string TaskId { get; set; }
 
+            /// <summary>
+            /// <para>The title detection results.</para>
+            /// </summary>
+            [NameInMap("TitleResult")]
+            [Validation(Required=false)]
+            public VideoModerationResultResponseBodyDataTitleResult TitleResult { get; set; }
+            public class VideoModerationResultResponseBodyDataTitleResult : TeaModel {
+                /// <summary>
+                /// <para>The error code.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>404</para>
+                /// </summary>
+                [NameInMap("ErrorCode")]
+                [Validation(Required=false)]
+                public int? ErrorCode { get; set; }
+
+                /// <summary>
+                /// <para>The safe English error message.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>content is blank</para>
+                /// </summary>
+                [NameInMap("ErrorMessage")]
+                [Validation(Required=false)]
+                public string ErrorMessage { get; set; }
+
+                /// <summary>
+                /// <para>The text detection result.</para>
+                /// </summary>
+                [NameInMap("Result")]
+                [Validation(Required=false)]
+                public List<VideoModerationResultResponseBodyDataTitleResultResult> Result { get; set; }
+                public class VideoModerationResultResponseBodyDataTitleResultResult : TeaModel {
+                    /// <summary>
+                    /// <para>The confidence level.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>50</para>
+                    /// </summary>
+                    [NameInMap("Confidence")]
+                    [Validation(Required=false)]
+                    public float? Confidence { get; set; }
+
+                    /// <summary>
+                    /// <para>The list of matched custom libraries.</para>
+                    /// </summary>
+                    [NameInMap("CustomizedHit")]
+                    [Validation(Required=false)]
+                    public List<VideoModerationResultResponseBodyDataTitleResultResultCustomizedHit> CustomizedHit { get; set; }
+                    public class VideoModerationResultResponseBodyDataTitleResultResultCustomizedHit : TeaModel {
+                        /// <summary>
+                        /// <para>The custom keywords.</para>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>fxxk</para>
+                        /// </summary>
+                        [NameInMap("KeyWords")]
+                        [Validation(Required=false)]
+                        public string KeyWords { get; set; }
+
+                        /// <summary>
+                        /// <para>The name of the custom library.</para>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>Sample image library</para>
+                        /// </summary>
+                        [NameInMap("LibName")]
+                        [Validation(Required=false)]
+                        public string LibName { get; set; }
+
+                    }
+
+                    /// <summary>
+                    /// <para>The description.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>Suspected prohibited content</para>
+                    /// </summary>
+                    [NameInMap("Description")]
+                    [Validation(Required=false)]
+                    public string Description { get; set; }
+
+                    /// <summary>
+                    /// <para>The label.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>porn</para>
+                    /// </summary>
+                    [NameInMap("Label")]
+                    [Validation(Required=false)]
+                    public string Label { get; set; }
+
+                    /// <summary>
+                    /// <para>The risk level.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>none</para>
+                    /// </summary>
+                    [NameInMap("RiskLevel")]
+                    [Validation(Required=false)]
+                    public string RiskLevel { get; set; }
+
+                    /// <summary>
+                    /// <para>The list of risk positions.</para>
+                    /// </summary>
+                    [NameInMap("RiskPositions")]
+                    [Validation(Required=false)]
+                    public List<VideoModerationResultResponseBodyDataTitleResultResultRiskPositions> RiskPositions { get; set; }
+                    public class VideoModerationResultResponseBodyDataTitleResultResultRiskPositions : TeaModel {
+                        /// <summary>
+                        /// <para>The end position.</para>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>3</para>
+                        /// </summary>
+                        [NameInMap("EndPos")]
+                        [Validation(Required=false)]
+                        public int? EndPos { get; set; }
+
+                        /// <summary>
+                        /// <para>The detected sensitive word.</para>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>fxxk</para>
+                        /// </summary>
+                        [NameInMap("RiskWord")]
+                        [Validation(Required=false)]
+                        public string RiskWord { get; set; }
+
+                        /// <summary>
+                        /// <para>The start position.</para>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>0</para>
+                        /// </summary>
+                        [NameInMap("StartPos")]
+                        [Validation(Required=false)]
+                        public int? StartPos { get; set; }
+
+                    }
+
+                    /// <summary>
+                    /// <para>The matched risk content.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>fxxk</para>
+                    /// </summary>
+                    [NameInMap("RiskWords")]
+                    [Validation(Required=false)]
+                    public string RiskWords { get; set; }
+
+                }
+
+                /// <summary>
+                /// <para>The detection result status.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>Fail</para>
+                /// </summary>
+                [NameInMap("Status")]
+                [Validation(Required=false)]
+                public string Status { get; set; }
+
+                /// <summary>
+                /// <para>The title detection results.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>This is a title</para>
+                /// </summary>
+                [NameInMap("Text")]
+                [Validation(Required=false)]
+                public string Text { get; set; }
+
+            }
+
         }
 
         /// <summary>
@@ -1012,7 +1550,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request. It is a unique identifier generated by Alibaba Cloud for the request and can be used for troubleshooting.</para>
+        /// <para>The ID of the request. This unique identifier is generated by Alibaba Cloud for the request and can be used for troubleshooting.</para>
         /// 
         /// <b>Example:</b>
         /// <para>6CF2815C-C8C7-4A01-B52E-FF6E24F53492</para>

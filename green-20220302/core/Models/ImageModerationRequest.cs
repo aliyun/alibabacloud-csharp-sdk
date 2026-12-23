@@ -10,24 +10,14 @@ namespace AlibabaCloud.SDK.Green20220302.Models
 {
     public class ImageModerationRequest : TeaModel {
         /// <summary>
-        /// <para>The detection types supported by Image Moderation Enhanced Edition. Valid values:</para>
+        /// <para>The detection types supported by Enhanced Image Moderation. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>baselineCheck: general baseline check</description></item>
-        /// <item><description>baselineCheck_pro: general baseline check (Professional Edition)</description></item>
-        /// <item><description>baselineCheck_cb: general baseline check (Overseas Edition)</description></item>
-        /// <item><description>tonalityImprove: content governance detection</description></item>
-        /// <item><description>aigcCheck: AIGC image detection</description></item>
-        /// <item><description>aigcViolationDetection: AIGC image infringement detection</description></item>
-        /// <item><description>aigcDetector: AIGC image generation determination</description></item>
-        /// <item><description>profilePhotoCheck: profile picture detection</description></item>
-        /// <item><description>postImageCheck: post and comment image detection</description></item>
-        /// <item><description>advertisingCheck: marketing material detection</description></item>
-        /// <item><description>liveStreamCheck: video or live stream screenshot detection</description></item>
-        /// <item><description>generalOcr: general image and text OCR</description></item>
-        /// <item><description>generalRecognition: universal image recognition</description></item>
-        /// <item><description>postImageCheckByVL: image moderation service with large and small model fusion</description></item>
-        /// <item><description>postImageCheckByVL_cb: image moderation service with large and small model fusion (Overseas Edition)</description></item>
-        /// <item><description>baselineCheckByVL: general image moderation large model service</description></item>
+        /// <item><description>postImageCheckByVL: image moderation service integrating large and small models</description></item>
+        /// <item><description>postImageCheckByVL_cb: image moderation service integrating large and small models (Global Edition)</description></item>
+        /// <item><description>adCheckByVL: ad traffic diversion detection service based on large models</description></item>
+        /// <item><description>baselineCheckByVL: general-purpose image moderation large model service</description></item>
+        /// <item><description>aigcDetectorFull: AI-generated image detection with implicit identifiers</description></item>
+        /// <item><description>aigcDetector_ultra: AI-generated image detection (Ultimate Edition)</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -40,9 +30,9 @@ namespace AlibabaCloud.SDK.Green20220302.Models
         /// <summary>
         /// <para>The parameter set for the content moderation object. The value is a JSON string.</para>
         /// <list type="bullet">
-        /// <item><description>imageUrl: the URL of the object to be moderated. Required.</description></item>
-        /// <item><description>dataId: the data ID corresponding to the moderation object. Optional.</description></item>
-        /// <item><description>referer: the Referer request header, used for scenarios such as hotlink protection. Optional.</description></item>
+        /// <item><description>imageUrl: the URL of the object to be moderated. This parameter is required.</description></item>
+        /// <item><description>dataId: the data ID of the object to be moderated. This parameter is optional.</description></item>
+        /// <item><description>referer: the Referer request header, which is used in scenarios such as hotlink protection. This parameter is optional.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

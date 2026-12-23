@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
 {
     public class TextModerationPlusResponseBody : TeaModel {
         /// <summary>
-        /// <para>The return code. A value of 200 indicates success.</para>
+        /// <para>The status code. A value of 200 indicates success.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
         public TextModerationPlusResponseBodyData Data { get; set; }
         public class TextModerationPlusResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The AccountId parameter specified in the request.</para>
+            /// <para>The AccountId parameter provided in the request.</para>
             /// 
             /// <b>Example:</b>
             /// <para>123456789</para>
@@ -44,10 +44,10 @@ namespace AlibabaCloud.SDK.Green20220302.Models
             public List<TextModerationPlusResponseBodyDataAdvice> Advice { get; set; }
             public class TextModerationPlusResponseBodyDataAdvice : TeaModel {
                 /// <summary>
-                /// <para>The answer.</para>
+                /// <para>The reply.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>This is a sample answer</para>
+                /// <para>This is a sample reply</para>
                 /// </summary>
                 [NameInMap("Answer")]
                 [Validation(Required=false)]
@@ -137,7 +137,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
             /// <summary>
             /// <para>The data ID of the moderated object.</para>
             /// <remarks>
-            /// <para>If dataId is specified in the request parameters, the corresponding data ID is returned here.</para>
+            /// <para>If you specify the dataId request parameter, the corresponding data ID is returned.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -175,7 +175,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                     /// <para>The output content.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>Normal. The text contains no risky content</para>
+                    /// <para>Normal. No risk content is detected in the text</para>
                     /// </summary>
                     [NameInMap("OutputText")]
                     [Validation(Required=false)]
@@ -186,7 +186,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
             }
 
             /// <summary>
-            /// <para>The ID of the manual moderation task.</para>
+            /// <para>The ID of the manual review task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>xxxxx-xxxxx</para>
@@ -213,7 +213,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                 public float? Confidence { get; set; }
 
                 /// <summary>
-                /// <para>The custom keyword matches.</para>
+                /// <para>The matched custom keywords.</para>
                 /// </summary>
                 [NameInMap("CustomizedHit")]
                 [Validation(Required=false)]
@@ -223,7 +223,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                     /// <para>The matched keywords, separated by commas.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>Custom keywords</para>
+                    /// <para>Custom keyword</para>
                     /// </summary>
                     [NameInMap("KeyWords")]
                     [Validation(Required=false)]
@@ -262,7 +262,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                 public string Label { get; set; }
 
                 /// <summary>
-                /// <para>The position information of risk words.</para>
+                /// <para>The position information of the risk words.</para>
                 /// </summary>
                 [NameInMap("RiskPositions")]
                 [Validation(Required=false)]
@@ -279,7 +279,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                     public int? EndPos { get; set; }
 
                     /// <summary>
-                    /// <para>The violating keyword.</para>
+                    /// <para>The non-compliant keyword.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>Word A</para>
