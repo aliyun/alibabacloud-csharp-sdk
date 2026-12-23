@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string DirectoryId { get; set; }
 
         /// <summary>
-        /// <para>The public URL of the document. This value is echoed from the request parameter.</para>
+        /// <para>The public URL of the document (echoed from the request parameter).</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="https://example.com/winnexo/resource">https://example.com/winnexo/resource</a></para>
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Scope { get; set; }
 
         /// <summary>
-        /// <para>The unique identifier on the business system side, which is the business ID.</para>
+        /// <para>The unique identifier in the business system, which is the business ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>8</para>
@@ -102,7 +102,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         /// <summary>
         /// <para>The refund status. If the refund is in progress, you must query and confirm the refund status. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>SUCCESS: Succeeded.</description></item>
+        /// <item><description>SUCCESS: All succeeded.</description></item>
         /// <item><description>FAIL: Failed.</description></item>
         /// <item><description>WAIT_PAY: Waiting for refund.</description></item>
         /// <item><description>EXPIRE: Expired.</description></item>

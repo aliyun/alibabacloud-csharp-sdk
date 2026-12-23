@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The unique identifier on the business system side, that is, the business ID.</para>
+        /// <para>The unique identifier on the business system side, which is the business ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -73,7 +73,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string SourceType { get; set; }
 
         /// <summary>
-        /// <para>The task running status.</para>
+        /// <para>The running status of the task.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

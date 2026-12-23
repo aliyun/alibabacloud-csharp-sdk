@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
 {
     public class CreateGroupDingtalkChatResponseBody : TeaModel {
         /// <summary>
-        /// <para>The chat ID, which is generally used for JSSDK.</para>
+        /// <para>The chat ID. This parameter is typically used for JSSDK.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cidxxxxxxxx</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string GroupId { get; set; }
 
         /// <summary>
-        /// <para>The description of the status code.</para>
+        /// <para>The status code description.</para>
         /// 
         /// <b>Example:</b>
         /// <para>The current zone list is illegal.</para>
@@ -73,7 +73,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         /// <para>The image name.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Customer project group</para>
+        /// <para>Customer Project Group</para>
         /// </summary>
         [NameInMap("name")]
         [Validation(Required=false)]
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Scope { get; set; }
 
         /// <summary>
-        /// <para>The data source ID, which is unique within the tenant.</para>
+        /// <para>The data source ID. The ID is unique within the tenant.</para>
         /// 
         /// <b>Example:</b>
         /// <para>exampleSourceId</para>

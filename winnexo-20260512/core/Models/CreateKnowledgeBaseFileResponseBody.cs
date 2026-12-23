@@ -70,11 +70,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The export scope. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description>ALL: all.</description></item>
-        /// <item><description>SELECT: selected rows.</description></item>
-        /// </list>
+        /// <para>The export scope. Valid values: ALL: all data. SELECT: selected rows.</para>
         /// 
         /// <b>Example:</b>
         /// <para>user_info projects pull_requests hook gists emails</para>
@@ -84,7 +80,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Scope { get; set; }
 
         /// <summary>
-        /// <para>The unique identifier on the business system side, which is the business ID.</para>
+        /// <para>The unique identifier in the business system, which is the business ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2001549</para>

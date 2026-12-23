@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
 {
     public class QueryPrimaryObjectDataResponseBody : TeaModel {
         /// <summary>
-        /// <para>The business status code. A value of 200 indicates success. A failure returns a backend error code (ERR.* / InvalidParameter.*).</para>
+        /// <para>The business status code. A value of 200 indicates success. A backend error code (ERR.* or InvalidParameter.*) indicates failure.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -20,17 +20,17 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The list of incremental information.</para>
+        /// <para>The incremental information list.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>string_value</para>
+        /// <para>[{&quot;name&quot;:&quot;Sample customer&quot;}]</para>
         /// </summary>
         [NameInMap("items")]
         [Validation(Required=false)]
         public List<Dictionary<string, string>> Items { get; set; }
 
         /// <summary>
-        /// <para>The error description. This parameter is empty if the request is successful.</para>
+        /// <para>The error message. This field is empty if the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ok</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public long? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The request trace ID.</para>
+        /// <para>The request tracking ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>019FF406-1B10-0065-A97D-2D1920C2A03D</para>

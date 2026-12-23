@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The mirror name.</para>
+        /// <para>The name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Project plan</para>
@@ -112,9 +112,9 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         /// <summary>
         /// <para>The signing status. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>CREATED: created but not signed</description></item>
-        /// <item><description>SUCCESS: signed successfully</description></item>
-        /// <item><description>STOP: terminated</description></item>
+        /// <item><description>CREATED: Created but not signed.</description></item>
+        /// <item><description>SUCCESS: Signed successfully.</description></item>
+        /// <item><description>STOP: Terminated.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

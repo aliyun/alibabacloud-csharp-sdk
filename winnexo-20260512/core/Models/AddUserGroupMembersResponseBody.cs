@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
 {
     public class AddUserGroupMembersResponseBody : TeaModel {
         /// <summary>
-        /// <para>The number of user group member relationships that were actually added.</para>
+        /// <para>The actual number of user group member relationships added.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The request trace ID.</para>
+        /// <para>The request tracking ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>019FF406-1B10-0065-A97D-2D1920C2A03D</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The number of requested members before deduplication.</para>
+        /// <para><b>The number of requested members before deduplication.</b></para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public long? RequestedCount { get; set; }
 
         /// <summary>
-        /// <para>The ID of the target user group.</para>
+        /// <para><b>The ID of the target user group.</b></para>
         /// 
         /// <b>Example:</b>
         /// <para>7ea8973f-7a5c-4e8a-956b-4fe0e7e2eb11</para>

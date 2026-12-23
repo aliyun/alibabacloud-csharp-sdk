@@ -69,7 +69,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         }
 
         /// <summary>
-        /// <para>The list of target user IDs for the transfer (1 to 100).</para>
+        /// <para>The list of target user IDs for the transfer. Valid values: 1 to 100.</para>
         /// 
         /// <b>Example:</b>
         /// <para>todo_abc123</para>

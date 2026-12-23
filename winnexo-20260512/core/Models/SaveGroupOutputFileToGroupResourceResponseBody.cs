@@ -57,17 +57,17 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string ErrorCode { get; set; }
 
             /// <summary>
-            /// <para>The error description (internationalized based on the request locale), returned when the operation fails.</para>
+            /// <para>The error description, returned when the operation fails. The description is internationalized based on the requested locale.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Group output does not exist</para>
+            /// <para>The group deliverable does not exist</para>
             /// </summary>
             [NameInMap("errorMessage")]
             [Validation(Required=false)]
             public string ErrorMessage { get; set; }
 
             /// <summary>
-            /// <para>The output item ID.</para>
+            /// <para>The deliverable detail ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>item-1</para>

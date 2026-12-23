@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
 {
     public class UpdateGraphInfoResponseBody : TeaModel {
         /// <summary>
-        /// <para>The business description of the graph. If this parameter is not specified, the value is an empty string.</para>
+        /// <para>The business description of the graph. If not configured, this parameter is an empty string.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Customer domain semantic graph</para>
@@ -33,14 +33,14 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         /// <para>The display name.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>CRM Graph</para>
+        /// <para>CRM graph</para>
         /// </summary>
         [NameInMap("displayName")]
         [Validation(Required=false)]
         public string DisplayName { get; set; }
 
         /// <summary>
-        /// <para>The name of the graph.</para>
+        /// <para>The graph name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>crm_graph</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string GraphName { get; set; }
 
         /// <summary>
-        /// <para>The description of the status code.</para>
+        /// <para>The status code description.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ok</para>

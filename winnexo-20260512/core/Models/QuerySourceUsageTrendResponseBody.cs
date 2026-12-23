@@ -50,10 +50,10 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public List<QuerySourceUsageTrendResponseBodyTrend> Trend { get; set; }
         public class QuerySourceUsageTrendResponseBodyTrend : TeaModel {
             /// <summary>
-            /// <para>The start time of the natural bucket with the selected time zone. The first bucket may start earlier than the startTime.</para>
+            /// <para>The start time of the natural bucket with the selected time zone. The first bucket may start earlier than startTime.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Start time of the natural bucket with the selected time zone. The first bucket may start earlier than the startTime</para>
+            /// <para>The start time of the natural bucket with the selected time zone. The first bucket may start earlier than startTime</para>
             /// </summary>
             [NameInMap("bucketStart")]
             [Validation(Required=false)]
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public long? RetrievalCount { get; set; }
 
             /// <summary>
-            /// <para>The deduplicated number of sources with retrieval events.</para>
+            /// <para>The deduplicated number of sources that have retrieval events.</para>
             /// 
             /// <b>Example:</b>
             /// <para>5</para>
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public long? SourceCount { get; set; }
 
             /// <summary>
-            /// <para>The number of times used by the agent.</para>
+            /// <para>The number of times used in agents.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public long? UsageCount { get; set; }
 
             /// <summary>
-            /// <para>The deduplicated number of sources with usage events.</para>
+            /// <para>The deduplicated number of sources that have usage events.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
 {
     public class EnableConversationShareResponseBody : TeaModel {
         /// <summary>
-        /// <para>The result code. A value of SUCCESS indicates success. For failures, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.</para>
+        /// <para>SUCCESS indicates success. For failures, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the source single-chat session.</para>
+        /// <para>The source single-chat session ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>exampleSessionId</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string ShareEnabledAt { get; set; }
 
         /// <summary>
-        /// <para>The relative path for in-site sharing. This value is empty when sharing is disabled.</para>
+        /// <para>The relative path for in-site sharing. This field is empty when sharing is disabled.</para>
         /// 
         /// <b>Example:</b>
         /// <para>/10001/share/chat/token</para>
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string SharePath { get; set; }
 
         /// <summary>
-        /// <para>The sharing token. This token is present when sharing is enabled and can be used to access the public sharing preview API operation.</para>
+        /// <para>The share token, which is present when sharing is enabled. You can use this token to access the public share preview API operation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>exampleShareToken</para>
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string ShareToken { get; set; }
 
         /// <summary>
-        /// <para>The absolute URL of the current sharing link. This value is empty when sharing is disabled.</para>
+        /// <para>The absolute URL of the current share. This field is empty when sharing is disabled.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="https://example.com/10001/share/chat/token">https://example.com/10001/share/chat/token</a></para>

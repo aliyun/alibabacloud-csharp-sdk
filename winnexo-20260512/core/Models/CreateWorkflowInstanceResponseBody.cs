@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The collaboration workspace ID.</para>
+        /// <para>The ID of the collaboration workspace.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cg_20261016_abc123</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string CreatedAt { get; set; }
 
         /// <summary>
-        /// <para>The first active node. This value is null in the desired state.</para>
+        /// <para>The first active node. This value is null in the terminal state.</para>
         /// </summary>
         [NameInMap("currentNode")]
         [Validation(Required=false)]
@@ -90,14 +90,14 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             /// <para>The display name of the node.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Requirement Confirmation</para>
+            /// <para>Requirement confirmation</para>
             /// </summary>
             [NameInMap("nodeName")]
             [Validation(Required=false)]
             public string NodeName { get; set; }
 
             /// <summary>
-            /// <para>The actual node type. Valid values: AGENT, HUMAN, and CONDITION.</para>
+            /// <para>The actual node type, such as AGENT, HUMAN, or CONDITION.</para>
             /// 
             /// <b>Example:</b>
             /// <para>AGENT</para>
@@ -159,14 +159,14 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             /// <para>The display name of the node.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Requirement Confirmation</para>
+            /// <para>Requirement confirmation</para>
             /// </summary>
             [NameInMap("nodeName")]
             [Validation(Required=false)]
             public string NodeName { get; set; }
 
             /// <summary>
-            /// <para>The actual node type. Valid values: AGENT, HUMAN, and CONDITION.</para>
+            /// <para>The actual node type, such as AGENT, HUMAN, or CONDITION.</para>
             /// 
             /// <b>Example:</b>
             /// <para>AGENT</para>
@@ -188,7 +188,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         }
 
         /// <summary>
-        /// <para>The time when the current plan reached the desired state. This value is null if the plan has not ended.</para>
+        /// <para>The time when the current plan reached the terminal state. This value is null if the plan has not ended.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2026-10-16T10:30:00+08:00</para>
@@ -198,10 +198,10 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string EndedAt { get; set; }
 
         /// <summary>
-        /// <para>The external initiator label. This label is not used for authentication.</para>
+        /// <para>The label of the external initiator. This field is not used for authentication.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>External Initiator Zhang San</para>
+        /// <para>External initiator Zhang San</para>
         /// </summary>
         [NameInMap("initiator")]
         [Validation(Required=false)]
@@ -238,7 +238,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string PauseScope { get; set; }
 
         /// <summary>
-        /// <para>The current physical plan revision ID.</para>
+        /// <para>The revision ID of the current physical plan.</para>
         /// 
         /// <b>Example:</b>
         /// <para>plan_20261016_abc123</para>
@@ -248,7 +248,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string PlanId { get; set; }
 
         /// <summary>
-        /// <para>The visible graph progress.</para>
+        /// <para>The progress of the visible graph.</para>
         /// </summary>
         [NameInMap("progress")]
         [Validation(Required=false)]
@@ -265,7 +265,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public long? CompletedCount { get; set; }
 
             /// <summary>
-            /// <para>The total number of visible nodes in the current graph. This is not fixed to six nodes.</para>
+            /// <para>The total number of visible nodes in the current graph, which is not fixed to six.</para>
             /// 
             /// <b>Example:</b>
             /// <para>5</para>
@@ -297,7 +297,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string ReviewStatus { get; set; }
 
         /// <summary>
-        /// <para>The current physical plan revision number.</para>
+        /// <para>The revision number of the current physical plan.</para>
         /// 
         /// <b>Example:</b>
         /// <para>3</para>
@@ -307,7 +307,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public long? Revision { get; set; }
 
         /// <summary>
-        /// <para>The current run ID. This ID changes after a restart.</para>
+        /// <para>The ID of the current run. This ID changes after a restart.</para>
         /// 
         /// <b>Example:</b>
         /// <para>run_20261016_abc123</para>
@@ -317,7 +317,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string RunId { get; set; }
 
         /// <summary>
-        /// <para>The raw runtime status. Valid values: BUILDING, RUNNING, SUCCEEDED, FAILED, and CANCELLED.</para>
+        /// <para>The raw runtime status, such as BUILDING, RUNNING, SUCCEEDED, FAILED, or CANCELLED.</para>
         /// 
         /// <b>Example:</b>
         /// <para>RUNNING</para>
@@ -357,7 +357,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>The workflow template ID bound during creation.</para>
+        /// <para>The ID of the workflow template bound at creation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>wft_20261016_abc123</para>
@@ -367,17 +367,17 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string TemplateId { get; set; }
 
         /// <summary>
-        /// <para>The current requirement title.</para>
+        /// <para>The current title of the requirement.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Quarterly Business Analysis Report</para>
+        /// <para>Quarterly business analysis report</para>
         /// </summary>
         [NameInMap("title")]
         [Validation(Required=false)]
         public string Title { get; set; }
 
         /// <summary>
-        /// <para>The associated work item ID.</para>
+        /// <para>The ID of the associated work item.</para>
         /// 
         /// <b>Example:</b>
         /// <para>wi_20261016_abc123</para>

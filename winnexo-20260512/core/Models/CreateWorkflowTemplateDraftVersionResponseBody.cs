@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The node dependency edges. Each item contains a from and to field, referencing stable step IDs.</para>
+        /// <para>The node dependency edges. Each item contains from and to fields that reference stable step IDs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[]</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string GmtModified { get; set; }
 
         /// <summary>
-        /// <para>The optional canvas layout, indexed by step ID. This field only affects the display and does not determine dependencies.</para>
+        /// <para>The optional canvas layout, indexed by step ID. This field affects only the display and does not determine dependencies.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;collect&quot;:{&quot;x&quot;:0,&quot;y&quot;:0},&quot;review&quot;:{&quot;x&quot;:240,&quot;y&quot;:0}}</para>
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The step name. This field can be left empty for a draft and is required upon submission.</para>
+        /// <para>The step name. This field can be empty for a draft but is required upon submission.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Customer complaint handling process</para>
@@ -120,7 +120,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The schema version of the template. The current value is 2, which is independent of the business version vN.</para>
+        /// <para>The template schema version. The current value is 2, which is independent of the business version vN.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>
@@ -150,7 +150,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string ModelMode { get; set; }
 
             /// <summary>
-            /// <para>The step name. This field can be left empty for a draft and is required upon submission.</para>
+            /// <para>The step name. This field can be empty for a draft but is required upon submission.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Customer complaint handling process</para>
@@ -194,7 +194,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public long? OwnerUserId { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to manually review deliverables. By default, this feature is disabled. It can only be enabled for digital workers, and review tasks are automatically sent to the owner.</para>
+            /// <para>Specifies whether to manually review deliverables. Default value: false. This feature can be enabled only for digital workers. Review to-do items are automatically sent to the owner.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -207,7 +207,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             /// <para>The list of reviewer user IDs.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>example</para>
+            /// <para>[10086]</para>
             /// </summary>
             [NameInMap("reviewerUserIds")]
             [Validation(Required=false)]
@@ -279,7 +279,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         /// <para>The change description for this version. An empty value indicates that no description is provided.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Add a review step</para>
+        /// <para>Added a review step</para>
         /// </summary>
         [NameInMap("versionDescription")]
         [Validation(Required=false)]

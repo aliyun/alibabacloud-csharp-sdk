@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public UpdateUserInfoResponseBodyUser User { get; set; }
         public class UpdateUserInfoResponseBodyUser : TeaModel {
             /// <summary>
-            /// <para>The profile picture URL of the user.</para>
+            /// <para>The user profile picture URL.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="https://example.com/avatar.png">https://example.com/avatar.png</a></para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public bool? IsAdmin { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the current logged-in tenant is a system tenant.</para>
+            /// <para>Indicates whether the current logon tenant is a system tenant.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public bool? IsSystemTenant { get; set; }
 
             /// <summary>
-            /// <para>The language preference of the user.</para>
+            /// <para>The user language preference.</para>
             /// 
             /// <b>Example:</b>
             /// <para>string_value</para>
@@ -87,17 +87,17 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string LanguagePreference { get; set; }
 
             /// <summary>
-            /// <para>The name of the user.</para>
+            /// <para>The user name.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>SampleName.pdf</para>
+            /// <para>Sample_Name.pdf</para>
             /// </summary>
             [NameInMap("name")]
             [Validation(Required=false)]
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The service description of the user.</para>
+            /// <para>The user service description.</para>
             /// 
             /// <b>Example:</b>
             /// <para>string_value</para>
@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string Offering { get; set; }
 
             /// <summary>
-            /// <para>The parsed result of the user service in JSON format.</para>
+            /// <para>The user service parsing result in JSON format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>string_value</para>
@@ -117,7 +117,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string ParsedOffering { get; set; }
 
             /// <summary>
-            /// <para>The role of the user.</para>
+            /// <para>The user role.</para>
             /// 
             /// <b>Example:</b>
             /// <para>string_value</para>
@@ -127,7 +127,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string ProfileRole { get; set; }
 
             /// <summary>
-            /// <para>The role description of the user.</para>
+            /// <para>The user role description.</para>
             /// 
             /// <b>Example:</b>
             /// <para>string_value</para>
@@ -137,7 +137,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string ProfileRoleInfo { get; set; }
 
             /// <summary>
-            /// <para>The self-introduction of the user.</para>
+            /// <para>The user self-introduction.</para>
             /// 
             /// <b>Example:</b>
             /// <para>string_value</para>
@@ -147,7 +147,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string SelfIntroduction { get; set; }
 
             /// <summary>
-            /// <para>The ID of the current tenant.</para>
+            /// <para>The current tenant ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10000</para>
@@ -186,7 +186,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             }
 
             /// <summary>
-            /// <para>The name of the current tenant.</para>
+            /// <para>The current tenant name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>string_value</para>

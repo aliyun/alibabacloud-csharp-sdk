@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The ID of the assistant message. The reply is generated asynchronously in the background.</para>
+        /// <para>The assistant message ID. The reply is generated asynchronously in the background.</para>
         /// 
         /// <b>Example:</b>
         /// <para>23456789-abcd-4ef0-8123-456789abcdef</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string SessionId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the user message.</para>
+        /// <para>The user message ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>12345678-9abc-4def-8123-456789abcdef</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
 {
     public class GetScheduledTaskUnderstandDetailShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行</para>
+        /// <para>The platform application token issued by the console. If this parameter is passed, the operation is executed as the user specified by opsUserId or opsUserCode.</para>
         /// 
         /// <b>Example:</b>
         /// <para>wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string AppToken { get; set; }
 
         /// <summary>
-        /// <para>The ID of the collaboration group to which the task belongs, such as cg_101. If this parameter is specified, a group space task is created and the caller must be a valid group member. If this parameter is left empty, a personal task is created.</para>
+        /// <para>The ID of the associated collaboration group, such as cg_101. If this parameter is passed, a group workspace task is created, and the caller must be a valid group member. If this parameter is empty, a personal task is created.</para>
         /// 
         /// <b>Example:</b>
         /// <para>exampleCollaborationGroupId</para>
@@ -30,18 +30,18 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string CollaborationGroupId { get; set; }
 
         /// <summary>
-        /// <para>The name of the current effective digital employee. This parameter is empty if not configured.</para>
+        /// <para>The name of the currently effective digital employee. This parameter is empty if it is not configured.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>string_value</para>
+        /// <para>[&quot;pcitc-magent&quot;]</para>
         /// </summary>
         [NameInMap("digitalEmployeeName")]
         [Validation(Required=false)]
         public string DigitalEmployeeNameShrink { get; set; }
 
         /// <summary>
-        /// <para>代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用</para>
+        /// <para>The proxy user identifier value, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Pass either this parameter or opsUserId. If both are passed, opsUserId takes precedence.</para>
         /// 
         /// <b>Example:</b>
         /// <para>alice</para>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string OpsUserCode { get; set; }
 
         /// <summary>
-        /// <para>代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用</para>
+        /// <para>The proxy user identifier value, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Pass either this parameter or opsUserCode. If both are passed, opsUserId takes precedence.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10001</para>
@@ -68,7 +68,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string SegmentsShrink { get; set; }
 
         /// <summary>
-        /// <para>The ID of the effective tenant.</para>
+        /// <para>The effective tenant ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10000</para>

@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             /// <para>The description of the to-do card type.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Product materials and user instructions</para>
+            /// <para>Product materials and user guide</para>
             /// </summary>
             [NameInMap("description")]
             [Validation(Required=false)]
@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string ItemType { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the resource has a pending knowledge base submission record.</para>
+            /// <para>Specifies whether the resource has a pending knowledge base submission record for approval.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -154,7 +154,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string OoVisibilityMode { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the item is read-only.</para>
+            /// <para>Specifies whether the resource is read-only.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -201,7 +201,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
                 public string SubmitterName { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the target directory.</para>
+                /// <para>The target directory ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>dir_target</para>
@@ -211,7 +211,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
                 public string TargetDirectoryId { get; set; }
 
                 /// <summary>
-                /// <para>The name of the target directory.</para>
+                /// <para>The target directory name.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Shared directory</para>
@@ -221,7 +221,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
                 public string TargetDirectoryName { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the root directory of the target enterprise knowledge base.</para>
+                /// <para>The target enterprise knowledge base root directory ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>dir_kb_root</para>
@@ -231,7 +231,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
                 public string TargetKbRootDirectoryId { get; set; }
 
                 /// <summary>
-                /// <para>The name of the target enterprise knowledge base.</para>
+                /// <para>The target enterprise knowledge base name.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Product knowledge base</para>
@@ -243,7 +243,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             }
 
             /// <summary>
-            /// <para>Indicates whether shared access is allowed.</para>
+            /// <para>Specifies whether shared access is allowed.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -325,7 +325,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The page number. Default value: 1. The pages start from page 1.</para>
+        /// <para>The page number. Default value: 1. Pages start from 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

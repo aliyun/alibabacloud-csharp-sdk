@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
 {
     public class CreatePersonalAliDingChatResponseBody : TeaModel {
         /// <summary>
-        /// <para>The ID of the DingTalk group chat session.</para>
+        /// <para>The ID of the group chat session in DingTalk.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cidxxxxxxxx</para>
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Scope { get; set; }
 
         /// <summary>
-        /// <para>The source project ID.</para>
+        /// <para>The original project ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>exampleSourceId</para>
@@ -102,10 +102,10 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         /// <summary>
         /// <para>The call status. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>PENDING</b>: Awaiting acknowledgment.</description></item>
-        /// <item><description><b>SUCCESS</b>: Success.</description></item>
+        /// <item><description><b>PENDING</b>: Waiting for receipt.</description></item>
+        /// <item><description><b>SUCCESS</b>: Successful.</description></item>
         /// <item><description><b>FAILED</b>: Failed.</description></item>
-        /// <item><description><b>TIMEOUT</b>: Timeout.</description></item>
+        /// <item><description><b>TIMEOUT</b>: Timed out.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

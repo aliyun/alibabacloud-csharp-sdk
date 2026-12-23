@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
 {
     public class ListGroupDirectoriesRequest : TeaModel {
         /// <summary>
-        /// <para>平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行</para>
+        /// <para>The platform application token issued by the console. If specified, the operation is performed as the user identified by opsUserId or opsUserCode.</para>
         /// 
         /// <b>Example:</b>
         /// <para>wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string AppToken { get; set; }
 
         /// <summary>
-        /// <para>The ID of a visible directory in the current space. If this parameter is omitted or set to root, the space root is queried. The first query reuses the existing service-initialized internal root directory.</para>
+        /// <para>The ID of the visible directory in the current workspace. If this parameter is omitted or set to root, the workspace root is queried. For the initial query, the internal root directory is initialized by using the existing service.</para>
         /// 
         /// <b>Example:</b>
         /// <para>dir_example</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string DirectoryId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the collaborative share.</para>
+        /// <para>The ID of the collaboration workspace.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string GroupId { get; set; }
 
         /// <summary>
-        /// <para>代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用</para>
+        /// <para>The identifier of the proxy user, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. Specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.</para>
         /// 
         /// <b>Example:</b>
         /// <para>alice</para>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string OpsUserCode { get; set; }
 
         /// <summary>
-        /// <para>代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用</para>
+        /// <para>The identifier of the proxy user, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. Specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10001</para>
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string OpsUserId { get; set; }
 
         /// <summary>
-        /// <para>The sort field. Valid values: name, gmt_create, and gmt_modified.</para>
+        /// <para>The field used for sorting. Valid values: name, gmt_create, and gmt_modified.</para>
         /// 
         /// <b>Example:</b>
         /// <para>gmt_create</para>

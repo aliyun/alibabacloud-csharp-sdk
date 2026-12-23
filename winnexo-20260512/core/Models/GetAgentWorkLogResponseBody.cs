@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The agent operation records in reverse chronological order. If no records are saved, an empty list is returned.</para>
+        /// <para>The agent operation records in reverse chronological order. An empty list is returned if no records are saved.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[]</para>
@@ -40,17 +40,17 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string Action { get; set; }
 
             /// <summary>
-            /// <para>The saved original record content. Tool invocations and artifact metadata are JSON strings.</para>
+            /// <para>The saved original record content. The metadata for tool invocations and artifacts is a JSON string.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>The data query for the current round is completed</para>
+            /// <para>The data query for this round is completed</para>
             /// </summary>
             [NameInMap("detail")]
             [Validation(Required=false)]
             public string Detail { get; set; }
 
             /// <summary>
-            /// <para>The time consumed by the operation record, in milliseconds. The value is 0 for artifact records.</para>
+            /// <para>The duration of the operation record in milliseconds. The value is 0 for artifact records.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1200</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string NodeId { get; set; }
 
             /// <summary>
-            /// <para>The event time of the record in ISO 8601 format. If the source record has no time, an empty string is returned.</para>
+            /// <para>The event time of the record in ISO 8601 format. An empty string is returned if the source record has no time.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-10-14T08:00:00Z</para>
@@ -92,7 +92,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The page number, starting from 1.</para>
+        /// <para>The page number. Pages start from 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

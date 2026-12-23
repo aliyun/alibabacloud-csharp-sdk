@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
 {
     public class BatchCancelTodosResponseBody : TeaModel {
         /// <summary>
-        /// <para>The actual number of invalidated items. For idempotent repeated calls, the value is 0.</para>
+        /// <para>The actual number of invalidated items. The value is 0 for idempotent repeated calls.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>

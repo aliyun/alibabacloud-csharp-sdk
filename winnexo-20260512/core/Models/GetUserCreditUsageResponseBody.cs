@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The remaining credits in real time.</para>
+        /// <para>The real-time remaining credits.</para>
         /// 
         /// <b>Example:</b>
         /// <para>string_value</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string ShadowCreditLimit { get; set; }
 
         /// <summary>
-        /// <para>The remaining shadow credits in real time.</para>
+        /// <para>The real-time remaining shadow credits.</para>
         /// 
         /// <b>Example:</b>
         /// <para>string_value</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string ShadowRemainingCredits { get; set; }
 
         /// <summary>
-        /// <para>The consumed shadow credits in real time.</para>
+        /// <para>The real-time consumed shadow credits.</para>
         /// 
         /// <b>Example:</b>
         /// <para>string_value</para>
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public long? TenantId { get; set; }
 
         /// <summary>
-        /// <para>The consumed credits in real time.</para>
+        /// <para>The real-time consumed credits.</para>
         /// 
         /// <b>Example:</b>
         /// <para>string_value</para>

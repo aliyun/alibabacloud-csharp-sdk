@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
 {
     public class ListUserVisibleKnowledgeBaseContentsRequest : TeaModel {
         /// <summary>
-        /// <para>平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行</para>
+        /// <para>The platform application token issued by the console. If specified, the operation is executed as the user identified by opsUserId or opsUserCode.</para>
         /// 
         /// <b>Example:</b>
         /// <para>wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</para>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Keyword { get; set; }
 
         /// <summary>
-        /// <para>代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用</para>
+        /// <para>The proxy user identifier that corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or a user attribute code. Specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.</para>
         /// 
         /// <b>Example:</b>
         /// <para>alice</para>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string OpsUserCode { get; set; }
 
         /// <summary>
-        /// <para>代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用</para>
+        /// <para>The proxy user identifier that corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or a user attribute code. Specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10001</para>
@@ -83,9 +83,9 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         /// <summary>
         /// <para>The field by which to sort the returned results. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>event_time: the event creation time</description></item>
-        /// <item><description>event_execute_start_time: the event execution start time</description></item>
-        /// <item><description>event_execute_finish_time: the event execution completion time</description></item>
+        /// <item><description>event_time: Event creation time.</description></item>
+        /// <item><description>event_execute_start_time: Event execution time.</description></item>
+        /// <item><description>event_execute_finish_time: Event completion time.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -96,7 +96,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string SortField { get; set; }
 
         /// <summary>
-        /// <para>Specifies the sort order. This parameter takes effect only when sortBy is specified. Valid values: ASC and DESC. The values are case-insensitive.</para>
+        /// <para>The sort order. This parameter takes effect only when sortBy is specified. Valid values: ASC and DESC. The values are case-insensitive.</para>
         /// 
         /// <b>Example:</b>
         /// <para>asc</para>
@@ -116,7 +116,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string SourceTypes { get; set; }
 
         /// <summary>
-        /// <para>The tenant ID. This is a common parameter. For winnexo-cli, it is explicitly passed by using the --tenant-id option.</para>
+        /// <para>The tenant ID. This is a common parameter. For winnexo-cli, explicitly pass this parameter by using --tenant-id.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10000</para>

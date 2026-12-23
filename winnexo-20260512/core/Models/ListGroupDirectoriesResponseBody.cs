@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The query root itself and all its descendant directories, including visible referenced directories in the space. The results are not paginated.</para>
+        /// <para>The root directory and all its descendant directories, including visible referenced directories in the workspace. The results are not paginated.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[]</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>The directory ID, including the query root itself and its descendants.</para>
+            /// <para>The directory ID, which includes the queried root directory and its descendants.</para>
             /// 
             /// <b>Example:</b>
             /// <para>dir_example</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string DirectoryId { get; set; }
 
             /// <summary>
-            /// <para>The original directory type. The value is GROUP for physical directories in the space. Referenced directories retain their original type.</para>
+            /// <para>The original directory type. The type is GROUP for physical directories in the workspace. Referenced directories retain their original types.</para>
             /// 
             /// <b>Example:</b>
             /// <para>GROUP</para>
@@ -63,14 +63,14 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             /// <para>The directory name.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Project resources</para>
+            /// <para>Project materials</para>
             /// </summary>
             [NameInMap("name")]
             [Validation(Required=false)]
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The parent directory ID. This value is empty for the internal root of the space.</para>
+            /// <para>The parent directory ID. This parameter is empty for the internal root of the workspace.</para>
             /// 
             /// <b>Example:</b>
             /// <para>dir_parent</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string ParentDirectoryId { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the directory is a read-only referenced directory. A value of false still requires creator or administrator permissions to modify the directory. The internal root is always unmodifiable.</para>
+            /// <para>Specifies whether the directory is a read-only referenced directory. A value of false indicates that creator or administrator permissions are still required for modifications. The internal root is always unmodifiable.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -92,7 +92,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         }
 
         /// <summary>
-        /// <para>The error description.</para>
+        /// <para>The error message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>The requested resource does not exist</para>
@@ -102,7 +102,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The request trace ID.</para>
+        /// <para>The request tracking ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>019FF406-1B10-0065-A97D-2D1920C2A03D</para>

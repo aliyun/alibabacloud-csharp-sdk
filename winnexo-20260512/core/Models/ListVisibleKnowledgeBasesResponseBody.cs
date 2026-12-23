@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>The directory ID. You can obtain this value by calling the API operation for retrieving the knowledge base directory.</para>
+            /// <para>The directory ID. You can obtain it by calling the API operation for retrieving textbook directories.</para>
             /// 
             /// <b>Example:</b>
             /// <para>exampleDirectoryId</para>
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string Path { get; set; }
 
             /// <summary>
-            /// <para>The number of resources in the FAILED state. This parameter is returned only when the top-level knowledge base directory list is queried.</para>
+            /// <para>The number of resources in the FAILED state. This parameter is returned only when the top-level directory list of the knowledge base is queried.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public long? SourceFailedCount { get; set; }
 
             /// <summary>
-            /// <para>The number of resources in the READY state. This parameter is returned only when the top-level knowledge base directory list is queried.</para>
+            /// <para>The number of resources in the READY state. This parameter is returned only when the top-level directory list of the knowledge base is queried.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -117,7 +117,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public long? SourceReadyCount { get; set; }
 
             /// <summary>
-            /// <para>The total number of resources in the directory and its subdirectories. This parameter is returned only when the top-level knowledge base directory list is queried.</para>
+            /// <para>The total number of resources in the directory and its subdirectories. This parameter is returned only when the top-level directory list of the knowledge base is queried.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>

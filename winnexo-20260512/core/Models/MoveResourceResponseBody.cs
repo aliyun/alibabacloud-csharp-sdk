@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The source directory ID, which echoes the input parameter.</para>
+        /// <para>The source directory ID, which is echoed back from the request parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>exampleSourceDirectoryId</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string SourceDirectoryId { get; set; }
 
         /// <summary>
-        /// <para>The resource ID, which echoes the input parameter.</para>
+        /// <para>The resource ID, which is echoed back from the request parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2000627</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string SourceId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>True</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public bool? Success { get; set; }
 
         /// <summary>
-        /// <para>The target directory ID.</para>
+        /// <para>The destination directory ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>exampleTargetDirectoryId</para>

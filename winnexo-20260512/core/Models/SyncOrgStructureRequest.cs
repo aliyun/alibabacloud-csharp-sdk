@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
 {
     public class SyncOrgStructureRequest : TeaModel {
         /// <summary>
-        /// <para>平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行</para>
+        /// <para>The platform application token issued by the console. If specified, the operation is performed as the user identified by opsUserId or opsUserCode.</para>
         /// 
         /// <b>Example:</b>
         /// <para>wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string AppToken { get; set; }
 
         /// <summary>
-        /// <para>The enterprise identifier. This value must match the corpId returned by listAvailableConfigs.</para>
+        /// <para>The enterprise identifier. The value must be the same as the corpId returned by listAvailableConfigs.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string CorpId { get; set; }
 
         /// <summary>
-        /// <para>The department list. At least one root department must be included.</para>
+        /// <para>The list of departments. The list must contain at least one root department.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("departments")]
@@ -39,7 +39,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public List<SyncOrgStructureRequestDepartments> Departments { get; set; }
         public class SyncOrgStructureRequestDepartments : TeaModel {
             /// <summary>
-            /// <para>The department ID. This is an external identifier. The client is responsible for ensuring uniqueness.</para>
+            /// <para>The department ID. This is an external identifier, and the client must ensure its uniqueness.</para>
             /// 
             /// <b>Example:</b>
             /// <para>exampleDeptId</para>
@@ -69,7 +69,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public long? Order { get; set; }
 
             /// <summary>
-            /// <para>The parent department ID. A value of null indicates a top-level department or root department.</para>
+            /// <para>The parent department ID. A value of null indicates a level-1 or root department.</para>
             /// 
             /// <b>Example:</b>
             /// <para>exampleParentDeptId</para>
@@ -81,14 +81,14 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         }
 
         /// <summary>
-        /// <para>The member list. This parameter is required when syncMembers is set to true.</para>
+        /// <para>The list of members. This parameter is required when syncMembers is set to true.</para>
         /// </summary>
         [NameInMap("members")]
         [Validation(Required=false)]
         public List<SyncOrgStructureRequestMembers> Members { get; set; }
         public class SyncOrgStructureRequestMembers : TeaModel {
             /// <summary>
-            /// <para>The user identifier. In the SAML scenario, this is an email address or UPN, which must match rbj_user_account.account_id.</para>
+            /// <para>The user identifier. In SAML scenarios, this is the email address or UPN, and it must match rbj_user_account.account_id.</para>
             /// 
             /// <b>Example:</b>
             /// <para>exampleAccountId</para>
@@ -98,7 +98,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string AccountId { get; set; }
 
             /// <summary>
-            /// <para>The department ID to which the member belongs. This value must correspond to a deptId in the departments list.</para>
+            /// <para>The ID of the department to which the member belongs. The value must correspond to a deptId in departments.</para>
             /// 
             /// <b>Example:</b>
             /// <para>exampleDeptId</para>
@@ -108,7 +108,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string DeptId { get; set; }
 
             /// <summary>
-            /// <para>The username for display purposes. This parameter is optional.</para>
+            /// <para>The user name. This parameter is optional and used for display purposes.</para>
             /// 
             /// <b>Example:</b>
             /// <para>SampleName.pdf</para>
@@ -120,7 +120,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         }
 
         /// <summary>
-        /// <para>代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用</para>
+        /// <para>The proxy user identifier value, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). You must specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.</para>
         /// 
         /// <b>Example:</b>
         /// <para>alice</para>
@@ -130,7 +130,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string OpsUserCode { get; set; }
 
         /// <summary>
-        /// <para>代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用</para>
+        /// <para>The proxy user identifier value, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). You must specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10001</para>
@@ -140,7 +140,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string OpsUserId { get; set; }
 
         /// <summary>
-        /// <para>The platform type. Valid values: saml, oauth2, or custom.</para>
+        /// <para>The platform type. Valid values: saml, oauth2, and custom.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -151,7 +151,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string PlatformType { get; set; }
 
         /// <summary>
-        /// <para>The SSO configuration ID. For SAML/OAuth2, this parameter is optional. If not specified, the value is automatically derived based on corpId. If multiple IdPs use the same corpId, you must explicitly specify this parameter. Otherwise, an AMBIGUOUS error is returned. This parameter is not required for custom.</para>
+        /// <para>The SSO configuration ID. This parameter is optional for SAML and OAuth2. If not specified, it is automatically derived based on corpId. If multiple IdPs use the same corpId, you must explicitly specify this parameter. Otherwise, an AMBIGUOUS error is returned. This parameter is not required for custom.</para>
         /// 
         /// <b>Example:</b>
         /// <para>exampleSsoSettingsId</para>
@@ -161,7 +161,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string SsoSettingsId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to synchronize member relationships. In custom mode, this parameter is forced to false.</para>
+        /// <para>Specifies whether to synchronize member relationships. This parameter is forcibly set to false in custom mode.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>

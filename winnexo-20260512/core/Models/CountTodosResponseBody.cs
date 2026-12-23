@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The number of pending items with the PENDING primary status.</para>
+        /// <para>The number of pending items with the primary status of PENDING.</para>
         /// 
         /// <b>Example:</b>
         /// <para>3</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The number of unread items where the readAt field of the handler is empty.</para>
+        /// <para>The number of unread items where the readAt field of the assignee is empty.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

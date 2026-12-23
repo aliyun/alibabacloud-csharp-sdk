@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
 {
     public class ListWorkItemsRequest : TeaModel {
         /// <summary>
-        /// <para>The platform application token issued by the console. If specified, the operation is executed as the user specified by opsUserId or opsUserCode.</para>
+        /// <para>The platform application token issued by the console. If provided, the operation is executed as the user specified by opsUserId or opsUserCode.</para>
         /// 
         /// <b>Example:</b>
         /// <para>wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string AppToken { get; set; }
 
         /// <summary>
-        /// <para>The business status filter, which supports seven states.</para>
+        /// <para>The business statuses to filter by.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[&quot;PROCESSING&quot;]</para>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string CollaborationGroupId { get; set; }
 
         /// <summary>
-        /// <para>The work item type filter.</para>
+        /// <para>The work item types to filter by.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[&quot;WORKFLOW&quot;]</para>
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Keyword { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries to return per page. Valid values: 1 to 100. This parameter takes precedence over pageSize if both are specified.</para>
+        /// <para>The maximum number of entries to return per page. Valid values: 1 to 100. This parameter takes precedence over pageSize if both are provided.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -71,7 +71,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public long? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination token, which is obtained from the nextToken value returned in the previous response. This parameter takes precedence over page if both are specified.</para>
+        /// <para>The pagination token returned from the previous response. This parameter takes precedence over page if both are provided.</para>
         /// 
         /// <b>Example:</b>
         /// <para>example</para>
@@ -81,7 +81,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.</para>
+        /// <para>The proxy user identifier that corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or a user attribute code. Pass either this parameter or opsUserId. If both are provided, opsUserId takes precedence.</para>
         /// 
         /// <b>Example:</b>
         /// <para>alice</para>
@@ -91,7 +91,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string OpsUserCode { get; set; }
 
         /// <summary>
-        /// <para>The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.</para>
+        /// <para>The proxy user identifier that corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or a user attribute code. Pass either this parameter or opsUserCode. If both are provided, opsUserId takes precedence.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10001</para>
@@ -101,7 +101,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string OpsUserId { get; set; }
 
         /// <summary>
-        /// <para>The page number. This parameter is ignored if nextToken is specified.</para>
+        /// <para>The page number. This parameter is ignored if nextToken is provided.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -121,7 +121,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public long? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The priority filter.</para>
+        /// <para>The priorities to filter by.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[&quot;HIGH&quot;]</para>
@@ -131,7 +131,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public List<string> Priorities { get; set; }
 
         /// <summary>
-        /// <para>The personal scope filter.</para>
+        /// <para>The personal scope to filter by.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ASSIGNED_TO_ME</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
 {
     public class CreateUserWithGroupsRequest : TeaModel {
         /// <summary>
-        /// <para>平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行</para>
+        /// <para>The platform application token issued by the console. If this parameter is passed, the operation is executed as the user specified by opsUserId or opsUserCode.</para>
         /// 
         /// <b>Example:</b>
         /// <para>wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string AppToken { get; set; }
 
         /// <summary>
-        /// <para>The display name of the user. The name must be unique within the tenant and cannot exceed 100 characters in length.</para>
+        /// <para>The display name of the user. The name must be unique within the tenant and can be up to 100 characters in length.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string DisplayName { get; set; }
 
         /// <summary>
-        /// <para>代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用</para>
+        /// <para>The identifier of the proxy user, which corresponds to the identifier configured in the application credential (winnexo_uid, source_uid, or user attribute code). Pass either this parameter or opsUserId. If both are passed, opsUserId takes precedence.</para>
         /// 
         /// <b>Example:</b>
         /// <para>alice</para>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string OpsUserCode { get; set; }
 
         /// <summary>
-        /// <para>代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用</para>
+        /// <para>The identifier of the proxy user, which corresponds to the identifier configured in the application credential (winnexo_uid, source_uid, or user attribute code). Pass either this parameter or opsUserCode. If both are passed, opsUserId takes precedence.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10001</para>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string OpsUserId { get; set; }
 
         /// <summary>
-        /// <para>The Base64-encoded password ciphertext encrypted by using the RSA-OAEP-SHA256 algorithm.</para>
+        /// <para>The Base64-encoded ciphertext of the password encrypted by using the RSA-OAEP-SHA256 algorithm.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -62,17 +62,17 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string PasswordEncrypted { get; set; }
 
         /// <summary>
-        /// <para>The list of initial system role codes. If this parameter is not specified, the <c>APPLICATION_USER</c> role is assigned by default.</para>
+        /// <para>The list of initial system role codes. If this parameter is not passed, <c>APPLICATION_USER</c> is used by default.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>string_value</para>
+        /// <para>[&quot;SYSTEM_ADMIN&quot;]</para>
         /// </summary>
         [NameInMap("roleCodes")]
         [Validation(Required=false)]
         public List<string> RoleCodes { get; set; }
 
         /// <summary>
-        /// <para>The tenant ID. This is a common parameter. In winnexo-cli, pass this parameter explicitly by using <c>--tenant-id</c>.</para>
+        /// <para>The tenant ID. This is a common parameter. For winnexo-cli, pass this parameter explicitly by using <c>--tenant-id</c>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>string_value</para>
@@ -82,17 +82,17 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string TenantId { get; set; }
 
         /// <summary>
-        /// <para>The list of initial user group IDs. A maximum of 100 user group IDs can be specified. All user groups must belong to the current tenant.</para>
+        /// <para>The list of initial user group IDs. You can specify up to 100 user group IDs. All user groups must belong to the current tenant.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>string_value</para>
+        /// <para>[&quot;7ea8973f-7a5c-4e8a-956b-4fe0e7e2eb11&quot;]</para>
         /// </summary>
         [NameInMap("userGroupIds")]
         [Validation(Required=false)]
         public List<string> UserGroupIds { get; set; }
 
         /// <summary>
-        /// <para>The WINNEXO logon account. This parameter is a unique identifier and cannot be empty.</para>
+        /// <para>The WINNEXO logon account. This is a unique identifier and cannot be empty.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

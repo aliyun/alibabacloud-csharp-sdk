@@ -49,7 +49,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The creation time in ISO 8601 format with a time zone. This format differs from the UTC+8 format string used in the list and details.</para>
+        /// <para>The creation time in ISO 8601 format with time zone. This format is different from the UTC+8 format used in list and details responses.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2026-10-12T15:00:00+08:00</para>
@@ -59,7 +59,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string GmtCreate { get; set; }
 
         /// <summary>
-        /// <para>The error description.</para>
+        /// <para>The error message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>The requested resource does not exist</para>

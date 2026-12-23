@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The text content. This field is used for the CONTENT preview type.</para>
+        /// <para>The text content. This parameter is used for the CONTENT type.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Sample content</para>
@@ -30,18 +30,14 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Content { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the preview is degraded to a download, meaning the resource cannot be opened in the online previewer. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description>true: The preview is degraded to a download.</description></item>
-        /// <item><description>false: The resource can be previewed online.</description></item>
-        /// </list>
+        /// <para>Indicates whether the preview is downgraded to a download. If the value is true, the file cannot be opened in the online previewer and is downloaded instead.</para>
         /// </summary>
         [NameInMap("degraded")]
         [Validation(Required=false)]
         public bool? Degraded { get; set; }
 
         /// <summary>
-        /// <para>The file name extension. This field is used for the OSS_IMM preview type.</para>
+        /// <para>The file name extension. This parameter is used for the OSS_IMM type.</para>
         /// 
         /// <b>Example:</b>
         /// <para>string_value</para>
@@ -51,7 +47,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string FileExt { get; set; }
 
         /// <summary>
-        /// <para>The file name. This field is used for the OSS_IMM preview type.</para>
+        /// <para>The file name. This parameter is used for the OSS_IMM type.</para>
         /// 
         /// <b>Example:</b>
         /// <para>example.pdf</para>
@@ -81,7 +77,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string PreviewType { get; set; }
 
         /// <summary>
-        /// <para>The preview URL. This field is used for the OSS_IMM, DING_TALK, and VOICE_MEETING preview types.</para>
+        /// <para>The preview URL. This parameter is used for the OSS_IMM, DING_TALK, and VOICE_MEETING types.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="https://example.com/winnexo/resource">https://example.com/winnexo/resource</a></para>
@@ -91,7 +87,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string PreviewUrl { get; set; }
 
         /// <summary>
-        /// <para>The public download URL of the file.</para>
+        /// <para>The public download URL, which is the URL of the file available for download.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="https://example.com/winnexo/resource">https://example.com/winnexo/resource</a></para>

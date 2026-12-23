@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The business ID of the updated directory. You can refresh the configuration content by calling the corresponding configuration read API operation.</para>
+        /// <para>The business ID of the updated directory. You can refresh the configuration content by calling the corresponding configuration read API.</para>
         /// 
         /// <b>Example:</b>
         /// <para>kb-example</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string DirectoryId { get; set; }
 
         /// <summary>
-        /// <para>The response message. The value is success if the request is successful. If the request fails, the message describes the cause of the error.</para>
+        /// <para>The response message. The value is success if the request is successful. If the request fails, this parameter describes the cause of the error.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>

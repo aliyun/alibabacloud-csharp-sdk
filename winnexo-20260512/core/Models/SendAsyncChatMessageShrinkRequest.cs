@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
 {
     public class SendAsyncChatMessageShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行</para>
+        /// <para>The platform application token issued by the console. If this parameter is provided, the operation is executed as the user specified by opsUserId or opsUserCode.</para>
         /// 
         /// <b>Example:</b>
         /// <para>wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string AppToken { get; set; }
 
         /// <summary>
-        /// <para>AUTO 偏好：none=默认、performance=效果优先、credit=成本优先；缺省或 null 继承会话，空白重置为 none</para>
+        /// <para>The preference for the auto tier. Valid values: none (default), performance (prioritizes effectiveness), and credit (prioritizes cost). If this parameter is not specified or is set to null, the session setting is inherited. An empty value resets the preference to none.</para>
         /// 
         /// <b>Example:</b>
         /// <para>credit</para>
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string ContextItemsShrink { get; set; }
 
         /// <summary>
-        /// <para>The list of digital employee names. For compatibility with the old format, a single string can also be passed.</para>
+        /// <para>The list of digital employee names. For compatibility with the legacy format, a single string can also be passed.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[&quot;pcitc-magent&quot;]</para>
@@ -71,7 +71,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string DigitalEmployeeNameShrink { get; set; }
 
         /// <summary>
-        /// <para><b>[Deprecated]</b> Use workMode=direct instead. If set to true, winnexo_chat is retained and processed in request-level direct mode.</para>
+        /// <para><b>[Deprecated]</b> Use workMode=direct instead. If this parameter is set to true, winnexo_chat is retained and the request is processed in direct mode at the request level.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -81,7 +81,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public bool? DirectChat { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of history rounds referenced in the current turn for the direct mode. Valid values: integers from 0 to 100. Default value: 0. Invalid values fall back to the original single-turn path. This parameter is ignored in non-direct modes.</para>
+        /// <para>The maximum number of historical turns referenced in the current turn for the direct mode. The value must be an integer ranging from 0 to 100. Default value: 0. Invalid values fall back to the original single-turn path. This parameter is ignored in non-direct modes.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -91,7 +91,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public object DirectMaxHistoryRounds { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable web search. Default value: false. In the task execution scenario (when taskExecution is passed), the task configuration prevails.</para>
+        /// <para>Specifies whether to enable web search. Default value: false. In task execution scenarios where taskExecution is provided, the task configuration takes precedence.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -101,14 +101,14 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public bool? EnableWebSearch { get; set; }
 
         /// <summary>
-        /// <para>The list of file references. Each item is an object, and fileId is required (returned by uploadChatFile).</para>
+        /// <para>The list of file references. Each item is an object, and the fileId parameter is required. The file ID is returned by the uploadChatFile operation.</para>
         /// </summary>
         [NameInMap("files")]
         [Validation(Required=false)]
         public string FilesShrink { get; set; }
 
         /// <summary>
-        /// <para>The language for the current turn. Valid values: zh-CN and en-US. This parameter is used for API error messages and passed through to CodeAgent. If omitted, the current language behavior is retained and user settings are not modified.</para>
+        /// <para>The language for the current turn. Valid values: zh-CN and en-US. This parameter is used for API error messages and passed through to CodeAgent. If this parameter is omitted, the current language behavior is retained and the user settings are not modified.</para>
         /// 
         /// <b>Example:</b>
         /// <para>en-US</para>
@@ -118,7 +118,17 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Locale { get; set; }
 
         /// <summary>
-        /// <para>The model tier. Valid values: quick, standard, flagship, auto, or other currently available model names (case-insensitive). If not specified, the model tier of the session is inherited. For a new session, the default value is standard.</para>
+        /// <para>The Model Context Protocol (MCP) credential parameters used for the current chat turn. The keys are case-sensitive placeholder names, and the values are strings. After the asynchronous receipt is returned, the backend continues to use the values of the current turn. You must pass these parameters again for the next turn in the same session.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;Finance-Auth&quot;:&quot;mcp-demo-value-20261207&quot;}</para>
+        /// </summary>
+        [NameInMap("mcpCredentialParameters")]
+        [Validation(Required=false)]
+        public string McpCredentialParametersShrink { get; set; }
+
+        /// <summary>
+        /// <para>The model tier. Valid values: quick, standard, flagship, auto, or other currently available model names. The value is case-insensitive. If this parameter is not provided, the session setting is inherited. For a new session, the default value is standard.</para>
         /// 
         /// <b>Example:</b>
         /// <para>quick</para>
@@ -128,7 +138,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Model { get; set; }
 
         /// <summary>
-        /// <para>代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用</para>
+        /// <para>The proxy user identifier, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or a user attribute code. You must provide either opsUserId or opsUserCode. If both are provided, opsUserId takes precedence.</para>
         /// 
         /// <b>Example:</b>
         /// <para>alice</para>
@@ -138,7 +148,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string OpsUserCode { get; set; }
 
         /// <summary>
-        /// <para>代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用</para>
+        /// <para>The proxy user identifier, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or a user attribute code. You must provide either opsUserId or opsUserCode. If both are provided, opsUserId takes precedence.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10001</para>
@@ -148,7 +158,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string OpsUserId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to reuse the most recent session under the digital employee when sessionId is not provided (CLI scenario). Default value: false, which means a new session is created.</para>
+        /// <para>Specifies whether to reuse the most recent session under the digital employee when sessionId is not provided, which is typically used in CLI scenarios. Default value: false. If this parameter is set to false, a new session is created.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -168,7 +178,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string SegmentsShrink { get; set; }
 
         /// <summary>
-        /// <para>The session ID. If not specified, a new session is created.</para>
+        /// <para>The session ID. If this parameter is not provided, a new session is created.</para>
         /// 
         /// <b>Example:</b>
         /// <para>exampleSessionId</para>
@@ -178,7 +188,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string SessionId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to use streaming generation. This API always generates background content in streaming mode and writes it to the message stream. The value of this parameter does not change the response structure.</para>
+        /// <para>Specifies whether to use streaming generation. This API always generates backend content in streaming mode and writes it to the message stream. The value of this parameter does not change the response structure.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -188,14 +198,14 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public bool? Stream { get; set; }
 
         /// <summary>
-        /// <para>The task execution metadata returned by executeScheduledTask. If passed, the request is processed through the task execution pipeline.</para>
+        /// <para>The task execution metadata returned by the executeScheduledTask operation. If this parameter is provided, the request is processed through the task execution pipeline.</para>
         /// </summary>
         [NameInMap("taskExecution")]
         [Validation(Required=false)]
         public string TaskExecutionShrink { get; set; }
 
         /// <summary>
-        /// <para>The tenant ID. This is a common parameter. If not specified, the default tenant of the caller is used.</para>
+        /// <para>The tenant ID. This is a common parameter. If this parameter is not specified, the default tenant of the caller is used.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10000</para>
@@ -205,7 +215,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string TenantId { get; set; }
 
         /// <summary>
-        /// <para>本轮显式覆盖是否思考；AUTO 未传时由决策模型判断，固定档未传时沿用个人设置，最终遵守模型能力与租户开关</para>
+        /// <para>Specifies whether to explicitly override the thinking mode for the current turn. If this parameter is not provided for the auto tier, the decision model determines the behavior. If this parameter is not provided for a fixed tier, the personal settings are used. The final behavior is subject to the model capabilities and tenant switches.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -215,7 +225,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public bool? ThinkingEnabled { get; set; }
 
         /// <summary>
-        /// <para>本轮显式覆盖思考强度；AUTO 未传时由决策模型判断，固定档未传时沿用个人设置，最终遵守模型能力与租户开关</para>
+        /// <para>The thinking intensity explicitly overridden for the current turn. If this parameter is not provided for the auto tier, the decision model determines the behavior. If this parameter is not provided for a fixed tier, the personal settings are used. The final behavior is subject to the model capabilities and tenant switches.</para>
         /// 
         /// <b>Example:</b>
         /// <para>high</para>
@@ -225,7 +235,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string ThinkingLevel { get; set; }
 
         /// <summary>
-        /// <para>The session work mode. Valid values: ask (quick Q&amp;A), work (deep work, default), and direct (direct connection mode, which does not start the sandbox, uses independent direct history controlled by directMaxHistoryRounds, and is equivalent to directChat=true). The ask and work modes are session-level. For continued chats, the session mode is inherited by default. To switch modes, create a new session or fork. In multi-digital employee or task execution scenarios, if ask is passed, it takes effect as work. If directChat is set to true, this parameter is ignored.</para>
+        /// <para>The session work mode. Valid values: ask (quick Q&amp;A), work (deep work, default), and direct (direct connection mode, which does not start the sandbox, uses independent direct history controlled by directMaxHistoryRounds, and is equivalent to directChat=true). The ask and work modes are session-level. By default, continued chats inherit the session mode. To switch modes, create a new session or fork the current one. In multi-digital-employee or task execution scenarios, if ask is provided, it takes effect as work. If directChat is set to true, this parameter is ignored.</para>
         /// 
         /// <b>Example:</b>
         /// <para>work</para>

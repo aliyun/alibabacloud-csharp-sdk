@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
 {
     public class CreateTodoShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行</para>
+        /// <para>The platform application token issued by the console. If specified, the operation is performed as the user specified by opsUserId or opsUserCode.</para>
         /// 
         /// <b>Example:</b>
         /// <para>wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</para>
@@ -20,11 +20,11 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string AppToken { get; set; }
 
         /// <summary>
-        /// <para>The list of platform user IDs of the assignees. You can specify 1 to 100 IDs. Duplicate IDs are automatically removed.</para>
+        /// <para>The list of platform user IDs of the assignees. You can specify 1 to 100 IDs. Duplicate IDs are removed.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>43</para>
+        /// <para>[&quot;10086&quot;,&quot;10087&quot;]</para>
         /// </summary>
         [NameInMap("assigneeUserIds")]
         [Validation(Required=false)]
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string CollaborationGroupId { get; set; }
 
         /// <summary>
-        /// <para>代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用</para>
+        /// <para>The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.</para>
         /// 
         /// <b>Example:</b>
         /// <para>alice</para>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string OpsUserCode { get; set; }
 
         /// <summary>
-        /// <para>代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用</para>
+        /// <para>The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10001</para>
@@ -71,22 +71,22 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Priority { get; set; }
 
         /// <summary>
-        /// <para>The list of questions.</para>
+        /// <para>The list of questions. You can specify 1 to N questions.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>example</para>
+        /// <para>[{&quot;question&quot;:&quot;Whether to approve&quot;,&quot;mode&quot;:&quot;SINGLE_CHOICE&quot;,&quot;required&quot;:&quot;true&quot;,&quot;options&quot;:[{&quot;label&quot;:&quot;Approve&quot;,&quot;description&quot;:&quot;Additional description for the option&quot;,&quot;recommended&quot;:&quot;false&quot;}],&quot;allowCustom&quot;:&quot;false&quot;,&quot;customLabel&quot;:&quot;Other&quot;,&quot;customPlaceholder&quot;:&quot;Please specify&quot;,&quot;customMaxLength&quot;:&quot;200&quot;,&quot;placeholder&quot;:&quot;Please enter&quot;,&quot;maxLength&quot;:&quot;500&quot;}]</para>
         /// </summary>
         [NameInMap("questions")]
         [Validation(Required=false)]
         public string QuestionsShrink { get; set; }
 
         /// <summary>
-        /// <para>The source context. The value is passed through and stored in the database as-is without validation.</para>
+        /// <para>The source context. The value is passed through and stored in the database as-is without verification.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>example</para>
+        /// <para>{&quot;source&quot;:&quot;openapi&quot;}</para>
         /// </summary>
         [NameInMap("sourceContext")]
         [Validation(Required=false)]
@@ -114,7 +114,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string TenantId { get; set; }
 
         /// <summary>
-        /// <para>The title of the to-do item. The maximum length is 200 characters.</para>
+        /// <para>The title of the to-do item. The title can be up to 200 characters in length.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

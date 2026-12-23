@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The description of the status code.</para>
+        /// <para>The status code description.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ok</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The DingTalk minutes ID.</para>
+        /// <para>The DingTalk meeting minutes ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>76327569643231383535353939365f3436383537393431335f32</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The intelligent meeting summary content.</para>
+        /// <para>The content of the intelligent meeting summary.</para>
         /// 
         /// <b>Example:</b>
         /// <h1>Meeting Summary</h1>
@@ -63,14 +63,14 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         /// <para>The new session title.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Weekly Project Meeting</para>
+        /// <para>Project Weekly Meeting</para>
         /// </summary>
         [NameInMap("title")]
         [Validation(Required=false)]
         public string Title { get; set; }
 
         /// <summary>
-        /// <para>The to-do item details.</para>
+        /// <para>The content of the to-do details.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;dingtalkTodoList&quot;:[]}</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string TodoContent { get; set; }
 
         /// <summary>
-        /// <para>The speech-type execution parameters.</para>
+        /// <para>The execution parameters for the speech type.</para>
         /// </summary>
         [NameInMap("transcription")]
         [Validation(Required=false)]
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             /// <para>The returned content.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Meeting started</para>
+            /// <para>Meeting starts</para>
             /// </summary>
             [NameInMap("content")]
             [Validation(Required=false)]
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             /// <para>The speaker.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>John</para>
+            /// <para>Zhang San</para>
             /// </summary>
             [NameInMap("speaker")]
             [Validation(Required=false)]

@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The time when the task was completed (ISO 8601 format).</para>
+        /// <para>The task completion time in ISO 8601 format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>string_value</para>
@@ -109,7 +109,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         }
 
         /// <summary>
-        /// <para>The execution duration, in seconds.</para>
+        /// <para>The execution duration in seconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -188,7 +188,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         }
 
         /// <summary>
-        /// <para>The description of the status code.</para>
+        /// <para>The status code description.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ok</para>
@@ -208,7 +208,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string PlatformType { get; set; }
 
         /// <summary>
-        /// <para>The request trace ID.</para>
+        /// <para>The request tracking ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>019FF406-1B10-0065-A97D-2D1920C2A03D</para>
@@ -218,7 +218,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The time when the task started (ISO 8601 format).</para>
+        /// <para>The task execution start time in ISO 8601 format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>string_value</para>
@@ -238,7 +238,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>The time when the task was submitted (ISO 8601 format).</para>
+        /// <para>The task submission time in ISO 8601 format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>string_value</para>

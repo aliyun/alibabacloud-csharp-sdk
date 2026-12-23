@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
 {
     public class SaveGroupOutputFileToPersonalResourceResponseBody : TeaModel {
         /// <summary>
-        /// <para>SUCCESS indicates success. In case of failure, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.</para>
+        /// <para>The result code. A value of SUCCESS indicates success. For failures, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The description of the status code.</para>
+        /// <para>The status code description.</para>
         /// 
         /// <b>Example:</b>
         /// <para>successful</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The request trace ID.</para>
+        /// <para>The request tracking ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>019FF406-1B10-0065-A97D-2D1920C2A03D</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public List<SaveGroupOutputFileToPersonalResourceResponseBodyResults> Results { get; set; }
         public class SaveGroupOutputFileToPersonalResourceResponseBodyResults : TeaModel {
             /// <summary>
-            /// <para>The business error code (i18n key) returned upon failure.</para>
+            /// <para>The business error code (i18n key), returned when the operation fails.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ERR.Robject.UserOutput.ItemNotFound</para>
@@ -57,17 +57,17 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string ErrorCode { get; set; }
 
             /// <summary>
-            /// <para>The error description returned upon failure. The description is internationalized based on the request locale.</para>
+            /// <para>The error description, returned when the operation fails. The description is internationalized based on the requested locale.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Group output does not exist</para>
+            /// <para>The group deliverable does not exist</para>
             /// </summary>
             [NameInMap("errorMessage")]
             [Validation(Required=false)]
             public string ErrorMessage { get; set; }
 
             /// <summary>
-            /// <para>The output item ID.</para>
+            /// <para>The deliverable detail ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>item-1</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string ItemId { get; set; }
 
             /// <summary>
-            /// <para>The sourceId of the newly created resource, returned upon success.</para>
+            /// <para>The source ID of the newly created resource, returned when the operation is successful.</para>
             /// 
             /// <b>Example:</b>
             /// <para>exampleSourceId</para>

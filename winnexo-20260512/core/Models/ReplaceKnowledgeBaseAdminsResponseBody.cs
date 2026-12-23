@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
 {
     public class ReplaceKnowledgeBaseAdminsResponseBody : TeaModel {
         /// <summary>
-        /// <para>业务状态码：成功为 200，失败为后端错误码</para>
+        /// <para>The response status code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>知识库创建者</para>
+        /// <para>The creator.</para>
         /// </summary>
         [NameInMap("creator")]
         [Validation(Required=false)]
         public ReplaceKnowledgeBaseAdminsResponseBodyCreator Creator { get; set; }
         public class ReplaceKnowledgeBaseAdminsResponseBodyCreator : TeaModel {
             /// <summary>
-            /// <para>是否为不可移除的创建者</para>
+            /// <para>The mutable property.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public bool? Immutable { get; set; }
 
             /// <summary>
-            /// <para>用户 ID 或用户组 ID</para>
+            /// <para>The principal ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10001</para>
@@ -47,17 +47,17 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string PrincipalId { get; set; }
 
             /// <summary>
-            /// <para>主体显示名称，无法解析时为空</para>
+            /// <para>The principal name.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>张三</para>
+            /// <para>Zhang San</para>
             /// </summary>
             [NameInMap("principalName")]
             [Validation(Required=false)]
             public string PrincipalName { get; set; }
 
             /// <summary>
-            /// <para>主体类型：USER 或 USER_GROUP</para>
+            /// <para>The principal type.</para>
             /// 
             /// <b>Example:</b>
             /// <para>USER</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string PrincipalType { get; set; }
 
             /// <summary>
-            /// <para>权限来源：CREATOR 或 DIRECT</para>
+            /// <para>The content of the readme file.</para>
             /// 
             /// <b>Example:</b>
             /// <para>CREATOR</para>
@@ -79,7 +79,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         }
 
         /// <summary>
-        /// <para>已配置的知识库根目录业务 ID</para>
+        /// <para>The folder ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>kb_001</para>
@@ -89,14 +89,14 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string DirectoryId { get; set; }
 
         /// <summary>
-        /// <para>用户组展开和去重后的有效审批人</para>
+        /// <para>The effective approvers after user groups are expanded and deduplicated.</para>
         /// </summary>
         [NameInMap("effectiveApprovers")]
         [Validation(Required=false)]
         public List<ReplaceKnowledgeBaseAdminsResponseBodyEffectiveApprovers> EffectiveApprovers { get; set; }
         public class ReplaceKnowledgeBaseAdminsResponseBodyEffectiveApprovers : TeaModel {
             /// <summary>
-            /// <para>产生该审批权限的主体 ID 列表</para>
+            /// <para>The list of principal IDs that grant the permissions.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[&quot;10001&quot;,&quot;group-1&quot;]</para>
@@ -106,7 +106,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public List<string> SourcePrincipalIds { get; set; }
 
             /// <summary>
-            /// <para>有效审批用户 ID</para>
+            /// <para>The user ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10001</para>
@@ -116,10 +116,10 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public long? UserId { get; set; }
 
             /// <summary>
-            /// <para>租户内显示名称，无法解析时为空</para>
+            /// <para>The username.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>张三</para>
+            /// <para>Zhang San</para>
             /// </summary>
             [NameInMap("userName")]
             [Validation(Required=false)]
@@ -128,7 +128,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         }
 
         /// <summary>
-        /// <para>错误描述，成功时为空</para>
+        /// <para>The returned message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ok</para>
@@ -138,14 +138,14 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>配置完成后的管理员主体列表，包含创建者</para>
+        /// <para>The configured administrator principals.</para>
         /// </summary>
         [NameInMap("principals")]
         [Validation(Required=false)]
         public List<ReplaceKnowledgeBaseAdminsResponseBodyPrincipals> Principals { get; set; }
         public class ReplaceKnowledgeBaseAdminsResponseBodyPrincipals : TeaModel {
             /// <summary>
-            /// <para>是否为不可移除的创建者</para>
+            /// <para>The mutable property.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -155,7 +155,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public bool? Immutable { get; set; }
 
             /// <summary>
-            /// <para>用户 ID 或用户组 ID</para>
+            /// <para>The employee ID of the person in charge. An empty value indicates that the person in charge is not modified.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10001</para>
@@ -165,17 +165,17 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string PrincipalId { get; set; }
 
             /// <summary>
-            /// <para>主体显示名称，无法解析时为空</para>
+            /// <para>The principal name.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>张三</para>
+            /// <para>Zhang San</para>
             /// </summary>
             [NameInMap("principalName")]
             [Validation(Required=false)]
             public string PrincipalName { get; set; }
 
             /// <summary>
-            /// <para>主体类型：USER 或 USER_GROUP</para>
+            /// <para>The principal type.</para>
             /// 
             /// <b>Example:</b>
             /// <para>USER</para>
@@ -185,7 +185,8 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string PrincipalType { get; set; }
 
             /// <summary>
-            /// <para>权限来源：CREATOR 或 DIRECT</para>
+            /// <para>The source of the knowledge base.</para>
+            /// <para><b>XMD</b> represents a service group knowledge base.</para>
             /// 
             /// <b>Example:</b>
             /// <para>CREATOR</para>
@@ -197,7 +198,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         }
 
         /// <summary>
-        /// <para>请求追踪 ID</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>019FF406-1B10-0065-A97D-2D1920C2A03D</para>

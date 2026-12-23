@@ -20,10 +20,10 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The results for each item. The order of the results matches the order of the items in the request.</para>
+        /// <para>The item-by-item results. The order is the same as that in the request.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>example</para>
+        /// <para>[{&quot;reason&quot;:&quot;example&quot;,&quot;success&quot;:false,&quot;workItemId&quot;:&quot;example&quot;}]</para>
         /// </summary>
         [NameInMap("items")]
         [Validation(Required=false)]
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public bool? Success { get; set; }
 
             /// <summary>
-            /// <para>The ID of the work item.</para>
+            /// <para>The work item ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>example</para>
@@ -62,7 +62,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         }
 
         /// <summary>
-        /// <para>The error message.</para>
+        /// <para>The error description.</para>
         /// 
         /// <b>Example:</b>
         /// <para>The requested resource does not exist</para>
@@ -72,7 +72,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The request tracking ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>019FF406-1B10-0065-A97D-2D1920C2A03D</para>
@@ -82,7 +82,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The number of skipped or failed operations.</para>
+        /// <para>The number of skipped or failed items.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -92,7 +92,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public long? Skipped { get; set; }
 
         /// <summary>
-        /// <para>The number of successful operations.</para>
+        /// <para>The number of successful items.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

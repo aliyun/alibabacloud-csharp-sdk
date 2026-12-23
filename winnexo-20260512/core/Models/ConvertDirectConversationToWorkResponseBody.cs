@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string ConversionId { get; set; }
 
         /// <summary>
-        /// <para>The number of converted conversation turns.</para>
+        /// <para>The number of converted session rounds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>
@@ -120,7 +120,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string TargetSessionId { get; set; }
 
         /// <summary>
-        /// <para>The cutoff message sequence number for the conversion.</para>
+        /// <para>The sequence number of the last converted message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>

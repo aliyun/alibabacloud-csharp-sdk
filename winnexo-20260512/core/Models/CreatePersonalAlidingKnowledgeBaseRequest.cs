@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
 {
     public class CreatePersonalAlidingKnowledgeBaseRequest : TeaModel {
         /// <summary>
-        /// <para>平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行</para>
+        /// <para>The platform application token issued by the console. If provided, the operation is performed as the user specified by opsUserId or opsUserCode.</para>
         /// 
         /// <b>Example:</b>
         /// <para>wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string DirectoryId { get; set; }
 
         /// <summary>
-        /// <para>The display name of the knowledge base. If not provided, the name is populated from the root node name pulled from the remote source.</para>
+        /// <para>The display name of the knowledge base. If not provided, it is automatically populated with the root node name retrieved from the remote end.</para>
         /// 
         /// <b>Example:</b>
         /// <para>string_value</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string KbName { get; set; }
 
         /// <summary>
-        /// <para>The publicly accessible URL of the AliDing knowledge base.</para>
+        /// <para>The publicly accessible URL of the DingTalk knowledge base.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -58,7 +58,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public List<CreatePersonalAlidingKnowledgeBaseRequestObjectBindings> ObjectBindings { get; set; }
         public class CreatePersonalAlidingKnowledgeBaseRequestObjectBindings : TeaModel {
             /// <summary>
-            /// <para>The ID of the recommended item, which can be a <b>feedId</b> or a micro-application ID.</para>
+            /// <para>The ID of the recommended item. The value can be a <b>feedId</b> or a micro-app ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2676</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         }
 
         /// <summary>
-        /// <para>The name of the digital employee (operating object name, optional).</para>
+        /// <para>The name of the digital employee, which is the operating object name. This parameter is optional.</para>
         /// 
         /// <b>Example:</b>
         /// <para>string_value</para>
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string OperatingObjectName { get; set; }
 
         /// <summary>
-        /// <para>代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用</para>
+        /// <para>The proxy user identifier, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. Pass either this parameter or opsUserId. If both are passed, opsUserId takes precedence.</para>
         /// 
         /// <b>Example:</b>
         /// <para>alice</para>
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string OpsUserCode { get; set; }
 
         /// <summary>
-        /// <para>代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用</para>
+        /// <para>The proxy user identifier, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. Pass either this parameter or opsUserCode. If both are passed, opsUserId takes precedence.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10001</para>
@@ -110,10 +110,10 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string OpsUserId { get; set; }
 
         /// <summary>
-        /// <para>The list of resource tag JSON strings applied to all child sources created during knowledge base synchronization.</para>
+        /// <para>The list of JSON strings for resource tags applied to all child sources created during knowledge base synchronization.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>[&quot;Key&quot;,&quot;KnowledgeBase&quot;]</para>
+        /// <para>[&quot;Important&quot;,&quot;Knowledge base&quot;]</para>
         /// </summary>
         [NameInMap("sourceTags")]
         [Validation(Required=false)]
@@ -137,7 +137,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string Cron { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to enable synchronization.</para>
+            /// <para>Specifies whether to <b>enable or disable</b> the feature.</para>
             /// 
             /// <b>Example:</b>
             /// <para>False</para>

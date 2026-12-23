@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
 {
     public class CreateGroupFeishuChatRequest : TeaModel {
         /// <summary>
-        /// <para>平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行</para>
+        /// <para>The platform application token issued by the console. If specified, the operation is performed as the user identified by opsUserId or opsUserCode.</para>
         /// 
         /// <b>Example:</b>
         /// <para>wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string AppToken { get; set; }
 
         /// <summary>
-        /// <para>The DingTalk group chat session ID.</para>
+        /// <para>The DingTalk group chat ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -62,7 +62,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string GroupId { get; set; }
 
         /// <summary>
-        /// <para>The start time for historical messages. The value must be in the YYYY-MM-DD or YYYY-MM-DD HH:MM:SS format. If this parameter is not specified, all visible historical messages are retrieved.</para>
+        /// <para>The start time of historical messages. The format is YYYY-MM-DD or YYYY-MM-DD HH:MM:SS. If you do not specify this parameter, all visible historical messages are pulled.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2026-08-01</para>
@@ -72,17 +72,17 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string HistoryStartTime { get; set; }
 
         /// <summary>
-        /// <para>The meeting notes content (optional). The notes are used for auxiliary analysis.</para>
+        /// <para>The meeting notes content (optional). This content is used for auxiliary analysis.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Focus on identifying customer demands and to-do items</para>
+        /// <para>Focus on identifying customer requirements and to-do items</para>
         /// </summary>
         [NameInMap("notes")]
         [Validation(Required=false)]
         public string Notes { get; set; }
 
         /// <summary>
-        /// <para>The digital employee name (operating object name, optional).</para>
+        /// <para>The name of the digital worker (the name of the operating object, optional).</para>
         /// 
         /// <b>Example:</b>
         /// <para>string_value</para>
@@ -92,7 +92,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string OperatingObjectName { get; set; }
 
         /// <summary>
-        /// <para>代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用</para>
+        /// <para>The proxy user identifier value, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.</para>
         /// 
         /// <b>Example:</b>
         /// <para>alice</para>
@@ -102,7 +102,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string OpsUserCode { get; set; }
 
         /// <summary>
-        /// <para>代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用</para>
+        /// <para>The proxy user identifier value, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10001</para>
@@ -115,14 +115,14 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         /// <para>The source tags.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>[&quot;Key&quot;,&quot;File&quot;]</para>
+        /// <para>[&quot;Important&quot;, &quot;Document&quot;]</para>
         /// </summary>
         [NameInMap("sourceTags")]
         [Validation(Required=false)]
         public string SourceTags { get; set; }
 
         /// <summary>
-        /// <para>The tenant ID. This is a common parameter. You can pass it explicitly by using --tenant-id in winnexo-cli.</para>
+        /// <para>The tenant ID. This is a common parameter. If you use winnexo-cli, explicitly specify this parameter by using --tenant-id.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10000</para>
@@ -139,7 +139,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public CreateGroupFeishuChatRequestUpdateFrequency UpdateFrequency { get; set; }
         public class CreateGroupFeishuChatRequestUpdateFrequency : TeaModel {
             /// <summary>
-            /// <para>The cron expression for the timed scheduling task.</para>
+            /// <para>The cron expression for the timed scheduling node.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0 2 * * *</para>
@@ -149,7 +149,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string Cron { get; set; }
 
             /// <summary>
-            /// <para><b>Enable/Disable</b></para>
+            /// <para><b>Specifies whether to enable or disable the feature.</b></para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -159,7 +159,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public bool? Enabled { get; set; }
 
             /// <summary>
-            /// <para>The synchronization preset: hourly or daily_2am.</para>
+            /// <para>The synchronization preset. Valid values: hourly, daily_2am.</para>
             /// 
             /// <b>Example:</b>
             /// <para>hourly</para>

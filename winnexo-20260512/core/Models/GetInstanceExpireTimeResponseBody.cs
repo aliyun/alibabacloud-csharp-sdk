@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether a standard package instance is found.</para>
+        /// <para>Indicates whether the standard package instance is found.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -52,10 +52,10 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         /// <summary>
         /// <para>The instance status. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>RUNNING: Running.</description></item>
-        /// <item><description>TERMINATED: Terminated.</description></item>
-        /// <item><description>COMPLETED: Completed.</description></item>
-        /// <item><description>ERROR: Error.</description></item>
+        /// <item><description>RUNNING: The instance is running.</description></item>
+        /// <item><description>TERMINATED: The instance is terminated.</description></item>
+        /// <item><description>COMPLETED: The instance is completed.</description></item>
+        /// <item><description>ERROR: An error occurred.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -66,7 +66,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string InstanceStatus { get; set; }
 
         /// <summary>
-        /// <para>The prompt message.</para>
+        /// <para>The message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ok</para>

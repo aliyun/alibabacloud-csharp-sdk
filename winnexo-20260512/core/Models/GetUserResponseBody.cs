@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string GmtCreate { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the account is activated. Valid values:</para>
+        /// <para>Specifies whether the account is activated. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>true</b>: Activated.</description></item>
         /// <item><description><b>false</b>: Not activated.</description></item>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string LastLoginTime { get; set; }
 
         /// <summary>
-        /// <para>The description of the status code.</para>
+        /// <para>The status code description.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ok</para>
@@ -114,7 +114,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public List<string> UserGroupIds { get; set; }
 
         /// <summary>
-        /// <para>The user ID on the WINNEXO platform.</para>
+        /// <para>The WINNEXO platform user ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

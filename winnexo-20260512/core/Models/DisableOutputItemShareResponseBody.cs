@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The description of the status code.</para>
+        /// <para>The status code description.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Invalid request parameters</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public bool? ShareEnabled { get; set; }
 
         /// <summary>
-        /// <para>The time when sharing was most recently enabled, in ISO 8601 format.</para>
+        /// <para>The ISO 8601 time when sharing was most recently enabled.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2026-11-16T13:00:00+00:00</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string ShareEnabledAt { get; set; }
 
         /// <summary>
-        /// <para>The relative path for internal sharing. This value is empty when sharing is disabled.</para>
+        /// <para>The relative path for in-site sharing. Empty when sharing is disabled.</para>
         /// 
         /// <b>Example:</b>
         /// <para>null</para>
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string SharePath { get; set; }
 
         /// <summary>
-        /// <para>The sharing token. This token exists when sharing is enabled and can be used to access the public sharing preview API operation.</para>
+        /// <para>The share token, which exists when sharing is enabled. You can use this token to access the public share preview API.</para>
         /// 
         /// <b>Example:</b>
         /// <para>null</para>
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string ShareToken { get; set; }
 
         /// <summary>
-        /// <para>The current absolute sharing URL. This value is empty when sharing is disabled.</para>
+        /// <para>The current absolute share URL. Empty when sharing is disabled.</para>
         /// 
         /// <b>Example:</b>
         /// <para>null</para>

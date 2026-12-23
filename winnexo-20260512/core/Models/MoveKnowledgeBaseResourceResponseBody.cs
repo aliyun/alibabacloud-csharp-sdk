@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The target knowledge base ID. This value is echoed from the request parameter.</para>
+        /// <para>The target knowledge base ID, echoed from the request parameters.</para>
         /// 
         /// <b>Example:</b>
         /// <para>exampleKnowledgeId</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string KnowledgeId { get; set; }
 
         /// <summary>
-        /// <para>The description of the status code.</para>
+        /// <para>The status code description.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ok</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The source directory ID. This value is echoed from the request parameter.</para>
+        /// <para>The source directory ID, echoed from the request parameters.</para>
         /// 
         /// <b>Example:</b>
         /// <para>exampleSourceDirectoryId</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string SourceDirectoryId { get; set; }
 
         /// <summary>
-        /// <para>The unique identifier on the business system side, that is, the business ID.</para>
+        /// <para>The unique identifier on the business system side, which is the business ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2000358</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string SourceId { get; set; }
 
         /// <summary>
-        /// <para>The target directory ID. This value is echoed from the request parameter.</para>
+        /// <para>The target directory ID, echoed from the request parameters.</para>
         /// 
         /// <b>Example:</b>
         /// <para>exampleTargetDirectoryId</para>

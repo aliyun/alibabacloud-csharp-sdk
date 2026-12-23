@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The status of the automatic memory collection switch for the current memory scope. A value of true indicates that the switch is enabled, and a value of false indicates that the switch is disabled.</para>
+        /// <para>The status of the automatic memory collection switch for the current memory scope. A value of true indicates that the switch is enabled. A value of false indicates that the switch is disabled.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
 {
     public class RerunWorkflowNodeResponseBody : TeaModel {
         /// <summary>
-        /// <para>The list of node keys affected by this rerun, which the caller can use to refresh data. This list is always included in a successful response and may be omitted in an error response.</para>
+        /// <para>The list of node keys affected by this rerun, which the caller can use to refresh the state. This list is always included in a success response and may be omitted in an error response.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[&quot;query.amount&quot;]</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The error message.</para>
+        /// <para>The error description.</para>
         /// 
         /// <b>Example:</b>
         /// <para>The requested resource does not exist</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The current physical plan ID after the rerun. Rerunning a fixed planning node may generate a new plan. Use this value for subsequent queries.</para>
+        /// <para>The ID of the current physical plan after the rerun. Rerunning a fixed planning node may generate a new plan. Use this value for subsequent queries.</para>
         /// 
         /// <b>Example:</b>
         /// <para>plan_new</para>

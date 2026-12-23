@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether more data is available. Valid values: true (yes) and false (no).</para>
+        /// <para>Indicates whether more data exists. Valid values: true and false.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string AbnormalReason { get; set; }
 
             /// <summary>
-            /// <para>任务 AUTO 偏好：none=默认、performance=效果优先、credit=成本优先</para>
+            /// <para>The AUTO preference for the task. Valid values: none (default), performance (performance first), and credit (cost first).</para>
             /// 
             /// <b>Example:</b>
             /// <para>none</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string AutoPreference { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the current caller can delete the task. This is valid only for the task creator and group owner. For personal tasks, the value is always true.</para>
+            /// <para>Indicates whether the current caller can delete the task. Only the task creator and group owner can perform this operation. For personal tasks, this value is always true.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public bool? CanEdit { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the current caller can immediately execute the task. Visible means operable. For abnormal tasks, the value is false. For personal tasks, the value is always true.</para>
+            /// <para>Indicates whether the current caller can immediately execute the task. Visible tasks can be operated. For abnormal tasks, this value is false. For personal tasks, this value is always true.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public bool? CanExecute { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the current caller can start or stop the task. This is valid only for the task creator and group owner. For abnormal tasks, the value is false. For personal tasks, the value is always true.</para>
+            /// <para>Indicates whether the current caller can start or stop the task. Only the task creator and group owner can perform this operation. For abnormal tasks, this value is false. For personal tasks, this value is always true.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public bool? CanToggle { get; set; }
 
             /// <summary>
-            /// <para>The ID of the collaboration group to which the task belongs, such as cg_101. If this parameter is specified, a group space task is created, and the caller must be a valid group member. If this parameter is left empty, a personal task is created.</para>
+            /// <para>The ID of the collaboration group to which the task belongs, such as cg_101. If specified, a group space task is created, and the caller must be a valid group member. If left empty, a personal task is created.</para>
             /// 
             /// <b>Example:</b>
             /// <para>exampleCollaborationGroupId</para>
@@ -197,7 +197,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public bool? IsOpen { get; set; }
 
             /// <summary>
-            /// <para>The execution model tier. If this parameter is not specified, the model tier is not updated.</para>
+            /// <para>The execution model tier. If not passed, the model tier is not updated.</para>
             /// 
             /// <b>Example:</b>
             /// <para>standard</para>
@@ -227,7 +227,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string OutputMode { get; set; }
 
             /// <summary>
-            /// <para>The task status. Running is returned immediately after submission.</para>
+            /// <para>The task status. Running is returned immediately upon submission.</para>
             /// 
             /// <b>Example:</b>
             /// <para>active</para>
@@ -257,7 +257,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string TriggerType { get; set; }
 
             /// <summary>
-            /// <para>The visibility scope of the group task. Valid values: PRIVATE (visible only to the creator and group owner), COLLABORATIVE (visible to specified collaboration members), and PUBLIC (visible to all group members). Default value for group tasks: PRIVATE. This field is ignored for personal tasks.</para>
+            /// <para>The visibility scope of the group task. Valid values: PRIVATE (visible only to the creator and group owner), COLLABORATIVE (visible to specified collaboration members), and PUBLIC (visible to all group members). For group tasks, the default value is PRIVATE if not passed. This field is ignored for personal tasks.</para>
             /// 
             /// <b>Example:</b>
             /// <para>PRIVATE</para>
@@ -267,7 +267,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string Visibility { get; set; }
 
             /// <summary>
-            /// <para>The list of collaboration members, excluding the task creator and group creator, which are covered by the authentication layer. This field is returned only for group tasks. An empty list is returned for PRIVATE or PUBLIC visibility scopes.</para>
+            /// <para>The list of collaboration members, excluding the task creator and group creator, who are covered by the authentication layer. This field is returned only for group tasks. An empty list is returned for PRIVATE or PUBLIC visibility.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[&quot;1001&quot;]</para>

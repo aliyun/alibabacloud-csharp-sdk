@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The node dependency edges. Each item contains a from and to field, referencing a stable stepId.</para>
+        /// <para>The node dependency edges. Each item contains from and to fields that reference stable step IDs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[]</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string GmtModified { get; set; }
 
         /// <summary>
-        /// <para>The optional canvas layout, indexed by stepId. This only affects the display and does not determine dependencies.</para>
+        /// <para>The optional canvas layout, indexed by step ID. This only affects the display and does not determine dependencies.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;collect&quot;:{&quot;x&quot;:0,&quot;y&quot;:0},&quot;review&quot;:{&quot;x&quot;:240,&quot;y&quot;:0}}</para>
@@ -160,7 +160,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The name of the agent owner.</para>
+            /// <para>The name of the AI agent owner.</para>
             /// 
             /// <b>Example:</b>
             /// <para>example</para>
@@ -170,7 +170,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string OwnerAgentName { get; set; }
 
             /// <summary>
-            /// <para>The owner type. Valid values: MEMBER (human) and AGENT (agent).</para>
+            /// <para>The owner type. Valid values: MEMBER (human) and AGENT (AI agent).</para>
             /// 
             /// <b>Example:</b>
             /// <para>MEMBER</para>
@@ -190,7 +190,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public long? OwnerUserId { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to manually review deliverables. This is disabled by default and can only be enabled for digital employees. Review tasks are automatically sent to the owner.</para>
+            /// <para>Specifies whether to manually review deliverables. Default value: false. This can only be enabled for digital workers. Review tasks are automatically sent to the owner.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -220,7 +220,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public long? SortOrder { get; set; }
 
             /// <summary>
-            /// <para>The display text derived from ordered segments. Fixed titles are not added, and it is not stored independently.</para>
+            /// <para>The display text derived from ordered segments. Fixed titles are not added, and the text is not stored independently.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Collect customer information and submit it to the owner for review</para>
@@ -262,7 +262,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string TemplateId { get; set; }
 
         /// <summary>
-        /// <para>The version number to which the returned content belongs.</para>
+        /// <para>The version number of the requested content.</para>
         /// 
         /// <b>Example:</b>
         /// <para>v1</para>

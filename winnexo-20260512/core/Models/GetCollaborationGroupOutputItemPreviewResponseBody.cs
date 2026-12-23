@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The text content or preview prompt. This field can be empty.</para>
+        /// <para>The text body or preview prompt. This field can be empty.</para>
         /// 
         /// <b>Example:</b>
         /// <h1>Technical solution</h1>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Content { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the preview is downgraded to a download preview.</para>
+        /// <para>Indicates whether the preview is degraded to a download preview.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -83,7 +83,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         /// <para>The common error description.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Access denied to tenant 2147483647 because the user does not belong to the tenant</para>
+        /// <para>Access to tenant 2147483647 is denied because the user does not belong to the tenant</para>
         /// </summary>
         [NameInMap("message")]
         [Validation(Required=false)]

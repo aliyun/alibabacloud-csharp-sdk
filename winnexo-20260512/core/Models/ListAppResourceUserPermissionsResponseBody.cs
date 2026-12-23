@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public List<ListAppResourceUserPermissionsResponseBodyItems> Items { get; set; }
         public class ListAppResourceUserPermissionsResponseBodyItems : TeaModel {
             /// <summary>
-            /// <para>The permission filter.</para>
+            /// <para>The permission point filter.</para>
             /// </summary>
             [NameInMap("permissions")]
             [Validation(Required=false)]
@@ -76,7 +76,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public long? Page { get; set; }
 
         /// <summary>
-        /// <para>The permission filter.</para>
+        /// <para>The permission point filter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>

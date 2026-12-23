@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string GranteeId { get; set; }
 
             /// <summary>
-            /// <para>The principal name.</para>
+            /// <para>The grantee name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Zhang San</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string GranteeTenantId { get; set; }
 
             /// <summary>
-            /// <para>The principal ID filter.</para>
+            /// <para>The grantee ID filter.</para>
             /// 
             /// <b>Example:</b>
             /// <para>USER</para>
@@ -149,7 +149,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         }
 
         /// <summary>
-        /// <para>The error message. This parameter is empty if the request is successful.</para>
+        /// <para>The error description. This field is empty if the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>The requested resource does not exist</para>
@@ -159,7 +159,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The number of items per page.</para>
+        /// <para>The number of entries per page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -169,7 +169,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public long? Page { get; set; }
 
         /// <summary>
-        /// <para>The principal type filter.</para>
+        /// <para>The grantee type filter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>

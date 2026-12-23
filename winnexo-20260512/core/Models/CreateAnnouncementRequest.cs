@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
 {
     public class CreateAnnouncementRequest : TeaModel {
         /// <summary>
-        /// <para>平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行</para>
+        /// <para>The platform application token issued by the console. If specified, the operation is performed as the user identified by opsUserId or opsUserCode.</para>
         /// 
         /// <b>Example:</b>
         /// <para>wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</para>
@@ -20,11 +20,11 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string AppToken { get; set; }
 
         /// <summary>
-        /// <para>The content of the notice.</para>
+        /// <para>The returned content.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>The system will undergo maintenance tonight</para>
+        /// <para>The system will be maintained tonight</para>
         /// </summary>
         [NameInMap("content")]
         [Validation(Required=false)]
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string DisplayType { get; set; }
 
         /// <summary>
-        /// <para>The effective end time.</para>
+        /// <para>The custom effective end time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2026-08-21T14:00:00+08:00</para>
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string EffectiveEnd { get; set; }
 
         /// <summary>
-        /// <para>The effective start time in ISO 8601 format with time zone. If this parameter is not specified, the notice takes effect immediately.</para>
+        /// <para>The effective start time in ISO 8601 format with a time zone. If not specified, the announcement takes effect immediately.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2026-08-20T14:00:00+08:00</para>
@@ -71,7 +71,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string EffectiveStart { get; set; }
 
         /// <summary>
-        /// <para>代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用</para>
+        /// <para>The identifier of the proxy user, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.</para>
         /// 
         /// <b>Example:</b>
         /// <para>alice</para>
@@ -81,7 +81,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string OpsUserCode { get; set; }
 
         /// <summary>
-        /// <para>代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用</para>
+        /// <para>The identifier of the proxy user, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10001</para>
@@ -102,7 +102,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Priority { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to publish the notice immediately after creation.</para>
+        /// <para>Specifies whether to publish the announcement immediately after creation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -152,7 +152,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string TargetTenantMode { get; set; }
 
         /// <summary>
-        /// <para>The ID of the tenant for which the notice takes effect.</para>
+        /// <para>The ID of the tenant where the announcement takes effect.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10000</para>
@@ -162,11 +162,11 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string TenantId { get; set; }
 
         /// <summary>
-        /// <para>The title of the notice.</para>
+        /// <para>The title of the reserved meeting.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>System Maintenance Notification</para>
+        /// <para>System maintenance notice</para>
         /// </summary>
         [NameInMap("title")]
         [Validation(Required=false)]

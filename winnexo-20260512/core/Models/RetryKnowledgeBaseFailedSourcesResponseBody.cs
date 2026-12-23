@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
 {
     public class RetryKnowledgeBaseFailedSourcesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The business status code. A value of 200 indicates success. A failure returns a backend error code (ERR.* / InvalidParameter.*).</para>
+        /// <para>The business status code. A value of 200 indicates success. A backend error code (ERR.* or InvalidParameter.*) indicates failure.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string DirectoryId { get; set; }
 
         /// <summary>
-        /// <para>The number of data sources successfully enqueued for retry.</para>
+        /// <para>The number of resources successfully enqueued for retry.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -40,17 +40,17 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public long? EnqueuedCount { get; set; }
 
         /// <summary>
-        /// <para>The list of knowledge base source IDs that have been re-enqueued.</para>
+        /// <para>The list of IDs of the knowledge base sources that have been re-enqueued.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>string_value</para>
+        /// <para>[&quot;ID&quot;]</para>
         /// </summary>
         [NameInMap("enqueuedIds")]
         [Validation(Required=false)]
         public List<string> EnqueuedIds { get; set; }
 
         /// <summary>
-        /// <para>The total number of failed resources under the directory.</para>
+        /// <para>The total number of failed resources in the directory.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The data source ID.</para>
+            /// <para>The ID of the data source.</para>
             /// 
             /// <b>Example:</b>
             /// <para>exampleSourceId</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string SourceId { get; set; }
 
             /// <summary>
-            /// <para>The data source type.</para>
+            /// <para>The type of the data source.</para>
             /// 
             /// <b>Example:</b>
             /// <para>string_value</para>
@@ -99,7 +99,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         }
 
         /// <summary>
-        /// <para>The error description. This value is empty on success.</para>
+        /// <para>The error message. This parameter is empty if the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ok</para>
@@ -109,7 +109,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The request trace ID.</para>
+        /// <para>The request tracking ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>019FF406-1B10-0065-A97D-2D1920C2A03D</para>
@@ -119,7 +119,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The number of data sources skipped because they are not in FAILED status.</para>
+        /// <para>The number of skipped resources that are not in the FAILED state.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

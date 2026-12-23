@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
 {
     public class CreateGroupAliDingChatResponseBody : TeaModel {
         /// <summary>
-        /// <para>The session ID, typically used for JSSDK.</para>
+        /// <para>The chat ID, typically used for JSSDK.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cidxxxxxxxx</para>
@@ -70,10 +70,10 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The bot name.</para>
+        /// <para>The name of the bot.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>CustomerProjectGroup</para>
+        /// <para>Customer project group</para>
         /// </summary>
         [NameInMap("name")]
         [Validation(Required=false)]
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Scope { get; set; }
 
         /// <summary>
-        /// <para>The unique identifier on the business system side, that is, the business ID.</para>
+        /// <para>The unique identifier on the business system side, which is the business ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>exampleSourceId</para>
@@ -113,7 +113,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         /// <para>The signing status. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>CREATED: Created but not signed.</description></item>
-        /// <item><description>SUCCESS: Signed.</description></item>
+        /// <item><description>SUCCESS: Signed successfully.</description></item>
         /// <item><description>STOP: Terminated.</description></item>
         /// </list>
         /// 

@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The user ID in the WINNEXO platform.</para>
+        /// <para>The WINNEXO platform user ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

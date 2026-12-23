@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
 {
     public class UpdateChatSessionResponseBody : TeaModel {
         /// <summary>
-        /// <para>The business status code. A value of 200 indicates success. A non-200 value indicates a backend error code (ERR.* / InvalidParameter.*).</para>
+        /// <para>The business status code. A value of 200 indicates success. A backend error code (ERR.* or InvalidParameter.*) indicates failure.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The error description. This is empty when the request is successful.</para>
+        /// <para>The error message. This parameter is empty if the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>successful</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The request trace ID.</para>
+        /// <para>The request tracking ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>019FF406-1B10-0065-A97D-2D1920C2A03D</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public UpdateChatSessionResponseBodySession Session { get; set; }
         public class UpdateChatSessionResponseBodySession : TeaModel {
             /// <summary>
-            /// <para>会话归档状态 ACTIVE/ARCHIVING/ARCHIVED</para>
+            /// <para>The session archiving status. Valid values: ACTIVE, ARCHIVING, and ARCHIVED.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ACTIVE</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string ConversationArchiveStatus { get; set; }
 
             /// <summary>
-            /// <para>会话归档完成时间戳（秒）</para>
+            /// <para>The timestamp when the session archiving is completed, in seconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1735689600</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string Id { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the creation time exceeds 30 days.</para>
+            /// <para>Indicates whether the creation time is more than 30 days ago.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -100,14 +100,14 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             /// <para>The associated object ID.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>exampleObjectId</para>
+            /// <para>{&quot;source&quot;:&quot;openapi&quot;}</para>
             /// </summary>
             [NameInMap("metadata")]
             [Validation(Required=false)]
             public Dictionary<string, object> Metadata { get; set; }
 
             /// <summary>
-            /// <para>The abstract model name used by the session (quick/standard/flagship).</para>
+            /// <para>The abstract model name used by the session, such as quick, standard, or flagship.</para>
             /// 
             /// <b>Example:</b>
             /// <para>string_value</para>
@@ -137,10 +137,10 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string ObjectId { get; set; }
 
             /// <summary>
-            /// <para>The operating object name.</para>
+            /// <para>The name of the operation object.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>string_value</para>
+            /// <para>[&quot;string&quot;]</para>
             /// </summary>
             [NameInMap("operatingObjectName")]
             [Validation(Required=false)]

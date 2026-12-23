@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string ExecuteMode { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether global access is allowed.</para>
+            /// <para>Specifies whether the skill is globally accessible.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public bool? GlobalAccess { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether unpublished draft modifications exist.</para>
+            /// <para>Specifies whether unpublished draft changes exist.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             /// <para>The file name.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Sample name.pdf</para>
+            /// <para>SampleName.pdf</para>
             /// </summary>
             [NameInMap("name")]
             [Validation(Required=false)]
@@ -159,7 +159,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         }
 
         /// <summary>
-        /// <para>The prompt message.</para>
+        /// <para>The message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>successful</para>

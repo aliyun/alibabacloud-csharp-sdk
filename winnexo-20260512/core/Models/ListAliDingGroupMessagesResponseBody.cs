@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether more pages are available.</para>
+        /// <para>Specifies whether there is a next page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
                 public long? DurationMs { get; set; }
 
                 /// <summary>
-                /// <para>The new file name. This parameter is optional. If you do not specify this parameter or set it to an empty string, the original file name is retained.</para>
+                /// <para>The new file name. This parameter is optional. If it is not specified or is an empty string, the original file name is retained.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Plan.pdf</para>
@@ -84,7 +84,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
                 public string FileName { get; set; }
 
                 /// <summary>
-                /// <para>The file size, in <b>bytes</b>.</para>
+                /// <para>The file size in bytes.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>102400</para>
@@ -94,7 +94,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
                 public long? FileSize { get; set; }
 
                 /// <summary>
-                /// <para>The thumbnail height, in pixels.</para>
+                /// <para>The thumbnail height in pixels.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1080</para>
@@ -104,7 +104,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
                 public long? Height { get; set; }
 
                 /// <summary>
-                /// <para>The media type. The file name extension is in uppercase, such as XLS, DOC, DOCX, PDF, or XLSX.</para>
+                /// <para>The media type. The file name extension must be in uppercase, such as XLS, DOC, DOCX, PDF, or XLSX.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>application/pdf</para>
@@ -114,7 +114,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
                 public string MimeType { get; set; }
 
                 /// <summary>
-                /// <para>The image width, in pixels.</para>
+                /// <para>The image width in pixels.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1920</para>
@@ -129,7 +129,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             /// <para>The returned content.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>See the attachment</para>
+            /// <para>See the attached file</para>
             /// </summary>
             [NameInMap("content")]
             [Validation(Required=false)]
@@ -159,10 +159,10 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             /// <para>The message type. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>MARKDOWN</b>: Markdown message.</description></item>
-            /// <item><description><b>ACTIONCARD</b>: card message.</description></item>
+            /// <item><description><b>ACTIONCARD</b>: Card message.</description></item>
             /// </list>
             /// <remarks>
-            /// <para>Markdown messages do not support message buttons.</para>
+            /// <para>Markdown messages cannot use message buttons.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -173,7 +173,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string MessageType { get; set; }
 
             /// <summary>
-            /// <para>The DingTalk ID of the business-side customer service representative.</para>
+            /// <para>The DingTalk ID of the customer service representative.</para>
             /// 
             /// <b>Example:</b>
             /// <para>user-example</para>
@@ -186,7 +186,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             /// <para>The name of the message sender.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>John</para>
+            /// <para>John Doe</para>
             /// </summary>
             [NameInMap("senderName")]
             [Validation(Required=false)]
@@ -195,7 +195,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         }
 
         /// <summary>
-        /// <para>The description of the status code.</para>
+        /// <para>The status code description.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ok</para>
@@ -205,7 +205,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The time when the next plan is scheduled.</para>
+        /// <para>The time when next_plan is scheduled.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2026-09-08T09:01:00+08:00</para>

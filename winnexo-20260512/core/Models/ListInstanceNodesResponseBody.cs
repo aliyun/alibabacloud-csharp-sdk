@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
 {
     public class ListInstanceNodesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The business status code. The value 200 indicates success.</para>
+        /// <para>The business status code. A value of 200 indicates success.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The error message.</para>
+        /// <para>The error description.</para>
         /// 
         /// <b>Example:</b>
         /// <para>The requested resource does not exist</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public List<ListInstanceNodesResponseBodyNodes> Nodes { get; set; }
         public class ListInstanceNodesResponseBodyNodes : TeaModel {
             /// <summary>
-            /// <para>The conclusion of the node result. This field is empty if there is no conclusion.</para>
+            /// <para>The conclusion of the node result. Empty if there is no conclusion.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Analysis completed</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string Conclusion { get; set; }
 
             /// <summary>
-            /// <para>The total number of seconds from the first run to the desired state. This field is empty if the time is missing.</para>
+            /// <para>The total number of seconds from the first run to the terminal state. Empty if the time is missing.</para>
             /// 
             /// <b>Example:</b>
             /// <para>123</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public long? Duration { get; set; }
 
             /// <summary>
-            /// <para>The time when the node was first run. This field is empty for historical nodes or nodes that have not run.</para>
+            /// <para>The time when the node was first run. Empty for historical or unrun nodes.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-10-14T08:00:00Z</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string EnteredAt { get; set; }
 
             /// <summary>
-            /// <para>The time when the node actually entered the desired state. This field is empty if the node has not finished.</para>
+            /// <para>The time when the node actually entered the terminal state. Empty if the node has not finished.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-10-14T08:02:03Z</para>
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string FinishedAt { get; set; }
 
             /// <summary>
-            /// <para>The display name of the node assignee. This field is empty if the assignee is unknown.</para>
+            /// <para>The display name of the node owner. Empty if unknown.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Customer Success Manager (CSM) Assistant</para>
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string Handler { get; set; }
 
             /// <summary>
-            /// <para>The lane of the node in the workflow graph.</para>
+            /// <para>The lane position of the node in the workflow graph.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -123,7 +123,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             /// <para>The display name of the node.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Query signed contract amount</para>
+            /// <para>Query signed amount</para>
             /// </summary>
             [NameInMap("nodeName")]
             [Validation(Required=false)]
@@ -160,7 +160,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public long? Rank { get; set; }
 
             /// <summary>
-            /// <para>The original node running status, such as READY, RUNNING, WAITING, SUCCEEDED, or FAILED.</para>
+            /// <para>The original running status of the node, such as READY, RUNNING, WAITING, SUCCEEDED, or FAILED.</para>
             /// 
             /// <b>Example:</b>
             /// <para>RUNNING</para>
@@ -170,7 +170,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The wait reason: HUMAN_INPUT, HUMAN_STEP, REVIEW, MANUAL_PAUSE, or UNBLOCK. This field is empty when the node is not waiting.</para>
+            /// <para>The wait reason, such as HUMAN_INPUT, HUMAN_STEP, REVIEW, MANUAL_PAUSE, or UNBLOCK. Empty if the node is not waiting.</para>
             /// 
             /// <b>Example:</b>
             /// <para>REVIEW</para>
@@ -182,7 +182,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         }
 
         /// <summary>
-        /// <para>The request trace ID.</para>
+        /// <para>The request tracking ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>019FF406-1B10-0065-A97D-2D1920C2A03D</para>

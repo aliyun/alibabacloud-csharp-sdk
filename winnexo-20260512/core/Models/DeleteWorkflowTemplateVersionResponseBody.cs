@@ -33,14 +33,14 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         /// <para>All remaining versions after deletion, sorted in descending order by version number.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>[{&quot;createdByUserId&quot;:1,&quot;description&quot;:&quot;Automatically generate weekly reports&quot;,&quot;gmtCreate&quot;:&quot;2026-10-19T10:00:00+08:00&quot;,&quot;gmtModified&quot;:&quot;2026-10-19T10:00:00+08:00&quot;,&quot;gmtSubmitted&quot;:&quot;2026-10-19T10:00:00+08:00&quot;,&quot;isEffective&quot;:false,&quot;name&quot;:&quot;example&quot;,&quot;sourceVersion&quot;:&quot;v1&quot;,&quot;status&quot;:&quot;DRAFT&quot;,&quot;stepCount&quot;:3,&quot;submittedByUserId&quot;:1,&quot;updatedByUserId&quot;:1,&quot;version&quot;:&quot;v2&quot;,&quot;versionDescription&quot;:&quot;Add a review step&quot;}]</para>
+        /// <para>[{&quot;createdByUserId&quot;:1,&quot;description&quot;:&quot;Automatically generate weekly reports&quot;,&quot;gmtCreate&quot;:&quot;2026-10-19T10:00:00+08:00&quot;,&quot;gmtModified&quot;:&quot;2026-10-19T10:00:00+08:00&quot;,&quot;gmtSubmitted&quot;:&quot;2026-10-19T10:00:00+08:00&quot;,&quot;isEffective&quot;:false,&quot;name&quot;:&quot;example&quot;,&quot;sourceVersion&quot;:&quot;v1&quot;,&quot;status&quot;:&quot;DRAFT&quot;,&quot;stepCount&quot;:3,&quot;submittedByUserId&quot;:1,&quot;updatedByUserId&quot;:1,&quot;version&quot;:&quot;v2&quot;,&quot;versionDescription&quot;:&quot;Added approval step&quot;}]</para>
         /// </summary>
         [NameInMap("items")]
         [Validation(Required=false)]
         public List<DeleteWorkflowTemplateVersionResponseBodyItems> Items { get; set; }
         public class DeleteWorkflowTemplateVersionResponseBodyItems : TeaModel {
             /// <summary>
-            /// <para>The ID of the user who created the version.</para>
+            /// <para>The user ID of the creator of this version.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public long? CreatedByUserId { get; set; }
 
             /// <summary>
-            /// <para>The description of the template for this version. This can be used for display when version v1 has no version description.</para>
+            /// <para>The template description of this version. This can be displayed when v1 has no version description.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Automatically generate weekly reports</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>The time when the version was created. The time is in the ISO 8601 format.</para>
+            /// <para>The time when this version was created. The time is in the ISO 8601 format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-10-19T10:00:00+08:00</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string GmtCreate { get; set; }
 
             /// <summary>
-            /// <para>The time when the version was modified. The time is in the ISO 8601 format.</para>
+            /// <para>The time when this version was modified. The time is in the ISO 8601 format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-10-19T10:00:00+08:00</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string GmtModified { get; set; }
 
             /// <summary>
-            /// <para>The time when the version was submitted. The time is in the ISO 8601 format. This is empty for a draft.</para>
+            /// <para>The time when this version was submitted. The time is in the ISO 8601 format. This is empty for a draft.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-10-19T10:00:00+08:00</para>
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string GmtSubmitted { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the version is the only current active version.</para>
+            /// <para>Specifies whether this is the only current active version.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public bool? IsEffective { get; set; }
 
             /// <summary>
-            /// <para>The name of the template for this version.</para>
+            /// <para>The template name of this version.</para>
             /// 
             /// <b>Example:</b>
             /// <para>example</para>
@@ -110,7 +110,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The submitted version number on which this version is based. This is empty for a newly created v1 version. Saving or submitting a draft retains the original source version.</para>
+            /// <para>The submitted version number on which this version is based. This is empty for a newly created v1. Saving or submitting a draft retains the original source version.</para>
             /// 
             /// <b>Example:</b>
             /// <para>v1</para>
@@ -120,7 +120,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string SourceVersion { get; set; }
 
             /// <summary>
-            /// <para>The version status. Valid values: DRAFT (draft) and SUBMITTED (submitted).</para>
+            /// <para>The version status. Valid values: DRAFT: Draft. SUBMITTED: Submitted.</para>
             /// 
             /// <b>Example:</b>
             /// <para>DRAFT</para>
@@ -140,7 +140,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public long? StepCount { get; set; }
 
             /// <summary>
-            /// <para>The ID of the user who submitted the version. This is empty for a draft.</para>
+            /// <para>The user ID of the user who submitted this version. This is empty for a draft.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -150,7 +150,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public long? SubmittedByUserId { get; set; }
 
             /// <summary>
-            /// <para>The ID of the user who last modified the version.</para>
+            /// <para>The user ID of the user who last modified this version.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -173,7 +173,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             /// <para>The persisted version change description. An empty value indicates that no description is provided.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Added an approval step</para>
+            /// <para>Added approval step</para>
             /// </summary>
             [NameInMap("versionDescription")]
             [Validation(Required=false)]
@@ -182,7 +182,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         }
 
         /// <summary>
-        /// <para>The error message.</para>
+        /// <para>The error description.</para>
         /// 
         /// <b>Example:</b>
         /// <para>The requested resource does not exist</para>
@@ -202,7 +202,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the template.</para>
+        /// <para>The template ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>tpl_example</para>

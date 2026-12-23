@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The description of the status code.</para>
+        /// <para>The status code description.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ok</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The username.</para>
+        /// <para>The user name.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -65,7 +65,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         /// <para>The source type of the dictionary file. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>OSS: Object Storage Service (OSS).</description></item>
-        /// <item><description>ORIGIN: retains the previously uploaded dictionary.</description></item>
+        /// <item><description>ORIGIN: The previously uploaded dictionary is retained.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

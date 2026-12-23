@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The text content. This is used for the CONTENT type.</para>
+        /// <para>The text content. This parameter is used for the CONTENT type.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Sample content</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Content { get; set; }
 
         /// <summary>
-        /// <para>The file name extension. This is used for the OSS_IMM type.</para>
+        /// <para>The file name extension. This parameter is used for the OSS_IMM type.</para>
         /// 
         /// <b>Example:</b>
         /// <para>string_value</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string FileExt { get; set; }
 
         /// <summary>
-        /// <para>The file name. This is used for the OSS_IMM type.</para>
+        /// <para>The file name. This parameter is used for the OSS_IMM type.</para>
         /// 
         /// <b>Example:</b>
         /// <para>example.pdf</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string FileName { get; set; }
 
         /// <summary>
-        /// <para>The description of the status code.</para>
+        /// <para>The status code description.</para>
         /// 
         /// <b>Example:</b>
         /// <para>successful</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The preview type. Valid values: OSS_IMM, IMAGE, AUDIO, VIDEO, HTML, DING_TALK, VOICE_MEETING, CONTENT.</para>
+        /// <para>The preview type. Valid values: OSS_IMM, IMAGE, AUDIO, VIDEO, HTML, DING_TALK, VOICE_MEETING, and CONTENT.</para>
         /// 
         /// <b>Example:</b>
         /// <para>OSS_IMM</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string PreviewType { get; set; }
 
         /// <summary>
-        /// <para>The preview URL. This is used for the OSS_IMM, DING_TALK, and VOICE_MEETING types.</para>
+        /// <para>The preview URL. This parameter is used for the OSS_IMM, DING_TALK, and VOICE_MEETING types.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="https://example.com/winnexo/resource">https://example.com/winnexo/resource</a></para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string PreviewUrl { get; set; }
 
         /// <summary>
-        /// <para>The public download URL of the file.</para>
+        /// <para>The public download URL, which is the URL of the downloadable file.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="https://example.com/winnexo/resource">https://example.com/winnexo/resource</a></para>
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string PublicUrl { get; set; }
 
         /// <summary>
-        /// <para>The request trace ID.</para>
+        /// <para>The request tracking ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>019FF406-1B10-0065-A97D-2D1920C2A03D</para>

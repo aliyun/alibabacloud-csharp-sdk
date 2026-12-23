@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
 {
     public class QuerySourceUsageTrendRequest : TeaModel {
         /// <summary>
-        /// <para>平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行</para>
+        /// <para>The platform application token issued by the console. If specified, the operation is executed as the user identified by opsUserId or opsUserCode.</para>
         /// 
         /// <b>Example:</b>
         /// <para>wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string AppToken { get; set; }
 
         /// <summary>
-        /// <para>The ID of the associated collaboration group, such as cg_101. If you specify this parameter, a group workspace task is created, and the caller must be a valid group member. If you leave this parameter empty, a personal task is created.</para>
+        /// <para>The ID of the associated collaboration group, such as cg_101. If specified, a group workspace task is created, and the caller must be a valid group member. If left empty, a personal task is created.</para>
         /// 
         /// <b>Example:</b>
         /// <para>example</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string CollaborationGroupId { get; set; }
 
         /// <summary>
-        /// <para>The actual end timestamp of the live stream, in milliseconds.</para>
+        /// <para>The actual end timestamp, in milliseconds.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string EventType { get; set; }
 
         /// <summary>
-        /// <para>The trend aggregation granularity. Valid values: DAY (daily), WEEK (weekly), and MONTH (monthly).</para>
+        /// <para>The trend aggregation granularity. Valid values: DAY: daily, WEEK: weekly, and MONTH: monthly.</para>
         /// 
         /// <b>Example:</b>
         /// <para>DAY</para>
@@ -71,7 +71,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public List<string> KnowledgeBaseIds { get; set; }
 
         /// <summary>
-        /// <para>代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用</para>
+        /// <para>The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.</para>
         /// 
         /// <b>Example:</b>
         /// <para>alice</para>
@@ -81,7 +81,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string OpsUserCode { get; set; }
 
         /// <summary>
-        /// <para>代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用</para>
+        /// <para>The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10001</para>
@@ -93,8 +93,8 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         /// <summary>
         /// <para>The role scope type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>ALL_VISIBLE</b>: All members.</description></item>
-        /// <item><description><b>PART_VISIBLE</b>: Partial members.</description></item>
+        /// <item><description><b>ALL_VISIBLE</b>: All users.</description></item>
+        /// <item><description><b>PART_VISIBLE</b>: Partial.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -106,7 +106,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string ScopeType { get; set; }
 
         /// <summary>
-        /// <para>The IDs of the resource sources.</para>
+        /// <para>The IDs of the sources.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[&quot;src_9401&quot;]</para>
@@ -119,7 +119,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         /// <para>The resume channel source.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Naming content of the source</para>
+        /// <para>Source name content</para>
         /// </summary>
         [NameInMap("sourceName")]
         [Validation(Required=false)]

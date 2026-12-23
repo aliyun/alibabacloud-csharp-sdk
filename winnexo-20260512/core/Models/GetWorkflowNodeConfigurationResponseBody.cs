@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The configuration version. It is used as the expectedVersion when updating or restoring the configuration.</para>
+        /// <para>The configuration version. This value is used as the expectedVersion when updating or resuming.</para>
         /// 
         /// <b>Example:</b>
         /// <para>3</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public GetWorkflowNodeConfigurationResponseBodyDefaultExecutor DefaultExecutor { get; set; }
         public class GetWorkflowNodeConfigurationResponseBodyDefaultExecutor : TeaModel {
             /// <summary>
-            /// <para>The ID of the executor. If the type is USER, this is a positive integer string representing the platform user ID. If the type is AGENT, this is the technical name of the digital employee in the workspace.</para>
+            /// <para>The ID of the executor. For USER, this is a positive integer string representing the platform user ID. For AGENT, this is the technical name of the digital worker in the workspace.</para>
             /// 
             /// <b>Example:</b>
             /// <para>agent_1001</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string Id { get; set; }
 
             /// <summary>
-            /// <para>The type of the executor. Valid values: USER for a real person, AGENT for a digital employee, and SYSTEM for a legacy system executor. The SYSTEM value is used only in responses.</para>
+            /// <para>The type of the executor. Valid values: USER for a human user, AGENT for a digital worker, or SYSTEM for a legacy system executor. The SYSTEM value is used only in responses.</para>
             /// 
             /// <b>Example:</b>
             /// <para>AGENT</para>
@@ -102,7 +102,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public GetWorkflowNodeConfigurationResponseBodyEffectiveExecutor EffectiveExecutor { get; set; }
         public class GetWorkflowNodeConfigurationResponseBodyEffectiveExecutor : TeaModel {
             /// <summary>
-            /// <para>The ID of the executor. If the type is USER, this is a positive integer string representing the platform user ID. If the type is AGENT, this is the technical name of the digital employee in the workspace.</para>
+            /// <para>The ID of the executor. For USER, this is a positive integer string representing the platform user ID. For AGENT, this is the technical name of the digital worker in the workspace.</para>
             /// 
             /// <b>Example:</b>
             /// <para>agent_1001</para>
@@ -112,7 +112,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string Id { get; set; }
 
             /// <summary>
-            /// <para>The type of the executor. Valid values: USER for a real person, AGENT for a digital employee, and SYSTEM for a legacy system executor. The SYSTEM value is used only in responses.</para>
+            /// <para>The type of the executor. Valid values: USER for a human user, AGENT for a digital worker, or SYSTEM for a legacy system executor. The SYSTEM value is used only in responses.</para>
             /// 
             /// <b>Example:</b>
             /// <para>AGENT</para>
@@ -174,7 +174,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string NodeId { get; set; }
 
         /// <summary>
-        /// <para>The override values for the instance. If a field is null, the default value of the template is used.</para>
+        /// <para>The override values for the instance. If a field is null, the default value from the template is used.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;model&quot;:&quot;qwen-max-plus&quot;}</para>
@@ -184,7 +184,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public GetWorkflowNodeConfigurationResponseBodyOverrides Overrides { get; set; }
         public class GetWorkflowNodeConfigurationResponseBodyOverrides : TeaModel {
             /// <summary>
-            /// <para>The override executor. A null value indicates that the default is used.</para>
+            /// <para>The override executor. A null value indicates the default.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;type&quot;:&quot;AGENT&quot;,&quot;id&quot;:&quot;agent_1001&quot;}</para>
@@ -194,7 +194,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public GetWorkflowNodeConfigurationResponseBodyOverridesExecutor Executor { get; set; }
             public class GetWorkflowNodeConfigurationResponseBodyOverridesExecutor : TeaModel {
                 /// <summary>
-                /// <para>The ID of the executor. If the type is USER, this is a positive integer string representing the platform user ID. If the type is AGENT, this is the technical name of the digital employee in the workspace.</para>
+                /// <para>The ID of the executor. For USER, this is a positive integer string representing the platform user ID. For AGENT, this is the technical name of the digital worker in the workspace.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>agent_1001</para>
@@ -204,7 +204,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
                 public string Id { get; set; }
 
                 /// <summary>
-                /// <para>The type of the executor. Valid values: USER for a real person, AGENT for a digital employee, and SYSTEM for a legacy system executor. The SYSTEM value is used only in responses.</para>
+                /// <para>The type of the executor. Valid values: USER for a human user, AGENT for a digital worker, or SYSTEM for a legacy system executor. The SYSTEM value is used only in responses.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>AGENT</para>
@@ -216,7 +216,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             }
 
             /// <summary>
-            /// <para>The override model runtime profile. A null value indicates that the default is used.</para>
+            /// <para>The override model runtime profile. A null value indicates the default.</para>
             /// 
             /// <b>Example:</b>
             /// <para>qwen-max</para>
@@ -226,7 +226,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string Model { get; set; }
 
             /// <summary>
-            /// <para>The list of override responsible user IDs. A null value indicates that the default is used.</para>
+            /// <para>The list of override responsible user IDs. A null value indicates the default.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[10001]</para>
@@ -248,7 +248,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The state refresh cursor. This cannot be used as a configuration version.</para>
+        /// <para>The state refresh cursor. This value cannot be used as the configuration version.</para>
         /// 
         /// <b>Example:</b>
         /// <para>8</para>
@@ -258,7 +258,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public long? StateVersion { get; set; }
 
         /// <summary>
-        /// <para>The time when the configuration was last updated, in ISO 8601 format. This field is empty if the configuration has never been updated.</para>
+        /// <para>The time when the configuration was last updated, in ISO 8601 format. This value is empty if the configuration has never been updated.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2026-11-05T08:00:00Z</para>
@@ -268,7 +268,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string UpdatedAt { get; set; }
 
         /// <summary>
-        /// <para>The platform user ID of the user who last updated the configuration. This field is empty if the configuration has never been updated.</para>
+        /// <para>The platform user ID of the user who last updated the configuration. This value is empty if the configuration has never been updated.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10001</para>

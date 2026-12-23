@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public bool? IsAdmin { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the currently logged-on tenant is the system tenant (tenantId=10000).</para>
+        /// <para>Indicates whether the currently logged-on tenant is a system tenant (tenantId=10000).</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -120,7 +120,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string ProfileRole { get; set; }
 
         /// <summary>
-        /// <para>The personal profile.</para>
+        /// <para>The profile summary.</para>
         /// 
         /// <b>Example:</b>
         /// <para>string_value</para>
@@ -199,9 +199,9 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             /// <summary>
             /// <para>The tenant type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>user: individual</description></item>
-            /// <item><description>org: enterprise</description></item>
-            /// <item><description>group: group</description></item>
+            /// <item><description>user: Individual.</description></item>
+            /// <item><description>org: Enterprise.</description></item>
+            /// <item><description>group: Group.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -214,7 +214,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         }
 
         /// <summary>
-        /// <para>The current tenant name.</para>
+        /// <para>The name of the current tenant.</para>
         /// 
         /// <b>Example:</b>
         /// <para>string_value</para>
@@ -226,9 +226,9 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         /// <summary>
         /// <para>The tenant type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>user: individual</description></item>
-        /// <item><description>org: enterprise</description></item>
-        /// <item><description>group: group</description></item>
+        /// <item><description>user: Individual.</description></item>
+        /// <item><description>org: Enterprise.</description></item>
+        /// <item><description>group: Group.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

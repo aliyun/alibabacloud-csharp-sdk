@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The time when the resource was created.</para>
+        /// <para>The creation time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2026-08-26T10:00:00+08:00</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string GmtCreate { get; set; }
 
         /// <summary>
-        /// <para>The time when the resource was last modified, in ISO 8601 format.</para>
+        /// <para>The last modification time in ISO 8601 format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2026-08-20T14:00:00+08:00</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string GroupId { get; set; }
 
         /// <summary>
-        /// <para>The description of the status code.</para>
+        /// <para>The status code description.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The request trace ID.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>019FF406-1B10-0065-A97D-2D1920C2A03D</para>
@@ -110,11 +110,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string SourceId { get; set; }
 
         /// <summary>
-        /// <para>The knowledge base ownership type. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description>aliding_kb_doc: DingTalk knowledge base document.</description></item>
-        /// <item><description>normal: Common knowledge.</description></item>
-        /// </list>
+        /// <para>The ownership type of the knowledge base. Valid values: aliding_kb_doc (Alibaba DingTalk knowledge base document) and normal (common knowledge).</para>
         /// 
         /// <b>Example:</b>
         /// <para>string_value</para>
@@ -124,7 +120,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string SourceKind { get; set; }
 
         /// <summary>
-        /// <para>The resource tags. This parameter is optional. The value is a JSON string list, such as [&quot;tagA&quot;,&quot;tagB&quot;].</para>
+        /// <para>The resource tags. This parameter is optional and accepts a JSON string list, such as [&quot;tagA&quot;,&quot;tagB&quot;].</para>
         /// 
         /// <b>Example:</b>
         /// <para>[&quot;Important&quot;,&quot;Document&quot;]</para>
@@ -136,9 +132,9 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         /// <summary>
         /// <para>The type of the resource source. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>ExportTaskId: The resource export ID.</description></item>
-        /// <item><description>TaskId: The module execution task ID.</description></item>
-        /// <item><description>StatePath: The OSS path where the resource state is stored.</description></item>
+        /// <item><description>ExportTaskId: the resource export ID.</description></item>
+        /// <item><description>TaskId: the module execution task ID.</description></item>
+        /// <item><description>StatePath: the OSS address where the resource status is stored.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -149,7 +145,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string SourceType { get; set; }
 
         /// <summary>
-        /// <para>The resource status. The initial status during the creation process is typically PENDING. If the on_create operation fails, the status is FAILED.</para>
+        /// <para>The resource status. The initial status of the creation pipeline is typically PENDING. If the on_create operation fails, the status is FAILED.</para>
         /// 
         /// <b>Example:</b>
         /// <para>READY</para>

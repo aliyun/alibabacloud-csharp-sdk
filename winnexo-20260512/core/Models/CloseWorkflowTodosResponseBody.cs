@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
 {
     public class CloseWorkflowTodosResponseBody : TeaModel {
         /// <summary>
-        /// <para>The number of closed to-do items. The value is 0 for idempotent repeated calls.</para>
+        /// <para>The number of closed to-do items. For idempotent repeated calls, the value is 0.</para>
         /// 
         /// <b>Example:</b>
         /// <para>3</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The workflow ID, returned as provided.</para>
+        /// <para>The workflow ID, returned as is.</para>
         /// 
         /// <b>Example:</b>
         /// <para>wf-1</para>

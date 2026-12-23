@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public List<ListAuthorizedUsersResponseBodyItems> Items { get; set; }
         public class ListAuthorizedUsersResponseBodyItems : TeaModel {
             /// <summary>
-            /// <para>The authorization expiration timestamp in milliseconds. If this parameter is not specified, the authorization never expires.</para>
+            /// <para>The expiration timestamp of the authorization in milliseconds. If not specified, the authorization never expires.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string GmtCreate { get; set; }
 
             /// <summary>
-            /// <para>The last modification time.</para>
+            /// <para>The last update time.</para>
             /// 
             /// <b>Example:</b>
             /// <para>string_value</para>
@@ -87,11 +87,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string GranteeId { get; set; }
 
             /// <summary>
-            /// <para>The object type of the authorization target. Valid values:</para>
-            /// <list type="bullet">
-            /// <item><description>USER</description></item>
-            /// <item><description>USER_GROUP</description></item>
-            /// </list>
+            /// <para>The authorization object type. Valid values: USER, USER_GROUP.</para>
             /// 
             /// <b>Example:</b>
             /// <para>string_value</para>
@@ -123,20 +119,20 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             /// <summary>
             /// <para>The permission member type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>ORG</b>: enterprise.</para>
+            /// <item><description><para><b>ORG</b>: Enterprise.</para>
             /// </description></item>
-            /// <item><description><para><b>DEPT</b>: department.</para>
+            /// <item><description><para><b>DEPT</b>: Department.</para>
             /// </description></item>
-            /// <item><description><para><b>TAG</b>: custom tag.</para>
+            /// <item><description><para><b>TAG</b>: Custom tag.</para>
             /// </description></item>
-            /// <item><description><para><b>CONVERSATION</b>: conversation.</para>
+            /// <item><description><para><b>CONVERSATION</b>: Conversation.</para>
             /// </description></item>
-            /// <item><description><para><b>USER</b>: user.</para>
+            /// <item><description><para><b>USER</b>: User.</para>
             /// </description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
-            /// <para>string_value</para>
+            /// <para>[&quot;[]&quot;]</para>
             /// </summary>
             [NameInMap("permissions")]
             [Validation(Required=false)]
@@ -153,7 +149,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string UserGroupId { get; set; }
 
             /// <summary>
-            /// <para>The name of the user group.</para>
+            /// <para>The user group name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>string_value</para>

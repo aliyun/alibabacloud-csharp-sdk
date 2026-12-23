@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether there is a next page.</para>
+        /// <para>Indicates whether there is a next page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -52,7 +52,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public List<ListChatMessageContentsResponseBodyItemsAttachments> Attachments { get; set; }
             public class ListChatMessageContentsResponseBodyItemsAttachments : TeaModel {
                 /// <summary>
-                /// <para>The ID of the attachment.</para>
+                /// <para>The attachment ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>file-1</para>
@@ -62,7 +62,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
                 public string AttachmentId { get; set; }
 
                 /// <summary>
-                /// <para>The total number of characters in the content.</para>
+                /// <para>The total number of characters in the full content.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>4</para>
@@ -120,10 +120,10 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
                 public string FailureCode { get; set; }
 
                 /// <summary>
-                /// <para>The failure summary of the asynchronous task. This parameter is not returned if no failure information is available. You can use the taskId and requestId to troubleshoot the issue.</para>
+                /// <para>The failure summary of the asynchronous task. This parameter is not returned if no failure information is available. You can use taskId and requestId for troubleshooting.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Scheduling failed</para>
+                /// <para>Scheduling failure</para>
                 /// </summary>
                 [NameInMap("failureReason")]
                 [Validation(Required=false)]
@@ -133,14 +133,14 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
                 /// <para>The new file name. This parameter is optional. If you do not specify this parameter or specify an empty string, the original file name is retained.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Weekly_Report.pdf</para>
+                /// <para>Weekly report.pdf</para>
                 /// </summary>
                 [NameInMap("fileName")]
                 [Validation(Required=false)]
                 public string FileName { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether the standard package instance is found.</para>
+                /// <para>Indicates whether the standard package instance is found.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -150,7 +150,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
                 public bool? Found { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the message.</para>
+                /// <para>The message ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>msg-1</para>
@@ -160,7 +160,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
                 public string MessageId { get; set; }
 
                 /// <summary>
-                /// <para>The type of the attachment.</para>
+                /// <para>The attachment type.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>doc</para>
@@ -170,7 +170,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
                 public string Modality { get; set; }
 
                 /// <summary>
-                /// <para>The status of the data source. Valid values:</para>
+                /// <para>The data source status. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description><b>1</b>: Online.</description></item>
                 /// <item><description><b>0</b>: Offline.</description></item>
@@ -184,7 +184,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
                 public string Status { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether the scan result is truncated.</para>
+                /// <para>Indicates whether the scan result is truncated.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>false</para>
@@ -196,7 +196,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             }
 
             /// <summary>
-            /// <para>The ID of the message.</para>
+            /// <para>The message ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>msg-1</para>
@@ -212,7 +212,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             /// <item><description><b>ACTIONCARD</b>: Card message.</description></item>
             /// </list>
             /// <remarks>
-            /// <para>Message buttons cannot be used in Markdown messages.</para>
+            /// <para>Markdown messages do not support message buttons.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -223,7 +223,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string MessageType { get; set; }
 
             /// <summary>
-            /// <para>The ID of the service record.</para>
+            /// <para>The service record ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>123</para>
@@ -295,7 +295,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public int? Page { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of data records returned in this request.</para>
+        /// <para>The maximum number of data records returned in the current request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -315,7 +315,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the original project.</para>
+        /// <para>The original project ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>source-chat-1</para>

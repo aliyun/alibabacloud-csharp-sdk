@@ -28,7 +28,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public List<ListGraphsResponseBodyItems> Items { get; set; }
         public class ListGraphsResponseBodyItems : TeaModel {
             /// <summary>
-            /// <para>The business description of the graph. This is an empty string if not configured.</para>
+            /// <para>The business description of the graph. If not configured, an empty string is returned.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -39,7 +39,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string BusinessProfile { get; set; }
 
             /// <summary>
-            /// <para>The tool display name.</para>
+            /// <para>The display name of the tool.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string GraphName { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether it is the default group.</para>
+            /// <para>Indicates whether this is the default group.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>

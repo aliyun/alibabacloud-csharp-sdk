@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The message data details structure.</para>
+        /// <para>The message data detail structure.</para>
         /// </summary>
         [NameInMap("messages")]
         [Validation(Required=false)]
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string Content { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the LLM context was cleared after this message.</para>
+            /// <para>Indicates whether the large language model (LLM) context is cleared after this message.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public bool? ContextCleared { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the message was copied from a shared conversation.</para>
+            /// <para>Indicates whether the message is copied from a shared continued chat.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             /// <para>The message metadata.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>1</para>
+            /// <para>{&quot;source&quot;:&quot;openapi&quot;}</para>
             /// </summary>
             [NameInMap("metadata")]
             [Validation(Required=false)]
@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string Role { get; set; }
 
             /// <summary>
-            /// <para>The username of the sharing source. This field has a value only when from_share is set to True.</para>
+            /// <para>The username of the share source. This parameter has a value only when <c>from_share</c> is set to <c>True</c>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>string_value</para>
@@ -176,7 +176,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public GetChatSessionResponseBodySession Session { get; set; }
         public class GetChatSessionResponseBodySession : TeaModel {
             /// <summary>
-            /// <para>会话归档状态 ACTIVE/ARCHIVING/ARCHIVED</para>
+            /// <para>The conversation archive status. Valid values: ACTIVE, ARCHIVING, and ARCHIVED.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ACTIVE</para>
@@ -186,7 +186,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string ConversationArchiveStatus { get; set; }
 
             /// <summary>
-            /// <para>会话归档完成时间戳（秒）</para>
+            /// <para>The timestamp when the conversation archiving is completed, in seconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1735689600</para>
@@ -216,7 +216,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string Id { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the creation time exceeds 30 days.</para>
+            /// <para>Indicates whether the creation time is more than 30 days ago.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -226,17 +226,17 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public bool? IsExpired { get; set; }
 
             /// <summary>
-            /// <para>The session metadata.</para>
+            /// <para>The conversation metadata.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>exampleObjectId</para>
+            /// <para>{&quot;source&quot;:&quot;openapi&quot;}</para>
             /// </summary>
             [NameInMap("metadata")]
             [Validation(Required=false)]
             public Dictionary<string, object> Metadata { get; set; }
 
             /// <summary>
-            /// <para>The abstract model name used by the session. Valid values: quick, standard, and flagship.</para>
+            /// <para>The abstract model name used for the session (quick/standard/flagship).</para>
             /// 
             /// <b>Example:</b>
             /// <para>string_value</para>
@@ -256,7 +256,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string Object { get; set; }
 
             /// <summary>
-            /// <para>The associated object ID.</para>
+            /// <para>The ID of the associated object.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2676</para>
@@ -269,7 +269,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             /// <para>The list of digital employee names.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>string_value</para>
+            /// <para>[&quot;Customer&quot;]</para>
             /// </summary>
             [NameInMap("operatingObjectName")]
             [Validation(Required=false)]

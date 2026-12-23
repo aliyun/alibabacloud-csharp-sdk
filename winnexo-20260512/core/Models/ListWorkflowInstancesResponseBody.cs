@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string CollaborationGroupId { get; set; }
 
             /// <summary>
-            /// <para>The time when the logical instance was created. The time is in the ISO 8601 format.</para>
+            /// <para>The time when the logical instance was created, in ISO 8601 format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-10-16T10:30:00+08:00</para>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
                 public string Handler { get; set; }
 
                 /// <summary>
-                /// <para>The identifier of the handler or digital employee.</para>
+                /// <para>The identifier of the handler or digital worker.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>user_10086</para>
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
                 /// <para>The display name of the node.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Requirement confirmation</para>
+                /// <para>Requirement Confirmation</para>
                 /// </summary>
                 [NameInMap("nodeName")]
                 [Validation(Required=false)]
@@ -143,7 +143,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
                 public string Handler { get; set; }
 
                 /// <summary>
-                /// <para>The identifier of the handler or digital employee.</para>
+                /// <para>The identifier of the handler or digital worker.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>user_10086</para>
@@ -166,7 +166,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
                 /// <para>The display name of the node.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Requirement confirmation</para>
+                /// <para>Requirement Confirmation</para>
                 /// </summary>
                 [NameInMap("nodeName")]
                 [Validation(Required=false)]
@@ -205,7 +205,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string EndedAt { get; set; }
 
             /// <summary>
-            /// <para>The external initiator tag. This tag is not used for authentication.</para>
+            /// <para>The external initiator label, which is not used for authentication.</para>
             /// 
             /// <b>Example:</b>
             /// <para>External initiator Zhang San</para>
@@ -215,7 +215,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string Initiator { get; set; }
 
             /// <summary>
-            /// <para>The stable logical instance ID. This ID does not change when the work item is restarted.</para>
+            /// <para>The stable logical instance ID, which remains unchanged when the work item is restarted.</para>
             /// 
             /// <b>Example:</b>
             /// <para>wfi_20261016_abc123</para>
@@ -262,7 +262,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
                 public long? CompletedCount { get; set; }
 
                 /// <summary>
-                /// <para>The total number of visible nodes in the current graph. This number is not fixed to six.</para>
+                /// <para>The total number of visible nodes in the current graph. This value is not fixed to six.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>5</para>
@@ -294,7 +294,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public long? Revision { get; set; }
 
             /// <summary>
-            /// <para>The current run ID. This ID changes after a restart.</para>
+            /// <para>The current run ID, which changes after a restart.</para>
             /// 
             /// <b>Example:</b>
             /// <para>run_20261016_abc123</para>
@@ -357,7 +357,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             /// <para>The current requirement title.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Quarterly business analysis report</para>
+            /// <para>Quarterly Business Analysis Report</para>
             /// </summary>
             [NameInMap("title")]
             [Validation(Required=false)]
@@ -376,7 +376,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         }
 
         /// <summary>
-        /// <para>The user-visible error message from the unified POP response wrapper.</para>
+        /// <para>The user-visible error description from the unified POP response wrapper.</para>
         /// 
         /// <b>Example:</b>
         /// <para>The requested resource does not exist</para>

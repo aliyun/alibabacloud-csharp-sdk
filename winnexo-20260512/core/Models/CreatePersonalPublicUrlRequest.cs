@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
 {
     public class CreatePersonalPublicUrlRequest : TeaModel {
         /// <summary>
-        /// <para>平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行</para>
+        /// <para>The platform application token issued by the console. If this parameter is specified, the operation is performed as the user specified by opsUserId or opsUserCode.</para>
         /// 
         /// <b>Example:</b>
         /// <para>wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string AppToken { get; set; }
 
         /// <summary>
-        /// <para>The resource description.</para>
+        /// <para>The description of the resource.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Project design document</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The ID of the target personal directory. If not specified, the current user&quot;s default personal root directory is used.</para>
+        /// <para>The ID of the destination personal directory. If this parameter is not specified, the default personal root directory of the current user is used.</para>
         /// 
         /// <b>Example:</b>
         /// <para>dir_personal_child</para>
@@ -40,17 +40,17 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string DirectoryId { get; set; }
 
         /// <summary>
-        /// <para>The resource name. If omitted, the URL is used.</para>
+        /// <para>The name of the resource. If this parameter is omitted, the URL is used.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Project Plan</para>
+        /// <para>Project plan</para>
         /// </summary>
         [NameInMap("name")]
         [Validation(Required=false)]
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The analysis instruction.</para>
+        /// <para>The analysis instructions.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Extract decisions and to-do items</para>
@@ -63,14 +63,14 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         /// <para>The name of the operating object.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>R&amp;D Assistant</para>
+        /// <para>R&amp;D assistant</para>
         /// </summary>
         [NameInMap("operatingObjectName")]
         [Validation(Required=false)]
         public string OperatingObjectName { get; set; }
 
         /// <summary>
-        /// <para>代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用</para>
+        /// <para>The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.</para>
         /// 
         /// <b>Example:</b>
         /// <para>alice</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string OpsUserCode { get; set; }
 
         /// <summary>
-        /// <para>代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用</para>
+        /// <para>The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10001</para>
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string OpsUserId { get; set; }
 
         /// <summary>
-        /// <para>The URL of the public HTTP/HTTPS web page.</para>
+        /// <para>The URL of the public HTTP or HTTPS web page.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -101,7 +101,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string OriginalUrl { get; set; }
 
         /// <summary>
-        /// <para>The list of resource tag JSON strings.</para>
+        /// <para>The list of resource tags in JSON string format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[&quot;R&amp;D&quot;]</para>
@@ -111,7 +111,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string SourceTags { get; set; }
 
         /// <summary>
-        /// <para>The tenant ID. This is a common parameter. If not specified, the default tenant of the caller is used.</para>
+        /// <para>The tenant ID. This is a common parameter. If this parameter is not specified, the default tenant of the caller is used.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10000</para>

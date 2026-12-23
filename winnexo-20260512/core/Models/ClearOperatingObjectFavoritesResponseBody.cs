@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
 {
     public class ClearOperatingObjectFavoritesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The status code. SUCCESS indicates success. In case of failure, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.</para>
+        /// <para>The status code. SUCCESS indicates success. If the operation fails, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The graph name. You can call listGraphs to obtain the value.</para>
+        /// <para>The name of the graph. You can call listGraphs to obtain the graph name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>crm</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string GraphName { get; set; }
 
         /// <summary>
-        /// <para>The status code description.</para>
+        /// <para>The description of the status code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ok</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The object type, such as customer. This parameter has a value when type is set to mention.</para>
+        /// <para>The object type, such as customer. This parameter has a value when the type is mention.</para>
         /// 
         /// <b>Example:</b>
         /// <para>contract</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string ObjectType { get; set; }
 
         /// <summary>
-        /// <para>The digital employee name (operating object name, optional).</para>
+        /// <para>The name of the digital employee, which is the name of the operating object. This parameter is optional.</para>
         /// 
         /// <b>Example:</b>
         /// <para>customer_assistant</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public long? RemainingCount { get; set; }
 
         /// <summary>
-        /// <para>The number of physical follow records that were actually deleted.</para>
+        /// <para>The number of physical follow records that are actually deleted.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public long? RemovedCount { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>019FF406-1B10-0065-A97D-2D1920C2A03D</para>
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the remaining record count has been verified as zero within the same transaction.</para>
+        /// <para>Specifies whether the remaining records have been verified to be zero within the same transaction.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

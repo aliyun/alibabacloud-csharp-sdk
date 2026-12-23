@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
 {
     public class ReplaceGroupSourceFileResponseBody : TeaModel {
         /// <summary>
-        /// <para>The business status code. A value of 200 indicates success. A failure returns a backend error code (ERR.* / InvalidParameter.*).</para>
+        /// <para>The business status code. A value of 200 indicates success. A failure returns a backend error code, such as ERR.* or InvalidParameter.*.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The OSS persistent storage path of the replacement file.</para>
+        /// <para>The OSS persistence address of the replaced file.</para>
         /// 
         /// <b>Example:</b>
         /// <para>oss://example/new.txt</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string FilePath { get; set; }
 
         /// <summary>
-        /// <para>The OSS persistent storage path of the replacement file.</para>
+        /// <para>The OSS persistence address of the replaced file.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="https://example.com/new.txt">https://example.com/new.txt</a></para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string FilePublicUrl { get; set; }
 
         /// <summary>
-        /// <para>The file record ID of the replacement file.</para>
+        /// <para>The record ID of the replaced file.</para>
         /// 
         /// <b>Example:</b>
         /// <para>file_example</para>
@@ -63,14 +63,14 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         /// <para>The image name.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Project resources</para>
+        /// <para>Project materials</para>
         /// </summary>
         [NameInMap("name")]
         [Validation(Required=false)]
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The request trace ID.</para>
+        /// <para>The request tracking ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>E68654BD-F7BA-5837-8686-5645D739A47C</para>

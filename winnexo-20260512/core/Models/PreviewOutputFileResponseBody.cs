@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The text content. This parameter is used for the CONTENT type.</para>
+        /// <para>The text content. This parameter is used when the preview type is CONTENT.</para>
         /// 
         /// <b>Example:</b>
         /// <h1>Quarterly Review</h1>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Content { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the preview is degraded to a download. A value of true indicates that the preview is degraded to a download and cannot be opened in an online previewer.</para>
+        /// <para>Indicates whether the preview is downgraded to a download. A value of true indicates that the preview is downgraded to a download and cannot be opened in the online previewer.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string DownloadUrl { get; set; }
 
         /// <summary>
-        /// <para>The file name extension. This parameter is used for the OSS_IMM type.</para>
+        /// <para>The file name extension. This parameter is used when the preview type is OSS_IMM.</para>
         /// 
         /// <b>Example:</b>
         /// <para>pptx</para>
@@ -83,7 +83,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         /// <para>The output name.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Quarterly_Review.pptx</para>
+        /// <para>Quarterly Review.pptx</para>
         /// </summary>
         [NameInMap("itemName")]
         [Validation(Required=false)]
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string ItemType { get; set; }
 
         /// <summary>
-        /// <para>The message.</para>
+        /// <para>The prompt message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Invalid request parameters</para>
@@ -140,7 +140,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string PreviewType { get; set; }
 
         /// <summary>
-        /// <para>The preview URL. This parameter is used for OSS_IMM, DING_TALK, and VOICE_MEETING.</para>
+        /// <para>The preview URL. This parameter is used when the preview type is OSS_IMM, DING_TALK, or VOICE_MEETING.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="https://example.com/preview/document">https://example.com/preview/document</a></para>
@@ -220,11 +220,11 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public long? SlideIndex { get; set; }
 
             /// <summary>
-            /// <para>The signing status. Valid values:</para>
+            /// <para>The contract signing status. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>CREATED: created but not signed</description></item>
-            /// <item><description>SUCCESS: signed successfully</description></item>
-            /// <item><description>STOP: terminated</description></item>
+            /// <item><description>CREATED: Created but not signed.</description></item>
+            /// <item><description>SUCCESS: Signed.</description></item>
+            /// <item><description>STOP: Terminated.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -254,7 +254,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public PreviewOutputFileResponseBodyVersion Version { get; set; }
         public class PreviewOutputFileResponseBodyVersion : TeaModel {
             /// <summary>
-            /// <para>The number of remaining seats.</para>
+            /// <para>The number of available seats.</para>
             /// 
             /// <b>Example:</b>
             /// <para>AVAILABLE</para>
@@ -353,7 +353,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public bool? IsLatest { get; set; }
 
             /// <summary>
-            /// <para>The ID of the current latest version.</para>
+            /// <para>The ID of the latest version.</para>
             /// 
             /// <b>Example:</b>
             /// <para>exampleLatestVersionId</para>

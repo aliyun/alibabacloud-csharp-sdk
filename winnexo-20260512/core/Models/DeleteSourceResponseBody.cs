@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the deletion is successful.</para>
+        /// <para>Indicates whether the thread is deleted.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

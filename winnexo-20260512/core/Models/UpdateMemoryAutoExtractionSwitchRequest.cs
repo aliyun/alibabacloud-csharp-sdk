@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
 {
     public class UpdateMemoryAutoExtractionSwitchRequest : TeaModel {
         /// <summary>
-        /// <para>平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行</para>
+        /// <para>The platform application token issued by the console. If specified, the operation is executed as the user identified by opsUserId or opsUserCode.</para>
         /// 
         /// <b>Example:</b>
         /// <para>wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string AppToken { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to synchronously clear the automatically collected memory. This parameter can be used when enabling or disabling the feature.</para>
+        /// <para>Specifies whether to synchronously clear the automatically collected memory. This parameter can be used regardless of whether automatic memory collection is enabled or disabled.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public bool? Enabled { get; set; }
 
         /// <summary>
-        /// <para>The ID of the collaboration workspace. This parameter is required when ownerType is set to group.</para>
+        /// <para>The ID of the collaborative workspace. This parameter is required when ownerType is set to group.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cg_12345</para>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string GroupId { get; set; }
 
         /// <summary>
-        /// <para>代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用</para>
+        /// <para>The proxy user identifier that corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. Specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.</para>
         /// 
         /// <b>Example:</b>
         /// <para>alice</para>
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string OpsUserCode { get; set; }
 
         /// <summary>
-        /// <para>代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用</para>
+        /// <para>The proxy user identifier that corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. Specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10001</para>
@@ -71,11 +71,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string OpsUserId { get; set; }
 
         /// <summary>
-        /// <para>The owner type. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description>user: the personal memory of the authenticated user</description></item>
-        /// <item><description>group: the memory of the specified collaboration workspace</description></item>
-        /// </list>
+        /// <para>The owner type. A value of user indicates the personal memory of the authenticated user, and a value of group indicates the memory of a specified collaborative workspace.</para>
         /// 
         /// <b>Example:</b>
         /// <para>group</para>

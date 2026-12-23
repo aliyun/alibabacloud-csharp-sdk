@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Content { get; set; }
 
         /// <summary>
-        /// <para>The SSE event stream payload. On success, the response is returned as raw text/event-stream frames that must be consumed frame by frame in streaming mode.</para>
+        /// <para>The Server-Sent Events (SSE) event stream payload. On success, the response is a raw text/event-stream frame, which must be consumed frame by frame in a streaming manner.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{}</para>

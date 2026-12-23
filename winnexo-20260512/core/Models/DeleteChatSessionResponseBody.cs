@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public bool? Deleted { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the session is hard-deleted.</para>
+        /// <para>Indicates whether the session is hard deleted.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

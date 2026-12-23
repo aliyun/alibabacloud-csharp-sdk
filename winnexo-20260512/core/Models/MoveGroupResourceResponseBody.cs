@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The collaboration space ID.</para>
+        /// <para>The ID of the collaboration workspace.</para>
         /// 
         /// <b>Example:</b>
         /// <para>group_example</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The request trace ID.</para>
+        /// <para>The request tracking ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>019FF406-1B10-0065-A97D-2D1920C2A03D</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The directory ID before the move.</para>
+        /// <para>The ID of the directory before the move.</para>
         /// 
         /// <b>Example:</b>
         /// <para>example</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string SourceDirectoryId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the moved resource. This value remains unchanged before and after the move.</para>
+        /// <para>The ID of the moved resource. The ID remains unchanged before and after the move.</para>
         /// 
         /// <b>Example:</b>
         /// <para>example</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string SourceId { get; set; }
 
         /// <summary>
-        /// <para>The directory ID after the move.</para>
+        /// <para>The ID of the directory after the move.</para>
         /// 
         /// <b>Example:</b>
         /// <para>example</para>

@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public List<GetWorkItemAuditResponseBodyItems> Items { get; set; }
         public class GetWorkItemAuditResponseBodyItems : TeaModel {
             /// <summary>
-            /// <para>The list of field change details. Each item includes the changed field and its values before and after the change.</para>
+            /// <para>The list of field change details. Each item contains the changed field and its values before and after the change.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[{&quot;field&quot;:&quot;title&quot;,&quot;before&quot;:&quot;Old title&quot;,&quot;after&quot;:&quot;New title&quot;}]</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public object Changes { get; set; }
 
             /// <summary>
-            /// <para>The event description.</para>
+            /// <para>The description of the event.</para>
             /// 
             /// <b>Example:</b>
             /// <para>The work item title is changed to Quarterly Sales Opportunity Review</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string EventId { get; set; }
 
             /// <summary>
-            /// <para>The audit event type, such as WORK_ITEM_UPDATED or TODO_COMPLETED.</para>
+            /// <para>The event type of the audit event, such as WORK_ITEM_UPDATED or TODO_COMPLETED.</para>
             /// 
             /// <b>Example:</b>
             /// <para>WORK_ITEM_UPDATED</para>
@@ -83,7 +83,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             /// <para>The display name of the operator.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Zhang San</para>
+            /// <para>John Doe</para>
             /// </summary>
             [NameInMap("operatorName")]
             [Validation(Required=false)]
@@ -100,17 +100,17 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string OperatorUserId { get; set; }
 
             /// <summary>
-            /// <para>The list of questions to be confirmed related to the event.</para>
+            /// <para>The list of pending questions involved in the event.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>[{&quot;question&quot;:&quot;Whether to continue execution&quot;}]</para>
+            /// <para>[{&quot;question&quot;:&quot;Whether to continue the execution&quot;}]</para>
             /// </summary>
             [NameInMap("questions")]
             [Validation(Required=false)]
             public List<object> Questions { get; set; }
 
             /// <summary>
-            /// <para>The event result payload as a JSON object. If no result is available, this field is empty.</para>
+            /// <para>The result payload of the event, which is a JSON object. If no result is available, this value is empty.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;result&quot;:&quot;ok&quot;}</para>
@@ -120,7 +120,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public object ResultPayload { get; set; }
 
             /// <summary>
-            /// <para>The event status.</para>
+            /// <para>The status of the event.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ACTIVE</para>
@@ -130,17 +130,17 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The event title.</para>
+            /// <para>The title of the event.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Investigate sales opportunities</para>
+            /// <para>Investigate sales opportunity</para>
             /// </summary>
             [NameInMap("title")]
             [Validation(Required=false)]
             public string Title { get; set; }
 
             /// <summary>
-            /// <para>The ID of the associated to-do item. If no to-do item is associated, an empty string is returned.</para>
+            /// <para>The ID of the associated to-do item. If no to-do item is associated, this value is an empty string.</para>
             /// 
             /// <b>Example:</b>
             /// <para>todo_20261105_0007</para>
@@ -162,7 +162,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The request tracking ID.</para>
+        /// <para>The request trace ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>019FF406-1B10-0065-A97D-2D1920C2A03D</para>

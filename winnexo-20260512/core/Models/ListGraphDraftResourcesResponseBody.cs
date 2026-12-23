@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The MCP card list.</para>
+        /// <para>The list of MCP cards.</para>
         /// </summary>
         [NameInMap("items")]
         [Validation(Required=false)]
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string BaseContentHash { get; set; }
 
             /// <summary>
-            /// <para>The active schema version number on which the draft is based.</para>
+            /// <para>The version number of the active schema on which the draft is based.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1.2.0</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string BaseSchemaVersion { get; set; }
 
             /// <summary>
-            /// <para>The unique ID of the draft change. This ID is referenced when you revoke a draft or publish changes.</para>
+            /// <para>The unique ID of the draft change, which is referenced when revoking or publishing the draft.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -58,7 +58,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public long? DraftChangeId { get; set; }
 
             /// <summary>
-            /// <para>The hash of the online content on which the draft was based when it was saved (draft starting point). The value is a 64-character SHA-256 hexadecimal string.</para>
+            /// <para>The online content hash on which the draft was based when it was saved, which serves as the starting point of the draft. The value is a 64-character SHA-256 hexadecimal string.</para>
             /// 
             /// <b>Example:</b>
             /// <para>a591a6d40bf420404a011733cfb7b190d62c65bf0bcda32b57b277d9ad9f146e</para>
@@ -68,7 +68,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string DraftContentHash { get; set; }
 
             /// <summary>
-            /// <para>The edit mode. In the current implementation, the value is always YAML, which corresponds to sourceType.</para>
+            /// <para>The edit mode. The current implementation is always YAML, which corresponds to sourceType.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ADVANCED</para>
@@ -78,7 +78,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string EditMode { get; set; }
 
             /// <summary>
-            /// <para>The actual publish effect relative to the current online state. After a draft is saved, the online graph may have changed, and the operation intent is adjusted based on the current online state.</para>
+            /// <para>The actual publishing effect relative to the current online state. After a draft is saved, the online graph may have changed, and the operation intent is adjusted based on the current online state.</para>
             /// 
             /// <b>Example:</b>
             /// <para>UPDATE</para>
@@ -88,7 +88,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string EffectiveOperation { get; set; }
 
             /// <summary>
-            /// <para>The element type. Currently, only text is supported.</para>
+            /// <para>The element type. Only text is supported.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -109,7 +109,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string GmtCreate { get; set; }
 
             /// <summary>
-            /// <para>The last modification time in ISO 8601 format.</para>
+            /// <para>The update time in ISO 8601 format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-09-08T10:30:00+00:00</para>
@@ -119,11 +119,15 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string GmtModified { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the draft baseline has expired. The value is true if the hash of the online content at the time the draft was saved is inconsistent with the hash of the current active content. The ONLINE_CHANGED risk is prompted during publishing.</para>
+            /// <para>Specifies whether the draft baseline has expired. If the online content hash when the draft was saved is inconsistent with the current active content hash, the value is true, which indicates an ONLINE_CHANGED risk during publishing. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description>true: The draft baseline has expired.</description></item>
+            /// <item><description>false: The draft baseline has not expired.</description></item>
+            /// </list>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>true/false</para>
+            /// <para>true</para>
             /// </summary>
             [NameInMap("hasOnlineChanged")]
             [Validation(Required=false)]
@@ -140,7 +144,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string OperationType { get; set; }
 
             /// <summary>
-            /// <para>The resource name of the agent at runtime.</para>
+            /// <para>The resource name in the agent runtime.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -162,10 +166,10 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string ResourceType { get; set; }
 
             /// <summary>
-            /// <para>The online risk aggregation JSON text (risk_code / risk_message). The value is null if no risk exists.</para>
+            /// <para>The aggregated JSON text of online risks, including risk_code and risk_message. If no risk exists, the value is null.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>{&quot;risk_code&quot;: &quot;ONLINE_CHANGED&quot;, &quot;risk_message&quot;: &quot;The online content has changed.&quot;}</para>
+            /// <para>{&quot;risk_code&quot;: &quot;ONLINE_CHANGED&quot;, &quot;risk_message&quot;: &quot;The online content has changed&quot;}</para>
             /// </summary>
             [NameInMap("risk")]
             [Validation(Required=false)]
@@ -184,7 +188,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         }
 
         /// <summary>
-        /// <para>The prompt message.</para>
+        /// <para>The message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ok</para>
@@ -194,7 +198,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The request trace ID.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>019FF406-1B10-0065-A97D-2D1920C2A03D</para>

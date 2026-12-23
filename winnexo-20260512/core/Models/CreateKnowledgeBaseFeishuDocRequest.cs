@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
 {
     public class CreateKnowledgeBaseFeishuDocRequest : TeaModel {
         /// <summary>
-        /// <para>平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行</para>
+        /// <para>The platform application token issued by the console. If specified, the operation is executed as the user identified by opsUserId or opsUserCode.</para>
         /// 
         /// <b>Example:</b>
         /// <para>wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The folder ID.</para>
+        /// <para>The directory ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -55,17 +55,17 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         /// <para>The mirror name.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Enterprise Policy</para>
+        /// <para>Enterprise policies</para>
         /// </summary>
         [NameInMap("name")]
         [Validation(Required=false)]
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The meeting notes content (optional). Used for auxiliary analysis.</para>
+        /// <para>The meeting notes content (optional), which is used for auxiliary analysis.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Extract applicable scope and key clauses</para>
+        /// <para>Extract the scope of application and key clauses</para>
         /// </summary>
         [NameInMap("notes")]
         [Validation(Required=false)]
@@ -113,7 +113,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         }
 
         /// <summary>
-        /// <para>The digital employee name (operating object name, optional).</para>
+        /// <para>The name of the digital employee (the name of the operating object, optional).</para>
         /// 
         /// <b>Example:</b>
         /// <para>Enterprise Knowledge Assistant</para>
@@ -123,7 +123,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string OperatingObjectName { get; set; }
 
         /// <summary>
-        /// <para>代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用</para>
+        /// <para>The proxy user identifier value, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. Specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.</para>
         /// 
         /// <b>Example:</b>
         /// <para>alice</para>
@@ -133,7 +133,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string OpsUserCode { get; set; }
 
         /// <summary>
-        /// <para>代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用</para>
+        /// <para>The proxy user identifier value, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. Specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10001</para>
@@ -143,10 +143,10 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string OpsUserId { get; set; }
 
         /// <summary>
-        /// <para>The resource tags (optional, a JSON string list such as [&quot;tagA&quot;,&quot;tagB&quot;]).</para>
+        /// <para>The resource tags (optional). The value is a JSON string array, such as [&quot;tagA&quot;,&quot;tagB&quot;].</para>
         /// 
         /// <b>Example:</b>
-        /// <para>[&quot;policy&quot;]</para>
+        /// <para>[&quot;Policies&quot;]</para>
         /// </summary>
         [NameInMap("sourceTags")]
         [Validation(Required=false)]
@@ -160,7 +160,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public CreateKnowledgeBaseFeishuDocRequestSyncConfig SyncConfig { get; set; }
         public class CreateKnowledgeBaseFeishuDocRequestSyncConfig : TeaModel {
             /// <summary>
-            /// <para>The cron expression for the timed scheduling task.</para>
+            /// <para>The cron expression for the timed scheduling node.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0 * * * *</para>
@@ -170,7 +170,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string Cron { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to enable or disable synchronization.</para>
+            /// <para>Specifies whether to <b>enable or disable</b> the feature.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -181,7 +181,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public bool? Enabled { get; set; }
 
             /// <summary>
-            /// <para>The synchronization preset: hourly or daily_2am.</para>
+            /// <para>The synchronization preset, such as hourly or daily_2am.</para>
             /// 
             /// <b>Example:</b>
             /// <para>custom</para>
@@ -193,7 +193,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         }
 
         /// <summary>
-        /// <para>The tenant ID.</para>
+        /// <para>The ID of the effective tenant.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10000</para>

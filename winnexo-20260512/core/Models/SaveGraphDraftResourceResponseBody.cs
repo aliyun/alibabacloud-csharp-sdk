@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
 {
     public class SaveGraphDraftResourceResponseBody : TeaModel {
         /// <summary>
-        /// <para>The business status code. A value of 200 indicates success. A failure returns a backend error code (ERR.* / InvalidParameter.*).</para>
+        /// <para>The business status code. A value of 200 indicates success. A backend error code (ERR.* or InvalidParameter.*) indicates failure.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The draft change ID (the draftChangeId returned by listGraphDraftResources).</para>
+        /// <para>The draft change ID, which is the draftChangeId returned by listGraphDraftResources.</para>
         /// 
         /// <b>Example:</b>
         /// <para>401001</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public long? DraftChangeId { get; set; }
 
         /// <summary>
-        /// <para>The online content hash on which the draft save is based (draft starting point), a 64-character SHA-256 hexadecimal string.</para>
+        /// <para>The hash of the online content on which the draft is based when saved (the draft starting point). It is a 64-character SHA-256 hexadecimal string.</para>
         /// 
         /// <b>Example:</b>
         /// <para>sha256:abc123</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string ElementType { get; set; }
 
         /// <summary>
-        /// <para>The last modified time in ISO 8601 format.</para>
+        /// <para>The last modification time in ISO 8601 format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2026-09-08T10:30:00+00:00</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string GraphName { get; set; }
 
         /// <summary>
-        /// <para>The status code description.</para>
+        /// <para>The description of the status code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>The current zone list is illegal.</para>
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string OperationType { get; set; }
 
         /// <summary>
-        /// <para>The request trace ID.</para>
+        /// <para>The request tracking ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>019FF406-1B10-0065-A97D-2D1920C2A03D</para>

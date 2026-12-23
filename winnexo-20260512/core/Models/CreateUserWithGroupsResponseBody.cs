@@ -33,7 +33,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         /// <para>The display name of the user.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Zhang San</para>
+        /// <para>John Doe</para>
         /// </summary>
         [NameInMap("displayName")]
         [Validation(Required=false)]

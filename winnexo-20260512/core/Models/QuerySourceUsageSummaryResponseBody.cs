@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public long? SourceCount { get; set; }
 
         /// <summary>
-        /// <para>The number of times the source has been used in agents.</para>
+        /// <para>The number of times the source is used in agents.</para>
         /// 
         /// <b>Example:</b>
         /// <para>8</para>

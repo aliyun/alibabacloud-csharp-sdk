@@ -45,14 +45,14 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string ChannelType { get; set; }
 
             /// <summary>
-            /// <para>The optional IM groups bound to this channel for the collaboration group. This value is empty when querying personal tasks.</para>
+            /// <para>The optional IM groups bound to this channel for the collaboration group. This parameter is empty when querying personal tasks.</para>
             /// </summary>
             [NameInMap("imGroups")]
             [Validation(Required=false)]
             public List<GetScheduledTaskPushOptionsResponseBodyChannelsImGroups> ImGroups { get; set; }
             public class GetScheduledTaskPushOptionsResponseBodyChannelsImGroups : TeaModel {
                 /// <summary>
-                /// <para>The external IM group ID.</para>
+                /// <para>The ID of the external IM group.</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -63,17 +63,17 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
                 public string ImGroupId { get; set; }
 
                 /// <summary>
-                /// <para>The external IM group name.</para>
+                /// <para>The name of the external IM group.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Project Collaboration Group</para>
+                /// <para>Project collaboration group</para>
                 /// </summary>
                 [NameInMap("imGroupName")]
                 [Validation(Required=false)]
                 public string ImGroupName { get; set; }
 
                 /// <summary>
-                /// <para>The binding record ID of the IM group.</para>
+                /// <para>The ID of the IM group binding record.</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -86,14 +86,14 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             }
 
             /// <summary>
-            /// <para>The supported methods: HEAD, GET, POST, PUT, DELETE, PATCH, OPTIONS.</para>
+            /// <para>The supported methods: HEAD, GET, POST, PUT, DELETE, PATCH, and OPTIONS.</para>
             /// </summary>
             [NameInMap("methods")]
             [Validation(Required=false)]
             public List<GetScheduledTaskPushOptionsResponseBodyChannelsMethods> Methods { get; set; }
             public class GetScheduledTaskPushOptionsResponseBodyChannelsMethods : TeaModel {
                 /// <summary>
-                /// <para>The reason why the option is grayed out.</para>
+                /// <para>The reason why the option is disabled.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>No push channel is bound</para>
@@ -103,7 +103,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
                 public string DisabledReason { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether the feature is enabled. This parameter is optional when type is set to web_search.</para>
+                /// <para>Indicates whether the feature is enabled. This parameter is available when type is set to web_search.</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -129,7 +129,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Group Chatbot</para>
+                /// <para>Group chatbot</para>
                 /// </summary>
                 [NameInMap("name")]
                 [Validation(Required=false)]
@@ -150,17 +150,17 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The hint displayed when no third-party accounts are bound.</para>
+        /// <para>The prompt displayed when no third-party account is bound.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>No push channels are available</para>
+        /// <para>No available push channels</para>
         /// </summary>
         [NameInMap("emptyHint")]
         [Validation(Required=false)]
         public string EmptyHint { get; set; }
 
         /// <summary>
-        /// <para>The response message.</para>
+        /// <para>The message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>

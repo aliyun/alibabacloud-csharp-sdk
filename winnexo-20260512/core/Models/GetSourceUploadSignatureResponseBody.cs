@@ -20,11 +20,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The content type. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description>Text</description></item>
-        /// <item><description>Markdown</description></item>
-        /// </list>
+        /// <para>The message type. Valid values: Text and Markdown.</para>
         /// 
         /// <b>Example:</b>
         /// <para>string_value</para>
@@ -34,7 +30,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string ContentType { get; set; }
 
         /// <summary>
-        /// <para>The validity period of the task, in seconds.</para>
+        /// <para>The validity period of the task in seconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -54,7 +50,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string FilePublicUrl { get; set; }
 
         /// <summary>
-        /// <para>The file record ID (optional, corresponding to settings.file_record_id).</para>
+        /// <para>The file record ID. This parameter is optional and corresponds to settings.file_record_id.</para>
         /// 
         /// <b>Example:</b>
         /// <para>exampleFileRecordId</para>
@@ -74,7 +70,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string FileUrl { get; set; }
 
         /// <summary>
-        /// <para>The prompt message.</para>
+        /// <para>The message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>The current zone list is illegal.</para>

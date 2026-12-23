@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The task creation time in ISO 8601 format.</para>
+        /// <para>The time when the task was created. The time is in the ISO 8601 format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>string_value</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string ErrorCode { get; set; }
 
         /// <summary>
-        /// <para>The error description. This parameter is returned only when the status is Failed.</para>
+        /// <para>The error message. This parameter is returned only when the status is Failed.</para>
         /// 
         /// <b>Example:</b>
         /// <para>string_value</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string ErrorMessage { get; set; }
 
         /// <summary>
-        /// <para>The task end time in ISO 8601 format. This parameter has a value only when the task reaches a terminal state (Succeeded, Failed, or Cancelled).</para>
+        /// <para>The time when the task finished execution. The time is in the ISO 8601 format. This parameter has a value only when the task reaches a terminal state (Succeeded, Failed, or Cancelled).</para>
         /// 
         /// <b>Example:</b>
         /// <para>string_value</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The progress percentage. This parameter is meaningful only when the status is Running.</para>
+        /// <para>The progress percentage. This parameter is valid only when the status is Running.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -147,7 +147,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string SkillName { get; set; }
 
         /// <summary>
-        /// <para>The task start time in ISO 8601 format.</para>
+        /// <para>The time when the task started execution. The time is in the ISO 8601 format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>string_value</para>
@@ -167,7 +167,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>The LLM token usage statistics. This parameter is returned only when the status is Succeeded.</para>
+        /// <para>The large language model (LLM) token usage statistics. This parameter is returned only when the status is Succeeded.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;inputTokens&quot;:100,&quot;outputTokens&quot;:20,&quot;totalTokens&quot;:120}</para>

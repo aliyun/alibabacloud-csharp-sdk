@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The list of groups for automatically collected memories. If no automatic memories exist, an empty array is returned.</para>
+        /// <para>The list of groups for automatically collected memories. An empty array is returned if no automatic memories exist.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[{&quot;type&quot;:&quot;user&quot;,&quot;items&quot;:[{&quot;id&quot;:&quot;user/example.md&quot;,&quot;title&quot;:&quot;Sample preference&quot;,&quot;content&quot;:&quot;Prefers concise answers&quot;,&quot;description&quot;:&quot;Preference summary from recent conversations&quot;}],&quot;gmtModified&quot;:1720000000}]</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public List<GetMemoryDetailResponseBodyGroups> Groups { get; set; }
         public class GetMemoryDetailResponseBodyGroups : TeaModel {
             /// <summary>
-            /// <para>The last modification time of the group. The value is a UNIX timestamp in seconds. If no files exist, null is returned.</para>
+            /// <para>The last modification time of the group as a UNIX timestamp in seconds. The value is null if no files exist.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1720000000</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public long? GmtModified { get; set; }
 
             /// <summary>
-            /// <para>The list of automatic memory entries under this type. If no entries exist, an empty array is returned.</para>
+            /// <para>The list of automatic memory items under this type. An empty array is returned if no items exist.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[{&quot;id&quot;:&quot;user/example.md&quot;,&quot;title&quot;:&quot;Sample preference&quot;,&quot;content&quot;:&quot;Prefers concise answers&quot;,&quot;description&quot;:&quot;Preference summary from recent conversations&quot;}]</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
                 public string Content { get; set; }
 
                 /// <summary>
-                /// <para>The additional description of the automatic memory. If no description is available, an empty string is returned.</para>
+                /// <para>The additional description of the automatic memory. An empty string is returned if no description is available.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Preference summary from recent conversations</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
                 public string Description { get; set; }
 
                 /// <summary>
-                /// <para>The unique identifier of the automatic memory entry, which is a relative OSS path.</para>
+                /// <para>The unique identifier of the automatic memory item, which is a relative OSS path.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>user/example.md</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
                 public string Id { get; set; }
 
                 /// <summary>
-                /// <para>The title of the automatic memory, which is derived from the file metadata or file name.</para>
+                /// <para>The title of the automatic memory, derived from the file metadata or file name.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Sample preference</para>
@@ -114,7 +114,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The manually added memory from profile.md. It includes the full content, existence status, and modification time.</para>
+        /// <para>The manually added memory from profile.md, including the full content, existence status, and modification time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;content&quot;:&quot;Sample manual memory&quot;,&quot;exists&quot;:true,&quot;gmtModified&quot;:1720000000}</para>
@@ -124,7 +124,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public GetMemoryDetailResponseBodyProfile Profile { get; set; }
         public class GetMemoryDetailResponseBodyProfile : TeaModel {
             /// <summary>
-            /// <para>The full body of the manual memory. If the memory has never been saved, an empty string is returned.</para>
+            /// <para>The full body of the manual memory. An empty string is returned if the memory has not been saved.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Sample manual memory</para>
@@ -134,7 +134,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string Content { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether profile.md exists. If the memory has never been saved, false is returned.</para>
+            /// <para>Indicates whether profile.md exists. The value is false if the file has not been saved.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -144,7 +144,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public bool? Exists { get; set; }
 
             /// <summary>
-            /// <para>The last modification time of profile.md. The value is a UNIX timestamp in seconds. If the file does not exist or its metadata cannot be obtained, null is returned.</para>
+            /// <para>The last modification time of profile.md as a UNIX timestamp in seconds. The value is null if the file does not exist or its metadata cannot be retrieved.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1720000000</para>

@@ -43,14 +43,14 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         /// <para>The simplified template definition that can be re-imported.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{&quot;name&quot;:&quot;Customer Complaint Handling Process&quot;,&quot;schemaVersion&quot;:2}</para>
+        /// <para>{&quot;name&quot;:&quot;客户投诉处理流程&quot;,&quot;schemaVersion&quot;:2}</para>
         /// </summary>
         [NameInMap("template")]
         [Validation(Required=false)]
         public ExportWorkflowTemplateResponseBodyTemplate Template { get; set; }
         public class ExportWorkflowTemplateResponseBodyTemplate : TeaModel {
             /// <summary>
-            /// <para>The template description.</para>
+            /// <para>The description of the template.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Standard process for handling customer complaints</para>
@@ -80,10 +80,10 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public Dictionary<string, object> Layout { get; set; }
 
             /// <summary>
-            /// <para>The template name.</para>
+            /// <para>The name of the template.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Customer Complaint Handling Process</para>
+            /// <para>Customer complaint handling process</para>
             /// </summary>
             [NameInMap("name")]
             [Validation(Required=false)]
@@ -103,7 +103,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             /// <para>The normalized steps.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>[{&quot;stepId&quot;:&quot;collect&quot;,&quot;sortOrder&quot;:1,&quot;name&quot;:&quot;Collect customer information&quot;}]</para>
+            /// <para>[{&quot;stepId&quot;:&quot;collect&quot;,&quot;sortOrder&quot;:1,&quot;name&quot;:&quot;收集客户信息&quot;}]</para>
             /// </summary>
             [NameInMap("steps")]
             [Validation(Required=false)]
@@ -120,10 +120,10 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
                 public string ModelMode { get; set; }
 
                 /// <summary>
-                /// <para>The step name.</para>
+                /// <para>The name of the step.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Customer Complaint Handling Process</para>
+                /// <para>Customer complaint handling process</para>
                 /// </summary>
                 [NameInMap("name")]
                 [Validation(Required=false)]
@@ -140,11 +140,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
                 public string OwnerAgentName { get; set; }
 
                 /// <summary>
-                /// <para>The owner type. Valid values:</para>
-                /// <list type="bullet">
-                /// <item><description>MEMBER: Human.</description></item>
-                /// <item><description>AGENT: Agent.</description></item>
-                /// </list>
+                /// <para>The owner type. Valid values: MEMBER (human) and AGENT (agent).</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>MEMBER</para>
@@ -164,7 +160,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
                 public long? OwnerUserId { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether to manually review the output. Default value: false. This can only be enabled for digital workers, and review tasks are automatically sent to the owner.</para>
+                /// <para>Specifies whether to manually review the output. Default value: false. This can only be enabled for digital workers. When enabled, review tasks are automatically sent to the owner.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>false</para>
@@ -177,14 +173,14 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
                 /// <para>The list of user IDs of the reviewers.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>example</para>
+                /// <para>[10001]</para>
                 /// </summary>
                 [NameInMap("reviewerUserIds")]
                 [Validation(Required=false)]
                 public List<long?> ReviewerUserIds { get; set; }
 
                 /// <summary>
-                /// <para>The step order.</para>
+                /// <para>The sort order of the step.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -194,7 +190,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
                 public long? SortOrder { get; set; }
 
                 /// <summary>
-                /// <para>The step processing instructions.</para>
+                /// <para>The processing instructions for the step.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Collect customer information and submit it to the owner for review</para>
@@ -204,7 +200,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
                 public string Specification { get; set; }
 
                 /// <summary>
-                /// <para>An ordered array of segments. Supports text, mention, skill, app, files, and web_search. Preserves reference identities and order.</para>
+                /// <para>An ordered array of segments that supports text, mention, skill, app, files, and web_search. This preserves the referenced identities and order.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>[{&quot;type&quot;:&quot;text&quot;,&quot;content&quot;:&quot;Organize input materials&quot;}]</para>
@@ -214,7 +210,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
                 public List<Dictionary<string, object>> SpecificationJson { get; set; }
 
                 /// <summary>
-                /// <para>The step ID.</para>
+                /// <para>The ID of the step.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>collect</para>

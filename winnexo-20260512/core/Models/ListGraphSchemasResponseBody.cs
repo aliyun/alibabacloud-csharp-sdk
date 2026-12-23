@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public List<ListGraphSchemasResponseBodyItems> Items { get; set; }
         public class ListGraphSchemasResponseBodyItems : TeaModel {
             /// <summary>
-            /// <para>The currently active schema version number. The value is 0.0.0 for a quick-created placeholder graph.</para>
+            /// <para>The version number of the current active schema. For quick-created placeholder graphs, the value is 0.0.0.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0.0.0</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string ActiveVersion { get; set; }
 
             /// <summary>
-            /// <para>The business description of the graph. An empty string is returned if this parameter is not configured.</para>
+            /// <para>The business description of the graph. If not configured, an empty string is returned.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Customer domain semantic graph</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string DisplayName { get; set; }
 
             /// <summary>
-            /// <para>The graph name.</para>
+            /// <para>The name of the graph.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -79,7 +79,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string GraphStatus { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the graph contains a draft.</para>
+            /// <para>Specifies whether a draft is included.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public bool? HasDraft { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether this is the default group.</para>
+            /// <para>Specifies whether it is the default group.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -101,7 +101,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public bool? IsDefault { get; set; }
 
             /// <summary>
-            /// <para>The number of object types. The value falls back to 0 if parsing fails.</para>
+            /// <para>The number of object_type objects. If parsing fails, the default value is 0.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -112,7 +112,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public long? ObjectTypeCount { get; set; }
 
             /// <summary>
-            /// <para>The number of relations. The value falls back to 0 if parsing fails.</para>
+            /// <para>The number of relations. If parsing fails, the default value is 0.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -123,7 +123,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public long? RelationCount { get; set; }
 
             /// <summary>
-            /// <para>The list of semantic tags. An empty array [] is returned if this parameter is not configured.</para>
+            /// <para>The list of semantic tags. If not configured, an empty array [] is returned.</para>
             /// <para>This parameter is required.</para>
             /// </summary>
             [NameInMap("semanticTags")]
@@ -133,7 +133,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         }
 
         /// <summary>
-        /// <para>The prompt message.</para>
+        /// <para>The message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ok</para>

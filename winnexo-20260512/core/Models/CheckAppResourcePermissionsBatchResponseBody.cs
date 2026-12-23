@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The error description. This field is empty if the request is successful.</para>
+        /// <para>The error description. This parameter is empty if the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>The requested resource does not exist</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string Permission { get; set; }
 
             /// <summary>
-            /// <para>The dot-separated resource key. The first segment is the APP application key.</para>
+            /// <para>The dot-separated resource key with the APP application key as the first segment.</para>
             /// 
             /// <b>Example:</b>
             /// <para>app.demo.resource_1</para>

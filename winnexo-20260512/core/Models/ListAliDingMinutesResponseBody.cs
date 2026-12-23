@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether more pages are available.</para>
+        /// <para>Indicates whether there is a next page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public bool? HasMore { get; set; }
 
         /// <summary>
-        /// <para>The location clusters.</para>
+        /// <para>The location clustering.</para>
         /// </summary>
         [NameInMap("items")]
         [Validation(Required=false)]
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             /// <para>The name of the creator.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>John Doe</para>
+            /// <para>Zhang San</para>
             /// </summary>
             [NameInMap("creatorName")]
             [Validation(Required=false)]
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string EndTime { get; set; }
 
             /// <summary>
-            /// <para>The DingTalk meeting minutes ID.</para>
+            /// <para>The ID of the DingTalk meeting transcript.</para>
             /// 
             /// <b>Example:</b>
             /// <para>76327569643231383535353939365f3436383537393431335f32</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string StartTime { get; set; }
 
             /// <summary>
-            /// <para>The task status. Running is returned upon submission.</para>
+            /// <para>The task status. The value Running is returned immediately after the task is submitted.</para>
             /// 
             /// <b>Example:</b>
             /// <para>FINISHED</para>
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             /// <para>The title of the scheduled meeting.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Weekly Project Meeting</para>
+            /// <para>Project weekly meeting</para>
             /// </summary>
             [NameInMap("title")]
             [Validation(Required=false)]
@@ -109,7 +109,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         }
 
         /// <summary>
-        /// <para>The description of the status code.</para>
+        /// <para>The status code description.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ok</para>

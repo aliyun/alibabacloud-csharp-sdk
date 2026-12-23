@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public long? StateVersion { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the termination was successful. A value of true indicates success. If the termination fails, the error code and message are returned.</para>
+        /// <para>Indicates whether the termination was successful. A value of true indicates success. If the termination fails, the error details are returned in the Code and Message fields.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
 {
     public class ExecuteScheduledTaskResponseBody : TeaModel {
         /// <summary>
-        /// <para>业务状态码：成功为 200，失败为后端错误码</para>
+        /// <para>The business status code. A value of 200 indicates success, and other values indicate backend error codes.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>执行记录 ID</para>
+        /// <para>The execution record ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>exampleExecutionId</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string ExecutionId { get; set; }
 
         /// <summary>
-        /// <para>错误描述，成功时为空</para>
+        /// <para>The error description. This field is empty if the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ok</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>请求追踪 ID</para>
+        /// <para>The request tracking ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>019FF406-1B10-0065-A97D-2D1920C2A03D</para>
@@ -49,12 +49,15 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         [Validation(Required=false)]
         public string RequestId { get; set; }
 
+        /// <summary>
+        /// <para>The task execution metadata. This metadata can be passed through to the Chat pipeline to continue execution.</para>
+        /// </summary>
         [NameInMap("taskExecution")]
         [Validation(Required=false)]
         public ExecuteScheduledTaskResponseBodyTaskExecution TaskExecution { get; set; }
         public class ExecuteScheduledTaskResponseBodyTaskExecution : TeaModel {
             /// <summary>
-            /// <para>任务 AUTO 偏好：none=默认、performance=效果优先、credit=成本优先</para>
+            /// <para>The AUTO preference for the task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>none</para>
@@ -64,6 +67,8 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string AutoPreference { get; set; }
 
             /// <summary>
+            /// <para>The billing ID used for the Chat callback to end billing. The format is BL-{tenantId}-{32-character hexadecimal string}. This field may be empty.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>BL-10000-0123456789abcdef0123456789abcdef</para>
             /// </summary>
@@ -72,6 +77,8 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string BillingId { get; set; }
 
             /// <summary>
+            /// <para>The ID of the collaboration group to which the task belongs. An empty value indicates a personal task.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>exampleCollaborationGroupId</para>
             /// </summary>
@@ -79,11 +86,16 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             [Validation(Required=false)]
             public string CollaborationGroupId { get; set; }
 
+            /// <summary>
+            /// <para>Indicates whether web search is enabled.</para>
+            /// </summary>
             [NameInMap("enableWebSearch")]
             [Validation(Required=false)]
             public bool? EnableWebSearch { get; set; }
 
             /// <summary>
+            /// <para>The execution record ID.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>exampleExecutionId</para>
             /// </summary>
@@ -92,7 +104,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string ExecutionId { get; set; }
 
             /// <summary>
-            /// <para>执行模型档位</para>
+            /// <para>The execution model tier. Valid values: flagship, standard, and quick.</para>
             /// 
             /// <b>Example:</b>
             /// <para>auto</para>
@@ -101,15 +113,23 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             [Validation(Required=false)]
             public string Model { get; set; }
 
+            /// <summary>
+            /// <para>The list of digital employee names.</para>
+            /// </summary>
             [NameInMap("operatingObjectName")]
             [Validation(Required=false)]
             public List<string> OperatingObjectName { get; set; }
 
+            /// <summary>
+            /// <para>The list of associated skill codes.</para>
+            /// </summary>
             [NameInMap("skillCodes")]
             [Validation(Required=false)]
             public List<string> SkillCodes { get; set; }
 
             /// <summary>
+            /// <para>The task ID.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>exampleTaskId</para>
             /// </summary>
@@ -118,22 +138,28 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string TaskId { get; set; }
 
             /// <summary>
+            /// <para>The task name.</para>
+            /// 
             /// <b>Example:</b>
-            /// <para>每日销售数据汇总</para>
+            /// <para>Daily Sales Data Summary</para>
             /// </summary>
             [NameInMap("taskName")]
             [Validation(Required=false)]
             public string TaskName { get; set; }
 
             /// <summary>
+            /// <para>The task understanding content.</para>
+            /// 
             /// <b>Example:</b>
-            /// <para>每日汇总销售数据并生成报告</para>
+            /// <para>Summarize daily sales data and generate a report</para>
             /// </summary>
             [NameInMap("taskUnderstand")]
             [Validation(Required=false)]
             public string TaskUnderstand { get; set; }
 
             /// <summary>
+            /// <para>The ID of the tenant to which the task belongs.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>10000</para>
             /// </summary>
@@ -142,6 +168,8 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string TenantId { get; set; }
 
             /// <summary>
+            /// <para>The ID of the user who owns the task.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>10001</para>
             /// </summary>

@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public GetNodeDetailResponseBodyAgentWorkProcess AgentWorkProcess { get; set; }
         public class GetNodeDetailResponseBodyAgentWorkProcess : TeaModel {
             /// <summary>
-            /// <para>The artifacts: saved node work records and artifacts.</para>
+            /// <para>The artifacts, which are saved node work records or outputs.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[]</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public List<GetNodeDetailResponseBodyAgentWorkProcessArtifacts> Artifacts { get; set; }
             public class GetNodeDetailResponseBodyAgentWorkProcessArtifacts : TeaModel {
                 /// <summary>
-                /// <para>The registered artifact ID. This parameter may be empty for artifacts derived only from the result summary.</para>
+                /// <para>The registered artifact ID. This parameter may be empty only for artifacts from the result summary.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>artifact_example</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
                 public string ArtifactKey { get; set; }
 
                 /// <summary>
-                /// <para>The stable reference of the artifact, including kind, id, and url. The URL of a registered artifact is a re-authentication entry point and can be empty.</para>
+                /// <para>The stable reference of the artifact, including kind, id, and url. The URL of a registered artifact is a re-authentication entry and can be empty.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>{&quot;kind&quot;:&quot;INLINE&quot;,&quot;id&quot;:&quot;amount_report&quot;,&quot;url&quot;:&quot;inline://amount_report&quot;}</para>
@@ -73,7 +73,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
                 /// <para>The display title of the artifact.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Signed amount statistics report</para>
+                /// <para>Signed Amount Statistics Report</para>
                 /// </summary>
                 [NameInMap("title")]
                 [Validation(Required=false)]
@@ -92,7 +92,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             }
 
             /// <summary>
-            /// <para>The replies: saved node work records and artifacts.</para>
+            /// <para>The replies, which are saved node work records or outputs.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[]</para>
@@ -102,7 +102,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public List<GetNodeDetailResponseBodyAgentWorkProcessReplies> Replies { get; set; }
             public class GetNodeDetailResponseBodyAgentWorkProcessReplies : TeaModel {
                 /// <summary>
-                /// <para>The record type. Valid values: THINK, REPLY, TOOL_CALL, SKILL_CALL, or ARTIFACT.</para>
+                /// <para>The record type. Valid values: THINK, REPLY, TOOL_CALL, SKILL_CALL, and ARTIFACT.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>REPLY</para>
@@ -112,7 +112,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
                 public string Action { get; set; }
 
                 /// <summary>
-                /// <para>The saved original record content. Tool invocation and artifact metadata are JSON strings.</para>
+                /// <para>The saved original record content. Tool invocations and artifact metadata are JSON character strings.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Data query for this turn completed</para>
@@ -122,7 +122,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
                 public string Detail { get; set; }
 
                 /// <summary>
-                /// <para>The time taken for this work record, in milliseconds. The value is 0 for artifact records.</para>
+                /// <para>The time consumed by this work record, in milliseconds. The value is 0 for artifact records.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1200</para>
@@ -132,7 +132,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
                 public long? Duration { get; set; }
 
                 /// <summary>
-                /// <para>The key of the parent node, not the conversation ID.</para>
+                /// <para>The key of the associated node. This is not the conversation ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>query.amount</para>
@@ -154,7 +154,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             }
 
             /// <summary>
-            /// <para>The skill calls: saved node work records and artifacts.</para>
+            /// <para>The skill calls, which are saved node work records or outputs.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[]</para>
@@ -164,7 +164,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public List<GetNodeDetailResponseBodyAgentWorkProcessSkillCalls> SkillCalls { get; set; }
             public class GetNodeDetailResponseBodyAgentWorkProcessSkillCalls : TeaModel {
                 /// <summary>
-                /// <para>The record type. Valid values: THINK, REPLY, TOOL_CALL, SKILL_CALL, or ARTIFACT.</para>
+                /// <para>The record type. Valid values: THINK, REPLY, TOOL_CALL, SKILL_CALL, and ARTIFACT.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>SKILL_CALL</para>
@@ -174,7 +174,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
                 public string Action { get; set; }
 
                 /// <summary>
-                /// <para>The saved original record content. Tool invocation and artifact metadata are JSON strings.</para>
+                /// <para>The saved original record content. Tool invocations and artifact metadata are JSON character strings.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Data query for this turn completed</para>
@@ -184,7 +184,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
                 public string Detail { get; set; }
 
                 /// <summary>
-                /// <para>The time taken for this work record, in milliseconds. The value is 0 for artifact records.</para>
+                /// <para>The time consumed by this work record, in milliseconds. The value is 0 for artifact records.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1200</para>
@@ -194,7 +194,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
                 public long? Duration { get; set; }
 
                 /// <summary>
-                /// <para>The key of the parent node, not the conversation ID.</para>
+                /// <para>The key of the associated node. This is not the conversation ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>query.amount</para>
@@ -216,7 +216,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             }
 
             /// <summary>
-            /// <para>The thoughts: saved node work records and artifacts.</para>
+            /// <para>The thoughts, which are saved node work records or outputs.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[]</para>
@@ -226,7 +226,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public List<GetNodeDetailResponseBodyAgentWorkProcessThoughts> Thoughts { get; set; }
             public class GetNodeDetailResponseBodyAgentWorkProcessThoughts : TeaModel {
                 /// <summary>
-                /// <para>The record type. Valid values: THINK, REPLY, TOOL_CALL, SKILL_CALL, or ARTIFACT.</para>
+                /// <para>The record type. Valid values: THINK, REPLY, TOOL_CALL, SKILL_CALL, and ARTIFACT.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>THINK</para>
@@ -236,7 +236,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
                 public string Action { get; set; }
 
                 /// <summary>
-                /// <para>The saved original record content. Tool invocation and artifact metadata are JSON strings.</para>
+                /// <para>The saved original record content. Tool invocations and artifact metadata are JSON character strings.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Data query for this turn completed</para>
@@ -246,7 +246,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
                 public string Detail { get; set; }
 
                 /// <summary>
-                /// <para>The time taken for this work record, in milliseconds. The value is 0 for artifact records.</para>
+                /// <para>The time consumed by this work record, in milliseconds. The value is 0 for artifact records.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1200</para>
@@ -256,7 +256,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
                 public long? Duration { get; set; }
 
                 /// <summary>
-                /// <para>The key of the parent node, not the conversation ID.</para>
+                /// <para>The key of the associated node. This is not the conversation ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>query.amount</para>
@@ -278,7 +278,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             }
 
             /// <summary>
-            /// <para>The tool calls: saved node work records and artifacts.</para>
+            /// <para>The tool calls, which are saved node work records or outputs.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[]</para>
@@ -288,7 +288,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public List<GetNodeDetailResponseBodyAgentWorkProcessToolCalls> ToolCalls { get; set; }
             public class GetNodeDetailResponseBodyAgentWorkProcessToolCalls : TeaModel {
                 /// <summary>
-                /// <para>The record type. Valid values: THINK, REPLY, TOOL_CALL, SKILL_CALL, or ARTIFACT.</para>
+                /// <para>The record type. Valid values: THINK, REPLY, TOOL_CALL, SKILL_CALL, and ARTIFACT.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>TOOL_CALL</para>
@@ -298,7 +298,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
                 public string Action { get; set; }
 
                 /// <summary>
-                /// <para>The saved original record content. Tool invocation and artifact metadata are JSON strings.</para>
+                /// <para>The saved original record content. Tool invocations and artifact metadata are JSON character strings.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Data query for this turn completed</para>
@@ -308,7 +308,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
                 public string Detail { get; set; }
 
                 /// <summary>
-                /// <para>The time taken for this work record, in milliseconds. The value is 0 for artifact records.</para>
+                /// <para>The time consumed by this work record, in milliseconds. The value is 0 for artifact records.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1200</para>
@@ -318,7 +318,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
                 public long? Duration { get; set; }
 
                 /// <summary>
-                /// <para>The key of the parent node, not the conversation ID.</para>
+                /// <para>The key of the associated node. This is not the conversation ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>query.amount</para>
@@ -342,7 +342,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         }
 
         /// <summary>
-        /// <para>The artifacts: saved node work records and artifacts.</para>
+        /// <para>The artifacts, which are saved node work records or outputs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[]</para>
@@ -352,7 +352,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public List<GetNodeDetailResponseBodyArtifacts> Artifacts { get; set; }
         public class GetNodeDetailResponseBodyArtifacts : TeaModel {
             /// <summary>
-            /// <para>The registered artifact ID. This parameter may be empty for artifacts derived only from the result summary.</para>
+            /// <para>The registered artifact ID. This parameter may be empty only for artifacts from the result summary.</para>
             /// 
             /// <b>Example:</b>
             /// <para>artifact_example</para>
@@ -372,7 +372,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string ArtifactKey { get; set; }
 
             /// <summary>
-            /// <para>The stable reference of the artifact, including kind, id, and url. The URL of a registered artifact is a re-authentication entry point and can be empty.</para>
+            /// <para>The stable reference of the artifact, including kind, id, and url. The URL of a registered artifact is a re-authentication entry and can be empty.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;kind&quot;:&quot;INLINE&quot;,&quot;id&quot;:&quot;amount_report&quot;,&quot;url&quot;:&quot;inline://amount_report&quot;}</para>
@@ -395,7 +395,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             /// <para>The display title of the artifact.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Signed amount statistics report</para>
+            /// <para>Signed Amount Statistics Report</para>
             /// </summary>
             [NameInMap("title")]
             [Validation(Required=false)]
@@ -434,7 +434,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>会话归档状态 ACTIVE/ARCHIVING/ARCHIVED</para>
+        /// <para>The conversation archive status. Valid values: ACTIVE, ARCHIVING, and ARCHIVED.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ACTIVE</para>
@@ -444,7 +444,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string ConversationArchiveStatus { get; set; }
 
         /// <summary>
-        /// <para>会话归档完成时间戳（秒）</para>
+        /// <para>The timestamp when the conversation archiving is completed. Unit: seconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1735689600</para>
@@ -454,7 +454,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public long? ConversationArchivedTime { get; set; }
 
         /// <summary>
-        /// <para>The node conversation ID. This parameter is empty if no conversation is created.</para>
+        /// <para>The node conversation ID. This parameter is empty if the conversation is not created.</para>
         /// 
         /// <b>Example:</b>
         /// <para>conversation_example</para>
@@ -464,7 +464,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string ConversationId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the current node conversation can continue to receive input.</para>
+        /// <para>Specifies whether the current node conversation can continue to receive input.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -477,7 +477,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         /// <para>The display name of the node owner. This parameter is empty if the owner is unknown.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Digital worker</para>
+        /// <para>Digital Employee</para>
         /// </summary>
         [NameInMap("handler")]
         [Validation(Required=false)]
@@ -514,7 +514,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string NodeName { get; set; }
 
         /// <summary>
-        /// <para>The node type. The actual enum value is returned.</para>
+        /// <para>The node type. The actual enumeration value is returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>AGENT</para>
@@ -544,7 +544,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public Dictionary<string, object> Result { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether there are pending follow-up turns to be dispatched.</para>
+        /// <para>Specifies whether there is a pending follow-up turn to be dispatched.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -554,7 +554,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public bool? ResumePending { get; set; }
 
         /// <summary>
-        /// <para>The run log: saved node work records and artifacts.</para>
+        /// <para>The run log, which contains saved node work records or outputs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[]</para>
@@ -564,7 +564,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public List<GetNodeDetailResponseBodyRunLog> RunLog { get; set; }
         public class GetNodeDetailResponseBodyRunLog : TeaModel {
             /// <summary>
-            /// <para>The record type. Valid values: THINK, REPLY, TOOL_CALL, SKILL_CALL, or ARTIFACT.</para>
+            /// <para>The record type. Valid values: THINK, REPLY, TOOL_CALL, SKILL_CALL, and ARTIFACT.</para>
             /// 
             /// <b>Example:</b>
             /// <para>REPLY</para>
@@ -574,7 +574,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string Action { get; set; }
 
             /// <summary>
-            /// <para>The saved original record content. Tool invocation and artifact metadata are JSON strings.</para>
+            /// <para>The saved original record content. Tool invocations and artifact metadata are JSON character strings.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Data query for this turn completed</para>
@@ -584,7 +584,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string Detail { get; set; }
 
             /// <summary>
-            /// <para>The time taken for this work record, in milliseconds. The value is 0 for artifact records.</para>
+            /// <para>The time consumed by this work record, in milliseconds. The value is 0 for artifact records.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1200</para>
@@ -594,7 +594,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public long? Duration { get; set; }
 
             /// <summary>
-            /// <para>The key of the parent node, not the conversation ID.</para>
+            /// <para>The key of the associated node. This is not the conversation ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>query.amount</para>
@@ -626,7 +626,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public long? StateVersion { get; set; }
 
         /// <summary>
-        /// <para>The node running status. The actual enum value is returned.</para>
+        /// <para>The node running status. The actual enumeration value is returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>RUNNING</para>

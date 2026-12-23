@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
 {
     public class CreateScheduledTaskRequest : TeaModel {
         /// <summary>
-        /// <para>平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行</para>
+        /// <para>The platform application token issued by the console. If this parameter is passed, the operation is performed as the user specified by opsUserId or opsUserCode.</para>
         /// 
         /// <b>Example:</b>
         /// <para>wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string AppToken { get; set; }
 
         /// <summary>
-        /// <para>AUTO 偏好：none=默认、performance=效果优先、credit=成本优先；创建缺省为 none，固定模型可保存但不生效</para>
+        /// <para>The AUTO preference. Valid values: none (default), performance (performance first), and credit (cost first). The default value upon creation is none. This parameter can be saved for fixed models but does not take effect.</para>
         /// 
         /// <b>Example:</b>
         /// <para>performance</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string AutoPreference { get; set; }
 
         /// <summary>
-        /// <para>The ID of the associated collaboration group (such as cg_101). If this parameter is passed, a group space task is created, and the caller must be a valid group member. If this parameter is empty, a personal task is created.</para>
+        /// <para>The ID of the collaboration group to which the task belongs, such as cg_101. If this parameter is passed, a group space task is created, and the caller must be a valid group member. If this parameter is empty, a personal task is created.</para>
         /// 
         /// <b>Example:</b>
         /// <para>exampleCollaborationGroupId</para>
@@ -77,10 +77,10 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The object ID. Pass the project task ID.</para>
+            /// <para>The object ID. Set this parameter to the project task ID.</para>
             /// <list type="bullet">
-            /// <item><description>For internal enterprise applications, call the <a href="https://open.dingtalk.com/document/orgapp-server/create-a-project-task">Create a project task</a> API to obtain the taskId.</description></item>
-            /// <item><description>For third-party enterprise applications, call the <a href="https://open.dingtalk.com/document/isvapp-server/create-a-project-task">Create a project task</a> API to obtain the taskId.</description></item>
+            /// <item><description>For internal enterprise applications, call the <a href="https://open.dingtalk.com/document/orgapp-server/create-a-project-task">Create a project task</a> API operation to obtain the taskId.</description></item>
+            /// <item><description>For third-party enterprise applications, call the <a href="https://open.dingtalk.com/document/isvapp-server/create-a-project-task">Create a project task</a> API operation to obtain the taskId.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -91,7 +91,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string ObjectId { get; set; }
 
             /// <summary>
-            /// <para>The object type. Set the value to task, which indicates a project task.</para>
+            /// <para>The object type. Set this parameter to the fixed value task, which indicates a project task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>string_value</para>
@@ -164,7 +164,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用</para>
+        /// <para>The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.</para>
         /// 
         /// <b>Example:</b>
         /// <para>alice</para>
@@ -174,7 +174,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string OpsUserCode { get; set; }
 
         /// <summary>
-        /// <para>代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用</para>
+        /// <para>The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10001</para>
@@ -211,7 +211,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string Content { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to enable the feature.</para>
+            /// <para>Specifies whether the feature is enabled.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -231,7 +231,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The ID of the recommended item. The value can be a <b>feedId</b> or a mini-app ID.</para>
+            /// <para>The ID of the recommended item, which can be a <b>feedId</b> or a micro-application ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>exampleObjectId</para>
@@ -261,7 +261,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string SkillCode { get; set; }
 
             /// <summary>
-            /// <para>The billing type. Currently, only fixed is supported.</para>
+            /// <para>The billing type. Only fixed is supported.</para>
             /// 
             /// <b>Example:</b>
             /// <para>text</para>
@@ -307,10 +307,10 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
                 public string Name { get; set; }
 
                 /// <summary>
-                /// <para>The object ID. Pass the project task ID.</para>
+                /// <para>The object ID. Set this parameter to the project task ID.</para>
                 /// <list type="bullet">
-                /// <item><description>For internal enterprise applications, call the <a href="https://open.dingtalk.com/document/orgapp-server/create-a-project-task">Create a project task</a> API to obtain the taskId.</description></item>
-                /// <item><description>For third-party enterprise applications, call the <a href="https://open.dingtalk.com/document/isvapp-server/create-a-project-task">Create a project task</a> API to obtain the taskId.</description></item>
+                /// <item><description>For internal enterprise applications, call the <a href="https://open.dingtalk.com/document/orgapp-server/create-a-project-task">Create a project task</a> API operation to obtain the taskId.</description></item>
+                /// <item><description>For third-party enterprise applications, call the <a href="https://open.dingtalk.com/document/isvapp-server/create-a-project-task">Create a project task</a> API operation to obtain the taskId.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -437,14 +437,14 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string TenantId { get; set; }
 
         /// <summary>
-        /// <para>The trigger configuration of the scheduled task. triggerMode supports manual (manual trigger) and scheduled (scheduled trigger). If scheduled is used, cron must be specified. timezone and language are injected by the server, and the client does not need to pass them. pushConfig is the list of task push channels. If it is empty or no channel is enabled, no push is performed.</para>
+        /// <para>The trigger configuration of the scheduled task. The triggerMode parameter supports manual (manual trigger) and scheduled (scheduled trigger). If scheduled is used, the cron parameter must be specified. The timezone and language parameters are injected by the server, and the client does not need to pass them. The pushConfig parameter is the list of task push channels. If this parameter is empty or no channel is enabled, no push notification is sent.</para>
         /// </summary>
         [NameInMap("triggerConfig")]
         [Validation(Required=false)]
         public CreateScheduledTaskRequestTriggerConfig TriggerConfig { get; set; }
         public class CreateScheduledTaskRequestTriggerConfig : TeaModel {
             /// <summary>
-            /// <para>The periodic training information. The cron syntax is used (Minutes Hours DayofMonth Month DayofWeek). If this parameter is empty, periodic training is not performed, which is the default value. In DayofWeek, 0 indicates Sunday.</para>
+            /// <para>The periodic training information in cron syntax (Minutes Hours DayofMonth Month DayofWeek). If this parameter is empty, periodic training is not performed, which is the default value. In DayofWeek, 0 indicates Sunday.</para>
             /// 
             /// <b>Example:</b>
             /// <para>string_value</para>
@@ -468,7 +468,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string Language { get; set; }
 
             /// <summary>
-            /// <para>The list of task push channels. If this parameter is empty or no channel is enabled, no push is performed.</para>
+            /// <para>The list of task push channels. If this parameter is empty or no channel is enabled, no push notification is sent.</para>
             /// </summary>
             [NameInMap("pushConfig")]
             [Validation(Required=false)]
@@ -535,7 +535,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
                 public string FileFormat { get; set; }
 
                 /// <summary>
-                /// <para>The name of the digital employee (the name of the operating object, optional).</para>
+                /// <para>The name of the digital employee, which is the name of the operating object. This parameter is optional.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>string_value</para>
@@ -545,11 +545,11 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
                 public string OperatingObjectName { get; set; }
 
                 /// <summary>
-                /// <para>The type of the file receiver. Valid values:</para>
+                /// <para>The type of the file recipient. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description>0: Private chat.</description></item>
                 /// <item><description>1: Group chat.</description></item>
-                /// <item><description>2: DingTalk Drive.</description></item>
+                /// <item><description>2: DingDrive.</description></item>
                 /// <item><description>3: Document.</description></item>
                 /// </list>
                 /// 
@@ -592,7 +592,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         }
 
         /// <summary>
-        /// <para>The visibility scope of the group task. Valid values: PRIVATE (visible only to the creator and group owner), COLLABORATIVE (visible to specified collaboration members), and PUBLIC (visible to all group members). If this parameter is not passed for a group task, the default value is PRIVATE. This field is ignored for personal tasks.</para>
+        /// <para>The visibility scope of the group task. Valid values: PRIVATE (visible only to the creator and group owner), COLLABORATIVE (visible to specified collaboration members), and PUBLIC (visible to all group members). If this parameter is not passed for a group task, the default value is PRIVATE. This parameter is ignored for personal tasks.</para>
         /// 
         /// <b>Example:</b>
         /// <para>PRIVATE</para>
@@ -602,7 +602,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Visibility { get; set; }
 
         /// <summary>
-        /// <para>The list of user IDs of collaboration members. This parameter takes effect only when visibility is set to COLLABORATIVE and is ignored for other values. A maximum of 1,000 user IDs can be specified. You do not need to pass the IDs of the task creator and group creator because they are covered by the authentication layer. This field is ignored for personal tasks.</para>
+        /// <para>The list of user IDs of collaboration members. This parameter takes effect only when visibility is set to COLLABORATIVE and is ignored for other values. A maximum of 1,000 user IDs can be specified. You do not need to pass the IDs of the task creator and group creator because they are covered by the authentication layer. This parameter is ignored for personal tasks.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[&quot;1002&quot;]</para>

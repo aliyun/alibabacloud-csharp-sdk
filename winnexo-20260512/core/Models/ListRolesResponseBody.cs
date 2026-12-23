@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The list of MCP cards.</para>
+        /// <para>The MCP card list.</para>
         /// </summary>
         [NameInMap("items")]
         [Validation(Required=false)]
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string RoleName { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the enable/disable operation is allowed. Super administrators and application users cannot be toggled.</para>
+            /// <para>Indicates whether the enable or disable operation is allowed. This operation cannot be toggled for super administrators and application users.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -69,7 +69,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         }
 
         /// <summary>
-        /// <para>The prompt message.</para>
+        /// <para>The message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ok</para>
@@ -79,7 +79,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The request trace ID.</para>
+        /// <para>The request tracking ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>019FF406-1B10-0065-A97D-2D1920C2A03D</para>

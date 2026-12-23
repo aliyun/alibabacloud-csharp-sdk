@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The graph name.</para>
+        /// <para>The name of the graph.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string GraphName { get; set; }
 
         /// <summary>
-        /// <para>The status code description.</para>
+        /// <para>The description of the status code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ok</para>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The active QueryAgent registered schema ID corresponding to the graph. The value is null if not yet registered.</para>
+        /// <para>The registered schema ID of the active QueryAgent corresponding to the graph. The value is null if the schema is not registered.</para>
         /// 
         /// <b>Example:</b>
         /// <para>schema_123456</para>
@@ -72,7 +72,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string SchemaVersion { get; set; }
 
         /// <summary>
-        /// <para>The raw YAML text of the Graph Schema trimmed by READ permissions, retaining $ref references within the authorized subgraph.</para>
+        /// <para>The original YAML text of the graph schema trimmed based on READ permissions, which retains $ref within the authorized subgraph.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The completion time (ISO 8601).</para>
+        /// <para>The completion time in ISO8601 format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>string_value</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string CompletedAt { get; set; }
 
         /// <summary>
-        /// <para>The complete execution content.</para>
+        /// <para>The full content of the execution.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Sample content</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Content { get; set; }
 
         /// <summary>
-        /// <para>The ID of the actual session used for this task execution.</para>
+        /// <para>The actual session ID used for this task execution.</para>
         /// 
         /// <b>Example:</b>
         /// <para>exampleConversationId</para>
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             /// <para>The file name.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>SampleName.pdf</para>
+            /// <para>Sample name.pdf</para>
             /// </summary>
             [NameInMap("name")]
             [Validation(Required=false)]
@@ -119,7 +119,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         }
 
         /// <summary>
-        /// <para>The creation time (ISO 8601).</para>
+        /// <para>The creation time in ISO8601 format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>string_value</para>
@@ -198,7 +198,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string PushResult { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>019FF406-1B10-0065-A97D-2D1920C2A03D</para>
@@ -218,7 +218,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public List<string> SkillCodes { get; set; }
 
         /// <summary>
-        /// <para>The start time (ISO 8601).</para>
+        /// <para>The start time in ISO8601 format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>string_value</para>

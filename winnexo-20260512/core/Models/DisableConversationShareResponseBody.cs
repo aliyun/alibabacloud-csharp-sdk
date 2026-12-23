@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
 {
     public class DisableConversationShareResponseBody : TeaModel {
         /// <summary>
-        /// <para>The result code. A value of SUCCESS indicates success. For failures, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.</para>
+        /// <para>SUCCESS indicates success. For failures, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The description of the status code.</para>
+        /// <para>The status code description.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Invalid request parameters</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the source one-on-one session.</para>
+        /// <para>The source one-on-one session ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>exampleSessionId</para>
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string SharePath { get; set; }
 
         /// <summary>
-        /// <para>The share token. This token is present when sharing is enabled and can be used to access the public share preview API operation.</para>
+        /// <para>The share token, which is present when sharing is enabled. This token can be used to access the public sharing preview API operation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>null</para>
@@ -110,7 +110,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string ShareUrl { get; set; }
 
         /// <summary>
-        /// <para>The currently specified user group IDs.</para>
+        /// <para>The currently specified user group ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[]</para>
@@ -120,7 +120,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public List<string> ShareUserGroupIds { get; set; }
 
         /// <summary>
-        /// <para>The list of most recently specified user IDs.</para>
+        /// <para>The list of recently specified user IDs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[]</para>

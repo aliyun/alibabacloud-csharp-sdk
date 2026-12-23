@@ -10,21 +10,21 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
 {
     public class GetKnowledgeBaseSmartIndexConfigurationResponseBody : TeaModel {
         /// <summary>
-        /// <para>已发布产物引用</para>
+        /// <para>The references to published smart index artifacts. This value is empty if no artifacts are available or if the configuration is disabled. Internal storage credentials are not included.</para>
         /// </summary>
         [NameInMap("artifacts")]
         [Validation(Required=false)]
         public GetKnowledgeBaseSmartIndexConfigurationResponseBodyArtifacts Artifacts { get; set; }
         public class GetKnowledgeBaseSmartIndexConfigurationResponseBodyArtifacts : TeaModel {
             /// <summary>
-            /// <para>知识洞察</para>
+            /// <para>The resource reference for knowledge insights. This value is empty if the artifact is not yet available.</para>
             /// </summary>
             [NameInMap("knowledgeInsights")]
             [Validation(Required=false)]
             public GetKnowledgeBaseSmartIndexConfigurationResponseBodyArtifactsKnowledgeInsights KnowledgeInsights { get; set; }
             public class GetKnowledgeBaseSmartIndexConfigurationResponseBodyArtifactsKnowledgeInsights : TeaModel {
                 /// <summary>
-                /// <para>产物资源业务 ID</para>
+                /// <para>The business ID of the knowledge insights resource.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2001187</para>
@@ -36,14 +36,14 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             }
 
             /// <summary>
-            /// <para>主题卡片目录</para>
+            /// <para>The reference to the directory where topic cards are located. This value is empty if the artifact is not yet available.</para>
             /// </summary>
             [NameInMap("topicCards")]
             [Validation(Required=false)]
             public GetKnowledgeBaseSmartIndexConfigurationResponseBodyArtifactsTopicCards TopicCards { get; set; }
             public class GetKnowledgeBaseSmartIndexConfigurationResponseBodyArtifactsTopicCards : TeaModel {
                 /// <summary>
-                /// <para>产物目录业务 ID</para>
+                /// <para>The business ID of the topic cards artifact directory.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>kb-topic-cards-example</para>
@@ -55,14 +55,14 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             }
 
             /// <summary>
-            /// <para>主题关系图</para>
+            /// <para>The resource reference for the topic graph. This value is empty if the artifact is not yet available.</para>
             /// </summary>
             [NameInMap("topicGraph")]
             [Validation(Required=false)]
             public GetKnowledgeBaseSmartIndexConfigurationResponseBodyArtifactsTopicGraph TopicGraph { get; set; }
             public class GetKnowledgeBaseSmartIndexConfigurationResponseBodyArtifactsTopicGraph : TeaModel {
                 /// <summary>
-                /// <para>产物资源业务 ID</para>
+                /// <para>The business ID of the topic graph resource.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2001085</para>
@@ -74,14 +74,14 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             }
 
             /// <summary>
-            /// <para>主题概览</para>
+            /// <para>The resource reference for the topic overview. This value is empty if the artifact is not yet available.</para>
             /// </summary>
             [NameInMap("topicOverview")]
             [Validation(Required=false)]
             public GetKnowledgeBaseSmartIndexConfigurationResponseBodyArtifactsTopicOverview TopicOverview { get; set; }
             public class GetKnowledgeBaseSmartIndexConfigurationResponseBodyArtifactsTopicOverview : TeaModel {
                 /// <summary>
-                /// <para>产物资源业务 ID</para>
+                /// <para>The business ID of the topic overview resource.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2001186</para>
@@ -95,7 +95,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         }
 
         /// <summary>
-        /// <para>当前或最近任务账单标识</para>
+        /// <para>The bill ID of the current or most recent task. This value is empty if no corresponding task exists. The presence of a bill ID does not indicate that the deduction is complete.</para>
         /// 
         /// <b>Example:</b>
         /// <para>billing-example</para>
@@ -105,7 +105,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string BillingId { get; set; }
 
         /// <summary>
-        /// <para>业务状态码：成功为 200，失败为后端错误码（ERR.* / InvalidParameter.*）</para>
+        /// <para>The business status code. A value of 200 indicates success. If the request fails, a specific business error code is returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -115,7 +115,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>企业知识库根目录业务 ID</para>
+        /// <para>The business ID of the root directory of the enterprise knowledge base. Subsequent configuration operations use this ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>kb-example</para>
@@ -125,7 +125,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string DirectoryId { get; set; }
 
         /// <summary>
-        /// <para>是否开启 LLM Wiki 智能索引</para>
+        /// <para>Specifies whether the LLM Wiki smart index is enabled. This parameter indicates the configuration toggle and does not indicate that the build task is complete.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -135,17 +135,17 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public bool? Enabled { get; set; }
 
         /// <summary>
-        /// <para>最近一次配置或扫描错误</para>
+        /// <para>The description of the most recent configuration or scan error. This value is empty if no errors occurred.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>自动扫描失败</para>
+        /// <para>Automatic scan failed</para>
         /// </summary>
         [NameInMap("lastError")]
         [Validation(Required=false)]
         public string LastError { get; set; }
 
         /// <summary>
-        /// <para>最近成功任务标识</para>
+        /// <para>The business ID of the most recent successful build task. This value is empty if no successful task exists.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0123456789abcdef0123456789abcdef</para>
@@ -155,7 +155,12 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string LastSuccessTaskId { get; set; }
 
         /// <summary>
-        /// <para>配置生命周期：DISABLED、ENABLED 或 DISABLING</para>
+        /// <para>The configuration lifecycle. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>DISABLED: The configuration is disabled.</description></item>
+        /// <item><description>ENABLED: The configuration is enabled.</description></item>
+        /// <item><description>DISABLING: Artifacts are being cleaned up after the configuration is disabled.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>ENABLED</para>
@@ -165,7 +170,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Lifecycle { get; set; }
 
         /// <summary>
-        /// <para>错误描述，成功时为 success</para>
+        /// <para>The response message. The value is success if the request is successful. If the request fails, this parameter describes the cause of the error.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>
@@ -175,7 +180,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>请求追踪 ID</para>
+        /// <para>The request tracking ID. You can use this ID to troubleshoot issues with the current call.</para>
         /// 
         /// <b>Example:</b>
         /// <para>019FF406-1B10-0065-A97D-2D1920C2A03D</para>
@@ -185,7 +190,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>配置版本；更新时作为 expectedRevision 提交</para>
+        /// <para>The current configuration version. Submit this value as expectedRevision during the next update. The value is 0 if not configured, and increments by 1 after each successful save.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -195,14 +200,14 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public long? Revision { get; set; }
 
         /// <summary>
-        /// <para>自动执行计划</para>
+        /// <para>The automatic execution plan. If cronExpression is empty, manual execution is used.</para>
         /// </summary>
         [NameInMap("schedule")]
         [Validation(Required=false)]
         public GetKnowledgeBaseSmartIndexConfigurationResponseBodySchedule Schedule { get; set; }
         public class GetKnowledgeBaseSmartIndexConfigurationResponseBodySchedule : TeaModel {
             /// <summary>
-            /// <para>Cron 表达式；空表示手动执行</para>
+            /// <para>The current five-part cron expression for the automatic execution plan. An empty value indicates manual execution.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0 2 * * *</para>
@@ -212,7 +217,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string CronExpression { get; set; }
 
             /// <summary>
-            /// <para>下次计划执行时间，ISO 8601 格式</para>
+            /// <para>The next scheduled execution time in ISO 8601 format. This value is empty if no automatic plan is configured.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-11-19T02:00:00+08:00</para>
@@ -222,7 +227,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string NextRunAt { get; set; }
 
             /// <summary>
-            /// <para>计划使用的 IANA 时区</para>
+            /// <para>The IANA time zone name for the execution plan. The default value is Asia/Shanghai if not configured.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Asia/Shanghai</para>
@@ -234,7 +239,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         }
 
         /// <summary>
-        /// <para>智能索引产物目录业务 ID</para>
+        /// <para>The business ID of the smart index artifact directory. This value is empty if no artifact directory exists or if the configuration is disabled.</para>
         /// 
         /// <b>Example:</b>
         /// <para>kb-artifacts-example</para>
@@ -244,14 +249,14 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string TargetDirId { get; set; }
 
         /// <summary>
-        /// <para>当前或最近任务状态</para>
+        /// <para>The task status generated by the current save operation, or the current or most recent task status returned by the read operation. This value is empty if no corresponding task exists.</para>
         /// </summary>
         [NameInMap("task")]
         [Validation(Required=false)]
         public GetKnowledgeBaseSmartIndexConfigurationResponseBodyTask Task { get; set; }
         public class GetKnowledgeBaseSmartIndexConfigurationResponseBodyTask : TeaModel {
             /// <summary>
-            /// <para>任务账单标识</para>
+            /// <para>The bill ID corresponding to the task. The presence of a bill ID does not indicate that the deduction is complete.</para>
             /// 
             /// <b>Example:</b>
             /// <para>billing-example</para>
@@ -261,7 +266,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string BillingId { get; set; }
 
             /// <summary>
-            /// <para>任务计费状态</para>
+            /// <para>The billing status of the task, such as PENDING (settlement is not complete) and ENDED (the billing process has ended). This status is returned separately from the task execution status.</para>
             /// 
             /// <b>Example:</b>
             /// <para>PENDING</para>
@@ -271,7 +276,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string BillingStatus { get; set; }
 
             /// <summary>
-            /// <para>任务执行状态</para>
+            /// <para>The execution status of the task, such as QUEUED (queued), RUNNING (running), SUCCEEDED (succeeded), and FAILED (failed). Evaluate the build result based on the task status. A successful configuration save does not indicate a successful task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>QUEUED</para>
@@ -281,7 +286,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string ExecutionStatus { get; set; }
 
             /// <summary>
-            /// <para>任务创建时间，ISO 8601 格式</para>
+            /// <para>The creation time of the task in ISO 8601 format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-11-18T09:00:00+00:00</para>
@@ -291,7 +296,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string GmtCreate { get; set; }
 
             /// <summary>
-            /// <para>任务更新时间，ISO 8601 格式</para>
+            /// <para>The update time of the task in ISO 8601 format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-11-18T09:01:00+00:00</para>
@@ -301,17 +306,17 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string GmtModified { get; set; }
 
             /// <summary>
-            /// <para>最近一次任务错误</para>
+            /// <para>The description of the most recent task error. This value is empty if no errors occurred.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>任务执行失败</para>
+            /// <para>Task execution failed</para>
             /// </summary>
             [NameInMap("lastError")]
             [Validation(Required=false)]
             public string LastError { get; set; }
 
             /// <summary>
-            /// <para>任务操作类型</para>
+            /// <para>The operation type of the smart index task. Valid values: full (full build) and incremental (incremental update).</para>
             /// 
             /// <b>Example:</b>
             /// <para>full</para>
@@ -321,7 +326,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string Operation { get; set; }
 
             /// <summary>
-            /// <para>任务执行进度</para>
+            /// <para>The execution progress reported by the task. This value is empty if the task has not yet provided progress.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -331,7 +336,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public long? Progress { get; set; }
 
             /// <summary>
-            /// <para>任务结果上报状态</para>
+            /// <para>The reporting status of the task result, such as pending (waiting to be reported) and not_required (no reporting required).</para>
             /// 
             /// <b>Example:</b>
             /// <para>pending</para>
@@ -341,14 +346,14 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string ReportStatus { get; set; }
 
             /// <summary>
-            /// <para>是否复用已有任务</para>
+            /// <para>Specifies whether an existing task is reused. The value is false if no task is reused.</para>
             /// </summary>
             [NameInMap("reused")]
             [Validation(Required=false)]
             public bool? Reused { get; set; }
 
             /// <summary>
-            /// <para>任务业务标识</para>
+            /// <para>The business ID of the smart index task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0123456789abcdef0123456789abcdef</para>
@@ -358,7 +363,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string TaskKey { get; set; }
 
             /// <summary>
-            /// <para>任务触发类型</para>
+            /// <para>The trigger type of the task. Valid values: manual (manually triggered) and scheduled (triggered by an automatic plan). The build task generated upon initial enabling uses manual.</para>
             /// 
             /// <b>Example:</b>
             /// <para>manual</para>
@@ -368,7 +373,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string TriggerType { get; set; }
 
             /// <summary>
-            /// <para>用量统计是否完成</para>
+            /// <para>Specifies whether the task usage statistics are complete. This is independent of the task execution status and billing status.</para>
             /// </summary>
             [NameInMap("usageComplete")]
             [Validation(Required=false)]

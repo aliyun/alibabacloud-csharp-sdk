@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
 {
     public class CreatePersonalTextResponseBody : TeaModel {
         /// <summary>
-        /// <para>SUCCESS indicates success. In case of failure, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.</para>
+        /// <para>The response code. A value of SUCCESS indicates success. For failures, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string DirectoryId { get; set; }
 
         /// <summary>
-        /// <para>The creation time in ISO 8601 format.</para>
+        /// <para>The creation time in ISO8601 format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2026-05-22 18:18:56</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The travel scale of the partner.</para>
+        /// <para>The business travel scale of the partner.</para>
         /// 
         /// <b>Example:</b>
         /// <para>read:user,read:repo,write:repo,read:org,read:group</para>
@@ -90,16 +90,12 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string SourceId { get; set; }
 
         /// <summary>
-        /// <para>The filter status.</para>
+        /// <para>The filter status. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>0: All.</para>
-        /// </description></item>
-        /// <item><description><para>1: Unconfirmed.</para>
-        /// </description></item>
-        /// <item><description><para>3: Ignored.</para>
-        /// </description></item>
-        /// <item><description><para>4: Rejected.</para>
-        /// </description></item>
+        /// <item><description>0: All.</description></item>
+        /// <item><description>1: Unconfirmed.</description></item>
+        /// <item><description>3: Ignored.</description></item>
+        /// <item><description>4: Rejected.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

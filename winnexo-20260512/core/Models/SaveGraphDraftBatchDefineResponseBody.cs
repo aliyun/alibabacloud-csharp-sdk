@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public List<SaveGraphDraftBatchDefineResponseBodyItems> Items { get; set; }
         public class SaveGraphDraftBatchDefineResponseBodyItems : TeaModel {
             /// <summary>
-            /// <para>The hash of the draft content itself, a 64-character SHA-256 hexadecimal string.</para>
+            /// <para>The hash of the draft content itself. The value is a 64-character SHA-256 hexadecimal string.</para>
             /// 
             /// <b>Example:</b>
             /// <para>a591a6d40bf420404a011733cfb7b190d62c65bf0bcda32b57b277d9ad9f146e</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string BaseContentHash { get; set; }
 
             /// <summary>
-            /// <para>The active schema version number on which the draft is based.</para>
+            /// <para>The version number of the active schema on which the draft is based.</para>
             /// 
             /// <b>Example:</b>
             /// <para>v1.0.3</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string BaseSchemaVersion { get; set; }
 
             /// <summary>
-            /// <para>The unique draft change ID, referenced when revoking drafts or publishing.</para>
+            /// <para>The unique ID of the draft change, which is referenced when revoking or publishing the draft.</para>
             /// 
             /// <b>Example:</b>
             /// <para>401001</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public long? DraftChangeId { get; set; }
 
             /// <summary>
-            /// <para>The online content hash on which the draft save is based (draft starting point), a 64-character SHA-256 hexadecimal string.</para>
+            /// <para>The hash of the online content on which the draft is based when saved, which serves as the draft starting point. The value is a 64-character SHA-256 hexadecimal string.</para>
             /// 
             /// <b>Example:</b>
             /// <para>e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string DraftContentHash { get; set; }
 
             /// <summary>
-            /// <para>The element type. Currently, only text is supported.</para>
+            /// <para>The element type. Only text is supported.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -108,7 +108,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string OperationType { get; set; }
 
             /// <summary>
-            /// <para>The resource name of the agent runtime.</para>
+            /// <para>The resource name in the agent runtime.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -152,7 +152,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The request trace ID.</para>
+        /// <para>The request tracking ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>019FF406-1B10-0065-A97D-2D1920C2A03D</para>

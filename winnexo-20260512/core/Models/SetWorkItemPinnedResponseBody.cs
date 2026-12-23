@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string ContentType { get; set; }
 
             /// <summary>
-            /// <para>The access URL of the attachment (OpenAPI 302 redirect).</para>
+            /// <para>The access URL of the attachment (prefixed with an OpenAPI 302 redirect).</para>
             /// 
             /// <b>Example:</b>
             /// <para>example</para>
@@ -172,7 +172,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The ID of the collaboration workspace.</para>
+        /// <para>The ID of the collaboration space.</para>
         /// 
         /// <b>Example:</b>
         /// <para>example</para>
@@ -322,7 +322,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string LastProcessingAt { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the topic is a free exploration topic during the compatibility period.</para>
+        /// <para>Indicates whether the topic is a legacy free exploration topic during the compatibility period.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -492,7 +492,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string TriggerTimezone { get; set; }
 
         /// <summary>
-        /// <para>The time when the task was triggered, in ISO 8601 format.</para>
+        /// <para>The trigger time of the task, in ISO 8601 format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>example</para>
@@ -542,7 +542,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string WorkItemId { get; set; }
 
         /// <summary>
-        /// <para>The workflow status projection (four states).</para>
+        /// <para>The four-state workflow projection.</para>
         /// 
         /// <b>Example:</b>
         /// <para>example</para>

@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The reason for stopping.</para>
+        /// <para>The termination reason.</para>
         /// 
         /// <b>Example:</b>
         /// <para>string_value</para>

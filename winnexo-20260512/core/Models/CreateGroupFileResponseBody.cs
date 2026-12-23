@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The folder ID.</para>
+        /// <para>The directory ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>dir_example</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string GmtCreate { get; set; }
 
         /// <summary>
-        /// <para>The project group ID.</para>
+        /// <para>The group ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>group_example</para>
@@ -63,7 +63,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         /// <para>The image name.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Project Files</para>
+        /// <para>Project Materials</para>
         /// </summary>
         [NameInMap("name")]
         [Validation(Required=false)]
@@ -100,11 +100,11 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string SourceId { get; set; }
 
         /// <summary>
-        /// <para>The signing status. Valid values:</para>
+        /// <para>The signing status.</para>
         /// <list type="bullet">
         /// <item><description>CREATED: Created but not signed.</description></item>
-        /// <item><description>SUCCESS: Signed successfully.</description></item>
-        /// <item><description>STOP: Terminated.</description></item>
+        /// <item><description>SUCCESS: Signing succeeded.</description></item>
+        /// <item><description>STOP: Unsigned (terminated).</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

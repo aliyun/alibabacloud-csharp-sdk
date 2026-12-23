@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
 {
     public class ListActiveAnnouncementsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The business status code. A value of 200 indicates success. A failure returns a backend error code (ERR.* / InvalidParameter.*).</para>
+        /// <para>The business status code. A value of 200 indicates success. A value of a backend error code (ERR.* or InvalidParameter.*) indicates failure.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             /// <para>The returned content.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>The system will undergo maintenance tonight</para>
+            /// <para>The system will be maintained tonight</para>
             /// </summary>
             [NameInMap("content")]
             [Validation(Required=false)]
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string EffectiveEnd { get; set; }
 
             /// <summary>
-            /// <para>The effective start time in ISO 8601 format with time zone. If this parameter is not specified, the announcement takes effect immediately.</para>
+            /// <para>The effective start time in ISO 8601 format with a time zone. If this parameter is not specified, the announcement takes effect immediately.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-08-20T14:00:00+08:00</para>
@@ -97,9 +97,9 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string EffectiveStart { get; set; }
 
             /// <summary>
-            /// <para>The task priority.</para>
+            /// <para>The priority of the free task.</para>
             /// <list type="bullet">
-            /// <item><description><para>Use the default priority of the project, as shown in the following figure. The default priority values are as follows:</para>
+            /// <item><description><para>Use the default priority of the project, as shown in the following figure. The default priorities are as follows:</para>
             /// <list type="bullet">
             /// <item><description><para><b>-10</b>: Low. This is the default value.</para>
             /// </description></item>
@@ -114,9 +114,9 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             /// </list>
             /// <para><img src="https://img.alicdn.com/imgextra/i1/O1CN01hNuSPz25juCzgxhmW_!!6000000007563-2-tps-2682-1304.png" alt=""></para>
             /// <list type="bullet">
-            /// <item><description>Custom priority, as shown in the following figure, with an additional &quot;Generally urgent&quot; level.</description></item>
+            /// <item><description>User-defined priorities, as shown in the following figure, where Generally urgent is added.</description></item>
             /// </list>
-            /// <para>The actual value of this parameter is subject to the API response. A higher priority corresponds to a larger value.</para>
+            /// <para>The actual value of this parameter is subject to the API call result. A larger value indicates a higher priority.</para>
             /// <para><img src="https://img.alicdn.com/imgextra/i1/O1CN01V67b3i1mkNvJiW8D1_!!6000000004992-2-tps-2128-1126.png" alt=""></para>
             /// 
             /// <b>Example:</b>
@@ -137,7 +137,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string PublishedAt { get; set; }
 
             /// <summary>
-            /// <para>The task status. Running is returned upon submission.</para>
+            /// <para>The task status. A value of Running is returned immediately after submission.</para>
             /// 
             /// <b>Example:</b>
             /// <para>PUBLISHED</para>
@@ -147,7 +147,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The meeting title.</para>
+            /// <para>The title of the scheduled meeting.</para>
             /// 
             /// <b>Example:</b>
             /// <para>System maintenance notice</para>

@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The ID of the enterprise knowledge base folder. Failed resources in subfolders are recursively included.</para>
+        /// <para>The enterprise knowledge base directory ID. Failed resources in subdirectories are recursively included.</para>
         /// 
         /// <b>Example:</b>
         /// <para>exampleDirectoryId</para>
@@ -43,14 +43,14 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         /// <para>The list of source IDs that have been re-enqueued.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>string_value</para>
+        /// <para>[&quot;ID&quot;]</para>
         /// </summary>
         [NameInMap("enqueuedIds")]
         [Validation(Required=false)]
         public List<string> EnqueuedIds { get; set; }
 
         /// <summary>
-        /// <para>The total number of failed resources in the folder.</para>
+        /// <para>The total number of failed resources in the directory.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public long? FailedCount { get; set; }
 
         /// <summary>
-        /// <para>The list of failed data source IDs.</para>
+        /// <para>The list of failed data sources.</para>
         /// </summary>
         [NameInMap("failedSources")]
         [Validation(Required=false)]
@@ -99,7 +99,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         }
 
         /// <summary>
-        /// <para>The description of the status code.</para>
+        /// <para>The status code description.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ok</para>
@@ -109,7 +109,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The request trace ID.</para>
+        /// <para>The request tracking ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>019FF406-1B10-0065-A97D-2D1920C2A03D</para>
@@ -119,7 +119,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The number of resources skipped because they are not in FAILED status.</para>
+        /// <para>The number of skipped resources that are not in the FAILED state.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

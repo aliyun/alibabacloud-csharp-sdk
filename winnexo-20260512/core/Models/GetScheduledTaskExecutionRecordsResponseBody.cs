@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public bool? HasMore { get; set; }
 
         /// <summary>
-        /// <para>The description of the status code.</para>
+        /// <para>The status code description.</para>
         /// 
         /// <b>Example:</b>
         /// <para>The current zone list is illegal.</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public int? Page { get; set; }
 
         /// <summary>
-        /// <para>The ID of the collaboration group, such as cg_101. If this parameter is passed, the results are returned by group dimension, and the caller must be a valid group member. If this parameter is not passed, the results are returned by personal dimension, excluding group tasks.</para>
+        /// <para>The collaboration group ID, such as cg_101. If you pass this parameter, the results are returned by group dimension, and the caller must be a valid group member. If you do not pass this parameter, the results are returned by personal dimension, excluding group tasks.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public List<GetScheduledTaskExecutionRecordsResponseBodyTasks> Tasks { get; set; }
         public class GetScheduledTaskExecutionRecordsResponseBodyTasks : TeaModel {
             /// <summary>
-            /// <para>Pre-filters by a single task. If this parameter is not passed, the execution records of all visible tasks are returned.</para>
+            /// <para>The pre-filter for a single task. If you do not pass this parameter, the execution records of all visible tasks are returned.</para>
             /// 
             /// <b>Example:</b>
             /// <para>exampleCollaborationGroupId</para>
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string CronExpression { get; set; }
 
             /// <summary>
-            /// <para>The description of the to-do card type.</para>
+            /// <para>The to-do card type description.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Sample description</para>
@@ -244,7 +244,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
                 public string MessageId { get; set; }
 
                 /// <summary>
-                /// <para>The execution output content, which is available only for history records.</para>
+                /// <para>The execution output content (historical records only).</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>string_value</para>
@@ -291,8 +291,8 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             /// <summary>
             /// <para>The trigger type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>Manual: Manual execution.</description></item>
-            /// <item><description>Cron: Scheduled trigger.</description></item>
+            /// <item><description>Manual: manual execution.</description></item>
+            /// <item><description>Cron: scheduled trigger.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

@@ -23,7 +23,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         /// <para>The list of historical artifacts.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>example</para>
+        /// <para>[{&quot;artifactId&quot;:&quot;example&quot;,&quot;artifactKey&quot;:&quot;example&quot;,&quot;attemptSeq&quot;:1,&quot;contentType&quot;:&quot;example&quot;,&quot;createdAt&quot;:&quot;example&quot;,&quot;nodeKey&quot;:&quot;example&quot;,&quot;planId&quot;:&quot;example&quot;,&quot;ref&quot;:{&quot;id&quot;:&quot;example&quot;,&quot;kind&quot;:&quot;WORK_ITEM_ARTIFACT&quot;,&quot;url&quot;:&quot;example&quot;},&quot;runId&quot;:&quot;example&quot;,&quot;sha256&quot;:&quot;example&quot;,&quot;sizeBytes&quot;:1,&quot;summary&quot;:&quot;example&quot;,&quot;title&quot;:&quot;example&quot;,&quot;turnSeq&quot;:1,&quot;type&quot;:&quot;example&quot;,&quot;workItemId&quot;:&quot;example&quot;}]</para>
         /// </summary>
         [NameInMap("items")]
         [Validation(Required=false)]
@@ -103,7 +103,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             /// <para>The reference information.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>example</para>
+            /// <para>{&quot;id&quot;:&quot;example&quot;,&quot;kind&quot;:&quot;WORK_ITEM_ARTIFACT&quot;,&quot;url&quot;:&quot;example&quot;}</para>
             /// </summary>
             [NameInMap("ref")]
             [Validation(Required=false)]
@@ -130,7 +130,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
                 public string Kind { get; set; }
 
                 /// <summary>
-                /// <para>The OpenAPI artifact access endpoint.</para>
+                /// <para>The OpenAPI artifact access URL.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>example</para>
@@ -192,7 +192,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string Title { get; set; }
 
             /// <summary>
-            /// <para>The session turn sequence number.</para>
+            /// <para>The conversation turn sequence number.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -224,7 +224,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         }
 
         /// <summary>
-        /// <para>The error message.</para>
+        /// <para>The error description.</para>
         /// 
         /// <b>Example:</b>
         /// <para>The requested resource does not exist</para>
@@ -234,7 +234,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The request trace ID.</para>
+        /// <para>The request tracking ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>019FF406-1B10-0065-A97D-2D1920C2A03D</para>

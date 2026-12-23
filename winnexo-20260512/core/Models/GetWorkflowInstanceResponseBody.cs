@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string CreatedAt { get; set; }
 
         /// <summary>
-        /// <para>The first active node. This value is null when the instance reaches a terminal state.</para>
+        /// <para>The first active node. This value is null in the terminal state.</para>
         /// </summary>
         [NameInMap("currentNode")]
         [Validation(Required=false)]
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string Handler { get; set; }
 
             /// <summary>
-            /// <para>The identifier of the handler or digital worker.</para>
+            /// <para>The identifier of the handler or digital employee.</para>
             /// 
             /// <b>Example:</b>
             /// <para>user_10086</para>
@@ -119,7 +119,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         }
 
         /// <summary>
-        /// <para>All active nodes. Parallel DAGs are supported.</para>
+        /// <para>All active nodes, which support parallel DAGs.</para>
         /// </summary>
         [NameInMap("currentNodes")]
         [Validation(Required=false)]
@@ -136,7 +136,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string Handler { get; set; }
 
             /// <summary>
-            /// <para>The identifier of the handler or digital worker.</para>
+            /// <para>The identifier of the handler or digital employee.</para>
             /// 
             /// <b>Example:</b>
             /// <para>user_10086</para>
@@ -188,7 +188,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         }
 
         /// <summary>
-        /// <para>The time when the current plan reached a terminal state. This value is null if the plan has not ended.</para>
+        /// <para>The time when the current plan reached the terminal state. This value is null if the plan has not ended.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2026-10-16T10:30:00+08:00</para>
@@ -198,17 +198,17 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string EndedAt { get; set; }
 
         /// <summary>
-        /// <para>The external initiator label. This label is not used for authentication.</para>
+        /// <para>The external initiator label, which is not used for authentication.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>External Initiator Zhang San</para>
+        /// <para>External initiator Zhang San</para>
         /// </summary>
         [NameInMap("initiator")]
         [Validation(Required=false)]
         public string Initiator { get; set; }
 
         /// <summary>
-        /// <para>The stable logical instance ID. This ID does not change when the work item is restarted.</para>
+        /// <para>The stable logical instance ID, which remains unchanged when the work item is restarted.</para>
         /// 
         /// <b>Example:</b>
         /// <para>wfi_20261016_abc123</para>
@@ -265,7 +265,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public long? CompletedCount { get; set; }
 
             /// <summary>
-            /// <para>The total number of visible nodes in the current graph. This number is not fixed to six.</para>
+            /// <para>The total number of visible nodes in the current graph, which is not fixed at six.</para>
             /// 
             /// <b>Example:</b>
             /// <para>5</para>
@@ -307,7 +307,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public long? Revision { get; set; }
 
         /// <summary>
-        /// <para>The current run ID. This ID changes after a restart.</para>
+        /// <para>The current run ID, which changes after a restart.</para>
         /// 
         /// <b>Example:</b>
         /// <para>run_20261016_abc123</para>
@@ -317,7 +317,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string RunId { get; set; }
 
         /// <summary>
-        /// <para>The raw runtime status. Valid values: BUILDING, RUNNING, SUCCEEDED, FAILED, and CANCELLED.</para>
+        /// <para>The raw runtime status, such as BUILDING, RUNNING, SUCCEEDED, FAILED, or CANCELLED.</para>
         /// 
         /// <b>Example:</b>
         /// <para>RUNNING</para>
@@ -327,7 +327,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string RuntimeStatus { get; set; }
 
         /// <summary>
-        /// <para>The time when the current plan node started for the first time. This value is null if the node has not been executed.</para>
+        /// <para>The time when the current plan node was first started. This value is null if the node has not been executed.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2026-10-16T10:30:00+08:00</para>

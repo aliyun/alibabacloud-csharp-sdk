@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The task creation time in ISO 8601 UTC format.</para>
+        /// <para>The time when the task was created, in ISO 8601 UTC format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>string_value</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The asynchronous task ID, used for querying with getSkillRun.</para>
+        /// <para>The asynchronous task ID, which is used to query the task by calling getSkillRun.</para>
         /// 
         /// <b>Example:</b>
         /// <para>exampleRunId</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string RunId { get; set; }
 
         /// <summary>
-        /// <para>The skill code that was actually executed.</para>
+        /// <para>The code of the executed skill.</para>
         /// 
         /// <b>Example:</b>
         /// <para>string_value</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string SkillName { get; set; }
 
         /// <summary>
-        /// <para>The task status. Returns Running immediately upon submission.</para>
+        /// <para>The task status. The value Running is returned immediately upon submission.</para>
         /// 
         /// <b>Example:</b>
         /// <para>READY</para>

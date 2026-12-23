@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The description of the status code.</para>
+        /// <para>The status code description.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ok</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The related objects.</para>
+        /// <para>The associated objects.</para>
         /// </summary>
         [NameInMap("relatedObjects")]
         [Validation(Required=false)]
@@ -50,18 +50,18 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             /// <para>The name.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>SampleName.pdf</para>
+            /// <para>Sample name.pdf</para>
             /// </summary>
             [NameInMap("name")]
             [Validation(Required=false)]
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The object ID. Set this parameter to the project task ID.</para>
+            /// <para>The object ID. Pass the project task ID.</para>
             /// <list type="bullet">
-            /// <item><description><para>For internal enterprise applications, this is the taskId obtained by calling the <a href="https://open.dingtalk.com/document/orgapp-server/create-a-project-task">Create a project task</a> operation.</para>
+            /// <item><description><para>For internal enterprise applications, call the <a href="https://open.dingtalk.com/document/orgapp-server/create-a-project-task">Create a project task</a> operation to obtain the taskId.</para>
             /// </description></item>
-            /// <item><description><para>For third-party enterprise applications, this is the taskId obtained by calling the <a href="https://open.dingtalk.com/document/isvapp-server/create-a-project-task">Create a project task</a> operation.</para>
+            /// <item><description><para>For third-party enterprise applications, call the <a href="https://open.dingtalk.com/document/isvapp-server/create-a-project-task">Create a project task</a> operation to obtain the taskId.</para>
             /// </description></item>
             /// </list>
             /// 
@@ -85,7 +85,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         }
 
         /// <summary>
-        /// <para>The related semantics.</para>
+        /// <para>The associated semantics.</para>
         /// </summary>
         [NameInMap("relatedSemantics")]
         [Validation(Required=false)]
@@ -114,7 +114,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         }
 
         /// <summary>
-        /// <para>The related skills.</para>
+        /// <para>The associated skills.</para>
         /// </summary>
         [NameInMap("relatedSkills")]
         [Validation(Required=false)]
@@ -134,7 +134,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             /// <para>The name.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>SampleName.pdf</para>
+            /// <para>Sample name.pdf</para>
             /// </summary>
             [NameInMap("name")]
             [Validation(Required=false)]
@@ -151,10 +151,10 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string SkillCode { get; set; }
 
             /// <summary>
-            /// <para>The list of related skill source IDs.</para>
+            /// <para>The list of associated skill source IDs.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>string_value</para>
+            /// <para>[&quot;10013,10024&quot;]</para>
             /// </summary>
             [NameInMap("sourceIds")]
             [Validation(Required=false)]

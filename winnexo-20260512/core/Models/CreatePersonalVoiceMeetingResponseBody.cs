@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The bound directory ID. If this parameter is passed in the request body, the value is echoed back. If the default root directory is used, the value is null.</para>
+        /// <para>The ID of the bound directory. If this parameter is passed in the request body, it is echoed back. If the default root directory is used, the value is null.</para>
         /// 
         /// <b>Example:</b>
         /// <para>exampleDirectoryId</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string DirectoryId { get; set; }
 
         /// <summary>
-        /// <para>The creation time in ISO 8601 format.</para>
+        /// <para>The creation time in ISO8601 format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2026-04-22T08:15:28.000+00:00</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The resource scope. This value is fixed to PERSONAL.</para>
+        /// <para>The resource scope, which is fixed to PERSONAL.</para>
         /// 
         /// <b>Example:</b>
         /// <para>user_info projects pull_requests hook gists emails</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Scope { get; set; }
 
         /// <summary>
-        /// <para>The unique identifier on the business system side, which is the business ID.</para>
+        /// <para>The unique identifier in the business system, which is the business ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>8</para>

@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
 {
     public class GetKnowledgeBaseConfigurationResponseBody : TeaModel {
         /// <summary>
-        /// <para>是否开启后续内容更新的 AI 版本摘要</para>
+        /// <para>Specifies whether to enable the AI version summary for subsequent content updates. If this parameter was not configured historically, false is returned.</para>
         /// </summary>
         [NameInMap("changeRecordEnabled")]
         [Validation(Required=false)]
         public bool? ChangeRecordEnabled { get; set; }
 
         /// <summary>
-        /// <para>业务状态码：成功为 200，失败为后端错误码（ERR.* / InvalidParameter.*）</para>
+        /// <para>The business status code. A value of 200 indicates success. If the call fails, a specific business error code is returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>企业知识库根目录 ID</para>
+        /// <para>The business ID of the root directory for the enterprise knowledge base. Subsequent configuration operations use this ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>kb-example</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string DirectoryId { get; set; }
 
         /// <summary>
-        /// <para>错误描述，成功时为 success</para>
+        /// <para>The response message. The value is success if the call is successful. If the call fails, this parameter describes the cause of the error.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>数字员工可见模式；历史未显式设置 ALL 的配置按 SPECIFIED 返回</para>
+        /// <para>The digital employee association mode. A value of ALL indicates that the knowledge base is visible to all digital employees. A value of SPECIFIED indicates that the knowledge base is associated based on an explicit list. If ALL was not explicitly configured historically, SPECIFIED is returned. You cannot infer the mode solely based on whether the list is empty.</para>
         /// 
         /// <b>Example:</b>
         /// <para>SPECIFIED</para>
@@ -57,14 +57,14 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string OoVisibilityMode { get; set; }
 
         /// <summary>
-        /// <para>显式关联的数字员工名称；ALL 返回空数组，SPECIFIED 空数组表示没有关联员工</para>
+        /// <para>The internal names of the explicitly associated digital employees. The names are deduplicated and sorted. If the mode is ALL, an empty array is returned. If the mode is SPECIFIED, an empty array indicates that no employees are associated.</para>
         /// </summary>
         [NameInMap("operatingObjectNames")]
         [Validation(Required=false)]
         public List<string> OperatingObjectNames { get; set; }
 
         /// <summary>
-        /// <para>请求追踪 ID</para>
+        /// <para>The request tracking ID. You can use this ID to troubleshoot issues related to this call.</para>
         /// 
         /// <b>Example:</b>
         /// <para>019FF406-1B10-0065-A97D-2D1920C2A03D</para>

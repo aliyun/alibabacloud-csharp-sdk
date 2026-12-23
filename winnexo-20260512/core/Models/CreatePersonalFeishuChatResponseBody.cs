@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
 {
     public class CreatePersonalFeishuChatResponseBody : TeaModel {
         /// <summary>
-        /// <para>The group chat session ID.</para>
+        /// <para>The group chat ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>oc_abc123</para>
@@ -100,11 +100,11 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string SourceId { get; set; }
 
         /// <summary>
-        /// <para>The signing status. Valid values:</para>
+        /// <para>The subscription status. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>CREATED: Created but not signed.</description></item>
-        /// <item><description>SUCCESS: Signed successfully.</description></item>
-        /// <item><description>STOP: Terminated.</description></item>
+        /// <item><description>CREATED: Created but not subscribed.</description></item>
+        /// <item><description>SUCCESS: Subscribed.</description></item>
+        /// <item><description>STOP: Unsubscribed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

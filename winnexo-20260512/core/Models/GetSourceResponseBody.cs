@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The completion time in milliseconds.</para>
+        /// <para>The completion time, in milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2023-10-01T12:00:00Z</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public bool? HasNotes { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether settings configurations exist.</para>
+        /// <para>Indicates whether the settings configuration exists.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public bool? HasUnstructuredDocs { get; set; }
 
         /// <summary>
-        /// <para>The description of the status code.</para>
+        /// <para>The status code description.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ok</para>
@@ -120,7 +120,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The content of the meeting notes. This field is optional and is used for auxiliary analysis.</para>
+        /// <para>The meeting notes content. This field is optional and is used for auxiliary analysis.</para>
         /// 
         /// <b>Example:</b>
         /// <para>string_value</para>
@@ -147,7 +147,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string GraphName { get; set; }
 
             /// <summary>
-            /// <para>The ID of the recommended item. The value can be a <b>feedId</b> or a mini-app ID.</para>
+            /// <para>The ID of the recommended item, which can be a <b>feedId</b> or a micro-application ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>exampleObjectId</para>
@@ -157,7 +157,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string ObjectId { get; set; }
 
             /// <summary>
-            /// <para>The object type, such as customer. This field has a value only when the type is mention.</para>
+            /// <para>The object type, such as customer. This field has a value only when type is set to mention.</para>
             /// 
             /// <b>Example:</b>
             /// <para>string_value</para>
@@ -179,7 +179,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string ObjectId { get; set; }
 
         /// <summary>
-        /// <para>The object type, such as customer. This field has a value only when the type is mention.</para>
+        /// <para>The object type, such as customer. This field has a value only when type is set to mention.</para>
         /// 
         /// <b>Example:</b>
         /// <para>string_value</para>
@@ -189,7 +189,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string ObjectType { get; set; }
 
         /// <summary>
-        /// <para>The name of the digital employee. This field is optional and represents the name of the operations object.</para>
+        /// <para>The name of the digital employee (the name of the operations object, optional).</para>
         /// 
         /// <b>Example:</b>
         /// <para>string_value</para>
@@ -209,7 +209,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The scope of the task.</para>
+        /// <para>The task scope.</para>
         /// 
         /// <b>Example:</b>
         /// <para>PERSONAL</para>
@@ -239,7 +239,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string SkillOutputId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the data source.</para>
+        /// <para>The data source ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>exampleSourceId</para>
@@ -249,7 +249,11 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string SourceId { get; set; }
 
         /// <summary>
-        /// <para>The ownership type of the knowledge base. Valid values: aliding_kb_doc (Alibaba DingTalk knowledge base document) and normal (common knowledge).</para>
+        /// <para>The ownership type of the knowledge base. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>aliding_kb_doc: Alibaba DingTalk knowledge base document.</description></item>
+        /// <item><description>normal: Common knowledge.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>string_value</para>
@@ -259,7 +263,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string SourceKind { get; set; }
 
         /// <summary>
-        /// <para>The resource tags. This field is optional and is a JSON string list, such as [&quot;tagA&quot;,&quot;tagB&quot;].</para>
+        /// <para>The resource tags. This field is optional and contains a list of JSON strings, such as [&quot;tagA&quot;,&quot;tagB&quot;].</para>
         /// 
         /// <b>Example:</b>
         /// <para>string_value</para>
@@ -306,7 +310,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public List<GetSourceResponseBodyUnstructuredDocs> UnstructuredDocs { get; set; }
         public class GetSourceResponseBodyUnstructuredDocs : TeaModel {
             /// <summary>
-            /// <para>The completion time in milliseconds.</para>
+            /// <para>The completion time, in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2023-10-01T12:00:00Z</para>
@@ -326,7 +330,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string FileName { get; set; }
 
             /// <summary>
-            /// <para>The ID of the file record. This field is optional and corresponds to settings.file_record_id.</para>
+            /// <para>The file record ID. This field is optional and corresponds to settings.file_record_id.</para>
             /// 
             /// <b>Example:</b>
             /// <para>exampleFileRecordId</para>
@@ -336,7 +340,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string FileRecordId { get; set; }
 
             /// <summary>
-            /// <para>The file type.</para>
+            /// <para>The file type. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>file</b>: File.</description></item>
             /// <item><description><b>folder</b>: Folder.</description></item>
@@ -350,7 +354,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string FileType { get; set; }
 
             /// <summary>
-            /// <para>The result of the session analysis in the form of an OSS URL. The URL expires in one hour.</para>
+            /// <para>The session analysis result in the form of an OSS URL. The URL expires after one hour.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="https://example.com/winnexo/resource">https://example.com/winnexo/resource</a></para>

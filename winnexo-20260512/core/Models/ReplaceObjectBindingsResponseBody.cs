@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string ObjectId { get; set; }
 
             /// <summary>
-            /// <para>The object type to attach, such as customer or project.</para>
+            /// <para>The object type of the attached object, such as customer or project.</para>
             /// 
             /// <b>Example:</b>
             /// <para>string_value</para>
@@ -79,7 +79,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the personal FILE data source to be replaced, which is unique within the tenant.</para>
+        /// <para>The ID of the personal FILE data source whose object bindings are to be replaced. The ID is unique within the tenant.</para>
         /// 
         /// <b>Example:</b>
         /// <para>exampleSourceId</para>

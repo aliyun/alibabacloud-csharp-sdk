@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The node dependency edges. Each item contains from and to fields that reference stable step IDs. An explicit empty array indicates no dependencies.</para>
+        /// <para>The node dependency edges. Each item contains from and to, referencing stable stepIds. An explicit empty array indicates no dependencies.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[{&quot;from&quot;:&quot;collect&quot;,&quot;to&quot;:&quot;deliver&quot;}]</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string GmtModified { get; set; }
 
         /// <summary>
-        /// <para>The optional canvas layout, indexed by step ID. This parameter only affects the display and does not determine dependencies.</para>
+        /// <para>The optional canvas layout, indexed by stepId. This only affects the display and does not determine dependencies.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;collect&quot;:{&quot;x&quot;:0,&quot;y&quot;:0},&quot;review&quot;:{&quot;x&quot;:240,&quot;y&quot;:0}}</para>
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public Dictionary<string, object> Layout { get; set; }
 
         /// <summary>
-        /// <para>The error description.</para>
+        /// <para>The error message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>The requested resource does not exist</para>
@@ -103,7 +103,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         /// <para>The template name.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Customer Complaint Handling Process</para>
+        /// <para>Customer complaint handling process</para>
         /// </summary>
         [NameInMap("name")]
         [Validation(Required=false)]
@@ -133,7 +133,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         /// <para>The ordered steps.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>[{&quot;stepId&quot;:&quot;collect&quot;,&quot;sortOrder&quot;:1,&quot;name&quot;:&quot;Collect Customer Information&quot;}]</para>
+        /// <para>[{&quot;stepId&quot;:&quot;collect&quot;,&quot;sortOrder&quot;:1,&quot;name&quot;:&quot;Collect customer information&quot;}]</para>
         /// </summary>
         [NameInMap("steps")]
         [Validation(Required=false)]
@@ -153,7 +153,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             /// <para>The step name.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Customer Complaint Handling Process</para>
+            /// <para>Customer complaint handling process</para>
             /// </summary>
             [NameInMap("name")]
             [Validation(Required=false)]
@@ -170,7 +170,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string OwnerAgentName { get; set; }
 
             /// <summary>
-            /// <para>The type of the assignee. Valid values:</para>
+            /// <para>The assignee type. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>MEMBER: Human.</description></item>
             /// <item><description>AGENT: Agent.</description></item>
@@ -194,7 +194,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public long? OwnerUserId { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to manually review the output. By default, this feature is disabled. It can only be enabled for digital workers, and review tasks are automatically sent to the assignee.</para>
+            /// <para>Specifies whether to manually review the output. Default value: false. This feature can be enabled only for digital workers. Review tasks are automatically sent to the assignee.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -204,7 +204,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public bool? ReviewOutput { get; set; }
 
             /// <summary>
-            /// <para>The list of user IDs of the reviewers.</para>
+            /// <para>The list of reviewer user IDs.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[10001]</para>
@@ -224,7 +224,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public long? SortOrder { get; set; }
 
             /// <summary>
-            /// <para>The processing instructions for the step.</para>
+            /// <para>The step processing instructions.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Collect customer information and submit it to the assignee for review</para>
@@ -234,10 +234,10 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string Specification { get; set; }
 
             /// <summary>
-            /// <para>The ordered array of fragments. Supported types include text, mention, skill, app, files, and web_search. The referenced identities and order are preserved.</para>
+            /// <para>The ordered array of segments. Supports text, mention, skill, app, files, and web_search. Preserves reference identities and order.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>[{&quot;type&quot;:&quot;text&quot;,&quot;text&quot;:&quot;Collect customer information&quot;}]</para>
+            /// <para>[{&quot;type&quot;:&quot;text&quot;,&quot;content&quot;:&quot;Collect customer information&quot;}]</para>
             /// </summary>
             [NameInMap("specificationJson")]
             [Validation(Required=false)]
@@ -276,7 +276,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Version { get; set; }
 
         /// <summary>
-        /// <para>The change description of the version. If the description for v1 is empty, the template description can be displayed.</para>
+        /// <para>The change description of the version. If this field is empty for v1, the template description can be displayed.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Initial template creation</para>

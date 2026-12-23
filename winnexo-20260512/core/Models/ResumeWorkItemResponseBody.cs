@@ -33,14 +33,14 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         /// <para>The list of input attachments.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>example</para>
+        /// <para>[{&quot;attachmentId&quot;:&quot;example&quot;,&quot;contentType&quot;:&quot;example&quot;,&quot;refUrl&quot;:&quot;example&quot;,&quot;resourceId&quot;:&quot;example&quot;,&quot;resourceKind&quot;:&quot;example&quot;,&quot;sizeBytes&quot;:1,&quot;title&quot;:&quot;example&quot;}]</para>
         /// </summary>
         [NameInMap("attachments")]
         [Validation(Required=false)]
         public List<ResumeWorkItemResponseBodyAttachments> Attachments { get; set; }
         public class ResumeWorkItemResponseBodyAttachments : TeaModel {
             /// <summary>
-            /// <para>The attachment ID.</para>
+            /// <para>The ID of the attachment.</para>
             /// 
             /// <b>Example:</b>
             /// <para>example</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string ContentType { get; set; }
 
             /// <summary>
-            /// <para>The attachment access entry (OpenAPI 302 pre-redirect).</para>
+            /// <para>The access endpoint of the attachment (prefixed with an OpenAPI 302 redirect).</para>
             /// 
             /// <b>Example:</b>
             /// <para>example</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string RefUrl { get; set; }
 
             /// <summary>
-            /// <para>The attachment resource ID.</para>
+            /// <para>The resource ID of the attachment.</para>
             /// 
             /// <b>Example:</b>
             /// <para>example</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string ResourceId { get; set; }
 
             /// <summary>
-            /// <para>The attachment resource type.</para>
+            /// <para>The resource type of the attachment.</para>
             /// 
             /// <b>Example:</b>
             /// <para>example</para>
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string ResourceKind { get; set; }
 
             /// <summary>
-            /// <para>The attachment size, in bytes.</para>
+            /// <para>The size of the attachment in bytes.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public long? SizeBytes { get; set; }
 
             /// <summary>
-            /// <para>The attachment title.</para>
+            /// <para>The title of the attachment.</para>
             /// 
             /// <b>Example:</b>
             /// <para>example</para>
@@ -122,7 +122,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string BusinessStatus { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the caller can delete this item.</para>
+        /// <para>Indicates whether the caller can delete the work item.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -132,7 +132,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public bool? CanDelete { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the caller can manage this item.</para>
+        /// <para>Indicates whether the caller can manage the work item.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -152,7 +152,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public bool? CanManageVisibility { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the caller can rename this item.</para>
+        /// <para>Indicates whether the caller can rename the work item.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -162,7 +162,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public bool? CanRename { get; set; }
 
         /// <summary>
-        /// <para>The business status code. 200 indicates success.</para>
+        /// <para>The business status code. A value of 200 indicates success.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -172,7 +172,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The collaboration space ID.</para>
+        /// <para>The ID of the collaboration space.</para>
         /// 
         /// <b>Example:</b>
         /// <para>example</para>
@@ -182,17 +182,17 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string CollaborationGroupId { get; set; }
 
         /// <summary>
-        /// <para>The list of collaborator user IDs.</para>
+        /// <para>The list of user IDs of the collaborators.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>example</para>
+        /// <para>[10001]</para>
         /// </summary>
         [NameInMap("collaboratorUserIds")]
         [Validation(Required=false)]
         public List<long?> CollaboratorUserIds { get; set; }
 
         /// <summary>
-        /// <para>The associated conversation ID.</para>
+        /// <para>The ID of the associated conversation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>example</para>
@@ -232,7 +232,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string CreationType { get; set; }
 
         /// <summary>
-        /// <para>The current physical plan ID.</para>
+        /// <para>The ID of the current physical plan.</para>
         /// 
         /// <b>Example:</b>
         /// <para>example</para>
@@ -252,7 +252,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public long? CurrentRevision { get; set; }
 
         /// <summary>
-        /// <para>The current run ID.</para>
+        /// <para>The ID of the current run.</para>
         /// 
         /// <b>Example:</b>
         /// <para>example</para>
@@ -262,7 +262,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string CurrentRunId { get; set; }
 
         /// <summary>
-        /// <para>The current run sequence number.</para>
+        /// <para>The sequence number of the current run.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -272,7 +272,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public long? CurrentRunSeq { get; set; }
 
         /// <summary>
-        /// <para>The current step name.</para>
+        /// <para>The name of the current step.</para>
         /// 
         /// <b>Example:</b>
         /// <para>example</para>
@@ -302,7 +302,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public long? InputVersion { get; set; }
 
         /// <summary>
-        /// <para>The work item type.</para>
+        /// <para>The type of the work item.</para>
         /// 
         /// <b>Example:</b>
         /// <para>WORKFLOW</para>
@@ -312,7 +312,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string ItemType { get; set; }
 
         /// <summary>
-        /// <para>The most recent time the item entered processing state, in ISO 8601 format.</para>
+        /// <para>The time when the work item last entered the processing state, in ISO 8601 format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>example</para>
@@ -322,7 +322,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string LastProcessingAt { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether this is a legacy free-exploration topic.</para>
+        /// <para>Indicates whether the topic is a free exploration topic during the compatibility period.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -332,10 +332,10 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public bool? LegacyTopic { get; set; }
 
         /// <summary>
-        /// <para>The list of visible member user IDs.</para>
+        /// <para>The list of user IDs of the visible members.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>example</para>
+        /// <para>[10001]</para>
         /// </summary>
         [NameInMap("memberUserIds")]
         [Validation(Required=false)]
@@ -362,7 +362,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string ModifiedAt { get; set; }
 
         /// <summary>
-        /// <para>The owner user ID.</para>
+        /// <para>The user ID of the owner.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -372,7 +372,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public long? OwnerUserId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the caller has pinned this item.</para>
+        /// <para>The personal pin status of the caller.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -412,7 +412,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public long? ProgressTotal { get; set; }
 
         /// <summary>
-        /// <para>The request trace ID.</para>
+        /// <para>The request tracking ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>019FF406-1B10-0065-A97D-2D1920C2A03D</para>
@@ -422,7 +422,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The task execution ID.</para>
+        /// <para>The execution ID of the task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>example</para>
@@ -432,7 +432,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string SourceExecutionId { get; set; }
 
         /// <summary>
-        /// <para>The task source ID.</para>
+        /// <para>The source ID of the task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>example</para>
@@ -442,7 +442,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string SourceTaskId { get; set; }
 
         /// <summary>
-        /// <para>The task source name.</para>
+        /// <para>The source name of the task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>example</para>
@@ -452,7 +452,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string SourceTaskName { get; set; }
 
         /// <summary>
-        /// <para>The task trigger key.</para>
+        /// <para>The trigger key of the task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>example</para>
@@ -462,7 +462,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string SourceTriggerKey { get; set; }
 
         /// <summary>
-        /// <para>The task source type.</para>
+        /// <para>The source type of the task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>example</para>
@@ -482,7 +482,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Title { get; set; }
 
         /// <summary>
-        /// <para>The task trigger time zone.</para>
+        /// <para>The time zone when the task is triggered.</para>
         /// 
         /// <b>Example:</b>
         /// <para>example</para>
@@ -492,7 +492,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string TriggerTimezone { get; set; }
 
         /// <summary>
-        /// <para>The task trigger time, in ISO 8601 format.</para>
+        /// <para>The trigger time of the task, in ISO 8601 format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>example</para>
@@ -522,7 +522,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Visibility { get; set; }
 
         /// <summary>
-        /// <para>The visibility scope source. Valid values: SELF, TASK, TEMPLATE.</para>
+        /// <para>The source of the visibility scope. Valid values: SELF, TASK, TEMPLATE.</para>
         /// 
         /// <b>Example:</b>
         /// <para>SELF</para>
@@ -532,7 +532,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string VisibilitySource { get; set; }
 
         /// <summary>
-        /// <para>The work item ID.</para>
+        /// <para>The ID of the work item.</para>
         /// 
         /// <b>Example:</b>
         /// <para>example</para>
@@ -542,7 +542,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string WorkItemId { get; set; }
 
         /// <summary>
-        /// <para>The workflow four-state projection.</para>
+        /// <para>The workflow status projection (four states).</para>
         /// 
         /// <b>Example:</b>
         /// <para>example</para>
@@ -552,10 +552,10 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string WorkflowStatus { get; set; }
 
         /// <summary>
-        /// <para>The list of bound workflow template IDs.</para>
+        /// <para>The list of IDs of the bound workflow templates.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>example</para>
+        /// <para>[&quot;tpl_example&quot;]</para>
         /// </summary>
         [NameInMap("workflowTemplateIds")]
         [Validation(Required=false)]

@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public bool? ShareEnabled { get; set; }
 
         /// <summary>
-        /// <para>The time when sharing was last enabled.</para>
+        /// <para>The time when sharing was most recently enabled.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2026-11-16T13:00:00+00:00</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string ShareEnabledAt { get; set; }
 
         /// <summary>
-        /// <para>The relative path for in-site sharing. This parameter is empty if sharing is disabled.</para>
+        /// <para>The relative path for in-app sharing. This value is empty if sharing is disabled.</para>
         /// 
         /// <b>Example:</b>
         /// <para>/10001/share/output/token</para>
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string SharePath { get; set; }
 
         /// <summary>
-        /// <para>The share token. This token is returned when sharing is enabled and can be used to access the public share preview API operation.</para>
+        /// <para>The share token. This token is returned when sharing is enabled and can be used to access the public share preview API.</para>
         /// 
         /// <b>Example:</b>
         /// <para>exampleShareToken</para>
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string ShareToken { get; set; }
 
         /// <summary>
-        /// <para>The absolute URL of the current share. This parameter is empty if sharing is disabled.</para>
+        /// <para>The absolute URL of the current share. This value is empty if sharing is disabled.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="https://example.com/10001/share/output/token">https://example.com/10001/share/output/token</a></para>

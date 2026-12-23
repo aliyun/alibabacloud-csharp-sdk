@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
 {
     public class GetGraphSchemaDetailResponseBody : TeaModel {
         /// <summary>
-        /// <para>The business description of the graph. An empty string is returned if this parameter is not configured.</para>
+        /// <para>The business description of the graph. If not configured, this field is an empty string.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Customer domain semantic graph</para>
@@ -93,9 +93,9 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         /// <para>The status of the semantic graph.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>PUBLISHING: A publish task is in progress for this graph.
-        /// DEVELOPING: An active draft exists for this graph (being edited, not yet published).
-        /// PUBLISHED: Normal status</para>
+        /// <para>PUBLISHING: A publish task is in progress on the graph.
+        /// DEVELOPING: The graph has an active draft that is being edited and has not been published.
+        /// PUBLISHED: The normal status</para>
         /// </summary>
         [NameInMap("graphStatus")]
         [Validation(Required=false)]
@@ -112,7 +112,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public bool? HasDraft { get; set; }
 
         /// <summary>
-        /// <para>The prompt message.</para>
+        /// <para>The message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ok</para>
@@ -142,7 +142,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string SchemaVersion { get; set; }
 
         /// <summary>
-        /// <para>The original YAML text of the graph schema trimmed by READ permission. The $ref references within the authorized subgraph are retained.</para>
+        /// <para>The original YAML text of the graph schema trimmed based on READ permissions. The <c>$ref</c> within the authorized subgraph is retained.</para>
         /// 
         /// <b>Example:</b>
         /// <para>name: crm_graph</para>

@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The immediate subdirectories and resources on the current page. The queried directory itself is not included, and results are not recursively expanded.</para>
+        /// <para>The direct child directories and resources on the current page. The queried directory itself is not included, and the results are not recursively expanded.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[]</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public List<ListGroupDirectoryResponseBodyItems> Items { get; set; }
         public class ListGroupDirectoryResponseBodyItems : TeaModel {
             /// <summary>
-            /// <para>The name of the directory creator or resource submitter.</para>
+            /// <para>The name of the user who created the directory or submitted the resource.</para>
             /// 
             /// <b>Example:</b>
             /// <para>example</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string CreatorName { get; set; }
 
             /// <summary>
-            /// <para>The directory ownership category. This follows the service output, such as normal.</para>
+            /// <para>The category to which the directory belongs. The output of the service is used, such as normal.</para>
             /// 
             /// <b>Example:</b>
             /// <para>example</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string DirectoryKind { get; set; }
 
             /// <summary>
-            /// <para>The directory type. Physical directories within the space have a value of GROUP. Reference directories retain their original type.</para>
+            /// <para>The directory type. The value is GROUP for physical directories in the workspace. Reference directories retain their original types.</para>
             /// 
             /// <b>Example:</b>
             /// <para>example</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public long? GmtModified { get; set; }
 
             /// <summary>
-            /// <para>The directoryId of a directory or the sourceId of a resource.</para>
+            /// <para>The directoryId of the directory or the sourceId of the resource.</para>
             /// 
             /// <b>Example:</b>
             /// <para>source_example</para>
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string ItemId { get; set; }
 
             /// <summary>
-            /// <para>The content type. Valid values: directory (subdirectory) and resource.</para>
+            /// <para>The content type. Valid values: directory and resource.</para>
             /// 
             /// <b>Example:</b>
             /// <para>resource</para>
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string ItemType { get; set; }
 
             /// <summary>
-            /// <para>The name of the last modifier.</para>
+            /// <para>The name of the user who last modified the content.</para>
             /// 
             /// <b>Example:</b>
             /// <para>example</para>
@@ -110,17 +110,17 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string ModifierName { get; set; }
 
             /// <summary>
-            /// <para>The content name.</para>
+            /// <para>The name of the content.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Project Resources</para>
+            /// <para>Project resources</para>
             /// </summary>
             [NameInMap("name")]
             [Validation(Required=false)]
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The list of resource object bindings. This may be empty if metadata is missing or for referenced resources.</para>
+            /// <para>The list of resource object bindings. This list may be empty if metadata is missing or for referenced resources.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[]</para>
@@ -130,7 +130,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public List<ListGroupDirectoryResponseBodyItemsObjectBindings> ObjectBindings { get; set; }
             public class ListGroupDirectoryResponseBodyItemsObjectBindings : TeaModel {
                 /// <summary>
-                /// <para>The name of the knowledge graph to which the binding belongs.</para>
+                /// <para>The name of the graph to which the binding belongs.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>example</para>
@@ -182,7 +182,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             }
 
             /// <summary>
-            /// <para>Indicates whether the content is a read-only reference. A value of false does not indicate write permissions. Write operations still require creator or space administrator permissions.</para>
+            /// <para>Specifies whether the content is a read-only reference. A value of false does not indicate that you have write permissions. Write operations still require the permissions of the creator or storage management administrator.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -192,7 +192,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public bool? ReadOnly { get; set; }
 
             /// <summary>
-            /// <para>The resource ownership category. This follows the service output.</para>
+            /// <para>The category to which the resource belongs. The output of the service is used.</para>
             /// 
             /// <b>Example:</b>
             /// <para>example</para>
@@ -202,7 +202,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string SourceKind { get; set; }
 
             /// <summary>
-            /// <para>The resource parsing status. This field has a value only for resource items.</para>
+            /// <para>The parsing status of the resource. This parameter has a value only for resource items.</para>
             /// 
             /// <b>Example:</b>
             /// <para>READY</para>
@@ -212,7 +212,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string SourceStatus { get; set; }
 
             /// <summary>
-            /// <para>The resource type. This field has a value only for resource items. The type display rules of the service are used.</para>
+            /// <para>The resource type. This parameter has a value only for resource items. The type display rules of the service are used.</para>
             /// 
             /// <b>Example:</b>
             /// <para>example</para>
@@ -224,7 +224,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         }
 
         /// <summary>
-        /// <para>The error description.</para>
+        /// <para>The error message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>The requested resource does not exist</para>
@@ -254,7 +254,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public long? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The request trace ID.</para>
+        /// <para>The request tracking ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>019FF406-1B10-0065-A97D-2D1920C2A03D</para>
@@ -264,7 +264,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of entries after filtering and before pagination. This includes both physical content and referenced content that match the filter criteria.</para>
+        /// <para>The total number of entries before pagination after filtering, including matched physical content and referenced content.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>

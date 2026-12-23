@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string AppToken { get; set; }
 
         /// <summary>
-        /// <para>The new list of object bindings for full replacement. Passing an empty list clears all bindings.</para>
+        /// <para>The new list of object bindings for full replacement. Pass an empty list to clear all bindings.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("objectBindings")]
@@ -28,7 +28,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public List<ReplaceObjectBindingsRequestObjectBindings> ObjectBindings { get; set; }
         public class ReplaceObjectBindingsRequestObjectBindings : TeaModel {
             /// <summary>
-            /// <para>The name of the semantic graph to which the bound object belongs. The object_id must be unique within this graph. This parameter is required.</para>
+            /// <para>The name of the semantic graph to which the bound object belongs. The object_id is unique within this graph. This parameter is required.</para>
             /// 
             /// <b>Example:</b>
             /// <para>string_value</para>
@@ -48,7 +48,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string ObjectId { get; set; }
 
             /// <summary>
-            /// <para>The object type to attach, such as customer or project.</para>
+            /// <para>The object type of the attached object, such as customer or project.</para>
             /// 
             /// <b>Example:</b>
             /// <para>string_value</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         }
 
         /// <summary>
-        /// <para>The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.</para>
+        /// <para>The proxy user identifier value, which corresponds to the identifier configured in the application credential (winnexo_uid, source_uid, or user attribute code). Specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.</para>
         /// 
         /// <b>Example:</b>
         /// <para>alice</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string OpsUserCode { get; set; }
 
         /// <summary>
-        /// <para>The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.</para>
+        /// <para>The proxy user identifier value, which corresponds to the identifier configured in the application credential (winnexo_uid, source_uid, or user attribute code). Specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10001</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string OpsUserId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the personal FILE data source to be replaced, which is unique within the tenant.</para>
+        /// <para>The ID of the personal FILE data source whose object bindings are to be replaced. The ID is unique within the tenant.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -91,7 +91,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string SourceId { get; set; }
 
         /// <summary>
-        /// <para>The tenant ID. This is a common parameter and is explicitly passed by winnexo-cli through the --tenant-id option.</para>
+        /// <para>The tenant ID. This is a common parameter. For winnexo-cli, pass it explicitly by using --tenant-id.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10000</para>

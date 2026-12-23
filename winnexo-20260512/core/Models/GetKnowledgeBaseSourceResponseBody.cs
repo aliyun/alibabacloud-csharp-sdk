@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The folder ID.</para>
+        /// <para>The directory ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>exampleDirectoryId</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string DirectoryId { get; set; }
 
         /// <summary>
-        /// <para>The full path of the category to which the knowledge item belongs.</para>
+        /// <para>The full path of the categorization.</para>
         /// 
         /// <b>Example:</b>
         /// <para>string_value</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public long? GmtCreate { get; set; }
 
         /// <summary>
-        /// <para>The last modification time.</para>
+        /// <para>The last update time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public long? GmtModified { get; set; }
 
         /// <summary>
-        /// <para>The description of the status code.</para>
+        /// <para>The status code description.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ok</para>
@@ -83,7 +83,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         /// <para>The name.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>SampleName.pdf</para>
+        /// <para>Sample_Name.pdf</para>
         /// </summary>
         [NameInMap("name")]
         [Validation(Required=false)]
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The unique identifier on the business system side, that is, the business ID.</para>
+        /// <para>The unique identifier on the business system side, which is the business ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>exampleSourceId</para>
@@ -110,7 +110,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string SourceId { get; set; }
 
         /// <summary>
-        /// <para>The knowledge base ownership type. Valid values: aliding_kb_doc (DingTalk knowledge base document) and normal (common knowledge).</para>
+        /// <para>The ownership type of the knowledge base. Valid values: aliding_kb_doc (AliDing knowledge base document) and normal (common knowledge).</para>
         /// 
         /// <b>Example:</b>
         /// <para>string_value</para>
@@ -120,7 +120,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string SourceKind { get; set; }
 
         /// <summary>
-        /// <para>The resource tags. This is optional and is a JSON string list, such as [&quot;tagA&quot;,&quot;tagB&quot;].</para>
+        /// <para>The resource tags. This parameter is optional and is a JSON string list, such as [&quot;tagA&quot;,&quot;tagB&quot;].</para>
         /// 
         /// <b>Example:</b>
         /// <para>string_value</para>
@@ -132,11 +132,11 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         /// <summary>
         /// <para>The type of the resource source. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>ExportTaskId: the resource export ID.</para>
+        /// <item><description><para>ExportTaskId: the resource export ID</para>
         /// </description></item>
-        /// <item><description><para>TaskId: the Module execution task ID.</para>
+        /// <item><description><para>TaskId: the Module execution task ID</para>
         /// </description></item>
-        /// <item><description><para>StatePath: the OSS path where the resource state is stored.</para>
+        /// <item><description><para>StatePath: the OSS address where the resource status is stored</para>
         /// </description></item>
         /// </list>
         /// 
@@ -150,8 +150,8 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         /// <summary>
         /// <para>The data source status. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>1</b>: online.</description></item>
-        /// <item><description><b>0</b>: offline.</description></item>
+        /// <item><description><b>1</b>: online</description></item>
+        /// <item><description><b>0</b>: offline</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

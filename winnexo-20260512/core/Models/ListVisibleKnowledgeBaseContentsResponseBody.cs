@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             /// <para>The creation time.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>2025-11-14T02:18:27Z</para>
+            /// <para>1763086707000</para>
             /// </summary>
             [NameInMap("gmtCreate")]
             [Validation(Required=false)]
@@ -70,14 +70,14 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             /// <para>The modification time.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>2025-11-26T08:46:25Z</para>
+            /// <para>1764146785000</para>
             /// </summary>
             [NameInMap("gmtModified")]
             [Validation(Required=false)]
             public long? GmtModified { get; set; }
 
             /// <summary>
-            /// <para>The ID of the data item. When tabId and orgId are the same, itemId uniquely identifies a data item. The maximum length is 128 characters.</para>
+            /// <para>The ID of the data item. If the tabId and orgId are the same, the itemId uniquely identifies a data item. The length cannot exceed 128 characters.</para>
             /// 
             /// <b>Example:</b>
             /// <para>8525934734583554048_prod</para>
@@ -114,7 +114,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public List<ListVisibleKnowledgeBaseContentsResponseBodyItemsObjectBindings> ObjectBindings { get; set; }
             public class ListVisibleKnowledgeBaseContentsResponseBodyItemsObjectBindings : TeaModel {
                 /// <summary>
-                /// <para>The semantic graph name to which the object belongs. The object_id is unique within this graph.</para>
+                /// <para>The name of the semantic graph to which the object belongs. The object_id is unique within this graph.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>product</para>
@@ -154,7 +154,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
                 public string ObjectType { get; set; }
 
                 /// <summary>
-                /// <para>The display name of the object type (such as &quot;Customer&quot;), parsed from the graph schema. The value is null when the cache is missed.</para>
+                /// <para>The display name of the object type, such as &quot;Customer&quot;. This name is parsed from the graph schema. If the cache is missing, the value is null.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>string_value</para>
@@ -166,7 +166,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             }
 
             /// <summary>
-            /// <para>The number of resources in the FAILED state. This field is returned only when listing top-level knowledge base directories.</para>
+            /// <para>The number of resources in the FAILED state. This parameter is returned only when the top-level directory list of the knowledge base is queried.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -176,7 +176,11 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public long? SourceFailedCount { get; set; }
 
             /// <summary>
-            /// <para>The knowledge base affiliation type. Valid values: aliding_kb_doc (DingTalk knowledge base document) and normal (common knowledge).</para>
+            /// <para>The ownership type of the knowledge base. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description>aliding_kb_doc: DingTalk knowledge base document.</description></item>
+            /// <item><description>normal: Common knowledge.</description></item>
+            /// </list>
             /// 
             /// <b>Example:</b>
             /// <para>string_value</para>
@@ -186,7 +190,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string SourceKind { get; set; }
 
             /// <summary>
-            /// <para>The number of resources in the READY state. This field is returned only when listing top-level knowledge base directories.</para>
+            /// <para>The number of resources in the READY state. This parameter is returned only when the top-level directory list of the knowledge base is queried.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -196,7 +200,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public long? SourceReadyCount { get; set; }
 
             /// <summary>
-            /// <para>The resource status. This field has a value only when itemType is resource.</para>
+            /// <para>The resource status. This parameter has a value only when itemType is set to resource.</para>
             /// 
             /// <b>Example:</b>
             /// <para>string_value</para>
@@ -206,7 +210,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string SourceStatus { get; set; }
 
             /// <summary>
-            /// <para>The total number of resources under the directory and its subdirectories. This field is returned only when listing top-level knowledge base directories.</para>
+            /// <para>The total number of resources in the directory and its subdirectories. This parameter is returned only when the top-level directory list of the knowledge base is queried.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -268,7 +272,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of context libraries that match the query conditions.</para>
+        /// <para>The total number of context libraries that meet the query conditions.</para>
         /// 
         /// <b>Example:</b>
         /// <para>3</para>

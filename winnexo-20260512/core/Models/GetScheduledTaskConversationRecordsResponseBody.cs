@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether a next page exists.</para>
+        /// <para>Indicates whether there is a next page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public int? Page { get; set; }
 
         /// <summary>
-        /// <para>The collaboration group ID, such as cg_101. If you specify this parameter, the data is returned by group dimension, and the caller must be a valid group member. If you do not specify this parameter, the data is returned by personal dimension, excluding group tasks.</para>
+        /// <para>The collaboration group ID, such as cg_101. If this parameter is passed, the results are returned by group dimension, and the caller must be a valid group member. If this parameter is not passed, the results are returned by personal dimension, excluding group tasks.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The list of tasks.</para>
+        /// <para>The task list.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[]</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public List<GetScheduledTaskConversationRecordsResponseBodyTasks> Tasks { get; set; }
         public class GetScheduledTaskConversationRecordsResponseBodyTasks : TeaModel {
             /// <summary>
-            /// <para>Pre-filters by a single task. If you do not specify this parameter, the execution records of all visible tasks are returned.</para>
+            /// <para>Pre-filters by a single task. If this parameter is not passed, the execution records of all visible tasks are returned.</para>
             /// 
             /// <b>Example:</b>
             /// <para>exampleCollaborationGroupId</para>
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string CollaborationGroupId { get; set; }
 
             /// <summary>
-            /// <para>The list of sessions.</para>
+            /// <para>The session list.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[]</para>
@@ -113,7 +113,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
                 /// <para>The name of the schedule location.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Daily sales weekly report</para>
+                /// <para>Daily Sales Weekly Report</para>
                 /// </summary>
                 [NameInMap("displayName")]
                 [Validation(Required=false)]
@@ -182,7 +182,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether public access is enabled.</para>
+            /// <para>Indicates whether public access is allowed.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>

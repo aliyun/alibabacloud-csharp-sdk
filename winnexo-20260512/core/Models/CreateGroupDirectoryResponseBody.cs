@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
 {
     public class CreateGroupDirectoryResponseBody : TeaModel {
         /// <summary>
-        /// <para>SUCCESS indicates success. For failures, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.</para>
+        /// <para>The response status code. A value of SUCCESS indicates success. For failures, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -23,7 +23,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         /// <para>The description of the AI assistant.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Project Description</para>
+        /// <para>Project description</para>
         /// </summary>
         [NameInMap("description")]
         [Validation(Required=false)]
@@ -83,7 +83,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         /// <para>The name of the worksheet.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Project Materials</para>
+        /// <para>Project materials</para>
         /// </summary>
         [NameInMap("name")]
         [Validation(Required=false)]

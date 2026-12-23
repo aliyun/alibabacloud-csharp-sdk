@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The completion time in ISO 8601 UTC format. This format differs from other fields formatted in UTC+8.</para>
+        /// <para>The completion time in ISO 8601 UTC format. This format differs from other fields that use UTC+8 formatting.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2026-10-12T02:00:00Z</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>The answer array. The original text of the question must align with the to-do question.</para>
+        /// <para>The answer array. The original text of the question must align with the to-do task question.</para>
         /// 
         /// <b>Example:</b>
         /// <para>todo_abc123</para>

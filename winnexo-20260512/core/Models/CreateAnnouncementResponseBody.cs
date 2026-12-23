@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
 {
     public class CreateAnnouncementResponseBody : TeaModel {
         /// <summary>
-        /// <para>The business ID of the notice.</para>
+        /// <para>The business ID of the announcement.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1001</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The publish time in ISO 8601 format. This field is empty for drafts.</para>
+        /// <para>The publish time. The value is empty for drafts and is in ISO 8601 format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2026-08-20T14:00:00+08:00</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The source type of the dictionary file. Valid values: OSS: Object Storage Service (OSS). ORIGIN: retains the previously uploaded dictionary.</para>
+        /// <para>The source type of the dictionary file. Valid values: OSS: OSS open storage. ORIGIN: Retain the previously uploaded dictionary.</para>
         /// 
         /// <b>Example:</b>
         /// <para>PLATFORM</para>
@@ -80,13 +80,13 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string SourceType { get; set; }
 
         /// <summary>
-        /// <para>The refund status. You need to query and confirm the refund status during the refund process. Valid values:</para>
+        /// <para>The refund status. If a refund is in progress, you must query and confirm the refund status. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>SUCCESS: All succeeded.</description></item>
         /// <item><description>FAIL: Failed.</description></item>
         /// <item><description>WAIT_PAY: Waiting for refund.</description></item>
         /// <item><description>EXPIRE: Expired.</description></item>
-        /// <item><description>PAYING: Refund in progress.</description></item>
+        /// <item><description>PAYING: Refunding.</description></item>
         /// <item><description>TERMINATE: Refund terminated.</description></item>
         /// </list>
         /// 

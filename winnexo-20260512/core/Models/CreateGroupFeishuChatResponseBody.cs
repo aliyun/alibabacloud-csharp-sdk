@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
 {
     public class CreateGroupFeishuChatResponseBody : TeaModel {
         /// <summary>
-        /// <para>The DingTalk group chat session ID.</para>
+        /// <para>The DingTalk group chat ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cidxxxxxxxx</para>
@@ -110,7 +110,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string SourceId { get; set; }
 
         /// <summary>
-        /// <para>The signing status. Valid values:</para>
+        /// <para>The signing status.</para>
         /// <list type="bullet">
         /// <item><description>CREATED: Created but not signed.</description></item>
         /// <item><description>SUCCESS: Signed successfully.</description></item>

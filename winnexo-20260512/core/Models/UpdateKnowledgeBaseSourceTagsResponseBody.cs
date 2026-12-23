@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The last modified time in ISO 8601 format.</para>
+        /// <para>The last modified time in ISO8601 format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>string_value</para>

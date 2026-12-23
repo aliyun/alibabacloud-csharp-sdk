@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The execution summaries generated for the current plan and current turn. Previous summaries are not returned until new summaries are generated for affected nodes that are re-run.</para>
+        /// <para>The run summaries generated for the current plan and current turn. Old summaries are not returned until new summaries are generated for rerun affected nodes.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[{&quot;attemptId&quot;:&quot;attempt_1&quot;,&quot;planId&quot;:&quot;plan_v3&quot;,&quot;nodeKey&quot;:&quot;query.amount&quot;,&quot;nodeStatus&quot;:&quot;COMPLETED&quot;}]</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public List<GetWorkItemRunSummariesResponseBodyItems> Items { get; set; }
         public class GetWorkItemRunSummariesResponseBodyItems : TeaModel {
             /// <summary>
-            /// <para>The ID of the node attempt.</para>
+            /// <para>The node attempt ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>attempt_1</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string AttemptId { get; set; }
 
             /// <summary>
-            /// <para>The sequence number of the node attempt, starting from 1.</para>
+            /// <para>The node attempt sequence number, starting from 1.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public long? AttemptSeq { get; set; }
 
             /// <summary>
-            /// <para>The ID of the executor.</para>
+            /// <para>The executor ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>agent_1001</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string ExecutorId { get; set; }
 
             /// <summary>
-            /// <para>The name of the executor.</para>
+            /// <para>The executor name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Sales Analysis Assistant</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string ExecutorType { get; set; }
 
             /// <summary>
-            /// <para>The end time of the node, in ISO 8601 format.</para>
+            /// <para>The end time of the node, in ISO8601 format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-11-05T08:05:00Z</para>
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string NodeKey { get; set; }
 
             /// <summary>
-            /// <para>The name of the node.</para>
+            /// <para>The node name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Query sales amount</para>
@@ -130,7 +130,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string PlanId { get; set; }
 
             /// <summary>
-            /// <para>The execution result of the node, as a JSON object.</para>
+            /// <para>The node execution result, as a JSON object.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;rows&quot;:3}</para>
@@ -140,17 +140,17 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public object Result { get; set; }
 
             /// <summary>
-            /// <para>The content of the execution summary. This field is empty if the summary is not generated.</para>
+            /// <para>The body of the run summary. This field is empty if the summary is not generated.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Completed the sales amount query, returning a total of 3 rows of data</para>
+            /// <para>Sales amount query completed, returning 3 rows of data</para>
             /// </summary>
             [NameInMap("runSummary")]
             [Validation(Required=false)]
             public object RunSummary { get; set; }
 
             /// <summary>
-            /// <para>The reason for the execution summary failure. This field is empty if the generation is successful.</para>
+            /// <para>The reason for the run summary failure. This field is empty if the generation is successful.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Model invocation timed out</para>
@@ -160,7 +160,79 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string RunSummaryError { get; set; }
 
             /// <summary>
-            /// <para>The generation time of the execution summary, in ISO 8601 format.</para>
+            /// <para>运行总结报告文件；历史文本总结或文件尚未生成时为空</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>{&quot;artifactId&quot;:&quot;art_1&quot;,&quot;fileName&quot;:&quot;运行总结.md&quot;,&quot;contentType&quot;:&quot;text/markdown&quot;,&quot;refUrl&quot;:&quot;/api/v1/collaboration-groups/work-items/artifacts/access?...&quot;,&quot;previewable&quot;:true,&quot;downloadable&quot;:true}</para>
+            /// </summary>
+            [NameInMap("runSummaryFile")]
+            [Validation(Required=false)]
+            public GetWorkItemRunSummariesResponseBodyItemsRunSummaryFile RunSummaryFile { get; set; }
+            public class GetWorkItemRunSummariesResponseBodyItemsRunSummaryFile : TeaModel {
+                /// <summary>
+                /// <para>工作项文件 ID</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>art_1</para>
+                /// </summary>
+                [NameInMap("artifactId")]
+                [Validation(Required=false)]
+                public string ArtifactId { get; set; }
+
+                /// <summary>
+                /// <para>文件内容类型</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>text/markdown</para>
+                /// </summary>
+                [NameInMap("contentType")]
+                [Validation(Required=false)]
+                public string ContentType { get; set; }
+
+                /// <summary>
+                /// <para>是否支持下载</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>true</para>
+                /// </summary>
+                [NameInMap("downloadable")]
+                [Validation(Required=false)]
+                public bool? Downloadable { get; set; }
+
+                /// <summary>
+                /// <para>报告文件名</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>运行总结.md</para>
+                /// </summary>
+                [NameInMap("fileName")]
+                [Validation(Required=false)]
+                public string FileName { get; set; }
+
+                /// <summary>
+                /// <para>是否支持在线预览</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>true</para>
+                /// </summary>
+                [NameInMap("previewable")]
+                [Validation(Required=false)]
+                public bool? Previewable { get; set; }
+
+                /// <summary>
+                /// <para>需重新鉴权的文件访问入口</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>/api/v1/collaboration-groups/work-items/artifacts/access</para>
+                /// </summary>
+                [NameInMap("refUrl")]
+                [Validation(Required=false)]
+                public string RefUrl { get; set; }
+
+            }
+
+            /// <summary>
+            /// <para>The generation time of the run summary, in ISO8601 format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-11-05T08:06:00Z</para>
@@ -170,7 +242,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string RunSummaryGeneratedAt { get; set; }
 
             /// <summary>
-            /// <para>The list of data sources referenced in the execution summary.</para>
+            /// <para>The list of data sources referenced by the run summary.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[{&quot;name&quot;:&quot;report.md&quot;}]</para>
@@ -180,7 +252,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public List<object> RunSummarySources { get; set; }
 
             /// <summary>
-            /// <para>The generation status of the execution summary, such as COMPLETED, FAILED, or PROCESSING.</para>
+            /// <para>The generation status of the run summary, such as COMPLETED, FAILED, or PROCESSING.</para>
             /// 
             /// <b>Example:</b>
             /// <para>COMPLETED</para>
@@ -190,7 +262,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string RunSummaryStatus { get; set; }
 
             /// <summary>
-            /// <para>The list of tools used in the execution summary.</para>
+            /// <para>The list of tools used by the run summary.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[{&quot;type&quot;:&quot;SKILL&quot;,&quot;name&quot;:&quot;sql_query&quot;}]</para>
@@ -200,7 +272,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public List<GetWorkItemRunSummariesResponseBodyItemsRunSummaryTools> RunSummaryTools { get; set; }
             public class GetWorkItemRunSummariesResponseBodyItemsRunSummaryTools : TeaModel {
                 /// <summary>
-                /// <para>The name of the tool.</para>
+                /// <para>The tool name.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Sales Analysis Assistant</para>
@@ -222,7 +294,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             }
 
             /// <summary>
-            /// <para>The start time of the node, in ISO 8601 format.</para>
+            /// <para>The start time of the node, in ISO8601 format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-11-05T08:00:00Z</para>
@@ -232,7 +304,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string StartedAt { get; set; }
 
             /// <summary>
-            /// <para>The sequence number of the node turn, starting from 1.</para>
+            /// <para>The node turn sequence number, starting from 1.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>

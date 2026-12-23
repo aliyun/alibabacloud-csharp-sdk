@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public GenerateWorkflowTemplateDraftResponseBodyDraft Draft { get; set; }
         public class GenerateWorkflowTemplateDraftResponseBodyDraft : TeaModel {
             /// <summary>
-            /// <para>The description of the template.</para>
+            /// <para>The template description.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Standard process for handling customer complaints</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>The node dependency edges. Each item contains a from field and a to field, which reference stable step IDs.</para>
+            /// <para>The node dependency edges. Each item contains from and to fields that reference stable step IDs.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[]</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public List<Dictionary<string, object>> Edges { get; set; }
 
             /// <summary>
-            /// <para>The optional canvas layout, indexed by step ID. This field only affects the display and does not determine dependencies.</para>
+            /// <para>The optional canvas layout, indexed by step ID. This parameter only affects the display and does not determine dependencies.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;collect&quot;:{&quot;x&quot;:0,&quot;y&quot;:0},&quot;review&quot;:{&quot;x&quot;:240,&quot;y&quot;:0}}</para>
@@ -60,17 +60,17 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public Dictionary<string, object> Layout { get; set; }
 
             /// <summary>
-            /// <para>The name of the template.</para>
+            /// <para>The template name.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Customer complaint handling process</para>
+            /// <para>Customer Complaint Handling Process</para>
             /// </summary>
             [NameInMap("name")]
             [Validation(Required=false)]
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The schema version of the template. The current value is 2, which is independent of the business version vN.</para>
+            /// <para>The template structure version. The current value is 2, which is independent of the business version vN.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -83,7 +83,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             /// <para>The ordered steps.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>[{&quot;stepId&quot;:&quot;collect&quot;,&quot;sortOrder&quot;:1,&quot;name&quot;:&quot;Collect customer information&quot;}]</para>
+            /// <para>[{&quot;stepId&quot;:&quot;collect&quot;,&quot;sortOrder&quot;:1,&quot;name&quot;:&quot;Collect Customer Information&quot;}]</para>
             /// </summary>
             [NameInMap("steps")]
             [Validation(Required=false)]
@@ -100,10 +100,10 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
                 public string ModelMode { get; set; }
 
                 /// <summary>
-                /// <para>The name of the step.</para>
+                /// <para>The step name.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Customer complaint handling process</para>
+                /// <para>Customer Complaint Handling Process</para>
                 /// </summary>
                 [NameInMap("name")]
                 [Validation(Required=false)]
@@ -120,11 +120,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
                 public string OwnerAgentName { get; set; }
 
                 /// <summary>
-                /// <para>The type of the owner. Valid values:</para>
-                /// <list type="bullet">
-                /// <item><description>MEMBER: Human user.</description></item>
-                /// <item><description>AGENT: Agent.</description></item>
-                /// </list>
+                /// <para>The owner type. Valid values: MEMBER (human) and AGENT (agent).</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>MEMBER</para>
@@ -144,7 +140,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
                 public long? OwnerUserId { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether to manually review the output. Default value: false. This feature can only be enabled for digital workers. When enabled, review tasks are automatically sent to the owner.</para>
+                /// <para>Specifies whether to manually review the output. Default value: false. This feature can be enabled only for digital workers, and review tasks are automatically sent to the owner.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>false</para>
@@ -157,14 +153,14 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
                 /// <para>The list of user IDs of the reviewers.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>example</para>
+                /// <para>[10001]</para>
                 /// </summary>
                 [NameInMap("reviewerUserIds")]
                 [Validation(Required=false)]
                 public List<long?> ReviewerUserIds { get; set; }
 
                 /// <summary>
-                /// <para>The sort order of the step.</para>
+                /// <para>The step order.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -174,7 +170,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
                 public long? SortOrder { get; set; }
 
                 /// <summary>
-                /// <para>The processing instructions for the step.</para>
+                /// <para>The step processing instructions.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Collect customer information and submit it to the owner for review</para>
@@ -184,10 +180,10 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
                 public string Specification { get; set; }
 
                 /// <summary>
-                /// <para>The ordered array of fragments. Supported types include text, mention, skill, app, files, and web_search. This field preserves the referenced identities and the order.</para>
+                /// <para>The ordered array of segments. Supported types include text, mention, skill, app, files, and web_search. The referenced identities and order are preserved.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>[{&quot;type&quot;:&quot;text&quot;,&quot;text&quot;:&quot;Collect customer information&quot;}]</para>
+                /// <para>[{&quot;type&quot;:&quot;text&quot;,&quot;content&quot;:&quot;Collect customer information&quot;}]</para>
                 /// </summary>
                 [NameInMap("specificationJson")]
                 [Validation(Required=false)]
@@ -208,7 +204,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         }
 
         /// <summary>
-        /// <para>The error message.</para>
+        /// <para>The error description.</para>
         /// 
         /// <b>Example:</b>
         /// <para>The requested resource does not exist</para>
@@ -218,7 +214,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The request tracking ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>019FF406-1B10-0065-A97D-2D1920C2A03D</para>

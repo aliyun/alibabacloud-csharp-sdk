@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
 {
     public class SyncOrgStructureShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行</para>
+        /// <para>The platform application token issued by the console. If specified, the operation is performed as the user identified by opsUserId or opsUserCode.</para>
         /// 
         /// <b>Example:</b>
         /// <para>wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string AppToken { get; set; }
 
         /// <summary>
-        /// <para>The enterprise identifier. This value must match the corpId returned by listAvailableConfigs.</para>
+        /// <para>The enterprise identifier. The value must be the same as the corpId returned by listAvailableConfigs.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string CorpId { get; set; }
 
         /// <summary>
-        /// <para>The department list. At least one root department must be included.</para>
+        /// <para>The list of departments. The list must contain at least one root department.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("departments")]
@@ -39,14 +39,14 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string DepartmentsShrink { get; set; }
 
         /// <summary>
-        /// <para>The member list. This parameter is required when syncMembers is set to true.</para>
+        /// <para>The list of members. This parameter is required when syncMembers is set to true.</para>
         /// </summary>
         [NameInMap("members")]
         [Validation(Required=false)]
         public string MembersShrink { get; set; }
 
         /// <summary>
-        /// <para>代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用</para>
+        /// <para>The proxy user identifier value, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). You must specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.</para>
         /// 
         /// <b>Example:</b>
         /// <para>alice</para>
@@ -56,7 +56,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string OpsUserCode { get; set; }
 
         /// <summary>
-        /// <para>代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用</para>
+        /// <para>The proxy user identifier value, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). You must specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10001</para>
@@ -66,7 +66,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string OpsUserId { get; set; }
 
         /// <summary>
-        /// <para>The platform type. Valid values: saml, oauth2, or custom.</para>
+        /// <para>The platform type. Valid values: saml, oauth2, and custom.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string PlatformType { get; set; }
 
         /// <summary>
-        /// <para>The SSO configuration ID. For SAML/OAuth2, this parameter is optional. If not specified, the value is automatically derived based on corpId. If multiple IdPs use the same corpId, you must explicitly specify this parameter. Otherwise, an AMBIGUOUS error is returned. This parameter is not required for custom.</para>
+        /// <para>The SSO configuration ID. This parameter is optional for SAML and OAuth2. If not specified, it is automatically derived based on corpId. If multiple IdPs use the same corpId, you must explicitly specify this parameter. Otherwise, an AMBIGUOUS error is returned. This parameter is not required for custom.</para>
         /// 
         /// <b>Example:</b>
         /// <para>exampleSsoSettingsId</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string SsoSettingsId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to synchronize member relationships. In custom mode, this parameter is forced to false.</para>
+        /// <para>Specifies whether to synchronize member relationships. This parameter is forcibly set to false in custom mode.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>

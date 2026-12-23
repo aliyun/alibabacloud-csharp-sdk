@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The total number of follows by the user for the specified object type.</para>
+        /// <para>The total number of favorites for the user (for this object type).</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public long? FavoriteCount { get; set; }
 
         /// <summary>
-        /// <para>The description of the status code.</para>
+        /// <para>The status code description.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ok</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public List<TogglePrimaryObjectFavoriteResponseBodyResults> Results { get; set; }
         public class TogglePrimaryObjectFavoriteResponseBodyResults : TeaModel {
             /// <summary>
-            /// <para>Indicates whether the object is followed after the operation.</para>
+            /// <para>Indicates whether the object is favorited after the operation.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public bool? IsFavorited { get; set; }
 
             /// <summary>
-            /// <para>The description of the status code.</para>
+            /// <para>The status code description.</para>
             /// 
             /// <b>Example:</b>
             /// <para>string_value</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string Message { get; set; }
 
             /// <summary>
-            /// <para>The ID of the aligned object: target ID or KR ID.</para>
+            /// <para>The ID of the aligned object: the objective ID or KR ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>exampleObjectId</para>

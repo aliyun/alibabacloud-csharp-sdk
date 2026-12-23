@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         /// <list type="bullet">
         /// <item><description><b>image</b>: Image.</description></item>
         /// <item><description><b>document</b>: General document.</description></item>
-        /// <item><description><b>alidoc</b>: Alibaba document.</description></item>
+        /// <item><description><b>alidoc</b>: AliDoc.</description></item>
         /// <item><description><b>text</b>: Text.</description></item>
         /// <item><description><b>video</b>: Video.</description></item>
         /// <item><description><b>audio</b>: Audio.</description></item>
@@ -72,7 +72,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string FileRecordId { get; set; }
 
         /// <summary>
-        /// <para>The Yida attachment address.</para>
+        /// <para>The Yida attachment URL.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="https://example.com/winnexo/resource">https://example.com/winnexo/resource</a></para>
@@ -82,7 +82,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string FileUrl { get; set; }
 
         /// <summary>
-        /// <para>The description of the status code.</para>
+        /// <para>The status code description.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ok</para>
@@ -112,7 +112,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The signature URL.</para>
+        /// <para>The signed URL.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="https://example.com/winnexo/resource">https://example.com/winnexo/resource</a></para>

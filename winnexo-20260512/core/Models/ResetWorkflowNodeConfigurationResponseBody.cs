@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The configuration version. Use this value as the expectedVersion when updating or restoring.</para>
+        /// <para>The configuration version. This value is used as the expectedVersion when you update or restore the configuration.</para>
         /// 
         /// <b>Example:</b>
         /// <para>3</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public long? ConfigVersion { get; set; }
 
         /// <summary>
-        /// <para>The default executor of the template.</para>
+        /// <para>The default executor for the template.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;type&quot;:&quot;AGENT&quot;,&quot;id&quot;:&quot;agent_1001&quot;}</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public ResetWorkflowNodeConfigurationResponseBodyDefaultExecutor DefaultExecutor { get; set; }
         public class ResetWorkflowNodeConfigurationResponseBodyDefaultExecutor : TeaModel {
             /// <summary>
-            /// <para>The executor ID. For USER, this is a positive integer string representing the platform user ID. For AGENT, this is the technical name of the digital employee in the workspace.</para>
+            /// <para>The ID of the executor. For USER, this is a string representing a positive integer platform user ID. For AGENT, this is the technical name of the digital worker in the workspace.</para>
             /// 
             /// <b>Example:</b>
             /// <para>agent_1001</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string Id { get; set; }
 
             /// <summary>
-            /// <para>The executor type. Valid values: USER for a real user, AGENT for a digital employee, or SYSTEM for a legacy system executor. The SYSTEM value is used only in responses.</para>
+            /// <para>The type of the executor. Valid values: USER (human user), AGENT (digital worker), or SYSTEM (legacy system executor). The SYSTEM value is used only in responses.</para>
             /// 
             /// <b>Example:</b>
             /// <para>AGENT</para>
@@ -72,7 +72,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         }
 
         /// <summary>
-        /// <para>The default model runtime profile of the template.</para>
+        /// <para>The default model runtime profile for the template.</para>
         /// 
         /// <b>Example:</b>
         /// <para>qwen-max</para>
@@ -82,7 +82,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string DefaultModel { get; set; }
 
         /// <summary>
-        /// <para>The list of user IDs for the default responsible users of the template.</para>
+        /// <para>The list of user IDs of the default responsible users for the template.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[10001]</para>
@@ -102,7 +102,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public ResetWorkflowNodeConfigurationResponseBodyEffectiveExecutor EffectiveExecutor { get; set; }
         public class ResetWorkflowNodeConfigurationResponseBodyEffectiveExecutor : TeaModel {
             /// <summary>
-            /// <para>The executor ID. For USER, this is a positive integer string representing the platform user ID. For AGENT, this is the technical name of the digital employee in the workspace.</para>
+            /// <para>The ID of the executor. For USER, this is a string representing a positive integer platform user ID. For AGENT, this is the technical name of the digital worker in the workspace.</para>
             /// 
             /// <b>Example:</b>
             /// <para>agent_1001</para>
@@ -112,7 +112,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string Id { get; set; }
 
             /// <summary>
-            /// <para>The executor type. Valid values: USER for a real user, AGENT for a digital employee, or SYSTEM for a legacy system executor. The SYSTEM value is used only in responses.</para>
+            /// <para>The type of the executor. Valid values: USER (human user), AGENT (digital worker), or SYSTEM (legacy system executor). The SYSTEM value is used only in responses.</para>
             /// 
             /// <b>Example:</b>
             /// <para>AGENT</para>
@@ -134,7 +134,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string EffectiveModel { get; set; }
 
         /// <summary>
-        /// <para>The list of user IDs for the currently effective responsible users.</para>
+        /// <para>The list of user IDs of the currently effective responsible users.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[10001]</para>
@@ -184,7 +184,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public ResetWorkflowNodeConfigurationResponseBodyOverrides Overrides { get; set; }
         public class ResetWorkflowNodeConfigurationResponseBodyOverrides : TeaModel {
             /// <summary>
-            /// <para>The overridden executor. A null value indicates the default.</para>
+            /// <para>The overridden executor. A null value indicates that the default is used.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;type&quot;:&quot;AGENT&quot;,&quot;id&quot;:&quot;agent_1001&quot;}</para>
@@ -194,7 +194,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public ResetWorkflowNodeConfigurationResponseBodyOverridesExecutor Executor { get; set; }
             public class ResetWorkflowNodeConfigurationResponseBodyOverridesExecutor : TeaModel {
                 /// <summary>
-                /// <para>The executor ID. For USER, this is a positive integer string representing the platform user ID. For AGENT, this is the technical name of the digital employee in the workspace.</para>
+                /// <para>The ID of the executor. For USER, this is a string representing a positive integer platform user ID. For AGENT, this is the technical name of the digital worker in the workspace.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>agent_1001</para>
@@ -204,7 +204,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
                 public string Id { get; set; }
 
                 /// <summary>
-                /// <para>The executor type. Valid values: USER for a real user, AGENT for a digital employee, or SYSTEM for a legacy system executor. The SYSTEM value is used only in responses.</para>
+                /// <para>The type of the executor. Valid values: USER (human user), AGENT (digital worker), or SYSTEM (legacy system executor). The SYSTEM value is used only in responses.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>AGENT</para>
@@ -216,7 +216,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             }
 
             /// <summary>
-            /// <para>The overridden model runtime profile. A null value indicates the default.</para>
+            /// <para>The overridden model runtime profile. A null value indicates that the default is used.</para>
             /// 
             /// <b>Example:</b>
             /// <para>qwen-max</para>
@@ -226,7 +226,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string Model { get; set; }
 
             /// <summary>
-            /// <para>The list of overridden responsible user IDs. A null value indicates the default.</para>
+            /// <para>The list of overridden responsible user IDs. A null value indicates that the default is used.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[10001]</para>
@@ -248,7 +248,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The state refresh cursor. This cannot be used as a configuration version.</para>
+        /// <para>The state refresh cursor. This value cannot be used as a configuration version.</para>
         /// 
         /// <b>Example:</b>
         /// <para>8</para>

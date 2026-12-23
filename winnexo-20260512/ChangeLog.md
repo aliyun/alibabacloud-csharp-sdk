@@ -1,3 +1,6 @@
+2026-12-23 Version: 1.11.1
+- Generated csharp 2026-05-12 for WinNexo.
+
 2026-11-26 Version: 1.11.0
 - Support API CreateKnowledgeBaseVoiceMeeting.
 - Support API ExecuteScheduledTask.

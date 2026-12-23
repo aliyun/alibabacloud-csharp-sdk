@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether a new plan is created in this request.</para>
+        /// <para>Indicates whether a plan is newly created in this request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The ID of the physical plan.</para>
+        /// <para>The physical plan ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>example</para>
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public long? RunSeq { get; set; }
 
         /// <summary>
-        /// <para>The ID of the work item.</para>
+        /// <para>The work item ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>example</para>

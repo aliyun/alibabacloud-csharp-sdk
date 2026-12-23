@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The knowledge graph name.</para>
+        /// <para>The graph name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>crm_graph</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string GraphName { get; set; }
 
         /// <summary>
-        /// <para>The prompt message.</para>
+        /// <para>The message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>The current zone list is illegal.</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string SchemaVersion { get; set; }
 
         /// <summary>
-        /// <para>The raw Graph Schema YAML text trimmed by READ permissions, with $ref references within the authorized subgraph retained.</para>
+        /// <para>The raw YAML text of the graph schema trimmed by READ permissions, which retains $ref within the authorized subgraph.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

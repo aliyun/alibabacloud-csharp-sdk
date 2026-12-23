@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The request trace ID.</para>
+        /// <para>The request tracking ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>019FF406-1B10-0065-A97D-2D1920C2A03D</para>
@@ -40,31 +40,31 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The single result returned when you query by todoId. This field is empty for other query types. The field set is the same as the flattened structure of getTodoDetail.</para>
+        /// <para>The single result returned when querying by todoId. This field is empty for other query types. The field set is the same as the flattened structure of getTodoDetail.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Sample to-do key-value pair</para>
+        /// <para>{&quot;todoId&quot;:&quot;todo_abc123&quot;,&quot;status&quot;:&quot;PENDING&quot;,&quot;priority&quot;:&quot;MEDIUM&quot;,&quot;title&quot;:&quot;Governance approval&quot;,&quot;summary&quot;:&quot;To-do item summary&quot;,&quot;sourceContext&quot;:{&quot;source&quot;:&quot;openapi&quot;},&quot;completedByUserId&quot;:&quot;42&quot;,&quot;completedAt&quot;:&quot;2026-10-12 10:00:00&quot;,&quot;messageId&quot;:&quot;msg-1&quot;,&quot;gmtCreate&quot;:&quot;2026-10-12 10:00:00&quot;,&quot;gmtModified&quot;:&quot;2026-10-12 10:00:00&quot;}</para>
         /// </summary>
         [NameInMap("todo")]
         [Validation(Required=false)]
         public Dictionary<string, object> Todo { get; set; }
 
         /// <summary>
-        /// <para>The multiple results returned when you query by workItemId or messageId. This field is empty for todoId queries.</para>
+        /// <para>The multiple results returned when querying by workItemId or messageId. This field is empty when querying by todoId.</para>
         /// </summary>
         [NameInMap("todos")]
         [Validation(Required=false)]
         public List<GetTodoResponseBodyTodos> Todos { get; set; }
         public class GetTodoResponseBodyTodos : TeaModel {
             /// <summary>
-            /// <para>The assignees.</para>
+            /// <para>All assignees.</para>
             /// </summary>
             [NameInMap("assignees")]
             [Validation(Required=false)]
             public List<GetTodoResponseBodyTodosAssignees> Assignees { get; set; }
             public class GetTodoResponseBodyTodosAssignees : TeaModel {
                 /// <summary>
-                /// <para>The processing time in UTC+8. This field is empty if the item is unprocessed.</para>
+                /// <para>The action time in UTC+8. This field is empty if no action is taken.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2026-10-16T10:30:00+08:00</para>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
                 public string ActedAt { get; set; }
 
                 /// <summary>
-                /// <para>The source of the assignee. Valid values: ORIGINAL and TRANSFERRED.</para>
+                /// <para>The source of the assignee. Valid values: ORIGINAL, TRANSFERRED.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>ORIGINAL</para>
@@ -114,7 +114,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
                 public string Status { get; set; }
 
                 /// <summary>
-                /// <para>The user ID of the person who transferred the task. This field is populated only when the task is transferred.</para>
+                /// <para>The user ID of the transferor. This field is populated only when the to-do item is transferred.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>43</para>
@@ -166,7 +166,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string GmtModified { get; set; }
 
             /// <summary>
-            /// <para>The ID of the assistant message. This field is empty if there is no conversation source.</para>
+            /// <para>The assistant message ID. This field is empty if there is no conversation source.</para>
             /// 
             /// <b>Example:</b>
             /// <para>msg-1</para>
@@ -186,30 +186,30 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string Priority { get; set; }
 
             /// <summary>
-            /// <para>The list of questions in the original JSONB format.</para>
+            /// <para>The question list in raw JSONB format.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>q1=Sample question</para>
+            /// <para>{&quot;Whether to approve&quot;:&quot;Approved&quot;}</para>
             /// </summary>
             [NameInMap("questions")]
             [Validation(Required=false)]
             public Dictionary<string, object> Questions { get; set; }
 
             /// <summary>
-            /// <para>The response content in the original JSONB format.</para>
+            /// <para>The answer payload in raw JSONB format.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>result=Approved</para>
+            /// <para>{&quot;answers&quot;:[{&quot;question&quot;:&quot;Whether to approve&quot;,&quot;answer&quot;:[&quot;Approved&quot;]}]}</para>
             /// </summary>
             [NameInMap("resultPayload")]
             [Validation(Required=false)]
             public Dictionary<string, object> ResultPayload { get; set; }
 
             /// <summary>
-            /// <para>The source context passed through in its original format.</para>
+            /// <para>The source context passed through as-is.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>source=openapi</para>
+            /// <para>{&quot;source&quot;:&quot;openapi&quot;}</para>
             /// </summary>
             [NameInMap("sourceContext")]
             [Validation(Required=false)]
@@ -246,7 +246,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string Title { get; set; }
 
             /// <summary>
-            /// <para>The ID of the to-do item.</para>
+            /// <para>The to-do item ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>todo_abc123</para>

@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string ConversationId { get; set; }
 
         /// <summary>
-        /// <para>The time when the share was created.</para>
+        /// <para>The creation time of the share.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1784513941206</para>

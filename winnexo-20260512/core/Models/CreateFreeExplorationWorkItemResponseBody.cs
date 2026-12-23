@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
 {
     public class CreateFreeExplorationWorkItemResponseBody : TeaModel {
         /// <summary>
-        /// <para>The technical names of the selected digital workers.</para>
+        /// <para>The technical names of the selected digital employees.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[&quot;sales-agent&quot;]</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The ID of the collaboration workspace to which the work item belongs.</para>
+        /// <para>The ID of the collaboration workspace.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cg_9401</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string CollaborationGroupId { get; set; }
 
         /// <summary>
-        /// <para>The actual group topic ID, which can be associated in queryWorkItemFeed. It cannot be used as a workItemId in Workflow.</para>
+        /// <para>The actual group topic ID, which can be associated in queryWorkItemFeed. This ID cannot be used as a Workflow workItemId.</para>
         /// 
         /// <b>Example:</b>
         /// <para>conv_20261105_9f2c</para>
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The request tracking ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>019FF406-1B10-0065-A97D-2D1920C2A03D</para>

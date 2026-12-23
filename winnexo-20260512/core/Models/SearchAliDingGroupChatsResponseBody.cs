@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public List<SearchAliDingGroupChatsResponseBodyItems> Items { get; set; }
         public class SearchAliDingGroupChatsResponseBodyItems : TeaModel {
             /// <summary>
-            /// <para>The conversation ID. This ID is typically used for JSSDK.</para>
+            /// <para>The conversation ID, which is generally used for JSSDK.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cid-example</para>
@@ -47,13 +47,13 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string ChatId { get; set; }
 
             /// <summary>
-            /// <para>The conversation type. Valid values:</para>
+            /// <para>The type of the conversation:</para>
             /// <list type="bullet">
-            /// <item><description><b>0</b>: one-on-one chat.</description></item>
-            /// <item><description><b>1</b>: group chat.</description></item>
+            /// <item><description><b>0</b>: One-on-one chat</description></item>
+            /// <item><description><b>1</b>: Group chat</description></item>
             /// </list>
             /// <remarks>
-            /// <para>For a one-on-one chat, you do not need to specify <b>openConversationId</b>. Specify the employee ID in <b>receiverUserIdList</b>. For a one-on-one chat between two users, specify the employee ID of either user. For a one-on-one chat between a user and a bot, specify the employee ID of the user.</para>
+            /// <para>For a one-on-one chat, <b>openConversationId</b> is not required. Set <b>receiverUserIdList</b> to the employee ID. For a one-on-one chat between two users, specify the employee ID of either user. For a one-on-one chat between a user and a bot, specify the employee ID of the user.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string ConversationType { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the current user has enabled the Do Not Disturb mode.</para>
+            /// <para>Indicates whether the current user has enabled the do-not-disturb mode.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -86,7 +86,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         }
 
         /// <summary>
-        /// <para>The description of the status code.</para>
+        /// <para>The status code description.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ok</para>

@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string OriginalUrl { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The request tracking ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>019FF406-1B10-0065-A97D-2D1920C2A03D</para>
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string SourceId { get; set; }
 
         /// <summary>
-        /// <para>The status of the resource. A value of RUNNING indicates that the request is accepted but the crawling and parsing are not completed.</para>
+        /// <para>The status of the resource. A value of RUNNING indicates that the request is accepted, but the crawling and parsing processes are not completed.</para>
         /// 
         /// <b>Example:</b>
         /// <para>RUNNING</para>

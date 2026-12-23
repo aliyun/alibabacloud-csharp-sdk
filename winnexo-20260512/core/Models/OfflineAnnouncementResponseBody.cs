@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public long? AnnouncementId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the status was changed.</para>
+        /// <para>Indicates whether the status is changed.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string GmtModified { get; set; }
 
         /// <summary>
-        /// <para>The prompt message.</para>
+        /// <para>The message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>successful</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The data source status after re-parsing.</para>
+        /// <para>The data source status after reparsing.</para>
         /// 
         /// <b>Example:</b>
         /// <para>OFFLINE</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>The user who performed the update.</para>
+        /// <para>The updater.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10001</para>

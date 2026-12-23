@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
 {
     public class ListPersonalSourcesByObjectResponseBody : TeaModel {
         /// <summary>
-        /// <para>业务状态码：成功为 200，失败为后端错误码（ERR.* / InvalidParameter.*）</para>
+        /// <para>The status code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -20,17 +20,17 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>错误描述，成功时为 success</para>
+        /// <para>The description of the status code.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>请求的资源不存在</para>
+        /// <para>The requested resource does not exist</para>
         /// </summary>
         [NameInMap("message")]
         [Validation(Required=false)]
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>当前页码</para>
+        /// <para>The current page number.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public long? Page { get; set; }
 
         /// <summary>
-        /// <para>每页条数</para>
+        /// <para>The page size.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public long? PageSize { get; set; }
 
         /// <summary>
-        /// <para>请求追踪 ID</para>
+        /// <para>The request tracking ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>019FF406-1B10-0065-A97D-2D1920C2A03D</para>
@@ -60,14 +60,14 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>当前页资源列表；空数组表示当前页没有可见匹配资源</para>
+        /// <para>The referenced sources. The key is the project name, and the value is the list of selected Logstores under the project, which is consistent with the structure submitted during creation. <c>[&quot;*&quot;]</c> indicates all Logstores under the project. Otherwise, it is a list of exact Logstore names. If no source is referenced, an empty object <c>{}</c> is returned.</para>
         /// </summary>
         [NameInMap("sources")]
         [Validation(Required=false)]
         public List<ListPersonalSourcesByObjectResponseBodySources> Sources { get; set; }
         public class ListPersonalSourcesByObjectResponseBodySources : TeaModel {
             /// <summary>
-            /// <para>资源描述，可为空</para>
+            /// <para>The pipeline description.</para>
             /// 
             /// <b>Example:</b>
             /// <para>user-data test user_data_test fa6c967-20260928141235</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>权限过滤后选择的代表目录 ID；不暴露不可读目录</para>
+            /// <para>The ID of the enterprise knowledge base directory, which recursively includes failed resources in subdirectories.</para>
             /// 
             /// <b>Example:</b>
             /// <para>root</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string DirectoryId { get; set; }
 
             /// <summary>
-            /// <para>资源名称</para>
+            /// <para>The updated name of the filter view.</para>
             /// 
             /// <b>Example:</b>
             /// <para>openapi-personal-public-url-7vw69qzc</para>
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>资源范围，固定为 PERSONAL</para>
+            /// <para>The business travel scale of the integrated party.</para>
             /// 
             /// <b>Example:</b>
             /// <para>read:user,read:repo,write:repo,read:org,read:group</para>
@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string Scope { get; set; }
 
             /// <summary>
-            /// <para>资源 ID</para>
+            /// <para>The ID of the data source.</para>
             /// 
             /// <b>Example:</b>
             /// <para>src-da170aem1hkj8qfor7ig</para>
@@ -117,7 +117,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string SourceId { get; set; }
 
             /// <summary>
-            /// <para>资源类型，如 TEXT、FILE、ONLINE_DOC、VOICE_MEETING 等</para>
+            /// <para>The type of the skill source.</para>
             /// 
             /// <b>Example:</b>
             /// <para>BUILTIN</para>
@@ -127,7 +127,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
             public string SourceType { get; set; }
 
             /// <summary>
-            /// <para>资源实际处理状态，如 READY、RUNNING、PENDING、FAILED 等</para>
+            /// <para>The status.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Stopped</para>
@@ -139,7 +139,7 @@ namespace AlibabaCloud.SDK.WinNexo20260512.Models
         }
 
         /// <summary>
-        /// <para>权限过滤并按 Source ID 去重后的匹配总数</para>
+        /// <para>The total number of entries.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
