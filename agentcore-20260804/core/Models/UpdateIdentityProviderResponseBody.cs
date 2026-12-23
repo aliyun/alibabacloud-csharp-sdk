@@ -76,7 +76,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             }
 
             /// <summary>
-            /// <para>General CRUD operations support DingTalk, Feishu, and CustomSSO. SP queries support only CustomSSO. The SCIM path uses the CustomSSO shared pool.</para>
+            /// <para>The type of the external identity provider. DingTalk indicates DingTalk, Feishu indicates Lark, WeCom indicates WeCom, and CustomSSO indicates custom single sign-on.</para>
             /// 
             /// <b>Example:</b>
             /// <para>CustomSSO</para>
@@ -86,21 +86,21 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string IdentityProviderType { get; set; }
 
             /// <summary>
-            /// <para>Do not pass true during CustomSSO initialization. A valid SAML configuration must be saved before enabling. Disabling it does not delete the configuration. In the event of an asynchronous failure, this expected value does not indicate that it has taken effect upstream.</para>
+            /// <para>Specifies the expected value of the saved logon switch. Disabling logon retains the existing SAML or OIDC configurations and does not disable SCIM. If an asynchronous update fails, this value alone cannot prove that the upstream configuration has taken effect.</para>
             /// </summary>
             [NameInMap("loginEnabled")]
             [Validation(Required=false)]
             public bool? LoginEnabled { get; set; }
 
             /// <summary>
-            /// <para>The security summary of the expected configuration, which does not include credentials. The original SAML fields and their meanings are retained.</para>
+            /// <para>The OIDC public configuration summary.</para>
             /// </summary>
             [NameInMap("oidc")]
             [Validation(Required=false)]
             public UpdateIdentityProviderResponseBodyDataOidc Oidc { get; set; }
             public class UpdateIdentityProviderResponseBodyDataOidc : TeaModel {
                 /// <summary>
-                /// <para>The absolute HTTPS URL required in manual mode. Do not specify this parameter in discovery mode.</para>
+                /// <para>The authorization endpoint.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para><a href="https://idp.example.com/authorize">https://idp.example.com/authorize</a></para>
@@ -110,7 +110,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string AuthorizationEndpoint { get; set; }
 
                 /// <summary>
-                /// <para>The default value is client_secret_post. If the value is none, PKCE must be enabled.</para>
+                /// <para>The client authentication method.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>client_secret_post</para>
@@ -120,7 +120,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string ClientAuthMethod { get; set; }
 
                 /// <summary>
-                /// <para>The client identifier registered in the external IdP, which is different from the Matrix client. In-place replacement is not supported after configuration.</para>
+                /// <para>The client ID of the external IdP.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>example-client</para>
@@ -130,7 +130,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string ClientId { get; set; }
 
                 /// <summary>
-                /// <para>The absolute HTTPS discovery endpoint. This parameter is mutually exclusive with manually entered endpoints.</para>
+                /// <para>The OIDC Discovery URL.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para><a href="https://idp.example.com/.well-known/openid-configuration">https://idp.example.com/.well-known/openid-configuration</a></para>
@@ -140,7 +140,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string DiscoveryEndpoint { get; set; }
 
                 /// <summary>
-                /// <para>The absolute HTTPS issuer of the external IdP. In-place replacement is not supported after configuration.</para>
+                /// <para>OIDC Issuer</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para><a href="https://idp.example.com">https://idp.example.com</a></para>
@@ -150,7 +150,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string Issuer { get; set; }
 
                 /// <summary>
-                /// <para>The absolute HTTPS URL required in manual mode. Do not specify this parameter in discovery mode.</para>
+                /// <para>The JWKS URL.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para><a href="https://idp.example.com/jwks">https://idp.example.com/jwks</a></para>
@@ -160,7 +160,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string JwksUri { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether PKCE is enabled. The default value is true. This parameter must be set to true when no client authentication is used.</para>
+                /// <para>Specifies whether to enable PKCE.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -170,7 +170,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public bool? PkceRequired { get; set; }
 
                 /// <summary>
-                /// <para>The array of strings. It must include openid. The default values are openid, profile, and email.</para>
+                /// <para>OIDC Scopes</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>[&quot;openid&quot;,&quot;profile&quot;,&quot;email&quot;]</para>
@@ -180,7 +180,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public List<string> Scopes { get; set; }
 
                 /// <summary>
-                /// <para>The claim name in the ID token used to match the SCIM externalId. If omitted during the initial configuration, the default value is sub. If omitted during an update, the saved value is retained. For Azure, you can specify oid. The value must be non-empty and cannot contain whitespace characters. When queried, oidc returns the saved value, while oidcConfiguration returns the actual upstream value, which may be empty.</para>
+                /// <para>The claim associated with the logon user.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>oid</para>
@@ -190,7 +190,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string SsoMappingClaim { get; set; }
 
                 /// <summary>
-                /// <para>The absolute HTTPS URL required in manual mode. Do not specify this parameter in discovery mode.</para>
+                /// <para>The token endpoint.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para><a href="https://idp.example.com/token">https://idp.example.com/token</a></para>
@@ -200,7 +200,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string TokenEndpoint { get; set; }
 
                 /// <summary>
-                /// <para>The optional absolute HTTPS URL in manual mode. Do not specify this parameter in discovery mode.</para>
+                /// <para>The UserInfo endpoint.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para><a href="https://idp.example.com/userinfo">https://idp.example.com/userinfo</a></para>
@@ -212,7 +212,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             }
 
             /// <summary>
-            /// <para>The logon protocol for CustomSSO. Currently, only SAML is supported. You can pass SAML when saving the SAML configuration. You can omit this parameter if you only modify loginEnabled. DingTalk and Feishu do not accept this field.</para>
+            /// <para>The logon protocol currently used by CustomSSO. Valid values: SAML and OIDC.</para>
             /// 
             /// <b>Example:</b>
             /// <para>SAML</para>
@@ -281,14 +281,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether synchronization is enabled. Do not pass true during CustomSSO initialization. You can only update this value later by calling UpdateIdentityProviderSCIM. Evaluate the result in combination with operationStatus.</para>
+            /// <para>Specifies the expected value of the address book synchronization switch. WeCom requires an address book callback to receive incremental events. Do not set this parameter to true during CustomSSO initialization. You can only update this value later by calling UpdateIdentityProviderSCIM, and you must determine the result based on operationStatus.</para>
             /// </summary>
             [NameInMap("syncEnabled")]
             [Validation(Required=false)]
             public bool? SyncEnabled { get; set; }
 
             /// <summary>
-            /// <para>Follows the definition of the department-based synchronization scope. If omitted during creation, the default value is AllAuthorized. The initial vendor synchronization is determined by syncOnBind. If omitted or set to null during an update, the original value is retained. Updating and saving the scope does not automatically execute full synchronization.</para>
+            /// <para>The saved synchronization scope for DingTalk or Lark. WeCom does not support synchronization for specified departments.</para>
             /// </summary>
             [NameInMap("syncScope")]
             [Validation(Required=false)]

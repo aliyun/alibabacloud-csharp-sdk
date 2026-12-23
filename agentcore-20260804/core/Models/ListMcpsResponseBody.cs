@@ -277,13 +277,18 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             [Validation(Required=false)]
             public ListMcpsResponseBodyItemsDeploymentConfig DeploymentConfig { get; set; }
             public class ListMcpsResponseBodyItemsDeploymentConfig : TeaModel {
+                /// <term><b>Obsolete</b></term>
+                /// 
                 /// <summary>
                 /// <para>The MCP entry access control.</para>
                 /// </summary>
                 [NameInMap("accessControl")]
                 [Validation(Required=false)]
+                [Obsolete]
                 public ListMcpsResponseBodyItemsDeploymentConfigAccessControl AccessControl { get; set; }
                 public class ListMcpsResponseBodyItemsDeploymentConfigAccessControl : TeaModel {
+                    /// <term><b>Obsolete</b></term>
+                    /// 
                     /// <summary>
                     /// <para>The reference to the AgentCore credential when the mode is CREDENTIAL.</para>
                     /// 
@@ -292,15 +297,21 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     /// </summary>
                     [NameInMap("credentialId")]
                     [Validation(Required=false)]
+                    [Obsolete]
                     public string CredentialId { get; set; }
 
+                    /// <term><b>Obsolete</b></term>
+                    /// 
                     /// <summary>
                     /// <para>Specifies whether entry access control is enabled.</para>
                     /// </summary>
                     [NameInMap("enabled")]
                     [Validation(Required=false)]
+                    [Obsolete]
                     public bool? Enabled { get; set; }
 
+                    /// <term><b>Obsolete</b></term>
+                    /// 
                     /// <summary>
                     /// <para>The access control mode. ANONYMOUS indicates anonymous access, and CREDENTIAL indicates that AgentCore access credentials are used.</para>
                     /// 
@@ -309,6 +320,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     /// </summary>
                     [NameInMap("mode")]
                     [Validation(Required=false)]
+                    [Obsolete]
                     public string Mode { get; set; }
 
                 }
@@ -399,6 +411,26 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     [NameInMap("language")]
                     [Validation(Required=false)]
                     public string Language { get; set; }
+
+                    /// <summary>
+                    /// <para>当前阿里云账号下与工作空间同地域且以 agentcore- 开头的 OSS Bucket 名称（匹配 AliyunServiceRoleForAgentCore 默认 oss:GetObject 授权范围），需与 ossObjectName 成对提供，与 codePackageToken 互斥；更新时显式传入会触发新部署代次，查询时原样回显，平台不留存副本</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>agentcore-my-bucket-hz</para>
+                    /// </summary>
+                    [NameInMap("ossBucketName")]
+                    [Validation(Required=false)]
+                    public string OssBucketName { get; set; }
+
+                    /// <summary>
+                    /// <para>客户自有同地域 OSS Bucket 中的 ZIP 代码包相对对象键（.zip 结尾，不以 / 或 \ 开头），需与 ossBucketName 成对提供；更新时显式传入会触发新部署代次，查询时原样回显</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>mcp/releases/server-v1.zip</para>
+                    /// </summary>
+                    [NameInMap("ossObjectName")]
+                    [Validation(Required=false)]
+                    public string OssObjectName { get; set; }
 
                 }
 

@@ -174,44 +174,56 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public List<string> CustomTags { get; set; }
 
             /// <summary>
-            /// <para>The deployment configuration patch for CODE_PACKAGE MCP. Object fields are merged hierarchically. To retain the current code package, omit CodeConfiguration.CodePackageToken and the server reuses the deployed code package. To replace the code package, pass a new non-empty token. CodePackageUrl is supported only in CreateMcp and is not supported during updates.</para>
+            /// <para>The deployment configuration patch for CODE_PACKAGE MCP. Object fields are merged hierarchically. To retain the current code package, omit CodeConfiguration.CodePackageToken, and the server reuses the currently deployed code package. To replace the code package, pass a new non-empty token. CodePackageUrl is only supported in CreateMcp and is not supported during updates.</para>
             /// </summary>
             [NameInMap("deploymentConfig")]
             [Validation(Required=false)]
             public UpdateMcpRequestBodyDeploymentConfig DeploymentConfig { get; set; }
             public class UpdateMcpRequestBodyDeploymentConfig : TeaModel {
+                /// <term><b>Obsolete</b></term>
+                /// 
                 /// <summary>
                 /// <para>The MCP entry access control.</para>
                 /// </summary>
                 [NameInMap("accessControl")]
                 [Validation(Required=false)]
+                [Obsolete]
                 public UpdateMcpRequestBodyDeploymentConfigAccessControl AccessControl { get; set; }
                 public class UpdateMcpRequestBodyDeploymentConfigAccessControl : TeaModel {
+                    /// <term><b>Obsolete</b></term>
+                    /// 
                     /// <summary>
-                    /// <para>The AgentCore credential referenced when the mode is CREDENTIAL.</para>
+                    /// <para>References an AgentCore credential when mode is set to CREDENTIAL.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>credential-id</para>
                     /// </summary>
                     [NameInMap("credentialId")]
                     [Validation(Required=false)]
+                    [Obsolete]
                     public string CredentialId { get; set; }
 
+                    /// <term><b>Obsolete</b></term>
+                    /// 
                     /// <summary>
                     /// <para>Specifies whether to enable entry access control.</para>
                     /// </summary>
                     [NameInMap("enabled")]
                     [Validation(Required=false)]
+                    [Obsolete]
                     public bool? Enabled { get; set; }
 
+                    /// <term><b>Obsolete</b></term>
+                    /// 
                     /// <summary>
-                    /// <para>The access control mode. ANONYMOUS indicates anonymous access, and CREDENTIAL indicates authentication using AgentCore access credentials.</para>
+                    /// <para>ANONYMOUS indicates anonymous access. CREDENTIAL indicates the use of AgentCore access credentials.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>CREDENTIAL</para>
                     /// </summary>
                     [NameInMap("mode")]
                     [Validation(Required=false)]
+                    [Obsolete]
                     public string Mode { get; set; }
 
                 }
@@ -302,6 +314,26 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     [NameInMap("language")]
                     [Validation(Required=false)]
                     public string Language { get; set; }
+
+                    /// <summary>
+                    /// <para>The name of the OSS bucket that belongs to the current Alibaba Cloud account, is in the same region as the workspace, and starts with agentcore- (matching the default oss:GetObject authorization scope of AliyunServiceRoleForAgentCore). This parameter must be provided in pairs with ossObjectName and is mutually exclusive with codePackageToken. Explicitly passing this parameter during an update triggers a new deployment generation. The value is returned as-is during queries, and the platform does not retain a copy.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>agentcore-my-bucket-hz</para>
+                    /// </summary>
+                    [NameInMap("ossBucketName")]
+                    [Validation(Required=false)]
+                    public string OssBucketName { get; set; }
+
+                    /// <summary>
+                    /// <para>The relative object key of the ZIP code package in the customer&quot;s OSS bucket in the same region. The key must end with .zip and cannot start with / or . This parameter must be provided in pairs with ossBucketName. Explicitly passing this parameter during an update triggers a new deployment generation. The value is returned as-is during queries.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>mcp/releases/server-v1.zip</para>
+                    /// </summary>
+                    [NameInMap("ossObjectName")]
+                    [Validation(Required=false)]
+                    public string OssObjectName { get; set; }
 
                 }
 

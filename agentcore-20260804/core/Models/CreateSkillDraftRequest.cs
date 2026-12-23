@@ -37,6 +37,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string CommitMsg { get; set; }
 
             /// <summary>
+            /// <b>Example:</b>
+            /// <para>代码审查助手</para>
+            /// </summary>
+            [NameInMap("displayName")]
+            [Validation(Required=false)]
+            public string DisplayName { get; set; }
+
+            /// <summary>
             /// <para>The JSON string of the skill card, which contains the complete skill information.</para>
             /// 
             /// <b>Example:</b>

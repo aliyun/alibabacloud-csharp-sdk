@@ -183,14 +183,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public long? TaskCount { get; set; }
 
             /// <summary>
-            /// <para>Returns all custom conditions with default values populated. Extraction is triggered when any condition is met. This field is not returned when the system default strategy is used.</para>
+            /// <para>The configured custom trigger conditions. This field is not returned when the system default policy is used.</para>
             /// </summary>
             [NameInMap("trigger")]
             [Validation(Required=false)]
             public GetMemoryRuleResponseBodyDataTrigger Trigger { get; set; }
             public class GetMemoryRuleResponseBodyDataTrigger : TeaModel {
                 /// <summary>
-                /// <para>The trigger interval. Timing starts when the server receives the earliest message to be extracted in the same session, and extraction is triggered when the specified interval is reached. Subsequent messages do not reset the timer. Extraction is not triggered when there are no messages to be extracted. Unit: seconds. Valid values: 10 to 3,000. Default value: 20.</para>
+                /// <para>The trigger interval. Extraction is triggered after a specified duration elapses, starting from the first new message in a session. Valid values: 10 to 3000 seconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>60</para>
@@ -203,7 +203,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public int? IntervalSeconds { get; set; }
 
                 /// <summary>
-                /// <para>The threshold for the number of messages to be extracted in the same session. Extraction is triggered when the cumulative number of messages reaches this value. Each message is counted once, regardless of the role and message type. Valid values: 1 to 50. Default value: 6.</para>
+                /// <para>The message count threshold. Extraction is triggered when the cumulative number of new messages in a session reaches the specified value. Valid values: 1 to 50.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>5</para>
@@ -216,7 +216,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public int? MessageCount { get; set; }
 
                 /// <summary>
-                /// <para>The threshold for the number of tokens in the text of messages to be extracted in the same session. Extraction is triggered when the cumulative number of tokens reaches this value. Valid values: 100 to 500,000. Default value: 5,000.</para>
+                /// <para>The token count threshold. Extraction is triggered when the cumulative number of tokens in new messages within a session reaches the specified value. Valid values: 100 to 500000. If the message count threshold is not configured, extraction is also triggered after 100 messages accumulate.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1024</para>

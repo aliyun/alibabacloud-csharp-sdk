@@ -141,38 +141,50 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             [Validation(Required=false)]
             public InstallMcpMarketItemRequestBodyDeploymentConfig DeploymentConfig { get; set; }
             public class InstallMcpMarketItemRequestBodyDeploymentConfig : TeaModel {
+                /// <term><b>Obsolete</b></term>
+                /// 
                 /// <summary>
-                /// <para>The MCP entry access control.</para>
+                /// <para>The MCP entry point access control.</para>
                 /// </summary>
                 [NameInMap("accessControl")]
                 [Validation(Required=false)]
+                [Obsolete]
                 public InstallMcpMarketItemRequestBodyDeploymentConfigAccessControl AccessControl { get; set; }
                 public class InstallMcpMarketItemRequestBodyDeploymentConfigAccessControl : TeaModel {
+                    /// <term><b>Obsolete</b></term>
+                    /// 
                     /// <summary>
-                    /// <para>References an AgentCore credential when the mode is CREDENTIAL.</para>
+                    /// <para>References an AgentCore credential when mode is set to CREDENTIAL.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>credential-id</para>
                     /// </summary>
                     [NameInMap("credentialId")]
                     [Validation(Required=false)]
+                    [Obsolete]
                     public string CredentialId { get; set; }
 
+                    /// <term><b>Obsolete</b></term>
+                    /// 
                     /// <summary>
-                    /// <para>Specifies whether to enable entry access control.</para>
+                    /// <para>Specifies whether to enable entry point access control.</para>
                     /// </summary>
                     [NameInMap("enabled")]
                     [Validation(Required=false)]
+                    [Obsolete]
                     public bool? Enabled { get; set; }
 
+                    /// <term><b>Obsolete</b></term>
+                    /// 
                     /// <summary>
-                    /// <para>ANONYMOUS indicates anonymous access, and CREDENTIAL indicates the use of AgentCore access credentials.</para>
+                    /// <para>ANONYMOUS indicates anonymous access. CREDENTIAL indicates that AgentCore access credentials are used.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>CREDENTIAL</para>
                     /// </summary>
                     [NameInMap("mode")]
                     [Validation(Required=false)]
+                    [Obsolete]
                     public string Mode { get; set; }
 
                 }
@@ -273,6 +285,26 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     [NameInMap("language")]
                     [Validation(Required=false)]
                     public string Language { get; set; }
+
+                    /// <summary>
+                    /// <para>The name of the OSS bucket that belongs to the current Alibaba Cloud account, is in the same region as the workspace, and starts with agentcore-. This matches the default oss:GetObject authorization scope of AliyunServiceRoleForAgentCore. You must provide this parameter together with ossObjectName. This parameter is mutually exclusive with codePackageToken and codePackageUrl. Function Compute directly pulls the package for deployment, and the platform does not retain a copy.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>agentcore-my-bucket-hz</para>
+                    /// </summary>
+                    [NameInMap("ossBucketName")]
+                    [Validation(Required=false)]
+                    public string OssBucketName { get; set; }
+
+                    /// <summary>
+                    /// <para>The relative object key of the ZIP code package in the customer-owned OSS bucket in the same region. The key must end with .zip and cannot start with / or . You must provide this parameter together with ossBucketName.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>mcp/releases/server-v1.zip</para>
+                    /// </summary>
+                    [NameInMap("ossObjectName")]
+                    [Validation(Required=false)]
+                    public string OssObjectName { get; set; }
 
                 }
 

@@ -27,6 +27,16 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string CommitMsg { get; set; }
 
             /// <summary>
+            /// <para>The display name of the skill. This parameter is optional. The name can be up to 128 Unicode characters in length and cannot contain line breaks or control characters.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>Code Review Assistant</para>
+            /// </summary>
+            [NameInMap("displayName")]
+            [Validation(Required=false)]
+            public string DisplayName { get; set; }
+
+            /// <summary>
             /// <para>The name of the OSS object.</para>
             /// <para>This parameter is required.</para>
             /// 
@@ -48,7 +58,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public bool? Overwrite { get; set; }
 
             /// <summary>
-            /// <para>Specifies the target version number for the upload. This parameter is optional and serves as a fallback when no version information is included in the ZIP package.</para>
+            /// <para>Specifies the target version for the upload. This parameter is optional and serves as a fallback when the ZIP file does not contain version information.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1.0.0</para>

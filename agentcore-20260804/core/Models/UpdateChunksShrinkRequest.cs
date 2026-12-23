@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
 {
     public class UpdateChunksShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>同一资产内最多 100 条。</para>
+        /// <para>A maximum of 100 items within the same asset.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("body")]

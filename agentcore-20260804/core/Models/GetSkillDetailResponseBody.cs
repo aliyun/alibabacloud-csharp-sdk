@@ -37,6 +37,17 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string Description { get; set; }
 
             /// <summary>
+            /// <b>Example:</b>
+            /// <para>代码审查助手</para>
+            /// 
+            /// <b>if can be null:</b>
+            /// <c>true</c>
+            /// </summary>
+            [NameInMap("displayName")]
+            [Validation(Required=false)]
+            public string DisplayName { get; set; }
+
+            /// <summary>
             /// <para>The total number of downloads.</para>
             /// 
             /// <b>Example:</b>
