@@ -20,6 +20,8 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
         public string LogStoreName { get; set; }
 
         /// <summary>
+        /// <para>The name of the Simple Log Service project.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>wafng-project-xxxxxxx-cn-hangzhou</para>
         /// </summary>
@@ -41,7 +43,7 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
         public bool? ProjectName { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>D7861F61-5B61-<b><b>-A47C-6B19160</b></b>*</para>

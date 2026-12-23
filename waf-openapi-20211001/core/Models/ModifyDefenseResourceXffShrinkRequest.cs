@@ -75,6 +75,16 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
         public List<string> CustomHeaders { get; set; }
 
         /// <summary>
+        /// <para>The description of the protected object. The description can be up to 128 characters in length and can contain Chinese characters, English letters, digits, half-width spaces, underscores (_), colons (:), periods (.), and hyphens (-).</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>test: Web_01.-</para>
+        /// </summary>
+        [NameInMap("Description")]
+        [Validation(Required=false)]
+        public string Description { get; set; }
+
+        /// <summary>
         /// <para>Instance ID of the WAF instance.</para>
         /// <remarks>
         /// <para>You can call the <a href="https://help.aliyun.com/document_detail/433756.html">DescribeInstance</a> operation to query instance ID of the WAF instance.</para>

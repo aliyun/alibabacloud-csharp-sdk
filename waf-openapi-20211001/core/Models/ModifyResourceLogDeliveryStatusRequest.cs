@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
 {
     public class ModifyResourceLogDeliveryStatusRequest : TeaModel {
         /// <summary>
-        /// <para>The name of the log delivery configuration.</para>
+        /// <para>The name of the external log delivery configuration.</para>
         /// <remarks>
-        /// <para>This parameter is required when you enable log delivery by setting <b>Status</b> to <b>true</b>.</para>
+        /// <para>If you enable external log delivery by setting <b>Status</b> to <b>true</b>, you must specify this parameter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -25,7 +25,7 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
         /// <summary>
         /// <para>The ID of the WAF instance.</para>
         /// <remarks>
-        /// <para>Call the <a href="https://help.aliyun.com/document_detail/433756.html">DescribeInstance</a> operation to query the ID of the WAF instance.</para>
+        /// <para>You can call <a href="https://help.aliyun.com/document_detail/433756.html">DescribeInstance</a> to query the ID of the WAF instance.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -53,7 +53,7 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The protected object for which you want to modify the log delivery status.</para>
+        /// <para>The protected object to be modified.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -74,11 +74,11 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
         public string ResourceManagerResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether to enable log delivery for the protected object. Valid values:</para>
+        /// <para>The external log delivery status of the protected object. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>true</b>: enables log delivery.</para>
+        /// <item><description><para><b>true</b>: enabled</para>
         /// </description></item>
-        /// <item><description><para><b>false</b>: disables log delivery.</para>
+        /// <item><description><para><b>false</b>: shutdown</para>
         /// </description></item>
         /// </list>
         /// <para>This parameter is required.</para>

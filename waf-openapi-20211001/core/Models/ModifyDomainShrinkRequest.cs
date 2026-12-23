@@ -46,6 +46,20 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
         public string DomainId { get; set; }
 
         /// <summary>
+        /// <para>Specifies whether to enable dry run mode. If this parameter is not specified, a regular request is sent. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description><b>true</b>: A dry run request is sent. The system only checks whether the request meets the execution conditions and does not perform the specified operation. If the dry run fails, the corresponding error code is returned. If the dry run succeeds, the error code Waf.Pullin.DryRunOperation is returned.</description></item>
+        /// <item><description><b>false</b>: A regular request is sent. The specified operation is performed if the check succeeds.</description></item>
+        /// </list>
+        /// 
+        /// <b>Example:</b>
+        /// <para>false</para>
+        /// </summary>
+        [NameInMap("DryRun")]
+        [Validation(Required=false)]
+        public bool? DryRun { get; set; }
+
+        /// <summary>
         /// <para>The ID of the WAF instance.</para>
         /// <remarks>
         /// <para>You can call the <a href="https://help.aliyun.com/document_detail/433756.html">DescribeInstance</a> operation to query the ID of the WAF instance.</para>

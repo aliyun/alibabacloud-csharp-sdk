@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
         public string CertName { get; set; }
 
         /// <summary>
-        /// <para>The content of the SM encryption certificate.</para>
+        /// <para>The content of the SM certificate. The content must be in PEM format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>-----BEGIN CERTIFICATE-----</para>
@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
         public string EncryptCertificate { get; set; }
 
         /// <summary>
-        /// <para>The private key content of the SM encryption certificate.</para>
+        /// <para>The private key content of the SM certificate. The content must be in PEM format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>-----BEGIN PRIVATE KEY-----</para>
@@ -84,7 +84,7 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
         public string ResourceManagerResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>The content of the SM signing certificate.</para>
+        /// <para>The content of the signing certificate for the SM certificate. The content must be in PEM format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>-----BEGIN CERTIFICATE-----</para>
@@ -96,7 +96,7 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
         public string SignCertificate { get; set; }
 
         /// <summary>
-        /// <para>The private key content of the SM signing certificate.</para>
+        /// <para>The private key content of the signing certificate for the SM certificate. The content must be in PEM format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>-----BEGIN PRIVATE KEY-----</para>

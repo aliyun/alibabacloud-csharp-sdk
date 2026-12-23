@@ -21,7 +21,18 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
         public string DefenseScene { get; set; }
 
         /// <summary>
-        /// <para>The sub-scenario of the protection template. This parameter is supported only for the advanced bot management scenario.</para>
+        /// <para>The sub-scenario of security protection template. This parameter is required only when security protection scenario (<b>DefenseScene</b>) is set to <b>bot_manager</b> or <b>apisec_shield</b>. For other protection scenarios, you do not need to specify this parameter.</para>
+        /// <para>Valid values when <b>DefenseScene</b> is set to <b>bot_manager</b> (Bot Management):</para>
+        /// <list type="bullet">
+        /// <item><description><b>web</b>: the Web scenario template</description></item>
+        /// <item><description><b>app</b>: the App scenario template</description></item>
+        /// <item><description><b>bot_custom_acl</b>: the advanced custom rule template</description></item>
+        /// </list>
+        /// <para>Valid values when <b>DefenseScene</b> is set to <b>apisec_shield</b> (API Security):</para>
+        /// <list type="bullet">
+        /// <item><description><b>sensimask</b>: the sensitive data masking template</description></item>
+        /// <item><description><b>swagger</b>: the API contract validation template</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>web</para>

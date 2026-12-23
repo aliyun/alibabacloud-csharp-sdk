@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
         public string CustomHeadersShrink { get; set; }
 
         /// <summary>
-        /// <para>The description of the protected object.</para>
+        /// <para>The description of the protected object. The description can be up to 128 characters in length and can contain Chinese characters, English letters, digits, half-width spaces, underscores (_), colons (:), periods (.), and hyphens (-).</para>
         /// 
         /// <b>Example:</b>
         /// <para>ResourceTest</para>
@@ -45,6 +45,20 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
         [NameInMap("Detail")]
         [Validation(Required=false)]
         public string Detail { get; set; }
+
+        /// <summary>
+        /// <para>Specifies whether to enable dry run mode. If this parameter is not specified, a normal request is sent. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description><b>true</b>: Performs a dry run. The system only checks whether the request meets the execution conditions and does not perform the specified operation. If the dry run fails, the corresponding error code is returned. If the dry run succeeds, the error code Defense.Control.DryRunOperation is returned.</description></item>
+        /// <item><description><b>false</b>: Sends a normal request. The specified operation is performed after the check succeeds.</description></item>
+        /// </list>
+        /// 
+        /// <b>Example:</b>
+        /// <para>false</para>
+        /// </summary>
+        [NameInMap("DryRun")]
+        [Validation(Required=false)]
+        public bool? DryRun { get; set; }
 
         /// <summary>
         /// <para>The ID of the WAF instance.</para>

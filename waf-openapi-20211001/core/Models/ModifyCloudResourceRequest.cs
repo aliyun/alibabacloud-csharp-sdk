@@ -23,6 +23,20 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
         public string CloudResourceId { get; set; }
 
         /// <summary>
+        /// <para>Specifies whether to enable the dry run mode. If this parameter is not specified, a normal request is initiated. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description><b>true</b>: Initiates a dry run request. The system only checks whether the request meets the execution conditions and does not perform the specified operation. If the dry run fails, the corresponding error code is returned. If the dry run succeeds, the error code Waf.Pullin.DryRunOperation is returned.</description></item>
+        /// <item><description><b>false</b>: Initiates a normal request. The specified operation is performed after the check succeeds.</description></item>
+        /// </list>
+        /// 
+        /// <b>Example:</b>
+        /// <para>false</para>
+        /// </summary>
+        [NameInMap("DryRun")]
+        [Validation(Required=false)]
+        public bool? DryRun { get; set; }
+
+        /// <summary>
         /// <para>The ID of the WAF instance.</para>
         /// <remarks>
         /// <para>You can call the <a href="https://help.aliyun.com/document_detail/433756.html">DescribeInstance</a> operation to query the ID of the WAF instance.</para>
@@ -323,13 +337,15 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
             public int? WriteTimeout { get; set; }
 
             /// <summary>
-            /// <para>The method that WAF uses to obtain the actual IP address of the client. Valid values:</para>
+            /// <para>Specifies how WAF obtains the real IP address of the client. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>0</b>: The client access traffic is not forwarded by other Layer 7 proxies before it reaches WAF.</para>
+            /// <item><description><para><b>0</b>: Client traffic is not forwarded by any other Layer 7 proxy before it reaches WAF.</para>
             /// </description></item>
-            /// <item><description><para><b>1</b>: WAF reads the first value of the X-Forwarded-For (XFF) header field in the request as the client IP address.</para>
+            /// <item><description><para><b>1</b>: WAF reads the first value of the X-Forwarded-For (XFF) field in the request header as the client IP address.</para>
             /// </description></item>
-            /// <item><description><para><b>2</b>: WAF reads the value of a custom header field that you specify in the request as the client IP address.</para>
+            /// <item><description><para><b>2</b>: WAF reads the value of a custom field that you configured in the request header as the client IP address.</para>
+            /// </description></item>
+            /// <item><description><para><b>3</b>: WAF reads the client IP address from the Proxy Protocol header.</para>
             /// </description></item>
             /// </list>
             /// 

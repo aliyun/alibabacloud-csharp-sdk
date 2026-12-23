@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
 {
     public class ModifyResourceLogDeliveryStatusResponseBody : TeaModel {
         /// <summary>
-        /// <para>The name of the log delivery configuration.</para>
+        /// <para>The name of the external log delivery configuration.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test1</para>
@@ -20,11 +20,11 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
         public string DeliveryName { get; set; }
 
         /// <summary>
-        /// <para>The type of log delivery destination for the protected object. Valid values:</para>
+        /// <para>The external log delivery type for the protected object. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>syslog</b>: logs are delivered to a syslog server.</para>
+        /// <item><description><para><b>syslog</b>: delivers logs to a syslog service.</para>
         /// </description></item>
-        /// <item><description><para><b>kafka</b>: logs are delivered to a Kafka cluster.</para>
+        /// <item><description><para><b>kafka</b>: delivers logs to a Kafka service.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -46,11 +46,11 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether log delivery is enabled for the protected object. Valid values:</para>
+        /// <para>The external log delivery status of the protected object. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>true</b>: Log delivery is enabled.</para>
+        /// <item><description><para><b>true</b>: enabled</para>
         /// </description></item>
-        /// <item><description><para><b>false</b>: Log delivery is disabled.</para>
+        /// <item><description><para><b>false</b>: shutdown</para>
         /// </description></item>
         /// </list>
         /// 

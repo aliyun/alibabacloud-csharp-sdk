@@ -24,13 +24,13 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the region where logs are stored. If you do not specify this parameter, Simple Log Service for WAF is enabled in the region where the WAF instance resides.</para>
+        /// <para>The ID of storage region where logs are stored. If you do not specify this parameter, Simple Log Service for WAF is enabled in storage region where the WAF instance resides.</para>
         /// <list type="bullet">
-        /// <item><description><b>cn-hangzhou</b>: the default log storage region for WAF instances in the Chinese mainland.</description></item>
-        /// <item><description><b>ap-southeast-1</b>: the default log storage region for WAF instances outside the Chinese mainland.</description></item>
+        /// <item><description><b>cn-hangzhou</b>: log storage region where Simple Log Service for WAF is enabled for WAF instances in the Chinese mainland.</description></item>
+        /// <item><description><b>ap-southeast-1</b>: log storage region where Simple Log Service for WAF is enabled for WAF instances outside the Chinese mainland.</description></item>
         /// </list>
         /// <remarks>
-        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/2712598.html">DescribeUserSlsLogRegions</a> operation to query the regions available for log storage.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/2712598.html">DescribeUserSlsLogRegions</a> operation to query storage regions available for log storage.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -43,8 +43,8 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
         /// <summary>
         /// <para>The enabling status of Simple Log Service for WAF. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>0</b>: shutdown.</description></item>
-        /// <item><description><b>1</b>: enabled.</description></item>
+        /// <item><description><b>0</b>: Indicates the shutdown of Simple Log Service for WAF.</description></item>
+        /// <item><description><b>1</b>: Enables Simple Log Service for WAF.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -58,8 +58,10 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
         /// <summary>
         /// <para>The region where the WAF instance resides. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>cn-hangzhou</b>: the Chinese mainland.</description></item>
-        /// <item><description><b>ap-southeast-1</b>: outside the Chinese mainland.</description></item>
+        /// <item><description><para><b>cn-hangzhou</b>: the Chinese mainland.</para>
+        /// </description></item>
+        /// <item><description><para><b>ap-southeast-1</b>: outside the Chinese mainland.</para>
+        /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
