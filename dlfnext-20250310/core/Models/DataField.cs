@@ -23,7 +23,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         /// <para>The ID of the table field.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>1</para>
+        /// <para>0</para>
         /// </summary>
         [NameInMap("id")]
         [Validation(Required=false)]
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The type of the table field.</para>
+        /// <para>The data type of the table field.</para>
         /// </summary>
         [NameInMap("type")]
         [Validation(Required=false)]

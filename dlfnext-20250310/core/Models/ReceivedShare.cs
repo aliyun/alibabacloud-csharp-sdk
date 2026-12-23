@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string CatalogName { get; set; }
 
         /// <summary>
-        /// <para>The comment on the share.</para>
+        /// <para>The comment of the share.</para>
         /// 
         /// <b>Example:</b>
         /// <para>demo</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public long? CreatedAt { get; set; }
 
         /// <summary>
-        /// <para>The creator.</para>
+        /// <para>The creator of the share.</para>
         /// 
         /// <b>Example:</b>
         /// <para>acs:ram::[accountId]:root</para>
@@ -49,18 +49,12 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         [Validation(Required=false)]
         public string CreatedBy { get; set; }
 
-        /// <summary>
-        /// <para>Specifies whether write operations are allowed on the shared resources.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>false</para>
-        /// </summary>
         [NameInMap("enableWrite")]
         [Validation(Required=false)]
         public bool? EnableWrite { get; set; }
 
         /// <summary>
-        /// <para>The share owner.</para>
+        /// <para>The owner of the share.</para>
         /// 
         /// <b>Example:</b>
         /// <para>acs:ram::[accountId]:root</para>
@@ -110,7 +104,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public long? UpdatedAt { get; set; }
 
         /// <summary>
-        /// <para>The updater.</para>
+        /// <para>The user who last updated the share.</para>
         /// 
         /// <b>Example:</b>
         /// <para>acs:ram::[accountId]:root</para>

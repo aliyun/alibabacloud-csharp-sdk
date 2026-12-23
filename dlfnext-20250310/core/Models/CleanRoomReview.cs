@@ -10,17 +10,17 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
 {
     public class CleanRoomReview : TeaModel {
         /// <summary>
-        /// <para>The approval comments or rejection reasons provided by the reviewer, up to 1,024 characters in length.</para>
+        /// <para>审批方填写的审批意见或拒绝原因，最长 1024 个字符。</para>
         /// 
         /// <b>Example:</b>
-        /// <para>SQL aggregation granularity and row limit validation passed</para>
+        /// <para>SQL 聚合粒度与行数上限校验通过</para>
         /// </summary>
         [NameInMap("comment")]
         [Validation(Required=false)]
         public string Comment { get; set; }
 
         /// <summary>
-        /// <para>The time when the approval record was submitted. The value is a UNIX timestamp in milliseconds.</para>
+        /// <para>提交该审批记录的时间，Unix 毫秒时间戳。</para>
         /// 
         /// <b>Example:</b>
         /// <para>1735693200000</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public long? CreatedAt { get; set; }
 
         /// <summary>
-        /// <para>The approval decision made by the participant. Valid values: APPROVE (approved) and REJECT (rejected).</para>
+        /// <para>参与方给出的审批决定，取值：APPROVE（同意）、REJECT（拒绝）。</para>
         /// 
         /// <b>Example:</b>
         /// <para>APPROVE</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string Decision { get; set; }
 
         /// <summary>
-        /// <para>The alias of the participant who submitted the approval record.</para>
+        /// <para>提交该审批记录的参与方别名。</para>
         /// 
         /// <b>Example:</b>
         /// <para>partner_b</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string ReviewerAlias { get; set; }
 
         /// <summary>
-        /// <para>The revision number of the analysis corresponding to this approval record.</para>
+        /// <para>该审批记录对应的分析修订版本号。</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

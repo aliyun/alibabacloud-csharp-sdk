@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string NextPageToken { get; set; }
 
         /// <summary>
-        /// <para>The partitions.</para>
+        /// <para>A list of partition storage overviews.</para>
         /// </summary>
         [NameInMap("partitions")]
         [Validation(Required=false)]

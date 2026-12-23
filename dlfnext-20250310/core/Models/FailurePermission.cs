@@ -11,9 +11,6 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
     public class FailurePermission : TeaModel {
         /// <summary>
         /// <para>The error code.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>空</para>
         /// </summary>
         [NameInMap("errorCode")]
         [Validation(Required=false)]
@@ -21,9 +18,6 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
 
         /// <summary>
         /// <para>The error message.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>空</para>
         /// </summary>
         [NameInMap("errorMessage")]
         [Validation(Required=false)]

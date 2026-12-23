@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string Doc { get; set; }
 
         /// <summary>
-        /// <para>id</para>
+        /// <para>The ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the column is optional.</para>
+        /// <para>Indicates whether the field is optional.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
 {
     public class AskDlfUsageSummary : TeaModel {
         /// <summary>
-        /// <para>The time of this query, in UNIX milliseconds.</para>
+        /// <para>本次查询时间，Unix 毫秒。</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public long? DataAsOf { get; set; }
 
         /// <summary>
-        /// <para>The grouping details of the confirmed usage.</para>
+        /// <para>已确认用量的分组明细。</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("groups")]
@@ -29,7 +29,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public List<AskDlfUsageSummaryGroups> Groups { get; set; }
         public class AskDlfUsageSummaryGroups : TeaModel {
             /// <summary>
-            /// <para>The number of cache creation input tokens, as a decimal integer string. This field can be empty if unknown.</para>
+            /// <para>缓存写入输入 Token，十进制整数字符串。未知时可为空。</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
             public string CacheCreationTokens { get; set; }
 
             /// <summary>
-            /// <para>The cache mode.</para>
+            /// <para>缓存模式。</para>
             /// 
             /// <b>Example:</b>
             /// <para>IMPLICIT</para>
@@ -52,7 +52,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
             public string CacheMode { get; set; }
 
             /// <summary>
-            /// <para>The number of cache hit input tokens, as a decimal integer string. This field can be empty if unknown.</para>
+            /// <para>缓存命中输入 Token，十进制整数字符串。未知时可为空。</para>
             /// 
             /// <b>Example:</b>
             /// <para>256</para>
@@ -65,7 +65,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
             public string CachedTokens { get; set; }
 
             /// <summary>
-            /// <para>The calendar day in UTC+8 when grouped by day, in the YYYY-MM-DD format.</para>
+            /// <para>按日分组时返回 UTC+8 的自然日，格式为 YYYY-MM-DD。</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-12-02</para>
@@ -75,7 +75,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
             public string Date { get; set; }
 
             /// <summary>
-            /// <para>The deployment scope of Model Studio.</para>
+            /// <para>百炼部署范围。</para>
             /// 
             /// <b>Example:</b>
             /// <para>MAINLAND_CHINA</para>
@@ -85,7 +85,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
             public string DeploymentScope { get; set; }
 
             /// <summary>
-            /// <para>The number of image input tokens, as a decimal integer string. This field can be empty if unknown.</para>
+            /// <para>图像输入 Token，十进制整数字符串。未知时可为空。</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -98,7 +98,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
             public string ImageTokens { get; set; }
 
             /// <summary>
-            /// <para>The input volume range for a single call.</para>
+            /// <para>单次调用的输入量区间。</para>
             /// 
             /// <b>Example:</b>
             /// <para>0_TO_1M</para>
@@ -108,7 +108,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
             public string InputTier { get; set; }
 
             /// <summary>
-            /// <para>The total number of input tokens, as a decimal integer string. This field can be empty if unknown.</para>
+            /// <para>总输入 Token，十进制整数字符串。未知时可为空。</para>
             /// 
             /// <b>Example:</b>
             /// <para>1024</para>
@@ -121,7 +121,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
             public string InputTokens { get; set; }
 
             /// <summary>
-            /// <para>The model name in the response. If omitted, the requested model name is used.</para>
+            /// <para>回包模型名，缺省时使用请求模型名。</para>
             /// 
             /// <b>Example:</b>
             /// <para>qwen3.8-max</para>
@@ -131,7 +131,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
             public string Model { get; set; }
 
             /// <summary>
-            /// <para>The number of output tokens, as a decimal integer string. This field can be empty if unknown.</para>
+            /// <para>输出 Token，十进制整数字符串。未知时可为空。</para>
             /// 
             /// <b>Example:</b>
             /// <para>128</para>
@@ -144,7 +144,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
             public string OutputTokens { get; set; }
 
             /// <summary>
-            /// <para>The protocol used for the call.</para>
+            /// <para>调用协议。</para>
             /// 
             /// <b>Example:</b>
             /// <para>CHAT</para>
@@ -154,7 +154,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
             public string Protocol { get; set; }
 
             /// <summary>
-            /// <para>The region of the Model Studio service.</para>
+            /// <para>百炼服务地域。</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-beijing</para>
@@ -164,7 +164,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
             public string ProviderRegion { get; set; }
 
             /// <summary>
-            /// <para>The number of regular input tokens, as a decimal integer string. This field can be empty if unknown.</para>
+            /// <para>普通输入 Token，十进制整数字符串，未知时可为空。</para>
             /// 
             /// <b>Example:</b>
             /// <para>768</para>
@@ -174,7 +174,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
             public string RegularInputTokens { get; set; }
 
             /// <summary>
-            /// <para>The number of confirmed calls for this group, as a decimal integer string.</para>
+            /// <para>此分组的确认调用次数，十进制整数字符串。</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -184,7 +184,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
             public string RequestCount { get; set; }
 
             /// <summary>
-            /// <para>The service source that uses Model Studio.</para>
+            /// <para>使用百炼的服务来源。</para>
             /// 
             /// <b>Example:</b>
             /// <para>MORAX</para>
@@ -194,7 +194,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
             public string SourceSystem { get; set; }
 
             /// <summary>
-            /// <para>The number of text input tokens, as a decimal integer string. This field can be empty if unknown.</para>
+            /// <para>文本输入 Token，十进制整数字符串。未知时可为空。</para>
             /// 
             /// <b>Example:</b>
             /// <para>1024</para>
@@ -207,7 +207,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
             public string TextTokens { get; set; }
 
             /// <summary>
-            /// <para>The usage scenario returned when grouped by scenario, or UNCLASSIFIED if unclassified.</para>
+            /// <para>按场景分组时返回业务场景，未分类返回 UNCLASSIFIED。</para>
             /// 
             /// <b>Example:</b>
             /// <para>CHAT</para>

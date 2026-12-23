@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
 {
     public class CleanRoomAnalysisOutput : TeaModel {
         /// <summary>
-        /// <para>The maximum number of rows allowed for output in a single run. The value must be a positive integer ranging from 1 to 2147483646.</para>
+        /// <para>单次运行允许输出的最大行数，须为正整数，范围 1 至 2147483646。</para>
         /// 
         /// <b>Example:</b>
         /// <para>10000</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public long? MaxRows { get; set; }
 
         /// <summary>
-        /// <para>The name of the logical output table, which must match the regular expression [a-z][a-z0-9_]{0,127}. At runtime, a runId suffix is appended, and the data is written directly to the destination Paimon database configured by the workspace creator.</para>
+        /// <para>逻辑输出表名，匹配 [a-z][a-z0-9_]{0,127}；运行时附加 runId 后缀直接写入空间创建者配置的目标 Paimon 库。</para>
         /// 
         /// <b>Example:</b>
         /// <para>overlap_summary</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The destination output database information frozen when the analysis version is submitted. This information is derived from the outputDestination configuration of the workspace creator and does not need to be specified when submitting an analysis request.</para>
+        /// <para>该分析版本提交时冻结的目标输出库信息（来自空间创建者的 outputDestination 配置），提交分析请求时无需填写。</para>
         /// </summary>
         [NameInMap("outputDestination")]
         [Validation(Required=false)]

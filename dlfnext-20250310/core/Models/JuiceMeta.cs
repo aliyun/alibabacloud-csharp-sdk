@@ -10,8 +10,6 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
 {
     public class JuiceMeta : TeaModel {
         /// <summary>
-        /// <para>The catalog ID.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>clg-paimon-0123456789abcdef0123456789abcdef</para>
         /// </summary>
@@ -20,8 +18,6 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string CatalogId { get; set; }
 
         /// <summary>
-        /// <para>The comment.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>shared training data</para>
         /// </summary>
@@ -30,8 +26,6 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string Comment { get; set; }
 
         /// <summary>
-        /// <para>The creation time. UNIX timestamp in milliseconds.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>1704067200000</para>
         /// </summary>
@@ -40,8 +34,6 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public long? CreatedAt { get; set; }
 
         /// <summary>
-        /// <para>The data storage directory.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>oss://example-bucket/db-0123.db/obj_tbl-0123</para>
         /// </summary>
@@ -50,8 +42,6 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string Location { get; set; }
 
         /// <summary>
-        /// <para>The file system mount address.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>dlf://example.com:12345/example-volume</para>
         /// </summary>
@@ -60,8 +50,6 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string MetaAddress { get; set; }
 
         /// <summary>
-        /// <para>The JuiceMeta instance name.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>fs1</para>
         /// </summary>
@@ -70,8 +58,6 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The instance status. Valid values: CREATING, RUNNING, CREATE_FAILED, DELETING, and DELETE_FAILED.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>RUNNING</para>
         /// </summary>
@@ -80,8 +66,6 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>The VPC ID.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>vpc-bp1example</para>
         /// </summary>
@@ -90,8 +74,6 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string VpcId { get; set; }
 
         /// <summary>
-        /// <para>The vSwitch ID.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>vsw-bp1example</para>
         /// </summary>
@@ -100,8 +82,6 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string VswitchId { get; set; }
 
         /// <summary>
-        /// <para>The zone ID.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou-j</para>
         /// </summary>

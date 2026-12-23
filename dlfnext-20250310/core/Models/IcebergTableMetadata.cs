@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
 {
     public class IcebergTableMetadata : TeaModel {
         /// <summary>
-        /// <para>The latest Iceberg snapshot.</para>
+        /// <para>The latest snapshot of the Iceberg table.</para>
         /// </summary>
         [NameInMap("currentSnapshot")]
         [Validation(Required=false)]
@@ -23,9 +23,6 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         [Validation(Required=false)]
         public List<IcebergNestedField> Fields { get; set; }
 
-        /// <summary>
-        /// <para>The list of field IDs for the Iceberg identifier fields. Array elements are integer IDs of identifier fields in the Iceberg schema.</para>
-        /// </summary>
         [NameInMap("identifierFieldIds")]
         [Validation(Required=false)]
         public List<int?> IdentifierFieldIds { get; set; }
@@ -39,9 +36,6 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
 
         /// <summary>
         /// <para>The properties.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>{&quot;write.format.default&quot;:&quot;parquet&quot;}</para>
         /// </summary>
         [NameInMap("properties")]
         [Validation(Required=false)]

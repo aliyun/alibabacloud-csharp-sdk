@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public long? SourceId { get; set; }
 
         /// <summary>
-        /// <para>The transform rule.</para>
+        /// <para>The transformation rule.</para>
         /// 
         /// <b>Example:</b>
         /// <para>day</para>

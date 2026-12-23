@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
 {
     public class Move : TeaModel {
         /// <summary>
-        /// <para>The name of the column.</para>
+        /// <para>The name of the field.</para>
         /// 
         /// <b>Example:</b>
         /// <para>other_col_test</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string FieldName { get; set; }
 
         /// <summary>
-        /// <para>The name of the reference column.</para>
+        /// <para>The name of the reference field.</para>
         /// 
         /// <b>Example:</b>
         /// <para>col_test</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string ReferenceFieldName { get; set; }
 
         /// <summary>
-        /// <para>The move type.</para>
+        /// <para>The type of shift.</para>
         /// 
         /// <b>Example:</b>
         /// <para>FIRST</para>

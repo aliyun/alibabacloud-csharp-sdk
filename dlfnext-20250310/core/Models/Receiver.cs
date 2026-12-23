@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string ReceiverName { get; set; }
 
         /// <summary>
-        /// <para>The receiver&quot;s account ID.</para>
+        /// <para>The ID of the receiver&quot;s account.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1111</para>

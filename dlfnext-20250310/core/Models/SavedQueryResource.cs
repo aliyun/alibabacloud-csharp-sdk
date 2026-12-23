@@ -10,18 +10,15 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
 {
     public class SavedQueryResource : TeaModel {
         /// <summary>
-        /// <para>The resource provider. The value is fixed to DLF.</para>
+        /// <para>资源提供方，固定为 DLF。</para>
         /// <para>This parameter is required.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>DLF</para>
         /// </summary>
         [NameInMap("provider")]
         [Validation(Required=false)]
         public string Provider { get; set; }
 
         /// <summary>
-        /// <para>The extensible Fusion tier identifier, such as standard or preview. The value cannot be empty or consist only of whitespace, and can contain up to 32 Unicode characters. The system does not verify whether the specification is enabled when saving the value.</para>
+        /// <para>可扩展的 Fusion tier 标识，例如 standard、preview。非空且不能全为空白，最多 32 个 Unicode 字符；保存时不校验规格是否已启用。</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

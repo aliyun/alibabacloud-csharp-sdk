@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string DatabaseName { get; set; }
 
         /// <summary>
-        /// <para>The shared resource type.</para>
+        /// <para>The share type.</para>
         /// 
         /// <b>Example:</b>
         /// <para>TABLE</para>

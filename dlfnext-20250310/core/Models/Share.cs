@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
 {
     public class Share : TeaModel {
         /// <summary>
-        /// <para>The comment information of the share.</para>
+        /// <para>The comment on the share.</para>
         /// 
         /// <b>Example:</b>
         /// <para>demo</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string Comment { get; set; }
 
         /// <summary>
-        /// <para>The creation time of the share.</para>
+        /// <para>The time when the share was created.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1744970111419</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public long? CreatedAt { get; set; }
 
         /// <summary>
-        /// <para>The creator.</para>
+        /// <para>The user who created the share.</para>
         /// 
         /// <b>Example:</b>
         /// <para>acs:ram::[accountId]:root</para>
@@ -39,12 +39,6 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         [Validation(Required=false)]
         public string CreatedBy { get; set; }
 
-        /// <summary>
-        /// <para>Specifies whether write operations are allowed on shared resources.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>false</para>
-        /// </summary>
         [NameInMap("enableWrite")]
         [Validation(Required=false)]
         public bool? EnableWrite { get; set; }
@@ -90,7 +84,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string ShareName { get; set; }
 
         /// <summary>
-        /// <para>The update time.</para>
+        /// <para>The time when the share was last updated.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1744970111419</para>
@@ -100,7 +94,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public long? UpdatedAt { get; set; }
 
         /// <summary>
-        /// <para>The updater.</para>
+        /// <para>The user who last updated the share.</para>
         /// 
         /// <b>Example:</b>
         /// <para>acs:ram::[accountId]:root</para>

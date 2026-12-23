@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
 {
     public class CleanRoomOutputDestinationSpec : TeaModel {
         /// <summary>
-        /// <para>The ID of the non-shared managed Paimon catalog under the creator account. The ID can be up to 64 characters in length. This parameter is required when destinationType is set to TABLE.</para>
+        /// <para>创建者账号下的非共享托管 Paimon catalog ID（最长 64 个字符；destinationType 为 TABLE 时必填）。</para>
         /// 
         /// <b>Example:</b>
         /// <para>clg-paimon-0123456789abcdef0123456789abcdef</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string CatalogId { get; set; }
 
         /// <summary>
-        /// <para>The name of the existing non-system database in the destination Paimon catalog. The name can be up to 128 characters in length. This parameter is required when destinationType is set to TABLE.</para>
+        /// <para>目标 Paimon catalog 中已存在的非 system 数据库名称（最长 128 个字符；destinationType 为 TABLE 时必填）。</para>
         /// 
         /// <b>Example:</b>
         /// <para>cleanroom_outputs</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string DatabaseName { get; set; }
 
         /// <summary>
-        /// <para>The output destination type. Currently, only TABLE is supported.</para>
+        /// <para>输出目标类型，当前仅支持 TABLE。</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string DestinationType { get; set; }
 
         /// <summary>
-        /// <para>The destination table format. Only PAIMON is supported. Default value: PAIMON.</para>
+        /// <para>目标表格式（可选），仅支持 PAIMON，省略时默认为 PAIMON。</para>
         /// 
         /// <b>Example:</b>
         /// <para>PAIMON</para>

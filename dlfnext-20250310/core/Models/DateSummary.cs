@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
 {
     public class DateSummary : TeaModel {
         /// <summary>
-        /// <para>The date.</para>
+        /// <para>The date of the storage overview.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2025-06-01</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string Date { get; set; }
 
         /// <summary>
-        /// <para>The value.</para>
+        /// <para>The value of the storage overview.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>

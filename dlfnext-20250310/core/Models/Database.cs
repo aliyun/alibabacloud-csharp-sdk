@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
 {
     public class Database : TeaModel {
         /// <summary>
-        /// <para>The creation time.</para>
+        /// <para>The time when the database was created.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1744970111419</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public long? CreatedAt { get; set; }
 
         /// <summary>
-        /// <para>The creator.</para>
+        /// <para>The user who created the database.</para>
         /// 
         /// <b>Example:</b>
         /// <para>acs:ram::[accountId]:root</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string CreatedBy { get; set; }
 
         /// <summary>
-        /// <para>The database UUID.</para>
+        /// <para>The UUID of the database.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string Id { get; set; }
 
         /// <summary>
-        /// <para>The database storage path.</para>
+        /// <para>The storage path of the database.</para>
         /// 
         /// <b>Example:</b>
         /// <para>oss://clg-paimon-xxx/db-xxx</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string Location { get; set; }
 
         /// <summary>
-        /// <para>The database name.</para>
+        /// <para>The name of the database.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test_database</para>
@@ -60,17 +60,14 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The extended options.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>{&quot;comment&quot;:&quot;Created by test&quot;}</para>
+        /// <para>The extension options.</para>
         /// </summary>
         [NameInMap("options")]
         [Validation(Required=false)]
         public Dictionary<string, string> Options { get; set; }
 
         /// <summary>
-        /// <para>The database owner.</para>
+        /// <para>The owner of the database.</para>
         /// 
         /// <b>Example:</b>
         /// <para>acs:ram::[accountId]:root</para>
@@ -79,28 +76,16 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         [Validation(Required=false)]
         public string Owner { get; set; }
 
-        /// <summary>
-        /// <para>The database status.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>active</para>
-        /// </summary>
         [NameInMap("status")]
         [Validation(Required=false)]
         public string Status { get; set; }
 
-        /// <summary>
-        /// <para>The number of tables in the database.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>0</para>
-        /// </summary>
         [NameInMap("tableCount")]
         [Validation(Required=false)]
         public long? TableCount { get; set; }
 
         /// <summary>
-        /// <para>The update time.</para>
+        /// <para>The time when the database was last updated.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1744970111419</para>
@@ -110,7 +95,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public long? UpdatedAt { get; set; }
 
         /// <summary>
-        /// <para>The updater.</para>
+        /// <para>The user who last updated the database.</para>
         /// 
         /// <b>Example:</b>
         /// <para>acs:ram::[accountId]:root</para>

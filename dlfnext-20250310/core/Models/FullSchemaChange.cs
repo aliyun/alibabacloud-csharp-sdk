@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string Action { get; set; }
 
         /// <summary>
-        /// <para>The description. This parameter is required when <c>action</c> is <c>UpdateComment</c> or <c>AddColumn</c>.</para>
+        /// <para>The description. This parameter is required when action is UpdateComment or AddColumn.</para>
         /// 
         /// <b>Example:</b>
         /// <para>col_comment</para>
@@ -30,21 +30,21 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string Comment { get; set; }
 
         /// <summary>
-        /// <para>The column type. This parameter is required when <c>action</c> is <c>AddColumn</c>.</para>
+        /// <para>The data type of the field. This parameter is required when action is AddColumn.</para>
         /// </summary>
         [NameInMap("dataType")]
         [Validation(Required=false)]
         public FullDataType DataType { get; set; }
 
         /// <summary>
-        /// <para>The table column names. This parameter is required when <c>action</c> is <c>AddColumn</c>, <c>RenameColumn</c>, <c>DropColumn</c>, <c>UpdateColumnComment</c>, <c>UpdateColumnType</c>, or <c>UpdateColumnNullability</c>.</para>
+        /// <para>A list of table field names. This parameter is required when action is AddColumn, RenameColumn, DropColumn, UpdateColumnComment, UpdateColumnType, or UpdateColumnNullability.</para>
         /// </summary>
         [NameInMap("fieldNames")]
         [Validation(Required=false)]
         public List<string> FieldNames { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the column is nullable. This parameter is required when the <c>action</c> is <c>UpdateColumnType</c>.</para>
+        /// <para>Specifies whether the field can be null. This parameter is required when action is UpdateColumnType.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public bool? KeepNullability { get; set; }
 
         /// <summary>
-        /// <para>The key for the configuration. This parameter is required when <c>action</c> is <c>SetOption</c> or <c>RemoveOption</c>.</para>
+        /// <para>The key for the configuration. This parameter is required when action is SetOption or RemoveOption.</para>
         /// 
         /// <b>Example:</b>
         /// <para>&quot;true&quot;</para>
@@ -64,14 +64,14 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string Key { get; set; }
 
         /// <summary>
-        /// <para>The column to move. This parameter is required when <c>action</c> is <c>AddColumn</c> or <c>UpdateColumnPosition</c>.</para>
+        /// <para>The column to shift. This parameter is required when action is AddColumn or UpdateColumnPosition.</para>
         /// </summary>
         [NameInMap("move")]
         [Validation(Required=false)]
         public Move Move { get; set; }
 
         /// <summary>
-        /// <para>The new description for the column. This parameter is required when <c>action</c> is <c>UpdateColumnComment</c>.</para>
+        /// <para>The new description of the field. This parameter is required when action is UpdateColumnComment.</para>
         /// 
         /// <b>Example:</b>
         /// <para>col_comment_test</para>
@@ -81,14 +81,14 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string NewComment { get; set; }
 
         /// <summary>
-        /// <para>The new column type. This parameter is required when <c>action</c> is <c>UpdateColumnType</c>.</para>
+        /// <para>The new data type of the field. This parameter is required when action is UpdateColumnType.</para>
         /// </summary>
         [NameInMap("newDataType")]
         [Validation(Required=false)]
         public FullDataType NewDataType { get; set; }
 
         /// <summary>
-        /// <para>The new name of the column. This parameter is required when <c>action</c> is <c>RenameColumn</c>.</para>
+        /// <para>The new name of the field. This parameter is required when action is RenameColumn.</para>
         /// 
         /// <b>Example:</b>
         /// <para>new_col_test</para>
@@ -98,7 +98,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string NewName { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the new column is nullable. This parameter is required when <c>action</c> is <c>UpdateColumnType</c>.</para>
+        /// <para>Specifies whether the new field can be null. This parameter is required when action is UpdateColumnType.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -108,7 +108,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public bool? NewNullability { get; set; }
 
         /// <summary>
-        /// <para>The value of the configuration. This parameter is required when <c>action</c> is <c>SetOption</c>.</para>
+        /// <para>The value of the configuration. This parameter is required when action is SetOption.</para>
         /// 
         /// <b>Example:</b>
         /// <para>&quot;manifest.delete-file-drop-stats&quot;</para>

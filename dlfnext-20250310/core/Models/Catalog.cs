@@ -10,20 +10,14 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
 {
     public class Catalog : TeaModel {
         /// <summary>
-        /// <para>The creation time.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>1744970111419</para>
+        /// <para>The time when the catalog was created.</para>
         /// </summary>
         [NameInMap("createdAt")]
         [Validation(Required=false)]
         public long? CreatedAt { get; set; }
 
         /// <summary>
-        /// <para>The creator.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>acs:ram::[accountId]:root</para>
+        /// <para>The user who created the catalog.</para>
         /// </summary>
         [NameInMap("createdBy")]
         [Validation(Required=false)]
@@ -31,39 +25,24 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
 
         /// <summary>
         /// <para>The ID of the data catalog.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>clg-paimon-xxxx</para>
         /// </summary>
         [NameInMap("id")]
         [Validation(Required=false)]
         public string Id { get; set; }
 
-        /// <summary>
-        /// <para>Indicates whether the data catalog is shared.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>false</para>
-        /// </summary>
         [NameInMap("isShared")]
         [Validation(Required=false)]
         public bool? IsShared { get; set; }
 
         /// <summary>
         /// <para>The name of the data catalog.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>test_catalog</para>
         /// </summary>
         [NameInMap("name")]
         [Validation(Required=false)]
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The extended options.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>{&quot;comment&quot;:&quot;Example catalog&quot;}</para>
+        /// <para>The extension options.</para>
         /// </summary>
         [NameInMap("options")]
         [Validation(Required=false)]
@@ -71,67 +50,35 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
 
         /// <summary>
         /// <para>The owner.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>acs:ram::[accountId]:root</para>
         /// </summary>
         [NameInMap("owner")]
         [Validation(Required=false)]
         public string Owner { get; set; }
 
-        /// <summary>
-        /// <para>The share ID.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>share-xxxx</para>
-        /// </summary>
         [NameInMap("shareId")]
         [Validation(Required=false)]
         public string ShareId { get; set; }
 
         /// <summary>
-        /// <para>The status.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>NEW
-        /// INITIALIZING
-        /// INITIALIZE_FAILED
-        /// RUNNING
-        /// TERMINATED
-        /// DELETING
-        /// DELETE_FAILED 
-        /// DELETED
-        /// STORAGE_RESTRICTED</para>
+        /// <para>The status of the catalog.</para>
         /// </summary>
         [NameInMap("status")]
         [Validation(Required=false)]
         public string Status { get; set; }
 
-        /// <summary>
-        /// <para>The type.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>PAIMON</para>
-        /// </summary>
         [NameInMap("type")]
         [Validation(Required=false)]
         public string Type { get; set; }
 
         /// <summary>
-        /// <para>The last update time.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>1744970111419</para>
+        /// <para>The time when the catalog was last modified.</para>
         /// </summary>
         [NameInMap("updatedAt")]
         [Validation(Required=false)]
         public long? UpdatedAt { get; set; }
 
         /// <summary>
-        /// <para>The last updater.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>acs:ram::[accountId]:root</para>
+        /// <para>The user who last modified the catalog.</para>
         /// </summary>
         [NameInMap("updatedBy")]
         [Validation(Required=false)]

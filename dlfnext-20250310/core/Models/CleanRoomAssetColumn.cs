@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
 {
     public class CleanRoomAssetColumn : TeaModel {
         /// <summary>
-        /// <para>The name of the field in the source table.</para>
+        /// <para>源表中的字段名称。</para>
         /// 
         /// <b>Example:</b>
         /// <para>user_id</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The data type string of the field in the source table, such as STRING, BIGINT, INT, or DOUBLE.</para>
+        /// <para>源表字段的数据类型字符串（例如 STRING、BIGINT、INT、DOUBLE 等）。</para>
         /// 
         /// <b>Example:</b>
         /// <para>STRING</para>

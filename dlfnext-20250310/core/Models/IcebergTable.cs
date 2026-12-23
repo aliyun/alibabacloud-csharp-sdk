@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
 {
     public class IcebergTable : TeaModel {
         /// <summary>
-        /// <para>The table creation time.</para>
+        /// <para>The time when the table was created.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1747120676378</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public long? CreatedAt { get; set; }
 
         /// <summary>
-        /// <para>The table creator.</para>
+        /// <para>The user who created the table.</para>
         /// 
         /// <b>Example:</b>
         /// <para>acs:ram::1045689747920334:root</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public IcebergTableMetadata IcebergTableMetadata { get; set; }
 
         /// <summary>
-        /// <para>The table UUID.</para>
+        /// <para>The universally unique identifier (UUID) of the table.</para>
         /// 
         /// <b>Example:</b>
         /// <para>tbl-424fc31c-4876-4df5-97a5-c78f3046e739</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string Id { get; set; }
 
         /// <summary>
-        /// <para>The table name.</para>
+        /// <para>The name of the table.</para>
         /// 
         /// <b>Example:</b>
         /// <para>table1</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string Owner { get; set; }
 
         /// <summary>
-        /// <para>The table URI.</para>
+        /// <para>The path of the table.</para>
         /// 
         /// <b>Example:</b>
         /// <para>oss://clg-iceberg-bcc387be9d24490da5f194bbaf990906/ns-b314a3c3-dff5-4e30-8ba2-0493a60566c7.db/iceberg-tbl-56539259-1879-4d6d-bd6e-d1ddb3364cc9</para>

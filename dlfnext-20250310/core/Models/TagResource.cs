@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
 {
     public class TagResource : TeaModel {
         /// <summary>
-        /// <para>The resource ID, which is the catalog ID.</para>
+        /// <para>资源 ID,即数据目录 ID</para>
         /// 
         /// <b>Example:</b>
         /// <para>clg-paimon-0424965be0c240acb4159688c9e2c4b6</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string ResourceId { get; set; }
 
         /// <summary>
-        /// <para>The resource type, which is fixed to CATALOGRESOURCE.</para>
+        /// <para>资源类型,固定为 CATALOGRESOURCE</para>
         /// 
         /// <b>Example:</b>
         /// <para>CATALOGRESOURCE</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string ResourceType { get; set; }
 
         /// <summary>
-        /// <para>The tag key.</para>
+        /// <para>标签键</para>
         /// 
         /// <b>Example:</b>
         /// <para>team</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string TagKey { get; set; }
 
         /// <summary>
-        /// <para>The tag value.</para>
+        /// <para>标签值</para>
         /// 
         /// <b>Example:</b>
         /// <para>recommendation</para>

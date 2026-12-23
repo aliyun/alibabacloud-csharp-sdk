@@ -17,21 +17,21 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public FullDataType Element { get; set; }
 
         /// <summary>
-        /// <para>The list of field definitions. This parameter is required when the type is ROW.</para>
+        /// <para>The list of field definitions. This parameter is required when type is ROW.</para>
         /// </summary>
         [NameInMap("fields")]
         [Validation(Required=false)]
         public List<DataField> Fields { get; set; }
 
         /// <summary>
-        /// <para>The data type of the key. This parameter is required when the type is MAP.</para>
+        /// <para>The data type of the key. This parameter is required when type is MAP.</para>
         /// </summary>
         [NameInMap("key")]
         [Validation(Required=false)]
         public FullDataType Key { get; set; }
 
         /// <summary>
-        /// <para>The data type of the element. This parameter is required when the type is ARRAY or MULTISET.</para>
+        /// <para>The data type of the element. This parameter is required when type is ARRAY or MULTISET.</para>
         /// 
         /// <b>Example:</b>
         /// <para>STRING</para>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string Type { get; set; }
 
         /// <summary>
-        /// <para>The data type of the value. This parameter is required when the type is MAP.</para>
+        /// <para>The data type of the value. This parameter is required when type is MAP.</para>
         /// </summary>
         [NameInMap("value")]
         [Validation(Required=false)]

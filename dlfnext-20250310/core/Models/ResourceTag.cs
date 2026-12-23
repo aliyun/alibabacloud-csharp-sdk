@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
 {
     public class ResourceTag : TeaModel {
         /// <summary>
-        /// <para>The tag key, up to 128 characters in length.</para>
+        /// <para>标签键,最长 128 个字符</para>
         /// 
         /// <b>Example:</b>
         /// <para>team</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string Key { get; set; }
 
         /// <summary>
-        /// <para>The tag value, up to 256 characters in length.</para>
+        /// <para>标签值,最长 256 个字符</para>
         /// 
         /// <b>Example:</b>
         /// <para>recommendation</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
 {
     public class CleanRoomAssetSpec : TeaModel {
         /// <summary>
-        /// <para>The alias of the asset in the Clean Room. The alias must be unique within the same participant and match the regular expression [a-z][a-z0-9_]{0,63}.</para>
+        /// <para>资产在 Clean Room 内的别名，在同一参与方内唯一，匹配 [a-z][a-z0-9_]{0,63}。</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,11 +21,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string Alias { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to authorize all columns of the source table. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description>true: Authorizes all columns. The columns parameter must be empty.</description></item>
-        /// <item><description>false: Authorizes only the columns specified by the columns parameter.</description></item>
-        /// </list>
+        /// <para>显式指定是否授权源表全部列（true 表示全部列且 columns 必须为空；false 表示仅授权 columns 指定的列）。</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -35,7 +31,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public bool? AllColumns { get; set; }
 
         /// <summary>
-        /// <para>The object type of the asset to register. Currently, only TABLE is supported.</para>
+        /// <para>要注册的资产对象类型，当前仅支持 TABLE。</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -46,7 +42,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string AssetType { get; set; }
 
         /// <summary>
-        /// <para>The ID of the DLF Paimon catalog where the source table resides. The catalog must belong to the caller&quot;s account, be in the RUNNING state, and be a non-shared Paimon catalog.</para>
+        /// <para>源表所在的 DLF Paimon catalog ID，必须属于调用方账号且处于 RUNNING 状态的非共享 Paimon catalog。</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -57,14 +53,14 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string CatalogId { get; set; }
 
         /// <summary>
-        /// <para>The subset of column names authorized to be visible in the Clean Room. This parameter must be omitted or left empty when allColumns is set to true, and must not be empty when allColumns is set to false. If both allColumns and columns are omitted, all columns are authorized by default.</para>
+        /// <para>授权给 Clean Room 可见的列名子集。传入 allColumns=true 时必须省略或为空；传入 allColumns=false 时必须非空；省略 allColumns 且省略 columns 时默认授权全部列。</para>
         /// </summary>
         [NameInMap("columns")]
         [Validation(Required=false)]
         public List<string> Columns { get; set; }
 
         /// <summary>
-        /// <para>The data security level of the asset. Currently, only L1 is supported.</para>
+        /// <para>资产的数据等级，当前仅支持 L1。</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -75,7 +71,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string DataLevel { get; set; }
 
         /// <summary>
-        /// <para>The name of the database where the source table resides.</para>
+        /// <para>源表所在的数据库名称。</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -86,7 +82,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string DatabaseName { get; set; }
 
         /// <summary>
-        /// <para>The name of the source managed Paimon table. External tables, branch tables, SSE-KMS encrypted tables, and tables containing BLOB columns are not supported. The caller must have the SELECT permission on the table.</para>
+        /// <para>源托管 Paimon 表名称（不支持外表、分支表、SSE-KMS 加密表及含 BLOB 列的表；调用方须具备该表的 SELECT 权限）。</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

@@ -11,9 +11,6 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
     public class View : TeaModel {
         /// <summary>
         /// <para>The creation time.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>1744970111419</para>
         /// </summary>
         [NameInMap("createdAt")]
         [Validation(Required=false)]
@@ -21,9 +18,6 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
 
         /// <summary>
         /// <para>The creator.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>acs:ram::[accountId]:root</para>
         /// </summary>
         [NameInMap("createdBy")]
         [Validation(Required=false)]
@@ -31,9 +25,6 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
 
         /// <summary>
         /// <para>The UUID of the view.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>1</para>
         /// </summary>
         [NameInMap("id")]
         [Validation(Required=false)]
@@ -41,9 +32,6 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
 
         /// <summary>
         /// <para>The name of the view.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>view_test</para>
         /// </summary>
         [NameInMap("name")]
         [Validation(Required=false)]
@@ -51,9 +39,6 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
 
         /// <summary>
         /// <para>The owner of the view.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>acs:ram::[accountId]:root</para>
         /// </summary>
         [NameInMap("owner")]
         [Validation(Required=false)]
@@ -68,9 +53,6 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
 
         /// <summary>
         /// <para>The time of the last update.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>1744970111419</para>
         /// </summary>
         [NameInMap("updatedAt")]
         [Validation(Required=false)]
@@ -78,9 +60,6 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
 
         /// <summary>
         /// <para>The user who last updated the view.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>acs:ram::[accountId]:root</para>
         /// </summary>
         [NameInMap("updatedBy")]
         [Validation(Required=false)]

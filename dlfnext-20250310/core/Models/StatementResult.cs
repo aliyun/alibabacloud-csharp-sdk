@@ -10,87 +10,63 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
 {
     public class StatementResult : TeaModel {
         /// <summary>
-        /// <para>The presigned URL of the Arrow IPC file. This parameter is returned when a result set exists. The URL is valid for 1 hour and contains full data. The value is null for an empty result set (rowCount == 0).</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para><a href="https://xxx.oss-cn-hangzhou.aliyuncs.com/xxxx">https://xxx.oss-cn-hangzhou.aliyuncs.com/xxxx</a></para>
+        /// <para>A temporary URL to download the result set, provided only when the result set is too large to return directly.</para>
         /// </summary>
         [NameInMap("downloadUrl")]
         [Validation(Required=false)]
         public string DownloadUrl { get; set; }
 
         /// <summary>
-        /// <para>The error message. This parameter is returned only when the status is FAILED.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>SQL_ERROR</para>
+        /// <para>The error message, present only if the execution fails.</para>
         /// </summary>
         [NameInMap("error")]
         [Validation(Required=false)]
         public string Error { get; set; }
 
         /// <summary>
-        /// <para>The error code. This parameter is returned only when the status is FAILED.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>This feature is not implemented: xxx</para>
+        /// <para>The error code, present only if the execution fails.</para>
         /// </summary>
         [NameInMap("errorCode")]
         [Validation(Required=false)]
         public string ErrorCode { get; set; }
 
         /// <summary>
-        /// <para>The execution duration of the statement, in milliseconds.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>100</para>
+        /// <para>The statement&quot;s total execution time, in milliseconds.</para>
         /// </summary>
         [NameInMap("executionTime")]
         [Validation(Required=false)]
         public long? ExecutionTime { get; set; }
 
         /// <summary>
-        /// <para>The statement sequence number (0-based).</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>0</para>
+        /// <para>The zero-based index of the SQL statement in a batch execution.</para>
         /// </summary>
         [NameInMap("index")]
         [Validation(Required=false)]
         public int? Index { get; set; }
 
         /// <summary>
-        /// <para>The total number of rows in the result. The value is 0 for statements that do not return a result set.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>1000</para>
+        /// <para>The number of rows affected or returned by the statement.</para>
         /// </summary>
         [NameInMap("rowCount")]
         [Validation(Required=false)]
         public int? RowCount { get; set; }
 
         /// <summary>
-        /// <para>The result column information. This parameter is returned when a result set exists.</para>
+        /// <para>An array of objects describing the result set&quot;s schema. Each object defines a column.</para>
         /// </summary>
         [NameInMap("schema")]
         [Validation(Required=false)]
         public List<StatementResultSchema> Schema { get; set; }
         public class StatementResultSchema : TeaModel {
             /// <summary>
-            /// <para>The column name.</para>
-            /// 
-            /// <b>Example:</b>
-            /// <para>name</para>
+            /// <para>The name of the column.</para>
             /// </summary>
             [NameInMap("name")]
             [Validation(Required=false)]
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The data type.</para>
-            /// 
-            /// <b>Example:</b>
-            /// <para>string</para>
+            /// <para>The data type of the column.</para>
             /// </summary>
             [NameInMap("type")]
             [Validation(Required=false)]
@@ -99,20 +75,14 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         }
 
         /// <summary>
-        /// <para>The SQL text of the statement.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>select * from table_name;</para>
+        /// <para>The original SQL statement.</para>
         /// </summary>
         [NameInMap("sql")]
         [Validation(Required=false)]
         public string Sql { get; set; }
 
         /// <summary>
-        /// <para>The status of the statement. Valid values: COMPLETED and FAILED.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>COMPLETED</para>
+        /// <para>The statement&quot;s execution status. Possible values are <c>RUNNING</c>, <c>FINISHED</c>, <c>CANCELED</c>, or <c>FAILED</c>.</para>
         /// </summary>
         [NameInMap("status")]
         [Validation(Required=false)]

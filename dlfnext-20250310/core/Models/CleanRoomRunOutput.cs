@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
 {
     public class CleanRoomRunOutput : TeaModel {
         /// <summary>
-        /// <para>The physical location information of the result table in the target Paimon database of the creator. This information is returned only when the status is PUBLISHED and the caller is the creator of the Clean Room.</para>
+        /// <para>结果表在创建者目标 Paimon 库中的物理定位信息，仅在 status 为 PUBLISHED 且调用方为 Clean Room 创建者时返回。</para>
         /// </summary>
         [NameInMap("delivery")]
         [Validation(Required=false)]
         public CleanRoomOutputDelivery Delivery { get; set; }
 
         /// <summary>
-        /// <para>The publish time of the output table as a UNIX timestamp in milliseconds. This field is empty if the table is not published.</para>
+        /// <para>输出表发布时间，Unix 毫秒时间戳，未发布时为空。</para>
         /// 
         /// <b>Example:</b>
         /// <para>1735689715000</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public long? PublishedAt { get; set; }
 
         /// <summary>
-        /// <para>The total number of rows in the output results that are written and passed validation.</para>
+        /// <para>实际写入并校验通过的输出结果总行数。</para>
         /// 
         /// <b>Example:</b>
         /// <para>128</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public long? RecordCount { get; set; }
 
         /// <summary>
-        /// <para>The publish status of the output table. Valid values: PUBLISHED (passed validation and published) and REJECTED (rejected due to validation failures such as row count).</para>
+        /// <para>输出表发布状态，取值：PUBLISHED（校验通过并已发布）、REJECTED（未通过行数等校验被拒绝）。</para>
         /// 
         /// <b>Example:</b>
         /// <para>PUBLISHED</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>The logical output table name declared in the analysis definition.</para>
+        /// <para>分析定义中声明的逻辑输出表名。</para>
         /// 
         /// <b>Example:</b>
         /// <para>overlap_summary</para>

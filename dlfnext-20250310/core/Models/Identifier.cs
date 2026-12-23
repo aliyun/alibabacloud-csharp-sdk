@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
 {
     public class Identifier : TeaModel {
         /// <summary>
-        /// <para>The database name.</para>
+        /// <para>Database name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>database_name</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string Database { get; set; }
 
         /// <summary>
-        /// <para>The table name.</para>
+        /// <para>Table name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>table_name</para>

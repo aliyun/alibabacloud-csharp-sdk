@@ -1,3 +1,8 @@
+2026-12-23 Version: 1.14.0
+- Support API AlterPartitionStorage.
+- Support API AlterTableStorage.
+
+
 2026-12-15 Version: 1.13.0
 - Support API GetAccessControlSettings.
 - Support API UpdateAccessControlSettings.

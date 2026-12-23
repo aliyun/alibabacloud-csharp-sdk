@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
 {
     public class CleanRoomPermission : TeaModel {
         /// <summary>
-        /// <para>The ARN of the RAM user or RAM role in the caller&quot;s account. The format is acs:ram::<accountId>:user/<userName> or acs:ram::<accountId>:role/<roleName>.</para>
+        /// <para>调用方所属账号内的 RAM 用户或 RAM 角色 ARN，格式为 acs:ram::<accountId>:user/<userName> 或 acs:ram::<accountId>:role/<roleName>。</para>
         /// 
         /// <b>Example:</b>
         /// <para>acs:ram::1234567890123456:user/analyst</para>
@@ -20,12 +20,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string Principal { get; set; }
 
         /// <summary>
-        /// <para>The workspace-level permissions granted to the principal. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description>BROWSE_CLEAN_ROOM: Grants read-only access to view the workspace, assets, analysis, and execution records.</description></item>
-        /// <item><description>EXECUTE_CLEAN_ROOM_TASK: Grants permission to initiate executions, which implicitly includes view permissions.</description></item>
-        /// <item><description>NONE: Revokes permissions. This value is used only when setting permissions.</description></item>
-        /// </list>
+        /// <para>授予该主体的空间级权限，取值：BROWSE_CLEAN_ROOM（只读查看空间、资产、分析与运行记录）、EXECUTE_CLEAN_ROOM_TASK（可发起运行并隐含查看权限）、NONE（撤销权限，仅在设置权限时使用）。</para>
         /// 
         /// <b>Example:</b>
         /// <para>EXECUTE_CLEAN_ROOM_TASK</para>

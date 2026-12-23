@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string CreatedBy { get; set; }
 
         /// <summary>
-        /// <para>The role description.</para>
+        /// <para>The description of the role.</para>
         /// 
         /// <b>Example:</b>
         /// <para>role_description</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string DisplayName { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the role is a system role.</para>
+        /// <para>Indicates whether the role is a predefined role.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string UpdatedBy { get; set; }
 
         /// <summary>
-        /// <para>The users for the role.</para>
+        /// <para>A list of user information.</para>
         /// </summary>
         [NameInMap("users")]
         [Validation(Required=false)]
