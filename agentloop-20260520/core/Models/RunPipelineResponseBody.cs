@@ -59,6 +59,16 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         [Validation(Required=false)]
         public string Status { get; set; }
 
+        /// <summary>
+        /// <para>The trigger type. A standard run returns RunOnce, and a historical backfill returns Backfill. If a retry uses the same client token, the trigger type of the original run is returned.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>Backfill</para>
+        /// </summary>
+        [NameInMap("triggerType")]
+        [Validation(Required=false)]
+        public string TriggerType { get; set; }
+
     }
 
 }

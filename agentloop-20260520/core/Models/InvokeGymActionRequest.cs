@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         /// <para>Extended parameters for the action. When action is smoke, supports sampleInput (JSON object or string) and force (boolean, default false); when action is release, supports optional reason (string, up to 256 characters)</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{&quot;sampleInput&quot;:{&quot;query&quot;:&quot;请返回连通性自检响应&quot;},&quot;force&quot;:false}</para>
+        /// <para>{&quot;sampleInput&quot;:{&quot;query&quot;:&quot;Return the connectivity self-check response&quot;},&quot;force&quot;:false}</para>
         /// </summary>
         [NameInMap("params")]
         [Validation(Required=false)]

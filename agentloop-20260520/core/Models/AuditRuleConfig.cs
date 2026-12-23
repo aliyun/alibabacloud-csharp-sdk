@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
 {
     public class AuditRuleConfig : TeaModel {
         /// <summary>
-        /// <para>Specifies whether the entire policy is enabled. When disabled, the specific configuration is retained.</para>
+        /// <para>整条规则的总开关。关闭时保留专属配置。</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public bool? Enabled { get; set; }
 
         /// <summary>
-        /// <para>The unique and stable business identifier within the workspace.</para>
+        /// <para>空间内唯一且稳定的业务标识。</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -32,18 +32,18 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string Id { get; set; }
 
         /// <summary>
-        /// <para>The display name, which must be 1 to 80 characters in length. The names of built-in policies are provided by the folder.</para>
+        /// <para>展示名称，长度为 1～80 个字符。内置规则名称由目录提供。</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Command risk detection</para>
+        /// <para>指令风险检测</para>
         /// </summary>
         [NameInMap("name")]
         [Validation(Required=false)]
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The version number maintained by the server. The value is 0 for unsaved built-in policies.</para>
+        /// <para>服务端维护的版本号，尚未保存的内置规则为 0。</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public long? Revision { get; set; }
 
         /// <summary>
-        /// <para>The display group of the policy.</para>
+        /// <para>规则的展示分组。</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -65,7 +65,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string RuleGroup { get; set; }
 
         /// <summary>
-        /// <para>The open JSON object. Member names, nested structures, and business validations are defined by the corresponding policy module, and the API transmits them based on the original hierarchy.</para>
+        /// <para>开放的 JSON 对象。成员名、嵌套结构和业务校验由对应规则模块定义，接口按原有层级传递。</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -76,7 +76,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public Dictionary<string, object> RuleJson { get; set; }
 
         /// <summary>
-        /// <para>The policy type returned by the server. Valid values: builtIn: built-in policy, custom: custom policy.</para>
+        /// <para>由服务端返回。builtIn 为内置规则，custom 为自定义规则。</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

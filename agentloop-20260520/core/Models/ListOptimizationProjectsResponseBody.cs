@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
 {
     public class ListOptimizationProjectsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The maximum number of items per page for the current query.</para>
+        /// <para>The maximum number of results per page for this query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>An empty string indicates that the last page has been reached.</para>
+        /// <para>An empty string indicates that the last page is reached.</para>
         /// 
         /// <b>Example:</b>
         /// <para>eyJ2IjoxLCJsayI6ImRpbmd0YWxrLXFhIn0.9-SlYAIYfBTWhYruMsV3m1UPW0JDDb1GDtwT5aTT0Wg</para>

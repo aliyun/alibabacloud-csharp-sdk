@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
 {
     public class DeleteOptimizationProjectResponseBody : TeaModel {
         /// <summary>
-        /// <para>Indicates whether the deletion operation is completed.</para>
+        /// <para>Indicates whether the deletion operation is complete.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

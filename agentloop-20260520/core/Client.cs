@@ -658,6 +658,200 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Sends a message to a Loopie conversation and receives the response through Server-Sent Events (SSE).</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Before calling this operation, initialize <c>agentloop_bot</c> by using <c>CreateLoopieAgent</c> and call <c>CreateLoopieThread</c> to obtain the <c>threadId</c>. Use <c>action=create</c> for both the first question and follow-up questions. Read the SSE events one by one, parse the JSON in <c>data</c>, and concatenate the text fragments in <c>messages[].contents[]</c> in order. Failures before the stream starts are returned as HTTP error responses. After the stream starts, you must handle <c>error</c> events.
+        /// Sending <c>create</c> concurrently in the same conversation aborts the previous generation. Disconnecting does not actively stop the conversation. To reconnect, set the action to <c>reconnect</c>. To stop the generation, set the action to <c>stop</c>.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CreateChatRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateChatResponse
+        /// </returns>
+        public CreateChatResponse CreateChatWithOptions(CreateChatRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Action))
+            {
+                body["action"] = request.Action;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DigitalEmployeeName))
+            {
+                body["digitalEmployeeName"] = request.DigitalEmployeeName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Messages))
+            {
+                body["messages"] = request.Messages;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Name))
+            {
+                body["name"] = request.Name;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ThreadId))
+            {
+                body["threadId"] = request.ThreadId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Variables))
+            {
+                body["variables"] = request.Variables;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CreateChat",
+                Version = "2026-05-20",
+                Protocol = "HTTPS",
+                Pathname = "/chat",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CreateChatResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Sends a message to a Loopie conversation and receives the response through Server-Sent Events (SSE).</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Before calling this operation, initialize <c>agentloop_bot</c> by using <c>CreateLoopieAgent</c> and call <c>CreateLoopieThread</c> to obtain the <c>threadId</c>. Use <c>action=create</c> for both the first question and follow-up questions. Read the SSE events one by one, parse the JSON in <c>data</c>, and concatenate the text fragments in <c>messages[].contents[]</c> in order. Failures before the stream starts are returned as HTTP error responses. After the stream starts, you must handle <c>error</c> events.
+        /// Sending <c>create</c> concurrently in the same conversation aborts the previous generation. Disconnecting does not actively stop the conversation. To reconnect, set the action to <c>reconnect</c>. To stop the generation, set the action to <c>stop</c>.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CreateChatRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateChatResponse
+        /// </returns>
+        public async Task<CreateChatResponse> CreateChatWithOptionsAsync(CreateChatRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Action))
+            {
+                body["action"] = request.Action;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DigitalEmployeeName))
+            {
+                body["digitalEmployeeName"] = request.DigitalEmployeeName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Messages))
+            {
+                body["messages"] = request.Messages;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Name))
+            {
+                body["name"] = request.Name;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ThreadId))
+            {
+                body["threadId"] = request.ThreadId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Variables))
+            {
+                body["variables"] = request.Variables;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CreateChat",
+                Version = "2026-05-20",
+                Protocol = "HTTPS",
+                Pathname = "/chat",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CreateChatResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Sends a message to a Loopie conversation and receives the response through Server-Sent Events (SSE).</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Before calling this operation, initialize <c>agentloop_bot</c> by using <c>CreateLoopieAgent</c> and call <c>CreateLoopieThread</c> to obtain the <c>threadId</c>. Use <c>action=create</c> for both the first question and follow-up questions. Read the SSE events one by one, parse the JSON in <c>data</c>, and concatenate the text fragments in <c>messages[].contents[]</c> in order. Failures before the stream starts are returned as HTTP error responses. After the stream starts, you must handle <c>error</c> events.
+        /// Sending <c>create</c> concurrently in the same conversation aborts the previous generation. Disconnecting does not actively stop the conversation. To reconnect, set the action to <c>reconnect</c>. To stop the generation, set the action to <c>stop</c>.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CreateChatRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateChatResponse
+        /// </returns>
+        public CreateChatResponse CreateChat(CreateChatRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return CreateChatWithOptions(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Sends a message to a Loopie conversation and receives the response through Server-Sent Events (SSE).</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Before calling this operation, initialize <c>agentloop_bot</c> by using <c>CreateLoopieAgent</c> and call <c>CreateLoopieThread</c> to obtain the <c>threadId</c>. Use <c>action=create</c> for both the first question and follow-up questions. Read the SSE events one by one, parse the JSON in <c>data</c>, and concatenate the text fragments in <c>messages[].contents[]</c> in order. Failures before the stream starts are returned as HTTP error responses. After the stream starts, you must handle <c>error</c> events.
+        /// Sending <c>create</c> concurrently in the same conversation aborts the previous generation. Disconnecting does not actively stop the conversation. To reconnect, set the action to <c>reconnect</c>. To stop the generation, set the action to <c>stop</c>.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CreateChatRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateChatResponse
+        /// </returns>
+        public async Task<CreateChatResponse> CreateChatAsync(CreateChatRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await CreateChatWithOptionsAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Creates a context store.</para>
         /// </summary>
         /// 
@@ -2570,6 +2764,496 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>为当前主账号创建 Loopie 智能体。</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>首次使用全局助手前调用一次，将 <c>name</c> 设为 <c>agentloop_bot</c>。同一主账号使用相同名称重复创建会返回成功并保留已有配置。创建后可调用 <c>GetLoopieAgent</c> 查询，或调用 <c>CreateLoopieThread</c> 创建会话。</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CreateLoopieAgentRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateLoopieAgentResponse
+        /// </returns>
+        public CreateLoopieAgentResponse CreateLoopieAgentWithOptions(CreateLoopieAgentRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Description))
+            {
+                body["description"] = request.Description;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Name))
+            {
+                body["name"] = request.Name;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CreateLoopieAgent",
+                Version = "2026-05-20",
+                Protocol = "HTTPS",
+                Pathname = "/api/v1/agents",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CreateLoopieAgentResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>为当前主账号创建 Loopie 智能体。</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>首次使用全局助手前调用一次，将 <c>name</c> 设为 <c>agentloop_bot</c>。同一主账号使用相同名称重复创建会返回成功并保留已有配置。创建后可调用 <c>GetLoopieAgent</c> 查询，或调用 <c>CreateLoopieThread</c> 创建会话。</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CreateLoopieAgentRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateLoopieAgentResponse
+        /// </returns>
+        public async Task<CreateLoopieAgentResponse> CreateLoopieAgentWithOptionsAsync(CreateLoopieAgentRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Description))
+            {
+                body["description"] = request.Description;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Name))
+            {
+                body["name"] = request.Name;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CreateLoopieAgent",
+                Version = "2026-05-20",
+                Protocol = "HTTPS",
+                Pathname = "/api/v1/agents",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CreateLoopieAgentResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>为当前主账号创建 Loopie 智能体。</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>首次使用全局助手前调用一次，将 <c>name</c> 设为 <c>agentloop_bot</c>。同一主账号使用相同名称重复创建会返回成功并保留已有配置。创建后可调用 <c>GetLoopieAgent</c> 查询，或调用 <c>CreateLoopieThread</c> 创建会话。</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CreateLoopieAgentRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateLoopieAgentResponse
+        /// </returns>
+        public CreateLoopieAgentResponse CreateLoopieAgent(CreateLoopieAgentRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return CreateLoopieAgentWithOptions(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>为当前主账号创建 Loopie 智能体。</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>首次使用全局助手前调用一次，将 <c>name</c> 设为 <c>agentloop_bot</c>。同一主账号使用相同名称重复创建会返回成功并保留已有配置。创建后可调用 <c>GetLoopieAgent</c> 查询，或调用 <c>CreateLoopieThread</c> 创建会话。</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CreateLoopieAgentRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateLoopieAgentResponse
+        /// </returns>
+        public async Task<CreateLoopieAgentResponse> CreateLoopieAgentAsync(CreateLoopieAgentRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await CreateLoopieAgentWithOptionsAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Obtains temporary upload credentials to directly upload files to the Loopie artifact directory.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Before the expire time, submit a form to the host by using OSS PostObject in multipart/form-data format. The file field must be placed at the end. Set the form key to the dir value concatenated with the file name. The artifact path used for subsequent queries and downloads is the artifactPath value concatenated with the file name. The file size cannot exceed maxSize. Files with the same name in the same directory are overwritten. Use a unique subdirectory or file name, keep the upload credentials secure, and do not write them to logs.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CreateLoopieArtifactUploadTokenRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateLoopieArtifactUploadTokenResponse
+        /// </returns>
+        public CreateLoopieArtifactUploadTokenResponse CreateLoopieArtifactUploadTokenWithOptions(CreateLoopieArtifactUploadTokenRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ArtifactPath))
+            {
+                body["artifactPath"] = request.ArtifactPath;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Name))
+            {
+                body["name"] = request.Name;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CreateLoopieArtifactUploadToken",
+                Version = "2026-05-20",
+                Protocol = "HTTPS",
+                Pathname = "/api/v1/agent/artifact/uploadToken",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CreateLoopieArtifactUploadTokenResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Obtains temporary upload credentials to directly upload files to the Loopie artifact directory.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Before the expire time, submit a form to the host by using OSS PostObject in multipart/form-data format. The file field must be placed at the end. Set the form key to the dir value concatenated with the file name. The artifact path used for subsequent queries and downloads is the artifactPath value concatenated with the file name. The file size cannot exceed maxSize. Files with the same name in the same directory are overwritten. Use a unique subdirectory or file name, keep the upload credentials secure, and do not write them to logs.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CreateLoopieArtifactUploadTokenRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateLoopieArtifactUploadTokenResponse
+        /// </returns>
+        public async Task<CreateLoopieArtifactUploadTokenResponse> CreateLoopieArtifactUploadTokenWithOptionsAsync(CreateLoopieArtifactUploadTokenRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ArtifactPath))
+            {
+                body["artifactPath"] = request.ArtifactPath;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Name))
+            {
+                body["name"] = request.Name;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CreateLoopieArtifactUploadToken",
+                Version = "2026-05-20",
+                Protocol = "HTTPS",
+                Pathname = "/api/v1/agent/artifact/uploadToken",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CreateLoopieArtifactUploadTokenResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Obtains temporary upload credentials to directly upload files to the Loopie artifact directory.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Before the expire time, submit a form to the host by using OSS PostObject in multipart/form-data format. The file field must be placed at the end. Set the form key to the dir value concatenated with the file name. The artifact path used for subsequent queries and downloads is the artifactPath value concatenated with the file name. The file size cannot exceed maxSize. Files with the same name in the same directory are overwritten. Use a unique subdirectory or file name, keep the upload credentials secure, and do not write them to logs.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CreateLoopieArtifactUploadTokenRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateLoopieArtifactUploadTokenResponse
+        /// </returns>
+        public CreateLoopieArtifactUploadTokenResponse CreateLoopieArtifactUploadToken(CreateLoopieArtifactUploadTokenRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return CreateLoopieArtifactUploadTokenWithOptions(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Obtains temporary upload credentials to directly upload files to the Loopie artifact directory.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Before the expire time, submit a form to the host by using OSS PostObject in multipart/form-data format. The file field must be placed at the end. Set the form key to the dir value concatenated with the file name. The artifact path used for subsequent queries and downloads is the artifactPath value concatenated with the file name. The file size cannot exceed maxSize. Files with the same name in the same directory are overwritten. Use a unique subdirectory or file name, keep the upload credentials secure, and do not write them to logs.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CreateLoopieArtifactUploadTokenRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateLoopieArtifactUploadTokenResponse
+        /// </returns>
+        public async Task<CreateLoopieArtifactUploadTokenResponse> CreateLoopieArtifactUploadTokenAsync(CreateLoopieArtifactUploadTokenRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await CreateLoopieArtifactUploadTokenWithOptionsAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates a Loopie session and returns the session ID for sending messages and querying history.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Before using this API for the first time, call CreateLoopieAgent to initialize agentloop_bot. The agentspace, entry_type (fixed to global_assistant), and business_region parameters are required in attributes. Save the returned threadId and reuse it in subsequent conversations. Repeated calls create multiple sessions.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CreateLoopieThreadRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateLoopieThreadResponse
+        /// </returns>
+        public CreateLoopieThreadResponse CreateLoopieThreadWithOptions(string name, CreateLoopieThreadRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Agentspace))
+            {
+                body["agentspace"] = request.Agentspace;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Attributes))
+            {
+                body["attributes"] = request.Attributes;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Title))
+            {
+                body["title"] = request.Title;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Variables))
+            {
+                body["variables"] = request.Variables;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CreateLoopieThread",
+                Version = "2026-05-20",
+                Protocol = "HTTPS",
+                Pathname = "/api/v1/agents/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(name) + "/threads",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CreateLoopieThreadResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates a Loopie session and returns the session ID for sending messages and querying history.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Before using this API for the first time, call CreateLoopieAgent to initialize agentloop_bot. The agentspace, entry_type (fixed to global_assistant), and business_region parameters are required in attributes. Save the returned threadId and reuse it in subsequent conversations. Repeated calls create multiple sessions.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CreateLoopieThreadRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateLoopieThreadResponse
+        /// </returns>
+        public async Task<CreateLoopieThreadResponse> CreateLoopieThreadWithOptionsAsync(string name, CreateLoopieThreadRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Agentspace))
+            {
+                body["agentspace"] = request.Agentspace;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Attributes))
+            {
+                body["attributes"] = request.Attributes;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Title))
+            {
+                body["title"] = request.Title;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Variables))
+            {
+                body["variables"] = request.Variables;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CreateLoopieThread",
+                Version = "2026-05-20",
+                Protocol = "HTTPS",
+                Pathname = "/api/v1/agents/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(name) + "/threads",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CreateLoopieThreadResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates a Loopie session and returns the session ID for sending messages and querying history.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Before using this API for the first time, call CreateLoopieAgent to initialize agentloop_bot. The agentspace, entry_type (fixed to global_assistant), and business_region parameters are required in attributes. Save the returned threadId and reuse it in subsequent conversations. Repeated calls create multiple sessions.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CreateLoopieThreadRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateLoopieThreadResponse
+        /// </returns>
+        public CreateLoopieThreadResponse CreateLoopieThread(string name, CreateLoopieThreadRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return CreateLoopieThreadWithOptions(name, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates a Loopie session and returns the session ID for sending messages and querying history.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Before using this API for the first time, call CreateLoopieAgent to initialize agentloop_bot. The agentspace, entry_type (fixed to global_assistant), and business_region parameters are required in attributes. Save the returned threadId and reuse it in subsequent conversations. Repeated calls create multiple sessions.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CreateLoopieThreadRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateLoopieThreadResponse
+        /// </returns>
+        public async Task<CreateLoopieThreadResponse> CreateLoopieThreadAsync(string name, CreateLoopieThreadRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await CreateLoopieThreadWithOptionsAsync(name, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Performs a synchronous multimodal evaluation on a single image or audio/video file and directly returns the score.</para>
         /// </summary>
         /// 
@@ -2753,7 +3437,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates an optimization project and prepares associated resources. Returns 400 InvalidParameter if the parameters are invalid, 404 AgentSpaceNotExist if the space does not exist, and 409 OptimizationProjectAlreadyExist if the name or the canonicalized dataset key is already in use. Returns 409 IdempotentParameterMismatch if the same token is used for different requests. Returns 409 OptimizationProjectConflict if a resource status conflict occurs, and 409 AgentSpaceOperationInProgress if the AgentSpace is processing other resource operations. The error response includes requestId, code, and message.</para>
+        /// <para>Creates an optimization project and prepares associated resources. Returns 400 InvalidParameter if a parameter is invalid, 404 AgentSpaceNotExist if the space does not exist, and 409 OptimizationProjectAlreadyExist if the name or canonicalized dataset key is already in use. Returns 409 IdempotentParameterMismatch if the same token is used for different requests. Returns 409 OptimizationProjectConflict if a resource status conflict occurs, and 409 AgentSpaceOperationInProgress if the AgentSpace is processing other resource operations. The error response includes requestId, code, and message.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2822,7 +3506,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates an optimization project and prepares associated resources. Returns 400 InvalidParameter if the parameters are invalid, 404 AgentSpaceNotExist if the space does not exist, and 409 OptimizationProjectAlreadyExist if the name or the canonicalized dataset key is already in use. Returns 409 IdempotentParameterMismatch if the same token is used for different requests. Returns 409 OptimizationProjectConflict if a resource status conflict occurs, and 409 AgentSpaceOperationInProgress if the AgentSpace is processing other resource operations. The error response includes requestId, code, and message.</para>
+        /// <para>Creates an optimization project and prepares associated resources. Returns 400 InvalidParameter if a parameter is invalid, 404 AgentSpaceNotExist if the space does not exist, and 409 OptimizationProjectAlreadyExist if the name or canonicalized dataset key is already in use. Returns 409 IdempotentParameterMismatch if the same token is used for different requests. Returns 409 OptimizationProjectConflict if a resource status conflict occurs, and 409 AgentSpaceOperationInProgress if the AgentSpace is processing other resource operations. The error response includes requestId, code, and message.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2891,7 +3575,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates an optimization project and prepares associated resources. Returns 400 InvalidParameter if the parameters are invalid, 404 AgentSpaceNotExist if the space does not exist, and 409 OptimizationProjectAlreadyExist if the name or the canonicalized dataset key is already in use. Returns 409 IdempotentParameterMismatch if the same token is used for different requests. Returns 409 OptimizationProjectConflict if a resource status conflict occurs, and 409 AgentSpaceOperationInProgress if the AgentSpace is processing other resource operations. The error response includes requestId, code, and message.</para>
+        /// <para>Creates an optimization project and prepares associated resources. Returns 400 InvalidParameter if a parameter is invalid, 404 AgentSpaceNotExist if the space does not exist, and 409 OptimizationProjectAlreadyExist if the name or canonicalized dataset key is already in use. Returns 409 IdempotentParameterMismatch if the same token is used for different requests. Returns 409 OptimizationProjectConflict if a resource status conflict occurs, and 409 AgentSpaceOperationInProgress if the AgentSpace is processing other resource operations. The error response includes requestId, code, and message.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2915,7 +3599,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates an optimization project and prepares associated resources. Returns 400 InvalidParameter if the parameters are invalid, 404 AgentSpaceNotExist if the space does not exist, and 409 OptimizationProjectAlreadyExist if the name or the canonicalized dataset key is already in use. Returns 409 IdempotentParameterMismatch if the same token is used for different requests. Returns 409 OptimizationProjectConflict if a resource status conflict occurs, and 409 AgentSpaceOperationInProgress if the AgentSpace is processing other resource operations. The error response includes requestId, code, and message.</para>
+        /// <para>Creates an optimization project and prepares associated resources. Returns 400 InvalidParameter if a parameter is invalid, 404 AgentSpaceNotExist if the space does not exist, and 409 OptimizationProjectAlreadyExist if the name or canonicalized dataset key is already in use. Returns 409 IdempotentParameterMismatch if the same token is used for different requests. Returns 409 OptimizationProjectConflict if a resource status conflict occurs, and 409 AgentSpaceOperationInProgress if the AgentSpace is processing other resource operations. The error response includes requestId, code, and message.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5073,7 +5757,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Deletes a project and its self-managed exclusive nodes by name. By default, self-managed exclusive datasets are also deleted. External or shared resources are retained. If a project with the same name is recreated, subsequent requests apply to the new project. If the project is already deleted or does not exist, the response still returns deleted=true. If the AgentSpace does not exist, a 404 AgentSpaceNotExist error is returned. If a resource status conflict occurs, a 409 OptimizationProjectConflict error is returned. If the AgentSpace is processing other resource operations, a 409 AgentSpaceOperationInProgress error is returned. The error response includes requestId, code, and message.</para>
+        /// <para>Deletes a project and its self-managed exclusive nodes by name. By default, self-managed exclusive datasets are also deleted. External or shared resources are retained. If a project with the same name is recreated, subsequent requests apply to the new project. Returns deleted=true even if the project is already deleted or does not exist. Returns 404 AgentSpaceNotExist if the AgentSpace does not exist. Returns 409 OptimizationProjectConflict if a resource status conflict occurs, or 409 AgentSpaceOperationInProgress if the AgentSpace is processing other resource operations. The error response includes requestId, code, and message.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5124,7 +5808,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Deletes a project and its self-managed exclusive nodes by name. By default, self-managed exclusive datasets are also deleted. External or shared resources are retained. If a project with the same name is recreated, subsequent requests apply to the new project. If the project is already deleted or does not exist, the response still returns deleted=true. If the AgentSpace does not exist, a 404 AgentSpaceNotExist error is returned. If a resource status conflict occurs, a 409 OptimizationProjectConflict error is returned. If the AgentSpace is processing other resource operations, a 409 AgentSpaceOperationInProgress error is returned. The error response includes requestId, code, and message.</para>
+        /// <para>Deletes a project and its self-managed exclusive nodes by name. By default, self-managed exclusive datasets are also deleted. External or shared resources are retained. If a project with the same name is recreated, subsequent requests apply to the new project. Returns deleted=true even if the project is already deleted or does not exist. Returns 404 AgentSpaceNotExist if the AgentSpace does not exist. Returns 409 OptimizationProjectConflict if a resource status conflict occurs, or 409 AgentSpaceOperationInProgress if the AgentSpace is processing other resource operations. The error response includes requestId, code, and message.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5175,7 +5859,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Deletes a project and its self-managed exclusive nodes by name. By default, self-managed exclusive datasets are also deleted. External or shared resources are retained. If a project with the same name is recreated, subsequent requests apply to the new project. If the project is already deleted or does not exist, the response still returns deleted=true. If the AgentSpace does not exist, a 404 AgentSpaceNotExist error is returned. If a resource status conflict occurs, a 409 OptimizationProjectConflict error is returned. If the AgentSpace is processing other resource operations, a 409 AgentSpaceOperationInProgress error is returned. The error response includes requestId, code, and message.</para>
+        /// <para>Deletes a project and its self-managed exclusive nodes by name. By default, self-managed exclusive datasets are also deleted. External or shared resources are retained. If a project with the same name is recreated, subsequent requests apply to the new project. Returns deleted=true even if the project is already deleted or does not exist. Returns 404 AgentSpaceNotExist if the AgentSpace does not exist. Returns 409 OptimizationProjectConflict if a resource status conflict occurs, or 409 AgentSpaceOperationInProgress if the AgentSpace is processing other resource operations. The error response includes requestId, code, and message.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5199,7 +5883,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Deletes a project and its self-managed exclusive nodes by name. By default, self-managed exclusive datasets are also deleted. External or shared resources are retained. If a project with the same name is recreated, subsequent requests apply to the new project. If the project is already deleted or does not exist, the response still returns deleted=true. If the AgentSpace does not exist, a 404 AgentSpaceNotExist error is returned. If a resource status conflict occurs, a 409 OptimizationProjectConflict error is returned. If the AgentSpace is processing other resource operations, a 409 AgentSpaceOperationInProgress error is returned. The error response includes requestId, code, and message.</para>
+        /// <para>Deletes a project and its self-managed exclusive nodes by name. By default, self-managed exclusive datasets are also deleted. External or shared resources are retained. If a project with the same name is recreated, subsequent requests apply to the new project. Returns deleted=true even if the project is already deleted or does not exist. Returns 404 AgentSpaceNotExist if the AgentSpace does not exist. Returns 409 OptimizationProjectConflict if a resource status conflict occurs, or 409 AgentSpaceOperationInProgress if the AgentSpace is processing other resource operations. The error response includes requestId, code, and message.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7556,12 +8240,604 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Queries the Loopie agent of the current Alibaba Cloud account by business name.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Currently, the <c>name</c> parameter is fixed to <c>agentloop_bot</c>. Call <c>CreateLoopieAgent</c> to initialize the agent before the first use.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetLoopieAgentRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetLoopieAgentResponse
+        /// </returns>
+        public GetLoopieAgentResponse GetLoopieAgentWithOptions(string name, GetLoopieAgentRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetLoopieAgent",
+                Version = "2026-05-20",
+                Protocol = "HTTPS",
+                Pathname = "/api/v1/agents/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(name),
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetLoopieAgentResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the Loopie agent of the current Alibaba Cloud account by business name.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Currently, the <c>name</c> parameter is fixed to <c>agentloop_bot</c>. Call <c>CreateLoopieAgent</c> to initialize the agent before the first use.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetLoopieAgentRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetLoopieAgentResponse
+        /// </returns>
+        public async Task<GetLoopieAgentResponse> GetLoopieAgentWithOptionsAsync(string name, GetLoopieAgentRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetLoopieAgent",
+                Version = "2026-05-20",
+                Protocol = "HTTPS",
+                Pathname = "/api/v1/agents/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(name),
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetLoopieAgentResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the Loopie agent of the current Alibaba Cloud account by business name.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Currently, the <c>name</c> parameter is fixed to <c>agentloop_bot</c>. Call <c>CreateLoopieAgent</c> to initialize the agent before the first use.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetLoopieAgentRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetLoopieAgentResponse
+        /// </returns>
+        public GetLoopieAgentResponse GetLoopieAgent(string name, GetLoopieAgentRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return GetLoopieAgentWithOptions(name, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the Loopie agent of the current Alibaba Cloud account by business name.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Currently, the <c>name</c> parameter is fixed to <c>agentloop_bot</c>. Call <c>CreateLoopieAgent</c> to initialize the agent before the first use.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetLoopieAgentRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetLoopieAgentResponse
+        /// </returns>
+        public async Task<GetLoopieAgentResponse> GetLoopieAgentAsync(string name, GetLoopieAgentRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await GetLoopieAgentWithOptionsAsync(name, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>为指定的 Loopie 产物文件生成临时下载地址。</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>请在返回的 <c>expire</c> 时间前使用下载地址。<c>artifactPath</c> 须指向具体文件（不能以 <c>/</c> 结尾）。地址包含签名信息，请勿写入日志或转发给无权访问的人员；失效后可重新申请。</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetLoopieArtifactDownloadUrlRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetLoopieArtifactDownloadUrlResponse
+        /// </returns>
+        public GetLoopieArtifactDownloadUrlResponse GetLoopieArtifactDownloadUrlWithOptions(GetLoopieArtifactDownloadUrlRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ArtifactPath))
+            {
+                query["artifactPath"] = request.ArtifactPath;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Name))
+            {
+                query["name"] = request.Name;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetLoopieArtifactDownloadUrl",
+                Version = "2026-05-20",
+                Protocol = "HTTPS",
+                Pathname = "/api/v1/agent/artifact/downloadUrl",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetLoopieArtifactDownloadUrlResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>为指定的 Loopie 产物文件生成临时下载地址。</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>请在返回的 <c>expire</c> 时间前使用下载地址。<c>artifactPath</c> 须指向具体文件（不能以 <c>/</c> 结尾）。地址包含签名信息，请勿写入日志或转发给无权访问的人员；失效后可重新申请。</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetLoopieArtifactDownloadUrlRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetLoopieArtifactDownloadUrlResponse
+        /// </returns>
+        public async Task<GetLoopieArtifactDownloadUrlResponse> GetLoopieArtifactDownloadUrlWithOptionsAsync(GetLoopieArtifactDownloadUrlRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ArtifactPath))
+            {
+                query["artifactPath"] = request.ArtifactPath;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Name))
+            {
+                query["name"] = request.Name;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetLoopieArtifactDownloadUrl",
+                Version = "2026-05-20",
+                Protocol = "HTTPS",
+                Pathname = "/api/v1/agent/artifact/downloadUrl",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetLoopieArtifactDownloadUrlResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>为指定的 Loopie 产物文件生成临时下载地址。</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>请在返回的 <c>expire</c> 时间前使用下载地址。<c>artifactPath</c> 须指向具体文件（不能以 <c>/</c> 结尾）。地址包含签名信息，请勿写入日志或转发给无权访问的人员；失效后可重新申请。</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetLoopieArtifactDownloadUrlRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetLoopieArtifactDownloadUrlResponse
+        /// </returns>
+        public GetLoopieArtifactDownloadUrlResponse GetLoopieArtifactDownloadUrl(GetLoopieArtifactDownloadUrlRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return GetLoopieArtifactDownloadUrlWithOptions(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>为指定的 Loopie 产物文件生成临时下载地址。</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>请在返回的 <c>expire</c> 时间前使用下载地址。<c>artifactPath</c> 须指向具体文件（不能以 <c>/</c> 结尾）。地址包含签名信息，请勿写入日志或转发给无权访问的人员；失效后可重新申请。</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetLoopieArtifactDownloadUrlRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetLoopieArtifactDownloadUrlResponse
+        /// </returns>
+        public async Task<GetLoopieArtifactDownloadUrlResponse> GetLoopieArtifactDownloadUrlAsync(GetLoopieArtifactDownloadUrlRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await GetLoopieArtifactDownloadUrlWithOptionsAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the title, status, and context of a Loopie session by session ID.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Obtain the <c>threadId</c> through <c>CreateLoopieThread</c> or <c>ListLoopieThreads</c>. To read historical messages, call <c>GetLoopieThreadData</c>.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetLoopieThreadRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetLoopieThreadResponse
+        /// </returns>
+        public GetLoopieThreadResponse GetLoopieThreadWithOptions(string name, string threadId, GetLoopieThreadRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetLoopieThread",
+                Version = "2026-05-20",
+                Protocol = "HTTPS",
+                Pathname = "/api/v1/agents/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(name) + "/threads/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(threadId),
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetLoopieThreadResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the title, status, and context of a Loopie session by session ID.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Obtain the <c>threadId</c> through <c>CreateLoopieThread</c> or <c>ListLoopieThreads</c>. To read historical messages, call <c>GetLoopieThreadData</c>.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetLoopieThreadRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetLoopieThreadResponse
+        /// </returns>
+        public async Task<GetLoopieThreadResponse> GetLoopieThreadWithOptionsAsync(string name, string threadId, GetLoopieThreadRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetLoopieThread",
+                Version = "2026-05-20",
+                Protocol = "HTTPS",
+                Pathname = "/api/v1/agents/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(name) + "/threads/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(threadId),
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetLoopieThreadResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the title, status, and context of a Loopie session by session ID.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Obtain the <c>threadId</c> through <c>CreateLoopieThread</c> or <c>ListLoopieThreads</c>. To read historical messages, call <c>GetLoopieThreadData</c>.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetLoopieThreadRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetLoopieThreadResponse
+        /// </returns>
+        public GetLoopieThreadResponse GetLoopieThread(string name, string threadId, GetLoopieThreadRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return GetLoopieThreadWithOptions(name, threadId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the title, status, and context of a Loopie session by session ID.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Obtain the <c>threadId</c> through <c>CreateLoopieThread</c> or <c>ListLoopieThreads</c>. To read historical messages, call <c>GetLoopieThreadData</c>.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetLoopieThreadRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetLoopieThreadResponse
+        /// </returns>
+        public async Task<GetLoopieThreadResponse> GetLoopieThreadAsync(string name, string threadId, GetLoopieThreadRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await GetLoopieThreadWithOptionsAsync(name, threadId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the historical messages of a Loopie session by session ID by using paging.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Use the threadId returned by CreateLoopieThread or ListLoopieThreads. Omit nextToken in the first request. If a non-empty nextToken is returned, use it to query the next page of the same session. The structure of a single message is consistent with the CreateChat response. The text of a user\&quot;s historical message may start with the <c>&lt;entry_context&gt;...&lt;/entry_context&gt;</c> system context tag, which can be stripped during display as needed.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetLoopieThreadDataRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetLoopieThreadDataResponse
+        /// </returns>
+        public GetLoopieThreadDataResponse GetLoopieThreadDataWithOptions(string name, string threadId, GetLoopieThreadDataRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                query["maxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                query["nextToken"] = request.NextToken;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetLoopieThreadData",
+                Version = "2026-05-20",
+                Protocol = "HTTPS",
+                Pathname = "/api/v1/agents/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(name) + "/threads/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(threadId) + "/data",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetLoopieThreadDataResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the historical messages of a Loopie session by session ID by using paging.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Use the threadId returned by CreateLoopieThread or ListLoopieThreads. Omit nextToken in the first request. If a non-empty nextToken is returned, use it to query the next page of the same session. The structure of a single message is consistent with the CreateChat response. The text of a user\&quot;s historical message may start with the <c>&lt;entry_context&gt;...&lt;/entry_context&gt;</c> system context tag, which can be stripped during display as needed.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetLoopieThreadDataRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetLoopieThreadDataResponse
+        /// </returns>
+        public async Task<GetLoopieThreadDataResponse> GetLoopieThreadDataWithOptionsAsync(string name, string threadId, GetLoopieThreadDataRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                query["maxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                query["nextToken"] = request.NextToken;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetLoopieThreadData",
+                Version = "2026-05-20",
+                Protocol = "HTTPS",
+                Pathname = "/api/v1/agents/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(name) + "/threads/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(threadId) + "/data",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetLoopieThreadDataResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the historical messages of a Loopie session by session ID by using paging.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Use the threadId returned by CreateLoopieThread or ListLoopieThreads. Omit nextToken in the first request. If a non-empty nextToken is returned, use it to query the next page of the same session. The structure of a single message is consistent with the CreateChat response. The text of a user\&quot;s historical message may start with the <c>&lt;entry_context&gt;...&lt;/entry_context&gt;</c> system context tag, which can be stripped during display as needed.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetLoopieThreadDataRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetLoopieThreadDataResponse
+        /// </returns>
+        public GetLoopieThreadDataResponse GetLoopieThreadData(string name, string threadId, GetLoopieThreadDataRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return GetLoopieThreadDataWithOptions(name, threadId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the historical messages of a Loopie session by session ID by using paging.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Use the threadId returned by CreateLoopieThread or ListLoopieThreads. Omit nextToken in the first request. If a non-empty nextToken is returned, use it to query the next page of the same session. The structure of a single message is consistent with the CreateChat response. The text of a user\&quot;s historical message may start with the <c>&lt;entry_context&gt;...&lt;/entry_context&gt;</c> system context tag, which can be stripped during display as needed.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetLoopieThreadDataRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetLoopieThreadDataResponse
+        /// </returns>
+        public async Task<GetLoopieThreadDataResponse> GetLoopieThreadDataAsync(string name, string threadId, GetLoopieThreadDataRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await GetLoopieThreadDataWithOptionsAsync(name, threadId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Queries an optimization project.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries a specified optimization project and its associated datasets, nodes, and evaluation configurations. If the AgentSpace or project does not exist, the system returns a 404 AgentSpaceNotExist or 404 OptimizationProjectNotExist error, respectively. The error response includes requestId, code, and message.</para>
+        /// <para>Queries a specified optimization project and its associated datasets, nodes, and evaluation configurations. If the workspace or project does not exist, the system returns a 404 AgentSpaceNotExist or 404 OptimizationProjectNotExist error, respectively. The error response includes the requestId, code, and message.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7606,7 +8882,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries a specified optimization project and its associated datasets, nodes, and evaluation configurations. If the AgentSpace or project does not exist, the system returns a 404 AgentSpaceNotExist or 404 OptimizationProjectNotExist error, respectively. The error response includes requestId, code, and message.</para>
+        /// <para>Queries a specified optimization project and its associated datasets, nodes, and evaluation configurations. If the workspace or project does not exist, the system returns a 404 AgentSpaceNotExist or 404 OptimizationProjectNotExist error, respectively. The error response includes the requestId, code, and message.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7651,7 +8927,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries a specified optimization project and its associated datasets, nodes, and evaluation configurations. If the AgentSpace or project does not exist, the system returns a 404 AgentSpaceNotExist or 404 OptimizationProjectNotExist error, respectively. The error response includes requestId, code, and message.</para>
+        /// <para>Queries a specified optimization project and its associated datasets, nodes, and evaluation configurations. If the workspace or project does not exist, the system returns a 404 AgentSpaceNotExist or 404 OptimizationProjectNotExist error, respectively. The error response includes the requestId, code, and message.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7675,7 +8951,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries a specified optimization project and its associated datasets, nodes, and evaluation configurations. If the AgentSpace or project does not exist, the system returns a 404 AgentSpaceNotExist or 404 OptimizationProjectNotExist error, respectively. The error response includes requestId, code, and message.</para>
+        /// <para>Queries a specified optimization project and its associated datasets, nodes, and evaluation configurations. If the workspace or project does not exist, the system returns a 404 AgentSpaceNotExist or 404 OptimizationProjectNotExist error, respectively. The error response includes the requestId, code, and message.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10692,12 +11968,384 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Performs a paged query for Loopie artifact files and subdirectory in a specified folder with paging.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>The session artifact folder uses <c>threads/{threadId}/</c>, and the upload folder uses <c>upload/</c> (replace the placeholder with the actual session ID). The path must not contain <c>..</c>, backslashes, or control characters. When downloading a file, pass the returned file <c>path</c> to <c>GetLoopieArtifactDownloadUrl</c>.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListLoopieArtifactsRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListLoopieArtifactsResponse
+        /// </returns>
+        public ListLoopieArtifactsResponse ListLoopieArtifactsWithOptions(string name, ListLoopieArtifactsRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ArtifactPath))
+            {
+                query["artifactPath"] = request.ArtifactPath;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                query["maxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                query["nextToken"] = request.NextToken;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListLoopieArtifacts",
+                Version = "2026-05-20",
+                Protocol = "HTTPS",
+                Pathname = "/api/v1/agents/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(name) + "/artifacts",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListLoopieArtifactsResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Performs a paged query for Loopie artifact files and subdirectory in a specified folder with paging.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>The session artifact folder uses <c>threads/{threadId}/</c>, and the upload folder uses <c>upload/</c> (replace the placeholder with the actual session ID). The path must not contain <c>..</c>, backslashes, or control characters. When downloading a file, pass the returned file <c>path</c> to <c>GetLoopieArtifactDownloadUrl</c>.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListLoopieArtifactsRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListLoopieArtifactsResponse
+        /// </returns>
+        public async Task<ListLoopieArtifactsResponse> ListLoopieArtifactsWithOptionsAsync(string name, ListLoopieArtifactsRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ArtifactPath))
+            {
+                query["artifactPath"] = request.ArtifactPath;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                query["maxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                query["nextToken"] = request.NextToken;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListLoopieArtifacts",
+                Version = "2026-05-20",
+                Protocol = "HTTPS",
+                Pathname = "/api/v1/agents/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(name) + "/artifacts",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListLoopieArtifactsResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Performs a paged query for Loopie artifact files and subdirectory in a specified folder with paging.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>The session artifact folder uses <c>threads/{threadId}/</c>, and the upload folder uses <c>upload/</c> (replace the placeholder with the actual session ID). The path must not contain <c>..</c>, backslashes, or control characters. When downloading a file, pass the returned file <c>path</c> to <c>GetLoopieArtifactDownloadUrl</c>.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListLoopieArtifactsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListLoopieArtifactsResponse
+        /// </returns>
+        public ListLoopieArtifactsResponse ListLoopieArtifacts(string name, ListLoopieArtifactsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return ListLoopieArtifactsWithOptions(name, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Performs a paged query for Loopie artifact files and subdirectory in a specified folder with paging.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>The session artifact folder uses <c>threads/{threadId}/</c>, and the upload folder uses <c>upload/</c> (replace the placeholder with the actual session ID). The path must not contain <c>..</c>, backslashes, or control characters. When downloading a file, pass the returned file <c>path</c> to <c>GetLoopieArtifactDownloadUrl</c>.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListLoopieArtifactsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListLoopieArtifactsResponse
+        /// </returns>
+        public async Task<ListLoopieArtifactsResponse> ListLoopieArtifactsAsync(string name, ListLoopieArtifactsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await ListLoopieArtifactsWithOptionsAsync(name, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Performs a paging query on the list of Loopie sessions to retrieve information such as session IDs, titles, and statuses.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Omit <c>nextToken</c> in the first request. If a non-empty <c>nextToken</c> is returned, keep the filter conditions unchanged and continue to paginate, even if the <c>threads</c> array on the current page is empty. When filtering for global assistant sessions, filter by <c>attributes.entry_type</c> being <c>global_assistant</c> in the returned items.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListLoopieThreadsRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListLoopieThreadsResponse
+        /// </returns>
+        public ListLoopieThreadsResponse ListLoopieThreadsWithOptions(string name, ListLoopieThreadsRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Agentspace))
+            {
+                query["agentspace"] = request.Agentspace;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IncludeMission))
+            {
+                query["includeMission"] = request.IncludeMission;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                query["maxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                query["nextToken"] = request.NextToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ObjectId))
+            {
+                query["objectId"] = request.ObjectId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ObjectType))
+            {
+                query["objectType"] = request.ObjectType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Status))
+            {
+                query["status"] = request.Status;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ThreadId))
+            {
+                query["threadId"] = request.ThreadId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListLoopieThreads",
+                Version = "2026-05-20",
+                Protocol = "HTTPS",
+                Pathname = "/api/v1/agents/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(name) + "/threads",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListLoopieThreadsResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Performs a paging query on the list of Loopie sessions to retrieve information such as session IDs, titles, and statuses.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Omit <c>nextToken</c> in the first request. If a non-empty <c>nextToken</c> is returned, keep the filter conditions unchanged and continue to paginate, even if the <c>threads</c> array on the current page is empty. When filtering for global assistant sessions, filter by <c>attributes.entry_type</c> being <c>global_assistant</c> in the returned items.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListLoopieThreadsRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListLoopieThreadsResponse
+        /// </returns>
+        public async Task<ListLoopieThreadsResponse> ListLoopieThreadsWithOptionsAsync(string name, ListLoopieThreadsRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Agentspace))
+            {
+                query["agentspace"] = request.Agentspace;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IncludeMission))
+            {
+                query["includeMission"] = request.IncludeMission;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                query["maxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                query["nextToken"] = request.NextToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ObjectId))
+            {
+                query["objectId"] = request.ObjectId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ObjectType))
+            {
+                query["objectType"] = request.ObjectType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Status))
+            {
+                query["status"] = request.Status;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ThreadId))
+            {
+                query["threadId"] = request.ThreadId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListLoopieThreads",
+                Version = "2026-05-20",
+                Protocol = "HTTPS",
+                Pathname = "/api/v1/agents/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(name) + "/threads",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListLoopieThreadsResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Performs a paging query on the list of Loopie sessions to retrieve information such as session IDs, titles, and statuses.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Omit <c>nextToken</c> in the first request. If a non-empty <c>nextToken</c> is returned, keep the filter conditions unchanged and continue to paginate, even if the <c>threads</c> array on the current page is empty. When filtering for global assistant sessions, filter by <c>attributes.entry_type</c> being <c>global_assistant</c> in the returned items.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListLoopieThreadsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListLoopieThreadsResponse
+        /// </returns>
+        public ListLoopieThreadsResponse ListLoopieThreads(string name, ListLoopieThreadsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return ListLoopieThreadsWithOptions(name, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Performs a paging query on the list of Loopie sessions to retrieve information such as session IDs, titles, and statuses.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Omit <c>nextToken</c> in the first request. If a non-empty <c>nextToken</c> is returned, keep the filter conditions unchanged and continue to paginate, even if the <c>threads</c> array on the current page is empty. When filtering for global assistant sessions, filter by <c>attributes.entry_type</c> being <c>global_assistant</c> in the returned items.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListLoopieThreadsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListLoopieThreadsResponse
+        /// </returns>
+        public async Task<ListLoopieThreadsResponse> ListLoopieThreadsAsync(string name, ListLoopieThreadsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await ListLoopieThreadsWithOptionsAsync(name, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Lists optimization projects.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paged query for optimization projects in the Active state within an AgentSpace in ascending order by project name. Returns 400 InvalidParameter if the paging parameters are invalid, and 404 AgentSpaceNotExist if the space does not exist. Fault responses include requestId, code, and message.</para>
+        /// <para>Performs a paged query of optimization projects in the Active state within an AgentSpace in ascending order by project name. Returns a 400 InvalidParameter fault if the paging parameters are invalid, and a 404 AgentSpaceNotExist fault if the space does not exist. The fault response includes the requestId, code, and message.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10752,7 +12400,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paged query for optimization projects in the Active state within an AgentSpace in ascending order by project name. Returns 400 InvalidParameter if the paging parameters are invalid, and 404 AgentSpaceNotExist if the space does not exist. Fault responses include requestId, code, and message.</para>
+        /// <para>Performs a paged query of optimization projects in the Active state within an AgentSpace in ascending order by project name. Returns a 400 InvalidParameter fault if the paging parameters are invalid, and a 404 AgentSpaceNotExist fault if the space does not exist. The fault response includes the requestId, code, and message.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10807,7 +12455,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paged query for optimization projects in the Active state within an AgentSpace in ascending order by project name. Returns 400 InvalidParameter if the paging parameters are invalid, and 404 AgentSpaceNotExist if the space does not exist. Fault responses include requestId, code, and message.</para>
+        /// <para>Performs a paged query of optimization projects in the Active state within an AgentSpace in ascending order by project name. Returns a 400 InvalidParameter fault if the paging parameters are invalid, and a 404 AgentSpaceNotExist fault if the space does not exist. The fault response includes the requestId, code, and message.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10831,7 +12479,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paged query for optimization projects in the Active state within an AgentSpace in ascending order by project name. Returns 400 InvalidParameter if the paging parameters are invalid, and 404 AgentSpaceNotExist if the space does not exist. Fault responses include requestId, code, and message.</para>
+        /// <para>Performs a paged query of optimization projects in the Active state within an AgentSpace in ascending order by project name. Returns a 400 InvalidParameter fault if the paging parameters are invalid, and a 404 AgentSpaceNotExist fault if the space does not exist. The fault response includes the requestId, code, and message.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12756,6 +14404,10 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Backfill))
+            {
+                body["backfill"] = request.Backfill;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FromTime))
             {
                 body["fromTime"] = request.FromTime;
@@ -12810,6 +14462,10 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Backfill))
+            {
+                body["backfill"] = request.Backfill;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FromTime))
             {
                 body["fromTime"] = request.FromTime;
@@ -15541,7 +17197,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Updates the configurations explicitly passed in the request body and synchronizes only the task policies affected by the changes. Returns 400 InvalidParameter if a parameter is invalid, 404 AgentSpaceNotExist or 404 OptimizationProjectNotExist if the workspace or project does not exist. Returns 409 IdempotentParameterMismatch if the same token is used for different requests. Returns 409 OptimizationProjectConflict if a resource status conflict occurs, or 409 AgentSpaceOperationInProgress if the AgentSpace is processing other resource operations. The error response includes requestId, code, and message.</para>
+        /// <para>Updates the configurations explicitly passed in the request body and synchronizes only the task policies affected by the changes. Returns 400 InvalidParameter if a parameter is invalid. Returns 404 AgentSpaceNotExist or 404 OptimizationProjectNotExist if the space or project does not exist. Returns 409 IdempotentParameterMismatch if the same token is used for different requests. Returns 409 OptimizationProjectConflict if a resource status conflict occurs. Returns 409 AgentSpaceOperationInProgress if the AgentSpace is processing other resource operations. The error response includes requestId, code, and message.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15606,7 +17262,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Updates the configurations explicitly passed in the request body and synchronizes only the task policies affected by the changes. Returns 400 InvalidParameter if a parameter is invalid, 404 AgentSpaceNotExist or 404 OptimizationProjectNotExist if the workspace or project does not exist. Returns 409 IdempotentParameterMismatch if the same token is used for different requests. Returns 409 OptimizationProjectConflict if a resource status conflict occurs, or 409 AgentSpaceOperationInProgress if the AgentSpace is processing other resource operations. The error response includes requestId, code, and message.</para>
+        /// <para>Updates the configurations explicitly passed in the request body and synchronizes only the task policies affected by the changes. Returns 400 InvalidParameter if a parameter is invalid. Returns 404 AgentSpaceNotExist or 404 OptimizationProjectNotExist if the space or project does not exist. Returns 409 IdempotentParameterMismatch if the same token is used for different requests. Returns 409 OptimizationProjectConflict if a resource status conflict occurs. Returns 409 AgentSpaceOperationInProgress if the AgentSpace is processing other resource operations. The error response includes requestId, code, and message.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15671,7 +17327,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Updates the configurations explicitly passed in the request body and synchronizes only the task policies affected by the changes. Returns 400 InvalidParameter if a parameter is invalid, 404 AgentSpaceNotExist or 404 OptimizationProjectNotExist if the workspace or project does not exist. Returns 409 IdempotentParameterMismatch if the same token is used for different requests. Returns 409 OptimizationProjectConflict if a resource status conflict occurs, or 409 AgentSpaceOperationInProgress if the AgentSpace is processing other resource operations. The error response includes requestId, code, and message.</para>
+        /// <para>Updates the configurations explicitly passed in the request body and synchronizes only the task policies affected by the changes. Returns 400 InvalidParameter if a parameter is invalid. Returns 404 AgentSpaceNotExist or 404 OptimizationProjectNotExist if the space or project does not exist. Returns 409 IdempotentParameterMismatch if the same token is used for different requests. Returns 409 OptimizationProjectConflict if a resource status conflict occurs. Returns 409 AgentSpaceOperationInProgress if the AgentSpace is processing other resource operations. The error response includes requestId, code, and message.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15695,7 +17351,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Updates the configurations explicitly passed in the request body and synchronizes only the task policies affected by the changes. Returns 400 InvalidParameter if a parameter is invalid, 404 AgentSpaceNotExist or 404 OptimizationProjectNotExist if the workspace or project does not exist. Returns 409 IdempotentParameterMismatch if the same token is used for different requests. Returns 409 OptimizationProjectConflict if a resource status conflict occurs, or 409 AgentSpaceOperationInProgress if the AgentSpace is processing other resource operations. The error response includes requestId, code, and message.</para>
+        /// <para>Updates the configurations explicitly passed in the request body and synchronizes only the task policies affected by the changes. Returns 400 InvalidParameter if a parameter is invalid. Returns 404 AgentSpaceNotExist or 404 OptimizationProjectNotExist if the space or project does not exist. Returns 409 IdempotentParameterMismatch if the same token is used for different requests. Returns 409 OptimizationProjectConflict if a resource status conflict occurs. Returns 409 AgentSpaceOperationInProgress if the AgentSpace is processing other resource operations. The error response includes requestId, code, and message.</para>
         /// </description>
         /// 
         /// <param name="request">

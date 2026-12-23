@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
 {
     public class GetOptimizationProjectResponseBody : TeaModel {
         /// <summary>
-        /// <para>The details of the optimization project.</para>
+        /// <para>The optimization project details.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;projectName&quot;:&quot;dingtalk-qa&quot;,&quot;status&quot;:&quot;Active&quot;}</para>

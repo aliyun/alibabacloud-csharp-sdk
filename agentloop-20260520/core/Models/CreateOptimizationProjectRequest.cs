@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         /// <para>The description of the optimization project. The maximum length is 256 characters. NUL characters are not allowed.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Improve issue troubleshooting and response accuracy</para>
+        /// <para>Improve issue troubleshooting and answer accuracy</para>
         /// </summary>
         [NameInMap("description")]
         [Validation(Required=false)]
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The display name of the optimization project. The length is 1 to 128 single-line characters after leading and trailing whitespaces are removed.</para>
+        /// <para>The display name of the optimization project. The length must be 1 to 128 single-line characters after trimming leading and trailing whitespace.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -38,7 +38,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string DisplayName { get; set; }
 
         /// <summary>
-        /// <para>The name of the optimization project. The length is 3 to 28 characters after leading and trailing whitespaces are removed. It can contain lowercase letters, digits, hyphens, and underscores, and must start and end with a lowercase letter or a digit.</para>
+        /// <para>The name of the optimization project. The length must be 3 to 28 characters after trimming leading and trailing whitespace. It can contain lowercase letters, digits, hyphens, and underscores, and must start and end with a lowercase letter or digit.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -49,7 +49,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string ProjectName { get; set; }
 
         /// <summary>
-        /// <para>The idempotency token. Use the same value for retries of the same request. The maximum length is 256 UTF-8 bytes after leading and trailing whitespaces are removed. The gateway also accepts values passed in the JSON request body by legacy clients. If the value is passed in both places, the values must be identical.</para>
+        /// <para>The idempotency token. Use the same value for retries of the same request. The maximum length is 256 UTF-8 bytes after trimming leading and trailing whitespace. The gateway also accepts this value in the JSON request body from legacy clients. If the value is provided in both places, they must match.</para>
         /// 
         /// <b>Example:</b>
         /// <para>a1b2c3d4-1234-5678-90ab-cdef12345678</para>

@@ -209,6 +209,101 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public int? Attempt { get; set; }
 
         /// <summary>
+        /// <para>The frozen configuration for the current backfill.</para>
+        /// </summary>
+        [NameInMap("backfill")]
+        [Validation(Required=false)]
+        public GetPipelineRunResponseBodyBackfill Backfill { get; set; }
+        public class GetPipelineRunResponseBodyBackfill : TeaModel {
+            /// <summary>
+            /// <para>The UUID v4 confirmed for the current run, which is shared across all windows.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>e806cf4b-3548-45cc-9404-0f1567aa2147</para>
+            /// </summary>
+            [NameInMap("backfillId")]
+            [Validation(Required=false)]
+            public string BackfillId { get; set; }
+
+            /// <summary>
+            /// <para>The business key columns used to match the source table. At least one column must be selected. Records are considered identical only if the values in all selected columns are exactly the same.</para>
+            /// </summary>
+            [NameInMap("keyColumns")]
+            [Validation(Required=false)]
+            public List<string> KeyColumns { get; set; }
+
+            /// <summary>
+            /// <para>The policy for handling business key conflicts. Valid values: SkipExisting (skips existing records) and UpdateExisting (updates changed writable columns only when the business key uniquely matches). Both policies insert missing records.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>SkipExisting</para>
+            /// </summary>
+            [NameInMap("onConflict")]
+            [Validation(Required=false)]
+            public string OnConflict { get; set; }
+
+        }
+
+        /// <summary>
+        /// <para>The write statistics for the backfill. This applies only to backfills. It indicates the current progress during execution and may be omitted if statistics are not yet available.</para>
+        /// </summary>
+        [NameInMap("backfillStats")]
+        [Validation(Required=false)]
+        public GetPipelineRunResponseBodyBackfillStats BackfillStats { get; set; }
+        public class GetPipelineRunResponseBodyBackfillStats : TeaModel {
+            /// <summary>
+            /// <para>The number of records that cannot be written due to invalid business keys, multiple row matches during overwrites, or different values for the same key on the same page.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>0</para>
+            /// </summary>
+            [NameInMap("conflicts")]
+            [Validation(Required=false)]
+            public long? Conflicts { get; set; }
+
+            /// <summary>
+            /// <para>The number of records that are confirmed to be inserted.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>9</para>
+            /// </summary>
+            [NameInMap("inserted")]
+            [Validation(Required=false)]
+            public long? Inserted { get; set; }
+
+            /// <summary>
+            /// <para>The number of records skipped based on the policy after an existing business key is matched. This includes duplicate inputs with identical content within the same batch.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>15</para>
+            /// </summary>
+            [NameInMap("skipped")]
+            [Validation(Required=false)]
+            public long? Skipped { get; set; }
+
+            /// <summary>
+            /// <para>The number of records whose write results cannot be confirmed. Verify the destination data first to prevent duplicate writes.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>0</para>
+            /// </summary>
+            [NameInMap("unconfirmed")]
+            [Validation(Required=false)]
+            public long? Unconfirmed { get; set; }
+
+            /// <summary>
+            /// <para>The number of records that are confirmed to be updated. This value is 0 when the SkipExisting policy is used.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>0</para>
+            /// </summary>
+            [NameInMap("updated")]
+            [Validation(Required=false)]
+            public long? Updated { get; set; }
+
+        }
+
+        /// <summary>
         /// <para>The semantic error code.</para>
         /// 
         /// <b>Example:</b>
@@ -780,7 +875,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string TriggerTime { get; set; }
 
         /// <summary>
-        /// <para>The trigger type. Valid values: Scheduled, Manual, and RunOnce.</para>
+        /// <para>The trigger type: Scheduled, Manual, or RunOnce.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Scheduled</para>
