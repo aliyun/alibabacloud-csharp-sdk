@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
 {
     public class CreateImageModerationTaskResponseBody : TeaModel {
         /// <summary>
-        /// <para>The event ID.</para>
+        /// <para>The ID of the event.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2E6-1I0FGn0zFnl5AflRfhzClma*****</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The task ID.</para>
+        /// <para>The ID of the task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ImageModeration-179ef4f8-d583-4f0c-a293-7c0889c*****</para>

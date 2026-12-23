@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
 {
     public class CreateCustomizedStoryResponseBody : TeaModel {
         /// <summary>
-        /// <para>The ID of the story.</para>
+        /// <para>The object ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>563062c0b085733f34ab****</para>

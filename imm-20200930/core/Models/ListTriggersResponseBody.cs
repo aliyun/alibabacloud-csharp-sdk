@@ -10,8 +10,9 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
 {
     public class ListTriggersResponseBody : TeaModel {
         /// <summary>
-        /// <para>A pagination token. It can be used in the next request to retrieve a new page of results.</para>
-        /// <para>If NextToken is empty, no next page exists.</para>
+        /// <para>The pagination token.</para>
+        /// <para>If the total number of files exceeds the value of MaxResults, this token is used for pagination. The list of file information is returned in lexicographical order starting from NextToken.</para>
+        /// <para>Leave this parameter empty when you call this operation for the first time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>MTIzNDU2Nzg6aW1tdGVzdDpleGFtcGxlYnVja2V0OmRhdGFzZXQwMDE6b3NzOi8vZXhhbXBsZWJ1Y2tldC9zYW1wbGVvYmplY3QxLmpwZw==</para>
@@ -31,7 +32,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The triggers.</para>
+        /// <para>The list of triggers.</para>
         /// </summary>
         [NameInMap("Triggers")]
         [Validation(Required=false)]

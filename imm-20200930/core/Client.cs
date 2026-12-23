@@ -18,6 +18,9 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            this._productId = "imm";
+            AlibabaCloud.GatewayPop.Client gatewayClient = new AlibabaCloud.GatewayPop.Client();
+            this._spi = gatewayClient;
             this._endpointRule = "regional";
             this._endpointMap = new Dictionary<string, string>
             {
@@ -267,7 +270,7 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds objects to a story.</para>
+        /// <para>Adds files to a story.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -327,7 +330,7 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds objects to a story.</para>
+        /// <para>Adds files to a story.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -387,7 +390,7 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds objects to a story.</para>
+        /// <para>Adds files to a story.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -405,7 +408,7 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds objects to a story.</para>
+        /// <para>Adds files to a story.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -791,7 +794,7 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves person clusters and their information in batches.</para>
+        /// <para>Retrieves multiple figure clusters and their information.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -847,7 +850,7 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves person clusters and their information in batches.</para>
+        /// <para>Retrieves multiple figure clusters and their information.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -903,7 +906,7 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves person clusters and their information in batches.</para>
+        /// <para>Retrieves multiple figure clusters and their information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -921,7 +924,7 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves person clusters and their information in batches.</para>
+        /// <para>Retrieves multiple figure clusters and their information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1719,21 +1722,21 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Phase II of AI Assistant, Q\&amp;A API</para>
+        /// <para>Generates question and answer content in conversations for the AI assistant and provides relevant answers based on context.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h3>Precautions</h3>
         /// <list type="bullet">
-        /// <item><description>Before using this interface, please make sure you fully understand the billing method and <a href="https://help.aliyun.com/zh/imm/product-overview/billable-items?spm=openapi-amp.newDocPublishment.0.0.1ecd281fi27Zgk">pricing</a> of the Intelligent Media Management product.</description></item>
-        /// <item><description>Before calling this interface, ensure that you have indexed the files into the dataset (Dataset) through binding (<a href="https://help.aliyun.com/zh/imm/developer-reference/api-imm-2020-09-30-createbinding?spm=a2c4g.11186623.0.0.a3d76f44xJrOnF">CreateBinding</a>) or active indexing (<a href="https://help.aliyun.com/zh/imm/developer-reference/api-imm-2020-09-30-indexfilemeta?spm=a2c4g.11186623.help-menu-search-62354.d_0">IndexFileMeta</a> or <a href="https://help.aliyun.com/zh/imm/developer-reference/api-imm-2020-09-30-batchindexfilemeta?spm=a2c4g.11186623.help-menu-62354.d_5_2_4_2_1_1.f1d86f44iBs3QZ">BatchIndexFileMeta</a>).</description></item>
-        /// <item><description>The returned result is only an example. Depending on the <a href="https://help.aliyun.com/zh/imm/user-guide/workflow-templates-and-operators?spm=a2c4g.11186623.0.0.a3d775abr3hDFp">workflow template configuration</a>, the categories and content of the file metadata information obtained may differ from the example. If you have any questions, please join the DingTalk group by searching for the group number 21714099 in DingTalk.</description></item>
+        /// <item><description>Before calling this operation, make sure that you fully understand the billing methods and <a href="https://www.alibabacloud.com/help/en/imm/product-overview/billable-items">pricing</a> of Intelligent Media Management.</description></item>
+        /// <item><description>Before calling this operation, make sure that you have indexed files into a dataset by using bindings (<a href="https://www.alibabacloud.com/help/en/imm/developer-reference/api-imm-2020-09-30-createbinding">CreateBinding</a>) or active indexing (<a href="https://www.alibabacloud.com/help/en/imm/developer-reference/api-imm-2020-09-30-indexfilemeta">IndexFileMeta</a> or <a href="https://www.alibabacloud.com/help/en/imm/developer-reference/api-imm-2020-09-30-batchindexfilemeta">BatchIndexFileMeta</a>).</description></item>
+        /// <item><description>The returned results are for reference only. Depending on the <a href="https://www.alibabacloud.com/help/en/imm/user-guide/workflow-templates-and-operators">workflow template configurations</a>, the categories and content of the obtained file metadata may differ from the examples. If you have any questions, search for the DingTalk group ID 21714099 in DingTalk to join the group and provide feedback.</description></item>
         /// </list>
-        /// <h3>Usage Restrictions</h3>
+        /// <h3>Limits</h3>
         /// <list type="bullet">
-        /// <item><description>The maximum length of the historical conversation is 100, including both user and assistant messages.</description></item>
-        /// <item><description>Each message should not exceed 1000 Chinese characters.</description></item>
+        /// <item><description>The maximum length of the conversation history is 100 messages, including user and assistant messages.</description></item>
+        /// <item><description>The length of each message cannot exceed 1,000 Chinese characters.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1796,21 +1799,21 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Phase II of AI Assistant, Q\&amp;A API</para>
+        /// <para>Generates question and answer content in conversations for the AI assistant and provides relevant answers based on context.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h3>Precautions</h3>
         /// <list type="bullet">
-        /// <item><description>Before using this interface, please make sure you fully understand the billing method and <a href="https://help.aliyun.com/zh/imm/product-overview/billable-items?spm=openapi-amp.newDocPublishment.0.0.1ecd281fi27Zgk">pricing</a> of the Intelligent Media Management product.</description></item>
-        /// <item><description>Before calling this interface, ensure that you have indexed the files into the dataset (Dataset) through binding (<a href="https://help.aliyun.com/zh/imm/developer-reference/api-imm-2020-09-30-createbinding?spm=a2c4g.11186623.0.0.a3d76f44xJrOnF">CreateBinding</a>) or active indexing (<a href="https://help.aliyun.com/zh/imm/developer-reference/api-imm-2020-09-30-indexfilemeta?spm=a2c4g.11186623.help-menu-search-62354.d_0">IndexFileMeta</a> or <a href="https://help.aliyun.com/zh/imm/developer-reference/api-imm-2020-09-30-batchindexfilemeta?spm=a2c4g.11186623.help-menu-62354.d_5_2_4_2_1_1.f1d86f44iBs3QZ">BatchIndexFileMeta</a>).</description></item>
-        /// <item><description>The returned result is only an example. Depending on the <a href="https://help.aliyun.com/zh/imm/user-guide/workflow-templates-and-operators?spm=a2c4g.11186623.0.0.a3d775abr3hDFp">workflow template configuration</a>, the categories and content of the file metadata information obtained may differ from the example. If you have any questions, please join the DingTalk group by searching for the group number 21714099 in DingTalk.</description></item>
+        /// <item><description>Before calling this operation, make sure that you fully understand the billing methods and <a href="https://www.alibabacloud.com/help/en/imm/product-overview/billable-items">pricing</a> of Intelligent Media Management.</description></item>
+        /// <item><description>Before calling this operation, make sure that you have indexed files into a dataset by using bindings (<a href="https://www.alibabacloud.com/help/en/imm/developer-reference/api-imm-2020-09-30-createbinding">CreateBinding</a>) or active indexing (<a href="https://www.alibabacloud.com/help/en/imm/developer-reference/api-imm-2020-09-30-indexfilemeta">IndexFileMeta</a> or <a href="https://www.alibabacloud.com/help/en/imm/developer-reference/api-imm-2020-09-30-batchindexfilemeta">BatchIndexFileMeta</a>).</description></item>
+        /// <item><description>The returned results are for reference only. Depending on the <a href="https://www.alibabacloud.com/help/en/imm/user-guide/workflow-templates-and-operators">workflow template configurations</a>, the categories and content of the obtained file metadata may differ from the examples. If you have any questions, search for the DingTalk group ID 21714099 in DingTalk to join the group and provide feedback.</description></item>
         /// </list>
-        /// <h3>Usage Restrictions</h3>
+        /// <h3>Limits</h3>
         /// <list type="bullet">
-        /// <item><description>The maximum length of the historical conversation is 100, including both user and assistant messages.</description></item>
-        /// <item><description>Each message should not exceed 1000 Chinese characters.</description></item>
+        /// <item><description>The maximum length of the conversation history is 100 messages, including user and assistant messages.</description></item>
+        /// <item><description>The length of each message cannot exceed 1,000 Chinese characters.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1873,21 +1876,21 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Phase II of AI Assistant, Q\&amp;A API</para>
+        /// <para>Generates question and answer content in conversations for the AI assistant and provides relevant answers based on context.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h3>Precautions</h3>
         /// <list type="bullet">
-        /// <item><description>Before using this interface, please make sure you fully understand the billing method and <a href="https://help.aliyun.com/zh/imm/product-overview/billable-items?spm=openapi-amp.newDocPublishment.0.0.1ecd281fi27Zgk">pricing</a> of the Intelligent Media Management product.</description></item>
-        /// <item><description>Before calling this interface, ensure that you have indexed the files into the dataset (Dataset) through binding (<a href="https://help.aliyun.com/zh/imm/developer-reference/api-imm-2020-09-30-createbinding?spm=a2c4g.11186623.0.0.a3d76f44xJrOnF">CreateBinding</a>) or active indexing (<a href="https://help.aliyun.com/zh/imm/developer-reference/api-imm-2020-09-30-indexfilemeta?spm=a2c4g.11186623.help-menu-search-62354.d_0">IndexFileMeta</a> or <a href="https://help.aliyun.com/zh/imm/developer-reference/api-imm-2020-09-30-batchindexfilemeta?spm=a2c4g.11186623.help-menu-62354.d_5_2_4_2_1_1.f1d86f44iBs3QZ">BatchIndexFileMeta</a>).</description></item>
-        /// <item><description>The returned result is only an example. Depending on the <a href="https://help.aliyun.com/zh/imm/user-guide/workflow-templates-and-operators?spm=a2c4g.11186623.0.0.a3d775abr3hDFp">workflow template configuration</a>, the categories and content of the file metadata information obtained may differ from the example. If you have any questions, please join the DingTalk group by searching for the group number 21714099 in DingTalk.</description></item>
+        /// <item><description>Before calling this operation, make sure that you fully understand the billing methods and <a href="https://www.alibabacloud.com/help/en/imm/product-overview/billable-items">pricing</a> of Intelligent Media Management.</description></item>
+        /// <item><description>Before calling this operation, make sure that you have indexed files into a dataset by using bindings (<a href="https://www.alibabacloud.com/help/en/imm/developer-reference/api-imm-2020-09-30-createbinding">CreateBinding</a>) or active indexing (<a href="https://www.alibabacloud.com/help/en/imm/developer-reference/api-imm-2020-09-30-indexfilemeta">IndexFileMeta</a> or <a href="https://www.alibabacloud.com/help/en/imm/developer-reference/api-imm-2020-09-30-batchindexfilemeta">BatchIndexFileMeta</a>).</description></item>
+        /// <item><description>The returned results are for reference only. Depending on the <a href="https://www.alibabacloud.com/help/en/imm/user-guide/workflow-templates-and-operators">workflow template configurations</a>, the categories and content of the obtained file metadata may differ from the examples. If you have any questions, search for the DingTalk group ID 21714099 in DingTalk to join the group and provide feedback.</description></item>
         /// </list>
-        /// <h3>Usage Restrictions</h3>
+        /// <h3>Limits</h3>
         /// <list type="bullet">
-        /// <item><description>The maximum length of the historical conversation is 100, including both user and assistant messages.</description></item>
-        /// <item><description>Each message should not exceed 1000 Chinese characters.</description></item>
+        /// <item><description>The maximum length of the conversation history is 100 messages, including user and assistant messages.</description></item>
+        /// <item><description>The length of each message cannot exceed 1,000 Chinese characters.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1906,21 +1909,21 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Phase II of AI Assistant, Q\&amp;A API</para>
+        /// <para>Generates question and answer content in conversations for the AI assistant and provides relevant answers based on context.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h3>Precautions</h3>
         /// <list type="bullet">
-        /// <item><description>Before using this interface, please make sure you fully understand the billing method and <a href="https://help.aliyun.com/zh/imm/product-overview/billable-items?spm=openapi-amp.newDocPublishment.0.0.1ecd281fi27Zgk">pricing</a> of the Intelligent Media Management product.</description></item>
-        /// <item><description>Before calling this interface, ensure that you have indexed the files into the dataset (Dataset) through binding (<a href="https://help.aliyun.com/zh/imm/developer-reference/api-imm-2020-09-30-createbinding?spm=a2c4g.11186623.0.0.a3d76f44xJrOnF">CreateBinding</a>) or active indexing (<a href="https://help.aliyun.com/zh/imm/developer-reference/api-imm-2020-09-30-indexfilemeta?spm=a2c4g.11186623.help-menu-search-62354.d_0">IndexFileMeta</a> or <a href="https://help.aliyun.com/zh/imm/developer-reference/api-imm-2020-09-30-batchindexfilemeta?spm=a2c4g.11186623.help-menu-62354.d_5_2_4_2_1_1.f1d86f44iBs3QZ">BatchIndexFileMeta</a>).</description></item>
-        /// <item><description>The returned result is only an example. Depending on the <a href="https://help.aliyun.com/zh/imm/user-guide/workflow-templates-and-operators?spm=a2c4g.11186623.0.0.a3d775abr3hDFp">workflow template configuration</a>, the categories and content of the file metadata information obtained may differ from the example. If you have any questions, please join the DingTalk group by searching for the group number 21714099 in DingTalk.</description></item>
+        /// <item><description>Before calling this operation, make sure that you fully understand the billing methods and <a href="https://www.alibabacloud.com/help/en/imm/product-overview/billable-items">pricing</a> of Intelligent Media Management.</description></item>
+        /// <item><description>Before calling this operation, make sure that you have indexed files into a dataset by using bindings (<a href="https://www.alibabacloud.com/help/en/imm/developer-reference/api-imm-2020-09-30-createbinding">CreateBinding</a>) or active indexing (<a href="https://www.alibabacloud.com/help/en/imm/developer-reference/api-imm-2020-09-30-indexfilemeta">IndexFileMeta</a> or <a href="https://www.alibabacloud.com/help/en/imm/developer-reference/api-imm-2020-09-30-batchindexfilemeta">BatchIndexFileMeta</a>).</description></item>
+        /// <item><description>The returned results are for reference only. Depending on the <a href="https://www.alibabacloud.com/help/en/imm/user-guide/workflow-templates-and-operators">workflow template configurations</a>, the categories and content of the obtained file metadata may differ from the examples. If you have any questions, search for the DingTalk group ID 21714099 in DingTalk to join the group and provide feedback.</description></item>
         /// </list>
-        /// <h3>Usage Restrictions</h3>
+        /// <h3>Limits</h3>
         /// <list type="bullet">
-        /// <item><description>The maximum length of the historical conversation is 100, including both user and assistant messages.</description></item>
-        /// <item><description>Each message should not exceed 1000 Chinese characters.</description></item>
+        /// <item><description>The maximum length of the conversation history is 100 messages, including user and assistant messages.</description></item>
+        /// <item><description>The length of each message cannot exceed 1,000 Chinese characters.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1939,7 +1942,7 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves semantically similar documents for multi-turn conversation scenarios by processing message inputs that include conversation history. By deeply parsing context information, this operation ensures that the retrieval results are highly relevant to the current conversation and provides consistent and efficient information retrieval services for complex interactive environments.</para>
+        /// <para>Retrieves semantically similar documents for multi-turn conversation scenarios by processing message inputs that include conversation history. By deeply analyzing context information, this operation ensures that retrieval results are highly relevant to the current conversation, applies to complex interaction environments, and provides consistent and efficient information retrieval for multi-turn conversations.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -1948,7 +1951,7 @@ namespace AlibabaCloud.SDK.Imm20200930
         /// <list type="bullet">
         /// <item><description>Make sure that you fully understand the billing methods and <a href="https://www.alibabacloud.com/help/en/imm/product-overview/billable-items">pricing</a> of Intelligent Media Management before you call this operation.</description></item>
         /// <item><description>Before you call this operation, make sure that you have indexed files into a dataset by using the binding method (<a href="https://www.alibabacloud.com/help/en/imm/developer-reference/api-imm-2020-09-30-createbinding">CreateBinding</a>) or the active indexing method (<a href="https://www.alibabacloud.com/help/en/imm/developer-reference/api-imm-2020-09-30-indexfilemeta">IndexFileMeta</a> or <a href="https://www.alibabacloud.com/help/en/imm/developer-reference/api-imm-2020-09-30-batchindexfilemeta">BatchIndexFileMeta</a>).</description></item>
-        /// <item><description>The returned results are for reference only. Based on different <a href="https://www.alibabacloud.com/help/en/imm/user-guide/workflow-templates-and-operators">workflow template configurations</a>, the categories and content of the obtained file metadata may differ from the examples. If you have any questions, search for the DingTalk group number 21714099 in DingTalk to join the group and provide feedback.</description></item>
+        /// <item><description>The return results are for reference only. Depending on the <a href="https://www.alibabacloud.com/help/en/imm/user-guide/workflow-templates-and-operators">workflow template configurations</a>, the categories and content of the obtained file metadata may differ from the examples. If you have any questions, search for the DingTalk group number 21714099 in DingTalk to join the group and provide feedback.</description></item>
         /// </list>
         /// <h3>Limits</h3>
         /// <list type="bullet">
@@ -2024,7 +2027,7 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves semantically similar documents for multi-turn conversation scenarios by processing message inputs that include conversation history. By deeply parsing context information, this operation ensures that the retrieval results are highly relevant to the current conversation and provides consistent and efficient information retrieval services for complex interactive environments.</para>
+        /// <para>Retrieves semantically similar documents for multi-turn conversation scenarios by processing message inputs that include conversation history. By deeply analyzing context information, this operation ensures that retrieval results are highly relevant to the current conversation, applies to complex interaction environments, and provides consistent and efficient information retrieval for multi-turn conversations.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -2033,7 +2036,7 @@ namespace AlibabaCloud.SDK.Imm20200930
         /// <list type="bullet">
         /// <item><description>Make sure that you fully understand the billing methods and <a href="https://www.alibabacloud.com/help/en/imm/product-overview/billable-items">pricing</a> of Intelligent Media Management before you call this operation.</description></item>
         /// <item><description>Before you call this operation, make sure that you have indexed files into a dataset by using the binding method (<a href="https://www.alibabacloud.com/help/en/imm/developer-reference/api-imm-2020-09-30-createbinding">CreateBinding</a>) or the active indexing method (<a href="https://www.alibabacloud.com/help/en/imm/developer-reference/api-imm-2020-09-30-indexfilemeta">IndexFileMeta</a> or <a href="https://www.alibabacloud.com/help/en/imm/developer-reference/api-imm-2020-09-30-batchindexfilemeta">BatchIndexFileMeta</a>).</description></item>
-        /// <item><description>The returned results are for reference only. Based on different <a href="https://www.alibabacloud.com/help/en/imm/user-guide/workflow-templates-and-operators">workflow template configurations</a>, the categories and content of the obtained file metadata may differ from the examples. If you have any questions, search for the DingTalk group number 21714099 in DingTalk to join the group and provide feedback.</description></item>
+        /// <item><description>The return results are for reference only. Depending on the <a href="https://www.alibabacloud.com/help/en/imm/user-guide/workflow-templates-and-operators">workflow template configurations</a>, the categories and content of the obtained file metadata may differ from the examples. If you have any questions, search for the DingTalk group number 21714099 in DingTalk to join the group and provide feedback.</description></item>
         /// </list>
         /// <h3>Limits</h3>
         /// <list type="bullet">
@@ -2109,7 +2112,7 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves semantically similar documents for multi-turn conversation scenarios by processing message inputs that include conversation history. By deeply parsing context information, this operation ensures that the retrieval results are highly relevant to the current conversation and provides consistent and efficient information retrieval services for complex interactive environments.</para>
+        /// <para>Retrieves semantically similar documents for multi-turn conversation scenarios by processing message inputs that include conversation history. By deeply analyzing context information, this operation ensures that retrieval results are highly relevant to the current conversation, applies to complex interaction environments, and provides consistent and efficient information retrieval for multi-turn conversations.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -2118,7 +2121,7 @@ namespace AlibabaCloud.SDK.Imm20200930
         /// <list type="bullet">
         /// <item><description>Make sure that you fully understand the billing methods and <a href="https://www.alibabacloud.com/help/en/imm/product-overview/billable-items">pricing</a> of Intelligent Media Management before you call this operation.</description></item>
         /// <item><description>Before you call this operation, make sure that you have indexed files into a dataset by using the binding method (<a href="https://www.alibabacloud.com/help/en/imm/developer-reference/api-imm-2020-09-30-createbinding">CreateBinding</a>) or the active indexing method (<a href="https://www.alibabacloud.com/help/en/imm/developer-reference/api-imm-2020-09-30-indexfilemeta">IndexFileMeta</a> or <a href="https://www.alibabacloud.com/help/en/imm/developer-reference/api-imm-2020-09-30-batchindexfilemeta">BatchIndexFileMeta</a>).</description></item>
-        /// <item><description>The returned results are for reference only. Based on different <a href="https://www.alibabacloud.com/help/en/imm/user-guide/workflow-templates-and-operators">workflow template configurations</a>, the categories and content of the obtained file metadata may differ from the examples. If you have any questions, search for the DingTalk group number 21714099 in DingTalk to join the group and provide feedback.</description></item>
+        /// <item><description>The return results are for reference only. Depending on the <a href="https://www.alibabacloud.com/help/en/imm/user-guide/workflow-templates-and-operators">workflow template configurations</a>, the categories and content of the obtained file metadata may differ from the examples. If you have any questions, search for the DingTalk group number 21714099 in DingTalk to join the group and provide feedback.</description></item>
         /// </list>
         /// <h3>Limits</h3>
         /// <list type="bullet">
@@ -2142,7 +2145,7 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves semantically similar documents for multi-turn conversation scenarios by processing message inputs that include conversation history. By deeply parsing context information, this operation ensures that the retrieval results are highly relevant to the current conversation and provides consistent and efficient information retrieval services for complex interactive environments.</para>
+        /// <para>Retrieves semantically similar documents for multi-turn conversation scenarios by processing message inputs that include conversation history. By deeply analyzing context information, this operation ensures that retrieval results are highly relevant to the current conversation, applies to complex interaction environments, and provides consistent and efficient information retrieval for multi-turn conversations.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -2151,7 +2154,7 @@ namespace AlibabaCloud.SDK.Imm20200930
         /// <list type="bullet">
         /// <item><description>Make sure that you fully understand the billing methods and <a href="https://www.alibabacloud.com/help/en/imm/product-overview/billable-items">pricing</a> of Intelligent Media Management before you call this operation.</description></item>
         /// <item><description>Before you call this operation, make sure that you have indexed files into a dataset by using the binding method (<a href="https://www.alibabacloud.com/help/en/imm/developer-reference/api-imm-2020-09-30-createbinding">CreateBinding</a>) or the active indexing method (<a href="https://www.alibabacloud.com/help/en/imm/developer-reference/api-imm-2020-09-30-indexfilemeta">IndexFileMeta</a> or <a href="https://www.alibabacloud.com/help/en/imm/developer-reference/api-imm-2020-09-30-batchindexfilemeta">BatchIndexFileMeta</a>).</description></item>
-        /// <item><description>The returned results are for reference only. Based on different <a href="https://www.alibabacloud.com/help/en/imm/user-guide/workflow-templates-and-operators">workflow template configurations</a>, the categories and content of the obtained file metadata may differ from the examples. If you have any questions, search for the DingTalk group number 21714099 in DingTalk to join the group and provide feedback.</description></item>
+        /// <item><description>The return results are for reference only. Depending on the <a href="https://www.alibabacloud.com/help/en/imm/user-guide/workflow-templates-and-operators">workflow template configurations</a>, the categories and content of the obtained file metadata may differ from the examples. If you have any questions, search for the DingTalk group number 21714099 in DingTalk to join the group and provide feedback.</description></item>
         /// </list>
         /// <h3>Limits</h3>
         /// <list type="bullet">
@@ -2175,22 +2178,22 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a task to inspect a compressed file and retrieve a list of its contents without decompressing the file.</para>
+        /// <para>Creates an archive preview and parsing task to retrieve the list of files in an archive without decompressing it.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>This API is in public preview. If you have any questions, join the DingTalk group to provide feedback. For the DingTalk group number, see <a href="https://help.aliyun.com/document_detail/84454.html">Contact us</a>.</para>
+        /// <para>This API operation is in public preview. If you encounter any issues, join the DingTalk group for feedback. For the DingTalk group ID, refer to <a href="https://help.aliyun.com/document_detail/84454.html">Contact us</a>.</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description><b>Before using this API, make sure you understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management (IMM)</b>.<remarks>
-        /// <para>Notice: The completion time of asynchronous tasks is not guaranteed.</para>
+        /// <item><description><b>Before calling this API operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</b><remarks>
+        /// <para>Notice: Asynchronous tasks do not guarantee timeliness.</para>
         /// </remarks>
         /// </description></item>
-        /// <item><description>File count limit: A compressed file can contain a maximum of 80,000 files.</description></item>
-        /// <item><description>File size limit: The maximum size is 200 GB for ZIP and RAR files, and 50 GB for 7z files.</description></item>
-        /// <item><description>This is an asynchronous API. Task information is saved for 7 days after a task starts and is then deleted. To view the task information, call the <a href="https://help.aliyun.com/document_detail/478241.html">GetTask</a> or <a href="https://help.aliyun.com/document_detail/478242.html">ListTasks</a> operation with the returned <c>TaskId</c>. You can also set the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to receive task information through notification messages.</description></item>
+        /// <item><description>File count limit: An archive can contain up to 80,000 files.</description></item>
+        /// <item><description>File size limit: The maximum size is 200 GB for ZIP and RAR formats, and 50 GB for 7z format.</description></item>
+        /// <item><description>This API operation is asynchronous. After a task starts, the task information is retained for only 7 days and cannot be retrieved after this period. Call the <a href="https://help.aliyun.com/document_detail/478241.html">GetTask</a> or <a href="https://help.aliyun.com/document_detail/478242.html">ListTasks</a> API operation to obtain the returned <c>TaskId</c> and view the task information. You can also configure the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to receive task information through message notifications.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2263,22 +2266,22 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a task to inspect a compressed file and retrieve a list of its contents without decompressing the file.</para>
+        /// <para>Creates an archive preview and parsing task to retrieve the list of files in an archive without decompressing it.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>This API is in public preview. If you have any questions, join the DingTalk group to provide feedback. For the DingTalk group number, see <a href="https://help.aliyun.com/document_detail/84454.html">Contact us</a>.</para>
+        /// <para>This API operation is in public preview. If you encounter any issues, join the DingTalk group for feedback. For the DingTalk group ID, refer to <a href="https://help.aliyun.com/document_detail/84454.html">Contact us</a>.</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description><b>Before using this API, make sure you understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management (IMM)</b>.<remarks>
-        /// <para>Notice: The completion time of asynchronous tasks is not guaranteed.</para>
+        /// <item><description><b>Before calling this API operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</b><remarks>
+        /// <para>Notice: Asynchronous tasks do not guarantee timeliness.</para>
         /// </remarks>
         /// </description></item>
-        /// <item><description>File count limit: A compressed file can contain a maximum of 80,000 files.</description></item>
-        /// <item><description>File size limit: The maximum size is 200 GB for ZIP and RAR files, and 50 GB for 7z files.</description></item>
-        /// <item><description>This is an asynchronous API. Task information is saved for 7 days after a task starts and is then deleted. To view the task information, call the <a href="https://help.aliyun.com/document_detail/478241.html">GetTask</a> or <a href="https://help.aliyun.com/document_detail/478242.html">ListTasks</a> operation with the returned <c>TaskId</c>. You can also set the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to receive task information through notification messages.</description></item>
+        /// <item><description>File count limit: An archive can contain up to 80,000 files.</description></item>
+        /// <item><description>File size limit: The maximum size is 200 GB for ZIP and RAR formats, and 50 GB for 7z format.</description></item>
+        /// <item><description>This API operation is asynchronous. After a task starts, the task information is retained for only 7 days and cannot be retrieved after this period. Call the <a href="https://help.aliyun.com/document_detail/478241.html">GetTask</a> or <a href="https://help.aliyun.com/document_detail/478242.html">ListTasks</a> API operation to obtain the returned <c>TaskId</c> and view the task information. You can also configure the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to receive task information through message notifications.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2351,22 +2354,22 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a task to inspect a compressed file and retrieve a list of its contents without decompressing the file.</para>
+        /// <para>Creates an archive preview and parsing task to retrieve the list of files in an archive without decompressing it.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>This API is in public preview. If you have any questions, join the DingTalk group to provide feedback. For the DingTalk group number, see <a href="https://help.aliyun.com/document_detail/84454.html">Contact us</a>.</para>
+        /// <para>This API operation is in public preview. If you encounter any issues, join the DingTalk group for feedback. For the DingTalk group ID, refer to <a href="https://help.aliyun.com/document_detail/84454.html">Contact us</a>.</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description><b>Before using this API, make sure you understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management (IMM)</b>.<remarks>
-        /// <para>Notice: The completion time of asynchronous tasks is not guaranteed.</para>
+        /// <item><description><b>Before calling this API operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</b><remarks>
+        /// <para>Notice: Asynchronous tasks do not guarantee timeliness.</para>
         /// </remarks>
         /// </description></item>
-        /// <item><description>File count limit: A compressed file can contain a maximum of 80,000 files.</description></item>
-        /// <item><description>File size limit: The maximum size is 200 GB for ZIP and RAR files, and 50 GB for 7z files.</description></item>
-        /// <item><description>This is an asynchronous API. Task information is saved for 7 days after a task starts and is then deleted. To view the task information, call the <a href="https://help.aliyun.com/document_detail/478241.html">GetTask</a> or <a href="https://help.aliyun.com/document_detail/478242.html">ListTasks</a> operation with the returned <c>TaskId</c>. You can also set the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to receive task information through notification messages.</description></item>
+        /// <item><description>File count limit: An archive can contain up to 80,000 files.</description></item>
+        /// <item><description>File size limit: The maximum size is 200 GB for ZIP and RAR formats, and 50 GB for 7z format.</description></item>
+        /// <item><description>This API operation is asynchronous. After a task starts, the task information is retained for only 7 days and cannot be retrieved after this period. Call the <a href="https://help.aliyun.com/document_detail/478241.html">GetTask</a> or <a href="https://help.aliyun.com/document_detail/478242.html">ListTasks</a> API operation to obtain the returned <c>TaskId</c> and view the task information. You can also configure the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to receive task information through message notifications.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2385,22 +2388,22 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a task to inspect a compressed file and retrieve a list of its contents without decompressing the file.</para>
+        /// <para>Creates an archive preview and parsing task to retrieve the list of files in an archive without decompressing it.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>This API is in public preview. If you have any questions, join the DingTalk group to provide feedback. For the DingTalk group number, see <a href="https://help.aliyun.com/document_detail/84454.html">Contact us</a>.</para>
+        /// <para>This API operation is in public preview. If you encounter any issues, join the DingTalk group for feedback. For the DingTalk group ID, refer to <a href="https://help.aliyun.com/document_detail/84454.html">Contact us</a>.</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description><b>Before using this API, make sure you understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management (IMM)</b>.<remarks>
-        /// <para>Notice: The completion time of asynchronous tasks is not guaranteed.</para>
+        /// <item><description><b>Before calling this API operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</b><remarks>
+        /// <para>Notice: Asynchronous tasks do not guarantee timeliness.</para>
         /// </remarks>
         /// </description></item>
-        /// <item><description>File count limit: A compressed file can contain a maximum of 80,000 files.</description></item>
-        /// <item><description>File size limit: The maximum size is 200 GB for ZIP and RAR files, and 50 GB for 7z files.</description></item>
-        /// <item><description>This is an asynchronous API. Task information is saved for 7 days after a task starts and is then deleted. To view the task information, call the <a href="https://help.aliyun.com/document_detail/478241.html">GetTask</a> or <a href="https://help.aliyun.com/document_detail/478242.html">ListTasks</a> operation with the returned <c>TaskId</c>. You can also set the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to receive task information through notification messages.</description></item>
+        /// <item><description>File count limit: An archive can contain up to 80,000 files.</description></item>
+        /// <item><description>File size limit: The maximum size is 200 GB for ZIP and RAR formats, and 50 GB for 7z format.</description></item>
+        /// <item><description>This API operation is asynchronous. After a task starts, the task information is retained for only 7 days and cannot be retrieved after this period. Call the <a href="https://help.aliyun.com/document_detail/478241.html">GetTask</a> or <a href="https://help.aliyun.com/document_detail/478242.html">ListTasks</a> API operation to obtain the returned <c>TaskId</c> and view the task information. You can also configure the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to receive task information through message notifications.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2419,12 +2422,12 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a batch processing task that performs specified operations, such as transcoding and format conversion, on multiple existing files.</para>
+        /// <para>Creates a batch task to perform specified operations, such as transcoding and format conversion, on multiple existing files in a storage service in batches.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>If you want to process data using <a href="https://help.aliyun.com/document_detail/99372.html">Object Storage Service (OSS) data processing</a>, make sure you <a href="https://help.aliyun.com/document_detail/478206.html">bind an OSS bucket</a> before you create a batch processing task.</para>
+        /// <para>Creates a batch task. If you need to process data by using the <a href="https://help.aliyun.com/document_detail/99372.html">OSS data processing method</a>, make sure that you have <a href="https://help.aliyun.com/document_detail/478206.html">bound an OSS bucket</a>.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -2504,12 +2507,12 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a batch processing task that performs specified operations, such as transcoding and format conversion, on multiple existing files.</para>
+        /// <para>Creates a batch task to perform specified operations, such as transcoding and format conversion, on multiple existing files in a storage service in batches.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>If you want to process data using <a href="https://help.aliyun.com/document_detail/99372.html">Object Storage Service (OSS) data processing</a>, make sure you <a href="https://help.aliyun.com/document_detail/478206.html">bind an OSS bucket</a> before you create a batch processing task.</para>
+        /// <para>Creates a batch task. If you need to process data by using the <a href="https://help.aliyun.com/document_detail/99372.html">OSS data processing method</a>, make sure that you have <a href="https://help.aliyun.com/document_detail/478206.html">bound an OSS bucket</a>.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -2589,12 +2592,12 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a batch processing task that performs specified operations, such as transcoding and format conversion, on multiple existing files.</para>
+        /// <para>Creates a batch task to perform specified operations, such as transcoding and format conversion, on multiple existing files in a storage service in batches.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>If you want to process data using <a href="https://help.aliyun.com/document_detail/99372.html">Object Storage Service (OSS) data processing</a>, make sure you <a href="https://help.aliyun.com/document_detail/478206.html">bind an OSS bucket</a> before you create a batch processing task.</para>
+        /// <para>Creates a batch task. If you need to process data by using the <a href="https://help.aliyun.com/document_detail/99372.html">OSS data processing method</a>, make sure that you have <a href="https://help.aliyun.com/document_detail/478206.html">bound an OSS bucket</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2612,12 +2615,12 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a batch processing task that performs specified operations, such as transcoding and format conversion, on multiple existing files.</para>
+        /// <para>Creates a batch task to perform specified operations, such as transcoding and format conversion, on multiple existing files in a storage service in batches.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>If you want to process data using <a href="https://help.aliyun.com/document_detail/99372.html">Object Storage Service (OSS) data processing</a>, make sure you <a href="https://help.aliyun.com/document_detail/478206.html">bind an OSS bucket</a> before you create a batch processing task.</para>
+        /// <para>Creates a batch task. If you need to process data by using the <a href="https://help.aliyun.com/document_detail/99372.html">OSS data processing method</a>, make sure that you have <a href="https://help.aliyun.com/document_detail/478206.html">bound an OSS bucket</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3139,14 +3142,14 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a story based on the specified images and videos.</para>
+        /// <para>Creates a story using selected images and videos.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  Before you call this operation, make sure that you are familiar with the <a href="https://help.aliyun.com/document_detail/477042.html">billing</a> of Intelligent Media Management (IMM).****</para>
         /// <list type="bullet">
-        /// <item><description>Before you call this operation, make sure that you have indexed file metadata into the dataset automatically by calling the <a href="https://help.aliyun.com/document_detail/478202.html">CreateBinding</a> operation or manually by calling the <a href="https://help.aliyun.com/document_detail/478166.html">IndexFileMeta</a> or <a href="https://help.aliyun.com/document_detail/478167.html">BatchIndexFileMeta</a> operation.</description></item>
+        /// <item><description><b>Before calling this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</b></description></item>
+        /// <item><description>Before calling this operation, make sure that you have indexed files into a dataset by creating a binding (<a href="https://help.aliyun.com/document_detail/478202.html">CreateBinding</a>) or actively indexing files (<a href="https://help.aliyun.com/document_detail/478166.html">IndexFileMeta</a> or <a href="https://help.aliyun.com/document_detail/478167.html">BatchIndexFileMeta</a>).</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3231,14 +3234,14 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a story based on the specified images and videos.</para>
+        /// <para>Creates a story using selected images and videos.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  Before you call this operation, make sure that you are familiar with the <a href="https://help.aliyun.com/document_detail/477042.html">billing</a> of Intelligent Media Management (IMM).****</para>
         /// <list type="bullet">
-        /// <item><description>Before you call this operation, make sure that you have indexed file metadata into the dataset automatically by calling the <a href="https://help.aliyun.com/document_detail/478202.html">CreateBinding</a> operation or manually by calling the <a href="https://help.aliyun.com/document_detail/478166.html">IndexFileMeta</a> or <a href="https://help.aliyun.com/document_detail/478167.html">BatchIndexFileMeta</a> operation.</description></item>
+        /// <item><description><b>Before calling this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</b></description></item>
+        /// <item><description>Before calling this operation, make sure that you have indexed files into a dataset by creating a binding (<a href="https://help.aliyun.com/document_detail/478202.html">CreateBinding</a>) or actively indexing files (<a href="https://help.aliyun.com/document_detail/478166.html">IndexFileMeta</a> or <a href="https://help.aliyun.com/document_detail/478167.html">BatchIndexFileMeta</a>).</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3323,14 +3326,14 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a story based on the specified images and videos.</para>
+        /// <para>Creates a story using selected images and videos.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  Before you call this operation, make sure that you are familiar with the <a href="https://help.aliyun.com/document_detail/477042.html">billing</a> of Intelligent Media Management (IMM).****</para>
         /// <list type="bullet">
-        /// <item><description>Before you call this operation, make sure that you have indexed file metadata into the dataset automatically by calling the <a href="https://help.aliyun.com/document_detail/478202.html">CreateBinding</a> operation or manually by calling the <a href="https://help.aliyun.com/document_detail/478166.html">IndexFileMeta</a> or <a href="https://help.aliyun.com/document_detail/478167.html">BatchIndexFileMeta</a> operation.</description></item>
+        /// <item><description><b>Before calling this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</b></description></item>
+        /// <item><description>Before calling this operation, make sure that you have indexed files into a dataset by creating a binding (<a href="https://help.aliyun.com/document_detail/478202.html">CreateBinding</a>) or actively indexing files (<a href="https://help.aliyun.com/document_detail/478166.html">IndexFileMeta</a> or <a href="https://help.aliyun.com/document_detail/478167.html">BatchIndexFileMeta</a>).</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3349,14 +3352,14 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a story based on the specified images and videos.</para>
+        /// <para>Creates a story using selected images and videos.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  Before you call this operation, make sure that you are familiar with the <a href="https://help.aliyun.com/document_detail/477042.html">billing</a> of Intelligent Media Management (IMM).****</para>
         /// <list type="bullet">
-        /// <item><description>Before you call this operation, make sure that you have indexed file metadata into the dataset automatically by calling the <a href="https://help.aliyun.com/document_detail/478202.html">CreateBinding</a> operation or manually by calling the <a href="https://help.aliyun.com/document_detail/478166.html">IndexFileMeta</a> or <a href="https://help.aliyun.com/document_detail/478167.html">BatchIndexFileMeta</a> operation.</description></item>
+        /// <item><description><b>Before calling this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</b></description></item>
+        /// <item><description>Before calling this operation, make sure that you have indexed files into a dataset by creating a binding (<a href="https://help.aliyun.com/document_detail/478202.html">CreateBinding</a>) or actively indexing files (<a href="https://help.aliyun.com/document_detail/478166.html">IndexFileMeta</a> or <a href="https://help.aliyun.com/document_detail/478167.html">BatchIndexFileMeta</a>).</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3875,22 +3878,18 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Searches a media set for the top N images most similar to a specified image or face ID. The operation returns the corresponding face IDs and bounding boxes, sorted by similarity in descending order.</para>
+        /// <para>Searches a media set for the top N images that are most similar to a specified image or face ID, and returns the corresponding face IDs and bounding boxes. The results are sorted in descending order of similarity.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description><para><b>Before you use this operation, review the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a></b></para>
-        /// <remarks>
-        /// <para>Notice: 
-        /// The execution time of asynchronous tasks is not guaranteed.</para>
+        /// <item><description><b>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</b><remarks>
+        /// <para>Notice: Asynchronous tasks do not guarantee immediate completion.</para>
         /// </remarks>
         /// </description></item>
-        /// <item><description><para>For each input image, only the face with the largest bounding box is used for the face search.</para>
-        /// </description></item>
-        /// <item><description><para>This is an asynchronous operation. After a task starts, the task information is retained for 7 days and cannot be retrieved after this period. To retrieve task information, you can call the <a href="https://help.aliyun.com/document_detail/478241.html">GetTask</a> or <a href="https://help.aliyun.com/document_detail/478242.html">ListTasks</a> operation with the returned <c>TaskId</c>. Alternatively, you can configure the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to receive asynchronous notifications that contain task information.</para>
-        /// </description></item>
+        /// <item><description>For each input image, only the face with the largest bounding box is selected for the face search.</description></item>
+        /// <item><description>This operation is asynchronous. After a task starts, the task information is retained for only 7 days and cannot be retrieved after this period. Call the <a href="https://help.aliyun.com/document_detail/478241.html">GetTask</a> or <a href="https://help.aliyun.com/document_detail/478242.html">ListTasks</a> operation to obtain the returned <c>TaskId</c> and view the task information. You can also configure the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to receive task information through message notifications.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3963,22 +3962,18 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Searches a media set for the top N images most similar to a specified image or face ID. The operation returns the corresponding face IDs and bounding boxes, sorted by similarity in descending order.</para>
+        /// <para>Searches a media set for the top N images that are most similar to a specified image or face ID, and returns the corresponding face IDs and bounding boxes. The results are sorted in descending order of similarity.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description><para><b>Before you use this operation, review the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a></b></para>
-        /// <remarks>
-        /// <para>Notice: 
-        /// The execution time of asynchronous tasks is not guaranteed.</para>
+        /// <item><description><b>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</b><remarks>
+        /// <para>Notice: Asynchronous tasks do not guarantee immediate completion.</para>
         /// </remarks>
         /// </description></item>
-        /// <item><description><para>For each input image, only the face with the largest bounding box is used for the face search.</para>
-        /// </description></item>
-        /// <item><description><para>This is an asynchronous operation. After a task starts, the task information is retained for 7 days and cannot be retrieved after this period. To retrieve task information, you can call the <a href="https://help.aliyun.com/document_detail/478241.html">GetTask</a> or <a href="https://help.aliyun.com/document_detail/478242.html">ListTasks</a> operation with the returned <c>TaskId</c>. Alternatively, you can configure the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to receive asynchronous notifications that contain task information.</para>
-        /// </description></item>
+        /// <item><description>For each input image, only the face with the largest bounding box is selected for the face search.</description></item>
+        /// <item><description>This operation is asynchronous. After a task starts, the task information is retained for only 7 days and cannot be retrieved after this period. Call the <a href="https://help.aliyun.com/document_detail/478241.html">GetTask</a> or <a href="https://help.aliyun.com/document_detail/478242.html">ListTasks</a> operation to obtain the returned <c>TaskId</c> and view the task information. You can also configure the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to receive task information through message notifications.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4051,22 +4046,18 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Searches a media set for the top N images most similar to a specified image or face ID. The operation returns the corresponding face IDs and bounding boxes, sorted by similarity in descending order.</para>
+        /// <para>Searches a media set for the top N images that are most similar to a specified image or face ID, and returns the corresponding face IDs and bounding boxes. The results are sorted in descending order of similarity.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description><para><b>Before you use this operation, review the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a></b></para>
-        /// <remarks>
-        /// <para>Notice: 
-        /// The execution time of asynchronous tasks is not guaranteed.</para>
+        /// <item><description><b>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</b><remarks>
+        /// <para>Notice: Asynchronous tasks do not guarantee immediate completion.</para>
         /// </remarks>
         /// </description></item>
-        /// <item><description><para>For each input image, only the face with the largest bounding box is used for the face search.</para>
-        /// </description></item>
-        /// <item><description><para>This is an asynchronous operation. After a task starts, the task information is retained for 7 days and cannot be retrieved after this period. To retrieve task information, you can call the <a href="https://help.aliyun.com/document_detail/478241.html">GetTask</a> or <a href="https://help.aliyun.com/document_detail/478242.html">ListTasks</a> operation with the returned <c>TaskId</c>. Alternatively, you can configure the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to receive asynchronous notifications that contain task information.</para>
-        /// </description></item>
+        /// <item><description>For each input image, only the face with the largest bounding box is selected for the face search.</description></item>
+        /// <item><description>This operation is asynchronous. After a task starts, the task information is retained for only 7 days and cannot be retrieved after this period. Call the <a href="https://help.aliyun.com/document_detail/478241.html">GetTask</a> or <a href="https://help.aliyun.com/document_detail/478242.html">ListTasks</a> operation to obtain the returned <c>TaskId</c> and view the task information. You can also configure the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to receive task information through message notifications.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4085,22 +4076,18 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Searches a media set for the top N images most similar to a specified image or face ID. The operation returns the corresponding face IDs and bounding boxes, sorted by similarity in descending order.</para>
+        /// <para>Searches a media set for the top N images that are most similar to a specified image or face ID, and returns the corresponding face IDs and bounding boxes. The results are sorted in descending order of similarity.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description><para><b>Before you use this operation, review the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a></b></para>
-        /// <remarks>
-        /// <para>Notice: 
-        /// The execution time of asynchronous tasks is not guaranteed.</para>
+        /// <item><description><b>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</b><remarks>
+        /// <para>Notice: Asynchronous tasks do not guarantee immediate completion.</para>
         /// </remarks>
         /// </description></item>
-        /// <item><description><para>For each input image, only the face with the largest bounding box is used for the face search.</para>
-        /// </description></item>
-        /// <item><description><para>This is an asynchronous operation. After a task starts, the task information is retained for 7 days and cannot be retrieved after this period. To retrieve task information, you can call the <a href="https://help.aliyun.com/document_detail/478241.html">GetTask</a> or <a href="https://help.aliyun.com/document_detail/478242.html">ListTasks</a> operation with the returned <c>TaskId</c>. Alternatively, you can configure the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to receive asynchronous notifications that contain task information.</para>
-        /// </description></item>
+        /// <item><description>For each input image, only the face with the largest bounding box is selected for the face search.</description></item>
+        /// <item><description>This operation is asynchronous. After a task starts, the task information is retained for only 7 days and cannot be retrieved after this period. Call the <a href="https://help.aliyun.com/document_detail/478241.html">GetTask</a> or <a href="https://help.aliyun.com/document_detail/478242.html">ListTasks</a> operation to obtain the returned <c>TaskId</c> and view the task information. You can also configure the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to receive task information through message notifications.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4871,23 +4858,21 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>A file decompression task lets you decompress specific files or an entire compressed package to a specified location. Supported formats include Zip, RAR, and 7z.</para>
+        /// <para>Creates a file extraction task to decompress specified files from an archive to a specific location, or decompress the entire archive. Supported compression formats include ZIP, RAR, and 7z.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>This API is in public preview. If you have any questions, join our DingTalk group to provide feedback. For the group number, see <a href="https://help.aliyun.com/document_detail/84454.html">Contact us</a>.</para>
+        /// <para>This API operation is in public preview. If you encounter any issues, join the DingTalk group for feedback. For the DingTalk group ID, refer to <a href="https://help.aliyun.com/document_detail/84454.html">Contact us</a>.</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description><b>Before you use this API, review the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> for Intelligent Media Management.</b><remarks>
-        /// <para>Notice: Timeliness is not guaranteed for asynchronous tasks.</para>
-        /// </remarks>
-        /// </description></item>
-        /// <item><description>File count limit: A compressed package can contain a maximum of 80,000 files.</description></item>
-        /// <item><description>File size limit: 200 GB for Zip and RAR formats, and 50 GB for 7z format.</description></item>
-        /// <item><description>File decompression tasks use stream decompression, which outputs files as they are decompressed. If an operation is aborted due to file corruption, the files that have already been decompressed are not deleted.</description></item>
-        /// <item><description>This is an asynchronous API. Task information is stored for only 7 days and cannot be retrieved after this period. To view the task information, you can call the <a href="https://help.aliyun.com/document_detail/478241.html">GetTask</a> or <a href="https://help.aliyun.com/document_detail/478242.html">ListTasks</a> operation with the returned <c>TaskId</c>. Alternatively, you can set the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to receive task information through an asynchronous notification message.</description></item>
+        /// <item><description><b>Before you call this API operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</b>
+        /// <notice>Asynchronous tasks do not guarantee timeliness.</notice></description></item>
+        /// <item><description>File count limit: An archive can contain up to 80,000 files.</description></item>
+        /// <item><description>File size limit: ZIP and RAR formats support up to 200 GB, and the 7z format supports up to 50 GB.</description></item>
+        /// <item><description>File extraction tasks use streaming decompression, decompressing and outputting files simultaneously during processing. If file corruption occurs during decompression, causing the decompression operation to abort, the already decompressed files are not deleted.</description></item>
+        /// <item><description>This API operation is asynchronous. After a task starts, task information is retained for only 7 days. You cannot retrieve the information after 7 days. Call the <a href="https://help.aliyun.com/document_detail/478241.html">GetTask</a> or <a href="https://help.aliyun.com/document_detail/478242.html">ListTasks</a> API operation to obtain the returned <c>TaskId</c> and view the task information. You can also configure the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to receive task information through message notifications.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4972,23 +4957,21 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>A file decompression task lets you decompress specific files or an entire compressed package to a specified location. Supported formats include Zip, RAR, and 7z.</para>
+        /// <para>Creates a file extraction task to decompress specified files from an archive to a specific location, or decompress the entire archive. Supported compression formats include ZIP, RAR, and 7z.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>This API is in public preview. If you have any questions, join our DingTalk group to provide feedback. For the group number, see <a href="https://help.aliyun.com/document_detail/84454.html">Contact us</a>.</para>
+        /// <para>This API operation is in public preview. If you encounter any issues, join the DingTalk group for feedback. For the DingTalk group ID, refer to <a href="https://help.aliyun.com/document_detail/84454.html">Contact us</a>.</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description><b>Before you use this API, review the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> for Intelligent Media Management.</b><remarks>
-        /// <para>Notice: Timeliness is not guaranteed for asynchronous tasks.</para>
-        /// </remarks>
-        /// </description></item>
-        /// <item><description>File count limit: A compressed package can contain a maximum of 80,000 files.</description></item>
-        /// <item><description>File size limit: 200 GB for Zip and RAR formats, and 50 GB for 7z format.</description></item>
-        /// <item><description>File decompression tasks use stream decompression, which outputs files as they are decompressed. If an operation is aborted due to file corruption, the files that have already been decompressed are not deleted.</description></item>
-        /// <item><description>This is an asynchronous API. Task information is stored for only 7 days and cannot be retrieved after this period. To view the task information, you can call the <a href="https://help.aliyun.com/document_detail/478241.html">GetTask</a> or <a href="https://help.aliyun.com/document_detail/478242.html">ListTasks</a> operation with the returned <c>TaskId</c>. Alternatively, you can set the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to receive task information through an asynchronous notification message.</description></item>
+        /// <item><description><b>Before you call this API operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</b>
+        /// <notice>Asynchronous tasks do not guarantee timeliness.</notice></description></item>
+        /// <item><description>File count limit: An archive can contain up to 80,000 files.</description></item>
+        /// <item><description>File size limit: ZIP and RAR formats support up to 200 GB, and the 7z format supports up to 50 GB.</description></item>
+        /// <item><description>File extraction tasks use streaming decompression, decompressing and outputting files simultaneously during processing. If file corruption occurs during decompression, causing the decompression operation to abort, the already decompressed files are not deleted.</description></item>
+        /// <item><description>This API operation is asynchronous. After a task starts, task information is retained for only 7 days. You cannot retrieve the information after 7 days. Call the <a href="https://help.aliyun.com/document_detail/478241.html">GetTask</a> or <a href="https://help.aliyun.com/document_detail/478242.html">ListTasks</a> API operation to obtain the returned <c>TaskId</c> and view the task information. You can also configure the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to receive task information through message notifications.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -5073,23 +5056,21 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>A file decompression task lets you decompress specific files or an entire compressed package to a specified location. Supported formats include Zip, RAR, and 7z.</para>
+        /// <para>Creates a file extraction task to decompress specified files from an archive to a specific location, or decompress the entire archive. Supported compression formats include ZIP, RAR, and 7z.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>This API is in public preview. If you have any questions, join our DingTalk group to provide feedback. For the group number, see <a href="https://help.aliyun.com/document_detail/84454.html">Contact us</a>.</para>
+        /// <para>This API operation is in public preview. If you encounter any issues, join the DingTalk group for feedback. For the DingTalk group ID, refer to <a href="https://help.aliyun.com/document_detail/84454.html">Contact us</a>.</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description><b>Before you use this API, review the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> for Intelligent Media Management.</b><remarks>
-        /// <para>Notice: Timeliness is not guaranteed for asynchronous tasks.</para>
-        /// </remarks>
-        /// </description></item>
-        /// <item><description>File count limit: A compressed package can contain a maximum of 80,000 files.</description></item>
-        /// <item><description>File size limit: 200 GB for Zip and RAR formats, and 50 GB for 7z format.</description></item>
-        /// <item><description>File decompression tasks use stream decompression, which outputs files as they are decompressed. If an operation is aborted due to file corruption, the files that have already been decompressed are not deleted.</description></item>
-        /// <item><description>This is an asynchronous API. Task information is stored for only 7 days and cannot be retrieved after this period. To view the task information, you can call the <a href="https://help.aliyun.com/document_detail/478241.html">GetTask</a> or <a href="https://help.aliyun.com/document_detail/478242.html">ListTasks</a> operation with the returned <c>TaskId</c>. Alternatively, you can set the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to receive task information through an asynchronous notification message.</description></item>
+        /// <item><description><b>Before you call this API operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</b>
+        /// <notice>Asynchronous tasks do not guarantee timeliness.</notice></description></item>
+        /// <item><description>File count limit: An archive can contain up to 80,000 files.</description></item>
+        /// <item><description>File size limit: ZIP and RAR formats support up to 200 GB, and the 7z format supports up to 50 GB.</description></item>
+        /// <item><description>File extraction tasks use streaming decompression, decompressing and outputting files simultaneously during processing. If file corruption occurs during decompression, causing the decompression operation to abort, the already decompressed files are not deleted.</description></item>
+        /// <item><description>This API operation is asynchronous. After a task starts, task information is retained for only 7 days. You cannot retrieve the information after 7 days. Call the <a href="https://help.aliyun.com/document_detail/478241.html">GetTask</a> or <a href="https://help.aliyun.com/document_detail/478242.html">ListTasks</a> API operation to obtain the returned <c>TaskId</c> and view the task information. You can also configure the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to receive task information through message notifications.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -5108,23 +5089,21 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>A file decompression task lets you decompress specific files or an entire compressed package to a specified location. Supported formats include Zip, RAR, and 7z.</para>
+        /// <para>Creates a file extraction task to decompress specified files from an archive to a specific location, or decompress the entire archive. Supported compression formats include ZIP, RAR, and 7z.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>This API is in public preview. If you have any questions, join our DingTalk group to provide feedback. For the group number, see <a href="https://help.aliyun.com/document_detail/84454.html">Contact us</a>.</para>
+        /// <para>This API operation is in public preview. If you encounter any issues, join the DingTalk group for feedback. For the DingTalk group ID, refer to <a href="https://help.aliyun.com/document_detail/84454.html">Contact us</a>.</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description><b>Before you use this API, review the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> for Intelligent Media Management.</b><remarks>
-        /// <para>Notice: Timeliness is not guaranteed for asynchronous tasks.</para>
-        /// </remarks>
-        /// </description></item>
-        /// <item><description>File count limit: A compressed package can contain a maximum of 80,000 files.</description></item>
-        /// <item><description>File size limit: 200 GB for Zip and RAR formats, and 50 GB for 7z format.</description></item>
-        /// <item><description>File decompression tasks use stream decompression, which outputs files as they are decompressed. If an operation is aborted due to file corruption, the files that have already been decompressed are not deleted.</description></item>
-        /// <item><description>This is an asynchronous API. Task information is stored for only 7 days and cannot be retrieved after this period. To view the task information, you can call the <a href="https://help.aliyun.com/document_detail/478241.html">GetTask</a> or <a href="https://help.aliyun.com/document_detail/478242.html">ListTasks</a> operation with the returned <c>TaskId</c>. Alternatively, you can set the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to receive task information through an asynchronous notification message.</description></item>
+        /// <item><description><b>Before you call this API operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</b>
+        /// <notice>Asynchronous tasks do not guarantee timeliness.</notice></description></item>
+        /// <item><description>File count limit: An archive can contain up to 80,000 files.</description></item>
+        /// <item><description>File size limit: ZIP and RAR formats support up to 200 GB, and the 7z format supports up to 50 GB.</description></item>
+        /// <item><description>File extraction tasks use streaming decompression, decompressing and outputting files simultaneously during processing. If file corruption occurs during decompression, causing the decompression operation to abort, the already decompressed files are not deleted.</description></item>
+        /// <item><description>This API operation is asynchronous. After a task starts, task information is retained for only 7 days. You cannot retrieve the information after 7 days. Call the <a href="https://help.aliyun.com/document_detail/478241.html">GetTask</a> or <a href="https://help.aliyun.com/document_detail/478242.html">ListTasks</a> API operation to obtain the returned <c>TaskId</c> and view the task information. You can also configure the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to receive task information through message notifications.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -5143,15 +5122,15 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a video highlight task. This feature is in invitational preview.</para>
+        /// <para>Creates a highlight task. This feature is in invitational preview.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description><b>Before you call this operation, make sure that you fully understand the billing methods and</b> <a href="https://www.alibabacloud.com/help/en/imm/product-overview/billing-overview">pricing</a> <b>of Intelligent Media Management (IMM). Fees are charged for highlight extraction and media processing.</b></description></item>
+        /// <item><description>**Before you call this operation, make sure that you fully understand the billing methods and <b><a href="https://www.alibabacloud.com/help/en/imm/product-overview/billing-overview">pricing</a></b> of Intelligent Media Management. You will be charged for highlight extraction and media processing.</description></item>
         /// <item><description>Before you call this operation, make sure that an available project exists in the current region. For more information, see <a href="https://www.alibabacloud.com/help/en/imm/developer-reference/api-imm-2020-09-30-createproject">Project management</a>.<remarks>
-        /// <para>Notice: Asynchronous tasks do not guarantee timeliness.</notice></para>
+        /// <para>Notice: Asynchronous tasks do not guarantee immediate completion.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -5268,15 +5247,15 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a video highlight task. This feature is in invitational preview.</para>
+        /// <para>Creates a highlight task. This feature is in invitational preview.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description><b>Before you call this operation, make sure that you fully understand the billing methods and</b> <a href="https://www.alibabacloud.com/help/en/imm/product-overview/billing-overview">pricing</a> <b>of Intelligent Media Management (IMM). Fees are charged for highlight extraction and media processing.</b></description></item>
+        /// <item><description>**Before you call this operation, make sure that you fully understand the billing methods and <b><a href="https://www.alibabacloud.com/help/en/imm/product-overview/billing-overview">pricing</a></b> of Intelligent Media Management. You will be charged for highlight extraction and media processing.</description></item>
         /// <item><description>Before you call this operation, make sure that an available project exists in the current region. For more information, see <a href="https://www.alibabacloud.com/help/en/imm/developer-reference/api-imm-2020-09-30-createproject">Project management</a>.<remarks>
-        /// <para>Notice: Asynchronous tasks do not guarantee timeliness.</notice></para>
+        /// <para>Notice: Asynchronous tasks do not guarantee immediate completion.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -5393,15 +5372,15 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a video highlight task. This feature is in invitational preview.</para>
+        /// <para>Creates a highlight task. This feature is in invitational preview.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description><b>Before you call this operation, make sure that you fully understand the billing methods and</b> <a href="https://www.alibabacloud.com/help/en/imm/product-overview/billing-overview">pricing</a> <b>of Intelligent Media Management (IMM). Fees are charged for highlight extraction and media processing.</b></description></item>
+        /// <item><description>**Before you call this operation, make sure that you fully understand the billing methods and <b><a href="https://www.alibabacloud.com/help/en/imm/product-overview/billing-overview">pricing</a></b> of Intelligent Media Management. You will be charged for highlight extraction and media processing.</description></item>
         /// <item><description>Before you call this operation, make sure that an available project exists in the current region. For more information, see <a href="https://www.alibabacloud.com/help/en/imm/developer-reference/api-imm-2020-09-30-createproject">Project management</a>.<remarks>
-        /// <para>Notice: Asynchronous tasks do not guarantee timeliness.</notice></para>
+        /// <para>Notice: Asynchronous tasks do not guarantee immediate completion.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -5422,15 +5401,15 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a video highlight task. This feature is in invitational preview.</para>
+        /// <para>Creates a highlight task. This feature is in invitational preview.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description><b>Before you call this operation, make sure that you fully understand the billing methods and</b> <a href="https://www.alibabacloud.com/help/en/imm/product-overview/billing-overview">pricing</a> <b>of Intelligent Media Management (IMM). Fees are charged for highlight extraction and media processing.</b></description></item>
+        /// <item><description>**Before you call this operation, make sure that you fully understand the billing methods and <b><a href="https://www.alibabacloud.com/help/en/imm/product-overview/billing-overview">pricing</a></b> of Intelligent Media Management. You will be charged for highlight extraction and media processing.</description></item>
         /// <item><description>Before you call this operation, make sure that an available project exists in the current region. For more information, see <a href="https://www.alibabacloud.com/help/en/imm/developer-reference/api-imm-2020-09-30-createproject">Project management</a>.<remarks>
-        /// <para>Notice: Asynchronous tasks do not guarantee timeliness.</notice></para>
+        /// <para>Notice: Asynchronous tasks do not guarantee immediate completion.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -5451,38 +5430,29 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Detects non-compliant content in images, such as pornography, terrorism, undesirable scenes, logos, and text-in-image violations.</para>
+        /// <para>Checks whether image content is compliant, including detection scenarios such as pornography, terrorism and political content, undesirable scenes, logos, and text and image violations.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
+        /// <para><b>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</b>
+        /// <notice>Asynchronous tasks do not guarantee timeliness.</notice></para>
         /// <list type="bullet">
-        /// <item><description><para><b>Before you use this operation, make sure that you understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</b></para>
-        /// <remarks>
-        /// <para>Notice: 
-        /// The execution time of asynchronous tasks is not guaranteed.</para>
-        /// </remarks>
-        /// </description></item>
-        /// <item><description><para>Image requirements:</para>
-        /// <list type="bullet">
-        /// <item><description>Image URLs support the HTTP and HTTPS protocols.</description></item>
-        /// <item><description>The following image formats are supported: PNG, JPG, JPEG, BMP, GIF, and WEBP.</description></item>
-        /// <item><description>The image size cannot exceed 20 MB for both synchronous and asynchronous invocations. The height or width cannot exceed 30,000 pixels, and the total number of pixels cannot exceed 250 million. For GIF images, the total number of pixels cannot exceed 4,194,304, and the height or width cannot exceed 30,000 pixels.</description></item>
-        /// <item><description>The image download timeout period is 3 seconds. If the download takes longer than 3 seconds, a timeout error is returned.</description></item>
-        /// <item><description>For best results, the image resolution should be at least 256 × 256 pixels. Low resolution may affect detection accuracy.</description></item>
-        /// <item><description>The response time for image detection depends on the image download time. Ensure the storage service where the image is stored is stable and reliable. Use Alibaba Cloud Object Storage Service (OSS) or CDN.</description></item>
+        /// <item><description>Image requirements:<list type="bullet">
+        /// <item><description>Image URLs support the following protocols: HTTP and HTTPS.</description></item>
+        /// <item><description>Images support the following formats: PNG, JPG, JPEG, BMP, GIF, and WEBP.</description></item>
+        /// <item><description>The image size is limited to 20 MB (applicable to both synchronous and asynchronous calls). The height or width cannot exceed 30,000 pixels (px), and the total number of pixels cannot exceed 250 million (px). For GIF images, the total number of pixels cannot exceed 4,194,304 (px), and the height or width cannot exceed 30,000 pixels (px).</description></item>
+        /// <item><description>The image download time is limited to 3 seconds. If the download time exceeds 3 seconds, a download timeout error is returned.</description></item>
+        /// <item><description>We recommend that the image resolution be no less than 256 × 256 px. A low resolution may affect the recognition effect.</description></item>
+        /// <item><description>The response time of the image detection API operation depends on the image download time. Make sure that the storage service where the detected images are stored is stable and reliable. We recommend that you use Alibaba Cloud OSS or CDN caching.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><para>This is an asynchronous operation. After a task starts, its information is saved for only 7 days. You cannot query the information after this period. To view task information, you can call the <a href="https://help.aliyun.com/document_detail/478241.html">GetTask</a> or <a href="https://help.aliyun.com/document_detail/478242.html">ListTasks</a> operation and use the returned <c>TaskId</c>. Alternatively, you can set the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to receive task information through asynchronous notification messages.</para>
-        /// <remarks>
-        /// <para>The detection results are returned in an asynchronous notification message. The Suggestion field in the message has one of the following values:</para>
+        /// <item><description>This operation is asynchronous. After a task starts, the task information is retained for only 7 days. You cannot obtain the task information after 7 days. Call the <a href="https://help.aliyun.com/document_detail/478241.html">GetTask</a> or <a href="https://help.aliyun.com/document_detail/478242.html">ListTasks</a> operation to obtain the returned <c>TaskId</c> and view the task information. You can also set the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to obtain the task information through message notifications.<remarks>
+        /// <para>Detection results are returned through asynchronous message notifications. Valid values of the Suggestion field in asynchronous message notifications:</para>
         /// <list type="bullet">
-        /// <item><description><para>pass: The image passed the review. No non-compliant content was detected.</para>
-        /// </description></item>
-        /// <item><description><para>block: The image failed the review. Non-compliant content was detected. The Categories field indicates the non-compliant category. For more information about the categories, see Content Moderation detection results.</para>
-        /// </description></item>
-        /// <item><description><para>review: The image requires manual review. After the manual review is complete, another asynchronous notification message is sent to inform you of the result.</para>
-        /// </description></item>
+        /// <item><description>pass: The image passes the check. No non-compliant content is detected.</description></item>
+        /// <item><description>block: Non-compliant content is detected. The Categories field indicates the non-compliant categories. For more information, see content moderation results.</description></item>
+        /// <item><description>review: Manual review is required. After the manual review is completed, another asynchronous message notification is sent to inform you of the review result.&gt;</description></item>
         /// </list>
         /// </remarks>
         /// </description></item>
@@ -5578,38 +5548,29 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Detects non-compliant content in images, such as pornography, terrorism, undesirable scenes, logos, and text-in-image violations.</para>
+        /// <para>Checks whether image content is compliant, including detection scenarios such as pornography, terrorism and political content, undesirable scenes, logos, and text and image violations.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
+        /// <para><b>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</b>
+        /// <notice>Asynchronous tasks do not guarantee timeliness.</notice></para>
         /// <list type="bullet">
-        /// <item><description><para><b>Before you use this operation, make sure that you understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</b></para>
-        /// <remarks>
-        /// <para>Notice: 
-        /// The execution time of asynchronous tasks is not guaranteed.</para>
-        /// </remarks>
-        /// </description></item>
-        /// <item><description><para>Image requirements:</para>
-        /// <list type="bullet">
-        /// <item><description>Image URLs support the HTTP and HTTPS protocols.</description></item>
-        /// <item><description>The following image formats are supported: PNG, JPG, JPEG, BMP, GIF, and WEBP.</description></item>
-        /// <item><description>The image size cannot exceed 20 MB for both synchronous and asynchronous invocations. The height or width cannot exceed 30,000 pixels, and the total number of pixels cannot exceed 250 million. For GIF images, the total number of pixels cannot exceed 4,194,304, and the height or width cannot exceed 30,000 pixels.</description></item>
-        /// <item><description>The image download timeout period is 3 seconds. If the download takes longer than 3 seconds, a timeout error is returned.</description></item>
-        /// <item><description>For best results, the image resolution should be at least 256 × 256 pixels. Low resolution may affect detection accuracy.</description></item>
-        /// <item><description>The response time for image detection depends on the image download time. Ensure the storage service where the image is stored is stable and reliable. Use Alibaba Cloud Object Storage Service (OSS) or CDN.</description></item>
+        /// <item><description>Image requirements:<list type="bullet">
+        /// <item><description>Image URLs support the following protocols: HTTP and HTTPS.</description></item>
+        /// <item><description>Images support the following formats: PNG, JPG, JPEG, BMP, GIF, and WEBP.</description></item>
+        /// <item><description>The image size is limited to 20 MB (applicable to both synchronous and asynchronous calls). The height or width cannot exceed 30,000 pixels (px), and the total number of pixels cannot exceed 250 million (px). For GIF images, the total number of pixels cannot exceed 4,194,304 (px), and the height or width cannot exceed 30,000 pixels (px).</description></item>
+        /// <item><description>The image download time is limited to 3 seconds. If the download time exceeds 3 seconds, a download timeout error is returned.</description></item>
+        /// <item><description>We recommend that the image resolution be no less than 256 × 256 px. A low resolution may affect the recognition effect.</description></item>
+        /// <item><description>The response time of the image detection API operation depends on the image download time. Make sure that the storage service where the detected images are stored is stable and reliable. We recommend that you use Alibaba Cloud OSS or CDN caching.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><para>This is an asynchronous operation. After a task starts, its information is saved for only 7 days. You cannot query the information after this period. To view task information, you can call the <a href="https://help.aliyun.com/document_detail/478241.html">GetTask</a> or <a href="https://help.aliyun.com/document_detail/478242.html">ListTasks</a> operation and use the returned <c>TaskId</c>. Alternatively, you can set the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to receive task information through asynchronous notification messages.</para>
-        /// <remarks>
-        /// <para>The detection results are returned in an asynchronous notification message. The Suggestion field in the message has one of the following values:</para>
+        /// <item><description>This operation is asynchronous. After a task starts, the task information is retained for only 7 days. You cannot obtain the task information after 7 days. Call the <a href="https://help.aliyun.com/document_detail/478241.html">GetTask</a> or <a href="https://help.aliyun.com/document_detail/478242.html">ListTasks</a> operation to obtain the returned <c>TaskId</c> and view the task information. You can also set the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to obtain the task information through message notifications.<remarks>
+        /// <para>Detection results are returned through asynchronous message notifications. Valid values of the Suggestion field in asynchronous message notifications:</para>
         /// <list type="bullet">
-        /// <item><description><para>pass: The image passed the review. No non-compliant content was detected.</para>
-        /// </description></item>
-        /// <item><description><para>block: The image failed the review. Non-compliant content was detected. The Categories field indicates the non-compliant category. For more information about the categories, see Content Moderation detection results.</para>
-        /// </description></item>
-        /// <item><description><para>review: The image requires manual review. After the manual review is complete, another asynchronous notification message is sent to inform you of the result.</para>
-        /// </description></item>
+        /// <item><description>pass: The image passes the check. No non-compliant content is detected.</description></item>
+        /// <item><description>block: Non-compliant content is detected. The Categories field indicates the non-compliant categories. For more information, see content moderation results.</description></item>
+        /// <item><description>review: Manual review is required. After the manual review is completed, another asynchronous message notification is sent to inform you of the review result.&gt;</description></item>
         /// </list>
         /// </remarks>
         /// </description></item>
@@ -5705,38 +5666,29 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Detects non-compliant content in images, such as pornography, terrorism, undesirable scenes, logos, and text-in-image violations.</para>
+        /// <para>Checks whether image content is compliant, including detection scenarios such as pornography, terrorism and political content, undesirable scenes, logos, and text and image violations.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
+        /// <para><b>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</b>
+        /// <notice>Asynchronous tasks do not guarantee timeliness.</notice></para>
         /// <list type="bullet">
-        /// <item><description><para><b>Before you use this operation, make sure that you understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</b></para>
-        /// <remarks>
-        /// <para>Notice: 
-        /// The execution time of asynchronous tasks is not guaranteed.</para>
-        /// </remarks>
-        /// </description></item>
-        /// <item><description><para>Image requirements:</para>
-        /// <list type="bullet">
-        /// <item><description>Image URLs support the HTTP and HTTPS protocols.</description></item>
-        /// <item><description>The following image formats are supported: PNG, JPG, JPEG, BMP, GIF, and WEBP.</description></item>
-        /// <item><description>The image size cannot exceed 20 MB for both synchronous and asynchronous invocations. The height or width cannot exceed 30,000 pixels, and the total number of pixels cannot exceed 250 million. For GIF images, the total number of pixels cannot exceed 4,194,304, and the height or width cannot exceed 30,000 pixels.</description></item>
-        /// <item><description>The image download timeout period is 3 seconds. If the download takes longer than 3 seconds, a timeout error is returned.</description></item>
-        /// <item><description>For best results, the image resolution should be at least 256 × 256 pixels. Low resolution may affect detection accuracy.</description></item>
-        /// <item><description>The response time for image detection depends on the image download time. Ensure the storage service where the image is stored is stable and reliable. Use Alibaba Cloud Object Storage Service (OSS) or CDN.</description></item>
+        /// <item><description>Image requirements:<list type="bullet">
+        /// <item><description>Image URLs support the following protocols: HTTP and HTTPS.</description></item>
+        /// <item><description>Images support the following formats: PNG, JPG, JPEG, BMP, GIF, and WEBP.</description></item>
+        /// <item><description>The image size is limited to 20 MB (applicable to both synchronous and asynchronous calls). The height or width cannot exceed 30,000 pixels (px), and the total number of pixels cannot exceed 250 million (px). For GIF images, the total number of pixels cannot exceed 4,194,304 (px), and the height or width cannot exceed 30,000 pixels (px).</description></item>
+        /// <item><description>The image download time is limited to 3 seconds. If the download time exceeds 3 seconds, a download timeout error is returned.</description></item>
+        /// <item><description>We recommend that the image resolution be no less than 256 × 256 px. A low resolution may affect the recognition effect.</description></item>
+        /// <item><description>The response time of the image detection API operation depends on the image download time. Make sure that the storage service where the detected images are stored is stable and reliable. We recommend that you use Alibaba Cloud OSS or CDN caching.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><para>This is an asynchronous operation. After a task starts, its information is saved for only 7 days. You cannot query the information after this period. To view task information, you can call the <a href="https://help.aliyun.com/document_detail/478241.html">GetTask</a> or <a href="https://help.aliyun.com/document_detail/478242.html">ListTasks</a> operation and use the returned <c>TaskId</c>. Alternatively, you can set the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to receive task information through asynchronous notification messages.</para>
-        /// <remarks>
-        /// <para>The detection results are returned in an asynchronous notification message. The Suggestion field in the message has one of the following values:</para>
+        /// <item><description>This operation is asynchronous. After a task starts, the task information is retained for only 7 days. You cannot obtain the task information after 7 days. Call the <a href="https://help.aliyun.com/document_detail/478241.html">GetTask</a> or <a href="https://help.aliyun.com/document_detail/478242.html">ListTasks</a> operation to obtain the returned <c>TaskId</c> and view the task information. You can also set the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to obtain the task information through message notifications.<remarks>
+        /// <para>Detection results are returned through asynchronous message notifications. Valid values of the Suggestion field in asynchronous message notifications:</para>
         /// <list type="bullet">
-        /// <item><description><para>pass: The image passed the review. No non-compliant content was detected.</para>
-        /// </description></item>
-        /// <item><description><para>block: The image failed the review. Non-compliant content was detected. The Categories field indicates the non-compliant category. For more information about the categories, see Content Moderation detection results.</para>
-        /// </description></item>
-        /// <item><description><para>review: The image requires manual review. After the manual review is complete, another asynchronous notification message is sent to inform you of the result.</para>
-        /// </description></item>
+        /// <item><description>pass: The image passes the check. No non-compliant content is detected.</description></item>
+        /// <item><description>block: Non-compliant content is detected. The Categories field indicates the non-compliant categories. For more information, see content moderation results.</description></item>
+        /// <item><description>review: Manual review is required. After the manual review is completed, another asynchronous message notification is sent to inform you of the review result.&gt;</description></item>
         /// </list>
         /// </remarks>
         /// </description></item>
@@ -5758,38 +5710,29 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Detects non-compliant content in images, such as pornography, terrorism, undesirable scenes, logos, and text-in-image violations.</para>
+        /// <para>Checks whether image content is compliant, including detection scenarios such as pornography, terrorism and political content, undesirable scenes, logos, and text and image violations.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
+        /// <para><b>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</b>
+        /// <notice>Asynchronous tasks do not guarantee timeliness.</notice></para>
         /// <list type="bullet">
-        /// <item><description><para><b>Before you use this operation, make sure that you understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</b></para>
-        /// <remarks>
-        /// <para>Notice: 
-        /// The execution time of asynchronous tasks is not guaranteed.</para>
-        /// </remarks>
-        /// </description></item>
-        /// <item><description><para>Image requirements:</para>
-        /// <list type="bullet">
-        /// <item><description>Image URLs support the HTTP and HTTPS protocols.</description></item>
-        /// <item><description>The following image formats are supported: PNG, JPG, JPEG, BMP, GIF, and WEBP.</description></item>
-        /// <item><description>The image size cannot exceed 20 MB for both synchronous and asynchronous invocations. The height or width cannot exceed 30,000 pixels, and the total number of pixels cannot exceed 250 million. For GIF images, the total number of pixels cannot exceed 4,194,304, and the height or width cannot exceed 30,000 pixels.</description></item>
-        /// <item><description>The image download timeout period is 3 seconds. If the download takes longer than 3 seconds, a timeout error is returned.</description></item>
-        /// <item><description>For best results, the image resolution should be at least 256 × 256 pixels. Low resolution may affect detection accuracy.</description></item>
-        /// <item><description>The response time for image detection depends on the image download time. Ensure the storage service where the image is stored is stable and reliable. Use Alibaba Cloud Object Storage Service (OSS) or CDN.</description></item>
+        /// <item><description>Image requirements:<list type="bullet">
+        /// <item><description>Image URLs support the following protocols: HTTP and HTTPS.</description></item>
+        /// <item><description>Images support the following formats: PNG, JPG, JPEG, BMP, GIF, and WEBP.</description></item>
+        /// <item><description>The image size is limited to 20 MB (applicable to both synchronous and asynchronous calls). The height or width cannot exceed 30,000 pixels (px), and the total number of pixels cannot exceed 250 million (px). For GIF images, the total number of pixels cannot exceed 4,194,304 (px), and the height or width cannot exceed 30,000 pixels (px).</description></item>
+        /// <item><description>The image download time is limited to 3 seconds. If the download time exceeds 3 seconds, a download timeout error is returned.</description></item>
+        /// <item><description>We recommend that the image resolution be no less than 256 × 256 px. A low resolution may affect the recognition effect.</description></item>
+        /// <item><description>The response time of the image detection API operation depends on the image download time. Make sure that the storage service where the detected images are stored is stable and reliable. We recommend that you use Alibaba Cloud OSS or CDN caching.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><para>This is an asynchronous operation. After a task starts, its information is saved for only 7 days. You cannot query the information after this period. To view task information, you can call the <a href="https://help.aliyun.com/document_detail/478241.html">GetTask</a> or <a href="https://help.aliyun.com/document_detail/478242.html">ListTasks</a> operation and use the returned <c>TaskId</c>. Alternatively, you can set the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to receive task information through asynchronous notification messages.</para>
-        /// <remarks>
-        /// <para>The detection results are returned in an asynchronous notification message. The Suggestion field in the message has one of the following values:</para>
+        /// <item><description>This operation is asynchronous. After a task starts, the task information is retained for only 7 days. You cannot obtain the task information after 7 days. Call the <a href="https://help.aliyun.com/document_detail/478241.html">GetTask</a> or <a href="https://help.aliyun.com/document_detail/478242.html">ListTasks</a> operation to obtain the returned <c>TaskId</c> and view the task information. You can also set the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to obtain the task information through message notifications.<remarks>
+        /// <para>Detection results are returned through asynchronous message notifications. Valid values of the Suggestion field in asynchronous message notifications:</para>
         /// <list type="bullet">
-        /// <item><description><para>pass: The image passed the review. No non-compliant content was detected.</para>
-        /// </description></item>
-        /// <item><description><para>block: The image failed the review. Non-compliant content was detected. The Categories field indicates the non-compliant category. For more information about the categories, see Content Moderation detection results.</para>
-        /// </description></item>
-        /// <item><description><para>review: The image requires manual review. After the manual review is complete, another asynchronous notification message is sent to inform you of the result.</para>
-        /// </description></item>
+        /// <item><description>pass: The image passes the check. No non-compliant content is detected.</description></item>
+        /// <item><description>block: Non-compliant content is detected. The Categories field indicates the non-compliant categories. For more information, see content moderation results.</description></item>
+        /// <item><description>review: Manual review is required. After the manual review is completed, another asynchronous message notification is sent to inform you of the review result.&gt;</description></item>
         /// </list>
         /// </remarks>
         /// </description></item>
@@ -6363,21 +6306,21 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>The spatio-temporal clustering feature classifies files in a dataset based on their time and location. This feature works on indexed files, such as images and videos, that contain shooting time and location data. These classifications can represent content from a user\&quot;s trip, where files have similar timestamps and locations. The classifications can also represent content shot at different places where a user lives or works. Analyzing the locations and time ranges of these classifications lets you categorize media files, create highlight reels, and generate photo and video stories.</para>
+        /// <para>Creates a spatiotemporal clustering task. It classifies files such as images and videos that are indexed in a dataset and contain capture time and location information based on time and geographic location. These clusters can represent content captured during a trip or at different living and working places. By analyzing the locations and time ranges of these clusters, you can classify and select media files, and generate photo and video stories.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <list type="bullet">
-        /// <item><description><b>Before you use this operation, you must understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management (IMM)</b>.<remarks>
-        /// <para>Notice: Asynchronous tasks do not have a guaranteed processing time.</para>
+        /// <para><b>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</b></para>
+        /// <remarks>
+        /// <para>Notice: The completion time of asynchronous tasks is not guaranteed.</para>
         /// </remarks>
-        /// </description></item>
-        /// <item><description>Before you call this operation, you must index files into a dataset. You can index files by binding data sources using <a href="https://help.aliyun.com/document_detail/478202.html">CreateBinding</a> or by indexing files using <a href="https://help.aliyun.com/document_detail/478166.html">IndexFileMeta</a> or <a href="https://help.aliyun.com/document_detail/478167.html">BatchIndexFileMeta</a>.</description></item>
-        /// <item><description>Each call to this operation processes the files in the specified <c>Dataset</c> <b>incrementally</b>. You can call this operation periodically to process new files.</description></item>
-        /// <item><description>After clustering is complete, you can call the <a href="https://help.aliyun.com/document_detail/478189.html">QueryLocationDateClusters</a> operation to retrieve the clustering results.</description></item>
-        /// <item><description>Deleting a file from a dataset does not change the spatio-temporal clusters. To delete existing spatio-temporal clusters, you can call the <a href="https://help.aliyun.com/document_detail/478191.html">DeleteLocationDateCluster</a> operation.</description></item>
-        /// <item><description>This is an asynchronous operation. After a task starts, its information is saved for only 7 days. You cannot retrieve task information after 7 days. You can call the <a href="~~GetTask~~">GetTask</a> or <a href="~~ListTasks~~">ListTasks</a> operation to view task information using the returned <c>TaskId</c>. You can also configure the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to receive task information through message notifications.</description></item>
+        /// <list type="bullet">
+        /// <item><description>Before you call this operation, make sure that you have indexed files into a dataset by using the binding method (<a href="https://help.aliyun.com/document_detail/478202.html">CreateBinding</a>) or the active indexing method (<a href="https://help.aliyun.com/document_detail/478166.html">IndexFileMeta</a> or <a href="https://help.aliyun.com/document_detail/478167.html">BatchIndexFileMeta</a>).</description></item>
+        /// <item><description>Each time you call this operation, the files in the dataset are processed <b>incrementally</b>. You can call this operation on a regular basis to process new files based on the newly added files.</description></item>
+        /// <item><description>After the clustering is complete, you can call the <a href="https://help.aliyun.com/document_detail/478189.html">QueryLocationDateClusters</a> operation to obtain the clustering results.</description></item>
+        /// <item><description>Deleting files from a dataset does not change the spatiotemporal clusters. To delete existing spatiotemporal clusters, call the <a href="https://help.aliyun.com/document_detail/478191.html">DeleteLocationDateCluster</a> operation. </description></item>
+        /// <item><description>This operation is asynchronous. After the task starts, the task information is retained for only 7 days. You cannot obtain the task information after 7 days. Call the <a href="~~GetTask~~">GetTask</a> or <a href="~~ListTasks~~">ListTasks</a> operation to obtain the returned TaskId and view the task information. You can also set the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to obtain the task information through message notifications.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -6462,21 +6405,21 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>The spatio-temporal clustering feature classifies files in a dataset based on their time and location. This feature works on indexed files, such as images and videos, that contain shooting time and location data. These classifications can represent content from a user\&quot;s trip, where files have similar timestamps and locations. The classifications can also represent content shot at different places where a user lives or works. Analyzing the locations and time ranges of these classifications lets you categorize media files, create highlight reels, and generate photo and video stories.</para>
+        /// <para>Creates a spatiotemporal clustering task. It classifies files such as images and videos that are indexed in a dataset and contain capture time and location information based on time and geographic location. These clusters can represent content captured during a trip or at different living and working places. By analyzing the locations and time ranges of these clusters, you can classify and select media files, and generate photo and video stories.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <list type="bullet">
-        /// <item><description><b>Before you use this operation, you must understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management (IMM)</b>.<remarks>
-        /// <para>Notice: Asynchronous tasks do not have a guaranteed processing time.</para>
+        /// <para><b>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</b></para>
+        /// <remarks>
+        /// <para>Notice: The completion time of asynchronous tasks is not guaranteed.</para>
         /// </remarks>
-        /// </description></item>
-        /// <item><description>Before you call this operation, you must index files into a dataset. You can index files by binding data sources using <a href="https://help.aliyun.com/document_detail/478202.html">CreateBinding</a> or by indexing files using <a href="https://help.aliyun.com/document_detail/478166.html">IndexFileMeta</a> or <a href="https://help.aliyun.com/document_detail/478167.html">BatchIndexFileMeta</a>.</description></item>
-        /// <item><description>Each call to this operation processes the files in the specified <c>Dataset</c> <b>incrementally</b>. You can call this operation periodically to process new files.</description></item>
-        /// <item><description>After clustering is complete, you can call the <a href="https://help.aliyun.com/document_detail/478189.html">QueryLocationDateClusters</a> operation to retrieve the clustering results.</description></item>
-        /// <item><description>Deleting a file from a dataset does not change the spatio-temporal clusters. To delete existing spatio-temporal clusters, you can call the <a href="https://help.aliyun.com/document_detail/478191.html">DeleteLocationDateCluster</a> operation.</description></item>
-        /// <item><description>This is an asynchronous operation. After a task starts, its information is saved for only 7 days. You cannot retrieve task information after 7 days. You can call the <a href="~~GetTask~~">GetTask</a> or <a href="~~ListTasks~~">ListTasks</a> operation to view task information using the returned <c>TaskId</c>. You can also configure the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to receive task information through message notifications.</description></item>
+        /// <list type="bullet">
+        /// <item><description>Before you call this operation, make sure that you have indexed files into a dataset by using the binding method (<a href="https://help.aliyun.com/document_detail/478202.html">CreateBinding</a>) or the active indexing method (<a href="https://help.aliyun.com/document_detail/478166.html">IndexFileMeta</a> or <a href="https://help.aliyun.com/document_detail/478167.html">BatchIndexFileMeta</a>).</description></item>
+        /// <item><description>Each time you call this operation, the files in the dataset are processed <b>incrementally</b>. You can call this operation on a regular basis to process new files based on the newly added files.</description></item>
+        /// <item><description>After the clustering is complete, you can call the <a href="https://help.aliyun.com/document_detail/478189.html">QueryLocationDateClusters</a> operation to obtain the clustering results.</description></item>
+        /// <item><description>Deleting files from a dataset does not change the spatiotemporal clusters. To delete existing spatiotemporal clusters, call the <a href="https://help.aliyun.com/document_detail/478191.html">DeleteLocationDateCluster</a> operation. </description></item>
+        /// <item><description>This operation is asynchronous. After the task starts, the task information is retained for only 7 days. You cannot obtain the task information after 7 days. Call the <a href="~~GetTask~~">GetTask</a> or <a href="~~ListTasks~~">ListTasks</a> operation to obtain the returned TaskId and view the task information. You can also set the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to obtain the task information through message notifications.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -6561,21 +6504,21 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>The spatio-temporal clustering feature classifies files in a dataset based on their time and location. This feature works on indexed files, such as images and videos, that contain shooting time and location data. These classifications can represent content from a user\&quot;s trip, where files have similar timestamps and locations. The classifications can also represent content shot at different places where a user lives or works. Analyzing the locations and time ranges of these classifications lets you categorize media files, create highlight reels, and generate photo and video stories.</para>
+        /// <para>Creates a spatiotemporal clustering task. It classifies files such as images and videos that are indexed in a dataset and contain capture time and location information based on time and geographic location. These clusters can represent content captured during a trip or at different living and working places. By analyzing the locations and time ranges of these clusters, you can classify and select media files, and generate photo and video stories.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <list type="bullet">
-        /// <item><description><b>Before you use this operation, you must understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management (IMM)</b>.<remarks>
-        /// <para>Notice: Asynchronous tasks do not have a guaranteed processing time.</para>
+        /// <para><b>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</b></para>
+        /// <remarks>
+        /// <para>Notice: The completion time of asynchronous tasks is not guaranteed.</para>
         /// </remarks>
-        /// </description></item>
-        /// <item><description>Before you call this operation, you must index files into a dataset. You can index files by binding data sources using <a href="https://help.aliyun.com/document_detail/478202.html">CreateBinding</a> or by indexing files using <a href="https://help.aliyun.com/document_detail/478166.html">IndexFileMeta</a> or <a href="https://help.aliyun.com/document_detail/478167.html">BatchIndexFileMeta</a>.</description></item>
-        /// <item><description>Each call to this operation processes the files in the specified <c>Dataset</c> <b>incrementally</b>. You can call this operation periodically to process new files.</description></item>
-        /// <item><description>After clustering is complete, you can call the <a href="https://help.aliyun.com/document_detail/478189.html">QueryLocationDateClusters</a> operation to retrieve the clustering results.</description></item>
-        /// <item><description>Deleting a file from a dataset does not change the spatio-temporal clusters. To delete existing spatio-temporal clusters, you can call the <a href="https://help.aliyun.com/document_detail/478191.html">DeleteLocationDateCluster</a> operation.</description></item>
-        /// <item><description>This is an asynchronous operation. After a task starts, its information is saved for only 7 days. You cannot retrieve task information after 7 days. You can call the <a href="~~GetTask~~">GetTask</a> or <a href="~~ListTasks~~">ListTasks</a> operation to view task information using the returned <c>TaskId</c>. You can also configure the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to receive task information through message notifications.</description></item>
+        /// <list type="bullet">
+        /// <item><description>Before you call this operation, make sure that you have indexed files into a dataset by using the binding method (<a href="https://help.aliyun.com/document_detail/478202.html">CreateBinding</a>) or the active indexing method (<a href="https://help.aliyun.com/document_detail/478166.html">IndexFileMeta</a> or <a href="https://help.aliyun.com/document_detail/478167.html">BatchIndexFileMeta</a>).</description></item>
+        /// <item><description>Each time you call this operation, the files in the dataset are processed <b>incrementally</b>. You can call this operation on a regular basis to process new files based on the newly added files.</description></item>
+        /// <item><description>After the clustering is complete, you can call the <a href="https://help.aliyun.com/document_detail/478189.html">QueryLocationDateClusters</a> operation to obtain the clustering results.</description></item>
+        /// <item><description>Deleting files from a dataset does not change the spatiotemporal clusters. To delete existing spatiotemporal clusters, call the <a href="https://help.aliyun.com/document_detail/478191.html">DeleteLocationDateCluster</a> operation. </description></item>
+        /// <item><description>This operation is asynchronous. After the task starts, the task information is retained for only 7 days. You cannot obtain the task information after 7 days. Call the <a href="~~GetTask~~">GetTask</a> or <a href="~~ListTasks~~">ListTasks</a> operation to obtain the returned TaskId and view the task information. You can also set the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to obtain the task information through message notifications.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -6594,21 +6537,21 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>The spatio-temporal clustering feature classifies files in a dataset based on their time and location. This feature works on indexed files, such as images and videos, that contain shooting time and location data. These classifications can represent content from a user\&quot;s trip, where files have similar timestamps and locations. The classifications can also represent content shot at different places where a user lives or works. Analyzing the locations and time ranges of these classifications lets you categorize media files, create highlight reels, and generate photo and video stories.</para>
+        /// <para>Creates a spatiotemporal clustering task. It classifies files such as images and videos that are indexed in a dataset and contain capture time and location information based on time and geographic location. These clusters can represent content captured during a trip or at different living and working places. By analyzing the locations and time ranges of these clusters, you can classify and select media files, and generate photo and video stories.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <list type="bullet">
-        /// <item><description><b>Before you use this operation, you must understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management (IMM)</b>.<remarks>
-        /// <para>Notice: Asynchronous tasks do not have a guaranteed processing time.</para>
+        /// <para><b>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</b></para>
+        /// <remarks>
+        /// <para>Notice: The completion time of asynchronous tasks is not guaranteed.</para>
         /// </remarks>
-        /// </description></item>
-        /// <item><description>Before you call this operation, you must index files into a dataset. You can index files by binding data sources using <a href="https://help.aliyun.com/document_detail/478202.html">CreateBinding</a> or by indexing files using <a href="https://help.aliyun.com/document_detail/478166.html">IndexFileMeta</a> or <a href="https://help.aliyun.com/document_detail/478167.html">BatchIndexFileMeta</a>.</description></item>
-        /// <item><description>Each call to this operation processes the files in the specified <c>Dataset</c> <b>incrementally</b>. You can call this operation periodically to process new files.</description></item>
-        /// <item><description>After clustering is complete, you can call the <a href="https://help.aliyun.com/document_detail/478189.html">QueryLocationDateClusters</a> operation to retrieve the clustering results.</description></item>
-        /// <item><description>Deleting a file from a dataset does not change the spatio-temporal clusters. To delete existing spatio-temporal clusters, you can call the <a href="https://help.aliyun.com/document_detail/478191.html">DeleteLocationDateCluster</a> operation.</description></item>
-        /// <item><description>This is an asynchronous operation. After a task starts, its information is saved for only 7 days. You cannot retrieve task information after 7 days. You can call the <a href="~~GetTask~~">GetTask</a> or <a href="~~ListTasks~~">ListTasks</a> operation to view task information using the returned <c>TaskId</c>. You can also configure the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to receive task information through message notifications.</description></item>
+        /// <list type="bullet">
+        /// <item><description>Before you call this operation, make sure that you have indexed files into a dataset by using the binding method (<a href="https://help.aliyun.com/document_detail/478202.html">CreateBinding</a>) or the active indexing method (<a href="https://help.aliyun.com/document_detail/478166.html">IndexFileMeta</a> or <a href="https://help.aliyun.com/document_detail/478167.html">BatchIndexFileMeta</a>).</description></item>
+        /// <item><description>Each time you call this operation, the files in the dataset are processed <b>incrementally</b>. You can call this operation on a regular basis to process new files based on the newly added files.</description></item>
+        /// <item><description>After the clustering is complete, you can call the <a href="https://help.aliyun.com/document_detail/478189.html">QueryLocationDateClusters</a> operation to obtain the clustering results.</description></item>
+        /// <item><description>Deleting files from a dataset does not change the spatiotemporal clusters. To delete existing spatiotemporal clusters, call the <a href="https://help.aliyun.com/document_detail/478191.html">DeleteLocationDateCluster</a> operation. </description></item>
+        /// <item><description>This operation is asynchronous. After the task starts, the task information is retained for only 7 days. You cannot obtain the task information after 7 days. Call the <a href="~~GetTask~~">GetTask</a> or <a href="~~ListTasks~~">ListTasks</a> operation to obtain the returned TaskId and view the task information. You can also set the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to obtain the task information through message notifications.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -6627,26 +6570,20 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Create an asynchronous media transcoding task. This task processes audio and video files for media transcoding, media concatenation, video frame capture, and animated GIF generation.</para>
+        /// <para>Creates an asynchronous media transcoding task. Provides audio and video media file processing capabilities such as media transcoding, media concatenation, video frame extraction, and video-to-animated-image conversion.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description><para><b>Before you call this operation, ensure you understand the billing methods and <a href="https://help.aliyun.com/document_detail/88317.html">pricing</a> for Intelligent Media Management.</b></para>
-        /// </description></item>
-        /// <item><description><para>Before calling this operation, ensure a project is available in the current region. For more information, see <a href="https://help.aliyun.com/document_detail/478152.html">Project Management</a>.</para>
-        /// <remarks>
-        /// <para>Notice: 
-        /// The completion time of an asynchronous task is not guaranteed.</para>
+        /// <item><description><b>Before using this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/88317.html">pricing</a> of Intelligent Media Management.</b></description></item>
+        /// <item><description>Before calling this operation, make sure that an available project exists in the current region. For more information, see <a href="https://help.aliyun.com/document_detail/478152.html">Project management</a>.<remarks>
+        /// <para>Notice: Asynchronous tasks do not guarantee immediate execution.</para>
         /// </remarks>
         /// </description></item>
-        /// <item><description><para>When you use this operation for media transcoding, it processes only one video, audio, or subtitle stream by default. You can also configure the number of streams to process.</para>
-        /// </description></item>
-        /// <item><description><para>When you use this operation for media concatenation, you can specify a maximum of 11 media files. Parameters for operations such as media transcoding and frame capture apply to the final concatenated output.</para>
-        /// </description></item>
-        /// <item><description><para>This operation is asynchronous. After a task starts, its information is retained for only 7 days. After this period, you cannot retrieve it. To view task information, call the <a href="https://help.aliyun.com/document_detail/478241.html">GetTask</a> or <a href="https://help.aliyun.com/document_detail/478242.html">ListTasks</a> operation with the returned <c>TaskId</c>. You can also set the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to receive task information via message notifications.</para>
-        /// </description></item>
+        /// <item><description>When you use this operation for media transcoding, only one video, audio, or subtitle stream is processed by default. You can configure the number of video, audio, or subtitle streams to be processed.</description></item>
+        /// <item><description>When you use this operation for media concatenation, a maximum of 11 media files are supported. The configured parameters such as transcoding and frame extraction apply to the concatenated media data.</description></item>
+        /// <item><description>This operation is asynchronous. After a task starts, the task information is retained for only 7 days and cannot be retrieved after 7 days. Call the <a href="https://help.aliyun.com/document_detail/478241.html">GetTask</a> or <a href="https://help.aliyun.com/document_detail/478242.html">ListTasks</a> operation to obtain the returned TaskId and view the task information. You can also configure the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to obtain the task information through message notifications.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -6747,26 +6684,20 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Create an asynchronous media transcoding task. This task processes audio and video files for media transcoding, media concatenation, video frame capture, and animated GIF generation.</para>
+        /// <para>Creates an asynchronous media transcoding task. Provides audio and video media file processing capabilities such as media transcoding, media concatenation, video frame extraction, and video-to-animated-image conversion.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description><para><b>Before you call this operation, ensure you understand the billing methods and <a href="https://help.aliyun.com/document_detail/88317.html">pricing</a> for Intelligent Media Management.</b></para>
-        /// </description></item>
-        /// <item><description><para>Before calling this operation, ensure a project is available in the current region. For more information, see <a href="https://help.aliyun.com/document_detail/478152.html">Project Management</a>.</para>
-        /// <remarks>
-        /// <para>Notice: 
-        /// The completion time of an asynchronous task is not guaranteed.</para>
+        /// <item><description><b>Before using this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/88317.html">pricing</a> of Intelligent Media Management.</b></description></item>
+        /// <item><description>Before calling this operation, make sure that an available project exists in the current region. For more information, see <a href="https://help.aliyun.com/document_detail/478152.html">Project management</a>.<remarks>
+        /// <para>Notice: Asynchronous tasks do not guarantee immediate execution.</para>
         /// </remarks>
         /// </description></item>
-        /// <item><description><para>When you use this operation for media transcoding, it processes only one video, audio, or subtitle stream by default. You can also configure the number of streams to process.</para>
-        /// </description></item>
-        /// <item><description><para>When you use this operation for media concatenation, you can specify a maximum of 11 media files. Parameters for operations such as media transcoding and frame capture apply to the final concatenated output.</para>
-        /// </description></item>
-        /// <item><description><para>This operation is asynchronous. After a task starts, its information is retained for only 7 days. After this period, you cannot retrieve it. To view task information, call the <a href="https://help.aliyun.com/document_detail/478241.html">GetTask</a> or <a href="https://help.aliyun.com/document_detail/478242.html">ListTasks</a> operation with the returned <c>TaskId</c>. You can also set the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to receive task information via message notifications.</para>
-        /// </description></item>
+        /// <item><description>When you use this operation for media transcoding, only one video, audio, or subtitle stream is processed by default. You can configure the number of video, audio, or subtitle streams to be processed.</description></item>
+        /// <item><description>When you use this operation for media concatenation, a maximum of 11 media files are supported. The configured parameters such as transcoding and frame extraction apply to the concatenated media data.</description></item>
+        /// <item><description>This operation is asynchronous. After a task starts, the task information is retained for only 7 days and cannot be retrieved after 7 days. Call the <a href="https://help.aliyun.com/document_detail/478241.html">GetTask</a> or <a href="https://help.aliyun.com/document_detail/478242.html">ListTasks</a> operation to obtain the returned TaskId and view the task information. You can also configure the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to obtain the task information through message notifications.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -6867,26 +6798,20 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Create an asynchronous media transcoding task. This task processes audio and video files for media transcoding, media concatenation, video frame capture, and animated GIF generation.</para>
+        /// <para>Creates an asynchronous media transcoding task. Provides audio and video media file processing capabilities such as media transcoding, media concatenation, video frame extraction, and video-to-animated-image conversion.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description><para><b>Before you call this operation, ensure you understand the billing methods and <a href="https://help.aliyun.com/document_detail/88317.html">pricing</a> for Intelligent Media Management.</b></para>
-        /// </description></item>
-        /// <item><description><para>Before calling this operation, ensure a project is available in the current region. For more information, see <a href="https://help.aliyun.com/document_detail/478152.html">Project Management</a>.</para>
-        /// <remarks>
-        /// <para>Notice: 
-        /// The completion time of an asynchronous task is not guaranteed.</para>
+        /// <item><description><b>Before using this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/88317.html">pricing</a> of Intelligent Media Management.</b></description></item>
+        /// <item><description>Before calling this operation, make sure that an available project exists in the current region. For more information, see <a href="https://help.aliyun.com/document_detail/478152.html">Project management</a>.<remarks>
+        /// <para>Notice: Asynchronous tasks do not guarantee immediate execution.</para>
         /// </remarks>
         /// </description></item>
-        /// <item><description><para>When you use this operation for media transcoding, it processes only one video, audio, or subtitle stream by default. You can also configure the number of streams to process.</para>
-        /// </description></item>
-        /// <item><description><para>When you use this operation for media concatenation, you can specify a maximum of 11 media files. Parameters for operations such as media transcoding and frame capture apply to the final concatenated output.</para>
-        /// </description></item>
-        /// <item><description><para>This operation is asynchronous. After a task starts, its information is retained for only 7 days. After this period, you cannot retrieve it. To view task information, call the <a href="https://help.aliyun.com/document_detail/478241.html">GetTask</a> or <a href="https://help.aliyun.com/document_detail/478242.html">ListTasks</a> operation with the returned <c>TaskId</c>. You can also set the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to receive task information via message notifications.</para>
-        /// </description></item>
+        /// <item><description>When you use this operation for media transcoding, only one video, audio, or subtitle stream is processed by default. You can configure the number of video, audio, or subtitle streams to be processed.</description></item>
+        /// <item><description>When you use this operation for media concatenation, a maximum of 11 media files are supported. The configured parameters such as transcoding and frame extraction apply to the concatenated media data.</description></item>
+        /// <item><description>This operation is asynchronous. After a task starts, the task information is retained for only 7 days and cannot be retrieved after 7 days. Call the <a href="https://help.aliyun.com/document_detail/478241.html">GetTask</a> or <a href="https://help.aliyun.com/document_detail/478242.html">ListTasks</a> operation to obtain the returned TaskId and view the task information. You can also configure the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to obtain the task information through message notifications.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -6905,26 +6830,20 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Create an asynchronous media transcoding task. This task processes audio and video files for media transcoding, media concatenation, video frame capture, and animated GIF generation.</para>
+        /// <para>Creates an asynchronous media transcoding task. Provides audio and video media file processing capabilities such as media transcoding, media concatenation, video frame extraction, and video-to-animated-image conversion.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description><para><b>Before you call this operation, ensure you understand the billing methods and <a href="https://help.aliyun.com/document_detail/88317.html">pricing</a> for Intelligent Media Management.</b></para>
-        /// </description></item>
-        /// <item><description><para>Before calling this operation, ensure a project is available in the current region. For more information, see <a href="https://help.aliyun.com/document_detail/478152.html">Project Management</a>.</para>
-        /// <remarks>
-        /// <para>Notice: 
-        /// The completion time of an asynchronous task is not guaranteed.</para>
+        /// <item><description><b>Before using this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/88317.html">pricing</a> of Intelligent Media Management.</b></description></item>
+        /// <item><description>Before calling this operation, make sure that an available project exists in the current region. For more information, see <a href="https://help.aliyun.com/document_detail/478152.html">Project management</a>.<remarks>
+        /// <para>Notice: Asynchronous tasks do not guarantee immediate execution.</para>
         /// </remarks>
         /// </description></item>
-        /// <item><description><para>When you use this operation for media transcoding, it processes only one video, audio, or subtitle stream by default. You can also configure the number of streams to process.</para>
-        /// </description></item>
-        /// <item><description><para>When you use this operation for media concatenation, you can specify a maximum of 11 media files. Parameters for operations such as media transcoding and frame capture apply to the final concatenated output.</para>
-        /// </description></item>
-        /// <item><description><para>This operation is asynchronous. After a task starts, its information is retained for only 7 days. After this period, you cannot retrieve it. To view task information, call the <a href="https://help.aliyun.com/document_detail/478241.html">GetTask</a> or <a href="https://help.aliyun.com/document_detail/478242.html">ListTasks</a> operation with the returned <c>TaskId</c>. You can also set the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to receive task information via message notifications.</para>
-        /// </description></item>
+        /// <item><description>When you use this operation for media transcoding, only one video, audio, or subtitle stream is processed by default. You can configure the number of video, audio, or subtitle streams to be processed.</description></item>
+        /// <item><description>When you use this operation for media concatenation, a maximum of 11 media files are supported. The configured parameters such as transcoding and frame extraction apply to the concatenated media data.</description></item>
+        /// <item><description>This operation is asynchronous. After a task starts, the task information is retained for only 7 days and cannot be retrieved after 7 days. Call the <a href="https://help.aliyun.com/document_detail/478241.html">GetTask</a> or <a href="https://help.aliyun.com/document_detail/478242.html">ListTasks</a> operation to obtain the returned TaskId and view the task information. You can also configure the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to obtain the task information through message notifications.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -7763,21 +7682,21 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>The similar image clustering feature groups images that you have indexed in a dataset into clusters based on visual similarity. This feature is useful for scenarios such as deduplicating images or selecting the best shots. For example, you can use it to filter burst photos in an album.</para>
+        /// <para>Creates a similar image clustering task that groups images indexed in a dataset by similarity for scenarios such as image deduplication and selection. For example, you can use this feature to filter burst photos in an album.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <list type="bullet">
-        /// <item><description><b>Before calling this operation, review the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management (IMM).</b><remarks>
-        /// <para>Notice: The execution time of asynchronous tasks is not guaranteed.</para>
+        /// <para><b>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</b></para>
+        /// <remarks>
+        /// <para>Notice: Asynchronous tasks do not guarantee timeliness.</para>
         /// </remarks>
-        /// </description></item>
-        /// <item><description>Before calling this operation, index files to a dataset. You can index files by attaching a data source using <a href="https://help.aliyun.com/document_detail/478202.html">CreateBinding</a>, or by actively indexing files using <a href="https://help.aliyun.com/document_detail/478166.html">IndexFileMeta</a> or <a href="https://help.aliyun.com/document_detail/478167.html">BatchIndexFileMeta</a>.</description></item>
-        /// <item><description>Each call to this operation <b>incrementally</b> processes the files in the specified <c>Dataset</c>. You can call this operation periodically to process new files.</description></item>
-        /// <item><description>After clustering completes, call the <a href="https://help.aliyun.com/document_detail/611304.html">QuerySimilarImageClusters</a> operation to retrieve the clustering results.</description></item>
-        /// <item><description>Each similar image cluster must contain at least two images. Deleting a file from a dataset changes the similar image clusters. If deleting an image reduces a cluster to fewer than two images, the cluster is automatically deleted.</description></item>
-        /// <item><description>This operation is asynchronous. After a task starts, its information is retained for only seven days. You cannot query the information after this period. Call the <a href="https://help.aliyun.com/document_detail/478241.html">GetTask</a> or <a href="https://help.aliyun.com/document_detail/478242.html">ListTasks</a> operation and use the returned <c>TaskId</c> to view task information. You can also set the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to receive asynchronous notification messages about the task.</description></item>
+        /// <list type="bullet">
+        /// <item><description>Before you call this operation, make sure that you have indexed files into a dataset by using bindings (<a href="https://help.aliyun.com/document_detail/478202.html">CreateBinding</a>) or active indexing (<a href="https://help.aliyun.com/document_detail/478166.html">IndexFileMeta</a> or <a href="https://help.aliyun.com/document_detail/478167.html">BatchIndexFileMeta</a>).</description></item>
+        /// <item><description>Each time you call this operation, the files in the <c>Dataset</c> are processed <b>incrementally</b>. You can call this operation on a regular basis to process new files as they are added.</description></item>
+        /// <item><description>After the clustering is complete, you can call the <a href="https://help.aliyun.com/document_detail/611304.html">QuerySimilarImageClusters</a> operation to obtain the clustering results.</description></item>
+        /// <item><description>Each similar image cluster must contain at least two images. Deleting files from the dataset causes changes to the similar image clusters. If the number of images in a cluster drops below two after you delete images from the dataset, the cluster is automatically deleted.</description></item>
+        /// <item><description>This operation is asynchronous. After the task starts, the task information is retained for only 7 days and cannot be retrieved after 7 days. Call the <a href="https://help.aliyun.com/document_detail/478241.html">GetTask</a> or <a href="https://help.aliyun.com/document_detail/478242.html">ListTasks</a> operation to obtain the returned <c>TaskId</c> and view the task information. You can also configure the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to obtain the task information through message notifications.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -7846,21 +7765,21 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>The similar image clustering feature groups images that you have indexed in a dataset into clusters based on visual similarity. This feature is useful for scenarios such as deduplicating images or selecting the best shots. For example, you can use it to filter burst photos in an album.</para>
+        /// <para>Creates a similar image clustering task that groups images indexed in a dataset by similarity for scenarios such as image deduplication and selection. For example, you can use this feature to filter burst photos in an album.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <list type="bullet">
-        /// <item><description><b>Before calling this operation, review the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management (IMM).</b><remarks>
-        /// <para>Notice: The execution time of asynchronous tasks is not guaranteed.</para>
+        /// <para><b>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</b></para>
+        /// <remarks>
+        /// <para>Notice: Asynchronous tasks do not guarantee timeliness.</para>
         /// </remarks>
-        /// </description></item>
-        /// <item><description>Before calling this operation, index files to a dataset. You can index files by attaching a data source using <a href="https://help.aliyun.com/document_detail/478202.html">CreateBinding</a>, or by actively indexing files using <a href="https://help.aliyun.com/document_detail/478166.html">IndexFileMeta</a> or <a href="https://help.aliyun.com/document_detail/478167.html">BatchIndexFileMeta</a>.</description></item>
-        /// <item><description>Each call to this operation <b>incrementally</b> processes the files in the specified <c>Dataset</c>. You can call this operation periodically to process new files.</description></item>
-        /// <item><description>After clustering completes, call the <a href="https://help.aliyun.com/document_detail/611304.html">QuerySimilarImageClusters</a> operation to retrieve the clustering results.</description></item>
-        /// <item><description>Each similar image cluster must contain at least two images. Deleting a file from a dataset changes the similar image clusters. If deleting an image reduces a cluster to fewer than two images, the cluster is automatically deleted.</description></item>
-        /// <item><description>This operation is asynchronous. After a task starts, its information is retained for only seven days. You cannot query the information after this period. Call the <a href="https://help.aliyun.com/document_detail/478241.html">GetTask</a> or <a href="https://help.aliyun.com/document_detail/478242.html">ListTasks</a> operation and use the returned <c>TaskId</c> to view task information. You can also set the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to receive asynchronous notification messages about the task.</description></item>
+        /// <list type="bullet">
+        /// <item><description>Before you call this operation, make sure that you have indexed files into a dataset by using bindings (<a href="https://help.aliyun.com/document_detail/478202.html">CreateBinding</a>) or active indexing (<a href="https://help.aliyun.com/document_detail/478166.html">IndexFileMeta</a> or <a href="https://help.aliyun.com/document_detail/478167.html">BatchIndexFileMeta</a>).</description></item>
+        /// <item><description>Each time you call this operation, the files in the <c>Dataset</c> are processed <b>incrementally</b>. You can call this operation on a regular basis to process new files as they are added.</description></item>
+        /// <item><description>After the clustering is complete, you can call the <a href="https://help.aliyun.com/document_detail/611304.html">QuerySimilarImageClusters</a> operation to obtain the clustering results.</description></item>
+        /// <item><description>Each similar image cluster must contain at least two images. Deleting files from the dataset causes changes to the similar image clusters. If the number of images in a cluster drops below two after you delete images from the dataset, the cluster is automatically deleted.</description></item>
+        /// <item><description>This operation is asynchronous. After the task starts, the task information is retained for only 7 days and cannot be retrieved after 7 days. Call the <a href="https://help.aliyun.com/document_detail/478241.html">GetTask</a> or <a href="https://help.aliyun.com/document_detail/478242.html">ListTasks</a> operation to obtain the returned <c>TaskId</c> and view the task information. You can also configure the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to obtain the task information through message notifications.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -7929,21 +7848,21 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>The similar image clustering feature groups images that you have indexed in a dataset into clusters based on visual similarity. This feature is useful for scenarios such as deduplicating images or selecting the best shots. For example, you can use it to filter burst photos in an album.</para>
+        /// <para>Creates a similar image clustering task that groups images indexed in a dataset by similarity for scenarios such as image deduplication and selection. For example, you can use this feature to filter burst photos in an album.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <list type="bullet">
-        /// <item><description><b>Before calling this operation, review the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management (IMM).</b><remarks>
-        /// <para>Notice: The execution time of asynchronous tasks is not guaranteed.</para>
+        /// <para><b>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</b></para>
+        /// <remarks>
+        /// <para>Notice: Asynchronous tasks do not guarantee timeliness.</para>
         /// </remarks>
-        /// </description></item>
-        /// <item><description>Before calling this operation, index files to a dataset. You can index files by attaching a data source using <a href="https://help.aliyun.com/document_detail/478202.html">CreateBinding</a>, or by actively indexing files using <a href="https://help.aliyun.com/document_detail/478166.html">IndexFileMeta</a> or <a href="https://help.aliyun.com/document_detail/478167.html">BatchIndexFileMeta</a>.</description></item>
-        /// <item><description>Each call to this operation <b>incrementally</b> processes the files in the specified <c>Dataset</c>. You can call this operation periodically to process new files.</description></item>
-        /// <item><description>After clustering completes, call the <a href="https://help.aliyun.com/document_detail/611304.html">QuerySimilarImageClusters</a> operation to retrieve the clustering results.</description></item>
-        /// <item><description>Each similar image cluster must contain at least two images. Deleting a file from a dataset changes the similar image clusters. If deleting an image reduces a cluster to fewer than two images, the cluster is automatically deleted.</description></item>
-        /// <item><description>This operation is asynchronous. After a task starts, its information is retained for only seven days. You cannot query the information after this period. Call the <a href="https://help.aliyun.com/document_detail/478241.html">GetTask</a> or <a href="https://help.aliyun.com/document_detail/478242.html">ListTasks</a> operation and use the returned <c>TaskId</c> to view task information. You can also set the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to receive asynchronous notification messages about the task.</description></item>
+        /// <list type="bullet">
+        /// <item><description>Before you call this operation, make sure that you have indexed files into a dataset by using bindings (<a href="https://help.aliyun.com/document_detail/478202.html">CreateBinding</a>) or active indexing (<a href="https://help.aliyun.com/document_detail/478166.html">IndexFileMeta</a> or <a href="https://help.aliyun.com/document_detail/478167.html">BatchIndexFileMeta</a>).</description></item>
+        /// <item><description>Each time you call this operation, the files in the <c>Dataset</c> are processed <b>incrementally</b>. You can call this operation on a regular basis to process new files as they are added.</description></item>
+        /// <item><description>After the clustering is complete, you can call the <a href="https://help.aliyun.com/document_detail/611304.html">QuerySimilarImageClusters</a> operation to obtain the clustering results.</description></item>
+        /// <item><description>Each similar image cluster must contain at least two images. Deleting files from the dataset causes changes to the similar image clusters. If the number of images in a cluster drops below two after you delete images from the dataset, the cluster is automatically deleted.</description></item>
+        /// <item><description>This operation is asynchronous. After the task starts, the task information is retained for only 7 days and cannot be retrieved after 7 days. Call the <a href="https://help.aliyun.com/document_detail/478241.html">GetTask</a> or <a href="https://help.aliyun.com/document_detail/478242.html">ListTasks</a> operation to obtain the returned <c>TaskId</c> and view the task information. You can also configure the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to obtain the task information through message notifications.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -7962,21 +7881,21 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>The similar image clustering feature groups images that you have indexed in a dataset into clusters based on visual similarity. This feature is useful for scenarios such as deduplicating images or selecting the best shots. For example, you can use it to filter burst photos in an album.</para>
+        /// <para>Creates a similar image clustering task that groups images indexed in a dataset by similarity for scenarios such as image deduplication and selection. For example, you can use this feature to filter burst photos in an album.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <list type="bullet">
-        /// <item><description><b>Before calling this operation, review the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management (IMM).</b><remarks>
-        /// <para>Notice: The execution time of asynchronous tasks is not guaranteed.</para>
+        /// <para><b>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</b></para>
+        /// <remarks>
+        /// <para>Notice: Asynchronous tasks do not guarantee timeliness.</para>
         /// </remarks>
-        /// </description></item>
-        /// <item><description>Before calling this operation, index files to a dataset. You can index files by attaching a data source using <a href="https://help.aliyun.com/document_detail/478202.html">CreateBinding</a>, or by actively indexing files using <a href="https://help.aliyun.com/document_detail/478166.html">IndexFileMeta</a> or <a href="https://help.aliyun.com/document_detail/478167.html">BatchIndexFileMeta</a>.</description></item>
-        /// <item><description>Each call to this operation <b>incrementally</b> processes the files in the specified <c>Dataset</c>. You can call this operation periodically to process new files.</description></item>
-        /// <item><description>After clustering completes, call the <a href="https://help.aliyun.com/document_detail/611304.html">QuerySimilarImageClusters</a> operation to retrieve the clustering results.</description></item>
-        /// <item><description>Each similar image cluster must contain at least two images. Deleting a file from a dataset changes the similar image clusters. If deleting an image reduces a cluster to fewer than two images, the cluster is automatically deleted.</description></item>
-        /// <item><description>This operation is asynchronous. After a task starts, its information is retained for only seven days. You cannot query the information after this period. Call the <a href="https://help.aliyun.com/document_detail/478241.html">GetTask</a> or <a href="https://help.aliyun.com/document_detail/478242.html">ListTasks</a> operation and use the returned <c>TaskId</c> to view task information. You can also set the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to receive asynchronous notification messages about the task.</description></item>
+        /// <list type="bullet">
+        /// <item><description>Before you call this operation, make sure that you have indexed files into a dataset by using bindings (<a href="https://help.aliyun.com/document_detail/478202.html">CreateBinding</a>) or active indexing (<a href="https://help.aliyun.com/document_detail/478166.html">IndexFileMeta</a> or <a href="https://help.aliyun.com/document_detail/478167.html">BatchIndexFileMeta</a>).</description></item>
+        /// <item><description>Each time you call this operation, the files in the <c>Dataset</c> are processed <b>incrementally</b>. You can call this operation on a regular basis to process new files as they are added.</description></item>
+        /// <item><description>After the clustering is complete, you can call the <a href="https://help.aliyun.com/document_detail/611304.html">QuerySimilarImageClusters</a> operation to obtain the clustering results.</description></item>
+        /// <item><description>Each similar image cluster must contain at least two images. Deleting files from the dataset causes changes to the similar image clusters. If the number of images in a cluster drops below two after you delete images from the dataset, the cluster is automatically deleted.</description></item>
+        /// <item><description>This operation is asynchronous. After the task starts, the task information is retained for only 7 days and cannot be retrieved after 7 days. Call the <a href="https://help.aliyun.com/document_detail/478241.html">GetTask</a> or <a href="https://help.aliyun.com/document_detail/478242.html">ListTasks</a> operation to obtain the returned <c>TaskId</c> and view the task information. You can also configure the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to obtain the task information through message notifications.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -8319,12 +8238,12 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a trigger to start data processing in Intelligent Media Management (IMM). The trigger is activated by event sources, such as Object Storage Service (OSS), and uses data processing templates to process media files, such as images, videos, and documents.</para>
+        /// <para>Creates a trigger task that uses event sources such as OSS to trigger Intelligent Media Management (IMM) data processing, and supports multiple data processing templates to process media files such as images, videos, and documents.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>To process data from <a href="https://help.aliyun.com/document_detail/99372.html">Object Storage Service</a>, ensure that you have <a href="https://help.aliyun.com/document_detail/478206.html">attached an OSS bucket</a>.</para>
+        /// <para>Creates a trigger task. If you need to process data by using the <a href="https://help.aliyun.com/document_detail/99372.html">OSS data processing method</a>, make sure that you have <a href="https://help.aliyun.com/document_detail/478206.html">bound an OSS bucket</a>.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -8404,12 +8323,12 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a trigger to start data processing in Intelligent Media Management (IMM). The trigger is activated by event sources, such as Object Storage Service (OSS), and uses data processing templates to process media files, such as images, videos, and documents.</para>
+        /// <para>Creates a trigger task that uses event sources such as OSS to trigger Intelligent Media Management (IMM) data processing, and supports multiple data processing templates to process media files such as images, videos, and documents.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>To process data from <a href="https://help.aliyun.com/document_detail/99372.html">Object Storage Service</a>, ensure that you have <a href="https://help.aliyun.com/document_detail/478206.html">attached an OSS bucket</a>.</para>
+        /// <para>Creates a trigger task. If you need to process data by using the <a href="https://help.aliyun.com/document_detail/99372.html">OSS data processing method</a>, make sure that you have <a href="https://help.aliyun.com/document_detail/478206.html">bound an OSS bucket</a>.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -8489,12 +8408,12 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a trigger to start data processing in Intelligent Media Management (IMM). The trigger is activated by event sources, such as Object Storage Service (OSS), and uses data processing templates to process media files, such as images, videos, and documents.</para>
+        /// <para>Creates a trigger task that uses event sources such as OSS to trigger Intelligent Media Management (IMM) data processing, and supports multiple data processing templates to process media files such as images, videos, and documents.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>To process data from <a href="https://help.aliyun.com/document_detail/99372.html">Object Storage Service</a>, ensure that you have <a href="https://help.aliyun.com/document_detail/478206.html">attached an OSS bucket</a>.</para>
+        /// <para>Creates a trigger task. If you need to process data by using the <a href="https://help.aliyun.com/document_detail/99372.html">OSS data processing method</a>, make sure that you have <a href="https://help.aliyun.com/document_detail/478206.html">bound an OSS bucket</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8512,12 +8431,12 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a trigger to start data processing in Intelligent Media Management (IMM). The trigger is activated by event sources, such as Object Storage Service (OSS), and uses data processing templates to process media files, such as images, videos, and documents.</para>
+        /// <para>Creates a trigger task that uses event sources such as OSS to trigger Intelligent Media Management (IMM) data processing, and supports multiple data processing templates to process media files such as images, videos, and documents.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>To process data from <a href="https://help.aliyun.com/document_detail/99372.html">Object Storage Service</a>, ensure that you have <a href="https://help.aliyun.com/document_detail/478206.html">attached an OSS bucket</a>.</para>
+        /// <para>Creates a trigger task. If you need to process data by using the <a href="https://help.aliyun.com/document_detail/99372.html">OSS data processing method</a>, make sure that you have <a href="https://help.aliyun.com/document_detail/478206.html">bound an OSS bucket</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8535,26 +8454,20 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Detects labels for scenarios, objects, and events in video content. This feature supports more than 30 categories and thousands of labels. Scenario labels include natural landscapes, life scenes, and disaster scenes. Event labels include talent shows, office work, performances, and production. Object labels include tableware, electronic products, furniture, and vehicles.</para>
+        /// <para>Detects scene, object, and event label information in video content. Scene information includes major categories such as natural landscapes, daily life scenes, and disaster scenes. Event information includes major categories such as talent shows, office work, performances, and production. Object information includes major categories such as tableware, electronic products, furniture, and vehicles. Video label detection currently supports more than 30 categories and thousands of labels.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description><para><b>Before you call this operation, make sure that you understand the billing methods and <a href="https://help.aliyun.com/document_detail/2747104.html">pricing</a> of Intelligent Media Management.</b></para>
-        /// </description></item>
-        /// <item><description><para>Before you call this operation, make sure that you have created a project in Intelligent Media Management. For more information, see <a href="https://help.aliyun.com/document_detail/478153.html">Create a project</a>.</para>
-        /// <remarks>
-        /// <para>Notice: 
-        /// The completion time of asynchronous tasks is not guaranteed.</para>
+        /// <item><description><b>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/2747104.html">pricing</a> of Intelligent Media Management.</b></description></item>
+        /// <item><description>Before you call this operation, make sure that you have created a project in Intelligent Media Management. For more information, see <a href="https://help.aliyun.com/document_detail/478153.html">Create a project</a>.<remarks>
+        /// <para>Notice: Asynchronous tasks do not guarantee real-time processing.</para>
         /// </remarks>
         /// </description></item>
-        /// <item><description><para>For more information about the features of this operation, see <a href="https://help.aliyun.com/document_detail/477189.html">Video label detection</a>.</para>
-        /// </description></item>
-        /// <item><description><para>This operation supports multiple video formats, such as MP4, MPEG-TS, MKV, MOV, AVI, FLV, and M3U8.</para>
-        /// </description></item>
-        /// <item><description><para>This is an asynchronous operation. After a task starts, its information is stored for seven days. You cannot retrieve the information after this period. Call the <a href="https://help.aliyun.com/document_detail/478241.html">GetTask</a> or <a href="https://help.aliyun.com/document_detail/478242.html">ListTasks</a> operation with the returned <c>TaskId</c> to view task information. You can also set the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to receive task information through message notifications.</para>
-        /// </description></item>
+        /// <item><description>For more information about the features of this operation, see <a href="https://help.aliyun.com/document_detail/477189.html">Video label detection</a>.</description></item>
+        /// <item><description>This operation supports multiple video formats, such as MP4, MPEG-TS, MKV, MOV, AVI, FLV, and M3U8.</description></item>
+        /// <item><description>This operation is asynchronous. After a task starts, the task information is retained for only 7 days. You cannot obtain the task information after 7 days. Call the <a href="https://help.aliyun.com/document_detail/478241.html">GetTask</a> or <a href="https://help.aliyun.com/document_detail/478242.html">ListTasks</a> operation to obtain the returned <c>TaskId</c> and view the task information. You can also configure the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to obtain the task information through message notifications.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -8631,26 +8544,20 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Detects labels for scenarios, objects, and events in video content. This feature supports more than 30 categories and thousands of labels. Scenario labels include natural landscapes, life scenes, and disaster scenes. Event labels include talent shows, office work, performances, and production. Object labels include tableware, electronic products, furniture, and vehicles.</para>
+        /// <para>Detects scene, object, and event label information in video content. Scene information includes major categories such as natural landscapes, daily life scenes, and disaster scenes. Event information includes major categories such as talent shows, office work, performances, and production. Object information includes major categories such as tableware, electronic products, furniture, and vehicles. Video label detection currently supports more than 30 categories and thousands of labels.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description><para><b>Before you call this operation, make sure that you understand the billing methods and <a href="https://help.aliyun.com/document_detail/2747104.html">pricing</a> of Intelligent Media Management.</b></para>
-        /// </description></item>
-        /// <item><description><para>Before you call this operation, make sure that you have created a project in Intelligent Media Management. For more information, see <a href="https://help.aliyun.com/document_detail/478153.html">Create a project</a>.</para>
-        /// <remarks>
-        /// <para>Notice: 
-        /// The completion time of asynchronous tasks is not guaranteed.</para>
+        /// <item><description><b>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/2747104.html">pricing</a> of Intelligent Media Management.</b></description></item>
+        /// <item><description>Before you call this operation, make sure that you have created a project in Intelligent Media Management. For more information, see <a href="https://help.aliyun.com/document_detail/478153.html">Create a project</a>.<remarks>
+        /// <para>Notice: Asynchronous tasks do not guarantee real-time processing.</para>
         /// </remarks>
         /// </description></item>
-        /// <item><description><para>For more information about the features of this operation, see <a href="https://help.aliyun.com/document_detail/477189.html">Video label detection</a>.</para>
-        /// </description></item>
-        /// <item><description><para>This operation supports multiple video formats, such as MP4, MPEG-TS, MKV, MOV, AVI, FLV, and M3U8.</para>
-        /// </description></item>
-        /// <item><description><para>This is an asynchronous operation. After a task starts, its information is stored for seven days. You cannot retrieve the information after this period. Call the <a href="https://help.aliyun.com/document_detail/478241.html">GetTask</a> or <a href="https://help.aliyun.com/document_detail/478242.html">ListTasks</a> operation with the returned <c>TaskId</c> to view task information. You can also set the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to receive task information through message notifications.</para>
-        /// </description></item>
+        /// <item><description>For more information about the features of this operation, see <a href="https://help.aliyun.com/document_detail/477189.html">Video label detection</a>.</description></item>
+        /// <item><description>This operation supports multiple video formats, such as MP4, MPEG-TS, MKV, MOV, AVI, FLV, and M3U8.</description></item>
+        /// <item><description>This operation is asynchronous. After a task starts, the task information is retained for only 7 days. You cannot obtain the task information after 7 days. Call the <a href="https://help.aliyun.com/document_detail/478241.html">GetTask</a> or <a href="https://help.aliyun.com/document_detail/478242.html">ListTasks</a> operation to obtain the returned <c>TaskId</c> and view the task information. You can also configure the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to obtain the task information through message notifications.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -8727,26 +8634,20 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Detects labels for scenarios, objects, and events in video content. This feature supports more than 30 categories and thousands of labels. Scenario labels include natural landscapes, life scenes, and disaster scenes. Event labels include talent shows, office work, performances, and production. Object labels include tableware, electronic products, furniture, and vehicles.</para>
+        /// <para>Detects scene, object, and event label information in video content. Scene information includes major categories such as natural landscapes, daily life scenes, and disaster scenes. Event information includes major categories such as talent shows, office work, performances, and production. Object information includes major categories such as tableware, electronic products, furniture, and vehicles. Video label detection currently supports more than 30 categories and thousands of labels.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description><para><b>Before you call this operation, make sure that you understand the billing methods and <a href="https://help.aliyun.com/document_detail/2747104.html">pricing</a> of Intelligent Media Management.</b></para>
-        /// </description></item>
-        /// <item><description><para>Before you call this operation, make sure that you have created a project in Intelligent Media Management. For more information, see <a href="https://help.aliyun.com/document_detail/478153.html">Create a project</a>.</para>
-        /// <remarks>
-        /// <para>Notice: 
-        /// The completion time of asynchronous tasks is not guaranteed.</para>
+        /// <item><description><b>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/2747104.html">pricing</a> of Intelligent Media Management.</b></description></item>
+        /// <item><description>Before you call this operation, make sure that you have created a project in Intelligent Media Management. For more information, see <a href="https://help.aliyun.com/document_detail/478153.html">Create a project</a>.<remarks>
+        /// <para>Notice: Asynchronous tasks do not guarantee real-time processing.</para>
         /// </remarks>
         /// </description></item>
-        /// <item><description><para>For more information about the features of this operation, see <a href="https://help.aliyun.com/document_detail/477189.html">Video label detection</a>.</para>
-        /// </description></item>
-        /// <item><description><para>This operation supports multiple video formats, such as MP4, MPEG-TS, MKV, MOV, AVI, FLV, and M3U8.</para>
-        /// </description></item>
-        /// <item><description><para>This is an asynchronous operation. After a task starts, its information is stored for seven days. You cannot retrieve the information after this period. Call the <a href="https://help.aliyun.com/document_detail/478241.html">GetTask</a> or <a href="https://help.aliyun.com/document_detail/478242.html">ListTasks</a> operation with the returned <c>TaskId</c> to view task information. You can also set the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to receive task information through message notifications.</para>
-        /// </description></item>
+        /// <item><description>For more information about the features of this operation, see <a href="https://help.aliyun.com/document_detail/477189.html">Video label detection</a>.</description></item>
+        /// <item><description>This operation supports multiple video formats, such as MP4, MPEG-TS, MKV, MOV, AVI, FLV, and M3U8.</description></item>
+        /// <item><description>This operation is asynchronous. After a task starts, the task information is retained for only 7 days. You cannot obtain the task information after 7 days. Call the <a href="https://help.aliyun.com/document_detail/478241.html">GetTask</a> or <a href="https://help.aliyun.com/document_detail/478242.html">ListTasks</a> operation to obtain the returned <c>TaskId</c> and view the task information. You can also configure the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to obtain the task information through message notifications.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -8765,26 +8666,20 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Detects labels for scenarios, objects, and events in video content. This feature supports more than 30 categories and thousands of labels. Scenario labels include natural landscapes, life scenes, and disaster scenes. Event labels include talent shows, office work, performances, and production. Object labels include tableware, electronic products, furniture, and vehicles.</para>
+        /// <para>Detects scene, object, and event label information in video content. Scene information includes major categories such as natural landscapes, daily life scenes, and disaster scenes. Event information includes major categories such as talent shows, office work, performances, and production. Object information includes major categories such as tableware, electronic products, furniture, and vehicles. Video label detection currently supports more than 30 categories and thousands of labels.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description><para><b>Before you call this operation, make sure that you understand the billing methods and <a href="https://help.aliyun.com/document_detail/2747104.html">pricing</a> of Intelligent Media Management.</b></para>
-        /// </description></item>
-        /// <item><description><para>Before you call this operation, make sure that you have created a project in Intelligent Media Management. For more information, see <a href="https://help.aliyun.com/document_detail/478153.html">Create a project</a>.</para>
-        /// <remarks>
-        /// <para>Notice: 
-        /// The completion time of asynchronous tasks is not guaranteed.</para>
+        /// <item><description><b>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/2747104.html">pricing</a> of Intelligent Media Management.</b></description></item>
+        /// <item><description>Before you call this operation, make sure that you have created a project in Intelligent Media Management. For more information, see <a href="https://help.aliyun.com/document_detail/478153.html">Create a project</a>.<remarks>
+        /// <para>Notice: Asynchronous tasks do not guarantee real-time processing.</para>
         /// </remarks>
         /// </description></item>
-        /// <item><description><para>For more information about the features of this operation, see <a href="https://help.aliyun.com/document_detail/477189.html">Video label detection</a>.</para>
-        /// </description></item>
-        /// <item><description><para>This operation supports multiple video formats, such as MP4, MPEG-TS, MKV, MOV, AVI, FLV, and M3U8.</para>
-        /// </description></item>
-        /// <item><description><para>This is an asynchronous operation. After a task starts, its information is stored for seven days. You cannot retrieve the information after this period. Call the <a href="https://help.aliyun.com/document_detail/478241.html">GetTask</a> or <a href="https://help.aliyun.com/document_detail/478242.html">ListTasks</a> operation with the returned <c>TaskId</c> to view task information. You can also set the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to receive task information through message notifications.</para>
-        /// </description></item>
+        /// <item><description>For more information about the features of this operation, see <a href="https://help.aliyun.com/document_detail/477189.html">Video label detection</a>.</description></item>
+        /// <item><description>This operation supports multiple video formats, such as MP4, MPEG-TS, MKV, MOV, AVI, FLV, and M3U8.</description></item>
+        /// <item><description>This operation is asynchronous. After a task starts, the task information is retained for only 7 days. You cannot obtain the task information after 7 days. Call the <a href="https://help.aliyun.com/document_detail/478241.html">GetTask</a> or <a href="https://help.aliyun.com/document_detail/478242.html">ListTasks</a> operation to obtain the returned <c>TaskId</c> and view the task information. You can also configure the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to obtain the task information through message notifications.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -8803,36 +8698,29 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Detects threats or non-compliant content in videos. This operation can be used in scenarios such as pornography detection, terrorism and politically sensitive content detection, text and image violation detection, undesirable scene detection, and logo detection.</para>
+        /// <para>Detects risky or non-compliant content in videos, including intelligent pornography detection, terrorism and political content detection, text and image violation detection, undesirable scene detection, and logo detection.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description><para><b>Before you use this operation, make sure that you understand the billing methods and <a href="https://help.aliyun.com/document_detail/88317.html">pricing</a> of Intelligent Media Management.</b></para>
-        /// <remarks>
-        /// <para>Notice: 
-        /// The completion time of asynchronous tasks is not guaranteed.</para>
-        /// </remarks>
-        /// </description></item>
-        /// <item><description><para>The detection results are returned in an asynchronous notification message. The Suggestion field in the asynchronous notification message can have the following values:</para>
-        /// <list type="bullet">
-        /// <item><description>pass: The video passed the review. No non-compliant content was detected.</description></item>
-        /// <item><description>block: The video must be blocked. This value is returned when non-compliant content is detected. The Categories field indicates the category of the non-compliant content. For more information about the categories, see <a href="https://help.aliyun.com/document_detail/2743995.html">Content Moderation detection results</a>.</description></item>
-        /// <item><description>review: The video requires manual review. After the manual review is complete, another asynchronous notification message is sent with the result.</description></item>
+        /// <item><description><b>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/88317.html">pricing</a> of Intelligent Media Management.</b>
+        /// <notice>Asynchronous tasks do not guarantee timeliness.</notice></description></item>
+        /// <item><description>Detection results are returned through asynchronous message notifications. Valid values of the Suggestion field in the asynchronous message notification:<list type="bullet">
+        /// <item><description>pass: Approved. No non-compliant content is detected.</description></item>
+        /// <item><description>block: Blocked. Non-compliant content is detected. The Categories field indicates the non-compliant categories. For more information about the categories, see <a href="https://help.aliyun.com/document_detail/2743995.html">Content moderation results</a>.</description></item>
+        /// <item><description>review: Manual review required. After the manual review is completed, another asynchronous message notification is sent to inform you of the manual review result.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><para>Video snapshot requirements:</para>
-        /// <list type="bullet">
-        /// <item><description>Video frame URLs support the HTTP and HTTPS protocols.</description></item>
-        /// <item><description>Supported video frame formats: PNG, JPG, JPEG, BMP, GIF, and WEBP.</description></item>
+        /// <item><description>Requirements for video frame capture:<list type="bullet">
+        /// <item><description>Video frame URLs support the following protocols: HTTP and HTTPS.</description></item>
+        /// <item><description>Video frames support the following formats: PNG, JPG, JPEG, BMP, GIF, and WEBP.</description></item>
         /// <item><description>The size of a video frame cannot exceed 10 MB.</description></item>
-        /// <item><description>The recommended resolution for video frames is at least 256 × 256 pixels. A lower resolution may affect detection accuracy.</description></item>
-        /// <item><description>The response time for the video detection operation depends on the download time of the video frames. Make sure that the storage service for your video frames is stable and reliable. We recommend that you use Alibaba Cloud Object Storage Service (OSS) or cache frames with Alibaba Cloud CDN.</description></item>
+        /// <item><description>The resolution of a video frame should be no less than 256 × 256 pixels. A lower resolution may affect the recognition accuracy.</description></item>
+        /// <item><description>The response time of the video detection API operation depends on the download time of video frames. Make sure that the storage service where the video frames are stored is stable and reliable. We recommend that you use Alibaba Cloud Object Storage Service (OSS) or Content Delivery Network (CDN) caching.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><para>This is an asynchronous operation. After a task is created, the task information is saved for only 7 days. After this period, the information cannot be retrieved. You can call the <a href="https://help.aliyun.com/document_detail/478241.html">GetTask</a> or <a href="https://help.aliyun.com/document_detail/478242.html">ListTasks</a> operation to query the task information using the returned <c>TaskId</c>. You can also set the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to receive task information through asynchronous notification messages.</para>
-        /// </description></item>
+        /// <item><description>This operation is asynchronous. After a task starts, the task information is retained for only 7 days. You cannot obtain the task information after 7 days. Call the <a href="https://help.aliyun.com/document_detail/478241.html">GetTask</a> or <a href="https://help.aliyun.com/document_detail/478242.html">ListTasks</a> operation to obtain the returned TaskId and view the task information. You can also set the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to obtain the task information through message notifications.&gt;</description></item>
         /// </list>
         /// </description>
         /// 
@@ -8925,36 +8813,29 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Detects threats or non-compliant content in videos. This operation can be used in scenarios such as pornography detection, terrorism and politically sensitive content detection, text and image violation detection, undesirable scene detection, and logo detection.</para>
+        /// <para>Detects risky or non-compliant content in videos, including intelligent pornography detection, terrorism and political content detection, text and image violation detection, undesirable scene detection, and logo detection.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description><para><b>Before you use this operation, make sure that you understand the billing methods and <a href="https://help.aliyun.com/document_detail/88317.html">pricing</a> of Intelligent Media Management.</b></para>
-        /// <remarks>
-        /// <para>Notice: 
-        /// The completion time of asynchronous tasks is not guaranteed.</para>
-        /// </remarks>
-        /// </description></item>
-        /// <item><description><para>The detection results are returned in an asynchronous notification message. The Suggestion field in the asynchronous notification message can have the following values:</para>
-        /// <list type="bullet">
-        /// <item><description>pass: The video passed the review. No non-compliant content was detected.</description></item>
-        /// <item><description>block: The video must be blocked. This value is returned when non-compliant content is detected. The Categories field indicates the category of the non-compliant content. For more information about the categories, see <a href="https://help.aliyun.com/document_detail/2743995.html">Content Moderation detection results</a>.</description></item>
-        /// <item><description>review: The video requires manual review. After the manual review is complete, another asynchronous notification message is sent with the result.</description></item>
+        /// <item><description><b>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/88317.html">pricing</a> of Intelligent Media Management.</b>
+        /// <notice>Asynchronous tasks do not guarantee timeliness.</notice></description></item>
+        /// <item><description>Detection results are returned through asynchronous message notifications. Valid values of the Suggestion field in the asynchronous message notification:<list type="bullet">
+        /// <item><description>pass: Approved. No non-compliant content is detected.</description></item>
+        /// <item><description>block: Blocked. Non-compliant content is detected. The Categories field indicates the non-compliant categories. For more information about the categories, see <a href="https://help.aliyun.com/document_detail/2743995.html">Content moderation results</a>.</description></item>
+        /// <item><description>review: Manual review required. After the manual review is completed, another asynchronous message notification is sent to inform you of the manual review result.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><para>Video snapshot requirements:</para>
-        /// <list type="bullet">
-        /// <item><description>Video frame URLs support the HTTP and HTTPS protocols.</description></item>
-        /// <item><description>Supported video frame formats: PNG, JPG, JPEG, BMP, GIF, and WEBP.</description></item>
+        /// <item><description>Requirements for video frame capture:<list type="bullet">
+        /// <item><description>Video frame URLs support the following protocols: HTTP and HTTPS.</description></item>
+        /// <item><description>Video frames support the following formats: PNG, JPG, JPEG, BMP, GIF, and WEBP.</description></item>
         /// <item><description>The size of a video frame cannot exceed 10 MB.</description></item>
-        /// <item><description>The recommended resolution for video frames is at least 256 × 256 pixels. A lower resolution may affect detection accuracy.</description></item>
-        /// <item><description>The response time for the video detection operation depends on the download time of the video frames. Make sure that the storage service for your video frames is stable and reliable. We recommend that you use Alibaba Cloud Object Storage Service (OSS) or cache frames with Alibaba Cloud CDN.</description></item>
+        /// <item><description>The resolution of a video frame should be no less than 256 × 256 pixels. A lower resolution may affect the recognition accuracy.</description></item>
+        /// <item><description>The response time of the video detection API operation depends on the download time of video frames. Make sure that the storage service where the video frames are stored is stable and reliable. We recommend that you use Alibaba Cloud Object Storage Service (OSS) or Content Delivery Network (CDN) caching.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><para>This is an asynchronous operation. After a task is created, the task information is saved for only 7 days. After this period, the information cannot be retrieved. You can call the <a href="https://help.aliyun.com/document_detail/478241.html">GetTask</a> or <a href="https://help.aliyun.com/document_detail/478242.html">ListTasks</a> operation to query the task information using the returned <c>TaskId</c>. You can also set the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to receive task information through asynchronous notification messages.</para>
-        /// </description></item>
+        /// <item><description>This operation is asynchronous. After a task starts, the task information is retained for only 7 days. You cannot obtain the task information after 7 days. Call the <a href="https://help.aliyun.com/document_detail/478241.html">GetTask</a> or <a href="https://help.aliyun.com/document_detail/478242.html">ListTasks</a> operation to obtain the returned TaskId and view the task information. You can also set the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to obtain the task information through message notifications.&gt;</description></item>
         /// </list>
         /// </description>
         /// 
@@ -9047,36 +8928,29 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Detects threats or non-compliant content in videos. This operation can be used in scenarios such as pornography detection, terrorism and politically sensitive content detection, text and image violation detection, undesirable scene detection, and logo detection.</para>
+        /// <para>Detects risky or non-compliant content in videos, including intelligent pornography detection, terrorism and political content detection, text and image violation detection, undesirable scene detection, and logo detection.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description><para><b>Before you use this operation, make sure that you understand the billing methods and <a href="https://help.aliyun.com/document_detail/88317.html">pricing</a> of Intelligent Media Management.</b></para>
-        /// <remarks>
-        /// <para>Notice: 
-        /// The completion time of asynchronous tasks is not guaranteed.</para>
-        /// </remarks>
-        /// </description></item>
-        /// <item><description><para>The detection results are returned in an asynchronous notification message. The Suggestion field in the asynchronous notification message can have the following values:</para>
-        /// <list type="bullet">
-        /// <item><description>pass: The video passed the review. No non-compliant content was detected.</description></item>
-        /// <item><description>block: The video must be blocked. This value is returned when non-compliant content is detected. The Categories field indicates the category of the non-compliant content. For more information about the categories, see <a href="https://help.aliyun.com/document_detail/2743995.html">Content Moderation detection results</a>.</description></item>
-        /// <item><description>review: The video requires manual review. After the manual review is complete, another asynchronous notification message is sent with the result.</description></item>
+        /// <item><description><b>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/88317.html">pricing</a> of Intelligent Media Management.</b>
+        /// <notice>Asynchronous tasks do not guarantee timeliness.</notice></description></item>
+        /// <item><description>Detection results are returned through asynchronous message notifications. Valid values of the Suggestion field in the asynchronous message notification:<list type="bullet">
+        /// <item><description>pass: Approved. No non-compliant content is detected.</description></item>
+        /// <item><description>block: Blocked. Non-compliant content is detected. The Categories field indicates the non-compliant categories. For more information about the categories, see <a href="https://help.aliyun.com/document_detail/2743995.html">Content moderation results</a>.</description></item>
+        /// <item><description>review: Manual review required. After the manual review is completed, another asynchronous message notification is sent to inform you of the manual review result.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><para>Video snapshot requirements:</para>
-        /// <list type="bullet">
-        /// <item><description>Video frame URLs support the HTTP and HTTPS protocols.</description></item>
-        /// <item><description>Supported video frame formats: PNG, JPG, JPEG, BMP, GIF, and WEBP.</description></item>
+        /// <item><description>Requirements for video frame capture:<list type="bullet">
+        /// <item><description>Video frame URLs support the following protocols: HTTP and HTTPS.</description></item>
+        /// <item><description>Video frames support the following formats: PNG, JPG, JPEG, BMP, GIF, and WEBP.</description></item>
         /// <item><description>The size of a video frame cannot exceed 10 MB.</description></item>
-        /// <item><description>The recommended resolution for video frames is at least 256 × 256 pixels. A lower resolution may affect detection accuracy.</description></item>
-        /// <item><description>The response time for the video detection operation depends on the download time of the video frames. Make sure that the storage service for your video frames is stable and reliable. We recommend that you use Alibaba Cloud Object Storage Service (OSS) or cache frames with Alibaba Cloud CDN.</description></item>
+        /// <item><description>The resolution of a video frame should be no less than 256 × 256 pixels. A lower resolution may affect the recognition accuracy.</description></item>
+        /// <item><description>The response time of the video detection API operation depends on the download time of video frames. Make sure that the storage service where the video frames are stored is stable and reliable. We recommend that you use Alibaba Cloud Object Storage Service (OSS) or Content Delivery Network (CDN) caching.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><para>This is an asynchronous operation. After a task is created, the task information is saved for only 7 days. After this period, the information cannot be retrieved. You can call the <a href="https://help.aliyun.com/document_detail/478241.html">GetTask</a> or <a href="https://help.aliyun.com/document_detail/478242.html">ListTasks</a> operation to query the task information using the returned <c>TaskId</c>. You can also set the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to receive task information through asynchronous notification messages.</para>
-        /// </description></item>
+        /// <item><description>This operation is asynchronous. After a task starts, the task information is retained for only 7 days. You cannot obtain the task information after 7 days. Call the <a href="https://help.aliyun.com/document_detail/478241.html">GetTask</a> or <a href="https://help.aliyun.com/document_detail/478242.html">ListTasks</a> operation to obtain the returned TaskId and view the task information. You can also set the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to obtain the task information through message notifications.&gt;</description></item>
         /// </list>
         /// </description>
         /// 
@@ -9095,36 +8969,29 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Detects threats or non-compliant content in videos. This operation can be used in scenarios such as pornography detection, terrorism and politically sensitive content detection, text and image violation detection, undesirable scene detection, and logo detection.</para>
+        /// <para>Detects risky or non-compliant content in videos, including intelligent pornography detection, terrorism and political content detection, text and image violation detection, undesirable scene detection, and logo detection.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description><para><b>Before you use this operation, make sure that you understand the billing methods and <a href="https://help.aliyun.com/document_detail/88317.html">pricing</a> of Intelligent Media Management.</b></para>
-        /// <remarks>
-        /// <para>Notice: 
-        /// The completion time of asynchronous tasks is not guaranteed.</para>
-        /// </remarks>
-        /// </description></item>
-        /// <item><description><para>The detection results are returned in an asynchronous notification message. The Suggestion field in the asynchronous notification message can have the following values:</para>
-        /// <list type="bullet">
-        /// <item><description>pass: The video passed the review. No non-compliant content was detected.</description></item>
-        /// <item><description>block: The video must be blocked. This value is returned when non-compliant content is detected. The Categories field indicates the category of the non-compliant content. For more information about the categories, see <a href="https://help.aliyun.com/document_detail/2743995.html">Content Moderation detection results</a>.</description></item>
-        /// <item><description>review: The video requires manual review. After the manual review is complete, another asynchronous notification message is sent with the result.</description></item>
+        /// <item><description><b>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/88317.html">pricing</a> of Intelligent Media Management.</b>
+        /// <notice>Asynchronous tasks do not guarantee timeliness.</notice></description></item>
+        /// <item><description>Detection results are returned through asynchronous message notifications. Valid values of the Suggestion field in the asynchronous message notification:<list type="bullet">
+        /// <item><description>pass: Approved. No non-compliant content is detected.</description></item>
+        /// <item><description>block: Blocked. Non-compliant content is detected. The Categories field indicates the non-compliant categories. For more information about the categories, see <a href="https://help.aliyun.com/document_detail/2743995.html">Content moderation results</a>.</description></item>
+        /// <item><description>review: Manual review required. After the manual review is completed, another asynchronous message notification is sent to inform you of the manual review result.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><para>Video snapshot requirements:</para>
-        /// <list type="bullet">
-        /// <item><description>Video frame URLs support the HTTP and HTTPS protocols.</description></item>
-        /// <item><description>Supported video frame formats: PNG, JPG, JPEG, BMP, GIF, and WEBP.</description></item>
+        /// <item><description>Requirements for video frame capture:<list type="bullet">
+        /// <item><description>Video frame URLs support the following protocols: HTTP and HTTPS.</description></item>
+        /// <item><description>Video frames support the following formats: PNG, JPG, JPEG, BMP, GIF, and WEBP.</description></item>
         /// <item><description>The size of a video frame cannot exceed 10 MB.</description></item>
-        /// <item><description>The recommended resolution for video frames is at least 256 × 256 pixels. A lower resolution may affect detection accuracy.</description></item>
-        /// <item><description>The response time for the video detection operation depends on the download time of the video frames. Make sure that the storage service for your video frames is stable and reliable. We recommend that you use Alibaba Cloud Object Storage Service (OSS) or cache frames with Alibaba Cloud CDN.</description></item>
+        /// <item><description>The resolution of a video frame should be no less than 256 × 256 pixels. A lower resolution may affect the recognition accuracy.</description></item>
+        /// <item><description>The response time of the video detection API operation depends on the download time of video frames. Make sure that the storage service where the video frames are stored is stable and reliable. We recommend that you use Alibaba Cloud Object Storage Service (OSS) or Content Delivery Network (CDN) caching.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><para>This is an asynchronous operation. After a task is created, the task information is saved for only 7 days. After this period, the information cannot be retrieved. You can call the <a href="https://help.aliyun.com/document_detail/478241.html">GetTask</a> or <a href="https://help.aliyun.com/document_detail/478242.html">ListTasks</a> operation to query the task information using the returned <c>TaskId</c>. You can also set the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to receive task information through asynchronous notification messages.</para>
-        /// </description></item>
+        /// <item><description>This operation is asynchronous. After a task starts, the task information is retained for only 7 days. You cannot obtain the task information after 7 days. Call the <a href="https://help.aliyun.com/document_detail/478241.html">GetTask</a> or <a href="https://help.aliyun.com/document_detail/478242.html">ListTasks</a> operation to obtain the returned TaskId and view the task information. You can also set the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to obtain the task information through message notifications.&gt;</description></item>
         /// </list>
         /// </description>
         /// 
@@ -9143,14 +9010,14 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a batch processing task.</para>
+        /// <para>Deletes a specified batch task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  You can delete only a batch processing task that is in one of the following states: Ready, Failed, Suspended, and Succeeded.</para>
         /// <list type="bullet">
-        /// <item><description>Before you delete a batch processing task, you can call the <a href="https://help.aliyun.com/document_detail/479922.html">GetBatch</a> operation to query the task status. This ensures a successful deletion.</description></item>
+        /// <item><description>You can delete a batch task only when it is in the Ready, Failed, Suspended, or Succeeded state. You cannot delete tasks in other running states.</description></item>
+        /// <item><description>Before deleting a batch task, call <a href="https://help.aliyun.com/document_detail/479922.html">GetBatch</a> to query the batch task status and ensure that the task can be successfully deleted.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -9197,14 +9064,14 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a batch processing task.</para>
+        /// <para>Deletes a specified batch task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  You can delete only a batch processing task that is in one of the following states: Ready, Failed, Suspended, and Succeeded.</para>
         /// <list type="bullet">
-        /// <item><description>Before you delete a batch processing task, you can call the <a href="https://help.aliyun.com/document_detail/479922.html">GetBatch</a> operation to query the task status. This ensures a successful deletion.</description></item>
+        /// <item><description>You can delete a batch task only when it is in the Ready, Failed, Suspended, or Succeeded state. You cannot delete tasks in other running states.</description></item>
+        /// <item><description>Before deleting a batch task, call <a href="https://help.aliyun.com/document_detail/479922.html">GetBatch</a> to query the batch task status and ensure that the task can be successfully deleted.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -9251,14 +9118,14 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a batch processing task.</para>
+        /// <para>Deletes a specified batch task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  You can delete only a batch processing task that is in one of the following states: Ready, Failed, Suspended, and Succeeded.</para>
         /// <list type="bullet">
-        /// <item><description>Before you delete a batch processing task, you can call the <a href="https://help.aliyun.com/document_detail/479922.html">GetBatch</a> operation to query the task status. This ensures a successful deletion.</description></item>
+        /// <item><description>You can delete a batch task only when it is in the Ready, Failed, Suspended, or Succeeded state. You cannot delete tasks in other running states.</description></item>
+        /// <item><description>Before deleting a batch task, call <a href="https://help.aliyun.com/document_detail/479922.html">GetBatch</a> to query the batch task status and ensure that the task can be successfully deleted.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -9277,14 +9144,14 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a batch processing task.</para>
+        /// <para>Deletes a specified batch task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  You can delete only a batch processing task that is in one of the following states: Ready, Failed, Suspended, and Succeeded.</para>
         /// <list type="bullet">
-        /// <item><description>Before you delete a batch processing task, you can call the <a href="https://help.aliyun.com/document_detail/479922.html">GetBatch</a> operation to query the task status. This ensures a successful deletion.</description></item>
+        /// <item><description>You can delete a batch task only when it is in the Ready, Failed, Suspended, or Succeeded state. You cannot delete tasks in other running states.</description></item>
+        /// <item><description>Before deleting a batch task, call <a href="https://help.aliyun.com/document_detail/479922.html">GetBatch</a> to query the batch task status and ensure that the task can be successfully deleted.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -9476,9 +9343,9 @@ namespace AlibabaCloud.SDK.Imm20200930
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  Before you delete a dataset, make sure that you have deleted all indexes in the dataset. For more information about how to delete indexes, see <a href="https://help.aliyun.com/document_detail/478172.html">DeleteFileMeta</a> and <a href="https://help.aliyun.com/document_detail/478173.html">BatchDeleteFileMeta</a>.</para>
         /// <list type="bullet">
-        /// <item><description>Before you <a href="https://help.aliyun.com/document_detail/478160.html">delete a dataset</a>, make sure that you have deleted all bindings between the dataset and Object Storage Service (OSS) buckets. For more information about how to delete a binding, see <a href="https://help.aliyun.com/document_detail/478205.html">DeleteBinding</a>. The <a href="https://help.aliyun.com/document_detail/478205.html">DeleteBinding</a> operation does not delete an index that is manually created, even if you set the <c>Cleanup</c> parameter to <c>true</c>. To delete indexes that are manually created, you must call the <a href="https://help.aliyun.com/document_detail/478172.html">DeleteFileMeta</a> or <a href="https://help.aliyun.com/document_detail/478173.html">BatchDeleteFileMeta</a> operation. For more information about the differences between automatically and manually created indexes, see <a href="https://help.aliyun.com/document_detail/478166.html">Create a metadata index</a>.</description></item>
+        /// <item><description>Before you delete a dataset, make sure that you have deleted all index files created in the dataset. For more information about how to delete index files, refer to <a href="https://help.aliyun.com/document_detail/478172.html">DeleteFileMeta</a> and <a href="https://help.aliyun.com/document_detail/478173.html">BatchDeleteFileMeta</a>.</description></item>
+        /// <item><description>Before you delete a <a href="https://help.aliyun.com/document_detail/478160.html">dataset</a>, make sure that you have dissociated the dataset from the OSS bucket. For more information about how to dissociate the dataset, refer to <a href="https://help.aliyun.com/document_detail/478205.html">DeleteBinding</a>. Even if you set the <c>Cleanup</c> request parameter of <a href="https://help.aliyun.com/document_detail/478205.html">DeleteBinding</a> to <c>true</c>, manually added index files are not deleted. In this case, you must still use <a href="https://help.aliyun.com/document_detail/478172.html">DeleteFileMeta</a> and <a href="https://help.aliyun.com/document_detail/478173.html">BatchDeleteFileMeta</a> to manually delete the index files. For more information about the differences between automatically and manually created index files, refer to <a href="https://help.aliyun.com/document_detail/478166.html">Create metadata indexes</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -9530,9 +9397,9 @@ namespace AlibabaCloud.SDK.Imm20200930
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  Before you delete a dataset, make sure that you have deleted all indexes in the dataset. For more information about how to delete indexes, see <a href="https://help.aliyun.com/document_detail/478172.html">DeleteFileMeta</a> and <a href="https://help.aliyun.com/document_detail/478173.html">BatchDeleteFileMeta</a>.</para>
         /// <list type="bullet">
-        /// <item><description>Before you <a href="https://help.aliyun.com/document_detail/478160.html">delete a dataset</a>, make sure that you have deleted all bindings between the dataset and Object Storage Service (OSS) buckets. For more information about how to delete a binding, see <a href="https://help.aliyun.com/document_detail/478205.html">DeleteBinding</a>. The <a href="https://help.aliyun.com/document_detail/478205.html">DeleteBinding</a> operation does not delete an index that is manually created, even if you set the <c>Cleanup</c> parameter to <c>true</c>. To delete indexes that are manually created, you must call the <a href="https://help.aliyun.com/document_detail/478172.html">DeleteFileMeta</a> or <a href="https://help.aliyun.com/document_detail/478173.html">BatchDeleteFileMeta</a> operation. For more information about the differences between automatically and manually created indexes, see <a href="https://help.aliyun.com/document_detail/478166.html">Create a metadata index</a>.</description></item>
+        /// <item><description>Before you delete a dataset, make sure that you have deleted all index files created in the dataset. For more information about how to delete index files, refer to <a href="https://help.aliyun.com/document_detail/478172.html">DeleteFileMeta</a> and <a href="https://help.aliyun.com/document_detail/478173.html">BatchDeleteFileMeta</a>.</description></item>
+        /// <item><description>Before you delete a <a href="https://help.aliyun.com/document_detail/478160.html">dataset</a>, make sure that you have dissociated the dataset from the OSS bucket. For more information about how to dissociate the dataset, refer to <a href="https://help.aliyun.com/document_detail/478205.html">DeleteBinding</a>. Even if you set the <c>Cleanup</c> request parameter of <a href="https://help.aliyun.com/document_detail/478205.html">DeleteBinding</a> to <c>true</c>, manually added index files are not deleted. In this case, you must still use <a href="https://help.aliyun.com/document_detail/478172.html">DeleteFileMeta</a> and <a href="https://help.aliyun.com/document_detail/478173.html">BatchDeleteFileMeta</a> to manually delete the index files. For more information about the differences between automatically and manually created index files, refer to <a href="https://help.aliyun.com/document_detail/478166.html">Create metadata indexes</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -9584,9 +9451,9 @@ namespace AlibabaCloud.SDK.Imm20200930
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  Before you delete a dataset, make sure that you have deleted all indexes in the dataset. For more information about how to delete indexes, see <a href="https://help.aliyun.com/document_detail/478172.html">DeleteFileMeta</a> and <a href="https://help.aliyun.com/document_detail/478173.html">BatchDeleteFileMeta</a>.</para>
         /// <list type="bullet">
-        /// <item><description>Before you <a href="https://help.aliyun.com/document_detail/478160.html">delete a dataset</a>, make sure that you have deleted all bindings between the dataset and Object Storage Service (OSS) buckets. For more information about how to delete a binding, see <a href="https://help.aliyun.com/document_detail/478205.html">DeleteBinding</a>. The <a href="https://help.aliyun.com/document_detail/478205.html">DeleteBinding</a> operation does not delete an index that is manually created, even if you set the <c>Cleanup</c> parameter to <c>true</c>. To delete indexes that are manually created, you must call the <a href="https://help.aliyun.com/document_detail/478172.html">DeleteFileMeta</a> or <a href="https://help.aliyun.com/document_detail/478173.html">BatchDeleteFileMeta</a> operation. For more information about the differences between automatically and manually created indexes, see <a href="https://help.aliyun.com/document_detail/478166.html">Create a metadata index</a>.</description></item>
+        /// <item><description>Before you delete a dataset, make sure that you have deleted all index files created in the dataset. For more information about how to delete index files, refer to <a href="https://help.aliyun.com/document_detail/478172.html">DeleteFileMeta</a> and <a href="https://help.aliyun.com/document_detail/478173.html">BatchDeleteFileMeta</a>.</description></item>
+        /// <item><description>Before you delete a <a href="https://help.aliyun.com/document_detail/478160.html">dataset</a>, make sure that you have dissociated the dataset from the OSS bucket. For more information about how to dissociate the dataset, refer to <a href="https://help.aliyun.com/document_detail/478205.html">DeleteBinding</a>. Even if you set the <c>Cleanup</c> request parameter of <a href="https://help.aliyun.com/document_detail/478205.html">DeleteBinding</a> to <c>true</c>, manually added index files are not deleted. In this case, you must still use <a href="https://help.aliyun.com/document_detail/478172.html">DeleteFileMeta</a> and <a href="https://help.aliyun.com/document_detail/478173.html">BatchDeleteFileMeta</a> to manually delete the index files. For more information about the differences between automatically and manually created index files, refer to <a href="https://help.aliyun.com/document_detail/478166.html">Create metadata indexes</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -9610,9 +9477,9 @@ namespace AlibabaCloud.SDK.Imm20200930
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  Before you delete a dataset, make sure that you have deleted all indexes in the dataset. For more information about how to delete indexes, see <a href="https://help.aliyun.com/document_detail/478172.html">DeleteFileMeta</a> and <a href="https://help.aliyun.com/document_detail/478173.html">BatchDeleteFileMeta</a>.</para>
         /// <list type="bullet">
-        /// <item><description>Before you <a href="https://help.aliyun.com/document_detail/478160.html">delete a dataset</a>, make sure that you have deleted all bindings between the dataset and Object Storage Service (OSS) buckets. For more information about how to delete a binding, see <a href="https://help.aliyun.com/document_detail/478205.html">DeleteBinding</a>. The <a href="https://help.aliyun.com/document_detail/478205.html">DeleteBinding</a> operation does not delete an index that is manually created, even if you set the <c>Cleanup</c> parameter to <c>true</c>. To delete indexes that are manually created, you must call the <a href="https://help.aliyun.com/document_detail/478172.html">DeleteFileMeta</a> or <a href="https://help.aliyun.com/document_detail/478173.html">BatchDeleteFileMeta</a> operation. For more information about the differences between automatically and manually created indexes, see <a href="https://help.aliyun.com/document_detail/478166.html">Create a metadata index</a>.</description></item>
+        /// <item><description>Before you delete a dataset, make sure that you have deleted all index files created in the dataset. For more information about how to delete index files, refer to <a href="https://help.aliyun.com/document_detail/478172.html">DeleteFileMeta</a> and <a href="https://help.aliyun.com/document_detail/478173.html">BatchDeleteFileMeta</a>.</description></item>
+        /// <item><description>Before you delete a <a href="https://help.aliyun.com/document_detail/478160.html">dataset</a>, make sure that you have dissociated the dataset from the OSS bucket. For more information about how to dissociate the dataset, refer to <a href="https://help.aliyun.com/document_detail/478205.html">DeleteBinding</a>. Even if you set the <c>Cleanup</c> request parameter of <a href="https://help.aliyun.com/document_detail/478205.html">DeleteBinding</a> to <c>true</c>, manually added index files are not deleted. In this case, you must still use <a href="https://help.aliyun.com/document_detail/478172.html">DeleteFileMeta</a> and <a href="https://help.aliyun.com/document_detail/478173.html">BatchDeleteFileMeta</a> to manually delete the index files. For more information about the differences between automatically and manually created index files, refer to <a href="https://help.aliyun.com/document_detail/478166.html">Create metadata indexes</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -9631,18 +9498,20 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Removes the metadata of a file from a dataset.</para>
+        /// <para>Deletes the metadata of a file from a dataset.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  Before you call this operation, make sure that you are familiar with the <a href="https://help.aliyun.com/document_detail/477042.html">billing</a> of Intelligent Media Management (IMM).****</para>
         /// <list type="bullet">
-        /// <item><description>A successful deletion message is returned regardless of whether the metadata of the file exists in the dataset.<remarks>
+        /// <item><description><b>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</b></description></item>
+        /// <item><description>A success response is returned regardless of whether the metadata of the file exists in the dataset.<remarks>
+        /// <list type="bullet">
+        /// <item><description>Deleting metadata in a dataset <b>does not</b> delete the files stored in OSS or PDS. To delete the files, use the operations provided by OSS or PDS.</description></item>
+        /// </list>
         /// </remarks>
         /// </description></item>
-        /// <item><description>The objects stored in Object Storage Service (OSS) or Photo and Drive Service are <b>not</b> deleted if you delete metadata from a dataset. If you want to delete the file, call the corresponding operations of OSS and Photo and Drive Service.</description></item>
-        /// <item><description>When you delete file metadata, the corresponding face clustering group information and story (if any) are changed, but the spatiotemporal clustering is not changed.</description></item>
+        /// <item><description>When you delete the metadata of a file, the corresponding face clustering group information and stories (if any) are updated accordingly, but the spatiotemporal clustering remains unchanged.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -9693,18 +9562,20 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Removes the metadata of a file from a dataset.</para>
+        /// <para>Deletes the metadata of a file from a dataset.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  Before you call this operation, make sure that you are familiar with the <a href="https://help.aliyun.com/document_detail/477042.html">billing</a> of Intelligent Media Management (IMM).****</para>
         /// <list type="bullet">
-        /// <item><description>A successful deletion message is returned regardless of whether the metadata of the file exists in the dataset.<remarks>
+        /// <item><description><b>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</b></description></item>
+        /// <item><description>A success response is returned regardless of whether the metadata of the file exists in the dataset.<remarks>
+        /// <list type="bullet">
+        /// <item><description>Deleting metadata in a dataset <b>does not</b> delete the files stored in OSS or PDS. To delete the files, use the operations provided by OSS or PDS.</description></item>
+        /// </list>
         /// </remarks>
         /// </description></item>
-        /// <item><description>The objects stored in Object Storage Service (OSS) or Photo and Drive Service are <b>not</b> deleted if you delete metadata from a dataset. If you want to delete the file, call the corresponding operations of OSS and Photo and Drive Service.</description></item>
-        /// <item><description>When you delete file metadata, the corresponding face clustering group information and story (if any) are changed, but the spatiotemporal clustering is not changed.</description></item>
+        /// <item><description>When you delete the metadata of a file, the corresponding face clustering group information and stories (if any) are updated accordingly, but the spatiotemporal clustering remains unchanged.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -9755,18 +9626,20 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Removes the metadata of a file from a dataset.</para>
+        /// <para>Deletes the metadata of a file from a dataset.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  Before you call this operation, make sure that you are familiar with the <a href="https://help.aliyun.com/document_detail/477042.html">billing</a> of Intelligent Media Management (IMM).****</para>
         /// <list type="bullet">
-        /// <item><description>A successful deletion message is returned regardless of whether the metadata of the file exists in the dataset.<remarks>
+        /// <item><description><b>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</b></description></item>
+        /// <item><description>A success response is returned regardless of whether the metadata of the file exists in the dataset.<remarks>
+        /// <list type="bullet">
+        /// <item><description>Deleting metadata in a dataset <b>does not</b> delete the files stored in OSS or PDS. To delete the files, use the operations provided by OSS or PDS.</description></item>
+        /// </list>
         /// </remarks>
         /// </description></item>
-        /// <item><description>The objects stored in Object Storage Service (OSS) or Photo and Drive Service are <b>not</b> deleted if you delete metadata from a dataset. If you want to delete the file, call the corresponding operations of OSS and Photo and Drive Service.</description></item>
-        /// <item><description>When you delete file metadata, the corresponding face clustering group information and story (if any) are changed, but the spatiotemporal clustering is not changed.</description></item>
+        /// <item><description>When you delete the metadata of a file, the corresponding face clustering group information and stories (if any) are updated accordingly, but the spatiotemporal clustering remains unchanged.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -9785,18 +9658,20 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Removes the metadata of a file from a dataset.</para>
+        /// <para>Deletes the metadata of a file from a dataset.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  Before you call this operation, make sure that you are familiar with the <a href="https://help.aliyun.com/document_detail/477042.html">billing</a> of Intelligent Media Management (IMM).****</para>
         /// <list type="bullet">
-        /// <item><description>A successful deletion message is returned regardless of whether the metadata of the file exists in the dataset.<remarks>
+        /// <item><description><b>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</b></description></item>
+        /// <item><description>A success response is returned regardless of whether the metadata of the file exists in the dataset.<remarks>
+        /// <list type="bullet">
+        /// <item><description>Deleting metadata in a dataset <b>does not</b> delete the files stored in OSS or PDS. To delete the files, use the operations provided by OSS or PDS.</description></item>
+        /// </list>
         /// </remarks>
         /// </description></item>
-        /// <item><description>The objects stored in Object Storage Service (OSS) or Photo and Drive Service are <b>not</b> deleted if you delete metadata from a dataset. If you want to delete the file, call the corresponding operations of OSS and Photo and Drive Service.</description></item>
-        /// <item><description>When you delete file metadata, the corresponding face clustering group information and story (if any) are changed, but the spatiotemporal clustering is not changed.</description></item>
+        /// <item><description>When you delete the metadata of a file, the corresponding face clustering group information and stories (if any) are updated accordingly, but the spatiotemporal clustering remains unchanged.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -9815,15 +9690,15 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a spatiotemporal cluster.</para>
+        /// <para>Deletes a spatiotemporal clustering group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  Before you call this operation, make sure that you are familiar with the <a href="https://help.aliyun.com/document_detail/477042.html">billing</a> of IMM.****</para>
         /// <list type="bullet">
-        /// <item><description>Before you call this operation, you must call the <a href="https://help.aliyun.com/document_detail/478188.html">CreateLocationDateClusteringTask</a> operation to perform spatiotemporal clustering.</description></item>
-        /// <item><description>A successful deletion is returned regardless of whether a spatiotemporal clustering group ID exists.</description></item>
+        /// <item><description><b>Make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management before you call this operation.</b></description></item>
+        /// <item><description>Before you call this operation, call the <a href="https://help.aliyun.com/document_detail/478188.html">CreateLocationDateClusteringTask</a> operation to perform spatiotemporal clustering.</description></item>
+        /// <item><description>A success response is returned regardless of whether the specified spatiotemporal clustering group ID exists.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -9876,15 +9751,15 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a spatiotemporal cluster.</para>
+        /// <para>Deletes a spatiotemporal clustering group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  Before you call this operation, make sure that you are familiar with the <a href="https://help.aliyun.com/document_detail/477042.html">billing</a> of IMM.****</para>
         /// <list type="bullet">
-        /// <item><description>Before you call this operation, you must call the <a href="https://help.aliyun.com/document_detail/478188.html">CreateLocationDateClusteringTask</a> operation to perform spatiotemporal clustering.</description></item>
-        /// <item><description>A successful deletion is returned regardless of whether a spatiotemporal clustering group ID exists.</description></item>
+        /// <item><description><b>Make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management before you call this operation.</b></description></item>
+        /// <item><description>Before you call this operation, call the <a href="https://help.aliyun.com/document_detail/478188.html">CreateLocationDateClusteringTask</a> operation to perform spatiotemporal clustering.</description></item>
+        /// <item><description>A success response is returned regardless of whether the specified spatiotemporal clustering group ID exists.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -9937,15 +9812,15 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a spatiotemporal cluster.</para>
+        /// <para>Deletes a spatiotemporal clustering group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  Before you call this operation, make sure that you are familiar with the <a href="https://help.aliyun.com/document_detail/477042.html">billing</a> of IMM.****</para>
         /// <list type="bullet">
-        /// <item><description>Before you call this operation, you must call the <a href="https://help.aliyun.com/document_detail/478188.html">CreateLocationDateClusteringTask</a> operation to perform spatiotemporal clustering.</description></item>
-        /// <item><description>A successful deletion is returned regardless of whether a spatiotemporal clustering group ID exists.</description></item>
+        /// <item><description><b>Make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management before you call this operation.</b></description></item>
+        /// <item><description>Before you call this operation, call the <a href="https://help.aliyun.com/document_detail/478188.html">CreateLocationDateClusteringTask</a> operation to perform spatiotemporal clustering.</description></item>
+        /// <item><description>A success response is returned regardless of whether the specified spatiotemporal clustering group ID exists.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -9964,15 +9839,15 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a spatiotemporal cluster.</para>
+        /// <para>Deletes a spatiotemporal clustering group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  Before you call this operation, make sure that you are familiar with the <a href="https://help.aliyun.com/document_detail/477042.html">billing</a> of IMM.****</para>
         /// <list type="bullet">
-        /// <item><description>Before you call this operation, you must call the <a href="https://help.aliyun.com/document_detail/478188.html">CreateLocationDateClusteringTask</a> operation to perform spatiotemporal clustering.</description></item>
-        /// <item><description>A successful deletion is returned regardless of whether a spatiotemporal clustering group ID exists.</description></item>
+        /// <item><description><b>Make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management before you call this operation.</b></description></item>
+        /// <item><description>Before you call this operation, call the <a href="https://help.aliyun.com/document_detail/478188.html">CreateLocationDateClusteringTask</a> operation to perform spatiotemporal clustering.</description></item>
+        /// <item><description>A success response is returned regardless of whether the specified spatiotemporal clustering group ID exists.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -10315,12 +10190,12 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a trigger.</para>
+        /// <para>Deletes a specified trigger.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can delete a trigger only if the trigger is in one of the following states: Ready, Failed, Suspended, and Succeeded. You cannot delete a trigger that is in the Running state.</para>
+        /// <para>You can delete a trigger when the task is in the Ready, Failed, Suspended, or Succeeded state. You cannot delete a trigger for a task that is in the Running state.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10366,12 +10241,12 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a trigger.</para>
+        /// <para>Deletes a specified trigger.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can delete a trigger only if the trigger is in one of the following states: Ready, Failed, Suspended, and Succeeded. You cannot delete a trigger that is in the Running state.</para>
+        /// <para>You can delete a trigger when the task is in the Ready, Failed, Suspended, or Succeeded state. You cannot delete a trigger for a task that is in the Running state.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10417,12 +10292,12 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a trigger.</para>
+        /// <para>Deletes a specified trigger.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can delete a trigger only if the trigger is in one of the following states: Ready, Failed, Suspended, and Succeeded. You cannot delete a trigger that is in the Running state.</para>
+        /// <para>You can delete a trigger when the task is in the Ready, Failed, Suspended, or Succeeded state. You cannot delete a trigger for a task that is in the Running state.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10440,12 +10315,12 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a trigger.</para>
+        /// <para>Deletes a specified trigger.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can delete a trigger only if the trigger is in one of the following states: Ready, Failed, Suspended, and Succeeded. You cannot delete a trigger that is in the Running state.</para>
+        /// <para>You can delete a trigger when the task is in the Ready, Failed, Suspended, or Succeeded state. You cannot delete a trigger for a task that is in the Running state.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -11687,15 +11562,15 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calculates the aesthetics quality score of an image based on metrics such as the composition, brightness, contrast, color, and resolution. The operation returns a score within the range from 0 to 1. A higher score indicates better image quality.</para>
+        /// <para>Evaluates the visual quality of an image based on subjective aesthetics, considering factors such as composition, brightness, contrast, color, and clarity. This feature returns an image quality score ranging from 0 to 1, where a higher score indicates better visual quality.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  Before you call this operation, make sure that you are familiar with the <a href="https://help.aliyun.com/document_detail/88317.html">billing</a> of Intelligent Media Management (IMM).****</para>
         /// <list type="bullet">
-        /// <item><description>Make sure that the specified project exists in the current region. For more information, see <a href="https://help.aliyun.com/document_detail/478273.html">Project management</a>.<a href="~~478152~~"></a></description></item>
-        /// <item><description>For information about the image encoding formats supported by this operation, see <a href="https://help.aliyun.com/document_detail/475569.html">Limits</a>.</description></item>
+        /// <item><description><b>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/88317.html">pricing</a> of Intelligent Media Management.</b></description></item>
+        /// <item><description>Before you call this operation, make sure that an available project (<a href="https://help.aliyun.com/document_detail/478273.html">Project</a>) exists in the current region. For more information, see <a href="https://help.aliyun.com/document_detail/478152.html">Project management</a>.</description></item>
+        /// <item><description>For more information about the input images supported by this feature, see <a href="https://help.aliyun.com/document_detail/475569.html">Image limits</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -11752,15 +11627,15 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calculates the aesthetics quality score of an image based on metrics such as the composition, brightness, contrast, color, and resolution. The operation returns a score within the range from 0 to 1. A higher score indicates better image quality.</para>
+        /// <para>Evaluates the visual quality of an image based on subjective aesthetics, considering factors such as composition, brightness, contrast, color, and clarity. This feature returns an image quality score ranging from 0 to 1, where a higher score indicates better visual quality.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  Before you call this operation, make sure that you are familiar with the <a href="https://help.aliyun.com/document_detail/88317.html">billing</a> of Intelligent Media Management (IMM).****</para>
         /// <list type="bullet">
-        /// <item><description>Make sure that the specified project exists in the current region. For more information, see <a href="https://help.aliyun.com/document_detail/478273.html">Project management</a>.<a href="~~478152~~"></a></description></item>
-        /// <item><description>For information about the image encoding formats supported by this operation, see <a href="https://help.aliyun.com/document_detail/475569.html">Limits</a>.</description></item>
+        /// <item><description><b>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/88317.html">pricing</a> of Intelligent Media Management.</b></description></item>
+        /// <item><description>Before you call this operation, make sure that an available project (<a href="https://help.aliyun.com/document_detail/478273.html">Project</a>) exists in the current region. For more information, see <a href="https://help.aliyun.com/document_detail/478152.html">Project management</a>.</description></item>
+        /// <item><description>For more information about the input images supported by this feature, see <a href="https://help.aliyun.com/document_detail/475569.html">Image limits</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -11817,15 +11692,15 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calculates the aesthetics quality score of an image based on metrics such as the composition, brightness, contrast, color, and resolution. The operation returns a score within the range from 0 to 1. A higher score indicates better image quality.</para>
+        /// <para>Evaluates the visual quality of an image based on subjective aesthetics, considering factors such as composition, brightness, contrast, color, and clarity. This feature returns an image quality score ranging from 0 to 1, where a higher score indicates better visual quality.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  Before you call this operation, make sure that you are familiar with the <a href="https://help.aliyun.com/document_detail/88317.html">billing</a> of Intelligent Media Management (IMM).****</para>
         /// <list type="bullet">
-        /// <item><description>Make sure that the specified project exists in the current region. For more information, see <a href="https://help.aliyun.com/document_detail/478273.html">Project management</a>.<a href="~~478152~~"></a></description></item>
-        /// <item><description>For information about the image encoding formats supported by this operation, see <a href="https://help.aliyun.com/document_detail/475569.html">Limits</a>.</description></item>
+        /// <item><description><b>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/88317.html">pricing</a> of Intelligent Media Management.</b></description></item>
+        /// <item><description>Before you call this operation, make sure that an available project (<a href="https://help.aliyun.com/document_detail/478273.html">Project</a>) exists in the current region. For more information, see <a href="https://help.aliyun.com/document_detail/478152.html">Project management</a>.</description></item>
+        /// <item><description>For more information about the input images supported by this feature, see <a href="https://help.aliyun.com/document_detail/475569.html">Image limits</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -11844,15 +11719,15 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calculates the aesthetics quality score of an image based on metrics such as the composition, brightness, contrast, color, and resolution. The operation returns a score within the range from 0 to 1. A higher score indicates better image quality.</para>
+        /// <para>Evaluates the visual quality of an image based on subjective aesthetics, considering factors such as composition, brightness, contrast, color, and clarity. This feature returns an image quality score ranging from 0 to 1, where a higher score indicates better visual quality.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  Before you call this operation, make sure that you are familiar with the <a href="https://help.aliyun.com/document_detail/88317.html">billing</a> of Intelligent Media Management (IMM).****</para>
         /// <list type="bullet">
-        /// <item><description>Make sure that the specified project exists in the current region. For more information, see <a href="https://help.aliyun.com/document_detail/478273.html">Project management</a>.<a href="~~478152~~"></a></description></item>
-        /// <item><description>For information about the image encoding formats supported by this operation, see <a href="https://help.aliyun.com/document_detail/475569.html">Limits</a>.</description></item>
+        /// <item><description><b>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/88317.html">pricing</a> of Intelligent Media Management.</b></description></item>
+        /// <item><description>Before you call this operation, make sure that an available project (<a href="https://help.aliyun.com/document_detail/478273.html">Project</a>) exists in the current region. For more information, see <a href="https://help.aliyun.com/document_detail/478152.html">Project management</a>.</description></item>
+        /// <item><description>For more information about the input images supported by this feature, see <a href="https://help.aliyun.com/document_detail/475569.html">Image limits</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -12243,15 +12118,17 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Detects whether specified text contains anomalies, such as pornography, advertisements, excessive junk content, politically sensitive content, and abuse.</para>
+        /// <para>Detects whether the specified text content contains non-compliant content such as pornography, advertising, spam, political content, or abuse.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  Before you call this operation, make sure that you are familiar with the <a href="https://help.aliyun.com/document_detail/477042.html">billing</a> of Intelligent Media Management (IMM).****</para>
-        /// <remarks>
-        /// <para> The text compliance detection feature only supports Chinese characters.</para>
+        /// <list type="bullet">
+        /// <item><description><b>Before you use this API operation, make sure that you fully understand the billing method and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</b><remarks>
+        /// <para>Text compliance detection supports only Chinese.</para>
         /// </remarks>
+        /// </description></item>
+        /// </list>
         /// </description>
         /// 
         /// <param name="request">
@@ -12297,15 +12174,17 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Detects whether specified text contains anomalies, such as pornography, advertisements, excessive junk content, politically sensitive content, and abuse.</para>
+        /// <para>Detects whether the specified text content contains non-compliant content such as pornography, advertising, spam, political content, or abuse.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  Before you call this operation, make sure that you are familiar with the <a href="https://help.aliyun.com/document_detail/477042.html">billing</a> of Intelligent Media Management (IMM).****</para>
-        /// <remarks>
-        /// <para> The text compliance detection feature only supports Chinese characters.</para>
+        /// <list type="bullet">
+        /// <item><description><b>Before you use this API operation, make sure that you fully understand the billing method and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</b><remarks>
+        /// <para>Text compliance detection supports only Chinese.</para>
         /// </remarks>
+        /// </description></item>
+        /// </list>
         /// </description>
         /// 
         /// <param name="request">
@@ -12351,15 +12230,17 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Detects whether specified text contains anomalies, such as pornography, advertisements, excessive junk content, politically sensitive content, and abuse.</para>
+        /// <para>Detects whether the specified text content contains non-compliant content such as pornography, advertising, spam, political content, or abuse.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  Before you call this operation, make sure that you are familiar with the <a href="https://help.aliyun.com/document_detail/477042.html">billing</a> of Intelligent Media Management (IMM).****</para>
-        /// <remarks>
-        /// <para> The text compliance detection feature only supports Chinese characters.</para>
+        /// <list type="bullet">
+        /// <item><description><b>Before you use this API operation, make sure that you fully understand the billing method and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</b><remarks>
+        /// <para>Text compliance detection supports only Chinese.</para>
         /// </remarks>
+        /// </description></item>
+        /// </list>
         /// </description>
         /// 
         /// <param name="request">
@@ -12377,15 +12258,17 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Detects whether specified text contains anomalies, such as pornography, advertisements, excessive junk content, politically sensitive content, and abuse.</para>
+        /// <para>Detects whether the specified text content contains non-compliant content such as pornography, advertising, spam, political content, or abuse.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  Before you call this operation, make sure that you are familiar with the <a href="https://help.aliyun.com/document_detail/477042.html">billing</a> of Intelligent Media Management (IMM).****</para>
-        /// <remarks>
-        /// <para> The text compliance detection feature only supports Chinese characters.</para>
+        /// <list type="bullet">
+        /// <item><description><b>Before you use this API operation, make sure that you fully understand the billing method and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</b><remarks>
+        /// <para>Text compliance detection supports only Chinese.</para>
         /// </remarks>
+        /// </description></item>
+        /// </list>
         /// </description>
         /// 
         /// <param name="request">
@@ -14387,14 +14270,14 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the result of a blind watermark extraction task for an image.</para>
+        /// <para>Retrieves the result of an image blind watermark extraction task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before you call this operation, make sure that you have created a project in Intelligent Media Management (IMM). For more information, see <a href="https://help.aliyun.com/document_detail/478153.html">Create a project</a>.</description></item>
-        /// <item><description>Before you call this operation, make sure that you have created a blind watermark extraction task for an image and obtained the <c>TaskId</c> of the task.</description></item>
+        /// <item><description>Before calling this operation, ensure that you have created a project in Intelligent Media Management. For more information, see <a href="https://help.aliyun.com/document_detail/478153.html">Create a project</a>.</description></item>
+        /// <item><description>Before calling this operation, ensure that you have created an image blind watermark extraction task and obtained the <c>TaskId</c> of the task.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -14445,14 +14328,14 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the result of a blind watermark extraction task for an image.</para>
+        /// <para>Retrieves the result of an image blind watermark extraction task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before you call this operation, make sure that you have created a project in Intelligent Media Management (IMM). For more information, see <a href="https://help.aliyun.com/document_detail/478153.html">Create a project</a>.</description></item>
-        /// <item><description>Before you call this operation, make sure that you have created a blind watermark extraction task for an image and obtained the <c>TaskId</c> of the task.</description></item>
+        /// <item><description>Before calling this operation, ensure that you have created a project in Intelligent Media Management. For more information, see <a href="https://help.aliyun.com/document_detail/478153.html">Create a project</a>.</description></item>
+        /// <item><description>Before calling this operation, ensure that you have created an image blind watermark extraction task and obtained the <c>TaskId</c> of the task.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -14503,14 +14386,14 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the result of a blind watermark extraction task for an image.</para>
+        /// <para>Retrieves the result of an image blind watermark extraction task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before you call this operation, make sure that you have created a project in Intelligent Media Management (IMM). For more information, see <a href="https://help.aliyun.com/document_detail/478153.html">Create a project</a>.</description></item>
-        /// <item><description>Before you call this operation, make sure that you have created a blind watermark extraction task for an image and obtained the <c>TaskId</c> of the task.</description></item>
+        /// <item><description>Before calling this operation, ensure that you have created a project in Intelligent Media Management. For more information, see <a href="https://help.aliyun.com/document_detail/478153.html">Create a project</a>.</description></item>
+        /// <item><description>Before calling this operation, ensure that you have created an image blind watermark extraction task and obtained the <c>TaskId</c> of the task.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -14529,14 +14412,14 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the result of a blind watermark extraction task for an image.</para>
+        /// <para>Retrieves the result of an image blind watermark extraction task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before you call this operation, make sure that you have created a project in Intelligent Media Management (IMM). For more information, see <a href="https://help.aliyun.com/document_detail/478153.html">Create a project</a>.</description></item>
-        /// <item><description>Before you call this operation, make sure that you have created a blind watermark extraction task for an image and obtained the <c>TaskId</c> of the task.</description></item>
+        /// <item><description>Before calling this operation, ensure that you have created a project in Intelligent Media Management. For more information, see <a href="https://help.aliyun.com/document_detail/478153.html">Create a project</a>.</description></item>
+        /// <item><description>Before calling this operation, ensure that you have created an image blind watermark extraction task and obtained the <c>TaskId</c> of the task.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -14915,7 +14798,7 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves an image content moderation task.</para>
+        /// <para>Retrieves an image moderation task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14965,7 +14848,7 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves an image content moderation task.</para>
+        /// <para>Retrieves an image moderation task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15015,7 +14898,7 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves an image content moderation task.</para>
+        /// <para>Retrieves an image moderation task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15033,7 +14916,7 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves an image content moderation task.</para>
+        /// <para>Retrieves an image moderation task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15051,14 +14934,14 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the project name of a project that is bound to a specified OSS bucket in the same region.</para>
+        /// <para>Retrieves the name of the project that is bound to a specified OSS bucket in the same region.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description><b>Before you use this operation, make sure that you are familiar with the billing of Intelligent Media Management (IMM) and its <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a>.</b></description></item>
-        /// <item><description>Before you call this operation, make sure that you have called the <a href="https://help.aliyun.com/document_detail/478206.html">AttachOSSBucket</a> operation to bind a project to an OSS bucket.</description></item>
+        /// <item><description><b>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</b></description></item>
+        /// <item><description>Before you call this operation, make sure that you have called the <a href="https://help.aliyun.com/document_detail/478206.html">Bind an OSS bucket</a> operation to bind the project to an OSS bucket.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -15101,14 +14984,14 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the project name of a project that is bound to a specified OSS bucket in the same region.</para>
+        /// <para>Retrieves the name of the project that is bound to a specified OSS bucket in the same region.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description><b>Before you use this operation, make sure that you are familiar with the billing of Intelligent Media Management (IMM) and its <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a>.</b></description></item>
-        /// <item><description>Before you call this operation, make sure that you have called the <a href="https://help.aliyun.com/document_detail/478206.html">AttachOSSBucket</a> operation to bind a project to an OSS bucket.</description></item>
+        /// <item><description><b>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</b></description></item>
+        /// <item><description>Before you call this operation, make sure that you have called the <a href="https://help.aliyun.com/document_detail/478206.html">Bind an OSS bucket</a> operation to bind the project to an OSS bucket.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -15151,14 +15034,14 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the project name of a project that is bound to a specified OSS bucket in the same region.</para>
+        /// <para>Retrieves the name of the project that is bound to a specified OSS bucket in the same region.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description><b>Before you use this operation, make sure that you are familiar with the billing of Intelligent Media Management (IMM) and its <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a>.</b></description></item>
-        /// <item><description>Before you call this operation, make sure that you have called the <a href="https://help.aliyun.com/document_detail/478206.html">AttachOSSBucket</a> operation to bind a project to an OSS bucket.</description></item>
+        /// <item><description><b>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</b></description></item>
+        /// <item><description>Before you call this operation, make sure that you have called the <a href="https://help.aliyun.com/document_detail/478206.html">Bind an OSS bucket</a> operation to bind the project to an OSS bucket.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -15177,14 +15060,14 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the project name of a project that is bound to a specified OSS bucket in the same region.</para>
+        /// <para>Retrieves the name of the project that is bound to a specified OSS bucket in the same region.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description><b>Before you use this operation, make sure that you are familiar with the billing of Intelligent Media Management (IMM) and its <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a>.</b></description></item>
-        /// <item><description>Before you call this operation, make sure that you have called the <a href="https://help.aliyun.com/document_detail/478206.html">AttachOSSBucket</a> operation to bind a project to an OSS bucket.</description></item>
+        /// <item><description><b>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</b></description></item>
+        /// <item><description>Before you call this operation, make sure that you have called the <a href="https://help.aliyun.com/document_detail/478206.html">Bind an OSS bucket</a> operation to bind the project to an OSS bucket.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -15370,8 +15253,8 @@ namespace AlibabaCloud.SDK.Imm20200930
         /// <description>
         /// <list type="bullet">
         /// <item><description><b>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</b></description></item>
-        /// <item><description>Before you call this operation, make sure that you have indexed files into a dataset by using bindings (<a href="https://help.aliyun.com/document_detail/478202.html">CreateBinding</a>) or active indexing (<a href="https://help.aliyun.com/document_detail/478166.html">IndexFileMeta</a> or <a href="https://help.aliyun.com/document_detail/478167.html">BatchIndexFileMeta</a>).</description></item>
-        /// <item><description>Before you call this operation, make sure that you have generated album stories by calling the <a href="https://help.aliyun.com/document_detail/478193.html">Create a story</a> or <a href="https://help.aliyun.com/document_detail/478196.html">Create a custom story</a> operation.</description></item>
+        /// <item><description>Before calling this operation, make sure that you have indexed files into a dataset by using bindings (<a href="https://help.aliyun.com/document_detail/478202.html">CreateBinding</a>) or active indexing (<a href="https://help.aliyun.com/document_detail/478166.html">IndexFileMeta</a> or <a href="https://help.aliyun.com/document_detail/478167.html">BatchIndexFileMeta</a>).</description></item>
+        /// <item><description>Before calling this operation, make sure that you have generated album stories by using the <a href="https://help.aliyun.com/document_detail/478193.html">Create a story</a> or <a href="https://help.aliyun.com/document_detail/478196.html">Create a custom story</a> operation.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -15429,8 +15312,8 @@ namespace AlibabaCloud.SDK.Imm20200930
         /// <description>
         /// <list type="bullet">
         /// <item><description><b>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</b></description></item>
-        /// <item><description>Before you call this operation, make sure that you have indexed files into a dataset by using bindings (<a href="https://help.aliyun.com/document_detail/478202.html">CreateBinding</a>) or active indexing (<a href="https://help.aliyun.com/document_detail/478166.html">IndexFileMeta</a> or <a href="https://help.aliyun.com/document_detail/478167.html">BatchIndexFileMeta</a>).</description></item>
-        /// <item><description>Before you call this operation, make sure that you have generated album stories by calling the <a href="https://help.aliyun.com/document_detail/478193.html">Create a story</a> or <a href="https://help.aliyun.com/document_detail/478196.html">Create a custom story</a> operation.</description></item>
+        /// <item><description>Before calling this operation, make sure that you have indexed files into a dataset by using bindings (<a href="https://help.aliyun.com/document_detail/478202.html">CreateBinding</a>) or active indexing (<a href="https://help.aliyun.com/document_detail/478166.html">IndexFileMeta</a> or <a href="https://help.aliyun.com/document_detail/478167.html">BatchIndexFileMeta</a>).</description></item>
+        /// <item><description>Before calling this operation, make sure that you have generated album stories by using the <a href="https://help.aliyun.com/document_detail/478193.html">Create a story</a> or <a href="https://help.aliyun.com/document_detail/478196.html">Create a custom story</a> operation.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -15488,8 +15371,8 @@ namespace AlibabaCloud.SDK.Imm20200930
         /// <description>
         /// <list type="bullet">
         /// <item><description><b>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</b></description></item>
-        /// <item><description>Before you call this operation, make sure that you have indexed files into a dataset by using bindings (<a href="https://help.aliyun.com/document_detail/478202.html">CreateBinding</a>) or active indexing (<a href="https://help.aliyun.com/document_detail/478166.html">IndexFileMeta</a> or <a href="https://help.aliyun.com/document_detail/478167.html">BatchIndexFileMeta</a>).</description></item>
-        /// <item><description>Before you call this operation, make sure that you have generated album stories by calling the <a href="https://help.aliyun.com/document_detail/478193.html">Create a story</a> or <a href="https://help.aliyun.com/document_detail/478196.html">Create a custom story</a> operation.</description></item>
+        /// <item><description>Before calling this operation, make sure that you have indexed files into a dataset by using bindings (<a href="https://help.aliyun.com/document_detail/478202.html">CreateBinding</a>) or active indexing (<a href="https://help.aliyun.com/document_detail/478166.html">IndexFileMeta</a> or <a href="https://help.aliyun.com/document_detail/478167.html">BatchIndexFileMeta</a>).</description></item>
+        /// <item><description>Before calling this operation, make sure that you have generated album stories by using the <a href="https://help.aliyun.com/document_detail/478193.html">Create a story</a> or <a href="https://help.aliyun.com/document_detail/478196.html">Create a custom story</a> operation.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -15515,8 +15398,8 @@ namespace AlibabaCloud.SDK.Imm20200930
         /// <description>
         /// <list type="bullet">
         /// <item><description><b>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</b></description></item>
-        /// <item><description>Before you call this operation, make sure that you have indexed files into a dataset by using bindings (<a href="https://help.aliyun.com/document_detail/478202.html">CreateBinding</a>) or active indexing (<a href="https://help.aliyun.com/document_detail/478166.html">IndexFileMeta</a> or <a href="https://help.aliyun.com/document_detail/478167.html">BatchIndexFileMeta</a>).</description></item>
-        /// <item><description>Before you call this operation, make sure that you have generated album stories by calling the <a href="https://help.aliyun.com/document_detail/478193.html">Create a story</a> or <a href="https://help.aliyun.com/document_detail/478196.html">Create a custom story</a> operation.</description></item>
+        /// <item><description>Before calling this operation, make sure that you have indexed files into a dataset by using bindings (<a href="https://help.aliyun.com/document_detail/478202.html">CreateBinding</a>) or active indexing (<a href="https://help.aliyun.com/document_detail/478166.html">IndexFileMeta</a> or <a href="https://help.aliyun.com/document_detail/478167.html">BatchIndexFileMeta</a>).</description></item>
+        /// <item><description>Before calling this operation, make sure that you have generated album stories by using the <a href="https://help.aliyun.com/document_detail/478193.html">Create a story</a> or <a href="https://help.aliyun.com/document_detail/478196.html">Create a custom story</a> operation.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -15535,12 +15418,12 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about a specified asynchronous task. Intelligent Media Management (IMM) supports various asynchronous data processing capabilities, each with its own task creation operation, such as CreateFigureClusteringTask for creating figure clustering tasks and CreateFileCompressionTask for creating file compression tasks. This operation is a general-purpose operation that allows you to query the details of an asynchronous task by task ID and type.</para>
+        /// <para>Queries the details of a specified asynchronous task. Intelligent Media Management (IMM) supports various asynchronous data processing capabilities, each with its own task creation API operation, such as CreateFigureClusteringTask for face clustering tasks and CreateFileCompressionTask for file compression tasks. This general-purpose API operation allows you to query the details of an asynchronous task by using the task ID and task type.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>*Before you use this operation, make sure that you are familiar with the billing of Intelligent Media Management and its <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a>.**.</para>
+        /// <para><em>Before you call this API operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</em>*</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15594,12 +15477,12 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about a specified asynchronous task. Intelligent Media Management (IMM) supports various asynchronous data processing capabilities, each with its own task creation operation, such as CreateFigureClusteringTask for creating figure clustering tasks and CreateFileCompressionTask for creating file compression tasks. This operation is a general-purpose operation that allows you to query the details of an asynchronous task by task ID and type.</para>
+        /// <para>Queries the details of a specified asynchronous task. Intelligent Media Management (IMM) supports various asynchronous data processing capabilities, each with its own task creation API operation, such as CreateFigureClusteringTask for face clustering tasks and CreateFileCompressionTask for file compression tasks. This general-purpose API operation allows you to query the details of an asynchronous task by using the task ID and task type.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>*Before you use this operation, make sure that you are familiar with the billing of Intelligent Media Management and its <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a>.**.</para>
+        /// <para><em>Before you call this API operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</em>*</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15653,12 +15536,12 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about a specified asynchronous task. Intelligent Media Management (IMM) supports various asynchronous data processing capabilities, each with its own task creation operation, such as CreateFigureClusteringTask for creating figure clustering tasks and CreateFileCompressionTask for creating file compression tasks. This operation is a general-purpose operation that allows you to query the details of an asynchronous task by task ID and type.</para>
+        /// <para>Queries the details of a specified asynchronous task. Intelligent Media Management (IMM) supports various asynchronous data processing capabilities, each with its own task creation API operation, such as CreateFigureClusteringTask for face clustering tasks and CreateFileCompressionTask for file compression tasks. This general-purpose API operation allows you to query the details of an asynchronous task by using the task ID and task type.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>*Before you use this operation, make sure that you are familiar with the billing of Intelligent Media Management and its <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a>.**.</para>
+        /// <para><em>Before you call this API operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</em>*</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15676,12 +15559,12 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about a specified asynchronous task. Intelligent Media Management (IMM) supports various asynchronous data processing capabilities, each with its own task creation operation, such as CreateFigureClusteringTask for creating figure clustering tasks and CreateFileCompressionTask for creating file compression tasks. This operation is a general-purpose operation that allows you to query the details of an asynchronous task by task ID and type.</para>
+        /// <para>Queries the details of a specified asynchronous task. Intelligent Media Management (IMM) supports various asynchronous data processing capabilities, each with its own task creation API operation, such as CreateFigureClusteringTask for face clustering tasks and CreateFileCompressionTask for file compression tasks. This general-purpose API operation allows you to query the details of an asynchronous task by using the task ID and task type.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>*Before you use this operation, make sure that you are familiar with the billing of Intelligent Media Management and its <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a>.**.</para>
+        /// <para><em>Before you call this API operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</em>*</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15827,14 +15710,14 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the result of a video label detection task.</para>
+        /// <para>Retrieves the results of a video tagging task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before you call this operation, make sure that you have created a project (<a href="https://help.aliyun.com/document_detail/478273.html">Project</a>) in Intelligent Media Management. For more information, see <a href="https://help.aliyun.com/document_detail/478153.html">CreateProject</a>.</description></item>
-        /// <item><description>Before you call this operation, make sure that you have created a <a href="https://help.aliyun.com/document_detail/478223.html">video label detection task</a> and obtained the <c>TaskId</c> of the task.</description></item>
+        /// <item><description>Before calling this operation, ensure that you have created a project (<a href="https://help.aliyun.com/document_detail/478273.html">Project</a>) in Intelligent Media Management. For more information, see <a href="https://help.aliyun.com/document_detail/478153.html">Create a project</a>.</description></item>
+        /// <item><description>Before calling this operation, ensure that you have created a <a href="https://help.aliyun.com/document_detail/478223.html">video tagging task</a> and obtained the <c>TaskId</c> of the task.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -15885,14 +15768,14 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the result of a video label detection task.</para>
+        /// <para>Retrieves the results of a video tagging task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before you call this operation, make sure that you have created a project (<a href="https://help.aliyun.com/document_detail/478273.html">Project</a>) in Intelligent Media Management. For more information, see <a href="https://help.aliyun.com/document_detail/478153.html">CreateProject</a>.</description></item>
-        /// <item><description>Before you call this operation, make sure that you have created a <a href="https://help.aliyun.com/document_detail/478223.html">video label detection task</a> and obtained the <c>TaskId</c> of the task.</description></item>
+        /// <item><description>Before calling this operation, ensure that you have created a project (<a href="https://help.aliyun.com/document_detail/478273.html">Project</a>) in Intelligent Media Management. For more information, see <a href="https://help.aliyun.com/document_detail/478153.html">Create a project</a>.</description></item>
+        /// <item><description>Before calling this operation, ensure that you have created a <a href="https://help.aliyun.com/document_detail/478223.html">video tagging task</a> and obtained the <c>TaskId</c> of the task.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -15943,14 +15826,14 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the result of a video label detection task.</para>
+        /// <para>Retrieves the results of a video tagging task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before you call this operation, make sure that you have created a project (<a href="https://help.aliyun.com/document_detail/478273.html">Project</a>) in Intelligent Media Management. For more information, see <a href="https://help.aliyun.com/document_detail/478153.html">CreateProject</a>.</description></item>
-        /// <item><description>Before you call this operation, make sure that you have created a <a href="https://help.aliyun.com/document_detail/478223.html">video label detection task</a> and obtained the <c>TaskId</c> of the task.</description></item>
+        /// <item><description>Before calling this operation, ensure that you have created a project (<a href="https://help.aliyun.com/document_detail/478273.html">Project</a>) in Intelligent Media Management. For more information, see <a href="https://help.aliyun.com/document_detail/478153.html">Create a project</a>.</description></item>
+        /// <item><description>Before calling this operation, ensure that you have created a <a href="https://help.aliyun.com/document_detail/478223.html">video tagging task</a> and obtained the <c>TaskId</c> of the task.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -15969,14 +15852,14 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the result of a video label detection task.</para>
+        /// <para>Retrieves the results of a video tagging task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before you call this operation, make sure that you have created a project (<a href="https://help.aliyun.com/document_detail/478273.html">Project</a>) in Intelligent Media Management. For more information, see <a href="https://help.aliyun.com/document_detail/478153.html">CreateProject</a>.</description></item>
-        /// <item><description>Before you call this operation, make sure that you have created a <a href="https://help.aliyun.com/document_detail/478223.html">video label detection task</a> and obtained the <c>TaskId</c> of the task.</description></item>
+        /// <item><description>Before calling this operation, ensure that you have created a project (<a href="https://help.aliyun.com/document_detail/478273.html">Project</a>) in Intelligent Media Management. For more information, see <a href="https://help.aliyun.com/document_detail/478153.html">Create a project</a>.</description></item>
+        /// <item><description>Before calling this operation, ensure that you have created a <a href="https://help.aliyun.com/document_detail/478223.html">video tagging task</a> and obtained the <c>TaskId</c> of the task.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -15995,7 +15878,7 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a video content moderation task.</para>
+        /// <para>Retrieves a video moderation task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16045,7 +15928,7 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a video content moderation task.</para>
+        /// <para>Retrieves a video moderation task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16095,7 +15978,7 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a video content moderation task.</para>
+        /// <para>Retrieves a video moderation task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16113,7 +15996,7 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a video content moderation task.</para>
+        /// <para>Retrieves a video moderation task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16535,7 +16418,7 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries batch processing tasks. You can query batch processing tasks based on conditions such task tags and status. The results can be sorted.</para>
+        /// <para>Queries a list of batch nodes. Supports sorting and conditional query based on conditions such as node labels and node status.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16601,7 +16484,7 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries batch processing tasks. You can query batch processing tasks based on conditions such task tags and status. The results can be sorted.</para>
+        /// <para>Queries a list of batch nodes. Supports sorting and conditional query based on conditions such as node labels and node status.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16667,7 +16550,7 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries batch processing tasks. You can query batch processing tasks based on conditions such task tags and status. The results can be sorted.</para>
+        /// <para>Queries a list of batch nodes. Supports sorting and conditional query based on conditions such as node labels and node status.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16685,7 +16568,7 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries batch processing tasks. You can query batch processing tasks based on conditions such task tags and status. The results can be sorted.</para>
+        /// <para>Queries a list of batch nodes. Supports sorting and conditional query based on conditions such as node labels and node status.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16708,7 +16591,7 @@ namespace AlibabaCloud.SDK.Imm20200930
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><em>Before calling this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</em>*</para>
+        /// <para><em>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</em>*</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -16775,7 +16658,7 @@ namespace AlibabaCloud.SDK.Imm20200930
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><em>Before calling this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</em>*</para>
+        /// <para><em>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</em>*</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -16842,7 +16725,7 @@ namespace AlibabaCloud.SDK.Imm20200930
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><em>Before calling this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</em>*</para>
+        /// <para><em>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</em>*</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -16865,7 +16748,7 @@ namespace AlibabaCloud.SDK.Imm20200930
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><em>Before calling this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</em>*</para>
+        /// <para><em>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</em>*</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -17323,12 +17206,12 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists tasks based on specific conditions, such as by time range and by tag.</para>
+        /// <para>Queries a list of nodes based on various conditions. You can use this operation to query nodes within a specified time range or search for nodes by using the tags specified during node creation.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you are familiar with the <a href="https://help.aliyun.com/document_detail/477042.html">billing</a> of Intelligent Media Management (IMM).</para>
+        /// <para><em>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</em>*</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -17424,12 +17307,12 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists tasks based on specific conditions, such as by time range and by tag.</para>
+        /// <para>Queries a list of nodes based on various conditions. You can use this operation to query nodes within a specified time range or search for nodes by using the tags specified during node creation.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you are familiar with the <a href="https://help.aliyun.com/document_detail/477042.html">billing</a> of Intelligent Media Management (IMM).</para>
+        /// <para><em>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</em>*</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -17525,12 +17408,12 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists tasks based on specific conditions, such as by time range and by tag.</para>
+        /// <para>Queries a list of nodes based on various conditions. You can use this operation to query nodes within a specified time range or search for nodes by using the tags specified during node creation.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you are familiar with the <a href="https://help.aliyun.com/document_detail/477042.html">billing</a> of Intelligent Media Management (IMM).</para>
+        /// <para><em>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</em>*</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -17548,12 +17431,12 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists tasks based on specific conditions, such as by time range and by tag.</para>
+        /// <para>Queries a list of nodes based on various conditions. You can use this operation to query nodes within a specified time range or search for nodes by using the tags specified during node creation.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you are familiar with the <a href="https://help.aliyun.com/document_detail/477042.html">billing</a> of Intelligent Media Management (IMM).</para>
+        /// <para><em>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</em>*</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -17571,7 +17454,7 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries triggers by tag or status.</para>
+        /// <para>Queries a list of trigger nodes, and supports sorting and conditional query based on conditions such as node labels and node status.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17637,7 +17520,7 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries triggers by tag or status.</para>
+        /// <para>Queries a list of trigger nodes, and supports sorting and conditional query based on conditions such as node labels and node status.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17703,7 +17586,7 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries triggers by tag or status.</para>
+        /// <para>Queries a list of trigger nodes, and supports sorting and conditional query based on conditions such as node labels and node status.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17721,7 +17604,7 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries triggers by tag or status.</para>
+        /// <para>Queries a list of trigger nodes, and supports sorting and conditional query based on conditions such as node labels and node status.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17745,8 +17628,8 @@ namespace AlibabaCloud.SDK.Imm20200930
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description><b>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</b></description></item>
-        /// <item><description>Before you call this operation, make sure that you have grouped all faces in the dataset (<a href="~~CreateDataset~~">CreateDataset</a>) by creating a face clustering task (<a href="~~CreateFigureClusteringTask~~">CreateFigureClusteringTask</a>).</description></item>
+        /// <item><description><b>Before calling this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</b></description></item>
+        /// <item><description>Before calling this operation, make sure that you have grouped all faces in the dataset (<a href="~~CreateDataset~~">CreateDataset</a>) by creating a face clustering task (<a href="~~CreateFigureClusteringTask~~">CreateFigureClusteringTask</a>).</description></item>
         /// </list>
         /// </description>
         /// 
@@ -17841,8 +17724,8 @@ namespace AlibabaCloud.SDK.Imm20200930
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description><b>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</b></description></item>
-        /// <item><description>Before you call this operation, make sure that you have grouped all faces in the dataset (<a href="~~CreateDataset~~">CreateDataset</a>) by creating a face clustering task (<a href="~~CreateFigureClusteringTask~~">CreateFigureClusteringTask</a>).</description></item>
+        /// <item><description><b>Before calling this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</b></description></item>
+        /// <item><description>Before calling this operation, make sure that you have grouped all faces in the dataset (<a href="~~CreateDataset~~">CreateDataset</a>) by creating a face clustering task (<a href="~~CreateFigureClusteringTask~~">CreateFigureClusteringTask</a>).</description></item>
         /// </list>
         /// </description>
         /// 
@@ -17937,8 +17820,8 @@ namespace AlibabaCloud.SDK.Imm20200930
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description><b>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</b></description></item>
-        /// <item><description>Before you call this operation, make sure that you have grouped all faces in the dataset (<a href="~~CreateDataset~~">CreateDataset</a>) by creating a face clustering task (<a href="~~CreateFigureClusteringTask~~">CreateFigureClusteringTask</a>).</description></item>
+        /// <item><description><b>Before calling this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</b></description></item>
+        /// <item><description>Before calling this operation, make sure that you have grouped all faces in the dataset (<a href="~~CreateDataset~~">CreateDataset</a>) by creating a face clustering task (<a href="~~CreateFigureClusteringTask~~">CreateFigureClusteringTask</a>).</description></item>
         /// </list>
         /// </description>
         /// 
@@ -17963,8 +17846,8 @@ namespace AlibabaCloud.SDK.Imm20200930
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description><b>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</b></description></item>
-        /// <item><description>Before you call this operation, make sure that you have grouped all faces in the dataset (<a href="~~CreateDataset~~">CreateDataset</a>) by creating a face clustering task (<a href="~~CreateFigureClusteringTask~~">CreateFigureClusteringTask</a>).</description></item>
+        /// <item><description><b>Before calling this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</b></description></item>
+        /// <item><description>Before calling this operation, make sure that you have grouped all faces in the dataset (<a href="~~CreateDataset~~">CreateDataset</a>) by creating a face clustering task (<a href="~~CreateFigureClusteringTask~~">CreateFigureClusteringTask</a>).</description></item>
         /// </list>
         /// </description>
         /// 
@@ -18299,14 +18182,14 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can call this operation to query the list of similar image clusters.</para>
+        /// <para>Queries the list of similar image clusters.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  Before you call this operation, make sure that you are familiar with the <a href="https://help.aliyun.com/document_detail/477042.html">billing</a> of Intelligent Media Management (IMM).****</para>
         /// <list type="bullet">
-        /// <item><description>Before you call this operation, you must call the <a href="https://help.aliyun.com/document_detail/611302.html">CreateSimilarImageClusteringTask</a> operation to cluster similar images in the dataset.</description></item>
+        /// <item><description><b>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</b></description></item>
+        /// <item><description>Before you call this operation, call the <a href="https://help.aliyun.com/document_detail/611302.html">CreateSimilarImageClusteringTask</a> operation to cluster similar images in the dataset.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -18373,14 +18256,14 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can call this operation to query the list of similar image clusters.</para>
+        /// <para>Queries the list of similar image clusters.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  Before you call this operation, make sure that you are familiar with the <a href="https://help.aliyun.com/document_detail/477042.html">billing</a> of Intelligent Media Management (IMM).****</para>
         /// <list type="bullet">
-        /// <item><description>Before you call this operation, you must call the <a href="https://help.aliyun.com/document_detail/611302.html">CreateSimilarImageClusteringTask</a> operation to cluster similar images in the dataset.</description></item>
+        /// <item><description><b>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</b></description></item>
+        /// <item><description>Before you call this operation, call the <a href="https://help.aliyun.com/document_detail/611302.html">CreateSimilarImageClusteringTask</a> operation to cluster similar images in the dataset.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -18447,14 +18330,14 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can call this operation to query the list of similar image clusters.</para>
+        /// <para>Queries the list of similar image clusters.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  Before you call this operation, make sure that you are familiar with the <a href="https://help.aliyun.com/document_detail/477042.html">billing</a> of Intelligent Media Management (IMM).****</para>
         /// <list type="bullet">
-        /// <item><description>Before you call this operation, you must call the <a href="https://help.aliyun.com/document_detail/611302.html">CreateSimilarImageClusteringTask</a> operation to cluster similar images in the dataset.</description></item>
+        /// <item><description><b>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</b></description></item>
+        /// <item><description>Before you call this operation, call the <a href="https://help.aliyun.com/document_detail/611302.html">CreateSimilarImageClusteringTask</a> operation to cluster similar images in the dataset.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -18473,14 +18356,14 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can call this operation to query the list of similar image clusters.</para>
+        /// <para>Queries the list of similar image clusters.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  Before you call this operation, make sure that you are familiar with the <a href="https://help.aliyun.com/document_detail/477042.html">billing</a> of Intelligent Media Management (IMM).****</para>
         /// <list type="bullet">
-        /// <item><description>Before you call this operation, you must call the <a href="https://help.aliyun.com/document_detail/611302.html">CreateSimilarImageClusteringTask</a> operation to cluster similar images in the dataset.</description></item>
+        /// <item><description><b>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</b></description></item>
+        /// <item><description>Before you call this operation, call the <a href="https://help.aliyun.com/document_detail/611302.html">CreateSimilarImageClusteringTask</a> operation to cluster similar images in the dataset.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -18499,14 +18382,14 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves stories and their information by using a conditional query.</para>
+        /// <para>Performs a conditional query for stories and their information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
         /// <item><description><b>Before calling this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</b></description></item>
-        /// <item><description>Before calling this operation, make sure that you have indexed files into a dataset by using bindings (<a href="https://help.aliyun.com/document_detail/478202.html">CreateBinding</a>) or active indexing (<a href="https://help.aliyun.com/document_detail/478166.html">IndexFileMeta</a> or <a href="https://help.aliyun.com/document_detail/478167.html">BatchIndexFileMeta</a>).</description></item>
+        /// <item><description>Before calling this operation, make sure that you have indexed files into a dataset by using the binding method (<a href="https://help.aliyun.com/document_detail/478202.html">CreateBinding</a>) or the active indexing method (<a href="https://help.aliyun.com/document_detail/478166.html">IndexFileMeta</a> or <a href="https://help.aliyun.com/document_detail/478167.html">BatchIndexFileMeta</a>).</description></item>
         /// <item><description>Before calling this operation, make sure that you have generated album stories by using the <a href="https://help.aliyun.com/document_detail/478193.html">Create a story</a> or <a href="https://help.aliyun.com/document_detail/478196.html">Create a custom story</a> operation.</description></item>
         /// </list>
         /// </description>
@@ -18628,14 +18511,14 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves stories and their information by using a conditional query.</para>
+        /// <para>Performs a conditional query for stories and their information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
         /// <item><description><b>Before calling this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</b></description></item>
-        /// <item><description>Before calling this operation, make sure that you have indexed files into a dataset by using bindings (<a href="https://help.aliyun.com/document_detail/478202.html">CreateBinding</a>) or active indexing (<a href="https://help.aliyun.com/document_detail/478166.html">IndexFileMeta</a> or <a href="https://help.aliyun.com/document_detail/478167.html">BatchIndexFileMeta</a>).</description></item>
+        /// <item><description>Before calling this operation, make sure that you have indexed files into a dataset by using the binding method (<a href="https://help.aliyun.com/document_detail/478202.html">CreateBinding</a>) or the active indexing method (<a href="https://help.aliyun.com/document_detail/478166.html">IndexFileMeta</a> or <a href="https://help.aliyun.com/document_detail/478167.html">BatchIndexFileMeta</a>).</description></item>
         /// <item><description>Before calling this operation, make sure that you have generated album stories by using the <a href="https://help.aliyun.com/document_detail/478193.html">Create a story</a> or <a href="https://help.aliyun.com/document_detail/478196.html">Create a custom story</a> operation.</description></item>
         /// </list>
         /// </description>
@@ -18757,14 +18640,14 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves stories and their information by using a conditional query.</para>
+        /// <para>Performs a conditional query for stories and their information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
         /// <item><description><b>Before calling this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</b></description></item>
-        /// <item><description>Before calling this operation, make sure that you have indexed files into a dataset by using bindings (<a href="https://help.aliyun.com/document_detail/478202.html">CreateBinding</a>) or active indexing (<a href="https://help.aliyun.com/document_detail/478166.html">IndexFileMeta</a> or <a href="https://help.aliyun.com/document_detail/478167.html">BatchIndexFileMeta</a>).</description></item>
+        /// <item><description>Before calling this operation, make sure that you have indexed files into a dataset by using the binding method (<a href="https://help.aliyun.com/document_detail/478202.html">CreateBinding</a>) or the active indexing method (<a href="https://help.aliyun.com/document_detail/478166.html">IndexFileMeta</a> or <a href="https://help.aliyun.com/document_detail/478167.html">BatchIndexFileMeta</a>).</description></item>
         /// <item><description>Before calling this operation, make sure that you have generated album stories by using the <a href="https://help.aliyun.com/document_detail/478193.html">Create a story</a> or <a href="https://help.aliyun.com/document_detail/478196.html">Create a custom story</a> operation.</description></item>
         /// </list>
         /// </description>
@@ -18784,14 +18667,14 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves stories and their information by using a conditional query.</para>
+        /// <para>Performs a conditional query for stories and their information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
         /// <item><description><b>Before calling this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</b></description></item>
-        /// <item><description>Before calling this operation, make sure that you have indexed files into a dataset by using bindings (<a href="https://help.aliyun.com/document_detail/478202.html">CreateBinding</a>) or active indexing (<a href="https://help.aliyun.com/document_detail/478166.html">IndexFileMeta</a> or <a href="https://help.aliyun.com/document_detail/478167.html">BatchIndexFileMeta</a>).</description></item>
+        /// <item><description>Before calling this operation, make sure that you have indexed files into a dataset by using the binding method (<a href="https://help.aliyun.com/document_detail/478202.html">CreateBinding</a>) or the active indexing method (<a href="https://help.aliyun.com/document_detail/478166.html">IndexFileMeta</a> or <a href="https://help.aliyun.com/document_detail/478167.html">BatchIndexFileMeta</a>).</description></item>
         /// <item><description>Before calling this operation, make sure that you have generated album stories by using the <a href="https://help.aliyun.com/document_detail/478193.html">Create a story</a> or <a href="https://help.aliyun.com/document_detail/478196.html">Create a custom story</a> operation.</description></item>
         /// </list>
         /// </description>
@@ -19179,12 +19062,12 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Resumes a batch processing task that is in the Suspended or Failed state.</para>
+        /// <para>Resumes a suspended or failed batch task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can resume a batch processing task only when the task is in the Suspended or Failed state. A batch processing task continues to provide services after you resume the task.</para>
+        /// <para>Only batch tasks in the Suspended or Failed state can be resumed. After a batch task is resumed, it continues to execute unfinished tasks.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -19230,12 +19113,12 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Resumes a batch processing task that is in the Suspended or Failed state.</para>
+        /// <para>Resumes a suspended or failed batch task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can resume a batch processing task only when the task is in the Suspended or Failed state. A batch processing task continues to provide services after you resume the task.</para>
+        /// <para>Only batch tasks in the Suspended or Failed state can be resumed. After a batch task is resumed, it continues to execute unfinished tasks.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -19281,12 +19164,12 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Resumes a batch processing task that is in the Suspended or Failed state.</para>
+        /// <para>Resumes a suspended or failed batch task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can resume a batch processing task only when the task is in the Suspended or Failed state. A batch processing task continues to provide services after you resume the task.</para>
+        /// <para>Only batch tasks in the Suspended or Failed state can be resumed. After a batch task is resumed, it continues to execute unfinished tasks.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -19304,12 +19187,12 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Resumes a batch processing task that is in the Suspended or Failed state.</para>
+        /// <para>Resumes a suspended or failed batch task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can resume a batch processing task only when the task is in the Suspended or Failed state. A batch processing task continues to provide services after you resume the task.</para>
+        /// <para>Only batch tasks in the Suspended or Failed state can be resumed. After a batch task is resumed, it continues to execute unfinished tasks.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -19332,7 +19215,7 @@ namespace AlibabaCloud.SDK.Imm20200930
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can resume only a trigger that is in the Suspended or Failed state. After you resume a trigger, the trigger continues to provide services as expected.</para>
+        /// <para>Only triggers in the Suspended or Failed state can be resumed. After a trigger is resumed, it continues to execute unfinished tasks.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -19383,7 +19266,7 @@ namespace AlibabaCloud.SDK.Imm20200930
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can resume only a trigger that is in the Suspended or Failed state. After you resume a trigger, the trigger continues to provide services as expected.</para>
+        /// <para>Only triggers in the Suspended or Failed state can be resumed. After a trigger is resumed, it continues to execute unfinished tasks.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -19434,7 +19317,7 @@ namespace AlibabaCloud.SDK.Imm20200930
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can resume only a trigger that is in the Suspended or Failed state. After you resume a trigger, the trigger continues to provide services as expected.</para>
+        /// <para>Only triggers in the Suspended or Failed state can be resumed. After a trigger is resumed, it continues to execute unfinished tasks.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -19457,7 +19340,7 @@ namespace AlibabaCloud.SDK.Imm20200930
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can resume only a trigger that is in the Suspended or Failed state. After you resume a trigger, the trigger continues to provide services as expected.</para>
+        /// <para>Only triggers in the Suspended or Failed state can be resumed. After a trigger is resumed, it continues to execute unfinished tasks.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -19475,14 +19358,14 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries face clusters that contain a specific face in an image. Each face cluster contains information such as bounding boxes and similarity.</para>
+        /// <para>Queries the figure clusters for all faces in a specified image. Each figure cluster includes information such as the face bounding box and similarity.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  Before you call this operation, make sure that you are familiar with the <a href="https://help.aliyun.com/document_detail/88317.html">billing</a> of Intelligent Media Management (IMM).****</para>
         /// <list type="bullet">
-        /// <item><description>Before you call this operation, make sure that you have created a face clustering task by calling the <a href="https://help.aliyun.com/document_detail/478180.html">CreateFigureClusteringTask</a> operation to cluster all faces in the dataset.</description></item>
+        /// <item><description><b>Before you use this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/88317.html">pricing</a> of Intelligent Media Management.</b></description></item>
+        /// <item><description>Before you call this operation, make sure that you have clustered all faces in the dataset by creating a figure clustering task (<a href="https://help.aliyun.com/document_detail/478180.html">CreateFigureClusteringTask</a>).</description></item>
         /// </list>
         /// </description>
         /// 
@@ -19543,14 +19426,14 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries face clusters that contain a specific face in an image. Each face cluster contains information such as bounding boxes and similarity.</para>
+        /// <para>Queries the figure clusters for all faces in a specified image. Each figure cluster includes information such as the face bounding box and similarity.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  Before you call this operation, make sure that you are familiar with the <a href="https://help.aliyun.com/document_detail/88317.html">billing</a> of Intelligent Media Management (IMM).****</para>
         /// <list type="bullet">
-        /// <item><description>Before you call this operation, make sure that you have created a face clustering task by calling the <a href="https://help.aliyun.com/document_detail/478180.html">CreateFigureClusteringTask</a> operation to cluster all faces in the dataset.</description></item>
+        /// <item><description><b>Before you use this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/88317.html">pricing</a> of Intelligent Media Management.</b></description></item>
+        /// <item><description>Before you call this operation, make sure that you have clustered all faces in the dataset by creating a figure clustering task (<a href="https://help.aliyun.com/document_detail/478180.html">CreateFigureClusteringTask</a>).</description></item>
         /// </list>
         /// </description>
         /// 
@@ -19611,14 +19494,14 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries face clusters that contain a specific face in an image. Each face cluster contains information such as bounding boxes and similarity.</para>
+        /// <para>Queries the figure clusters for all faces in a specified image. Each figure cluster includes information such as the face bounding box and similarity.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  Before you call this operation, make sure that you are familiar with the <a href="https://help.aliyun.com/document_detail/88317.html">billing</a> of Intelligent Media Management (IMM).****</para>
         /// <list type="bullet">
-        /// <item><description>Before you call this operation, make sure that you have created a face clustering task by calling the <a href="https://help.aliyun.com/document_detail/478180.html">CreateFigureClusteringTask</a> operation to cluster all faces in the dataset.</description></item>
+        /// <item><description><b>Before you use this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/88317.html">pricing</a> of Intelligent Media Management.</b></description></item>
+        /// <item><description>Before you call this operation, make sure that you have clustered all faces in the dataset by creating a figure clustering task (<a href="https://help.aliyun.com/document_detail/478180.html">CreateFigureClusteringTask</a>).</description></item>
         /// </list>
         /// </description>
         /// 
@@ -19637,14 +19520,14 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries face clusters that contain a specific face in an image. Each face cluster contains information such as bounding boxes and similarity.</para>
+        /// <para>Queries the figure clusters for all faces in a specified image. Each figure cluster includes information such as the face bounding box and similarity.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  Before you call this operation, make sure that you are familiar with the <a href="https://help.aliyun.com/document_detail/88317.html">billing</a> of Intelligent Media Management (IMM).****</para>
         /// <list type="bullet">
-        /// <item><description>Before you call this operation, make sure that you have created a face clustering task by calling the <a href="https://help.aliyun.com/document_detail/478180.html">CreateFigureClusteringTask</a> operation to cluster all faces in the dataset.</description></item>
+        /// <item><description><b>Before you use this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/88317.html">pricing</a> of Intelligent Media Management.</b></description></item>
+        /// <item><description>Before you call this operation, make sure that you have clustered all faces in the dataset by creating a figure clustering task (<a href="https://help.aliyun.com/document_detail/478180.html">CreateFigureClusteringTask</a>).</description></item>
         /// </list>
         /// </description>
         /// 
@@ -20651,12 +20534,12 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Suspends a batch processing task.</para>
+        /// <para>Pauses a running batch task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can suspend a batch processing task that is in the Running state. You can call the <a href="https://help.aliyun.com/document_detail/479914.html">ResumeBatch</a> operation to resume a batch processing task that is suspended.</para>
+        /// <para>You can pause a task when it is in the Running state. To resume the task, call the <a href="https://help.aliyun.com/document_detail/479914.html">ResumeBatch</a> operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -20702,12 +20585,12 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Suspends a batch processing task.</para>
+        /// <para>Pauses a running batch task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can suspend a batch processing task that is in the Running state. You can call the <a href="https://help.aliyun.com/document_detail/479914.html">ResumeBatch</a> operation to resume a batch processing task that is suspended.</para>
+        /// <para>You can pause a task when it is in the Running state. To resume the task, call the <a href="https://help.aliyun.com/document_detail/479914.html">ResumeBatch</a> operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -20753,12 +20636,12 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Suspends a batch processing task.</para>
+        /// <para>Pauses a running batch task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can suspend a batch processing task that is in the Running state. You can call the <a href="https://help.aliyun.com/document_detail/479914.html">ResumeBatch</a> operation to resume a batch processing task that is suspended.</para>
+        /// <para>You can pause a task when it is in the Running state. To resume the task, call the <a href="https://help.aliyun.com/document_detail/479914.html">ResumeBatch</a> operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -20776,12 +20659,12 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Suspends a batch processing task.</para>
+        /// <para>Pauses a running batch task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can suspend a batch processing task that is in the Running state. You can call the <a href="https://help.aliyun.com/document_detail/479914.html">ResumeBatch</a> operation to resume a batch processing task that is suspended.</para>
+        /// <para>You can pause a task when it is in the Running state. To resume the task, call the <a href="https://help.aliyun.com/document_detail/479914.html">ResumeBatch</a> operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -20799,12 +20682,12 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Suspends a running trigger.</para>
+        /// <para>Pauses a trigger that is in the Running state.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The operation can be used to suspend a trigger only in the Running state. If you want to resume a suspended trigger, call the <a href="https://help.aliyun.com/document_detail/479919.html">ResumeTrigger</a> operation.</para>
+        /// <para>You can pause a trigger when it is in the Running state. To resume execution, call the <a href="https://help.aliyun.com/document_detail/479919.html">ResumeTrigger</a> operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -20850,12 +20733,12 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Suspends a running trigger.</para>
+        /// <para>Pauses a trigger that is in the Running state.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The operation can be used to suspend a trigger only in the Running state. If you want to resume a suspended trigger, call the <a href="https://help.aliyun.com/document_detail/479919.html">ResumeTrigger</a> operation.</para>
+        /// <para>You can pause a trigger when it is in the Running state. To resume execution, call the <a href="https://help.aliyun.com/document_detail/479919.html">ResumeTrigger</a> operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -20901,12 +20784,12 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Suspends a running trigger.</para>
+        /// <para>Pauses a trigger that is in the Running state.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The operation can be used to suspend a trigger only in the Running state. If you want to resume a suspended trigger, call the <a href="https://help.aliyun.com/document_detail/479919.html">ResumeTrigger</a> operation.</para>
+        /// <para>You can pause a trigger when it is in the Running state. To resume execution, call the <a href="https://help.aliyun.com/document_detail/479919.html">ResumeTrigger</a> operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -20924,12 +20807,12 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Suspends a running trigger.</para>
+        /// <para>Pauses a trigger that is in the Running state.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The operation can be used to suspend a trigger only in the Running state. If you want to resume a suspended trigger, call the <a href="https://help.aliyun.com/document_detail/479919.html">ResumeTrigger</a> operation.</para>
+        /// <para>You can pause a trigger when it is in the Running state. To resume execution, call the <a href="https://help.aliyun.com/document_detail/479919.html">ResumeTrigger</a> operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -20947,14 +20830,14 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates information for a batch processing task, such as the data source configuration, data processing configuration, and tags.</para>
+        /// <para>Updates the information of a batch task, such as the input datasource config, data processing configurations, and batch task tags.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>You can update a batch processing task only when its status is Ready or Failed. The update does not change the current status of the task.</description></item>
-        /// <item><description>After the update, an incomplete batch processing task does not automatically resume. To resume the task, call the <a href="https://help.aliyun.com/document_detail/479914.html">ResumeBatch</a> operation.</description></item>
+        /// <item><description>When you update a batch task, the task can be updated only when its status is Ready or Failed. The update does not change the current task status.</description></item>
+        /// <item><description>After the update is complete, the previously unfinished batch task does not automatically resume execution. You can call the <a href="https://help.aliyun.com/document_detail/479914.html">ResumeBatch</a> operation to resume the execution of the batch task.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -21027,14 +20910,14 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates information for a batch processing task, such as the data source configuration, data processing configuration, and tags.</para>
+        /// <para>Updates the information of a batch task, such as the input datasource config, data processing configurations, and batch task tags.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>You can update a batch processing task only when its status is Ready or Failed. The update does not change the current status of the task.</description></item>
-        /// <item><description>After the update, an incomplete batch processing task does not automatically resume. To resume the task, call the <a href="https://help.aliyun.com/document_detail/479914.html">ResumeBatch</a> operation.</description></item>
+        /// <item><description>When you update a batch task, the task can be updated only when its status is Ready or Failed. The update does not change the current task status.</description></item>
+        /// <item><description>After the update is complete, the previously unfinished batch task does not automatically resume execution. You can call the <a href="https://help.aliyun.com/document_detail/479914.html">ResumeBatch</a> operation to resume the execution of the batch task.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -21107,14 +20990,14 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates information for a batch processing task, such as the data source configuration, data processing configuration, and tags.</para>
+        /// <para>Updates the information of a batch task, such as the input datasource config, data processing configurations, and batch task tags.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>You can update a batch processing task only when its status is Ready or Failed. The update does not change the current status of the task.</description></item>
-        /// <item><description>After the update, an incomplete batch processing task does not automatically resume. To resume the task, call the <a href="https://help.aliyun.com/document_detail/479914.html">ResumeBatch</a> operation.</description></item>
+        /// <item><description>When you update a batch task, the task can be updated only when its status is Ready or Failed. The update does not change the current task status.</description></item>
+        /// <item><description>After the update is complete, the previously unfinished batch task does not automatically resume execution. You can call the <a href="https://help.aliyun.com/document_detail/479914.html">ResumeBatch</a> operation to resume the execution of the batch task.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -21133,14 +21016,14 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates information for a batch processing task, such as the data source configuration, data processing configuration, and tags.</para>
+        /// <para>Updates the information of a batch task, such as the input datasource config, data processing configurations, and batch task tags.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>You can update a batch processing task only when its status is Ready or Failed. The update does not change the current status of the task.</description></item>
-        /// <item><description>After the update, an incomplete batch processing task does not automatically resume. To resume the task, call the <a href="https://help.aliyun.com/document_detail/479914.html">ResumeBatch</a> operation.</description></item>
+        /// <item><description>When you update a batch task, the task can be updated only when its status is Ready or Failed. The update does not change the current task status.</description></item>
+        /// <item><description>After the update is complete, the previously unfinished batch task does not automatically resume execution. You can call the <a href="https://help.aliyun.com/document_detail/479914.html">ResumeBatch</a> operation to resume the execution of the batch task.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -22223,7 +22106,7 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the information about a story, such as the story name and cover image.</para>
+        /// <para>Updates story information, such as the name and cover.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -22299,7 +22182,7 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the information about a story, such as the story name and cover image.</para>
+        /// <para>Updates story information, such as the name and cover.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -22375,7 +22258,7 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the information about a story, such as the story name and cover image.</para>
+        /// <para>Updates story information, such as the name and cover.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -22393,7 +22276,7 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the information about a story, such as the story name and cover image.</para>
+        /// <para>Updates story information, such as the name and cover.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -22411,14 +22294,14 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates information about a trigger, such as the input data source, data processing settings, and tags.</para>
+        /// <para>Updates trigger information, such as the input datasource config, data processing configurations, and trigger labels.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  You can update only a trigger that is in the Ready or Failed state. The update operation does not change the trigger status.</para>
         /// <list type="bullet">
-        /// <item><description>After you update a trigger, the uncompleted tasks under the original trigger are no longer executed. You can call the <a href="https://help.aliyun.com/document_detail/479916.html">ResumeTrigger</a> operation to resume the execution of the trigger.</description></item>
+        /// <item><description>Only trigger tasks in the Ready or Failed state can be updated. The update does not change the task status.</description></item>
+        /// <item><description>After the update is complete, previously unfinished trigger tasks are no longer executed. You can call the <a href="https://help.aliyun.com/document_detail/479916.html">ResumeTrigger</a> operation to resume the execution of the trigger task.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -22491,14 +22374,14 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates information about a trigger, such as the input data source, data processing settings, and tags.</para>
+        /// <para>Updates trigger information, such as the input datasource config, data processing configurations, and trigger labels.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  You can update only a trigger that is in the Ready or Failed state. The update operation does not change the trigger status.</para>
         /// <list type="bullet">
-        /// <item><description>After you update a trigger, the uncompleted tasks under the original trigger are no longer executed. You can call the <a href="https://help.aliyun.com/document_detail/479916.html">ResumeTrigger</a> operation to resume the execution of the trigger.</description></item>
+        /// <item><description>Only trigger tasks in the Ready or Failed state can be updated. The update does not change the task status.</description></item>
+        /// <item><description>After the update is complete, previously unfinished trigger tasks are no longer executed. You can call the <a href="https://help.aliyun.com/document_detail/479916.html">ResumeTrigger</a> operation to resume the execution of the trigger task.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -22571,14 +22454,14 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates information about a trigger, such as the input data source, data processing settings, and tags.</para>
+        /// <para>Updates trigger information, such as the input datasource config, data processing configurations, and trigger labels.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  You can update only a trigger that is in the Ready or Failed state. The update operation does not change the trigger status.</para>
         /// <list type="bullet">
-        /// <item><description>After you update a trigger, the uncompleted tasks under the original trigger are no longer executed. You can call the <a href="https://help.aliyun.com/document_detail/479916.html">ResumeTrigger</a> operation to resume the execution of the trigger.</description></item>
+        /// <item><description>Only trigger tasks in the Ready or Failed state can be updated. The update does not change the task status.</description></item>
+        /// <item><description>After the update is complete, previously unfinished trigger tasks are no longer executed. You can call the <a href="https://help.aliyun.com/document_detail/479916.html">ResumeTrigger</a> operation to resume the execution of the trigger task.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -22597,14 +22480,14 @@ namespace AlibabaCloud.SDK.Imm20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates information about a trigger, such as the input data source, data processing settings, and tags.</para>
+        /// <para>Updates trigger information, such as the input datasource config, data processing configurations, and trigger labels.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  You can update only a trigger that is in the Ready or Failed state. The update operation does not change the trigger status.</para>
         /// <list type="bullet">
-        /// <item><description>After you update a trigger, the uncompleted tasks under the original trigger are no longer executed. You can call the <a href="https://help.aliyun.com/document_detail/479916.html">ResumeTrigger</a> operation to resume the execution of the trigger.</description></item>
+        /// <item><description>Only trigger tasks in the Ready or Failed state can be updated. The update does not change the task status.</description></item>
+        /// <item><description>After the update is complete, previously unfinished trigger tasks are no longer executed. You can call the <a href="https://help.aliyun.com/document_detail/479916.html">ResumeTrigger</a> operation to resume the execution of the trigger task.</description></item>
         /// </list>
         /// </description>
         /// 

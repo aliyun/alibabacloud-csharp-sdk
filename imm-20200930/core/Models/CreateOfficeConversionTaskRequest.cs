@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         /// <para>The end page for the document conversion. The default value is -1, which indicates that all pages from the start page to the last page are converted.</para>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description><para>If the source file is a spreadsheet, you must specify the worksheet number (\<c>SheetIndex\\</c>).</para>
+        /// <item><description><para>If the source file is a spreadsheet, you must specify the worksheet number (`SheetIndex`).</para>
         /// </description></item>
         /// <item><description><para>If the document has many pages, we recommend that you convert them in batches. Otherwise, the conversion may time out.</para>
         /// </description></item>
@@ -183,7 +183,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public Notification Notification { get; set; }
 
         /// <summary>
-        /// <para>The page numbers to convert. This parameter has a higher priority than the \<c>StartPage\\</c> and \<c>EndPage\\</c> parameters. The format is as follows:</para>
+        /// <para>The page numbers to convert. This parameter has a higher priority than the `StartPage` and `EndPage` parameters. The format is as follows:</para>
         /// <list type="bullet">
         /// <item><description><para>Separate multiple page numbers with commas (,), for example, 1,2.</para>
         /// </description></item>
@@ -337,7 +337,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
 
         /// <summary>
         /// <para>The storage address of the source data.</para>
-        /// <para>The OSS address must be in the oss\://${Bucket}/${Object} format. \<c>${Bucket}\\</c> is the name of the OSS bucket that is in the same region as the current project. \<c>${Object}\\</c> is the full path of the file, including the file name extension.</para>
+        /// <para>The OSS address must be in the oss://${Bucket}/${Object} format. `${Bucket}` is the name of the OSS bucket that is in the same region as the current project. `${Object}` is the full path of the file, including the file name extension.</para>
         /// 
         /// <b>Example:</b>
         /// <para>oss://test-bucket/test-object</para>
@@ -378,7 +378,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
 
             /// <summary>
             /// <para>The OSS address of the source image.</para>
-            /// <para>The OSS address must be in the oss\://${Bucket}/${Object} format. ${Bucket} is the name of the OSS bucket that is in the same region as the current project. ${Object} is the full path of the file, including the file name extension.</para>
+            /// <para>The OSS address must be in the oss://${Bucket}/${Object} format. ${Bucket} is the name of the OSS bucket that is in the same region as the current project. ${Object} is the full path of the file, including the file name extension.</para>
             /// <para>Supported image formats: jpg, jp2, png, tiff, webp, bmp, and svg.</para>
             /// 
             /// <b>Example:</b>
@@ -445,7 +445,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         /// <para>The template for the output address of the converted document.</para>
         /// <para>The address must be in the <c>oss://{bucket}/{tags.custom}/{dirname}/{barename}.{autoext}</c> format. For more information, see <a href="https://help.aliyun.com/document_detail/465762.html">TargetURI templates</a>.</para>
         /// <remarks>
-        /// <para>Specify either this parameter or \<c>TargetURIPrefix\\</c>.</para>
+        /// <para>Specify either this parameter or `TargetURIPrefix`.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -457,9 +457,9 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
 
         /// <summary>
         /// <para>The prefix of the storage address for the output file after document conversion.</para>
-        /// <para>The prefix must be in the <c>oss://${Bucket}/${Prefix}/</c> format. \<c>${Bucket}\\</c> is the name of the OSS bucket that is in the same region as the current project. \<c>${Prefix}\\</c> is the prefix of the storage address for the output file.</para>
+        /// <para>The prefix must be in the <c>oss://${Bucket}/${Prefix}/</c> format. `${Bucket}` is the name of the OSS bucket that is in the same region as the current project. `${Prefix}` is the prefix of the storage address for the output file.</para>
         /// <remarks>
-        /// <para>Specify either this parameter or \<c>TargetURI\\</c>.</para>
+        /// <para>Specify either this parameter or `TargetURI`.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
 {
     public class Figure : TeaModel {
         /// <summary>
-        /// <para>The age.</para>
+        /// <para>Age</para>
         /// 
         /// <b>Example:</b>
         /// <para>29</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public long? Age { get; set; }
 
         /// <summary>
-        /// <para>The age standard deviation.</para>
+        /// <para>AgeSD</para>
         /// 
         /// <b>Example:</b>
         /// <para>5</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public float? AgeSD { get; set; }
 
         /// <summary>
-        /// <para>The face attractiveness score. A higher score indicates greater attractiveness. Valid values: 0 to 1.</para>
+        /// <para>Attractive</para>
         /// 
         /// <b>Example:</b>
         /// <para>0.96</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public float? Attractive { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the person has a beard.</para>
+        /// <para>Beard</para>
         /// 
         /// <b>Example:</b>
         /// <para>none</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string Beard { get; set; }
 
         /// <summary>
-        /// <para>The confidence score for whether the person has a beard. Valid values: 0 (lowest confidence) to 1 (highest confidence).</para>
+        /// <para>BeardConfidence</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -60,14 +60,14 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public float? BeardConfidence { get; set; }
 
         /// <summary>
-        /// <para>The face boundary information.</para>
+        /// <para>Boundary</para>
         /// </summary>
         [NameInMap("Boundary")]
         [Validation(Required=false)]
         public Boundary Boundary { get; set; }
 
         /// <summary>
-        /// <para>The emotion.</para>
+        /// <para>Emotion</para>
         /// 
         /// <b>Example:</b>
         /// <para>happiness</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string Emotion { get; set; }
 
         /// <summary>
-        /// <para>The emotion confidence score. Valid values: 0 (lowest confidence) to 1 (highest confidence).</para>
+        /// <para>EmotionConfidence</para>
         /// 
         /// <b>Example:</b>
         /// <para>0.707845687866210</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public float? EmotionConfidence { get; set; }
 
         /// <summary>
-        /// <para>The face quality score, which evaluates whether the image quality is suitable for face recognition. A higher score indicates better quality. Valid values: 0 to 1.</para>
+        /// <para>FaceQuality</para>
         /// 
         /// <b>Example:</b>
         /// <para>0.960875928401947</para>
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public float? FaceQuality { get; set; }
 
         /// <summary>
-        /// <para>The clustering confidence score. Valid values: 0 (lowest confidence) to 1 (highest confidence).</para>
+        /// <para>FigureClusterConfidence</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -107,13 +107,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public float? FigureClusterConfidence { get; set; }
 
         /// <summary>
-        /// <para>The figure cluster ID. The following reserved special cluster ID names are included:</para>
-        /// <list type="bullet">
-        /// <item><description><para>figure-cluster-id-independent: The face does not currently belong to any suitable group. After new images are added to the dataset and face clustering is performed, the face may be assigned to a group.</para>
-        /// </description></item>
-        /// <item><description><para>figure-cluster-id-unavailable: The face has not been clustered yet. This means that after new images were added to the dataset, face clustering has not been performed.</para>
-        /// </description></item>
-        /// </list>
+        /// <para>FigureClusterId</para>
         /// 
         /// <b>Example:</b>
         /// <para>Cluster-dbe72fec-b84c-4ab6-885b-3678e64****</para>
@@ -123,7 +117,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string FigureClusterId { get; set; }
 
         /// <summary>
-        /// <para>The confidence score of the figure object. Valid values: 0 (lowest confidence) to 1 (highest confidence).</para>
+        /// <para>FigureConfidence</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -133,7 +127,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public float? FigureConfidence { get; set; }
 
         /// <summary>
-        /// <para>The ID of the figure object.</para>
+        /// <para>FigureId</para>
         /// 
         /// <b>Example:</b>
         /// <para>868a9e74-cde5-4c7a-9013-28bb984****</para>
@@ -143,7 +137,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string FigureId { get; set; }
 
         /// <summary>
-        /// <para>The figure type.</para>
+        /// <para>FigureType</para>
         /// 
         /// <b>Example:</b>
         /// <para>face</para>
@@ -153,7 +147,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string FigureType { get; set; }
 
         /// <summary>
-        /// <para>The gender.</para>
+        /// <para>Gender</para>
         /// 
         /// <b>Example:</b>
         /// <para>female</para>
@@ -163,7 +157,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string Gender { get; set; }
 
         /// <summary>
-        /// <para>The gender confidence score. Valid values: 0 (lowest confidence) to 1 (highest confidence).</para>
+        /// <para>GenderConfidence</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -173,7 +167,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public float? GenderConfidence { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the person is wearing glasses.</para>
+        /// <para>Glasses</para>
         /// 
         /// <b>Example:</b>
         /// <para>none</para>
@@ -183,7 +177,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string Glasses { get; set; }
 
         /// <summary>
-        /// <para>The confidence score for whether the person is wearing glasses. Valid values: 0 (lowest confidence) to 1 (highest confidence).</para>
+        /// <para>GlassesConfidence</para>
         /// 
         /// <b>Example:</b>
         /// <para>0.8</para>
@@ -193,7 +187,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public float? GlassesConfidence { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the person is wearing a hat.</para>
+        /// <para>Hat</para>
         /// 
         /// <b>Example:</b>
         /// <para>none</para>
@@ -203,7 +197,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string Hat { get; set; }
 
         /// <summary>
-        /// <para>The confidence score for whether the person is wearing a hat. Valid values: 0 (lowest confidence) to 1 (highest confidence).</para>
+        /// <para>HatConfidence</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -212,15 +206,12 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         [Validation(Required=false)]
         public float? HatConfidence { get; set; }
 
-        /// <summary>
-        /// <para>The head pose information.</para>
-        /// </summary>
         [NameInMap("HeadPose")]
         [Validation(Required=false)]
         public HeadPose HeadPose { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the person is wearing a mask.</para>
+        /// <para>Mask</para>
         /// 
         /// <b>Example:</b>
         /// <para>none</para>
@@ -230,7 +221,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string Mask { get; set; }
 
         /// <summary>
-        /// <para>The confidence score for whether the person is wearing a mask. Valid values: 0 (lowest confidence) to 1 (highest confidence).</para>
+        /// <para>MaskConfidence</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -240,7 +231,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public float? MaskConfidence { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the mouth is open.</para>
+        /// <para>Mouth</para>
         /// 
         /// <b>Example:</b>
         /// <para>close</para>
@@ -250,7 +241,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string Mouth { get; set; }
 
         /// <summary>
-        /// <para>The confidence score for whether the mouth is open. Valid values: 0 (lowest confidence) to 1 (highest confidence).</para>
+        /// <para>MouthConfidence</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -260,7 +251,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public float? MouthConfidence { get; set; }
 
         /// <summary>
-        /// <para>The sharpness score. A higher score indicates a clearer face. Valid values: 0 to 1.</para>
+        /// <para>Sharpness</para>
         /// 
         /// <b>Example:</b>
         /// <para>0.7</para>

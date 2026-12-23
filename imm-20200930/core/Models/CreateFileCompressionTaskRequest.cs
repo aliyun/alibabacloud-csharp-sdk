@@ -52,9 +52,9 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string ProjectName { get; set; }
 
         /// <summary>
-        /// <para>The address where the file manifest is stored. The file manifest stores the \<c>Sources\\</c> structure in JSON format on OSS. This is suitable for scenarios with many files to package.</para>
+        /// <para>The address where the file manifest is stored. The file manifest stores the `Sources` structure in JSON format on OSS. This is suitable for scenarios with many files to package.</para>
         /// <remarks>
-        /// <para>Specify either this parameter or <c>Sources</c>. In the manifest file, the <c>URI</c> parameter is required and the <c>Alias</c> parameter is optional. \<c>SourceManifestURI\\</c> supports up to 80,000 packaging rules.</para>
+        /// <para>Specify either this parameter or <c>Sources</c>. In the manifest file, the <c>URI</c> parameter is required and the <c>Alias</c> parameter is optional. `SourceManifestURI` supports up to 80,000 packaging rules.</para>
         /// <remarks>
         /// <para>Warning: When you save the content to OSS, specify the OSS address of the file for this parameter.</para>
         /// </remarks>
@@ -73,9 +73,9 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         /// <summary>
         /// <para>A list of files to package and their packaging rules.</para>
         /// <remarks>
-        /// <para>Specify either this parameter or \<c>SourceManifestURI\\</c>. \<c>Sources\\</c> supports a maximum of 100 packaging rules.</para>
+        /// <para>Specify either this parameter or `SourceManifestURI`. `Sources` supports a maximum of 100 packaging rules.</para>
         /// <remarks>
-        /// <para>Warning: If you have more than 100 packaging rules, use the \<c>SourceManifestURI\\</c> parameter.</para>
+        /// <para>Warning: If you have more than 100 packaging rules, use the `SourceManifestURI` parameter.</para>
         /// </remarks>
         /// </remarks>
         /// </summary>
@@ -101,7 +101,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
             /// <list type="bullet">
             /// <item><description><para>Avoid creating files with duplicate names during the renaming process. If duplicate names exist, you may not be able to decompress the file in the compressed package. This depends on the decompression program you use.</para>
             /// </description></item>
-            /// <item><description><para>Format requirement: The value must start with a forward slash (\<c>/\\</c>), such as <c>/new-dir/alias.doc</c>.</para>
+            /// <item><description><para>Format requirement: The value must start with a forward slash (`/`), such as <c>/new-dir/alias.doc</c>.</para>
             /// </description></item>
             /// </list>
             /// </remarks>
@@ -131,11 +131,11 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
 
             /// <summary>
             /// <para>The OSS address of the directory or file to package.</para>
-            /// <para>The OSS address must be in the \<c>oss\\://${Bucket}/${Object}\\</c> format. \<c>${Bucket}\\</c> is the name of the OSS bucket that is in the same region as the current project. \<c>${Object}\\</c> is described as follows:</para>
+            /// <para>The OSS address must be in the `oss://${Bucket}/${Object}` format. `${Bucket}` is the name of the OSS bucket that is in the same region as the current project. `${Object}` is described as follows:</para>
             /// <list type="bullet">
-            /// <item><description><para>To package a directory, \<c>${Object}\\</c> is the directory name.</para>
+            /// <item><description><para>To package a directory, `${Object}` is the directory name.</para>
             /// </description></item>
-            /// <item><description><para>To package a file, \<c>${Object}\\</c> is the full path of the file, including the file name extension.</para>
+            /// <item><description><para>To package a file, `${Object}` is the full path of the file, including the file name extension.</para>
             /// </description></item>
             /// </list>
             /// 
@@ -150,7 +150,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
 
         /// <summary>
         /// <para>The OSS address of the output file. The compressed file is named after the file name in this path, such as <c>name.zip</c>.</para>
-        /// <para>The OSS address must be in the \<c>oss\\://${Bucket}/${Object}\\</c> format. \<c>${Bucket}\\</c> is the name of the OSS bucket that is in the same region as the current project. \<c>${Object}\\</c> is the full path of the file, including the file name extension.</para>
+        /// <para>The OSS address must be in the `oss://${Bucket}/${Object}` format. `${Bucket}` is the name of the OSS bucket that is in the same region as the current project. `${Object}` is the full path of the file, including the file name extension.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

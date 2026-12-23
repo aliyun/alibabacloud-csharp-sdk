@@ -87,9 +87,6 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
 
         /// <summary>
         /// <para>The description of the project.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>test project</para>
         /// </summary>
         [NameInMap("Description")]
         [Validation(Required=false)]

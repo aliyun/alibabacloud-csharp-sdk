@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string CredentialConfigShrink { get; set; }
 
         /// <summary>
-        /// <para>The interval for video snapshots, in seconds. The value can be an integer from 1 to 600. The default value is 1.</para>
+        /// <para>The interval at which video frames are captured, in seconds. Valid values: 1 to 600. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public long? Interval { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of frames that can be captured for this detection task. The value can be an integer from 5 to 3,600. The default value is 200.</para>
+        /// <para>The maximum number of frames that the system captures for the video in the current detection task. Valid values: 5 to 3600. Default value: 200.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -37,14 +37,14 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public long? MaxFrames { get; set; }
 
         /// <summary>
-        /// <para>The notification configuration. For the format of asynchronous notification messages, see the metadata index section in <a href="https://help.aliyun.com/document_detail/2743997.html">Asynchronous notification message format</a>.</para>
+        /// <para>The message notification configuration. For more information, see the Notification parameter. For the format of asynchronous notification messages, see the Metadata index section in <a href="https://help.aliyun.com/document_detail/2743997.html">Asynchronous notification message format</a>.</para>
         /// </summary>
         [NameInMap("Notification")]
         [Validation(Required=false)]
         public string NotificationShrink { get; set; }
 
         /// <summary>
-        /// <para>The name of the project. For more information about how to get the project name, see <a href="https://help.aliyun.com/document_detail/478153.html">Create a project</a>.</para>
+        /// <para>The name of the project. For more information about how to obtain the project name, see <a href="https://help.aliyun.com/document_detail/478153.html">Create a project</a>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -62,8 +62,8 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string ScenesShrink { get; set; }
 
         /// <summary>
-        /// <para>The OSS URI of the video.</para>
-        /// <para>The OSS URI must follow the format oss\://${Bucket}/${Object}. <c>${Bucket}</c> is the name of the OSS bucket in the same region as the project. <c>${Object}</c> is the full path of the file, including the file name extension.</para>
+        /// <para>The OSS URL of the video.</para>
+        /// <para>The OSS URL format is oss://${Bucket}/${Object}. ${Bucket} is the name of the OSS bucket that resides in the same region as the current project. ${Object} is the full path of the file, including the file name extension.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string SourceURI { get; set; }
 
         /// <summary>
-        /// <para>Custom tags used to search for tasks.</para>
+        /// <para>The custom tag information, which is used to search for tasks.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;test&quot;: &quot;val1&quot;}</para>
@@ -84,7 +84,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string TagsShrink { get; set; }
 
         /// <summary>
-        /// <para>Custom information that is returned in the asynchronous notification message. Use this information to associate the notification message with your internal system. The maximum length is 2,048 bytes.</para>
+        /// <para>The custom user information. This information is returned in the asynchronous message notification to help you associate and process the message notification in your system. The maximum length is 2,048 bytes.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;ID&quot;: &quot;user1&quot;,&quot;Name&quot;: &quot;test-user1&quot;,&quot;Avatar&quot;: &quot;<a href="http://example.com?id=user1%22%7D">http://example.com?id=user1&quot;}</a></para>

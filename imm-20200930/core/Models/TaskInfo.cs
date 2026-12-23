@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The end time of the task.</para>
+        /// <para>The task end time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2021-12-24T03:01:49.480109219Z</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The progress of the task.</para>
+        /// <para>The task progress.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public int? Progress { get; set; }
 
         /// <summary>
-        /// <para>The start time of the task.</para>
+        /// <para>The task start time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2021-12-24T03:01:41.662060377Z</para>
@@ -60,11 +60,14 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string StartTime { get; set; }
 
         /// <summary>
-        /// <para>The status of the task. Valid values:</para>
+        /// <para>The task running status. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>Running: The task is running.</description></item>
-        /// <item><description>Succeeded: The task is successful.</description></item>
-        /// <item><description>Failed: The task failed.</description></item>
+        /// <item><description><para>Running: The task is running.</para>
+        /// </description></item>
+        /// <item><description><para>Succeeded: The task succeeded.</para>
+        /// </description></item>
+        /// <item><description><para>Failed: The task failed.</para>
+        /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -75,14 +78,17 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>The tags of the task. You can search for tasks by tag.</para>
+        /// <para>The tag information of the task, used to search for tasks by tag.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;key&quot;: &quot;val&quot;}</para>
         /// </summary>
         [NameInMap("Tags")]
         [Validation(Required=false)]
         public Dictionary<string, object> Tags { get; set; }
 
         /// <summary>
-        /// <para>The ID of the task.</para>
+        /// <para>The task ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>c2b277b9-0d30-4882-ad6d-ad661382****</para>
@@ -92,7 +98,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string TaskId { get; set; }
 
         /// <summary>
-        /// <para>The parameter definition in the JSON string format. For more information, see the Request parameters section of the topic about an asynchronous processing task.</para>
+        /// <para>The format is a JSON string. The content refers to the request parameter definitions for various data processing asynchronous nodes.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{
@@ -107,7 +113,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string TaskRequestDefinition { get; set; }
 
         /// <summary>
-        /// <para>The type of the task.</para>
+        /// <para>The task type.</para>
         /// 
         /// <b>Example:</b>
         /// <para>VideoLabelClassification</para>
@@ -117,7 +123,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string TaskType { get; set; }
 
         /// <summary>
-        /// <para>The custom user data.</para>
+        /// <para>The user-defined data.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;ID&quot;: &quot;user1&quot;,&quot;Name&quot;: &quot;test-user1&quot;,&quot;Avatar&quot;: &quot;<a href="http://example.com?id=user1%22%7D">http://example.com?id=user1&quot;}</a></para>

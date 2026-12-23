@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
 {
     public class Dataset : TeaModel {
         /// <summary>
-        /// <para>The number of OSS buckets currently bound to the dataset.</para>
+        /// <para>The current number of OSS buckets bound to the dataset.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string CreateTime { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of bindings allowed for each dataset.</para>
+        /// <para>The maximum number of bindings for each dataset.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public long? DatasetMaxBindCount { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of metadata entities allowed in the dataset.</para>
+        /// <para>The maximum number of metadata entities in the dataset.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10000000000</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public long? DatasetMaxEntityCount { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of files allowed in the dataset.</para>
+        /// <para>The maximum number of files in the dataset.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100000000</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public long? DatasetMaxFileCount { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of metadata relationships allowed in the dataset.</para>
+        /// <para>The maximum number of metadata relations in the dataset.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100000000000</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public long? DatasetMaxRelationCount { get; set; }
 
         /// <summary>
-        /// <para>The maximum total file size allowed in the dataset, in bytes.</para>
+        /// <para>The maximum total size of files in the dataset, in bytes.</para>
         /// 
         /// <b>Example:</b>
         /// <para>90000000000000000</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public long? DatasetMaxTotalFileSize { get; set; }
 
         /// <summary>
-        /// <para>The dataset name.</para>
+        /// <para>The name of the dataset.</para>
         /// 
         /// <b>Example:</b>
         /// <para>dataset001</para>
@@ -93,7 +93,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         /// <para>The description of the dataset.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>测试数据集</para>
+        /// <para>Test dataset</para>
         /// </summary>
         [NameInMap("Description")]
         [Validation(Required=false)]
@@ -110,7 +110,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public long? FileCount { get; set; }
 
         /// <summary>
-        /// <para>The project name.</para>
+        /// <para>The name of the project.</para>
         /// 
         /// <b>Example:</b>
         /// <para>immtest</para>
@@ -120,17 +120,17 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string ProjectName { get; set; }
 
         /// <summary>
-        /// <para>The workflow template ID.</para>
+        /// <para>The ID of the workflow template.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>DefaultId</para>
+        /// <para>Official:ImageManagement</para>
         /// </summary>
         [NameInMap("TemplateId")]
         [Validation(Required=false)]
         public string TemplateId { get; set; }
 
         /// <summary>
-        /// <para>The total file size in the dataset, in bytes.</para>
+        /// <para>The total size of files in the dataset, in bytes.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100000</para>
@@ -140,9 +140,9 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public long? TotalFileSize { get; set; }
 
         /// <summary>
-        /// <para>The timestamp when the dataset was last modified, in RFC3339Nano format.</para>
+        /// <para>The timestamp when the dataset was last updated, in RFC3339Nano format.</para>
         /// <remarks>
-        /// <para>If the dataset has not been updated since it was created, this timestamp is the same as the creation timestamp.</para>
+        /// <para>After a dataset is created, if the dataset has not been updated, the update timestamp is the same as the creation timestamp.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

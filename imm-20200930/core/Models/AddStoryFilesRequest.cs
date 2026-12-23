@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
 {
     public class AddStoryFilesRequest : TeaModel {
         /// <summary>
-        /// <para>The name of the dataset.</para>
+        /// <para>The dataset name.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string DatasetName { get; set; }
 
         /// <summary>
-        /// <para>The objects that you want to add.</para>
+        /// <para>The list of files to add.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("Files")]
@@ -29,8 +29,8 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public List<AddStoryFilesRequestFiles> Files { get; set; }
         public class AddStoryFilesRequestFiles : TeaModel {
             /// <summary>
-            /// <para>The URI of the object.</para>
-            /// <para>Specify the OSS URI in the oss://${Bucket}/${Object} format, where <c>${Bucket}</c> is the name of the bucket in the same region as the current project and <c>${Object}</c> is the path of the object with the extension included.</para>
+            /// <para>The storage location of the file.</para>
+            /// <para>The OSS address format is oss://${Bucket}/${Object}, where <c>${Bucket}</c> is the name of the OSS bucket that resides in the same area as the current project, and <c>${Object}</c> is the full path of the file including the file name extension.</para>
             /// 
             /// <b>Example:</b>
             /// <para>oss://test-bucket/test-object</para>
@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         }
 
         /// <summary>
-        /// <para>The ID of the story.</para>
+        /// <para>The story ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -53,7 +53,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string ObjectId { get; set; }
 
         /// <summary>
-        /// <para>The name of the project.</para>
+        /// <para>The project name.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

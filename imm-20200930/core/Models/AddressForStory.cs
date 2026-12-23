@@ -13,7 +13,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         /// <para>The city.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>杭州市</para>
+        /// <para>Hangzhou</para>
         /// </summary>
         [NameInMap("City")]
         [Validation(Required=false)]
@@ -23,7 +23,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         /// <para>The country.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>中国</para>
+        /// <para>China</para>
         /// </summary>
         [NameInMap("Country")]
         [Validation(Required=false)]
@@ -33,7 +33,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         /// <para>The district.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>滨江区</para>
+        /// <para>Binjiang District</para>
         /// </summary>
         [NameInMap("District")]
         [Validation(Required=false)]
@@ -43,7 +43,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         /// <para>The province.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>浙江省</para>
+        /// <para>Zhejiang Province</para>
         /// </summary>
         [NameInMap("Province")]
         [Validation(Required=false)]
@@ -53,7 +53,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         /// <para>The township.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>长河街道</para>
+        /// <para>Changhe Subdistrict</para>
         /// </summary>
         [NameInMap("Township")]
         [Validation(Required=false)]

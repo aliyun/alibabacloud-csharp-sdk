@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
 {
     public class GetDecodeBlindWatermarkResultRequest : TeaModel {
         /// <summary>
-        /// <para>The project name. For information about how to obtain the project name, see <a href="https://help.aliyun.com/document_detail/478153.html">Create a project</a>.</para>
+        /// <para>The name of the project. For more information, see <a href="https://help.aliyun.com/document_detail/478153.html">Create a project</a>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string ProjectName { get; set; }
 
         /// <summary>
-        /// <para>The task ID. You can obtain the task ID from the response parameters of the blind watermark extraction task creation operation.</para>
+        /// <para>The task ID. You can obtain the task ID from the response parameters of the operation that creates an image blind watermark extraction task.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

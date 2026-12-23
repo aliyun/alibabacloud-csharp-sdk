@@ -10,17 +10,17 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
 {
     public class CreateArchiveFileInspectionTaskRequest : TeaModel {
         /// <summary>
-        /// <para><b>Leave this parameter empty if you do not have special requirements.</b></para>
-        /// <para>The configuration for chained authorization. This parameter is not required. For more information, see <a href="https://help.aliyun.com/document_detail/465340.html">Use chained authorization to access resources of other entities</a>.</para>
+        /// <para><b>Leave this parameter empty unless otherwise required.</b></para>
+        /// <para>The chain authorization configuration. This parameter is optional. For more information, see <a href="https://help.aliyun.com/document_detail/465340.html">Use chain authorization to access resources of other entities</a>.</para>
         /// </summary>
         [NameInMap("CredentialConfig")]
         [Validation(Required=false)]
         public CredentialConfig CredentialConfig { get; set; }
 
         /// <summary>
-        /// <para>The notification configuration. For more information, see Notification. For the format of asynchronous notification messages, see <a href="https://help.aliyun.com/document_detail/2743997.html">Asynchronous notification message format</a>.</para>
+        /// <para>The message notification configuration. For details, click Notification. For the format of asynchronous notification messages, see <a href="https://help.aliyun.com/document_detail/2743997.html">Asynchronous notification message format</a>.</para>
         /// <remarks>
-        /// <para>Currently, API callbacks in IMM do not support custom webhook addresses. Use MNS instead.</para>
+        /// <para>Currently, Intelligent Media Management does not support specifying a callback URL for API call callbacks. Use MNS.</para>
         /// </remarks>
         /// </summary>
         [NameInMap("Notification")]
@@ -28,7 +28,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public Notification Notification { get; set; }
 
         /// <summary>
-        /// <para>The password of the compressed file. If the file is encrypted, provide the password to inspect its contents.</para>
+        /// <para>The password to compress the file. If the file is encrypted and compressed, you must provide the password to view the information in the compressed file.</para>
         /// 
         /// <b>Example:</b>
         /// <para>123456</para>
@@ -38,7 +38,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string Password { get; set; }
 
         /// <summary>
-        /// <para>The project name. For more information, see <a href="https://help.aliyun.com/document_detail/478153.html">Create a project</a>.</para>
+        /// <para>The name of the project. For more information about how to obtain the project name, see <a href="https://help.aliyun.com/document_detail/478153.html">Create a project</a>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -49,8 +49,8 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string ProjectName { get; set; }
 
         /// <summary>
-        /// <para>The location of the compressed file.</para>
-        /// <para>The Object Storage Service (OSS) URI must be in the oss\://${Bucket}/${Object} format. In this format, <c>${Bucket}</c> is the name of the OSS bucket that is in the same region as the current project, and <c>${Object}</c> is the full path of the file, including the file name extension.</para>
+        /// <para>The storage location of the archive.</para>
+        /// <para>The OSS address format is oss://${Bucket}/${Object}, where <c>${Bucket}</c> is the name of the OSS bucket that resides in the same region as the current project, and <c>${Object}</c> is the full path of compressed file, including compressed file name extension.</para>
         /// 
         /// <b>Example:</b>
         /// <para>oss://bucket/test-object.zip</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string SourceURI { get; set; }
 
         /// <summary>
-        /// <para>Custom information that is returned in the asynchronous notification message. You can use this information to associate the notification message with your services. The maximum length is 2,048 bytes.</para>
+        /// <para>The custom user data. This data is returned in asynchronous message notifications to help you associate and process the notifications in your system. The maximum length is 2,048 bytes.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test-data</para>

@@ -1,3 +1,6 @@
+2026-12-23 Version: 5.0.3
+- Generated csharp 2020-09-30 for imm.
+
 2026-10-22 Version: 5.0.2
 - Update API ListBindings: add request parameters URI.
 

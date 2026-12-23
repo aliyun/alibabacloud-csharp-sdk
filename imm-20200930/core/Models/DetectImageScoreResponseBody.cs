@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
 {
     public class DetectImageScoreResponseBody : TeaModel {
         /// <summary>
-        /// <para>The quality score of the image.</para>
+        /// <para>The image score.</para>
         /// </summary>
         [NameInMap("ImageScore")]
         [Validation(Required=false)]
         public DetectImageScoreResponseBodyImageScore ImageScore { get; set; }
         public class DetectImageScoreResponseBodyImageScore : TeaModel {
             /// <summary>
-            /// <para>The overall quality score.</para>
+            /// <para>The overall visual quality score of the image.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0.6</para>
@@ -29,7 +29,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>6E93D6C9-5AC0-49F9-914D-E02678D3****</para>

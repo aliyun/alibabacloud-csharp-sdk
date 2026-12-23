@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public TimeRange CreateTimeRange { get; set; }
 
         /// <summary>
-        /// <para>The custom label key-value pairs. Only stories that match the specified label pairs are returned.</para>
+        /// <para>The custom label key-value pairs. Only stories that match the specified label pairs are queried.</para>
         /// 
         /// <b>Example:</b>
         /// <para>key=value</para>
@@ -55,7 +55,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public long? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination token. If this parameter is left empty, the query starts from the beginning. To query the next page, set this parameter to the NextToken value returned in the previous call.</para>
+        /// <para>The pagination token. If the query results are paginated, this parameter specifies the position from which the query starts. If this parameter is left empty, the query starts from the beginning. If you query the next page, you must set this parameter to the value of NextToken returned from the previous call.</para>
         /// 
         /// <b>Example:</b>
         /// <para>MTIzNDU2Nzg6aW1tdGVzdDpleGFtcGxlYnVja2V0OmRhdGFzZXQwMDE6b3NzOi8vZXhhbXBsZWJ1Y2tldC9zYW1wbGVvYmplY3QxLmpw****</para>
@@ -168,11 +168,12 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         /// <summary>
         /// <para>Specifies whether to return empty stories. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>true: Returns empty stories. This is the default value.</para>
+        /// <item><description><para>true: Returns empty stories.</para>
         /// </description></item>
         /// <item><description><para>false: Does not return empty stories.</para>
         /// </description></item>
         /// </list>
+        /// <para>Default value: true.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

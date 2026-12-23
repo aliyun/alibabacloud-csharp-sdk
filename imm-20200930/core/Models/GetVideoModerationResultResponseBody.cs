@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The time when the task ended. The value is a UTC timestamp in ISO 8601 format with millisecond precision.</para>
+        /// <para>The task end time. Format: ISO 8601 UTC timestamp (millisecond precision).</para>
         /// 
         /// <b>Example:</b>
         /// <para>2023-04-03T10:20:56.87Z</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The content moderation details.</para>
+        /// <para>The moderation details.</para>
         /// </summary>
         [NameInMap("ModerationResult")]
         [Validation(Required=false)]
@@ -64,14 +64,14 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
             public List<string> Categories { get; set; }
 
             /// <summary>
-            /// <para>The frame-related information for video and animated image moderation.</para>
+            /// <para>The information about the frames detected in the video or animated image.</para>
             /// </summary>
             [NameInMap("Frames")]
             [Validation(Required=false)]
             public GetVideoModerationResultResponseBodyModerationResultFrames Frames { get; set; }
             public class GetVideoModerationResultResponseBodyModerationResultFrames : TeaModel {
                 /// <summary>
-                /// <para>The frames that contain violations.</para>
+                /// <para>The non-compliant frames.</para>
                 /// </summary>
                 [NameInMap("BlockFrames")]
                 [Validation(Required=false)]
@@ -88,7 +88,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
                     public string Label { get; set; }
 
                     /// <summary>
-                    /// <para>The offset of the frame.</para>
+                    /// <para>The frame offset.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1</para>
@@ -98,7 +98,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
                     public int? Offset { get; set; }
 
                     /// <summary>
-                    /// <para>The confidence score of the violation.</para>
+                    /// <para>The confidence level of the violation.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>10</para>
@@ -110,7 +110,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
                 }
 
                 /// <summary>
-                /// <para>The total number of frames inspected.</para>
+                /// <para>The total number of detected frames.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>12</para>
@@ -122,11 +122,11 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
             }
 
             /// <summary>
-            /// <para>The moderation result suggestion. Valid values:</para>
+            /// <para>The moderation suggestion. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>block</b>: Violation detected.</description></item>
-            /// <item><description><b>review</b>: Suspected violation.</description></item>
-            /// <item><description><b>pass</b>: Passed.</description></item>
+            /// <item><description><b>block</b>: Non-compliant.</description></item>
+            /// <item><description><b>review</b>: Suspected.</description></item>
+            /// <item><description><b>pass</b>: Compliant.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -137,7 +137,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
             public string Suggestion { get; set; }
 
             /// <summary>
-            /// <para>The file URI. The storage address of the OSS file. The address follows the format <c>oss://${bucketname}/${objectname}</c>, where <c>bucketname</c> is the name of an OSS bucket in the same region as the current project, and <c>objectname</c> is the file path.</para>
+            /// <para>The file URI. The storage address of the OSS file. The address format is <c>oss://${bucketname}/${objectname}</c>, where <c>bucketname</c> is the name of the OSS bucket that resides in the same region as the current project, and <c>objectname</c> is the file path.</para>
             /// 
             /// <b>Example:</b>
             /// <para>oss://test-bucket/test-object</para>
@@ -169,7 +169,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The time when the task started. The value is a UTC timestamp in ISO 8601 format with millisecond precision.</para>
+        /// <para>The task start time. Format: ISO 8601 UTC timestamp (millisecond precision).</para>
         /// 
         /// <b>Example:</b>
         /// <para>2023-04-03T10:20:41.432Z</para>
@@ -214,7 +214,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string TaskType { get; set; }
 
         /// <summary>
-        /// <para>The custom user data.</para>
+        /// <para>The user-defined data.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{

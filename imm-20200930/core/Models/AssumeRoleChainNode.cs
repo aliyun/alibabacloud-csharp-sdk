@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
 {
     public class AssumeRoleChainNode : TeaModel {
         /// <summary>
-        /// <para>The UID of the account.</para>
+        /// <para>The account UID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The role.</para>
+        /// <para>The authorized role.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -32,10 +32,10 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string Role { get; set; }
 
         /// <summary>
-        /// <para>The type of the account. Valid values:</para>
+        /// <para>The account type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>user: Alibaba Cloud account.</description></item>
-        /// <item><description>service: Alibaba Cloud service.</description></item>
+        /// <item><description>user: Alibaba Cloud account</description></item>
+        /// <item><description>service: Alibaba Cloud service</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

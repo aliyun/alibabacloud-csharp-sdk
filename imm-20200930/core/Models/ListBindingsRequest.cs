@@ -22,7 +22,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         /// <summary>
         /// <list type="bullet">
         /// <item><description>The maximum number of bindings to return. Valid values: 0 to 200.</description></item>
-        /// <item><description>If this parameter is not specified or is set to 0, the default value is 100.</description></item>
+        /// <item><description>If you do not specify this parameter or set it to 0, the default value is 100.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
 
         /// <summary>
         /// <list type="bullet">
-        /// <item><description>The pagination token that is used when the total number of bindings exceeds the value of MaxResults.</description></item>
+        /// <item><description>The token used to return the next page when the total number of bindings exceeds the value of MaxResults.</description></item>
         /// <item><description>The list of bindings is returned in lexicographical order starting from the NextToken value.</description></item>
         /// <item><description>Leave this parameter empty when you call this operation for the first time.</description></item>
         /// </list>
@@ -68,7 +68,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string ProjectName { get; set; }
 
         /// <summary>
-        /// <para>The URI of the source OSS bucket, which is used to filter the bindings associated with the bucket.</para>
+        /// <para>The URI of the source OSS bucket.</para>
         /// 
         /// <b>Example:</b>
         /// <para>oss://example-bucket</para>

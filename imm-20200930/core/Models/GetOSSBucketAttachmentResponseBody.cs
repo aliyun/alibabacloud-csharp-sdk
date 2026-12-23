@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
 {
     public class GetOSSBucketAttachmentResponseBody : TeaModel {
         /// <summary>
-        /// <para>The time when the dataset was created. The value is a UTC timestamp in ISO 8601 format with millisecond precision.</para>
+        /// <para>The creation time of the dataset. The format is an ISO 8601 UTC timestamp with millisecond precision.</para>
         /// 
         /// <b>Example:</b>
         /// <para>&quot;&quot;2023-12-19T17:29:34.790931971+08:00&quot;</para>
@@ -20,10 +20,10 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string CreateTime { get; set; }
 
         /// <summary>
-        /// <para>The dataset description.</para>
+        /// <para>The description of the dataset.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>&quot;数据集&quot;</para>
+        /// <para>&quot;Dataset&quot;</para>
         /// </summary>
         [NameInMap("Description")]
         [Validation(Required=false)]
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The time when the dataset was last updated. The value is a UTC timestamp in ISO 8601 format with millisecond precision.</para>
+        /// <para>The update time of the dataset. The format is an ISO 8601 UTC timestamp with millisecond precision.</para>
         /// 
         /// <b>Example:</b>
         /// <para>&quot;2023-12-19T17:29:34.790931971+08:00&quot;</para>

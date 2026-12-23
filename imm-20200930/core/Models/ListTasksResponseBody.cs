@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
 {
     public class ListTasksResponseBody : TeaModel {
         /// <summary>
-        /// <para>The length of the returned result list.</para>
+        /// <para>The number of tasks returned in the current request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -20,8 +20,8 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination token. The pagination token is used in the next request to retrieve a new page of results if the total number of results exceeds the value of the MaxResults parameter. This parameter has a value only when not all results are returned.</para>
-        /// <para>You can specify the value of the NextToken parameter in the next request to list remaining results.</para>
+        /// <para>The pagination token. If the total number of tasks exceeds the value of MaxResults, you can use this token to retrieve the remaining tasks. This parameter is returned only when not all tasks that meet the conditions are returned.</para>
+        /// <para>Pass this value as the NextToken parameter in the next request to retrieve the remaining tasks.</para>
         /// 
         /// <b>Example:</b>
         /// <para>MTIzNDU2Nzg6aW1tdGVzdDpleGFtcGxlYnVja2V0OmRhdGFzZXQwMDE6b3NzOi8vZXhhbXBsZWJ1Y2tldC9zYW1wbGVvYmplY3QxLmpwZw==</para>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The tasks.</para>
+        /// <para>The list of tasks.</para>
         /// </summary>
         [NameInMap("Tasks")]
         [Validation(Required=false)]

@@ -10,17 +10,17 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
 {
     public class RegionType : TeaModel {
         /// <summary>
-        /// <para>The name of the region.</para>
+        /// <para>The region name.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>华北2（北京）</para>
+        /// <para>China North 2 (Beijing)</para>
         /// </summary>
         [NameInMap("LocalName")]
         [Validation(Required=false)]
         public string LocalName { get; set; }
 
         /// <summary>
-        /// <para>The ID of the region.</para>
+        /// <para>The region ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-beijing</para>

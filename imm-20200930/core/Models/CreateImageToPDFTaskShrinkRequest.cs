@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
 
         /// <summary>
         /// <para>The OSS address where the output PDF file is stored.</para>
-        /// <para>The address must be in the \<c>oss\\://${bucketname}/${objectname}\\</c> format. \<c>${bucketname}\\</c> must be an OSS bucket in the same region as the project. \<c>${objectname}\\</c> must be the path of the file, including the file name.</para>
+        /// <para>The address must be in the `oss://${bucketname}/${objectname}` format. `${bucketname}` must be an OSS bucket in the same region as the project. `${objectname}` must be the path of the file, including the file name.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

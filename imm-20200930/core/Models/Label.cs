@@ -10,64 +10,55 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
 {
     public class Label : TeaModel {
         /// <summary>
-        /// <para>The centric score of the tag. This indicates whether the tag is the main subject in the image. The value ranges from 0 to 1. A higher value indicates higher confidence that the tag is the main subject of the image.</para>
+        /// <para>The centric score of the label, which indicates whether the label represents the main subject in the image. Valid values: 0 to 1. A higher value indicates a higher confidence level that the label is the main subject of the image.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>0.7319999933242798</para>
+        /// <para>0.877</para>
         /// </summary>
         [NameInMap("CentricScore")]
         [Validation(Required=false)]
         public float? CentricScore { get; set; }
 
-        /// <summary>
-        /// <para>Event clips.</para>
-        /// </summary>
         [NameInMap("Clips")]
         [Validation(Required=false)]
         public List<Clip> Clips { get; set; }
 
-        /// <summary>
-        /// <para>The tag alias.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>座椅</para>
-        /// </summary>
         [NameInMap("LabelAlias")]
         [Validation(Required=false)]
         public string LabelAlias { get; set; }
 
         /// <summary>
-        /// <para>The tag confidence level. The value ranges from 0 (lowest confidence) to 1 (highest confidence).</para>
+        /// <para>The confidence level of the label. Valid values: 0 (lowest confidence level) to 1 (highest confidence level).</para>
         /// 
         /// <b>Example:</b>
-        /// <para>0.9891784601980591</para>
+        /// <para>0.95</para>
         /// </summary>
         [NameInMap("LabelConfidence")]
         [Validation(Required=false)]
         public float? LabelConfidence { get; set; }
 
         /// <summary>
-        /// <para>The tag level. Valid values are 1, 2, and 3, representing first-level, second-level, and third-level tags, respectively.</para>
+        /// <para>The level of the label. Valid values: 1, 2, and 3, which indicate a first-level, second-level, and third-level label, respectively.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>1</para>
+        /// <para>2</para>
         /// </summary>
         [NameInMap("LabelLevel")]
         [Validation(Required=false)]
         public long? LabelLevel { get; set; }
 
         /// <summary>
-        /// <para>The tag name.</para>
+        /// <para>The name of the label.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>椅子</para>
+        /// <para>Chair</para>
         /// </summary>
         [NameInMap("LabelName")]
         [Validation(Required=false)]
         public string LabelName { get; set; }
 
         /// <summary>
-        /// <para>The tag language, in BCP 47 format.</para>
+        /// <para>The language of the label, in BCP 47 format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>zh-Hans</para>
@@ -77,10 +68,10 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string Language { get; set; }
 
         /// <summary>
-        /// <para>The parent tag name.</para>
+        /// <para>The name of the parent label.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>家具</para>
+        /// <para>Furniture</para>
         /// </summary>
         [NameInMap("ParentLabelName")]
         [Validation(Required=false)]

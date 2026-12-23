@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
 {
     public class CreateLocationDateClusteringTaskRequest : TeaModel {
         /// <summary>
-        /// <para>The dataset name. For more information, see <a href="https://help.aliyun.com/document_detail/478160.html">Create a dataset</a>.</para>
+        /// <para>The name of the dataset. For more information about how to obtain the dataset name, see <a href="https://help.aliyun.com/document_detail/478160.html">Create a dataset</a>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -23,7 +23,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         /// <summary>
         /// <para>The date clustering settings.</para>
         /// <remarks>
-        /// <para>Notice: Modifying this setting also affects existing spatio-temporal clusters in your <c>Dataset</c>.</para>
+        /// <para>Notice: Adjusting these settings also affects existing spatiotemporal clusters in your dataset.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// </summary>
@@ -32,9 +32,9 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public CreateLocationDateClusteringTaskRequestDateOptions DateOptions { get; set; }
         public class CreateLocationDateClusteringTaskRequestDateOptions : TeaModel {
             /// <summary>
-            /// <para>The maximum number of gap days allowed in a single spatio-temporal group. The value must be in the range of 0 to 99,999.</para>
-            /// <para>For example, a user has photos from March 4–5 and March 7, but not from March 6. If you assume that the photos from March 4–7 belong to the same trip, set this parameter to <c>1 day</c>. This allows the gap of <c>1 day</c> on March 6 to be included in the same spatio-temporal cluster.</para>
-            /// <para>Set this parameter to a value from 0 to 3.</para>
+            /// <para>The maximum allowed interval in days within a single spatiotemporal cluster. Valid values: 0 to 99999.</para>
+            /// <para>For example, a user has photos taken on March 4 to 5 and March 7, but no photos on March 6. If you assume that March 4 to 7 should belong to the same trip, set this field to 1. This allows a 1-day gap such as March 6 to be classified into the same spatiotemporal cluster.</para>
+            /// <para>Recommended values: 0 to 3.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -45,8 +45,8 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
             public long? GapDays { get; set; }
 
             /// <summary>
-            /// <para>The maximum number of days in a single spatio-temporal group. The value must be in the range of 1 to 99,999. Clusters with more days than this value are not detected or stored.</para>
-            /// <para>For example, if a user takes photos in the same location for more than 15 consecutive days, this location might be their residence rather than a travel destination. If you want to exclude this time period and location from the spatio-temporal clusters, set this parameter to 15.</para>
+            /// <para>The maximum number of days contained in a single spatiotemporal cluster. Valid values: 1 to 99999. Clusters with more days than this value are not detected or stored.</para>
+            /// <para>For example, if a user takes photos in a place for more than 15 consecutive days, the place is likely a residence rather than a travel destination. If you do not want this period and location to be included in the spatiotemporal clusters, set this parameter to 15.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -57,8 +57,8 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
             public long? MaxDays { get; set; }
 
             /// <summary>
-            /// <para>The minimum number of days in a single spatio-temporal group. The value must be in the range of 1 to 99,999. Clusters with fewer days than this value are not detected or stored.</para>
-            /// <para>For example, if you do not want to include one-day trips in the generated groups, set this parameter to 2.</para>
+            /// <para>The minimum number of days contained in a single spatiotemporal cluster. Valid values: 1 to 99999. Clusters with fewer days than this value are not detected or stored.</para>
+            /// <para>For example, if you do not want the generated clusters to include one-day trips, set this parameter to 2.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -73,7 +73,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         /// <summary>
         /// <para>The location clustering settings.</para>
         /// <remarks>
-        /// <para>Notice: Modifying this setting also affects existing spatio-temporal clusters in your <c>Dataset</c>.</para>
+        /// <para>Notice: Adjusting these settings also affects existing spatiotemporal clusters in your dataset.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// </summary>
@@ -82,15 +82,12 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public CreateLocationDateClusteringTaskRequestLocationOptions LocationOptions { get; set; }
         public class CreateLocationDateClusteringTaskRequestLocationOptions : TeaModel {
             /// <summary>
-            /// <para>A list of administrative levels for grouping. You can select multiple levels.</para>
-            /// <para>For example, a user uploads photos taken in Hangzhou from March 3 to March 5 and photos taken in Jiaxing from March 6 to March 8. If you set this parameter to <c>[&quot;city&quot;, &quot;province&quot;]</c>, the following spatio-temporal clusters are generated:</para>
+            /// <para>The list of administrative levels for clustering. Multiple values are supported.</para>
+            /// <para>For example, a user uploads photos taken in Hangzhou from March 3 to March 5 and photos taken in Jiaxing from March 6 to March 8. If this parameter is set to <c>[&quot;city&quot;, &quot;province&quot;]</c>, the generated spatiotemporal clusters include:</para>
             /// <list type="bullet">
-            /// <item><description><para>March 3 to March 5, Hangzhou</para>
-            /// </description></item>
-            /// <item><description><para>March 6 to March 8, Jiaxing</para>
-            /// </description></item>
-            /// <item><description><para>March 3 to March 8, Zhejiang</para>
-            /// </description></item>
+            /// <item><description>March 3 to March 5, Hangzhou</description></item>
+            /// <item><description>March 6 to March 8, Jiaxing</description></item>
+            /// <item><description>March 3 to March 8, Zhejiang</description></item>
             /// </list>
             /// <para>This parameter is required.</para>
             /// </summary>
@@ -101,14 +98,14 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         }
 
         /// <summary>
-        /// <para>The message notification configuration. For more information, see Notification. For the format of asynchronous notification messages, see <a href="https://help.aliyun.com/document_detail/2743997.html">Asynchronous notification message format</a>.</para>
+        /// <para>The message notification configuration. For more information, see Notification. For more information about the format of asynchronous notification messages, see <a href="https://help.aliyun.com/document_detail/2743997.html">Asynchronous notification message format</a>.</para>
         /// </summary>
         [NameInMap("Notification")]
         [Validation(Required=false)]
         public Notification Notification { get; set; }
 
         /// <summary>
-        /// <para>The project name. For more information, see <a href="https://help.aliyun.com/document_detail/478153.html">Create a project</a>.</para>
+        /// <para>The name of the project. For more information about how to obtain the project name, see <a href="https://help.aliyun.com/document_detail/478153.html">Create a project</a>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -119,7 +116,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string ProjectName { get; set; }
 
         /// <summary>
-        /// <para>Custom tags used to search for and filter asynchronous tasks.</para>
+        /// <para>The custom tags used to search for and filter asynchronous tasks.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{
@@ -131,7 +128,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public Dictionary<string, object> Tags { get; set; }
 
         /// <summary>
-        /// <para>Custom information that is returned in the asynchronous notification message. This helps you associate the notification message with your system. The maximum length is 2,048 bytes.</para>
+        /// <para>The custom user information. This information is returned in asynchronous message notifications to help you associate and process message notifications in your system. The maximum length is 2,048 bytes.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test-data</para>

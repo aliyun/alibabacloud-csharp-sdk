@@ -13,21 +13,21 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         /// <para>The message content.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>你好</para>
+        /// <para>Hello</para>
         /// </summary>
         [NameInMap("Content")]
         [Validation(Required=false)]
         public string Content { get; set; }
 
         /// <summary>
-        /// <para>The files involved in the dialogue.</para>
+        /// <para>The list of files in the conversation.</para>
         /// </summary>
         [NameInMap("Files")]
         [Validation(Required=false)]
         public List<ContextualFile> Files { get; set; }
 
         /// <summary>
-        /// <para>The role in the dialogue.</para>
+        /// <para>The conversation role.</para>
         /// 
         /// <b>Example:</b>
         /// <para>user</para>

@@ -13,7 +13,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         /// <para>The full address.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>中国浙江省杭州市余杭区文一西路969号</para>
+        /// <para>No. 969 West Wenyi Road, Yuhang District, Hangzhou, Zhejiang, China</para>
         /// </summary>
         [NameInMap("AddressLine")]
         [Validation(Required=false)]
@@ -23,7 +23,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         /// <para>The city.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>杭州市</para>
+        /// <para>Hangzhou</para>
         /// </summary>
         [NameInMap("City")]
         [Validation(Required=false)]
@@ -33,7 +33,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         /// <para>The country or region.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>中国</para>
+        /// <para>China</para>
         /// </summary>
         [NameInMap("Country")]
         [Validation(Required=false)]
@@ -43,17 +43,17 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         /// <para>The district.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>余杭区</para>
+        /// <para>Yuhang District</para>
         /// </summary>
         [NameInMap("District")]
         [Validation(Required=false)]
         public string District { get; set; }
 
         /// <summary>
-        /// <para>The BCP 47 language code.</para>
+        /// <para>The language, in BCP 47 format.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>zh-hans</para>
+        /// <para>zh-Hans</para>
         /// </summary>
         [NameInMap("Language")]
         [Validation(Required=false)]
@@ -63,7 +63,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         /// <para>The province.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>浙江省</para>
+        /// <para>Zhejiang Province</para>
         /// </summary>
         [NameInMap("Province")]
         [Validation(Required=false)]
@@ -73,7 +73,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         /// <para>The street.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>文一西路</para>
+        /// <para>West Wenyi Road</para>
         /// </summary>
         [NameInMap("Township")]
         [Validation(Required=false)]

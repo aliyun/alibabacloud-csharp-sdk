@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
 {
     public class VideoStream : TeaModel {
         /// <summary>
-        /// <para>The average frame rate of the video stream.</para>
+        /// <para>AverageFrameRate</para>
         /// 
         /// <b>Example:</b>
         /// <para>25/1</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string AverageFrameRate { get; set; }
 
         /// <summary>
-        /// <para>The bit depth.</para>
+        /// <para>BitDepth</para>
         /// 
         /// <b>Example:</b>
         /// <para>8</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public long? BitDepth { get; set; }
 
         /// <summary>
-        /// <para>The bitrate. Unit: bit/s.</para>
+        /// <para>Bitrate</para>
         /// 
         /// <b>Example:</b>
         /// <para>5407765</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public long? Bitrate { get; set; }
 
         /// <summary>
-        /// <para>The full name of the codec.</para>
+        /// <para>CodecLongName</para>
         /// 
         /// <b>Example:</b>
         /// <para>H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string CodecLongName { get; set; }
 
         /// <summary>
-        /// <para>The abbreviated name of the codec.</para>
+        /// <para>CodecName</para>
         /// 
         /// <b>Example:</b>
         /// <para>h264</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string CodecName { get; set; }
 
         /// <summary>
-        /// <para>The tag of the codec.</para>
+        /// <para>CodecTag</para>
         /// 
         /// <b>Example:</b>
         /// <para>0x31637661</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string CodecTag { get; set; }
 
         /// <summary>
-        /// <para>The description of the codec tag.</para>
+        /// <para>CodecTagString</para>
         /// 
         /// <b>Example:</b>
         /// <para>avc1</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string CodecTagString { get; set; }
 
         /// <summary>
-        /// <para>The time base of the codec.</para>
+        /// <para>CodecTimeBase</para>
         /// 
         /// <b>Example:</b>
         /// <para>1373627/83160000</para>
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string CodecTimeBase { get; set; }
 
         /// <summary>
-        /// <para>The primary colors.</para>
+        /// <para>ColorPrimaries</para>
         /// 
         /// <b>Example:</b>
         /// <para>bt709</para>
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string ColorPrimaries { get; set; }
 
         /// <summary>
-        /// <para>The color range.</para>
+        /// <para>ColorRange</para>
         /// 
         /// <b>Example:</b>
         /// <para>tv</para>
@@ -110,7 +110,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string ColorRange { get; set; }
 
         /// <summary>
-        /// <para>The color space.</para>
+        /// <para>ColorSpace</para>
         /// 
         /// <b>Example:</b>
         /// <para>bt709</para>
@@ -120,7 +120,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string ColorSpace { get; set; }
 
         /// <summary>
-        /// <para>The color transfer function.</para>
+        /// <para>ColorTransfer</para>
         /// 
         /// <b>Example:</b>
         /// <para>bt709</para>
@@ -130,7 +130,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string ColorTransfer { get; set; }
 
         /// <summary>
-        /// <para>The display aspect ratio of the video stream.</para>
+        /// <para>DisplayAspectRatio</para>
         /// 
         /// <b>Example:</b>
         /// <para>16:9</para>
@@ -140,7 +140,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string DisplayAspectRatio { get; set; }
 
         /// <summary>
-        /// <para>The duration of the video stream. Unit: seconds.</para>
+        /// <para>Duration</para>
         /// 
         /// <b>Example:</b>
         /// <para>22.88</para>
@@ -150,7 +150,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public double? Duration { get; set; }
 
         /// <summary>
-        /// <para>The number of frames.</para>
+        /// <para>FrameCount</para>
         /// 
         /// <b>Example:</b>
         /// <para>572</para>
@@ -160,7 +160,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public long? FrameCount { get; set; }
 
         /// <summary>
-        /// <para>The frame rate of the video stream.</para>
+        /// <para>FrameRate</para>
         /// 
         /// <b>Example:</b>
         /// <para>25/1</para>
@@ -170,7 +170,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string FrameRate { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the video stream contains B frames.</para>
+        /// <para>HasBFrames</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>
@@ -180,7 +180,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public long? HasBFrames { get; set; }
 
         /// <summary>
-        /// <para>The image height of the video stream. Unit: pixels.</para>
+        /// <para>Height</para>
         /// 
         /// <b>Example:</b>
         /// <para>720</para>
@@ -190,7 +190,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public long? Height { get; set; }
 
         /// <summary>
-        /// <para>The index number of the video stream.</para>
+        /// <para>Index</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>
@@ -200,7 +200,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public long? Index { get; set; }
 
         /// <summary>
-        /// <para>The language used in the video stream. The language is indicated by using a BCP 47 language tag.</para>
+        /// <para>Language</para>
         /// 
         /// <b>Example:</b>
         /// <para>en</para>
@@ -210,7 +210,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string Language { get; set; }
 
         /// <summary>
-        /// <para>The level.</para>
+        /// <para>Level</para>
         /// 
         /// <b>Example:</b>
         /// <para>40</para>
@@ -220,7 +220,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public long? Level { get; set; }
 
         /// <summary>
-        /// <para>The pixel format of the video stream.</para>
+        /// <para>PixelFormat</para>
         /// 
         /// <b>Example:</b>
         /// <para>yuv420p</para>
@@ -230,7 +230,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string PixelFormat { get; set; }
 
         /// <summary>
-        /// <para>The profile.</para>
+        /// <para>Profile</para>
         /// 
         /// <b>Example:</b>
         /// <para>High</para>
@@ -240,7 +240,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string Profile { get; set; }
 
         /// <summary>
-        /// <para>The image rotation angle of the video stream.</para>
+        /// <para>Rotate</para>
         /// 
         /// <b>Example:</b>
         /// <para>90</para>
@@ -250,7 +250,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string Rotate { get; set; }
 
         /// <summary>
-        /// <para>The sampling aspect ratio of the video stream.</para>
+        /// <para>SampleAspectRatio</para>
         /// 
         /// <b>Example:</b>
         /// <para>1:1</para>
@@ -260,7 +260,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string SampleAspectRatio { get; set; }
 
         /// <summary>
-        /// <para>The start time of the video stream. Unit: seconds.</para>
+        /// <para>StartTime</para>
         /// 
         /// <b>Example:</b>
         /// <para>0.000000</para>
@@ -270,7 +270,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public double? StartTime { get; set; }
 
         /// <summary>
-        /// <para>The time base.</para>
+        /// <para>TimeBase</para>
         /// 
         /// <b>Example:</b>
         /// <para>1/12800</para>
@@ -280,7 +280,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string TimeBase { get; set; }
 
         /// <summary>
-        /// <para>The image width of the video stream. Unit: pixels.</para>
+        /// <para>Width</para>
         /// 
         /// <b>Example:</b>
         /// <para>1280</para>

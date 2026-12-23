@@ -22,7 +22,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>test-project</para>
+        /// <para>immtest</para>
         /// </summary>
         [NameInMap("ProjectName")]
         [Validation(Required=false)]

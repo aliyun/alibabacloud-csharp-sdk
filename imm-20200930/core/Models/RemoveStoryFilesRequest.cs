@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string DatasetName { get; set; }
 
         /// <summary>
-        /// <para>The files that you want to delete.</para>
+        /// <para>The list of files to delete.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("Files")]
@@ -29,8 +29,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public List<RemoveStoryFilesRequestFiles> Files { get; set; }
         public class RemoveStoryFilesRequestFiles : TeaModel {
             /// <summary>
-            /// <para>The URI of the Object Storage Service (OSS) bucket where you store the files that you want to delete.</para>
-            /// <para>Specify the value in the oss://${Bucket}/${Object} format. <c>${Bucket}</c> specifies the name of the OSS bucket that resides in the same region as the current project. <c>${Object}</c> specifies the complete path to the files that have an extension.</para>
+            /// <para>The storage location of the file. The OSS address format is oss://${Bucket}/${Object}, where <c>${Bucket}</c> is the name of the OSS bucket that resides in the same region as the current project, and <c>${Object}</c> is the full path of the file including the file name extension.</para>
             /// 
             /// <b>Example:</b>
             /// <para>oss://test-bucket/test-object</para>

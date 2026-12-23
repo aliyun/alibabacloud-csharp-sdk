@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
 {
     public class DetectTextAnomalyResponseBody : TeaModel {
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>91AC8C98-0F36-49D2-8290-742E24DF*****</para>
@@ -20,10 +20,12 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the text contains anomalies. Valid values:</para>
+        /// <para>Indicates whether the text content is compliant. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>pass: the text does not contain anomalies.</description></item>
-        /// <item><description>block: the text contains anomalies.</description></item>
+        /// <item><description><para>pass: Compliant.</para>
+        /// </description></item>
+        /// <item><description><para>block: Non-compliant.</para>
+        /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

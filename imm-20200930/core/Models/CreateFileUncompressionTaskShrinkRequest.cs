@@ -10,8 +10,8 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
 {
     public class CreateFileUncompressionTaskShrinkRequest : TeaModel {
         /// <summary>
-        /// <para><b>Leave this parameter empty unless you have specific requirements.</b></para>
-        /// <para>The chained authorization configuration. This parameter is optional. For more information, see <a href="https://help.aliyun.com/document_detail/465340.html">Use chained authorization to access other entity resources</a>.</para>
+        /// <para><b>Leave this parameter empty unless otherwise required.</b></para>
+        /// <para>The chain authorization configuration. This parameter is optional. For more information, see <a href="https://help.aliyun.com/document_detail/465340.html">Use chain authorization to access resources of other entities</a>.</para>
         /// </summary>
         [NameInMap("CredentialConfig")]
         [Validation(Required=false)]
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         /// <summary>
         /// <para>The message notification configuration. For details, click Notification. For the format of asynchronous notification messages, see <a href="https://help.aliyun.com/document_detail/2743997.html">Asynchronous notification message format</a>.</para>
         /// <remarks>
-        /// <para>Intelligent Media Management API callbacks do not support custom webhook addresses. Use MNS instead.</para>
+        /// <para>Intelligent Media Management does not support specifying a callback URL for API callbacks. Use MNS.</para>
         /// </remarks>
         /// </summary>
         [NameInMap("Notification")]
@@ -28,7 +28,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string NotificationShrink { get; set; }
 
         /// <summary>
-        /// <para>The password for the encrypted compressed package.</para>
+        /// <para>The password of the encrypted archive.</para>
         /// 
         /// <b>Example:</b>
         /// <para>123456</para>
@@ -38,7 +38,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string Password { get; set; }
 
         /// <summary>
-        /// <para>The name of the project. For more information, see <a href="https://help.aliyun.com/document_detail/478153.html">Create a project</a>.</para>
+        /// <para>The name of the project. For more information about how to obtain the project name, see <a href="https://help.aliyun.com/document_detail/478153.html">Create a project</a>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -49,15 +49,15 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string ProjectName { get; set; }
 
         /// <summary>
-        /// <para>The list of files to decompress. If this parameter is empty, the entire compressed package is decompressed. The default value is empty.</para>
+        /// <para>The list of files to extract. If this parameter is empty, the entire archive is extracted. Default value: empty.</para>
         /// </summary>
         [NameInMap("SelectedFiles")]
         [Validation(Required=false)]
         public string SelectedFilesShrink { get; set; }
 
         /// <summary>
-        /// <para>The Object Storage Service (OSS) address where the compressed file is stored.</para>
-        /// <para>The OSS address must be in the \<c>oss\\://${Bucket}/${Object}\\</c> format. \<c>${Bucket}\\</c> is the name of the OSS bucket in the same region as the current project. \<c>${Object}\\</c> is the full path of the file, including the file name extension.</para>
+        /// <para>The OSS URL of the archive.</para>
+        /// <para>The OSS URL format is oss://${Bucket}/${Object}. <c>${Bucket}</c> is the name of the OSS bucket that resides in the same region as the current project. <c>${Object}</c> is the full path of compressed file, including compressed file name extension.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -68,8 +68,8 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string SourceURI { get; set; }
 
         /// <summary>
-        /// <para>The destination OSS address for the decompressed files. The selected files or the entire compressed package are decompressed to this address.</para>
-        /// <para>The OSS address must be in the \<c>oss\\://${Bucket}/${Object}\\</c> format. \<c>${Bucket}\\</c> is the name of the OSS bucket in the same region as the current project. \<c>${Object}\\</c> is the full path of the file, including the file name extension.</para>
+        /// <para>The destination OSS URL for the extracted files. The selected files or the entire archive are extracted to this URL.</para>
+        /// <para>The OSS URL format is oss://${Bucket}/${Object}. <c>${Bucket}</c> is the name of the OSS bucket that resides in the same region as the current project. <c>${Object}</c> is the full path of the file, including the file name extension.</para>
         /// 
         /// <b>Example:</b>
         /// <para>oss://test-bucket/test-dir/</para>
@@ -79,7 +79,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string TargetURI { get; set; }
 
         /// <summary>
-        /// <para>Custom user information. It is returned in the asynchronous notification message to help you associate the notification with your system. The maximum length is 2,048 bytes.</para>
+        /// <para>The custom user data. This data is returned in asynchronous message notifications to help you associate and process the notifications in your system. The maximum length is 2,048 bytes.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test-data</para>

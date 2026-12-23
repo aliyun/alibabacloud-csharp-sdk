@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string DatasetName { get; set; }
 
         /// <summary>
-        /// <para>The files that you want to delete.</para>
+        /// <para>The list of files to delete.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("Files")]

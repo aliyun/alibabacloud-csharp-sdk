@@ -33,9 +33,10 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         /// <summary>
         /// <para>The highlight recognition mode. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>Scene: scene and frame recognition</description></item>
-        /// <item><description>Average: average clip recognition
-        /// Default value: Average.</description></item>
+        /// <item><description><para>Scene: scene and frame recognition</para>
+        /// </description></item>
+        /// <item><description><para>Average: average clip recognition. This is the default value.</para>
+        /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -46,7 +47,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string Mode { get; set; }
 
         /// <summary>
-        /// <para>The message notification configuration. For more information, see Notification. For the format of asynchronous notification messages, see <a href="https://www.alibabacloud.com/help/en/imm/developer-reference/asynchronous-notification-message-examples">Asynchronous notification message format</a>.</para>
+        /// <para>The message notification configuration. For more information, click Notification. For the format of asynchronous notification messages, see <a href="https://www.alibabacloud.com/help/en/imm/developer-reference/asynchronous-notification-message-examples">Asynchronous notification message format</a>.</para>
         /// </summary>
         [NameInMap("Notification")]
         [Validation(Required=false)]
@@ -72,7 +73,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string ProjectName { get; set; }
 
         /// <summary>
-        /// <para>The list of media resources to be processed. You can specify up to 10 videos.</para>
+        /// <para>The list of media resources to be processed. A maximum of 10 videos are supported.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("Sources")]
@@ -92,9 +93,12 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         /// <summary>
         /// <para>The processing type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>Retrieval: highlight extraction</description></item>
-        /// <item><description>Concat: video composition</description></item>
-        /// <item><description>Compose: one-click video creation</description></item>
+        /// <item><description><para>Retrieval: highlight extraction</para>
+        /// </description></item>
+        /// <item><description><para>Concat: video composition</para>
+        /// </description></item>
+        /// <item><description><para>Compose: one-click video creation</para>
+        /// </description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

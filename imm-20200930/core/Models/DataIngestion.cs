@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
 {
     public class DataIngestion : TeaModel {
         /// <summary>
-        /// <para>A list of processing templates.</para>
+        /// <para>The list of processing templates.</para>
         /// </summary>
         [NameInMap("Actions")]
         [Validation(Required=false)]
         public List<DataIngestionActions> Actions { get; set; }
         public class DataIngestionActions : TeaModel {
             /// <summary>
-            /// <para>The configuration of the fast-fail policy for data processing.</para>
+            /// <para>The fast-fail policy configuration for data processing.</para>
             /// </summary>
             [NameInMap("FastFailPolicy")]
             [Validation(Required=false)]
@@ -43,7 +43,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         }
 
         /// <summary>
-        /// <para>The time when the task was created.</para>
+        /// <para>The task creation time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2020-11-10T03:50:28Z</para>
@@ -63,7 +63,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string Error { get; set; }
 
         /// <summary>
-        /// <para>The unique ID of the data ingestion.</para>
+        /// <para>The unique identifier of the data import.</para>
         /// 
         /// <b>Example:</b>
         /// <para>trigger-9f72636a-0f0c-4baf-ae78-38b27bfe****</para>
@@ -90,14 +90,14 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string Marker { get; set; }
 
         /// <summary>
-        /// <para>The notification for task completion.</para>
+        /// <para>The task completion notification.</para>
         /// </summary>
         [NameInMap("Notification")]
         [Validation(Required=false)]
         public DataIngestionNotification Notification { get; set; }
         public class DataIngestionNotification : TeaModel {
             /// <summary>
-            /// <para>The MNS Endpoint.</para>
+            /// <para>The MNS endpoint.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="http://1111111111.mns.cn-hangzhou.aliyuncs.com">http://1111111111.mns.cn-hangzhou.aliyuncs.com</a></para>
@@ -133,7 +133,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         }
 
         /// <summary>
-        /// <para>The scanning phase.</para>
+        /// <para>The scan phase.</para>
         /// 
         /// <b>Example:</b>
         /// <para>IncrementalScanning</para>
@@ -153,18 +153,13 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string ServiceRole { get; set; }
 
         /// <summary>
-        /// <para>The state of the batch processing task:</para>
+        /// <para>The batch task status. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>Ready: The task is ready. A newly created task is in the Ready state.</para>
-        /// </description></item>
-        /// <item><description><para>Running: The task is running. This is the state of a task that is executing normally.</para>
-        /// </description></item>
-        /// <item><description><para>Failed: The task failed. An error occurred during task execution, and the task cannot be automatically recovered.</para>
-        /// </description></item>
-        /// <item><description><para>Suspended: The task is paused.</para>
-        /// </description></item>
-        /// <item><description><para>Succeeded: The task is complete.</para>
-        /// </description></item>
+        /// <item><description>Ready: The task is ready. A newly created task is in the Ready state.</description></item>
+        /// <item><description>Running: The task is running. This is the normal execution state.</description></item>
+        /// <item><description>Failed: The task failed. An error occurred during task execution and the task cannot be automatically recovered.</description></item>
+        /// <item><description>Suspended: The task is suspended.</description></item>
+        /// <item><description>Succeeded: The task is completed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -215,13 +210,16 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
 
         /// <summary>
         /// <para>The task tags.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;key1&quot;: &quot;value1&quot;, &quot;key2&quot;: &quot;value2&quot;}</para>
         /// </summary>
         [NameInMap("Tags")]
         [Validation(Required=false)]
         public Dictionary<string, object> Tags { get; set; }
 
         /// <summary>
-        /// <para>The time when the task was last updated.</para>
+        /// <para>The task update time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2021-12-18T07:40:29Z</para>

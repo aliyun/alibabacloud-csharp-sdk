@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
 {
     public class UpdateTriggerRequest : TeaModel {
         /// <summary>
-        /// <para>The processing templates.</para>
+        /// <para>The list of processing templates.</para>
         /// </summary>
         [NameInMap("Actions")]
         [Validation(Required=false)]
         public List<UpdateTriggerRequestActions> Actions { get; set; }
         public class UpdateTriggerRequestActions : TeaModel {
             /// <summary>
-            /// <para>The template name.</para>
+            /// <para>The name of the template.</para>
             /// 
             /// <b>Example:</b>
             /// <para>doc/convert</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The template parameters.</para>
+            /// <para>The list of template parameters.</para>
             /// </summary>
             [NameInMap("Parameters")]
             [Validation(Required=false)]
@@ -36,7 +36,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         }
 
         /// <summary>
-        /// <para>The ID of the trigger. You can obtain the ID of the trigger from the response of the <a href="https://help.aliyun.com/document_detail/479912.html">CreateTrigger</a> operation.</para>
+        /// <para>The data ingestion ID. For more information about how to obtain the ID, see <a href="https://help.aliyun.com/document_detail/479912.html">Create a trigger</a>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -47,14 +47,14 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string Id { get; set; }
 
         /// <summary>
-        /// <para>The data source configurations.</para>
+        /// <para>The input datasource config.</para>
         /// </summary>
         [NameInMap("Input")]
         [Validation(Required=false)]
         public Input Input { get; set; }
 
         /// <summary>
-        /// <para>The name of the project. You can obtain the name of the project from the response of the <a href="https://help.aliyun.com/document_detail/478153.html">CreateProject</a> operation.</para>
+        /// <para>The name of the project. For more information about how to obtain the project name, see <a href="https://help.aliyun.com/document_detail/478153.html">Create a project</a>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -65,7 +65,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string ProjectName { get; set; }
 
         /// <summary>
-        /// <para>The custom tags. You can search for or filter asynchronous tasks by custom tag.</para>
+        /// <para>The custom labels used to search and filter asynchronous tasks.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;test&quot;: &quot;val1&quot;}</para>

@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
 {
     public class ListTasksShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The task end time range. You can specify this parameter to filter tasks that end within the specified range.</para>
+        /// <para>The time range for the task end time. You can use this parameter to filter tasks that ended within a specific time period.</para>
         /// </summary>
         [NameInMap("EndTimeRange")]
         [Validation(Required=false)]
         public string EndTimeRangeShrink { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of results to return. Valid value range: (0, 100]. Default value: 100.</para>
+        /// <para>The maximum number of tasks to return. Valid values: 1 to 100. Default value: 100.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -28,9 +28,9 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
 
         /// <summary>
         /// <para>The pagination token.</para>
-        /// <para>The pagination token is used in the next request to retrieve a new page of results if the total number of results exceeds the value of the MaxResults parameter. The next call to the operation returns results lexicographically after the NextToken parameter value.</para>
+        /// <para>If the total number of files exceeds the specified MaxResults value, this token is used for pagination. The list of file information is returned in lexicographical order starting from the NextToken.</para>
         /// <remarks>
-        /// <para> Leave this parameter empty in your first call to the operation.</para>
+        /// <para>Leave this parameter empty when you call this operation for the first time in a query.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -43,8 +43,10 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         /// <summary>
         /// <para>The sort order. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>asc: in ascending order. This is the default value.</description></item>
-        /// <item><description>desc: in descending order.</description></item>
+        /// <item><description><para>asc (default): ascending order</para>
+        /// </description></item>
+        /// <item><description><para>desc: descending order</para>
+        /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -55,7 +57,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string Order { get; set; }
 
         /// <summary>
-        /// <para>The name of the project.<a href="~~478153~~"></a></para>
+        /// <para>The name of the project. For more information about how to obtain the project name, see <a href="https://help.aliyun.com/document_detail/478153.html">Create a project</a>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -66,7 +68,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string ProjectName { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to return request parameters in the initial request to create the task. Default value: False.</para>
+        /// <para>Specifies whether to return the initial request parameters used to create the task. Default value: false.</para>
         /// 
         /// <b>Example:</b>
         /// <para>True</para>
@@ -76,11 +78,14 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public bool? RequestDefinition { get; set; }
 
         /// <summary>
-        /// <para>The field used to sort the results by. Valid values:</para>
+        /// <para>The sorting rules for the returned node information list. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>TaskId: sorts the results by task ID. This is the default sort field.</description></item>
-        /// <item><description>StartTime: sorts the results by task start time.</description></item>
-        /// <item><description>StartTime: sorts the results by task end time.</description></item>
+        /// <item><description><para>TaskId (default): the node ID.</para>
+        /// </description></item>
+        /// <item><description><para>StartTime: the node start time.</para>
+        /// </description></item>
+        /// <item><description><para>EndTime: the node end time.</para>
+        /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -91,18 +96,21 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string Sort { get; set; }
 
         /// <summary>
-        /// <para>The task start time range. You can specify this parameter to filter tasks that start within the specified range.</para>
+        /// <para>The time range for the task start time. You can use this parameter to filter tasks that started within a specific time period.</para>
         /// </summary>
         [NameInMap("StartTimeRange")]
         [Validation(Required=false)]
         public string StartTimeRangeShrink { get; set; }
 
         /// <summary>
-        /// <para>The task status. Valid values:</para>
+        /// <para>The running status of the task. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>Running: The task is running.</description></item>
-        /// <item><description>Succeeded: The task is successful.</description></item>
-        /// <item><description>Failed: The task failed.</description></item>
+        /// <item><description><para>Running: The task is running.</para>
+        /// </description></item>
+        /// <item><description><para>Succeeded: The task execution succeeded.</para>
+        /// </description></item>
+        /// <item><description><para>Failed: The task execution failed.</para>
+        /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -113,7 +121,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>The custom tags of tasks.</para>
+        /// <para>The custom task tag. If you specified the Tag parameter when creating a task, you can use this parameter to search for the task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test=val1</para>
@@ -123,7 +131,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string TagSelector { get; set; }
 
         /// <summary>
-        /// <para>The task types.</para>
+        /// <para>The list of task types to query.</para>
         /// </summary>
         [NameInMap("TaskTypes")]
         [Validation(Required=false)]

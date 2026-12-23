@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The end time of the task. The value is a UTC timestamp in ISO 8601 format with millisecond precision.</para>
+        /// <para>The end time of the task. The time is in the ISO 8601 UTC format with millisecond precision.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2023-04-03T09:44:32Z</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string EndTime { get; set; }
 
         /// <summary>
-        /// <para>The event ID.</para>
+        /// <para>The ID of the event.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1B6-1XBMX3BixLMILvXVGtlkr******</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The content moderation result.</para>
+        /// <para>The moderation result.</para>
         /// </summary>
         [NameInMap("ModerationResult")]
         [Validation(Required=false)]
@@ -64,14 +64,14 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
             public List<string> Categories { get; set; }
 
             /// <summary>
-            /// <para>The frame information for video or animated image moderation.</para>
+            /// <para>The information about the frames detected in videos and animated images.</para>
             /// </summary>
             [NameInMap("Frames")]
             [Validation(Required=false)]
             public GetImageModerationResultResponseBodyModerationResultFrames Frames { get; set; }
             public class GetImageModerationResultResponseBodyModerationResultFrames : TeaModel {
                 /// <summary>
-                /// <para>The frames that violate content policies.</para>
+                /// <para>The frames that contain violations.</para>
                 /// </summary>
                 [NameInMap("BlockFrames")]
                 [Validation(Required=false)]
@@ -112,7 +112,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
                 }
 
                 /// <summary>
-                /// <para>The total number of frames that were moderated.</para>
+                /// <para>The total number of detected frames.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>30</para>
@@ -126,11 +126,11 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
             /// <summary>
             /// <para>The recommended action. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>pass: The image is normal. No further action is required.</para>
+            /// <item><description><para>pass: The image is normal and no further action is required.</para>
             /// </description></item>
-            /// <item><description><para>review: The moderation result is uncertain. Manual review is required.</para>
+            /// <item><description><para>review: The moderation result is uncertain and manual review is required.</para>
             /// </description></item>
-            /// <item><description><para>block: The image violates content policies. Further action is recommended, such as deleting or restricting the image.</para>
+            /// <item><description><para>block: The image contains violations and further actions such as deletion or restriction are recommended.</para>
             /// </description></item>
             /// </list>
             /// 
@@ -142,7 +142,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
             public string Suggestion { get; set; }
 
             /// <summary>
-            /// <para>The storage location of the OSS file. The address follows the format oss://${bucketname}/${objectname}, where bucketname is the name of an OSS bucket in the same region as the current project, and objectname is the file path.</para>
+            /// <para>The storage location of the OSS file. The address format of the storage location is oss://${bucketname}/${objectname}, where bucketname is the name of the OSS bucket that resides in the same region as the current project, and objectname is the file path.</para>
             /// 
             /// <b>Example:</b>
             /// <para>oss://test-bucket/test-object</para>
@@ -154,7 +154,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         }
 
         /// <summary>
-        /// <para>The project name.</para>
+        /// <para>The name of the project.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test-project</para>
@@ -164,7 +164,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string ProjectName { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>E6A120B1-BEB3-0F63-A7C2-0783B6******</para>
@@ -174,7 +174,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The start time of the task. The value is a UTC timestamp in ISO 8601 format with millisecond precision.</para>
+        /// <para>The start time of the task. The time is in the ISO 8601 UTC format with millisecond precision.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2023-04-03T09:44:31.029Z</para>
@@ -187,8 +187,8 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         /// <para>The running status of the task. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>Running: The task is running.</description></item>
-        /// <item><description>Succeeded: The task is completed successfully.</description></item>
-        /// <item><description>Failed: The task failed.</description></item>
+        /// <item><description>Succeeded: The task is completed and successful.</description></item>
+        /// <item><description>Failed: The task is completed and failed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -199,7 +199,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>The task ID.</para>
+        /// <para>The ID of the task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ImageModeration-ff207203-3f93-4645-a041-7b8f0f******</para>
@@ -209,7 +209,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string TaskId { get; set; }
 
         /// <summary>
-        /// <para>The task type.</para>
+        /// <para>The type of the task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ImageModeration</para>

@@ -10,17 +10,17 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
 {
     public class Body : TeaModel {
         /// <summary>
-        /// <para>The boundary of the human body.</para>
+        /// <para>The human body boundary object.</para>
         /// </summary>
         [NameInMap("Boundary")]
         [Validation(Required=false)]
         public Boundary Boundary { get; set; }
 
         /// <summary>
-        /// <para>The confidence level of the result. A higher value indicates greater confidence. Specifically, a value exceeding 0.8 signifies a high degree of confidence in the result.</para>
+        /// <para>The confidence level of the human body. A higher confidence level indicates greater reliability. A value greater than 0.8 is considered reliable.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>0.75</para>
+        /// <para>0.82</para>
         /// </summary>
         [NameInMap("Confidence")]
         [Validation(Required=false)]

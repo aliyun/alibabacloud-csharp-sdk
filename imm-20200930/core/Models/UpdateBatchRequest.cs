@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
 {
     public class UpdateBatchRequest : TeaModel {
         /// <summary>
-        /// <para>A list of data processing templates.</para>
+        /// <para>The list of processing templates.</para>
         /// </summary>
         [NameInMap("Actions")]
         [Validation(Required=false)]
         public List<UpdateBatchRequestActions> Actions { get; set; }
         public class UpdateBatchRequestActions : TeaModel {
             /// <summary>
-            /// <para>The template name.</para>
+            /// <para>The name of the template.</para>
             /// 
             /// <b>Example:</b>
             /// <para>doc/convert</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>A list of template parameters.</para>
+            /// <para>The list of template parameters.</para>
             /// </summary>
             [NameInMap("Parameters")]
             [Validation(Required=false)]
@@ -36,7 +36,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         }
 
         /// <summary>
-        /// <para>The ID of the batch processing task. For more information, see <a href="https://help.aliyun.com/document_detail/606694.html">Create a batch processing task</a>.</para>
+        /// <para>The ID of the batch task. For more information about how to obtain the batch task ID, see <a href="https://help.aliyun.com/document_detail/606694.html">Create a batch task</a>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -47,14 +47,14 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string Id { get; set; }
 
         /// <summary>
-        /// <para>The data source configuration.</para>
+        /// <para>The input datasource config.</para>
         /// </summary>
         [NameInMap("Input")]
         [Validation(Required=false)]
         public Input Input { get; set; }
 
         /// <summary>
-        /// <para>The project name. For more information, see <a href="https://help.aliyun.com/document_detail/478153.html">Create a project</a>.</para>
+        /// <para>The name of the project. For more information about how to obtain the project name, see <a href="https://help.aliyun.com/document_detail/478153.html">Create a project</a>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -65,7 +65,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string ProjectName { get; set; }
 
         /// <summary>
-        /// <para>Custom tags used to search for and filter asynchronous tasks.</para>
+        /// <para>The custom tags used to search and filter asynchronous tasks.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;key&quot;:&quot;val&quot;}</para>

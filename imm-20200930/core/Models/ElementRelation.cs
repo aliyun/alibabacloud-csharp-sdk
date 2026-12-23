@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
 {
     public class ElementRelation : TeaModel {
         /// <summary>
-        /// <para>The ID of the element.</para>
+        /// <para>The ID of the document snippet.</para>
         /// 
         /// <b>Example:</b>
         /// <para>id1</para>

@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
 
         /// <summary>
         /// <para>The URI of the Object Storage Service (OSS) bucket in which you store the image.</para>
-        /// <para>Specify the value in the oss\://${Bucket}/${Object} format. <c>${Bucket}</c> specifies the name of the OSS bucket that resides in the same region as the current project. <c>${Object}</c> specifies the complete path to the image file that has an extension.</para>
+        /// <para>Specify the value in the oss://${Bucket}/${Object} format. <c>${Bucket}</c> specifies the name of the OSS bucket that resides in the same region as the current project. <c>${Object}</c> specifies the complete path to the image file that has an extension.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

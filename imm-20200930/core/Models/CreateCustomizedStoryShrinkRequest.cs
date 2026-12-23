@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
 {
     public class CreateCustomizedStoryShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The cover image of the story. You can specify an image as the cover image of the custom story.</para>
+        /// <para>The cover of the story. You can specify an image as the cover for the custom story.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("Cover")]
@@ -18,7 +18,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string CoverShrink { get; set; }
 
         /// <summary>
-        /// <para>The custom labels. You can specify labels to help you identify and retrieve the story.</para>
+        /// <para>The custom labels. These labels mark user-defined information for the story and can be used for retrieval.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string CustomLabelsShrink { get; set; }
 
         /// <summary>
-        /// <para>The name of the dataset.<a href="~~478160~~"></a></para>
+        /// <para>The name of the dataset. For more information about how to obtain the name, see <a href="https://help.aliyun.com/document_detail/478160.html">Create a dataset</a>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string DatasetName { get; set; }
 
         /// <summary>
-        /// <para>The files of the story. You can specify up to 100 files in a custom story.</para>
+        /// <para>The list of files for the custom story. Each custom story supports up to 100 files.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("Files")]
@@ -49,7 +49,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string FilesShrink { get; set; }
 
         /// <summary>
-        /// <para>The name of the project.<a href="~~478153~~"></a></para>
+        /// <para>The name of the project. For more information about how to obtain the name, see <a href="https://help.aliyun.com/document_detail/478153.html">Create a project</a>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -71,7 +71,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string StoryName { get; set; }
 
         /// <summary>
-        /// <para>The subtype of the story. For information about valid subtypes, see <a href="https://help.aliyun.com/document_detail/2743998.html">Story types and subtypes</a>.</para>
+        /// <para>The subtype of the story. Specifies the subtype of the album story to generate. For type descriptions and valid values, see <a href="https://help.aliyun.com/document_detail/2743998.html">Story types and subtypes</a>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -82,7 +82,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string StorySubType { get; set; }
 
         /// <summary>
-        /// <para>The type of the story. For information about valid types, see <a href="https://help.aliyun.com/document_detail/2743998.html">Story types and subtypes</a>.</para>
+        /// <para>The type of the story. Specifies the type of the album story to generate. For type descriptions and valid values, see <a href="https://help.aliyun.com/document_detail/2743998.html">Story types and subtypes</a>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

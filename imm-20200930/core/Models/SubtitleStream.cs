@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
 {
     public class SubtitleStream : TeaModel {
         /// <summary>
-        /// <para>The bitrate. Unit: bit/s.</para>
+        /// <para>The bitrate, in bits per second (bit/s).</para>
         /// 
         /// <b>Example:</b>
         /// <para>74</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string CodecLongName { get; set; }
 
         /// <summary>
-        /// <para>The abbreviated name of the codec.</para>
+        /// <para>The codec name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>mov_text</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string CodecName { get; set; }
 
         /// <summary>
-        /// <para>The tag of the codec.</para>
+        /// <para>The codec tag.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0x67337874</para>
@@ -63,14 +63,14 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         /// <para>The subtitle content.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>欢迎</para>
+        /// <para>Welcome</para>
         /// </summary>
         [NameInMap("Content")]
         [Validation(Required=false)]
         public string Content { get; set; }
 
         /// <summary>
-        /// <para>The duration of the subtitle stream in seconds.</para>
+        /// <para>The duration of the subtitle stream, in seconds (s).</para>
         /// 
         /// <b>Example:</b>
         /// <para>71.378</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public double? Duration { get; set; }
 
         /// <summary>
-        /// <para>The height of the subtitles. Unit: pixels.</para>
+        /// <para>The height of the subtitle, in pixels (px).</para>
         /// 
         /// <b>Example:</b>
         /// <para>30</para>
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public long? Height { get; set; }
 
         /// <summary>
-        /// <para>The index number of the subtitle stream.</para>
+        /// <para>The index of the subtitle stream.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public long? Index { get; set; }
 
         /// <summary>
-        /// <para>The subtitle language in the BCP 47 standard.</para>
+        /// <para>The subtitle language, in BCP 47 format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>en</para>
@@ -110,7 +110,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string Language { get; set; }
 
         /// <summary>
-        /// <para>The start time of the subtitle stream in seconds.</para>
+        /// <para>The start time of the subtitle stream, in seconds (s).</para>
         /// 
         /// <b>Example:</b>
         /// <para>0.000000</para>
@@ -120,7 +120,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public double? StartTime { get; set; }
 
         /// <summary>
-        /// <para>The width of the subtitles. Unit: pixels.</para>
+        /// <para>The width of the subtitle, in pixels (px).</para>
         /// 
         /// <b>Example:</b>
         /// <para>600</para>

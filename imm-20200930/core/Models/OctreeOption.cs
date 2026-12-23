@@ -12,8 +12,8 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         /// <summary>
         /// <para>Specifies whether to downsample the point cloud file. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: The point cloud file is downsampled, and the coordinates of the points in a voxel are replaced with the coordinates of the center point of the voxel. The average color of all points in the voxel is used as the color of the voxel. In this case, the PointResolution parameter does not take effect.</description></item>
-        /// <item><description>false: Specific coordinates and colors in a voxel are encoded by calculating the offsets from each point to the lower-left corner of the voxel. The offsets are divided by the PointResolution value to obtain the integer coordinates. The residual of the color for each point relative to the average color of all points in the voxel is encoded.</description></item>
+        /// <item><description>true: Downsamples the point cloud file. The coordinates of the center point of a voxel replace the coordinates of all points within the voxel, and the color is represented by the average color of all points within the voxel. In this case, PointResolution does not take effect.</description></item>
+        /// <item><description>false: Performs detail encoding to encode the specific coordinates and colors within a voxel. This is implemented by calculating the offset of each point in the voxel from the lower-left corner of the voxel and using integer division by PointResolution to obtain integer coordinates. For colors, the color residual of each point relative to the average color within the voxel is encoded.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public bool? DoVoxelGridDownDownSampling { get; set; }
 
         /// <summary>
-        /// <para>The library name. Set the value to pcl. Default value: pcl.</para>
+        /// <para>Currently, the octree only supports pcl. Default value: pcl.</para>
         /// 
         /// <b>Example:</b>
         /// <para>pcl</para>
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string LibraryName { get; set; }
 
         /// <summary>
-        /// <para>The minimum block size when an octree is partitioned. The minimum block size indicates the edge length of a voxel. Default value: 0.01.</para>
+        /// <para>The minimum block size for octree partitioning, which is the edge length of a voxel. Default value: 0.01.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0.01</para>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public double? OctreeResolution { get; set; }
 
         /// <summary>
-        /// <para>The point cloud resolution. This parameter determines the precision of the point coordinates during encoding. Default value: 0.01.</para>
+        /// <para>The point cloud resolution. This variable determines the precision of point coordinates during encoding. Default value: 0.01.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0.01</para>

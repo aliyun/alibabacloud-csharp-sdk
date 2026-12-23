@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
 {
     public class GetTaskResponseBody : TeaModel {
         /// <summary>
-        /// <para>The error code of the task.</para>
+        /// <para>The task error code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ResourceNotFound</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The time when the task ended. The value is a UTC timestamp in ISO 8601 format with millisecond precision.</para>
+        /// <para>The end time of the task. The time follows the ISO 8601 standard in UTC and is accurate to milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2021-12-24T03:01:49.480109219Z</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string EventId { get; set; }
 
         /// <summary>
-        /// <para>The error message of the task.</para>
+        /// <para>The task error message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>The specified resource project is not found.</para>
@@ -50,11 +50,11 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The task progress. Valid values: 0 to 100. Unit: percent (%).</para>
+        /// <para>The task progress. Valid values: 0 to 100. Unit: percentage (%).</para>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>The GetTask operation does not support this parameter.</description></item>
-        /// <item><description>This parameter is meaningful only when the task status <c>State</c> is <c>Running</c>.</description></item>
+        /// <item><description>The GetTask API operation does not currently support this parameter.</description></item>
+        /// <item><description>This parameter is meaningful only when the task status State is Running.</description></item>
         /// </list>
         /// </remarks>
         /// 
@@ -86,7 +86,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The time when the task started. The value is a UTC timestamp in ISO 8601 format with millisecond precision.</para>
+        /// <para>The start time of the task. The time follows the ISO 8601 standard in UTC and is accurate to milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2021-12-24T03:01:41.662060377Z</para>
@@ -96,13 +96,13 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string StartTime { get; set; }
 
         /// <summary>
-        /// <para>The running status of the task. Valid values:</para>
+        /// <para>The task status. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><para>Running: The task is running.</para>
         /// </description></item>
-        /// <item><description><para>Succeeded: The task is completed.</para>
+        /// <item><description><para>Succeeded: The task is completed and succeeded.</para>
         /// </description></item>
-        /// <item><description><para>Failed: The task failed.</para>
+        /// <item><description><para>Failed: The task is completed and failed.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -114,7 +114,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>The task tags. These are the tags that the user passed in when creating the task.</para>
+        /// <para>The task tags, which are the tags specified by the user when the task is created.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;test&quot;: &quot;val1&quot;}</para>
@@ -149,7 +149,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string TaskRequestDefinition { get; set; }
 
         /// <summary>
-        /// <para>The type of the task. For valid values, see <a href="https://help.aliyun.com/document_detail/2743993.html">Task type list</a>.</para>
+        /// <para>The task type. For valid values, see <a href="https://help.aliyun.com/document_detail/2743993.html">Task types</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>FileCompression</para>
@@ -159,7 +159,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string TaskType { get; set; }
 
         /// <summary>
-        /// <para>The custom information specified by the user.</para>
+        /// <para>The user-defined information.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;ID&quot;: &quot;user1&quot;,&quot;Name&quot;: &quot;test-user1&quot;,&quot;Avatar&quot;: &quot;<a href="http://example.com?id=user1%22%7D">http://example.com?id=user1&quot;}</a></para>

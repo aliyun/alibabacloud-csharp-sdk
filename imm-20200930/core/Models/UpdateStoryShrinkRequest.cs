@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
 {
     public class UpdateStoryShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The cover image of the story.</para>
+        /// <para>The cover image.</para>
         /// </summary>
         [NameInMap("Cover")]
         [Validation(Required=false)]
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string CustomId { get; set; }
 
         /// <summary>
-        /// <para>The custom tags. You can specify up to 100 custom tags.</para>
+        /// <para>The custom labels. A maximum of 100 custom labels are supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;key&quot;: &quot;value&quot;}</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
 {
     public class GetVideoLabelClassificationResultResponseBody : TeaModel {
         /// <summary>
-        /// <para>The task error code.</para>
+        /// <para>The error code of the task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ResourceNotFound</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The time when the task ended. The time is in the ISO 8601 UTC timestamp format with millisecond-level precision.</para>
+        /// <para>The end time of the task. The time is in the ISO 8601 UTC format with millisecond precision.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2021-12-24T03:00:42.134971294Z</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string EndTime { get; set; }
 
         /// <summary>
-        /// <para>The event ID.</para>
+        /// <para>The ID of the event.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2F6-1Bz99Xi93EnRpNEyLudILJm****</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public List<Label> Labels { get; set; }
 
         /// <summary>
-        /// <para>The task error message.</para>
+        /// <para>The error message of the task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>The specified resource project is not found.</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The project name.</para>
+        /// <para>The name of the project.</para>
         /// 
         /// <b>Example:</b>
         /// <para>immtest</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string ProjectName { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>7F84C6D9-5AC0-49F9-914D-F02678E3****</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The time when the task started. The time is in the ISO 8601 UTC timestamp format with millisecond-level precision.</para>
+        /// <para>The start time of the task. The time is in the ISO 8601 UTC format with millisecond precision.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2021-12-24T03:00:38.892462383Z</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string StartTime { get; set; }
 
         /// <summary>
-        /// <para>The task status.</para>
+        /// <para>The status of the task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Succeeded</para>
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>The task ID.</para>
+        /// <para>The ID of the task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>VideoLabelClassification-2f157087-91df-4fda-8c3e-232407ec****</para>
@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string TaskId { get; set; }
 
         /// <summary>
-        /// <para>The task type.</para>
+        /// <para>The type of the task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>VideoLabelClassification</para>

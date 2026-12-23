@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
 {
     public class AddStoryFilesShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The name of the dataset.</para>
+        /// <para>The dataset name.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string DatasetName { get; set; }
 
         /// <summary>
-        /// <para>The objects that you want to add.</para>
+        /// <para>The list of files to add.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("Files")]
@@ -29,7 +29,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string FilesShrink { get; set; }
 
         /// <summary>
-        /// <para>The ID of the story.</para>
+        /// <para>The story ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string ObjectId { get; set; }
 
         /// <summary>
-        /// <para>The name of the project.</para>
+        /// <para>The project name.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

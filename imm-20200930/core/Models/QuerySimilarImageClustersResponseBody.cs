@@ -10,8 +10,8 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
 {
     public class QuerySimilarImageClustersResponseBody : TeaModel {
         /// <summary>
-        /// <para>The pagination token. If the total number of clusters is greater than the value of MaxResults, this token can be used to retrieve the next page. This parameter has a value only if not all the clusters that meet the condition are returned.</para>
-        /// <para>Pass this value as the value of NextToken in the next query to return the subsequent clusters.</para>
+        /// <para>The pagination token. If the total number of clusters exceeds the value of MaxResults, this token is used for pagination. This parameter is returned only when not all eligible clusters are returned.</para>
+        /// <para>Pass this value as NextToken in the next query to return the subsequent clusters.</para>
         /// 
         /// <b>Example:</b>
         /// <para>CAESEgoQCg4KClVwZGF0ZVRpbWUQARgBIs8ECgkAAJLUwUCAQ****</para>

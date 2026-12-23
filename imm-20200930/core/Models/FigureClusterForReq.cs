@@ -25,9 +25,6 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
             public class FigureClusterForReqCoverFigures : TeaModel {
                 /// <summary>
                 /// <para>The figure ID.</para>
-                /// 
-                /// <b>Example:</b>
-                /// <para>2cb3c51e-b406-4b0c-af1b-897d88e1****</para>
                 /// </summary>
                 [NameInMap("FigureId")]
                 [Validation(Required=false)]
@@ -39,9 +36,6 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
 
         /// <summary>
         /// <para>The custom ID.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>abc</para>
         /// </summary>
         [NameInMap("CustomId")]
         [Validation(Required=false)]
@@ -49,19 +43,13 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
 
         /// <summary>
         /// <para>A key-value map of custom labels that can be used to search for the figure cluster.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>{&quot;Bucket&quot;: &quot;examplebucket&quot;}</para>
         /// </summary>
         [NameInMap("CustomLabels")]
         [Validation(Required=false)]
         public Dictionary<string, object> CustomLabels { get; set; }
 
         /// <summary>
-        /// <para>The metadata lock version. This parameter enables optimistic locking to prevent conflicting updates during high concurrency. To ensure data consistency, pass the current MetaLockVersion value when updating a figure cluster. You can retrieve this value from a Get or List operation. The service proceeds with the update only if the provided version matches the system\&quot;s current version. The initial value is 0 and is incremented by 1 after each successful update.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>1</para>
+        /// <para>The metadata lock version. This parameter enables optimistic locking to prevent conflicting updates during high concurrency. To ensure data consistency, pass the current MetaLockVersion value when updating a figure cluster. You can retrieve this value from a Get or List operation. The service proceeds with the update only if the provided version matches the system&quot;s current version. The initial value is 0 and is incremented by 1 after each successful update.</para>
         /// </summary>
         [NameInMap("MetaLockVersion")]
         [Validation(Required=false)]
@@ -69,9 +57,6 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
 
         /// <summary>
         /// <para>The cluster name.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>abc</para>
         /// </summary>
         [NameInMap("Name")]
         [Validation(Required=false)]
@@ -79,9 +64,6 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
 
         /// <summary>
         /// <para>The object ID of the cluster.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>Cluster-99b1c333-86dc-45da-8c6****</para>
         /// </summary>
         [NameInMap("ObjectId")]
         [Validation(Required=false)]

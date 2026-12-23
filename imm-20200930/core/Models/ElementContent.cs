@@ -12,9 +12,6 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         /// <summary>
         /// <para>The content of the element.</para>
         /// <para>If the value of the Type parameter is image or link, this parameter indicates the placeholder text.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>文本片段</para>
         /// </summary>
         [NameInMap("Content")]
         [Validation(Required=false)]

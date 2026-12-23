@@ -23,14 +23,14 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         /// <para>The watermark content.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>阿里云版权所有</para>
+        /// <para>Alibaba Cloud Copyright</para>
         /// </summary>
         [NameInMap("Content")]
         [Validation(Required=false)]
         public string Content { get; set; }
 
         /// <summary>
-        /// <para>The time when the task ended. The time is in the ISO 8601 UTC timestamp format with millisecond precision.</para>
+        /// <para>The end time of the task. Format: ISO 8601 UTC timestamp with millisecond precision.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2024-03-03T09:45:56.87Z</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The project name.</para>
+        /// <para>The name of the project.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test-project</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string ProjectName { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>93126E40-0296-4129-95E3-AFAC709372E5</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The time when the task started. The time is in the ISO 8601 UTC timestamp format with millisecond precision.</para>
+        /// <para>The start time of the task. Format: ISO 8601 UTC timestamp with millisecond precision.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2024-03-03T09:44:31.029Z</para>
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string StartTime { get; set; }
 
         /// <summary>
-        /// <para>The task status.</para>
+        /// <para>The running status of the task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Succeeded</para>
@@ -120,7 +120,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string TaskType { get; set; }
 
         /// <summary>
-        /// <para>The custom information.</para>
+        /// <para>The user-defined data.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;ID&quot;: &quot;user1&quot;,&quot;Name&quot;: &quot;test-user1&quot;,&quot;Avatar&quot;: &quot;<a href="http://example.com?id=user1%22%7D">http://example.com?id=user1&quot;}</a></para>

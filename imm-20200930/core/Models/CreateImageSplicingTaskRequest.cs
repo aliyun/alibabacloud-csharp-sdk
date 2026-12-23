@@ -173,7 +173,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
 
             /// <summary>
             /// <para>The OSS URI of the source image.</para>
-            /// <para>The URI must be in the oss\://${Bucket}/${Object} format. <c>${Bucket}</c> is the name of the OSS bucket that is in the same region as the project. <c>${Object}</c> is the full path of the file, including the file name extension.</para>
+            /// <para>The URI must be in the oss://${Bucket}/${Object} format. <c>${Bucket}</c> is the name of the OSS bucket that is in the same region as the project. <c>${Object}</c> is the full path of the file, including the file name extension.</para>
             /// <para>Supported image formats: JPG and PNG.</para>
             /// <para>This parameter is required.</para>
             /// 
@@ -200,7 +200,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
 
         /// <summary>
         /// <para>The OSS URI where the output image is stored.</para>
-        /// <para>The URI must be in the oss\://${bucketname}/${objectname} format. ${bucketname} is the name of the OSS bucket that is in the same region as the project. ${objectname} is the path of the file, including the file name.</para>
+        /// <para>The URI must be in the oss://${bucketname}/${objectname} format. ${bucketname} is the name of the OSS bucket that is in the same region as the project. ${objectname} is the path of the file, including the file name.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

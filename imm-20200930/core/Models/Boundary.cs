@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
 {
     public class Boundary : TeaModel {
         /// <summary>
-        /// <para>The height. Unit: pixel.</para>
+        /// <para>Height</para>
         /// 
         /// <b>Example:</b>
         /// <para>300</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public long? Height { get; set; }
 
         /// <summary>
-        /// <para>The distance from the X-coordinate of the vertex to the left edge.</para>
+        /// <para>Left</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -30,17 +30,14 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public long? Left { get; set; }
 
         /// <summary>
-        /// <para>The polygon formed by a number of points. This parameter takes effect only when the boundary describes a polygon rather than a rectangle.</para>
-        /// <remarks>
-        /// <para> This parameter is mutually exclusive to the following parameters that form a rectangle: Width, Height, Left, and Top. A boundary describes only a rectangle or a polygon.</para>
-        /// </remarks>
+        /// <para>The polygon coordinate list.</para>
         /// </summary>
         [NameInMap("Polygon")]
         [Validation(Required=false)]
         public List<PointInt64> Polygon { get; set; }
 
         /// <summary>
-        /// <para>The distance from the Y-coordinate of the vertex to the top.</para>
+        /// <para>Top</para>
         /// 
         /// <b>Example:</b>
         /// <para>30</para>
@@ -50,7 +47,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public long? Top { get; set; }
 
         /// <summary>
-        /// <para>The width. Unit: pixel.</para>
+        /// <para>Width</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>

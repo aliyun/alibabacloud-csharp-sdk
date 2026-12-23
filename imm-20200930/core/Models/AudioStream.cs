@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
 {
     public class AudioStream : TeaModel {
         /// <summary>
-        /// <para>The bitrate. Unit: bit/s.</para>
+        /// <para>Bitrate</para>
         /// 
         /// <b>Example:</b>
         /// <para>320087</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public long? Bitrate { get; set; }
 
         /// <summary>
-        /// <para>The sound channel layout.</para>
+        /// <para>ChannelLayout</para>
         /// 
         /// <b>Example:</b>
         /// <para>stereo</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string ChannelLayout { get; set; }
 
         /// <summary>
-        /// <para>The number of sound channels.</para>
+        /// <para>Channels</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public long? Channels { get; set; }
 
         /// <summary>
-        /// <para>The full name of the codec.</para>
+        /// <para>CodecLongName</para>
         /// 
         /// <b>Example:</b>
         /// <para>AAC (Advanced Audio Coding)</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string CodecLongName { get; set; }
 
         /// <summary>
-        /// <para>The abbreviated name of the codec.</para>
+        /// <para>CodecName</para>
         /// 
         /// <b>Example:</b>
         /// <para>aac</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string CodecName { get; set; }
 
         /// <summary>
-        /// <para>The tag of the codec.</para>
+        /// <para>CodecTag</para>
         /// 
         /// <b>Example:</b>
         /// <para>0x6134706d</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string CodecTag { get; set; }
 
         /// <summary>
-        /// <para>The description of the codec tag.</para>
+        /// <para>CodecTagString</para>
         /// 
         /// <b>Example:</b>
         /// <para>mp4a</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string CodecTagString { get; set; }
 
         /// <summary>
-        /// <para>The time base of the codec.</para>
+        /// <para>CodecTimeBase</para>
         /// 
         /// <b>Example:</b>
         /// <para>1/44100</para>
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string CodecTimeBase { get; set; }
 
         /// <summary>
-        /// <para>The duration of the audio stream in seconds.</para>
+        /// <para>Duration</para>
         /// 
         /// <b>Example:</b>
         /// <para>3.690667</para>
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public double? Duration { get; set; }
 
         /// <summary>
-        /// <para>The number of frames.</para>
+        /// <para>FrameCount</para>
         /// 
         /// <b>Example:</b>
         /// <para>173</para>
@@ -110,7 +110,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public long? FrameCount { get; set; }
 
         /// <summary>
-        /// <para>The index number of the audio stream.</para>
+        /// <para>Index</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -120,7 +120,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public long? Index { get; set; }
 
         /// <summary>
-        /// <para>The audio language in the BCP 47 standard.</para>
+        /// <para>Language</para>
         /// 
         /// <b>Example:</b>
         /// <para>en</para>
@@ -130,7 +130,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string Language { get; set; }
 
         /// <summary>
-        /// <para>The lyric.</para>
+        /// <para>Lyric</para>
         /// 
         /// <b>Example:</b>
         /// <para>test</para>
@@ -140,7 +140,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string Lyric { get; set; }
 
         /// <summary>
-        /// <para>The sample format.</para>
+        /// <para>SampleFormat</para>
         /// 
         /// <b>Example:</b>
         /// <para>fltp</para>
@@ -150,7 +150,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string SampleFormat { get; set; }
 
         /// <summary>
-        /// <para>The sampling rate. Unit: Hz.</para>
+        /// <para>SampleRate</para>
         /// 
         /// <b>Example:</b>
         /// <para>48000</para>
@@ -160,7 +160,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public long? SampleRate { get; set; }
 
         /// <summary>
-        /// <para>The start time of the audio stream in seconds.</para>
+        /// <para>StartTime</para>
         /// 
         /// <b>Example:</b>
         /// <para>0.0235</para>
@@ -170,7 +170,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public double? StartTime { get; set; }
 
         /// <summary>
-        /// <para>The time base.</para>
+        /// <para>TimeBase</para>
         /// 
         /// <b>Example:</b>
         /// <para>1/48000</para>

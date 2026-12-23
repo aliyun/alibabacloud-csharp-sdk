@@ -10,17 +10,26 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
 {
     public class AssumeRoleChain : TeaModel {
         /// <summary>
-        /// <para>The authorization chains.</para>
+        /// <para>The list of authorization links.</para>
         /// </summary>
         [NameInMap("Chain")]
         [Validation(Required=false)]
         public List<AssumeRoleChainNode> Chain { get; set; }
 
         /// <summary>
-        /// <para>The policy.</para>
+        /// <para>The authorization policy.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>test</para>
+        /// <para>{
+        ///   &quot;Statement&quot;: [
+        ///     {
+        ///       &quot;Action&quot;: &quot;oss:<em>&quot;,
+        ///       &quot;Effect&quot;: &quot;Allow&quot;,
+        ///       &quot;Resource&quot;: &quot;</em>&quot;
+        ///     }
+        ///   ],
+        ///   &quot;Version&quot;: &quot;1&quot;
+        /// }</para>
         /// </summary>
         [NameInMap("Policy")]
         [Validation(Required=false)]

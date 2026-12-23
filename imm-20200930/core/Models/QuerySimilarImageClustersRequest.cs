@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
 {
     public class QuerySimilarImageClustersRequest : TeaModel {
         /// <summary>
-        /// <para>The custom tags, which are used to filter tasks.</para>
+        /// <para>The custom labels used to filter tasks.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;key&quot;: &quot;val&quot;}</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string CustomLabels { get; set; }
 
         /// <summary>
-        /// <para>The name of the dataset. For more information, see <a href="https://help.aliyun.com/document_detail/478160.html">Create a dataset</a>.</para>
+        /// <para>The name of the dataset. For more information about how to obtain the dataset name, see <a href="https://help.aliyun.com/document_detail/478160.html">Create a dataset</a>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string DatasetName { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page. Value range: 0 to 100. Default value: 100.</para>
+        /// <para>The maximum number of clusters to return. Valid values: (0, 100]. Default value: 100.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -42,9 +42,9 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
 
         /// <summary>
         /// <para>The pagination token.</para>
-        /// <para>If the total number of clusters is greater than the value of MaxResults, you must specify this parameter. The next call to the operation returns results lexicographically after the NextToken parameter value.</para>
+        /// <para>If the total number of files exceeds the value of MaxResults, this token is used for pagination. The system returns the list of file information in lexicographical order starting from NextToken.</para>
         /// <remarks>
-        /// <para> The first time you call this operation in a query, set this parameter to null.</para>
+        /// <para>Set this parameter to empty when you call this operation for the first time in a query.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -55,7 +55,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The sorting order. Valid values:</para>
+        /// <para>The sort order. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>asc: ascending order.</description></item>
         /// <item><description>desc: descending order. This is the default value.</description></item>
@@ -69,7 +69,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string Order { get; set; }
 
         /// <summary>
-        /// <para>The name of the project. For more information, see <a href="https://help.aliyun.com/document_detail/478153.html">CreateProject</a>.</para>
+        /// <para>The name of the project. For more information about how to obtain the project name, see <a href="https://help.aliyun.com/document_detail/478153.html">Create a project</a>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -80,10 +80,12 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string ProjectName { get; set; }
 
         /// <summary>
-        /// <para>The sorting field.</para>
+        /// <para>The field by which to sort the results. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>CreateTime: the time when the clusters were created.</description></item>
-        /// <item><description>UpdateTime: the time when the clusters were updated. This is the default value.</description></item>
+        /// <item><description><para>CreateTime: the creation time of the cluster.</para>
+        /// </description></item>
+        /// <item><description><para>UpdateTime: the update time of the cluster. This is the default value.</para>
+        /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

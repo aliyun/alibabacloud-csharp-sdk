@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string CredentialConfigShrink { get; set; }
 
         /// <summary>
-        /// <para>The frame capture frequency. This parameter is used for GIF and long image detection. The default value is 1.</para>
+        /// <para>The frame capture frequency. This parameter is dedicated to GIF and long image detection. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public long? Interval { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of frames to capture. This parameter is used for GIF and long image detection. The default value is 1.</para>
+        /// <para>The maximum number of captured frames. This parameter is dedicated to GIF and long image detection. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -37,14 +37,14 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public long? MaxFrames { get; set; }
 
         /// <summary>
-        /// <para>The notification configuration. For more information about the format of asynchronous notification messages, see <a href="https://help.aliyun.com/document_detail/2743997.html">Asynchronous notification message format</a>.</para>
+        /// <para>The message notification configuration. For more information, click Notification. For more information about the format of asynchronous notification messages, see <a href="https://help.aliyun.com/document_detail/2743997.html">Asynchronous notification message format</a>.</para>
         /// </summary>
         [NameInMap("Notification")]
         [Validation(Required=false)]
         public string NotificationShrink { get; set; }
 
         /// <summary>
-        /// <para>The project name. For more information about how to obtain the project name, see <a href="https://help.aliyun.com/document_detail/478153.html">Create a project</a>.</para>
+        /// <para>The name of the project. For more information about how to obtain the project name, see <a href="https://help.aliyun.com/document_detail/478153.html">Create a project</a>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -62,8 +62,8 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string ScenesShrink { get; set; }
 
         /// <summary>
-        /// <para>The OSS URI of the image.</para>
-        /// <para>The URI must follow the <c>oss://&lt;Bucket&gt;/&lt;Object&gt;</c> format. <c>&lt;Bucket&gt;</c> is the name of the OSS bucket that is in the same region as the project. <c>&lt;Object&gt;</c> is the full path of the file, including the file name extension.</para>
+        /// <para>The OSS URL of the image.</para>
+        /// <para>The OSS URL format is <c>oss://&lt;Bucket&gt;/&lt;Object&gt;</c>, where <c>&lt;Bucket&gt;</c> is the name of the OSS bucket that resides in the same region as the current project, and <c>&lt;Object&gt;</c> is the full path of the file including the file name extension.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string SourceURI { get; set; }
 
         /// <summary>
-        /// <para>The custom tags. You can use tags to search for and filter asynchronous tasks.</para>
+        /// <para>The custom tags used to search and filter asynchronous tasks.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{
@@ -86,7 +86,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string TagsShrink { get; set; }
 
         /// <summary>
-        /// <para>The custom information. This information is returned in the asynchronous notification message to help you associate the message with your system. The value can be up to 2,048 bytes long.</para>
+        /// <para>The custom user information. This information is returned in asynchronous message notifications to help you associate and process message notifications in your system. The maximum length is 2,048 bytes.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test-data</para>

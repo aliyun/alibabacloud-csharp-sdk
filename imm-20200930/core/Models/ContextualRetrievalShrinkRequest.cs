@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string DatasetName { get; set; }
 
         /// <summary>
-        /// <para>The conversation history and tool calling history. The latest message is at the end (index n-1), and the oldest message is at the beginning (index 0). The messages must be in user-assistant pairs, with a total count of 2*n+1, and the length of the latest question cannot exceed 1,000 characters. The conversation history is limited to 100 messages.</para>
+        /// <para>The conversation history and tool calling (invoke) history. The latest message is at the end (index n-1), and the legacy message is at the beginning (index 0). The messages must be in user-assistant pairs, with a total of 2*n+1 messages, and the length of the latest question cannot exceed 1,000 characters. The maximum length of the conversation history is 100.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("Messages")]
@@ -29,7 +29,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string MessagesShrink { get; set; }
 
         /// <summary>
-        /// <para>The name of the project. For more information about how to obtain the project name, see <a href="https://www.alibabacloud.com/help/en/imm/getting-started/create-a-project-1">Create a project</a>.</para>
+        /// <para>The name of the project. For information about how to obtain the project name, see <a href="https://www.alibabacloud.com/help/en/imm/getting-started/create-a-project-1">Create a project</a>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public bool? RecallOnly { get; set; }
 
         /// <summary>
-        /// <para>The list of smart cluster IDs, which are used to retrieve files within specific smart clusters.</para>
+        /// <para>The list of smart cluster IDs used to retrieve files within specific smart clusters.</para>
         /// </summary>
         [NameInMap("SmartClusterIds")]
         [Validation(Required=false)]

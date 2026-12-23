@@ -10,7 +10,6 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
 {
     public class Runtime : TeaModel {
         /// <summary>
-        /// <para>The hyperparameter information for the model training runtime.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("Hyperparameters")]
@@ -18,7 +17,6 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public Hyperparameters Hyperparameters { get; set; }
 
         /// <summary>
-        /// <para>The execution resource configuration information.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("Resource")]

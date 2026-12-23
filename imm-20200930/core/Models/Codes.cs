@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
 {
     public class Codes : TeaModel {
         /// <summary>
-        /// <para>The boundary of the code.</para>
+        /// <para>The boundary information of the code.</para>
         /// </summary>
         [NameInMap("Boundary")]
         [Validation(Required=false)]
         public Boundary Boundary { get; set; }
 
         /// <summary>
-        /// <para>The confidence level of the code. A greater value indicates a higher confidence level. A value exceeding 0.8 signifies a high degree of confidence in the result.</para>
+        /// <para>The confidence level of the code. A higher confidence level indicates higher reliability. A value greater than 0.8 is considered reliable.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0.9</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public float? Confidence { get; set; }
 
         /// <summary>
-        /// <para>The content of the code.</para>
+        /// <para>The code content.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="https://www.example.com">https://www.example.com</a></para>
@@ -37,12 +37,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string Content { get; set; }
 
         /// <summary>
-        /// <para>The type of the code.</para>
-        /// <para>Enumerated values:</para>
-        /// <list type="bullet">
-        /// <item><description>qrcode</description></item>
-        /// <item><description>barcode</description></item>
-        /// </list>
+        /// <para>The code type.</para>
         /// 
         /// <b>Example:</b>
         /// <para>qrcode</para>

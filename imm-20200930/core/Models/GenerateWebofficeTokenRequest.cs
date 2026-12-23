@@ -200,7 +200,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
 
         /// <summary>
         /// <para>The user information. You can pass in user information from the business side, and the WebOffice page displays this information.</para>
-        /// <para>The system distinguishes different users by User.Id. User.Name is used only for frontend display. If User.Id is not specified, the backend automatically generates a random ID. Users with different IDs are treated as different principals and cannot modify or delete each other\&quot;s comments.</para>
+        /// <para>The system distinguishes different users by User.Id. User.Name is used only for frontend display. If User.Id is not specified, the backend automatically generates a random ID. Users with different IDs are treated as different principals and cannot modify or delete each other&quot;s comments.</para>
         /// <para>The default format is: Unknown_RandomString. If User.Id is not specified, the user information is displayed as &quot;Unknown&quot; by default.</para>
         /// </summary>
         [NameInMap("User")]

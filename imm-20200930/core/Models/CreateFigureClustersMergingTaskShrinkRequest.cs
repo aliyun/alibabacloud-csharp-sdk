@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string DatasetName { get; set; }
 
         /// <summary>
-        /// <para>The ID of the source clustering group. You must specify a value for either \<c>From\\</c> or \<c>Froms\\</c>. You cannot specify values for both parameters.</para>
+        /// <para>The ID of the source clustering group. You must specify a value for either `From` or `Froms`. You cannot specify values for both parameters.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Cluster-2ab85905-23ba-4632-b2d8-1c21cfe****</para>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string From { get; set; }
 
         /// <summary>
-        /// <para>A list of the IDs of the source clustering groups. You must specify a value for either \<c>From\\</c> or \<c>Froms\\</c>. You cannot specify values for both parameters. The list can contain up to 100 IDs.</para>
+        /// <para>A list of the IDs of the source clustering groups. You must specify a value for either `From` or `Froms`. You cannot specify values for both parameters. The list can contain up to 100 IDs.</para>
         /// </summary>
         [NameInMap("Froms")]
         [Validation(Required=false)]

@@ -79,7 +79,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string ProjectName { get; set; }
 
         /// <summary>
-        /// <para>The field used for sorting. By default, this parameter is left empty, which indicates that the results are sorted by cluster ID.</para>
+        /// <para>The field by which to sort. By default, this parameter is empty, which indicates that the results are sorted by cluster ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ImageCount</para>

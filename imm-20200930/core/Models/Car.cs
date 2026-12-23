@@ -10,24 +10,33 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
 {
     public class Car : TeaModel {
         /// <summary>
-        /// <para>The boundary information.</para>
+        /// <para>The bounding box of the vehicle.</para>
         /// </summary>
         [NameInMap("Boundary")]
         [Validation(Required=false)]
         public Boundary Boundary { get; set; }
 
         /// <summary>
-        /// <para>The vehicle color. Valid values</para>
+        /// <para>The vehicle color. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>white</description></item>
-        /// <item><description>grey</description></item>
-        /// <item><description>yellow</description></item>
-        /// <item><description>red</description></item>
-        /// <item><description>green</description></item>
-        /// <item><description>blue</description></item>
-        /// <item><description>black</description></item>
-        /// <item><description>purple</description></item>
-        /// <item><description>brown</description></item>
+        /// <item><description><para>white: White.</para>
+        /// </description></item>
+        /// <item><description><para>grey: Grey.</para>
+        /// </description></item>
+        /// <item><description><para>yellow: Yellow.</para>
+        /// </description></item>
+        /// <item><description><para>red: Red.</para>
+        /// </description></item>
+        /// <item><description><para>green: Green.</para>
+        /// </description></item>
+        /// <item><description><para>blue: Blue.</para>
+        /// </description></item>
+        /// <item><description><para>black: Black.</para>
+        /// </description></item>
+        /// <item><description><para>purple: Purple.</para>
+        /// </description></item>
+        /// <item><description><para>brown: Brown.</para>
+        /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -38,7 +47,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string CarColor { get; set; }
 
         /// <summary>
-        /// <para>The confidence level of the vehicle color. Valid values: 0 to 1. The value 0 indicates the lowest confidence level. The value 1 indicates the highest confidence level.</para>
+        /// <para>The confidence level of the vehicle color. The value ranges from 0 (lowest confidence level) to 1 (highest confidence level).</para>
         /// 
         /// <b>Example:</b>
         /// <para>0.604</para>
@@ -50,10 +59,14 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         /// <summary>
         /// <para>The vehicle type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>car</description></item>
-        /// <item><description>bus</description></item>
-        /// <item><description>truck</description></item>
-        /// <item><description>van</description></item>
+        /// <item><description><para>car: Car.</para>
+        /// </description></item>
+        /// <item><description><para>bus: Bus.</para>
+        /// </description></item>
+        /// <item><description><para>truck: Truck.</para>
+        /// </description></item>
+        /// <item><description><para>van: Van.</para>
+        /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -64,7 +77,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string CarType { get; set; }
 
         /// <summary>
-        /// <para>The confidence level of the vehicle type. Valid values: 0 to 1. The value 0 indicates the lowest confidence level. The value 1 indicates the highest confidence level.</para>
+        /// <para>The confidence level of the vehicle type. The value ranges from 0 (lowest confidence level) to 1 (highest confidence level).</para>
         /// 
         /// <b>Example:</b>
         /// <para>0.516</para>
@@ -74,7 +87,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public double? CarTypeConfidence { get; set; }
 
         /// <summary>
-        /// <para>The confidence level of the vehicle detection result. Valid values: 0 to 1. The value 0 indicates the lowest confidence level. The value 1 indicates the highest confidence level.</para>
+        /// <para>The confidence level of the vehicle. The value ranges from 0 (lowest confidence level) to 1 (highest confidence level).</para>
         /// 
         /// <b>Example:</b>
         /// <para>0.999</para>
@@ -84,7 +97,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public double? Confidence { get; set; }
 
         /// <summary>
-        /// <para>The license plates.</para>
+        /// <para>The list of license plates.</para>
         /// </summary>
         [NameInMap("LicensePlates")]
         [Validation(Required=false)]

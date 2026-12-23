@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
 {
     public class GetTaskRequest : TeaModel {
         /// <summary>
-        /// <para>The project name. For information about how to obtain the project name, see <a href="https://help.aliyun.com/document_detail/478153.html">Create a project</a>.</para>
+        /// <para>The project name. For more information about how to obtain the project name, see <a href="https://help.aliyun.com/document_detail/478153.html">Create a project</a>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -23,8 +23,8 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         /// <summary>
         /// <para>Specifies whether to return the original request parameters used to create the task. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true</description></item>
-        /// <item><description>false (default)</description></item>
+        /// <item><description>true: Returns the original request parameters.</description></item>
+        /// <item><description>false: Does not return the original request parameters. This is the default value.</description></item>
         /// </list>
         /// <para>This parameter takes effect only for the following task types:</para>
         /// <list type="bullet">
@@ -39,7 +39,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         /// <item><description>StoryCreation</description></item>
         /// <item><description>LocationDateClustering</description></item>
         /// <item><description>ImageSplicing</description></item>
-        /// <item><description>FacesSearching.</description></item>
+        /// <item><description>FacesSearching</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public bool? RequestDefinition { get; set; }
 
         /// <summary>
-        /// <para>The ID of the task that you want to query. This value is returned when you create the task.</para>
+        /// <para>The ID of the task to query. This value is returned as a response parameter when the task is created.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string TaskId { get; set; }
 
         /// <summary>
-        /// <para>The type of the task. For valid values, see <a href="https://help.aliyun.com/document_detail/2743993.html">Task type list</a>.</para>
+        /// <para>The task type. For valid values, see <a href="https://help.aliyun.com/document_detail/2743993.html">Task types</a>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

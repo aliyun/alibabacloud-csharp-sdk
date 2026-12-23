@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
 {
     public class CreateTriggerResponseBody : TeaModel {
         /// <summary>
-        /// <para>The data ingestion ID.</para>
+        /// <para>The data access ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>trigger-9f72636a-0f0c-4baf-ae78-38b27b******</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string Id { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>EC564A9A-BA5C-4499-A087-D9B9E76E*****</para>

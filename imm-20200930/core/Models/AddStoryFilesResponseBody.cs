@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
 {
     public class AddStoryFilesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The objects that were added.</para>
+        /// <para>The list of added files.</para>
         /// </summary>
         [NameInMap("Files")]
         [Validation(Required=false)]
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
             public string ErrorCode { get; set; }
 
             /// <summary>
-            /// <para>The error message that is returned.</para>
+            /// <para>The error message.</para>
             /// 
             /// <b>Example:</b>
             /// <para>The specified resource %s is not found.</para>
@@ -37,8 +37,8 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
             public string ErrorMessage { get; set; }
 
             /// <summary>
-            /// <para>The URI of the object.</para>
-            /// <para>The OSS URI follows the <c>oss://{bucketname}/{objectname}</c> format, where <c>bucketname</c> is the name of the bucket in the same region as the current project and <c>objectname</c> is the path of the object with the extension included.</para>
+            /// <para>The file address.</para>
+            /// <para>The address format is <c>oss://{bucketname}/{objectname}</c>, where <c>bucketname</c> is the name of the OSS bucket that resides in the same region as the current project, and <c>objectname</c> is the file path including the file name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>oss://test-bucket/test-object</para>
