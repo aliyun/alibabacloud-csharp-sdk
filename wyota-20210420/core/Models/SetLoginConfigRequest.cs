@@ -10,6 +10,16 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
 {
     public class SetLoginConfigRequest : TeaModel {
         /// <summary>
+        /// <para>控制纳管软终端在登录流程中是否隐藏组织 ID 页面。取值：true（隐藏）、false（不隐藏，默认）。不传时保留分组原有配置。</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>true</para>
+        /// </summary>
+        [NameInMap("HideOrgIdPage")]
+        [Validation(Required=false)]
+        public bool? HideOrgIdPage { get; set; }
+
+        /// <summary>
         /// <para>The main business type.</para>
         /// 
         /// <b>Example:</b>

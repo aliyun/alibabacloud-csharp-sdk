@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
         public List<ListUserInvitationCodesResponseBodyData> Data { get; set; }
         public class ListUserInvitationCodesResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>企业 AD 域名；便捷账号为空。</para>
+            /// <para>The enterprise AD domain name. This field is empty for convenience accounts.</para>
             /// 
             /// <b>Example:</b>
             /// <para>corp.example.com</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
             public string AdDomain { get; set; }
 
             /// <summary>
-            /// <para>The time when the binding of the code was completed, including the time zone offset. This field is empty if the binding is not completed.</para>
+            /// <para>The time when the binding of the code is completed, including the time zone offset. This field is empty if the binding is not completed.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-10-15T08:05:00.000+00:00</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
             public string ExpireTime { get; set; }
 
             /// <summary>
-            /// <para>The expiration flag determined by the server. A value of true indicates that the code has expired. A value of false indicates that the code has not expired or is permanently valid. To determine the binding result, you must also read the Status field.</para>
+            /// <para>The expiration flag determined by the server. true indicates that the code has expired. false indicates that the code has not expired or is permanently valid. To determine the binding result, you must also read Status.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -140,7 +140,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
             /// <para>The name of the terminal group. This field can be empty if group information is not obtained.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>R&amp;D terminals</para>
+            /// <para>R&amp;D terminal</para>
             /// </summary>
             [NameInMap("TerminalGroupName")]
             [Validation(Required=false)]
@@ -157,7 +157,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
             public string UserName { get; set; }
 
             /// <summary>
-            /// <para>账号类型，取值 SIMPLE（便捷账号）或 AD（企业 AD 域账号）。</para>
+            /// <para>The account type. Valid values: SIMPLE (convenience account) and AD (enterprise AD domain account).</para>
             /// 
             /// <b>Example:</b>
             /// <para>AD</para>
@@ -167,7 +167,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
             public string UserType { get; set; }
 
             /// <summary>
-            /// <para>The UUID of the terminal that has occupied or redeemed the code. An empty value indicates that no device currently occupies the code. If a value is present, check the Status field to determine whether the binding is completed.</para>
+            /// <para>The UUID of the terminal that occupies or has redeemed the code. An empty value indicates that no device currently occupies the code. If a value is present, check Status to determine whether the binding is completed.</para>
             /// 
             /// <b>Example:</b>
             /// <para>00000000-0000-4000-8000-000000000002</para>
@@ -199,7 +199,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>A reserved field in the paginated response. This operation does not set this value. Use Status, Expired, and Uuid to determine the status of the invitation code.</para>
+        /// <para>A reserved field in the paginated response. This value is not set in this operation. Use Status, Expired, and Uuid to determine the invitation code status.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>
@@ -219,7 +219,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The unique identifier of the request, which can be used to locate the call log.</para>
+        /// <para>The unique identifier of the request, which can be used to locate call logs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>00000000-0000-4000-8000-000000000001</para>
@@ -229,7 +229,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the query was successful. A value of true indicates success. A value of false indicates failure.</para>
+        /// <para>Indicates whether the query is successful. true indicates success. false indicates failure.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

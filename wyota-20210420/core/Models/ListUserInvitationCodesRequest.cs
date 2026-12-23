@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
 {
     public class ListUserInvitationCodesRequest : TeaModel {
         /// <summary>
-        /// <para>按企业 AD 域名筛选（仅 AD 账号适用）；不传则不过滤。</para>
+        /// <para>Filters by enterprise AD domain name (applicable only to AD accounts). If this parameter is not specified, no filtering is performed.</para>
         /// 
         /// <b>Example:</b>
         /// <para>corp.example.com</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>Specifies the keyword for exact match against the invitation code or the user logon name EndUserId. Leading and trailing whitespaces are removed.</para>
+        /// <para>Specifies the keyword for exact matching of the invitation code or the user logon name EndUserId. Leading and trailing whitespaces are removed.</para>
         /// 
         /// <b>Example:</b>
         /// <para>user-001</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
         public string SearchKeyword { get; set; }
 
         /// <summary>
-        /// <para>The usage status used to filter the results. ACTIVE indicates that the binding is not completed, and USED indicates that the binding is completed. To determine whether the code has expired, read the Expired field.</para>
+        /// <para>Filters by usage status. ACTIVE indicates that the binding is not completed, and USED indicates that the binding is completed. To determine whether the code has expired, read Expired.</para>
         /// 
         /// <b>Example:</b>
         /// <para>USED</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>Filters the results by the ID of the terminal group to which the invitation code belongs.</para>
+        /// <para>Filters by the ID of the terminal group to which the invitation code belongs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>tg-example</para>
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
         public string UserName { get; set; }
 
         /// <summary>
-        /// <para>按账号类型筛选，取值 SIMPLE（便捷账号）或 AD（企业 AD 域账号）；不传则不过滤。</para>
+        /// <para>Filters by account type. Valid values: SIMPLE (convenience account) and AD (enterprise AD domain account). If this parameter is not specified, no filtering is performed.</para>
         /// 
         /// <b>Example:</b>
         /// <para>AD</para>
