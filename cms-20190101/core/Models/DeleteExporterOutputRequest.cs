@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
 {
     public class DeleteExporterOutputRequest : TeaModel {
         /// <summary>
-        /// <para>The destination name of the configuration.</para>
+        /// <para>The name of the monitoring data export destination to delete.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

@@ -10,10 +10,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
 {
     public class DeleteExporterOutputResponseBody : TeaModel {
         /// <summary>
-        /// <para>The status code.</para>
-        /// <remarks>
-        /// <para>A status code of 200 indicates success, and other values indicate failure.</para>
-        /// </remarks>
+        /// <para>The business status code. A value of <c>200</c> indicates that the deletion was successful, and other values indicate failure.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -23,7 +20,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The returned message.</para>
+        /// <para>The processing result message returned by the API.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Success</para>
@@ -33,7 +30,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2DECF751-7AFA-43BB-8C63-2B6B07E51AE1</para>
@@ -43,14 +40,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the call was successful. Valid values:  </para>
-        /// <list type="bullet">
-        /// <item><description><c>true</c>: The call was successful.</description></item>
-        /// <item><description><c>false</c>: The call failed.</description></item>
-        /// </list>
-        /// 
-        /// <b>Example:</b>
-        /// <para>true</para>
+        /// <para>Indicates whether the deletion was successful. A value of <c>true</c> indicates success, and a value of <c>false</c> indicates failure.</para>
         /// </summary>
         [NameInMap("Success")]
         [Validation(Required=false)]

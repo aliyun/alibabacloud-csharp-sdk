@@ -5106,7 +5106,7 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>exporterrule</para>
+        /// <para>Invokes the DeleteExporterRule API operation to delete export rules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5154,7 +5154,7 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>exporterrule</para>
+        /// <para>Invokes the DeleteExporterRule API operation to delete export rules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5202,7 +5202,7 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>exporterrule</para>
+        /// <para>Invokes the DeleteExporterRule API operation to delete export rules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5226,7 +5226,7 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>exporterrule</para>
+        /// <para>Invokes the DeleteExporterRule API operation to delete export rules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -24214,8 +24214,15 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>exporter</para>
+        /// <para>Creates or modifies a monitoring data export configuration.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <remarks>
+        /// <para>Currently, only Simple Log Service (SLS) is supported. Export to more Alibaba Cloud services will be supported in the future.</para>
+        /// </remarks>
+        /// </description>
         /// 
         /// <param name="request">
         /// PutExporterOutputRequest
@@ -24274,8 +24281,15 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>exporter</para>
+        /// <para>Creates or modifies a monitoring data export configuration.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <remarks>
+        /// <para>Currently, only Simple Log Service (SLS) is supported. Export to more Alibaba Cloud services will be supported in the future.</para>
+        /// </remarks>
+        /// </description>
         /// 
         /// <param name="request">
         /// PutExporterOutputRequest
@@ -24334,8 +24348,15 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>exporter</para>
+        /// <para>Creates or modifies a monitoring data export configuration.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <remarks>
+        /// <para>Currently, only Simple Log Service (SLS) is supported. Export to more Alibaba Cloud services will be supported in the future.</para>
+        /// </remarks>
+        /// </description>
         /// 
         /// <param name="request">
         /// PutExporterOutputRequest
@@ -24358,8 +24379,15 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>exporter</para>
+        /// <para>Creates or modifies a monitoring data export configuration.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <remarks>
+        /// <para>Currently, only Simple Log Service (SLS) is supported. Export to more Alibaba Cloud services will be supported in the future.</para>
+        /// </remarks>
+        /// </description>
         /// 
         /// <param name="request">
         /// PutExporterOutputRequest
