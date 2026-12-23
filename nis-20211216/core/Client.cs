@@ -47,6 +47,242 @@ namespace AlibabaCloud.SDK.Nis20211216
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>将已有数据源关联到指定流量分析器，返回新建映射的 ID、名称和分析器 ID。</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>调用本接口，将已有数据源关联到指定流量分析器。
+        /// 调用前请确保：</para>
+        /// <list type="bullet">
+        /// <item><description>流量分析器存在、属于当前调用账号，且处于允许添加数据源的状态。</description></item>
+        /// <item><description>数据源存在，类型、地域、版本和状态满足接入要求。</description></item>
+        /// <item><description>数据源的聚合间隔不大于流量分析器配置中的最小统计间隔。</description></item>
+        /// <item><description>数据源尚未建立映射。同一数据源不能重复关联，也不能同时关联到多个流量分析器。
+        /// 类型相关限制：</description></item>
+        /// <item><description><c>TrFlowlog</c>：流日志版本需要不低于 3，分析器不能仅配置一元组分析。</description></item>
+        /// <item><description><c>CbwpMetric</c>：分析器需要包含一元组分析配置。
+        /// 接口返回成功表示映射已创建，不能据此判断分析结果已产生。请调用 <c>ListNisTrafficAnalyzerDataMappings</c> 核对映射。
+        /// 如需预检查，将 <c>DryRun</c> 设置为 <c>true</c>。收到 <c>DryRunOperation</c> 表示预检查通过，本次未创建映射；实际创建时再提交 <c>DryRun=false</c> 的请求。若返回 <c>DuplicatedParam.DataSourceId</c>，请先查询已有映射，避免重复添加。</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// AddNisTrafficAnalyzerDataMappingRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// AddNisTrafficAnalyzerDataMappingResponse
+        /// </returns>
+        public AddNisTrafficAnalyzerDataMappingResponse AddNisTrafficAnalyzerDataMappingWithOptions(AddNisTrafficAnalyzerDataMappingRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DataSourceId))
+            {
+                query["DataSourceId"] = request.DataSourceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DataSourceOwnerId))
+            {
+                query["DataSourceOwnerId"] = request.DataSourceOwnerId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DataSourceRegionId))
+            {
+                query["DataSourceRegionId"] = request.DataSourceRegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DataSourceType))
+            {
+                query["DataSourceType"] = request.DataSourceType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DryRun))
+            {
+                query["DryRun"] = request.DryRun;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MappingName))
+            {
+                query["MappingName"] = request.MappingName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TrafficAnalyzerId))
+            {
+                query["TrafficAnalyzerId"] = request.TrafficAnalyzerId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "AddNisTrafficAnalyzerDataMapping",
+                Version = "2021-12-16",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<AddNisTrafficAnalyzerDataMappingResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>将已有数据源关联到指定流量分析器，返回新建映射的 ID、名称和分析器 ID。</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>调用本接口，将已有数据源关联到指定流量分析器。
+        /// 调用前请确保：</para>
+        /// <list type="bullet">
+        /// <item><description>流量分析器存在、属于当前调用账号，且处于允许添加数据源的状态。</description></item>
+        /// <item><description>数据源存在，类型、地域、版本和状态满足接入要求。</description></item>
+        /// <item><description>数据源的聚合间隔不大于流量分析器配置中的最小统计间隔。</description></item>
+        /// <item><description>数据源尚未建立映射。同一数据源不能重复关联，也不能同时关联到多个流量分析器。
+        /// 类型相关限制：</description></item>
+        /// <item><description><c>TrFlowlog</c>：流日志版本需要不低于 3，分析器不能仅配置一元组分析。</description></item>
+        /// <item><description><c>CbwpMetric</c>：分析器需要包含一元组分析配置。
+        /// 接口返回成功表示映射已创建，不能据此判断分析结果已产生。请调用 <c>ListNisTrafficAnalyzerDataMappings</c> 核对映射。
+        /// 如需预检查，将 <c>DryRun</c> 设置为 <c>true</c>。收到 <c>DryRunOperation</c> 表示预检查通过，本次未创建映射；实际创建时再提交 <c>DryRun=false</c> 的请求。若返回 <c>DuplicatedParam.DataSourceId</c>，请先查询已有映射，避免重复添加。</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// AddNisTrafficAnalyzerDataMappingRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// AddNisTrafficAnalyzerDataMappingResponse
+        /// </returns>
+        public async Task<AddNisTrafficAnalyzerDataMappingResponse> AddNisTrafficAnalyzerDataMappingWithOptionsAsync(AddNisTrafficAnalyzerDataMappingRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DataSourceId))
+            {
+                query["DataSourceId"] = request.DataSourceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DataSourceOwnerId))
+            {
+                query["DataSourceOwnerId"] = request.DataSourceOwnerId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DataSourceRegionId))
+            {
+                query["DataSourceRegionId"] = request.DataSourceRegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DataSourceType))
+            {
+                query["DataSourceType"] = request.DataSourceType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DryRun))
+            {
+                query["DryRun"] = request.DryRun;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MappingName))
+            {
+                query["MappingName"] = request.MappingName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TrafficAnalyzerId))
+            {
+                query["TrafficAnalyzerId"] = request.TrafficAnalyzerId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "AddNisTrafficAnalyzerDataMapping",
+                Version = "2021-12-16",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<AddNisTrafficAnalyzerDataMappingResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>将已有数据源关联到指定流量分析器，返回新建映射的 ID、名称和分析器 ID。</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>调用本接口，将已有数据源关联到指定流量分析器。
+        /// 调用前请确保：</para>
+        /// <list type="bullet">
+        /// <item><description>流量分析器存在、属于当前调用账号，且处于允许添加数据源的状态。</description></item>
+        /// <item><description>数据源存在，类型、地域、版本和状态满足接入要求。</description></item>
+        /// <item><description>数据源的聚合间隔不大于流量分析器配置中的最小统计间隔。</description></item>
+        /// <item><description>数据源尚未建立映射。同一数据源不能重复关联，也不能同时关联到多个流量分析器。
+        /// 类型相关限制：</description></item>
+        /// <item><description><c>TrFlowlog</c>：流日志版本需要不低于 3，分析器不能仅配置一元组分析。</description></item>
+        /// <item><description><c>CbwpMetric</c>：分析器需要包含一元组分析配置。
+        /// 接口返回成功表示映射已创建，不能据此判断分析结果已产生。请调用 <c>ListNisTrafficAnalyzerDataMappings</c> 核对映射。
+        /// 如需预检查，将 <c>DryRun</c> 设置为 <c>true</c>。收到 <c>DryRunOperation</c> 表示预检查通过，本次未创建映射；实际创建时再提交 <c>DryRun=false</c> 的请求。若返回 <c>DuplicatedParam.DataSourceId</c>，请先查询已有映射，避免重复添加。</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// AddNisTrafficAnalyzerDataMappingRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// AddNisTrafficAnalyzerDataMappingResponse
+        /// </returns>
+        public AddNisTrafficAnalyzerDataMappingResponse AddNisTrafficAnalyzerDataMapping(AddNisTrafficAnalyzerDataMappingRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return AddNisTrafficAnalyzerDataMappingWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>将已有数据源关联到指定流量分析器，返回新建映射的 ID、名称和分析器 ID。</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>调用本接口，将已有数据源关联到指定流量分析器。
+        /// 调用前请确保：</para>
+        /// <list type="bullet">
+        /// <item><description>流量分析器存在、属于当前调用账号，且处于允许添加数据源的状态。</description></item>
+        /// <item><description>数据源存在，类型、地域、版本和状态满足接入要求。</description></item>
+        /// <item><description>数据源的聚合间隔不大于流量分析器配置中的最小统计间隔。</description></item>
+        /// <item><description>数据源尚未建立映射。同一数据源不能重复关联，也不能同时关联到多个流量分析器。
+        /// 类型相关限制：</description></item>
+        /// <item><description><c>TrFlowlog</c>：流日志版本需要不低于 3，分析器不能仅配置一元组分析。</description></item>
+        /// <item><description><c>CbwpMetric</c>：分析器需要包含一元组分析配置。
+        /// 接口返回成功表示映射已创建，不能据此判断分析结果已产生。请调用 <c>ListNisTrafficAnalyzerDataMappings</c> 核对映射。
+        /// 如需预检查，将 <c>DryRun</c> 设置为 <c>true</c>。收到 <c>DryRunOperation</c> 表示预检查通过，本次未创建映射；实际创建时再提交 <c>DryRun=false</c> 的请求。若返回 <c>DuplicatedParam.DataSourceId</c>，请先查询已有映射，避免重复添加。</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// AddNisTrafficAnalyzerDataMappingRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// AddNisTrafficAnalyzerDataMappingResponse
+        /// </returns>
+        public async Task<AddNisTrafficAnalyzerDataMappingResponse> AddNisTrafficAnalyzerDataMappingAsync(AddNisTrafficAnalyzerDataMappingRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await AddNisTrafficAnalyzerDataMappingWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Initiates a network reachability analysis task.</para>
         /// </summary>
         /// 
@@ -16151,6 +16387,542 @@ namespace AlibabaCloud.SDK.Nis20211216
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await ListNisInspectionTasksWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>查询数据源信息</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>调用本接口，查询当前账号下指定分析器或数据源的映射信息。
+        /// <c>TrafficAnalyzerId</c> 和 <c>DataSourceId</c> 至少填写一个。即使指定了 <c>MappingId</c> 或 <c>MappingName</c>，也需要满足这一条件。
+        /// 多个有效筛选条件按“且”的关系组合，ID、地域、类型及映射名称使用完整值匹配。可选筛选条件不使用时请省略，不要传入空字符串。
+        /// 按数据源 ID 查询时，如果该数据源没有映射，可能返回 <c>ResourceNotFound.DataSourceId</c>。查询某个分析器下是否存在映射，建议传入分析器 ID，并使用 <c>MappingId</c> 进一步筛选。
+        /// 首次查询不传 <c>NextToken</c>。如响应包含非空令牌，将其原样传入下一次请求并保持查询条件一致，一直查询到不再返回有效令牌。不要仅根据本页记录数量判断是否还有下一页。</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListNisTrafficAnalyzerDataMappingsRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListNisTrafficAnalyzerDataMappingsResponse
+        /// </returns>
+        public ListNisTrafficAnalyzerDataMappingsResponse ListNisTrafficAnalyzerDataMappingsWithOptions(ListNisTrafficAnalyzerDataMappingsRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DataSourceId))
+            {
+                query["DataSourceId"] = request.DataSourceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DataSourceRegionId))
+            {
+                query["DataSourceRegionId"] = request.DataSourceRegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DataSourceType))
+            {
+                query["DataSourceType"] = request.DataSourceType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MappingId))
+            {
+                query["MappingId"] = request.MappingId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MappingName))
+            {
+                query["MappingName"] = request.MappingName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                query["MaxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                query["NextToken"] = request.NextToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Status))
+            {
+                query["Status"] = request.Status;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TrafficAnalyzerId))
+            {
+                query["TrafficAnalyzerId"] = request.TrafficAnalyzerId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListNisTrafficAnalyzerDataMappings",
+                Version = "2021-12-16",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListNisTrafficAnalyzerDataMappingsResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>查询数据源信息</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>调用本接口，查询当前账号下指定分析器或数据源的映射信息。
+        /// <c>TrafficAnalyzerId</c> 和 <c>DataSourceId</c> 至少填写一个。即使指定了 <c>MappingId</c> 或 <c>MappingName</c>，也需要满足这一条件。
+        /// 多个有效筛选条件按“且”的关系组合，ID、地域、类型及映射名称使用完整值匹配。可选筛选条件不使用时请省略，不要传入空字符串。
+        /// 按数据源 ID 查询时，如果该数据源没有映射，可能返回 <c>ResourceNotFound.DataSourceId</c>。查询某个分析器下是否存在映射，建议传入分析器 ID，并使用 <c>MappingId</c> 进一步筛选。
+        /// 首次查询不传 <c>NextToken</c>。如响应包含非空令牌，将其原样传入下一次请求并保持查询条件一致，一直查询到不再返回有效令牌。不要仅根据本页记录数量判断是否还有下一页。</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListNisTrafficAnalyzerDataMappingsRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListNisTrafficAnalyzerDataMappingsResponse
+        /// </returns>
+        public async Task<ListNisTrafficAnalyzerDataMappingsResponse> ListNisTrafficAnalyzerDataMappingsWithOptionsAsync(ListNisTrafficAnalyzerDataMappingsRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DataSourceId))
+            {
+                query["DataSourceId"] = request.DataSourceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DataSourceRegionId))
+            {
+                query["DataSourceRegionId"] = request.DataSourceRegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DataSourceType))
+            {
+                query["DataSourceType"] = request.DataSourceType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MappingId))
+            {
+                query["MappingId"] = request.MappingId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MappingName))
+            {
+                query["MappingName"] = request.MappingName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                query["MaxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                query["NextToken"] = request.NextToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Status))
+            {
+                query["Status"] = request.Status;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TrafficAnalyzerId))
+            {
+                query["TrafficAnalyzerId"] = request.TrafficAnalyzerId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListNisTrafficAnalyzerDataMappings",
+                Version = "2021-12-16",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListNisTrafficAnalyzerDataMappingsResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>查询数据源信息</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>调用本接口，查询当前账号下指定分析器或数据源的映射信息。
+        /// <c>TrafficAnalyzerId</c> 和 <c>DataSourceId</c> 至少填写一个。即使指定了 <c>MappingId</c> 或 <c>MappingName</c>，也需要满足这一条件。
+        /// 多个有效筛选条件按“且”的关系组合，ID、地域、类型及映射名称使用完整值匹配。可选筛选条件不使用时请省略，不要传入空字符串。
+        /// 按数据源 ID 查询时，如果该数据源没有映射，可能返回 <c>ResourceNotFound.DataSourceId</c>。查询某个分析器下是否存在映射，建议传入分析器 ID，并使用 <c>MappingId</c> 进一步筛选。
+        /// 首次查询不传 <c>NextToken</c>。如响应包含非空令牌，将其原样传入下一次请求并保持查询条件一致，一直查询到不再返回有效令牌。不要仅根据本页记录数量判断是否还有下一页。</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListNisTrafficAnalyzerDataMappingsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListNisTrafficAnalyzerDataMappingsResponse
+        /// </returns>
+        public ListNisTrafficAnalyzerDataMappingsResponse ListNisTrafficAnalyzerDataMappings(ListNisTrafficAnalyzerDataMappingsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return ListNisTrafficAnalyzerDataMappingsWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>查询数据源信息</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>调用本接口，查询当前账号下指定分析器或数据源的映射信息。
+        /// <c>TrafficAnalyzerId</c> 和 <c>DataSourceId</c> 至少填写一个。即使指定了 <c>MappingId</c> 或 <c>MappingName</c>，也需要满足这一条件。
+        /// 多个有效筛选条件按“且”的关系组合，ID、地域、类型及映射名称使用完整值匹配。可选筛选条件不使用时请省略，不要传入空字符串。
+        /// 按数据源 ID 查询时，如果该数据源没有映射，可能返回 <c>ResourceNotFound.DataSourceId</c>。查询某个分析器下是否存在映射，建议传入分析器 ID，并使用 <c>MappingId</c> 进一步筛选。
+        /// 首次查询不传 <c>NextToken</c>。如响应包含非空令牌，将其原样传入下一次请求并保持查询条件一致，一直查询到不再返回有效令牌。不要仅根据本页记录数量判断是否还有下一页。</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListNisTrafficAnalyzerDataMappingsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListNisTrafficAnalyzerDataMappingsResponse
+        /// </returns>
+        public async Task<ListNisTrafficAnalyzerDataMappingsResponse> ListNisTrafficAnalyzerDataMappingsAsync(ListNisTrafficAnalyzerDataMappingsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await ListNisTrafficAnalyzerDataMappingsWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Modifies the name of an existing data source mapping.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Modifies the name of an existing data source mapping.
+        /// This operation does not change the analyzer, data source, or region associated with the mapping. If <c>MappingName</c> is omitted, is an empty string, or contains only whitespace characters, the original name remains unchanged. You cannot use these values to clear the name.
+        /// After the modification, you can call <c>ListNisTrafficAnalyzerDataMappings</c> and specify the analyzer ID and mapping ID to verify the new name.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ModifyNisTrafficAnalyzerDataMappingRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ModifyNisTrafficAnalyzerDataMappingResponse
+        /// </returns>
+        public ModifyNisTrafficAnalyzerDataMappingResponse ModifyNisTrafficAnalyzerDataMappingWithOptions(ModifyNisTrafficAnalyzerDataMappingRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MappingId))
+            {
+                query["MappingId"] = request.MappingId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MappingName))
+            {
+                query["MappingName"] = request.MappingName;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ModifyNisTrafficAnalyzerDataMapping",
+                Version = "2021-12-16",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ModifyNisTrafficAnalyzerDataMappingResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Modifies the name of an existing data source mapping.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Modifies the name of an existing data source mapping.
+        /// This operation does not change the analyzer, data source, or region associated with the mapping. If <c>MappingName</c> is omitted, is an empty string, or contains only whitespace characters, the original name remains unchanged. You cannot use these values to clear the name.
+        /// After the modification, you can call <c>ListNisTrafficAnalyzerDataMappings</c> and specify the analyzer ID and mapping ID to verify the new name.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ModifyNisTrafficAnalyzerDataMappingRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ModifyNisTrafficAnalyzerDataMappingResponse
+        /// </returns>
+        public async Task<ModifyNisTrafficAnalyzerDataMappingResponse> ModifyNisTrafficAnalyzerDataMappingWithOptionsAsync(ModifyNisTrafficAnalyzerDataMappingRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MappingId))
+            {
+                query["MappingId"] = request.MappingId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MappingName))
+            {
+                query["MappingName"] = request.MappingName;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ModifyNisTrafficAnalyzerDataMapping",
+                Version = "2021-12-16",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ModifyNisTrafficAnalyzerDataMappingResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Modifies the name of an existing data source mapping.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Modifies the name of an existing data source mapping.
+        /// This operation does not change the analyzer, data source, or region associated with the mapping. If <c>MappingName</c> is omitted, is an empty string, or contains only whitespace characters, the original name remains unchanged. You cannot use these values to clear the name.
+        /// After the modification, you can call <c>ListNisTrafficAnalyzerDataMappings</c> and specify the analyzer ID and mapping ID to verify the new name.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ModifyNisTrafficAnalyzerDataMappingRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ModifyNisTrafficAnalyzerDataMappingResponse
+        /// </returns>
+        public ModifyNisTrafficAnalyzerDataMappingResponse ModifyNisTrafficAnalyzerDataMapping(ModifyNisTrafficAnalyzerDataMappingRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return ModifyNisTrafficAnalyzerDataMappingWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Modifies the name of an existing data source mapping.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Modifies the name of an existing data source mapping.
+        /// This operation does not change the analyzer, data source, or region associated with the mapping. If <c>MappingName</c> is omitted, is an empty string, or contains only whitespace characters, the original name remains unchanged. You cannot use these values to clear the name.
+        /// After the modification, you can call <c>ListNisTrafficAnalyzerDataMappings</c> and specify the analyzer ID and mapping ID to verify the new name.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ModifyNisTrafficAnalyzerDataMappingRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ModifyNisTrafficAnalyzerDataMappingResponse
+        /// </returns>
+        public async Task<ModifyNisTrafficAnalyzerDataMappingResponse> ModifyNisTrafficAnalyzerDataMappingAsync(ModifyNisTrafficAnalyzerDataMappingRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await ModifyNisTrafficAnalyzerDataMappingWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>解绑数据源信息</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>调用本接口，移除数据源与流量分析器之间的映射。
+        /// 本接口操作对象为映射关系，不用于删除流量分析器或原始流日志资源。对于转发路由器流日志，解除关联还涉及数据源侧状态同步，接口成功不代表所有下游同步已即时完成。
+        /// 映射不存在或已被移除时，再次调用可能返回 <c>ResourceNotFound.MappingId</c>。如需确认映射是否已移除，可调用 <c>ListNisTrafficAnalyzerDataMappings</c>，传入原分析器 ID 和映射 ID，检查返回列表。
+        /// 执行前可设置 <c>DryRun=true</c> 预检查。收到 <c>DryRunOperation</c> 表示预检查通过，本次未移除映射；实际移除时设置 <c>DryRun=false</c>。</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// RemoveNisTrafficAnalyzerDataMappingRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// RemoveNisTrafficAnalyzerDataMappingResponse
+        /// </returns>
+        public RemoveNisTrafficAnalyzerDataMappingResponse RemoveNisTrafficAnalyzerDataMappingWithOptions(RemoveNisTrafficAnalyzerDataMappingRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DryRun))
+            {
+                query["DryRun"] = request.DryRun;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MappingId))
+            {
+                query["MappingId"] = request.MappingId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "RemoveNisTrafficAnalyzerDataMapping",
+                Version = "2021-12-16",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<RemoveNisTrafficAnalyzerDataMappingResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>解绑数据源信息</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>调用本接口，移除数据源与流量分析器之间的映射。
+        /// 本接口操作对象为映射关系，不用于删除流量分析器或原始流日志资源。对于转发路由器流日志，解除关联还涉及数据源侧状态同步，接口成功不代表所有下游同步已即时完成。
+        /// 映射不存在或已被移除时，再次调用可能返回 <c>ResourceNotFound.MappingId</c>。如需确认映射是否已移除，可调用 <c>ListNisTrafficAnalyzerDataMappings</c>，传入原分析器 ID 和映射 ID，检查返回列表。
+        /// 执行前可设置 <c>DryRun=true</c> 预检查。收到 <c>DryRunOperation</c> 表示预检查通过，本次未移除映射；实际移除时设置 <c>DryRun=false</c>。</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// RemoveNisTrafficAnalyzerDataMappingRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// RemoveNisTrafficAnalyzerDataMappingResponse
+        /// </returns>
+        public async Task<RemoveNisTrafficAnalyzerDataMappingResponse> RemoveNisTrafficAnalyzerDataMappingWithOptionsAsync(RemoveNisTrafficAnalyzerDataMappingRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DryRun))
+            {
+                query["DryRun"] = request.DryRun;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MappingId))
+            {
+                query["MappingId"] = request.MappingId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "RemoveNisTrafficAnalyzerDataMapping",
+                Version = "2021-12-16",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<RemoveNisTrafficAnalyzerDataMappingResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>解绑数据源信息</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>调用本接口，移除数据源与流量分析器之间的映射。
+        /// 本接口操作对象为映射关系，不用于删除流量分析器或原始流日志资源。对于转发路由器流日志，解除关联还涉及数据源侧状态同步，接口成功不代表所有下游同步已即时完成。
+        /// 映射不存在或已被移除时，再次调用可能返回 <c>ResourceNotFound.MappingId</c>。如需确认映射是否已移除，可调用 <c>ListNisTrafficAnalyzerDataMappings</c>，传入原分析器 ID 和映射 ID，检查返回列表。
+        /// 执行前可设置 <c>DryRun=true</c> 预检查。收到 <c>DryRunOperation</c> 表示预检查通过，本次未移除映射；实际移除时设置 <c>DryRun=false</c>。</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// RemoveNisTrafficAnalyzerDataMappingRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// RemoveNisTrafficAnalyzerDataMappingResponse
+        /// </returns>
+        public RemoveNisTrafficAnalyzerDataMappingResponse RemoveNisTrafficAnalyzerDataMapping(RemoveNisTrafficAnalyzerDataMappingRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return RemoveNisTrafficAnalyzerDataMappingWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>解绑数据源信息</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>调用本接口，移除数据源与流量分析器之间的映射。
+        /// 本接口操作对象为映射关系，不用于删除流量分析器或原始流日志资源。对于转发路由器流日志，解除关联还涉及数据源侧状态同步，接口成功不代表所有下游同步已即时完成。
+        /// 映射不存在或已被移除时，再次调用可能返回 <c>ResourceNotFound.MappingId</c>。如需确认映射是否已移除，可调用 <c>ListNisTrafficAnalyzerDataMappings</c>，传入原分析器 ID 和映射 ID，检查返回列表。
+        /// 执行前可设置 <c>DryRun=true</c> 预检查。收到 <c>DryRunOperation</c> 表示预检查通过，本次未移除映射；实际移除时设置 <c>DryRun=false</c>。</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// RemoveNisTrafficAnalyzerDataMappingRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// RemoveNisTrafficAnalyzerDataMappingResponse
+        /// </returns>
+        public async Task<RemoveNisTrafficAnalyzerDataMappingResponse> RemoveNisTrafficAnalyzerDataMappingAsync(RemoveNisTrafficAnalyzerDataMappingRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await RemoveNisTrafficAnalyzerDataMappingWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
