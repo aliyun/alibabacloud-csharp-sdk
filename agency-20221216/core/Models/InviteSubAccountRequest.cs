@@ -26,7 +26,7 @@ namespace AlibabaCloud.SDK.Agency20221216.Models
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>XXX技术有限公司</para>
+            /// <para>XXX Technology Co., Ltd.</para>
             /// </summary>
             [NameInMap("AccountNickname")]
             [Validation(Required=false)]
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Agency20221216.Models
             /// <para>The account manager of the customer. Maximum length: 50 characters.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>张三</para>
+            /// <para>Zhang San</para>
             /// </summary>
             [NameInMap("CustomerBd")]
             [Validation(Required=false)]
@@ -94,7 +94,7 @@ namespace AlibabaCloud.SDK.Agency20221216.Models
             /// <para>The description of the distribution customer.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>发展xx为客户的邀请</para>
+            /// <para>Invitation to develop xx as a customer</para>
             /// </summary>
             [NameInMap("Remark")]
             [Validation(Required=false)]

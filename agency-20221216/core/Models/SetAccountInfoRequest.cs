@@ -13,7 +13,7 @@ namespace AlibabaCloud.SDK.Agency20221216.Models
         /// <para>The nickname of the sub-account. For enterprise customers, this is the company name. For T2 partners, this is the partner name.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>我的账号</para>
+        /// <para>My account</para>
         /// </summary>
         [NameInMap("AccountNickname")]
         [Validation(Required=false)]
@@ -23,7 +23,7 @@ namespace AlibabaCloud.SDK.Agency20221216.Models
         /// <para>The customer business manager. Maximum length: 50 characters.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>张三</para>
+        /// <para>Zhang San</para>
         /// </summary>
         [NameInMap("CustomerBd")]
         [Validation(Required=false)]
@@ -33,7 +33,7 @@ namespace AlibabaCloud.SDK.Agency20221216.Models
         /// <para>The description of the sub-account.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>测试的账号</para>
+        /// <para>Test account</para>
         /// </summary>
         [NameInMap("Remark")]
         [Validation(Required=false)]

@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Agency20221216.Models
             public string ApplicableProducts { get; set; }
 
             /// <summary>
-            /// <para>The party that bears the coupon cost.</para>
+            /// <para>The cost bearer of the coupon.</para>
             /// <list type="bullet">
             /// <item><description>Partner: Borne by the partner.</description></item>
             /// <item><description>Alibaba Cloud: Borne by Alibaba Cloud.</description></item>
@@ -93,16 +93,14 @@ namespace AlibabaCloud.SDK.Agency20221216.Models
             public List<string> ProductType { get; set; }
 
             /// <summary>
-            /// <para>The status of the coupon template. Valid values:</para>
-            /// <list type="bullet">
-            /// <item><description>CREATED: Created.</description></item>
-            /// <item><description>APPROVING: Under review.</description></item>
-            /// <item><description>APPROVED: Approved.</description></item>
-            /// <item><description>UNAPPROVED: Unapproved.</description></item>
-            /// <item><description>ABANDONED: Abandoned.</description></item>
-            /// <item><description>EXPIRED: Expired.</description></item>
-            /// <item><description>EXHAUSTED: Exhausted.</description></item>
-            /// </list>
+            /// <para>The status.
+            /// CREATED: Created.
+            /// APPROVING: Under review.
+            /// APPROVED: Approved.
+            /// UNAPPROVED: Unapproved.
+            /// ABANDONED: Abandoned.
+            /// EXPIRED: Expired.
+            /// EXHAUSTED: Exhausted.</para>
             /// 
             /// <b>Example:</b>
             /// <para>APPROVED</para>

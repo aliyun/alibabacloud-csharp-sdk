@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Agency20221216.Models
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>同意</para>
+        /// <para>Approved</para>
         /// </summary>
         [NameInMap("ApprovalComments")]
         [Validation(Required=false)]

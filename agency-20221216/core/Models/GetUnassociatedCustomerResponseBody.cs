@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Agency20221216.Models
         /// <para>The message information.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>成功</para>
+        /// <para>Success</para>
         /// </summary>
         [NameInMap("Message")]
         [Validation(Required=false)]

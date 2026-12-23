@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Agency20221216.Models
         public List<CustomerQuotaRecordListResponseBodyData> Data { get; set; }
         public class CustomerQuotaRecordListResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The method used to submit the operation, such as API or ACPN.</para>
+            /// <para>The method used to initiate the operation, such as API or ACPN.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ACPN</para>
@@ -47,7 +47,12 @@ namespace AlibabaCloud.SDK.Agency20221216.Models
             public string OperationTime { get; set; }
 
             /// <summary>
-            /// <para>The code of the change type. Valid values: all: All, quota_create: Create, quota_amount_adjust: Quota adjustment.</para>
+            /// <para>The code of the change type. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description>all: All.</description></item>
+            /// <item><description>quota_create: Quota creation.</description></item>
+            /// <item><description>quota_amount_adjust: Quota amount adjustment.</description></item>
+            /// </list>
             /// 
             /// <b>Example:</b>
             /// <para>quota_amount_adjust</para>
@@ -67,7 +72,7 @@ namespace AlibabaCloud.SDK.Agency20221216.Models
             public string OperationTypeDesc { get; set; }
 
             /// <summary>
-            /// <para>The UID of the operator.</para>
+            /// <para>The ID of the operator.</para>
             /// 
             /// <b>Example:</b>
             /// <para>5113766248601929</para>
@@ -87,7 +92,7 @@ namespace AlibabaCloud.SDK.Agency20221216.Models
             public string UpdateAfterAmount { get; set; }
 
             /// <summary>
-            /// <para>The changed amount.</para>
+            /// <para>The adjusted amount.</para>
             /// 
             /// <b>Example:</b>
             /// <para>-100.00</para>

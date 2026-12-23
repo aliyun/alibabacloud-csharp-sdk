@@ -10,8 +10,7 @@ namespace AlibabaCloud.SDK.Agency20221216.Models
 {
     public class CustomerQuotaRecordListRequest : TeaModel {
         /// <summary>
-        /// <para>The end date.
-        /// Format: yyyy-MM-dd.</para>
+        /// <para>The end date. Format: yyyy-MM-dd.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -22,7 +21,7 @@ namespace AlibabaCloud.SDK.Agency20221216.Models
         public string EndDate { get; set; }
 
         /// <summary>
-        /// <para>The UID of the customer.</para>
+        /// <para>The ID of the end user.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -51,8 +50,8 @@ namespace AlibabaCloud.SDK.Agency20221216.Models
         /// <para>The operation type. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>all: All.</description></item>
-        /// <item><description>quota_create: Create.</description></item>
-        /// <item><description>quota_amount_adjust: Quota adjustment.</description></item>
+        /// <item><description>quota_create: Quota creation.</description></item>
+        /// <item><description>quota_amount_adjust: Quota amount adjustment.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -86,8 +85,7 @@ namespace AlibabaCloud.SDK.Agency20221216.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The start date.
-        /// Format: yyyy-MM-dd.</para>
+        /// <para>The start date. Format: yyyy-MM-dd.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

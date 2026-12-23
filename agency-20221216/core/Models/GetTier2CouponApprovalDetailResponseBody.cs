@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Agency20221216.Models
 {
     public class GetTier2CouponApprovalDetailResponseBody : TeaModel {
         /// <summary>
-        /// <para>The return code. A value of 200 indicates success. Other values indicate error codes. For more information, see Error codes.</para>
+        /// <para>The response code. A value of 200 indicates success. Other values indicate error codes. For more information, see Error codes.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.Agency20221216.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The response data.</para>
+        /// <para>The returned data object.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public GetTier2CouponApprovalDetailResponseBodyData Data { get; set; }
         public class GetTier2CouponApprovalDetailResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The basic information of the application.</para>
+            /// <para>The basic application information.</para>
             /// </summary>
             [NameInMap("ApplicantInfo")]
             [Validation(Required=false)]
@@ -48,7 +48,7 @@ namespace AlibabaCloud.SDK.Agency20221216.Models
                 public string ApplicableProducts { get; set; }
 
                 /// <summary>
-                /// <para>The timestamp when the application was submitted.</para>
+                /// <para>The application time, represented as a timestamp.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2026-01-21 11:24</para>
@@ -93,7 +93,7 @@ namespace AlibabaCloud.SDK.Agency20221216.Models
                 public long? T2PartnerUid { get; set; }
 
                 /// <summary>
-                /// <para>The validity period, which can be a number of valid days or a valid time range.</para>
+                /// <para>The validity period, specified as a number of days or a time range.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2026-01-21 ~ 2199-12-31</para>
@@ -108,14 +108,14 @@ namespace AlibabaCloud.SDK.Agency20221216.Models
             /// <para>The reason for the application.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Reason for application</para>
+            /// <para>Application reason</para>
             /// </summary>
             [NameInMap("ApplicationReason")]
             [Validation(Required=false)]
             public string ApplicationReason { get; set; }
 
             /// <summary>
-            /// <para>The ID of the application form.</para>
+            /// <para>The ID of the application sheet.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0b9a079e17691387754512757e6a1b</para>
@@ -128,7 +128,7 @@ namespace AlibabaCloud.SDK.Agency20221216.Models
             /// <para>The approval status. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>1: Revoked.</description></item>
-            /// <item><description>2: Under review.</description></item>
+            /// <item><description>2: Pending approval.</description></item>
             /// <item><description>3: Rejected.</description></item>
             /// <item><description>4: Approved.</description></item>
             /// <item><description>5: Approved but issuance failed.</description></item>
@@ -150,7 +150,7 @@ namespace AlibabaCloud.SDK.Agency20221216.Models
             public List<GetTier2CouponApprovalDetailResponseBodyDataCouponReceiptUidList> CouponReceiptUidList { get; set; }
             public class GetTier2CouponApprovalDetailResponseBodyDataCouponReceiptUidList : TeaModel {
                 /// <summary>
-                /// <para>The denomination.</para>
+                /// <para>The face value.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>100.00</para>
@@ -172,7 +172,7 @@ namespace AlibabaCloud.SDK.Agency20221216.Models
             }
 
             /// <summary>
-            /// <para>The estimated remaining quota of PoC coupon benefits for new partner customers after the coupons are issued.</para>
+            /// <para>The estimated remaining quota of partner new customer PoC coupon benefits after the coupons are issued.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20.00</para>
@@ -194,7 +194,7 @@ namespace AlibabaCloud.SDK.Agency20221216.Models
         }
 
         /// <summary>
-        /// <para>The message.</para>
+        /// <para>The response message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>
@@ -204,7 +204,7 @@ namespace AlibabaCloud.SDK.Agency20221216.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0b9a079e17691387754512757e6a1b</para>

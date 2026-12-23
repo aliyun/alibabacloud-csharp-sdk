@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Agency20221216.Models
 {
     public class GetCommissionableProductsShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The commodity codes. Separate multiple codes with commas.</para>
+        /// <para>The commodity codes. Separate multiple codes with commas (,).</para>
         /// 
         /// <b>Example:</b>
         /// <para>&quot;oceanbase_obpre_public_intl,savingplan_common_public_intl&quot;</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Agency20221216.Models
         public string CommodityCodeList { get; set; }
 
         /// <summary>
-        /// <para>The fiscal year. If this parameter is left empty, the current fiscal year is used by default.</para>
+        /// <para>The fiscal year. If you do not specify this parameter, the current fiscal year is used.</para>
         /// 
         /// <b>Example:</b>
         /// <para>“FY26”</para>
@@ -30,14 +30,14 @@ namespace AlibabaCloud.SDK.Agency20221216.Models
         public string FiscalYear { get; set; }
 
         /// <summary>
-        /// <para>The list of display statuses for commission-eligible commodities.</para>
+        /// <para>The display statuses of commission-eligible commodities.</para>
         /// </summary>
         [NameInMap("ListShowStatusList")]
         [Validation(Required=false)]
         public string ListShowStatusListShrink { get; set; }
 
         /// <summary>
-        /// <para>The current page number. Pages start from 1.</para>
+        /// <para>The page number. Pages start from 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Agency20221216.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The product codes. Separate multiple codes with commas.</para>
+        /// <para>The product codes. Separate multiple codes with commas (,).</para>
         /// 
         /// <b>Example:</b>
         /// <para>&quot;oceanbase&quot;</para>

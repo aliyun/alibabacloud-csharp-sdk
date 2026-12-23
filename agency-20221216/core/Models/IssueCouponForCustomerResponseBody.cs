@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Agency20221216.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The error message.</para>
+        /// <para>The message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -50,14 +50,14 @@ namespace AlibabaCloud.SDK.Agency20221216.Models
         public bool? Success { get; set; }
 
         /// <summary>
-        /// <para>The returned data.</para>
+        /// <para>The returned result.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
         public IssueCouponForCustomerResponseBodyData Data { get; set; }
         public class IssueCouponForCustomerResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The ID of the coupon template.</para>
+            /// <para>The coupon template ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>5075915</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Agency20221216.Models
             public long? CouponTemplateId { get; set; }
 
             /// <summary>
-            /// <para>The creation time. The time is in the YYYY-MM-DD HH:mm:ss format.</para>
+            /// <para>The creation time. Format: YYYY-MM-DD HH:mm:ss.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2024-03-05 18:24:07</para>

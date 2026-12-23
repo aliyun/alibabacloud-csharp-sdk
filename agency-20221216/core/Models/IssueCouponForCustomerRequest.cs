@@ -10,10 +10,11 @@ namespace AlibabaCloud.SDK.Agency20221216.Models
 {
     public class IssueCouponForCustomerRequest : TeaModel {
         /// <summary>
-        /// <para>The language parameter. Default value: none. Valid values:</para>
+        /// <para>The language parameter. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>zh-CN: Chinese.</description></item>
-        /// <item><description>en-US: English.</description></item>
+        /// <item><description>en-US: English.
+        /// Default value: none.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -24,17 +25,17 @@ namespace AlibabaCloud.SDK.Agency20221216.Models
         public string AcceptLanguage { get; set; }
 
         /// <summary>
-        /// <para>The reason for applying for the coupon. The reason can be up to 500 characters in length. Example: Apply for a coupon for Customer XXX.</para>
+        /// <para>The reason for applying for the coupon. Maximum length: 500 characters. Example: Apply for a coupon for customer XXX.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Apply for a coupon for Customer XXX, who is XXXX</para>
+        /// <para>Approve a coupon for customer XXX, who is XXXX</para>
         /// </summary>
         [NameInMap("ApplicationReason")]
         [Validation(Required=false)]
         public string ApplicationReason { get; set; }
 
         /// <summary>
-        /// <para>The ID of the coupon template.</para>
+        /// <para>The coupon template ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -50,7 +51,7 @@ namespace AlibabaCloud.SDK.Agency20221216.Models
         /// <para>Specifies whether to use the POC privilege quota. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>true: Uses the POC privilege quota. If all submitted accounts are marked as approval-exempt, the current coupon application skips the approval process, and the POC privilege quota in your partner benefit package is deducted.</description></item>
-        /// <item><description>false: Does not use the POC privilege quota. Regardless of the approval-exempt status of the submitted accounts, your POC coupon benefit quota remains unchanged. In this case, the application follows the standard coupon application approval process.</description></item>
+        /// <item><description>false: Does not use the POC privilege quota. The POC coupon benefit quota remains unchanged regardless of the approval-exempt status of the submitted accounts. In this case, the application follows the standard coupon application approval process.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -62,7 +63,7 @@ namespace AlibabaCloud.SDK.Agency20221216.Models
         public bool? IsUseBenefit { get; set; }
 
         /// <summary>
-        /// <para>The list of UIDs. Separate multiple UIDs with commas (,). Example: 111,2222.</para>
+        /// <para>The list of UIDs, separated by commas (,). Example: 111,2222.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

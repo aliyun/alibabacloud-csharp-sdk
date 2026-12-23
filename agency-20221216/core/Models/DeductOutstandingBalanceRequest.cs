@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Agency20221216.Models
         public string DeductAmount { get; set; }
 
         /// <summary>
-        /// <para>The UID of the reseller\&quot;s customer account.</para>
+        /// <para>The UID of the reseller&quot;s customer account.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Agency20221216.Models
 {
     public class GetCommissionableProductsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The status code of the response. A value of 200 indicates success.</para>
+        /// <para>The status code of the returned result. A value of 200 indicates success.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Agency20221216.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The list of returned data.</para>
+        /// <para>The returned data list.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Agency20221216.Models
             public string CommodityName { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether the commodity is eligible for commission.</para>
+            /// <para>Indicates whether the product is eligible for commission.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Yes</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Agency20221216.Models
             public string EligibleForCommission { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether the commodity is eligible for discounts.</para>
+            /// <para>Indicates whether the product is eligible for a discount.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Yes</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Agency20221216.Models
             public string EligibleForDiscount { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether the commodity is counted towards performance.</para>
+            /// <para>Indicates whether the product counts towards performance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Yes</para>
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.Agency20221216.Models
             public string EndMonth { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether the commodity is a product line incentive commodity.</para>
+            /// <para>Indicates whether the product is a product line incentive commodity.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Yes</para>
@@ -127,7 +127,7 @@ namespace AlibabaCloud.SDK.Agency20221216.Models
             public string ProductName { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether the product is a core product.</para>
+            /// <para>Indicates whether the product is a core product.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Yes</para>
@@ -137,7 +137,7 @@ namespace AlibabaCloud.SDK.Agency20221216.Models
             public string SevenCoreProducts { get; set; }
 
             /// <summary>
-            /// <para>The display status of the product.</para>
+            /// <para>The product display status.</para>
             /// 
             /// <b>Example:</b>
             /// <para>“ONLINE”</para>
@@ -179,7 +179,7 @@ namespace AlibabaCloud.SDK.Agency20221216.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the API call is successful. Valid values: True and False. This parameter indicates only the success of the API call and does not indicate the success of subsequent business operations.</para>
+        /// <para>Indicates whether the API call is successful. This does not indicate whether subsequent business operations are successful. Valid values: true and false.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

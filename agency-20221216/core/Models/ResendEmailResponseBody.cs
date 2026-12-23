@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.Agency20221216.Models
         /// <para>The result message.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>成功</para>
+        /// <para>Success</para>
         /// </summary>
         [NameInMap("Message")]
         [Validation(Required=false)]
