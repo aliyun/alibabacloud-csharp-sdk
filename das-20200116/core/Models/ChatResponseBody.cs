@@ -60,6 +60,16 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string Delta { get; set; }
 
         /// <summary>
+        /// <para>The SSE sequence.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>100</para>
+        /// </summary>
+        [NameInMap("Id")]
+        [Validation(Required=false)]
+        public long? Id { get; set; }
+
+        /// <summary>
         /// <para>The step type for STEP_STARTED, such as task.</para>
         /// 
         /// <b>Example:</b>

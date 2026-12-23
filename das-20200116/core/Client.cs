@@ -7157,12 +7157,12 @@ namespace AlibabaCloud.SDK.DAS20200116
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para><em>Before you invoke this operation, make sure that you fully understand the <a href="https://help.aliyun.com/document_detail/156195.html">billing methods and pricing</a> of Database Autonomy Service (DAS).</em>*
-        /// Before you invoke this operation, ensure that the following prerequisites are met:</para>
+        /// This operation has the following prerequisites:</para>
         /// <list type="bullet">
-        /// <item><description>Intelligent Alibaba Cloud Managed Services are enabled for the instance.</description></item>
-        /// <item><description>If you use the Alibaba Cloud SDK or the DAS SDK, use the latest version.</description></item>
+        /// <item><description>The intelligent Alibaba Cloud Managed Services is enabled for the instance.</description></item>
+        /// <item><description>Use the latest version of the Alibaba Cloud SDK or DAS SDK.</description></item>
         /// <item><description>When you use an SDK to invoke DAS, you must set the region to cn-shanghai.
-        /// This operation is asynchronously invoked and does not immediately return complete results. If the isFinish field in the response is false, wait 1 second and invoke the operation again until isFinish is true, which indicates that the complete results are returned.</description></item>
+        /// This operation is invoked asynchronously and does not immediately return complete results. If the isFinish parameter in the response is false, wait 1 second and invoke the operation again until isFinish is true and the complete results are returned.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -7251,12 +7251,12 @@ namespace AlibabaCloud.SDK.DAS20200116
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para><em>Before you invoke this operation, make sure that you fully understand the <a href="https://help.aliyun.com/document_detail/156195.html">billing methods and pricing</a> of Database Autonomy Service (DAS).</em>*
-        /// Before you invoke this operation, ensure that the following prerequisites are met:</para>
+        /// This operation has the following prerequisites:</para>
         /// <list type="bullet">
-        /// <item><description>Intelligent Alibaba Cloud Managed Services are enabled for the instance.</description></item>
-        /// <item><description>If you use the Alibaba Cloud SDK or the DAS SDK, use the latest version.</description></item>
+        /// <item><description>The intelligent Alibaba Cloud Managed Services is enabled for the instance.</description></item>
+        /// <item><description>Use the latest version of the Alibaba Cloud SDK or DAS SDK.</description></item>
         /// <item><description>When you use an SDK to invoke DAS, you must set the region to cn-shanghai.
-        /// This operation is asynchronously invoked and does not immediately return complete results. If the isFinish field in the response is false, wait 1 second and invoke the operation again until isFinish is true, which indicates that the complete results are returned.</description></item>
+        /// This operation is invoked asynchronously and does not immediately return complete results. If the isFinish parameter in the response is false, wait 1 second and invoke the operation again until isFinish is true and the complete results are returned.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -7345,12 +7345,12 @@ namespace AlibabaCloud.SDK.DAS20200116
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para><em>Before you invoke this operation, make sure that you fully understand the <a href="https://help.aliyun.com/document_detail/156195.html">billing methods and pricing</a> of Database Autonomy Service (DAS).</em>*
-        /// Before you invoke this operation, ensure that the following prerequisites are met:</para>
+        /// This operation has the following prerequisites:</para>
         /// <list type="bullet">
-        /// <item><description>Intelligent Alibaba Cloud Managed Services are enabled for the instance.</description></item>
-        /// <item><description>If you use the Alibaba Cloud SDK or the DAS SDK, use the latest version.</description></item>
+        /// <item><description>The intelligent Alibaba Cloud Managed Services is enabled for the instance.</description></item>
+        /// <item><description>Use the latest version of the Alibaba Cloud SDK or DAS SDK.</description></item>
         /// <item><description>When you use an SDK to invoke DAS, you must set the region to cn-shanghai.
-        /// This operation is asynchronously invoked and does not immediately return complete results. If the isFinish field in the response is false, wait 1 second and invoke the operation again until isFinish is true, which indicates that the complete results are returned.</description></item>
+        /// This operation is invoked asynchronously and does not immediately return complete results. If the isFinish parameter in the response is false, wait 1 second and invoke the operation again until isFinish is true and the complete results are returned.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -7375,12 +7375,12 @@ namespace AlibabaCloud.SDK.DAS20200116
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para><em>Before you invoke this operation, make sure that you fully understand the <a href="https://help.aliyun.com/document_detail/156195.html">billing methods and pricing</a> of Database Autonomy Service (DAS).</em>*
-        /// Before you invoke this operation, ensure that the following prerequisites are met:</para>
+        /// This operation has the following prerequisites:</para>
         /// <list type="bullet">
-        /// <item><description>Intelligent Alibaba Cloud Managed Services are enabled for the instance.</description></item>
-        /// <item><description>If you use the Alibaba Cloud SDK or the DAS SDK, use the latest version.</description></item>
+        /// <item><description>The intelligent Alibaba Cloud Managed Services is enabled for the instance.</description></item>
+        /// <item><description>Use the latest version of the Alibaba Cloud SDK or DAS SDK.</description></item>
         /// <item><description>When you use an SDK to invoke DAS, you must set the region to cn-shanghai.
-        /// This operation is asynchronously invoked and does not immediately return complete results. If the isFinish field in the response is false, wait 1 second and invoke the operation again until isFinish is true, which indicates that the complete results are returned.</description></item>
+        /// This operation is invoked asynchronously and does not immediately return complete results. If the isFinish parameter in the response is false, wait 1 second and invoke the operation again until isFinish is true and the complete results are returned.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -20959,7 +20959,7 @@ namespace AlibabaCloud.SDK.DAS20200116
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invokes the ApsaraDB Agent large language model API to perform knowledge Q&amp;A and performance diagnostics.</para>
+        /// <para>Invokes the large language model capabilities of the ApsaraDB agent to perform tasks such as knowledge Q&amp;A and performance diagnostics.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20984,9 +20984,25 @@ namespace AlibabaCloud.SDK.DAS20200116
             {
                 query["ImageKeys"] = request.ImageKeys;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LastEventId))
+            {
+                query["LastEventId"] = request.LastEventId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Messages))
+            {
+                query["Messages"] = request.Messages;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Protocol))
+            {
+                query["Protocol"] = request.Protocol;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Query))
             {
                 query["Query"] = request.Query;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Resume))
+            {
+                query["Resume"] = request.Resume;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SessionId))
             {
@@ -21017,7 +21033,7 @@ namespace AlibabaCloud.SDK.DAS20200116
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invokes the ApsaraDB Agent large language model API to perform knowledge Q&amp;A and performance diagnostics.</para>
+        /// <para>Invokes the large language model capabilities of the ApsaraDB agent to perform tasks such as knowledge Q&amp;A and performance diagnostics.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21042,9 +21058,25 @@ namespace AlibabaCloud.SDK.DAS20200116
             {
                 query["ImageKeys"] = request.ImageKeys;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LastEventId))
+            {
+                query["LastEventId"] = request.LastEventId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Messages))
+            {
+                query["Messages"] = request.Messages;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Protocol))
+            {
+                query["Protocol"] = request.Protocol;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Query))
             {
                 query["Query"] = request.Query;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Resume))
+            {
+                query["Resume"] = request.Resume;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SessionId))
             {
@@ -21075,7 +21107,7 @@ namespace AlibabaCloud.SDK.DAS20200116
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invokes the ApsaraDB Agent large language model API to perform knowledge Q&amp;A and performance diagnostics.</para>
+        /// <para>Invokes the large language model capabilities of the ApsaraDB agent to perform tasks such as knowledge Q&amp;A and performance diagnostics.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21093,7 +21125,7 @@ namespace AlibabaCloud.SDK.DAS20200116
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invokes the ApsaraDB Agent large language model API to perform knowledge Q&amp;A and performance diagnostics.</para>
+        /// <para>Invokes the large language model capabilities of the ApsaraDB agent to perform tasks such as knowledge Q&amp;A and performance diagnostics.</para>
         /// </summary>
         /// 
         /// <param name="request">

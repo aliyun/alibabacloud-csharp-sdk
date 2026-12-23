@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
 {
     public class DescribeSlowLogStatisticRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to sort the results in ascending order. Default value: false.</para>
+        /// <para>Specifies whether to sort results in ascending order. Default value: false.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public bool? Asc { get; set; }
 
         /// <summary>
-        /// <para>The end time of the query. Specify the time as a UNIX timestamp in UTC. Unit: milliseconds.</para>
+        /// <para>The end time of the query. The time is a UNIX timestamp in UTC. Unit: milliseconds.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string OrderBy { get; set; }
 
         /// <summary>
-        /// <para>The page number. Pages start from 1. Default value: 1.</para>
+        /// <para>The page number of the query list. Pages start from 1. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -110,7 +110,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page. Default value: 10.</para>
+        /// <para>The maximum number of entries per page. Default value: 10.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -120,7 +120,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The start time of the query task. Specify the time as a UNIX timestamp in UTC. Unit: milliseconds.</para>
+        /// <para>The start time of the query task. The time is a UNIX timestamp in UTC. Unit: milliseconds.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -141,18 +141,19 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string TemplateId { get; set; }
 
         /// <summary>
-        /// <para>The task type.</para>
-        /// <para>Specific to SQL engines:</para>
+        /// <para>The task type. Valid values:</para>
+        /// <para>Specific to the SQL engine:</para>
         /// <para><b>SlowLogRequestOrigin</b>: aggregates logs by source IP address.</para>
         /// <para><b>SlowLogRequestUser</b>: aggregates logs by source user.</para>
         /// <para><b>SQL</b>: aggregates logs by SQL ID.</para>
-        /// <para>Specific to MongoDB engines:</para>
+        /// <para><b>SlowLogRequestApp</b>: aggregates logs by application identifier. This value is supported only for MySQL and PolarDB for MySQL.</para>
+        /// <para>Specific to the MongoDB engine:</para>
         /// <para><b>SlowLogRequestOrigin</b>: aggregates logs by source IP address.</para>
         /// <para><b>SlowLogRequestUser</b>: aggregates logs by source user.</para>
         /// <para><b>SQL</b>: aggregates logs by query ID.</para>
         /// <para><b>SlowLogRequestOpType</b>: aggregates logs by operation type.</para>
         /// <para><b>SlowLogRequestNamespace</b>: aggregates logs by namespace.</para>
-        /// <para>Specific to Redis engines:</para>
+        /// <para>Specific to the Redis engine:</para>
         /// <para><b>SlowLogRequestNodeId</b>: aggregates logs by node ID.</para>
         /// <para><b>SlowLogRequestHostInsId</b>: aggregates logs by host instance ID.</para>
         /// 
