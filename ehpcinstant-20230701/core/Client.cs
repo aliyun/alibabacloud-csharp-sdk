@@ -5582,7 +5582,7 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries scheduling policies.</para>
+        /// <para>Queries a list of scheduling policies.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5628,7 +5628,7 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries scheduling policies.</para>
+        /// <para>Queries a list of scheduling policies.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5674,7 +5674,7 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries scheduling policies.</para>
+        /// <para>Queries a list of scheduling policies.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5692,7 +5692,7 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries scheduling policies.</para>
+        /// <para>Queries a list of scheduling policies.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5862,7 +5862,7 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of network connections.</para>
+        /// <para>Queries a list of network connections.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -5918,7 +5918,7 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of network connections.</para>
+        /// <para>Queries a list of network connections.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -5974,7 +5974,7 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of network connections.</para>
+        /// <para>Queries a list of network connections.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5992,7 +5992,7 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of network connections.</para>
+        /// <para>Queries a list of network connections.</para>
         /// </summary>
         /// 
         /// <param name="request">

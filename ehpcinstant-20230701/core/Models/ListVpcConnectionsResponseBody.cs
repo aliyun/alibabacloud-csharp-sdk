@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page.</para>
+        /// <para>The page size.</para>
         /// 
         /// <b>Example:</b>
         /// <para>50</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of entries that meet the query conditions. This parameter is optional and is not returned by default.</para>
+        /// <para>The total number of entries that meet the request conditions. This parameter is optional and is not returned by default.</para>
         /// 
         /// <b>Example:</b>
         /// <para>40</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
         public List<ListVpcConnectionsResponseBodyVpcConnections> VpcConnections { get; set; }
         public class ListVpcConnectionsResponseBodyVpcConnections : TeaModel {
             /// <summary>
-            /// <para>The time when the network connection was created.</para>
+            /// <para>The creation time of the network connection.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-11-25 16:25:31</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
             public string CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The network connection description.</para>
+            /// <para>The description of the network connection.</para>
             /// 
             /// <b>Example:</b>
             /// <para>connection1</para>
@@ -106,7 +106,7 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
             }
 
             /// <summary>
-            /// <para>The network connection name.</para>
+            /// <para>The name of the network connection.</para>
             /// 
             /// <b>Example:</b>
             /// <para>vpcconnection</para>
@@ -116,7 +116,7 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The network connection status.</para>
+            /// <para>The status of the network connection.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Available</para>
@@ -126,7 +126,7 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The time when the network connection was updated.</para>
+            /// <para>The update time of the network connection.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-11-25 16:25:31</para>
@@ -165,7 +165,7 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
             }
 
             /// <summary>
-            /// <para>The network connection ID.</para>
+            /// <para>The ID of the network connection.</para>
             /// 
             /// <b>Example:</b>
             /// <para>vc-xxx</para>

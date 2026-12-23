@@ -489,6 +489,13 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
                 public GetJobResponseBodyJobInfoTasksTaskSpec TaskSpec { get; set; }
                 public class GetJobResponseBodyJobInfoTasksTaskSpec : TeaModel {
                     /// <summary>
+                    /// <para>The list of dataset IDs.</para>
+                    /// </summary>
+                    [NameInMap("DatasetIds")]
+                    [Validation(Required=false)]
+                    public List<string> DatasetIds { get; set; }
+
+                    /// <summary>
                     /// <para>The resource information.</para>
                     /// </summary>
                     [NameInMap("Resource")]

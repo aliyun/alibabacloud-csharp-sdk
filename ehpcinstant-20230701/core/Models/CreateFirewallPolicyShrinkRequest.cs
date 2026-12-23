@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The array of firewall rules.</para>
+        /// <para>The firewall rules.</para>
         /// </summary>
         [NameInMap("FirewallRules")]
         [Validation(Required=false)]
         public string FirewallRulesShrink { get; set; }
 
         /// <summary>
-        /// <para>The firewall Policy Name.</para>
+        /// <para>The firewall policy name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>firewall1</para>

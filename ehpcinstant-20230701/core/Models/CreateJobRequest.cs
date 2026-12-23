@@ -372,6 +372,13 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
             public CreateJobRequestTasksTaskSpec TaskSpec { get; set; }
             public class CreateJobRequestTasksTaskSpec : TeaModel {
                 /// <summary>
+                /// <para>The list of dataset IDs.</para>
+                /// </summary>
+                [NameInMap("DatasetIds")]
+                [Validation(Required=false)]
+                public List<string> DatasetIds { get; set; }
+
+                /// <summary>
                 /// <para>The resource information of the runtime environment.</para>
                 /// </summary>
                 [NameInMap("Resource")]

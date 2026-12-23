@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The page size.</para>
+        /// <para>The number of entries per page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The list of scheduling policies.</para>
+        /// <para>The scheduling policies.</para>
         /// </summary>
         [NameInMap("SchedulingPolicies")]
         [Validation(Required=false)]
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
             public string CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The name of the scheduling policy.</para>
+            /// <para>The scheduling policy name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>policy1</para>
@@ -79,7 +79,7 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
         }
 
         /// <summary>
-        /// <para>The total number of entries that meet the request conditions. This parameter is optional and is not returned by default.</para>
+        /// <para>The total number of entries that meet the query conditions. This parameter is optional and is not returned by default.</para>
         /// 
         /// <b>Example:</b>
         /// <para>40</para>

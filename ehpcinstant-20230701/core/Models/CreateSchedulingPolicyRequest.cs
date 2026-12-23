@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The timeout period for job queuing, in minutes.</para>
+        /// <para>The job queue timeout period, in minutes.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>

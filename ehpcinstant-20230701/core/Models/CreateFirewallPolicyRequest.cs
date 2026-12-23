@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The array of firewall rules.</para>
+        /// <para>The firewall rules.</para>
         /// </summary>
         [NameInMap("FirewallRules")]
         [Validation(Required=false)]
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>The network layer or transport layer protocol.</para>
+            /// <para>The network or transport layer protocol.</para>
             /// 
             /// <b>Example:</b>
             /// <para>TCP</para>
@@ -69,7 +69,7 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
         }
 
         /// <summary>
-        /// <para>The firewall Policy Name.</para>
+        /// <para>The firewall policy name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>firewall1</para>

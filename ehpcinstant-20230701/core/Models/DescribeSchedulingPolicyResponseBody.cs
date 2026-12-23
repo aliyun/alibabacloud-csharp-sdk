@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
         public string CreateTime { get; set; }
 
         /// <summary>
-        /// <para>The scheduling policy name.</para>
+        /// <para>The name of the scheduling policy.</para>
         /// 
         /// <b>Example:</b>
         /// <para>policy1</para>
