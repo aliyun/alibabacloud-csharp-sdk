@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
 {
     public class ListAgentUsageConversationsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The settled usage. Intelligent O&amp;M records are aggregated by TaskId, while records from other sources are aggregated by session. The usage type can be free, postpay, included, or mixed.</para>
+        /// <para>The settled usage. Intelligent O&amp;M usage is aggregated by TaskId, and usage from other sources is aggregated by session. Valid values for the usage type: free, postpay, included, and mixed.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             public List<ListAgentUsageConversationsResponseBodyDataItems> Items { get; set; }
             public class ListAgentUsageConversationsResponseBodyDataItems : TeaModel {
                 /// <summary>
-                /// <para>The time when the alert occurred, in UTC ISO 8601 format. You can use this time to set the filter range for alert records.</para>
+                /// <para>The time when the alert occurred. The time is in UTC and ISO 8601 format. You can use this time to set the filter range for alert records.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2026-12-02T08:10:00Z</para>
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
                 public string AlertTime { get; set; }
 
                 /// <summary>
-                /// <para>The UUID of the associated IM channel. This field can be empty if there is no associated IM channel or if the channel is invisible to the caller.</para>
+                /// <para>The UUID of the associated IM channel. This field can be empty if there is no association with an IM channel or if the channel is invisible to the caller.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>c72ca8e4-70f7-4a2a-9a09-c3c35c4738ec</para>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
                 public string ChannelId { get; set; }
 
                 /// <summary>
-                /// <para>The type of the visible IM channel. Valid values: dingtalk (DingTalk), feishu (Lark), and wechat (WeCom). This field is empty when the type is unknown.</para>
+                /// <para>The type of the visible IM channel. Valid values: dingtalk (DingTalk), feishu (Lark), and wechat (WeCom). This field is empty if the type is unknown.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>dingtalk</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
                 public string ConversationId { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the associated connection flow. This field can be empty when there is no visible association.</para>
+                /// <para>The ID of the associated connection flow. This field can be empty if there is no visible association.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>flow-0bf1640de8714271a2d5</para>
@@ -81,7 +81,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
                 public bool? IsDeleted { get; set; }
 
                 /// <summary>
-                /// <para>The execution completion time corresponding to the most recent usage settlement for this record. The time is recorded in UTC, with the date and time separated by T. Fractional seconds are allowed, and the time zone suffix is omitted.</para>
+                /// <para>The execution completion time corresponding to the most recent usage settlement of the record. The time is recorded in UTC. The date and time are separated by T. Fractional seconds are allowed, and the time zone suffix is omitted.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2026-12-02T08:15:42</para>
@@ -138,7 +138,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
                 public string ScheduleName { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the scheduled inspection plan. You can use this ID to access the inspection report list of the plan. This field is empty for manual inspections.</para>
+                /// <para>The ID of the scheduled inspection plan. You can use this ID to go to the inspection report list of the plan. This field is empty for manual inspections.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>97317830-5092-48a1-a1e2-15a7dc9fd204</para>
@@ -148,7 +148,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
                 public string ScheduledId { get; set; }
 
                 /// <summary>
-                /// <para>The usage source. A value of chat indicates a normal conversation, im indicates an IM channel, scheduled_task indicates a scheduled task, and ai_post indicates inspection or alert analysis.</para>
+                /// <para>The usage source. Valid values: chat (normal conversation), im (IM), scheduled_task (scheduled task), and ai_post (inspection or alert analysis).</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>im</para>
@@ -158,7 +158,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
                 public string Source { get; set; }
 
                 /// <summary>
-                /// <para>The time when the inspection record was generated, in UTC ISO 8601 format. You can use this time to locate the inspection report.</para>
+                /// <para>The time when the inspection record was generated. The time is in UTC and ISO 8601 format. You can use this time to locate the inspection report.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2026-12-02T08:00:00Z</para>
@@ -178,7 +178,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
                 public string TaskId { get; set; }
 
                 /// <summary>
-                /// <para>The settled usage for this record, in credits, rounded to one decimal place.</para>
+                /// <para>The settled usage of the record, in credits. The value is rounded to one decimal place.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>48.5</para>
@@ -188,7 +188,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
                 public string TotalCredits { get; set; }
 
                 /// <summary>
-                /// <para>The usage type. A value of free indicates free quota, postpay indicates pay-as-you-go, included indicates usage within a plan, and mixed indicates a combination of multiple usage types.</para>
+                /// <para>The usage type. Valid values: free (free quota), postpay (pay-as-you-go), included (usage within a plan), and mixed (multiple usage types).</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>free</para>
@@ -200,7 +200,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             }
 
             /// <summary>
-            /// <para>The cursor for the next page. This field is empty when the end of the list is reached.</para>
+            /// <para>The cursor for the next page. This field is empty when the list ends.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-12-02T08:15:42|14bd2b24-0cb1-4b13-8c58-ec472830824f</para>
@@ -210,7 +210,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             public string NextCursor { get; set; }
 
             /// <summary>
-            /// <para>The total number of sessions and tasks that meet the filter conditions. Intelligent O&amp;M records are aggregated by executed tasks, while records from other sources are aggregated by session. The total count is not affected by the page size or cursor.</para>
+            /// <para>The total number of sessions and tasks that meet the filter conditions. Intelligent O&amp;M usage is aggregated by executed tasks, and usage from other sources is aggregated by sessions. The total count is not affected by the page size or cursor.</para>
             /// 
             /// <b>Example:</b>
             /// <para>100</para>

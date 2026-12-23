@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
 {
     public class ListAgentUsageConversationsRequest : TeaModel {
         /// <summary>
-        /// <para>The UUIDs of the IM channels. Separate multiple values with commas. This parameter takes effect only when the IM source is selected.</para>
+        /// <para>The UUIDs of the IM channels. Separate multiple UUIDs with commas (,). This parameter takes effect only when the IM source is selected.</para>
         /// 
         /// <b>Example:</b>
         /// <para>c72ca8e4-70f7-4a2a-9a09-c3c35c4738ec</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
         public string ChannelIds { get; set; }
 
         /// <summary>
-        /// <para>The cursor returned by the previous query.</para>
+        /// <para>The NextCursor returned by the previous query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2026-12-02T08:15:42|14bd2b24-0cb1-4b13-8c58-ec472830824f</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
         public int? Limit { get; set; }
 
         /// <summary>
-        /// <para>The model IDs. Separate multiple values with commas. If a match is found, the total consumption of the session or message is displayed.</para>
+        /// <para>The model IDs. Separate multiple IDs with commas (,). If a match is found, the total consumption of the session or message is displayed.</para>
         /// 
         /// <b>Example:</b>
         /// <para>qwen4-max</para>
@@ -60,7 +60,17 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
         public string Month { get; set; }
 
         /// <summary>
-        /// <para>The sources. Separate multiple values with commas. Valid values: chat, im, scheduled_task, and ai_post.</para>
+        /// <para>The page number. Pages start from 1. Maximum value: 2147483647. If you specify this parameter, the corresponding page is directly queried. This parameter cannot be used together with a non-empty Cursor. If this parameter is omitted, cursor-based pagination is used.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>2</para>
+        /// </summary>
+        [NameInMap("PageNumber")]
+        [Validation(Required=false)]
+        public int? PageNumber { get; set; }
+
+        /// <summary>
+        /// <para>The sources. Valid values: chat, im, scheduled_task, and ai_post. Separate multiple values with commas (,).</para>
         /// 
         /// <b>Example:</b>
         /// <para>chat,im</para>

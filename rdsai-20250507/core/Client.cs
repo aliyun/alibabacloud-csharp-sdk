@@ -12357,7 +12357,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paged query with paging to retrieve the settled credit usage aggregated by session. Inspection and alerting analysis records are aggregated each time you execute a node.</para>
+        /// <para>Queries the settled credit usage aggregated by session through paging. Inspection and alert analysis records are aggregated by each node execution.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12394,6 +12394,10 @@ namespace AlibabaCloud.SDK.RdsAi20250507
             {
                 query["Month"] = request.Month;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageNumber))
+            {
+                query["PageNumber"] = request.PageNumber;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Sources))
             {
                 query["Sources"] = request.Sources;
@@ -12419,7 +12423,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paged query with paging to retrieve the settled credit usage aggregated by session. Inspection and alerting analysis records are aggregated each time you execute a node.</para>
+        /// <para>Queries the settled credit usage aggregated by session through paging. Inspection and alert analysis records are aggregated by each node execution.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12456,6 +12460,10 @@ namespace AlibabaCloud.SDK.RdsAi20250507
             {
                 query["Month"] = request.Month;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageNumber))
+            {
+                query["PageNumber"] = request.PageNumber;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Sources))
             {
                 query["Sources"] = request.Sources;
@@ -12481,7 +12489,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paged query with paging to retrieve the settled credit usage aggregated by session. Inspection and alerting analysis records are aggregated each time you execute a node.</para>
+        /// <para>Queries the settled credit usage aggregated by session through paging. Inspection and alert analysis records are aggregated by each node execution.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12499,7 +12507,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paged query with paging to retrieve the settled credit usage aggregated by session. Inspection and alerting analysis records are aggregated each time you execute a node.</para>
+        /// <para>Queries the settled credit usage aggregated by session through paging. Inspection and alert analysis records are aggregated by each node execution.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16986,7 +16994,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Supported engine</h3>
+        /// <h3>Supported engines</h3>
         /// <para>RDS PostgreSQL</para>
         /// <h3>Related documentation</h3>
         /// <para><a href="https://help.aliyun.com/document_detail/2938735.html">RDS Supabase</a></para>
@@ -17060,7 +17068,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Supported engine</h3>
+        /// <h3>Supported engines</h3>
         /// <para>RDS PostgreSQL</para>
         /// <h3>Related documentation</h3>
         /// <para><a href="https://help.aliyun.com/document_detail/2938735.html">RDS Supabase</a></para>
@@ -17134,7 +17142,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Supported engine</h3>
+        /// <h3>Supported engines</h3>
         /// <para>RDS PostgreSQL</para>
         /// <h3>Related documentation</h3>
         /// <para><a href="https://help.aliyun.com/document_detail/2938735.html">RDS Supabase</a></para>
@@ -17160,7 +17168,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Supported engine</h3>
+        /// <h3>Supported engines</h3>
         /// <para>RDS PostgreSQL</para>
         /// <h3>Related documentation</h3>
         /// <para><a href="https://help.aliyun.com/document_detail/2938735.html">RDS Supabase</a></para>
@@ -17389,13 +17397,13 @@ namespace AlibabaCloud.SDK.RdsAi20250507
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the SSL configurations of multiple ApsaraDB RDS AI application instances in batches.</para>
+        /// <para>Modifies the SSL configurations of multiple RDS AI application instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h3>Supported engines</h3>
-        /// <para>ApsaraDB RDS for PostgreSQL</para>
+        /// <para>RDS PostgreSQL</para>
         /// <h3>Related documentation</h3>
         /// <para><a href="https://help.aliyun.com/document_detail/2938735.html">RDS Supabase</a></para>
         /// </description>
@@ -17465,13 +17473,13 @@ namespace AlibabaCloud.SDK.RdsAi20250507
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the SSL configurations of multiple ApsaraDB RDS AI application instances in batches.</para>
+        /// <para>Modifies the SSL configurations of multiple RDS AI application instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h3>Supported engines</h3>
-        /// <para>ApsaraDB RDS for PostgreSQL</para>
+        /// <para>RDS PostgreSQL</para>
         /// <h3>Related documentation</h3>
         /// <para><a href="https://help.aliyun.com/document_detail/2938735.html">RDS Supabase</a></para>
         /// </description>
@@ -17541,13 +17549,13 @@ namespace AlibabaCloud.SDK.RdsAi20250507
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the SSL configurations of multiple ApsaraDB RDS AI application instances in batches.</para>
+        /// <para>Modifies the SSL configurations of multiple RDS AI application instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h3>Supported engines</h3>
-        /// <para>ApsaraDB RDS for PostgreSQL</para>
+        /// <para>RDS PostgreSQL</para>
         /// <h3>Related documentation</h3>
         /// <para><a href="https://help.aliyun.com/document_detail/2938735.html">RDS Supabase</a></para>
         /// </description>
@@ -17567,13 +17575,13 @@ namespace AlibabaCloud.SDK.RdsAi20250507
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the SSL configurations of multiple ApsaraDB RDS AI application instances in batches.</para>
+        /// <para>Modifies the SSL configurations of multiple RDS AI application instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h3>Supported engines</h3>
-        /// <para>ApsaraDB RDS for PostgreSQL</para>
+        /// <para>RDS PostgreSQL</para>
         /// <h3>Related documentation</h3>
         /// <para><a href="https://help.aliyun.com/document_detail/2938735.html">RDS Supabase</a></para>
         /// </description>
