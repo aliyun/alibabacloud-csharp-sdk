@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.NAS20170626.Models
 {
     public class GetProtocolMountTargetResponseBody : TeaModel {
         /// <summary>
-        /// <para>The next token. If the response is truncated, you can use NextToken to send another request to retrieve the remaining results.</para>
+        /// <para>The token that is used to retrieve the next page of results when the returned results are truncated.</para>
         /// 
         /// <b>Example:</b>
         /// <para>M18xMA==</para>
@@ -52,7 +52,7 @@ namespace AlibabaCloud.SDK.NAS20170626.Models
             /// <para>The description of the protocol service export directory.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>The description of this protocol service export directory</para>
+            /// <para>The description of the protocol service export directory</para>
             /// </summary>
             [NameInMap("Description")]
             [Validation(Required=false)]
@@ -69,7 +69,7 @@ namespace AlibabaCloud.SDK.NAS20170626.Models
             public string ExportId { get; set; }
 
             /// <summary>
-            /// <para>The fileset ID.</para>
+            /// <para>The Fileset ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>fset-299b4ca04de8****</para>
@@ -77,6 +77,16 @@ namespace AlibabaCloud.SDK.NAS20170626.Models
             [NameInMap("FsetId")]
             [Validation(Required=false)]
             public string FsetId { get; set; }
+
+            /// <summary>
+            /// <para>The mount target type. Valid values: CPFS-NFS and NFS.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>CPFS-NFS</para>
+            /// </summary>
+            [NameInMap("MountTargetType")]
+            [Validation(Required=false)]
+            public string MountTargetType { get; set; }
 
             /// <summary>
             /// <para>The path of the queried CPFS directory.</para>
@@ -108,8 +118,8 @@ namespace AlibabaCloud.SDK.NAS20170626.Models
             /// <para>The protocol type of the file system.</para>
             /// <para>Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>NFS: NFS file protocol.</description></item>
-            /// <item><description>SMB: SMB file protocol.</description></item>
+            /// <item><description>NFS: NFS protocol.</description></item>
+            /// <item><description>SMB: SMB protocol.</description></item>
             /// <item><description>cpfs: The protocol type supported by CPFS file systems.</description></item>
             /// </list>
             /// 

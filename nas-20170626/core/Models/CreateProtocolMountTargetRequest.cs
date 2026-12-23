@@ -97,6 +97,16 @@ namespace AlibabaCloud.SDK.NAS20170626.Models
         public string FsetId { get; set; }
 
         /// <summary>
+        /// <para>The mount target type. Valid values: CPFS-NFS and NFS.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>CPFS-NFS</para>
+        /// </summary>
+        [NameInMap("MountTargetType")]
+        [Validation(Required=false)]
+        public string MountTargetType { get; set; }
+
+        /// <summary>
         /// <para>The path of the CPFS directory to be exported.</para>
         /// <para>Limits:</para>
         /// <list type="bullet">

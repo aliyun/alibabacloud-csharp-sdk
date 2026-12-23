@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.NAS20170626.Models
             /// <para>The description of the protocol service export directory.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>The description of the protocol service export directory.</para>
+            /// <para>此协议服务导出目录的描述。</para>
             /// </summary>
             [NameInMap("Description")]
             [Validation(Required=false)]
@@ -75,6 +75,16 @@ namespace AlibabaCloud.SDK.NAS20170626.Models
             [NameInMap("FsetId")]
             [Validation(Required=false)]
             public string FsetId { get; set; }
+
+            /// <summary>
+            /// <para>The mount target type. Valid values: CPFS-NFS and NFS.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>CPFS-NFS</para>
+            /// </summary>
+            [NameInMap("MountTargetType")]
+            [Validation(Required=false)]
+            public string MountTargetType { get; set; }
 
             /// <summary>
             /// <para>The exported directory of the protocol service.</para>
