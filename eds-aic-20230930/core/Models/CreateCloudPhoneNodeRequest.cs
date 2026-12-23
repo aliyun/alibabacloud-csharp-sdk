@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         public string BizRegionId { get; set; }
 
         /// <summary>
-        /// <para>The channel cookie that is passed through to the sales system when an order is placed.</para>
+        /// <para>The channel cookie, which is passed through to the sales system when an order is placed.</para>
         /// 
         /// <b>Example:</b>
         /// <para>channel-cookie-node</para>
@@ -71,7 +71,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         public string ChannelCookie { get; set; }
 
         /// <summary>
-        /// <para>The billing method. Only the subscription billing method is supported.</para>
+        /// <para>The billing method. Only subscription is supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>PrePaid</para>
@@ -109,11 +109,11 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
 
             /// <summary>
             /// <remarks>
-            /// <para>This parameter is not publicly available.</para>
+            /// <para>This parameter is not available for public use.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
-            /// <para>null</para>
+            /// <para>60</para>
             /// </summary>
             [NameInMap("Fps")]
             [Validation(Required=false)]
@@ -154,7 +154,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         /// <summary>
         /// <para>The instance type.</para>
         /// <remarks>
-        /// <para>To purchase additional specifications, <a href="https://smartservice.console.aliyun.com/service/pre-sales-chat?spm=5176.6d6ecb63.0.0.729adda2VqVQx7">contact pre-sales support</a>.</para>
+        /// <para>To purchase more instance types, you can <a href="https://smartservice.console.aliyun.com/service/pre-sales-chat?spm=5176.6d6ecb63.0.0.729adda2VqVQx7">contact pre-sales support</a>.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -165,14 +165,14 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         public string InstanceType { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to use a single image disk. Default value: false. A value of false indicates that the system disk and the shared internal storage image disk are used.</para>
+        /// <para>Specifies whether to use a single image disk. Default value: false. If set to false, the system disk and the shared device storage image disk are used.</para>
         /// </summary>
         [NameInMap("IsSingleImgDisk")]
         [Validation(Required=false)]
         public bool? IsSingleImgDisk { get; set; }
 
         /// <summary>
-        /// <para>The ID of the office network.</para>
+        /// <para>The office network ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou+dir-5mwr9azebliva****</para>
@@ -182,7 +182,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         public string NetworkId { get; set; }
 
         /// <summary>
-        /// <para>The network mapping information for the instance.</para>
+        /// <para>The network mapping information of the instance.</para>
         /// </summary>
         [NameInMap("NetworkInfo")]
         [Validation(Required=false)]
@@ -212,12 +212,12 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
             /// <para>The Billable methods of the bandwidth plan. Valid values:</para>
             /// <para>&lt;props=&quot;china&quot;&gt;</para>
             /// <list type="bullet">
-            /// <item><description><b>PayByBandwidth</b> (default): Pay-by-bandwidth.</description></item>
-            /// <item><description><b>PayBy95</b>: Pay-by-95th-percentile. By default, IPv6 Internet bandwidth does not support the pay-by-95th-percentile billing method. To use this billing method, contact your account manager.</description></item>
+            /// <item><description><b>PayByBandwidth</b> (default): pay-by-bandwidth.</description></item>
+            /// <item><description><b>PayBy95</b>: pay-by-95th-percentile. By default, IPv6 Internet bandwidth does not support pay-by-95th-percentile. To use this billing method, contact your account manager.</description></item>
             /// </list>
             /// <para>&lt;props=&quot;intl&quot;&gt;</para>
             /// <list type="bullet">
-            /// <item><description><b>PayByBandwidth</b> (default): Pay-by-bandwidth.</description></item>
+            /// <item><description><b>PayByBandwidth</b> (default): pay-by-bandwidth.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -248,7 +248,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
             public string Isp { get; set; }
 
             /// <summary>
-            /// <para>The peak bandwidth limit of the bandwidth plan. Unit: Mbit/s. The sum of the bandwidth used by all instances that use this bandwidth plan is subject to this upper limit.</para>
+            /// <para>The peak bandwidth limit of the bandwidth plan. Unit: Mbit/s. The total bandwidth of all instances that use this bandwidth plan is subject to this limit.</para>
             /// 
             /// <b>Example:</b>
             /// <para>200</para>
@@ -258,7 +258,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
             public int? LimitedBandwidth { get; set; }
 
             /// <summary>
-            /// <para>The redirect URL of the payment success page.</para>
+            /// <para>The redirect URL for the payment success page.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="https://aim.wuying.aliyun.com/nodes">https://aim.wuying.aliyun.com/nodes</a></para>
@@ -310,7 +310,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         public string NodeName { get; set; }
 
         /// <summary>
-        /// <para>The redirect URL of the payment success page.</para>
+        /// <para>The redirect URL for the payment success page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>wya.wuying.aliyun.com/instanceGroup</para>
@@ -320,10 +320,10 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         public string PaidCallBackUrl { get; set; }
 
         /// <summary>
-        /// <para>The subscription period. The unit is specified by PeriodUnit.</para>
+        /// <para>The subscription period. The unit is specified by <c>PeriodUnit</c>.</para>
         /// <list type="bullet">
-        /// <item><description>If PeriodUnit is set to <b>year</b>, the only valid value is 1.</description></item>
-        /// <item><description>If PeriodUnit is set to <b>month</b>, valid values are 1, 2, 3, and 6.</description></item>
+        /// <item><description>If <c>PeriodUnit</c> is set to <b>year</b>, the only valid value is 1.</description></item>
+        /// <item><description>If <c>PeriodUnit</c> is set to <b>month</b>, valid values are 1, 2, 3, and 6.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -354,7 +354,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         public int? PhoneCount { get; set; }
 
         /// <summary>
-        /// <para>The size of the independent internal storage. Unit: GiB.</para>
+        /// <para>The size of the independent device storage. Unit: GiB.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -374,7 +374,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         public string PromotionId { get; set; }
 
         /// <summary>
-        /// <para>The resolution height. Unit: pixels.</para>
+        /// <para>The height of the resolution. Unit: pixels.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1280</para>
@@ -384,7 +384,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         public int? ResolutionHeight { get; set; }
 
         /// <summary>
-        /// <para>The resolution width. Unit: pixels.</para>
+        /// <para>The width of the resolution. Unit: pixels.</para>
         /// 
         /// <b>Example:</b>
         /// <para>720</para>
@@ -394,9 +394,9 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         public int? ResolutionWidth { get; set; }
 
         /// <summary>
-        /// <para>The size of the shared internal storage. Unit: GiB.</para>
+        /// <para>The size of the shared device storage. Unit: GiB.</para>
         /// <remarks>
-        /// <para>The minimum size of the shared internal storage must be greater than the number of instances in the matrix multiplied by 10 GiB.</para>
+        /// <para>The minimum size of the shared device storage must be greater than the number of instances in the matrix multiplied by 10 GiB.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -407,7 +407,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         public int? ServerShareDataVolume { get; set; }
 
         /// <summary>
-        /// <para>The specification of the cloud phone matrix.</para>
+        /// <para>The specifications of the cloud phone matrix.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -418,7 +418,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         public string ServerType { get; set; }
 
         /// <summary>
-        /// <para>The streaming mode for instances in the cloud phone matrix. If this parameter is not specified, the preemptive mode is used by default.</para>
+        /// <para>The streaming mode of the instances under the cloud phone matrix. If this parameter is not specified, the default value is preemptive mode.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -438,7 +438,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         public int? SwapSize { get; set; }
 
         /// <summary>
-        /// <para>The resource tags.</para>
+        /// <para>The tags of the resource.</para>
         /// </summary>
         [NameInMap("Tag")]
         [Validation(Required=false)]
@@ -477,7 +477,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         public int? UpBandwidthLimit { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to use a template during creation. To use a random template from the template list, set the value to Random. To use a specific template, specify the template ID.</para>
+        /// <para>Specifies whether to use a template during creation. Set the value to <c>Random</c> to use a random template from the template list, or specify a template ID to use that specific template.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Random</para>
@@ -487,7 +487,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         public string UseTemplate { get; set; }
 
         /// <summary>
-        /// <para>The ID of the vSwitch.</para>
+        /// <para>The vSwitch ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>vsw-2zeekryyc1q3sm72l****</para>

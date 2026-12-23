@@ -106,7 +106,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         /// </remarks>
         /// 
         /// <b>Example:</b>
-        /// <para>null</para>
+        /// <para>false</para>
         /// </summary>
         [NameInMap("EnableIpv6")]
         [Validation(Required=false)]
@@ -136,18 +136,18 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         /// <summary>
         /// <para>The name of the instance group.</para>
         /// <remarks>
-        /// <para>The name can be up to 30 characters in length. It must start with a letter or a Chinese character, and cannot start with <c>http://</c> or <c>https://</c>. It can contain only Chinese characters, letters, digits, colons (:), underscores (_), periods (.), and hyphens (-).</para>
+        /// <para>The name can be up to 30 characters in length. It must start with a letter or a Chinese character and cannot start with <c>http://</c> or <c>https://</c>. It can contain only Chinese characters, letters, digits, colons (:), underscores (_), periods (.), and hyphens (-).</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
-        /// <para>Cloud Phone A</para>
+        /// <para>CloudPhoneA</para>
         /// </summary>
         [NameInMap("InstanceGroupName")]
         [Validation(Required=false)]
         public string InstanceGroupName { get; set; }
 
         /// <summary>
-        /// <para>The specifications of the instance group. You can call the <a href="~~DescribeSpec~~">DescribeSpec</a> operation to query the available specifications for cloud phones.</para>
+        /// <para>The instance group specifications. You can call the <a href="~~DescribeSpec~~">DescribeSpec</a> operation to query the specifications available for cloud phones.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -158,7 +158,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         public string InstanceGroupSpec { get; set; }
 
         /// <summary>
-        /// <para>The instance version. A value of basic indicates a Wuying cloud phone instance, and a value of EnterpriseAi indicates a JVS Mobile instance.</para>
+        /// <para>The instance version. A value of basic indicates a Wuying Cloud Phone instance, and a value of EnterpriseAi indicates a JVS Mobile instance.</para>
         /// 
         /// <b>Example:</b>
         /// <para>EnterpriseAi</para>
@@ -173,14 +173,14 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         /// </remarks>
         /// 
         /// <b>Example:</b>
-        /// <para>null</para>
+        /// <para>20</para>
         /// </summary>
         [NameInMap("Ipv6Bandwidth")]
         [Validation(Required=false)]
         public int? Ipv6Bandwidth { get; set; }
 
         /// <summary>
-        /// <para>The key pair ID. When creating an instance group, if you specify a valid key pair ID, the key pair is bound to all successfully created instances, and you do not need to call the binding API operation again.</para>
+        /// <para>The key pair ID. When you create an instance group, if you specify a valid key pair ID, the key pair is bound to all successfully created instances. You do not need to call the binding operation again.</para>
         /// <remarks>
         /// <para>Binding key pairs during scale-out is not supported.</para>
         /// </remarks>
@@ -238,7 +238,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
             /// <para>&lt;props=&quot;china&quot;&gt;</para>
             /// <list type="bullet">
             /// <item><description><b>PayByBandwidth</b> (default): pay-by-bandwidth.</description></item>
-            /// <item><description><b>PayBy95</b>: pay-by-traditional-95th-percentile. By default, IPv6 Internet bandwidth does not support the pay-by-traditional-95th-percentile billing method. To use this billing method, contact your account manager.</description></item>
+            /// <item><description><b>PayBy95</b>: pay-by-traditional-95th-percentile. IPv6 Internet bandwidth does not support pay-by-traditional-95th-percentile by default. To use this billing method, contact your account manager.</description></item>
             /// </list>
             /// <para>&lt;props=&quot;intl&quot;&gt;</para>
             /// <list type="bullet">
@@ -273,7 +273,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
             public string Isp { get; set; }
 
             /// <summary>
-            /// <para>The peak bandwidth limit of the bandwidth plan, in Mbit/s. The total bandwidth of all instances using this bandwidth plan is subject to this limit.</para>
+            /// <para>The peak bandwidth limit of the bandwidth plan. Unit: Mbit/s. The total bandwidth of all instances that use this bandwidth plan is subject to this limit.</para>
             /// 
             /// <b>Example:</b>
             /// <para>200</para>
@@ -303,7 +303,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
             public string PayType { get; set; }
 
             /// <summary>
-            /// <para>The subscription duration of the resource. The unit is specified by PeriodUnit.</para>
+            /// <para>The subscription period of the resource. The unit is specified by PeriodUnit.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -313,7 +313,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
             public int? Period { get; set; }
 
             /// <summary>
-            /// <para>The unit of the subscription duration.</para>
+            /// <para>The unit of the subscription period.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Month</para>
@@ -323,7 +323,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
             public string PeriodUnit { get; set; }
 
             /// <summary>
-            /// <para>The promotion activity ID.</para>
+            /// <para>The promotion ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>50003308011****</para>
@@ -367,9 +367,9 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         /// <summary>
         /// <para>The network ID.</para>
         /// <list type="bullet">
-        /// <item><description><para>To create a shared network instance: The network ID is optional. Enter the network ID of the <b>Shared Network</b> type on the <a href="https://wya.wuying.aliyun.com/network">Cloud Phone Console &gt; Network</a> page. If no shared network is available in the console, you can leave this parameter empty, and automatic creation of a shared network is triggered when the instance group is created.</para>
+        /// <item><description><para>To create a shared network instance: The network ID is optional. Enter the network ID of the <b>Shared Network</b> type on the <a href="https://wya.wuying.aliyun.com/network">Cloud Phone Console &gt; Network</a> page. If no shared network is available in the console, you can leave this parameter empty, and automatic creation of a shared network is performed when the instance group is created.</para>
         /// </description></item>
-        /// <item><description><para>To create a VPC network instance: The network ID is required. Enter the network ID of the <b>VPC Network</b> type on the <a href="https://wya.wuying.aliyun.com/network">Cloud Phone Console &gt; Network</a> page. If no VPC network is available in the console, you must create a network first.</para>
+        /// <item><description><para>To create a VPC network instance: The network ID is required. Enter the network ID of the <b>VPC Network</b> type on the <a href="https://wya.wuying.aliyun.com/network">Cloud Phone Console &gt; Network</a> page. If no VPC network is available in the console, you must create one first.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -391,7 +391,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         public string PaidCallBackUrl { get; set; }
 
         /// <summary>
-        /// <para>The subscription duration of the resource. The unit is specified by PeriodUnit.</para>
+        /// <para>The subscription period of the resource. The unit is specified by PeriodUnit.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -401,7 +401,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         public int? Period { get; set; }
 
         /// <summary>
-        /// <para>The unit of the subscription duration.</para>
+        /// <para>The unit of the subscription period.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Month</para>
@@ -421,7 +421,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         public string PolicyGroupId { get; set; }
 
         /// <summary>
-        /// <para>The promotion activity ID.</para>
+        /// <para>The promotion ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>50003308011****</para>
@@ -441,7 +441,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         public string SaleMode { get; set; }
 
         /// <summary>
-        /// <para>The streaming mode of the instances in the instance group. If this parameter is not specified, the default mode is preemptive mode.</para>
+        /// <para>The streaming mode of the instances in the instance group. If this parameter is not specified, the preemptive mode is used by default.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

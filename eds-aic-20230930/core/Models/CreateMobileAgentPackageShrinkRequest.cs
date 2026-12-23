@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
 {
     public class CreateMobileAgentPackageShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The number of packages.</para>
+        /// <para>The number of resource plans.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -23,10 +23,10 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         /// <para>Specifies whether to enable automatic payment. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>true</b>: Automatic payment is enabled. Make sure that your account balance is sufficient.</description></item>
-        /// <item><description><b>false</b> (default): Only an order is generated and no payment is deducted.</description></item>
+        /// <item><description><b>false</b> (default): An order is generated but no payment is deducted.</description></item>
         /// </list>
         /// <remarks>
-        /// <para>If your payment method has an insufficient balance, you can set this parameter to false. In this case, an unpaid order is generated, and you can log on to the WUYING Cloud Phone console to complete the payment.</para>
+        /// <para>If the balance of your payment method is insufficient, you can set this parameter to false. In this case, an unpaid order is generated. You can log on to the WUYING Cloud Phone console to complete the payment.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -71,6 +71,8 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         public string BizRegionId { get; set; }
 
         /// <summary>
+        /// <para>The channel cookie, which is passed through to the sales system when an order is placed.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>JYL02g1WNiOzMFtNd0wapOUP6zbrMSJxjY1qmGvwNI4Z****5M6ApO6PeZBRMsj1JY1QMgv4ni4zmFTndmW6pO%3E%3R</para>
         /// </summary>
@@ -89,7 +91,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         public string CloudPhoneType { get; set; }
 
         /// <summary>
-        /// <para>The credit quota.</para>
+        /// <para>The credit amount.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10000.0</para>
@@ -109,7 +111,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         public string CreditConfig { get; set; }
 
         /// <summary>
-        /// <para>The custom display configuration. This parameter is optional. If this parameter is not specified, the existing default display configuration is used. ResolutionWidth and ResolutionHeight must be specified in pairs. If only one of them is specified, InvalidDisplayConfig is returned. Dpi is supported only for the matrix (CPS) form. The instance group (VM) form does not support display density. If Dpi is specified for the VM form, InvalidDpi is returned. For the VM form, the display density is derived from the resolution.</para>
+        /// <para>The custom display configuration. This parameter is optional. If this parameter is not specified, the existing default display configuration is used. ResolutionWidth and ResolutionHeight must be specified in pairs. If only one of them is specified, InvalidDisplayConfig is returned. Dpi is supported only for the matrix (CPS) form. The instance group (VM) form does not support display density. If Dpi is specified for the VM form, InvalidDpi is returned because the display density for this form is derived from the resolution.</para>
         /// </summary>
         [NameInMap("DisplayConfig")]
         [Validation(Required=false)]
@@ -136,7 +138,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         public string InstanceName { get; set; }
 
         /// <summary>
-        /// <para>The specification of the package.</para>
+        /// <para>The specification of the resource plan.</para>
         /// 
         /// <b>Example:</b>
         /// <para>advanced</para>
@@ -145,6 +147,12 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         [Validation(Required=false)]
         public string MobileAgentPackageSpec { get; set; }
 
+        /// <summary>
+        /// <para><b>[Deprecated]</b> This parameter is deprecated. You do not need to specify this parameter.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>2</para>
+        /// </summary>
         [NameInMap("PackageSpecId")]
         [Validation(Required=false)]
         public long? PackageSpecId { get; set; }
@@ -160,7 +168,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         public string PaidCallbackUrl { get; set; }
 
         /// <summary>
-        /// <para>The subscription duration of the resource. The unit is specified by PeriodUnit.</para>
+        /// <para>The subscription period of the resource. The unit is specified by PeriodUnit.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -170,7 +178,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         public int? Period { get; set; }
 
         /// <summary>
-        /// <para>The unit of the subscription duration of the resource. Valid values:</para>
+        /// <para>The unit of the subscription period of the resource. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>Month</b>: Month.</description></item>
         /// <item><description><b>Year</b>: Year.</description></item>
@@ -194,7 +202,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         public string PromotionId { get; set; }
 
         /// <summary>
-        /// <para>The tag.</para>
+        /// <para>The tags.</para>
         /// </summary>
         [NameInMap("Tag")]
         [Validation(Required=false)]

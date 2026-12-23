@@ -94,7 +94,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
                 public string ContentType { get; set; }
 
                 /// <summary>
-                /// <para>The presigned OSS download URL.</para>
+                /// <para>The OSS presigned download URL.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para><a href="https://bucket.oss-cn-hangzhou.aliyuncs.com/">https://bucket.oss-cn-hangzhou.aliyuncs.com/</a>...</para>
@@ -124,6 +124,16 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
                 public long? Size { get; set; }
 
                 /// <summary>
+                /// <para>The destination type of the artifact. Valid values: OSS, CLOUD_PHONE_LOCAL, and OSSFS_MOUNT. This field helps the frontend distinguish downloadable OSS artifacts from local or ossfs artifacts that only return device paths. Supported only in version 2612W1.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>CLOUD_PHONE_LOCAL</para>
+                /// </summary>
+                [NameInMap("StorageType")]
+                [Validation(Required=false)]
+                public string StorageType { get; set; }
+
+                /// <summary>
                 /// <para>The time when the artifact was uploaded, in ISO 8601 format.</para>
                 /// 
                 /// <b>Example:</b>
@@ -132,6 +142,16 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
                 [NameInMap("UpdatedTime")]
                 [Validation(Required=false)]
                 public string UpdatedTime { get; set; }
+
+                /// <summary>
+                /// <para>The actual address of the artifact. For OSS destinations, it returns the full OSS URI (oss://bucket/key). For CLOUD_PHONE_LOCAL or OSSFS_MOUNT destinations, it returns the absolute file path on the device and does not return DownloadUrl. Supported only in version 2612W1.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>oss://demo-bucket/tasks/task-1/output.pptx</para>
+                /// </summary>
+                [NameInMap("Uri")]
+                [Validation(Required=false)]
+                public string Uri { get; set; }
 
             }
 
@@ -174,6 +194,95 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
             [NameInMap("DigestSource")]
             [Validation(Required=false)]
             public string DigestSource { get; set; }
+
+            /// <summary>
+            /// <para>The reason for the task failure. This field is empty if the task succeeds. It exposes task_info.failed_reason to display failure details to users. Supported only in version 2612W1.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>Command execution failed</para>
+            /// </summary>
+            [NameInMap("FailedReason")]
+            [Validation(Required=false)]
+            public string FailedReason { get; set; }
+
+            /// <summary>
+            /// <para>The list of task attachments. This list persists after a page refresh. The control plane stores stable references and returns freshly signed download URLs with the attachment role when this field is returned. This field is an empty array if no attachments exist. Supported only in version 2612W1.</para>
+            /// </summary>
+            [NameInMap("InputFiles")]
+            [Validation(Required=false)]
+            public List<DescribeAgentTaskResponseBodyTasksInputFiles> InputFiles { get; set; }
+            public class DescribeAgentTaskResponseBodyTasksInputFiles : TeaModel {
+                /// <summary>
+                /// <para>The name of the OSS bucket. This field is not returned for device attachments.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>aic-task-input-hangzhou</para>
+                /// </summary>
+                [NameInMap("Bucket")]
+                [Validation(Required=false)]
+                public string Bucket { get; set; }
+
+                /// <summary>
+                /// <para>The freshly signed OSS GET download URL with an expiration time, issued by the control plane. This field is not returned for device attachments or when the signing process fails.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para><a href="https://aic-task-input-hangzhou.oss-cn-hangzhou.aliyuncs.com/...?x-oss-signature=">https://aic-task-input-hangzhou.oss-cn-hangzhou.aliyuncs.com/...?x-oss-signature=</a>...</para>
+                /// </summary>
+                [NameInMap("DownloadUrl")]
+                [Validation(Required=false)]
+                public string DownloadUrl { get; set; }
+
+                /// <summary>
+                /// <para>The display name of the attachment. It is provided by the frontend or derived by the control plane from the last segment of the address.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>test-photo.png</para>
+                /// </summary>
+                [NameInMap("Name")]
+                [Validation(Required=false)]
+                public string Name { get; set; }
+
+                /// <summary>
+                /// <para>The key of the OSS object (the pure key after URL decoding). This field is not returned for device attachments.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>1234567890123456/task-input/req-abc/photo.png</para>
+                /// </summary>
+                [NameInMap("ObjectKey")]
+                [Validation(Required=false)]
+                public string ObjectKey { get; set; }
+
+                /// <summary>
+                /// <para>The source type of the attachment. Valid values: OSS, CLOUD_PHONE_LOCAL, and OSSFS_MOUNT.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>OSS</para>
+                /// </summary>
+                [NameInMap("SourceType")]
+                [Validation(Required=false)]
+                public string SourceType { get; set; }
+
+                /// <summary>
+                /// <para>The ownership type of the attachment. Valid values: platform (attachments uploaded and managed by the platform, where DownloadUrl is issued by the system) and user (attachments provided by the caller, echoed as-is without DownloadUrl).</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>platform</para>
+                /// </summary>
+                [NameInMap("Type")]
+                [Validation(Required=false)]
+                public string Type { get; set; }
+
+                /// <summary>
+                /// <para>The address of the attachment. For OSS destinations, it returns oss://bucket/objectKey. For CLOUD_PHONE_LOCAL or OSSFS_MOUNT destinations, it returns the absolute path on the device.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>oss://aic-task-input-hangzhou/1234567890123456/task-input/req-abc/photo.png</para>
+                /// </summary>
+                [NameInMap("Uri")]
+                [Validation(Required=false)]
+                public string Uri { get; set; }
+
+            }
 
             /// <summary>
             /// <para>The ID of the mobile node.</para>

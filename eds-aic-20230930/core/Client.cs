@@ -2186,15 +2186,15 @@ namespace AlibabaCloud.SDK.Eds_aic20230930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a pay-as-you-go or subscription cloud phone instance group. An instance group can manage multiple instances. Instances with the same functional roles can be grouped into the same instance group for unified management.</para>
+        /// <para>Creates a pay-as-you-go or subscription cloud phone instance group. An instance group can manage multiple instances. You can group instances that serve the same purpose into a single instance group for unified management.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>&lt;props=&quot;china&quot;&gt;Before creating a cloud phone instance group, you must complete real-name verification. For more information, see <a href="https://help.aliyun.com/document_detail/48263.html">Individual real-name verification</a>.
-        /// When creating a cloud phone instance group, note that resource billing is involved. We recommend that you understand the <a href="https://help.aliyun.com/document_detail/2807121.html">Billable methods</a> of cloud phone instance groups in advance.</para>
+        /// <para>&lt;props=&quot;china&quot;&gt;Before you create a cloud phone instance group, you must complete real-name verification. For more information, see <a href="https://help.aliyun.com/document_detail/48263.html">Real-name verification for individual accounts</a>.
+        /// When you create a cloud phone instance group, note that resource billing is involved. Understand the <a href="https://help.aliyun.com/document_detail/2807121.html">Billable methods</a> of cloud phone instance groups in advance.</para>
         /// <list type="bullet">
-        /// <item><description>If the billing method of the instance group is subscription (PrePaid), the default value of AutoPay (automatic payment) is false. After you invoke the API operation, you must go to &lt;props=&quot;china&quot;&gt;<a href="https://usercenter2.aliyun.com/order/list">Expenses and Costs</a>&lt;props=&quot;intl&quot;&gt;<a href="https://usercenter2-intl.aliyun.com/order/list">Expenses and Costs</a> to manually pay the order.</description></item>
+        /// <item><description>If the billing method of the instance group is subscription (PrePaid), the default value of AutoPay (automatic payment) is false. After you invoke this operation, you must go to the &lt;props=&quot;china&quot;&gt;<a href="https://usercenter2.aliyun.com/order/list">Expenses and Costs</a>&lt;props=&quot;intl&quot;&gt;<a href="https://usercenter2-intl.aliyun.com/order/list">Expenses and Costs</a> console to manually pay the order.</description></item>
         /// <item><description>If you want to enable automatic payment, change the Settings of AutoPay to true.</description></item>
         /// </list>
         /// </description>
@@ -2360,15 +2360,15 @@ namespace AlibabaCloud.SDK.Eds_aic20230930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a pay-as-you-go or subscription cloud phone instance group. An instance group can manage multiple instances. Instances with the same functional roles can be grouped into the same instance group for unified management.</para>
+        /// <para>Creates a pay-as-you-go or subscription cloud phone instance group. An instance group can manage multiple instances. You can group instances that serve the same purpose into a single instance group for unified management.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>&lt;props=&quot;china&quot;&gt;Before creating a cloud phone instance group, you must complete real-name verification. For more information, see <a href="https://help.aliyun.com/document_detail/48263.html">Individual real-name verification</a>.
-        /// When creating a cloud phone instance group, note that resource billing is involved. We recommend that you understand the <a href="https://help.aliyun.com/document_detail/2807121.html">Billable methods</a> of cloud phone instance groups in advance.</para>
+        /// <para>&lt;props=&quot;china&quot;&gt;Before you create a cloud phone instance group, you must complete real-name verification. For more information, see <a href="https://help.aliyun.com/document_detail/48263.html">Real-name verification for individual accounts</a>.
+        /// When you create a cloud phone instance group, note that resource billing is involved. Understand the <a href="https://help.aliyun.com/document_detail/2807121.html">Billable methods</a> of cloud phone instance groups in advance.</para>
         /// <list type="bullet">
-        /// <item><description>If the billing method of the instance group is subscription (PrePaid), the default value of AutoPay (automatic payment) is false. After you invoke the API operation, you must go to &lt;props=&quot;china&quot;&gt;<a href="https://usercenter2.aliyun.com/order/list">Expenses and Costs</a>&lt;props=&quot;intl&quot;&gt;<a href="https://usercenter2-intl.aliyun.com/order/list">Expenses and Costs</a> to manually pay the order.</description></item>
+        /// <item><description>If the billing method of the instance group is subscription (PrePaid), the default value of AutoPay (automatic payment) is false. After you invoke this operation, you must go to the &lt;props=&quot;china&quot;&gt;<a href="https://usercenter2.aliyun.com/order/list">Expenses and Costs</a>&lt;props=&quot;intl&quot;&gt;<a href="https://usercenter2-intl.aliyun.com/order/list">Expenses and Costs</a> console to manually pay the order.</description></item>
         /// <item><description>If you want to enable automatic payment, change the Settings of AutoPay to true.</description></item>
         /// </list>
         /// </description>
@@ -2534,15 +2534,15 @@ namespace AlibabaCloud.SDK.Eds_aic20230930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a pay-as-you-go or subscription cloud phone instance group. An instance group can manage multiple instances. Instances with the same functional roles can be grouped into the same instance group for unified management.</para>
+        /// <para>Creates a pay-as-you-go or subscription cloud phone instance group. An instance group can manage multiple instances. You can group instances that serve the same purpose into a single instance group for unified management.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>&lt;props=&quot;china&quot;&gt;Before creating a cloud phone instance group, you must complete real-name verification. For more information, see <a href="https://help.aliyun.com/document_detail/48263.html">Individual real-name verification</a>.
-        /// When creating a cloud phone instance group, note that resource billing is involved. We recommend that you understand the <a href="https://help.aliyun.com/document_detail/2807121.html">Billable methods</a> of cloud phone instance groups in advance.</para>
+        /// <para>&lt;props=&quot;china&quot;&gt;Before you create a cloud phone instance group, you must complete real-name verification. For more information, see <a href="https://help.aliyun.com/document_detail/48263.html">Real-name verification for individual accounts</a>.
+        /// When you create a cloud phone instance group, note that resource billing is involved. Understand the <a href="https://help.aliyun.com/document_detail/2807121.html">Billable methods</a> of cloud phone instance groups in advance.</para>
         /// <list type="bullet">
-        /// <item><description>If the billing method of the instance group is subscription (PrePaid), the default value of AutoPay (automatic payment) is false. After you invoke the API operation, you must go to &lt;props=&quot;china&quot;&gt;<a href="https://usercenter2.aliyun.com/order/list">Expenses and Costs</a>&lt;props=&quot;intl&quot;&gt;<a href="https://usercenter2-intl.aliyun.com/order/list">Expenses and Costs</a> to manually pay the order.</description></item>
+        /// <item><description>If the billing method of the instance group is subscription (PrePaid), the default value of AutoPay (automatic payment) is false. After you invoke this operation, you must go to the &lt;props=&quot;china&quot;&gt;<a href="https://usercenter2.aliyun.com/order/list">Expenses and Costs</a>&lt;props=&quot;intl&quot;&gt;<a href="https://usercenter2-intl.aliyun.com/order/list">Expenses and Costs</a> console to manually pay the order.</description></item>
         /// <item><description>If you want to enable automatic payment, change the Settings of AutoPay to true.</description></item>
         /// </list>
         /// </description>
@@ -2562,15 +2562,15 @@ namespace AlibabaCloud.SDK.Eds_aic20230930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a pay-as-you-go or subscription cloud phone instance group. An instance group can manage multiple instances. Instances with the same functional roles can be grouped into the same instance group for unified management.</para>
+        /// <para>Creates a pay-as-you-go or subscription cloud phone instance group. An instance group can manage multiple instances. You can group instances that serve the same purpose into a single instance group for unified management.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>&lt;props=&quot;china&quot;&gt;Before creating a cloud phone instance group, you must complete real-name verification. For more information, see <a href="https://help.aliyun.com/document_detail/48263.html">Individual real-name verification</a>.
-        /// When creating a cloud phone instance group, note that resource billing is involved. We recommend that you understand the <a href="https://help.aliyun.com/document_detail/2807121.html">Billable methods</a> of cloud phone instance groups in advance.</para>
+        /// <para>&lt;props=&quot;china&quot;&gt;Before you create a cloud phone instance group, you must complete real-name verification. For more information, see <a href="https://help.aliyun.com/document_detail/48263.html">Real-name verification for individual accounts</a>.
+        /// When you create a cloud phone instance group, note that resource billing is involved. Understand the <a href="https://help.aliyun.com/document_detail/2807121.html">Billable methods</a> of cloud phone instance groups in advance.</para>
         /// <list type="bullet">
-        /// <item><description>If the billing method of the instance group is subscription (PrePaid), the default value of AutoPay (automatic payment) is false. After you invoke the API operation, you must go to &lt;props=&quot;china&quot;&gt;<a href="https://usercenter2.aliyun.com/order/list">Expenses and Costs</a>&lt;props=&quot;intl&quot;&gt;<a href="https://usercenter2-intl.aliyun.com/order/list">Expenses and Costs</a> to manually pay the order.</description></item>
+        /// <item><description>If the billing method of the instance group is subscription (PrePaid), the default value of AutoPay (automatic payment) is false. After you invoke this operation, you must go to the &lt;props=&quot;china&quot;&gt;<a href="https://usercenter2.aliyun.com/order/list">Expenses and Costs</a>&lt;props=&quot;intl&quot;&gt;<a href="https://usercenter2-intl.aliyun.com/order/list">Expenses and Costs</a> console to manually pay the order.</description></item>
         /// <item><description>If you want to enable automatic payment, change the Settings of AutoPay to true.</description></item>
         /// </list>
         /// </description>
@@ -2895,7 +2895,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930
         /// <term><b>Summary:</b></term>
         /// <summary>
         /// <para>Creates a cloud phone matrix.
-        /// In the Wuying Cloud Phone system, a matrix (Cloud Phone Server) is a logical resource management snap-in that represents a physical server instance. The physical server can be divided into multiple independently running cloud phone instances that share the underlying computing, storage, and network resources of the matrix. Creating a matrix is equivalent to obtaining a physical server on which you can create cloud phone instances. The number of cloud phone instances that you can create varies based on the configuration.</para>
+        /// In the Wuying Cloud Phone system, a matrix (Cloud Phone Server) is a logical resource management snap-in that represents a physical server instance. The physical server can be divided into multiple independently running cloud phone instances that share the underlying compute, storage, and network resources of the matrix. Creating a matrix is equivalent to obtaining a physical server on which you can create the corresponding cloud phone instances. The number of cloud phone instances varies based on the configuration.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -3078,7 +3078,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930
         /// <term><b>Summary:</b></term>
         /// <summary>
         /// <para>Creates a cloud phone matrix.
-        /// In the Wuying Cloud Phone system, a matrix (Cloud Phone Server) is a logical resource management snap-in that represents a physical server instance. The physical server can be divided into multiple independently running cloud phone instances that share the underlying computing, storage, and network resources of the matrix. Creating a matrix is equivalent to obtaining a physical server on which you can create cloud phone instances. The number of cloud phone instances that you can create varies based on the configuration.</para>
+        /// In the Wuying Cloud Phone system, a matrix (Cloud Phone Server) is a logical resource management snap-in that represents a physical server instance. The physical server can be divided into multiple independently running cloud phone instances that share the underlying compute, storage, and network resources of the matrix. Creating a matrix is equivalent to obtaining a physical server on which you can create the corresponding cloud phone instances. The number of cloud phone instances varies based on the configuration.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -3261,7 +3261,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930
         /// <term><b>Summary:</b></term>
         /// <summary>
         /// <para>Creates a cloud phone matrix.
-        /// In the Wuying Cloud Phone system, a matrix (Cloud Phone Server) is a logical resource management snap-in that represents a physical server instance. The physical server can be divided into multiple independently running cloud phone instances that share the underlying computing, storage, and network resources of the matrix. Creating a matrix is equivalent to obtaining a physical server on which you can create cloud phone instances. The number of cloud phone instances that you can create varies based on the configuration.</para>
+        /// In the Wuying Cloud Phone system, a matrix (Cloud Phone Server) is a logical resource management snap-in that represents a physical server instance. The physical server can be divided into multiple independently running cloud phone instances that share the underlying compute, storage, and network resources of the matrix. Creating a matrix is equivalent to obtaining a physical server on which you can create the corresponding cloud phone instances. The number of cloud phone instances varies based on the configuration.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3280,7 +3280,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930
         /// <term><b>Summary:</b></term>
         /// <summary>
         /// <para>Creates a cloud phone matrix.
-        /// In the Wuying Cloud Phone system, a matrix (Cloud Phone Server) is a logical resource management snap-in that represents a physical server instance. The physical server can be divided into multiple independently running cloud phone instances that share the underlying computing, storage, and network resources of the matrix. Creating a matrix is equivalent to obtaining a physical server on which you can create cloud phone instances. The number of cloud phone instances that you can create varies based on the configuration.</para>
+        /// In the Wuying Cloud Phone system, a matrix (Cloud Phone Server) is a logical resource management snap-in that represents a physical server instance. The physical server can be divided into multiple independently running cloud phone instances that share the underlying compute, storage, and network resources of the matrix. Creating a matrix is equivalent to obtaining a physical server on which you can create the corresponding cloud phone instances. The number of cloud phone instances varies based on the configuration.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3974,7 +3974,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Places an order to purchase a package.</para>
+        /// <para>Places an order to purchase a resource plan.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -4103,7 +4103,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Places an order to purchase a package.</para>
+        /// <para>Places an order to purchase a resource plan.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -4232,7 +4232,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Places an order to purchase a package.</para>
+        /// <para>Places an order to purchase a resource plan.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -4255,7 +4255,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Places an order to purchase a package.</para>
+        /// <para>Places an order to purchase a resource plan.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
