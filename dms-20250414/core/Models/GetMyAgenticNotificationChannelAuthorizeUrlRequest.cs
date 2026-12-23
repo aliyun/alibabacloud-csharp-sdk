@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
 {
     public class GetMyAgenticNotificationChannelAuthorizeUrlRequest : TeaModel {
         /// <summary>
-        /// <para>The notification channel type. Currently, only FEISHU (the Chinese version of Lark) is supported. Specifying other values results in a parameter error.</para>
+        /// <para>The type of the notification channel. Currently, only FEISHU is supported. Specifying other values returns a parameter error.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

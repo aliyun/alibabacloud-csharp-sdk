@@ -6702,6 +6702,154 @@ namespace AlibabaCloud.SDK.Dms20250414
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Queries the computed data permissions of a specified user for administrators, including the default data access policy, table permissions, and row and column permissions.</para>
+        /// </summary>
+        /// 
+        /// <param name="tmpReq">
+        /// DescribeDataAgentUserPermissionsRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeDataAgentUserPermissionsResponse
+        /// </returns>
+        public DescribeDataAgentUserPermissionsResponse DescribeDataAgentUserPermissionsWithOptions(DescribeDataAgentUserPermissionsRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            DescribeDataAgentUserPermissionsShrinkRequest request = new DescribeDataAgentUserPermissionsShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.DatabaseScopes))
+            {
+                request.DatabaseScopesShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.DatabaseScopes, "DatabaseScopes", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DatabaseScopesShrink))
+            {
+                query["DatabaseScopes"] = request.DatabaseScopesShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UserKey))
+            {
+                query["UserKey"] = request.UserKey;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.WorkspaceId))
+            {
+                query["WorkspaceId"] = request.WorkspaceId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DescribeDataAgentUserPermissions",
+                Version = "2025-04-14",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DescribeDataAgentUserPermissionsResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the computed data permissions of a specified user for administrators, including the default data access policy, table permissions, and row and column permissions.</para>
+        /// </summary>
+        /// 
+        /// <param name="tmpReq">
+        /// DescribeDataAgentUserPermissionsRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeDataAgentUserPermissionsResponse
+        /// </returns>
+        public async Task<DescribeDataAgentUserPermissionsResponse> DescribeDataAgentUserPermissionsWithOptionsAsync(DescribeDataAgentUserPermissionsRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            DescribeDataAgentUserPermissionsShrinkRequest request = new DescribeDataAgentUserPermissionsShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.DatabaseScopes))
+            {
+                request.DatabaseScopesShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.DatabaseScopes, "DatabaseScopes", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DatabaseScopesShrink))
+            {
+                query["DatabaseScopes"] = request.DatabaseScopesShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UserKey))
+            {
+                query["UserKey"] = request.UserKey;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.WorkspaceId))
+            {
+                query["WorkspaceId"] = request.WorkspaceId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DescribeDataAgentUserPermissions",
+                Version = "2025-04-14",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DescribeDataAgentUserPermissionsResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the computed data permissions of a specified user for administrators, including the default data access policy, table permissions, and row and column permissions.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeDataAgentUserPermissionsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeDataAgentUserPermissionsResponse
+        /// </returns>
+        public DescribeDataAgentUserPermissionsResponse DescribeDataAgentUserPermissions(DescribeDataAgentUserPermissionsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return DescribeDataAgentUserPermissionsWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the computed data permissions of a specified user for administrators, including the default data access policy, table permissions, and row and column permissions.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeDataAgentUserPermissionsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeDataAgentUserPermissionsResponse
+        /// </returns>
+        public async Task<DescribeDataAgentUserPermissionsResponse> DescribeDataAgentUserPermissionsAsync(DescribeDataAgentUserPermissionsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await DescribeDataAgentUserPermissionsWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Retrieves the details of a specific document.</para>
         /// </summary>
         /// 

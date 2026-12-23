@@ -17,10 +17,6 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
         [Validation(Required=false)]
         public string DatabaseUuid { get; set; }
 
-        [NameInMap("DdlSql")]
-        [Validation(Required=false)]
-        public string DdlSql { get; set; }
-
         [NameInMap("ObjectName")]
         [Validation(Required=false)]
         public string ObjectName { get; set; }

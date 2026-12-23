@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
         /// <para>The search keyword. Supports fuzzy search by custom agent name and description.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>测试Agent</para>
+        /// <para>Test agent</para>
         /// </summary>
         [NameInMap("SearchKey")]
         [Validation(Required=false)]

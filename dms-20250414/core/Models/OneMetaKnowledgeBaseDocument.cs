@@ -11,9 +11,6 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
     public class OneMetaKnowledgeBaseDocument : TeaModel {
         /// <summary>
         /// <para>The document description.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>abc</para>
         /// </summary>
         [NameInMap("Description")]
         [Validation(Required=false)]
@@ -21,9 +18,6 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
 
         /// <summary>
         /// <para>The number of chunks.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>123</para>
         /// </summary>
         [NameInMap("DocsCount")]
         [Validation(Required=false)]
@@ -31,9 +25,6 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
 
         /// <summary>
         /// <para>The name of the document loader.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>ADBPGLoader</para>
         /// </summary>
         [NameInMap("DocumentLoaderName")]
         [Validation(Required=false)]
@@ -41,9 +32,6 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
 
         /// <summary>
         /// <para>The file extension.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>md</para>
         /// </summary>
         [NameInMap("FileExt")]
         [Validation(Required=false)]
@@ -51,9 +39,6 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
 
         /// <summary>
         /// <para>The file size, in bytes.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>20307</para>
         /// </summary>
         [NameInMap("FileSize")]
         [Validation(Required=false)]
@@ -61,9 +46,6 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
 
         /// <summary>
         /// <para>When the document was created.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>2026-04-22 22:59:35</para>
         /// </summary>
         [NameInMap("GmtCreate")]
         [Validation(Required=false)]
@@ -71,9 +53,6 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
 
         /// <summary>
         /// <para>When the document was last modified.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>2026-04-24 21:22:53</para>
         /// </summary>
         [NameInMap("GmtModified")]
         [Validation(Required=false)]
@@ -81,9 +60,6 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
 
         /// <summary>
         /// <para>The knowledge base ID.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>kb-***</para>
         /// </summary>
         [NameInMap("KbUuid")]
         [Validation(Required=false)]
@@ -91,9 +67,6 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
 
         /// <summary>
         /// <para>Keywords extracted from the document.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>[&quot;test&quot;,&quot;abc&quot;]</para>
         /// </summary>
         [NameInMap("Keywords")]
         [Validation(Required=false)]
@@ -101,9 +74,6 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
 
         /// <summary>
         /// <para>The document name.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>test.md</para>
         /// </summary>
         [NameInMap("Name")]
         [Validation(Required=false)]
@@ -123,9 +93,6 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
         /// <item><description><para><b>-4</b>: Canceled.</para>
         /// </description></item>
         /// </list>
-        /// 
-        /// <b>Example:</b>
-        /// <para>0</para>
         /// </summary>
         [NameInMap("State")]
         [Validation(Required=false)]
@@ -133,9 +100,6 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
 
         /// <summary>
         /// <para>The summary of the document.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>This is a test document.</para>
         /// </summary>
         [NameInMap("Summary")]
         [Validation(Required=false)]
@@ -143,9 +107,6 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
 
         /// <summary>
         /// <para>The name of the text splitter.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>ChineseRecursiveTextSplitter</para>
         /// </summary>
         [NameInMap("TextSplitterName")]
         [Validation(Required=false)]

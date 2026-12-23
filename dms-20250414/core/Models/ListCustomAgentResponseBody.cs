@@ -298,10 +298,12 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
                 /// <para>The instruction.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>分析框架：
-                /// 1、需按日、周、月维度监控核心指标（GMV、订单量、UV、转化率），分析趋势变化及同比/环比波动；
-                /// 2、划分新老客、渠道、地域进行拆解，识别增长来源与短板；
-                /// 3、结合用户行为路径（浏览→加购→支付）开展漏斗分析，定位流失环节；</para>
+                /// <para>Analysis framework:</para>
+                /// <ol>
+                /// <item><description>Monitor core metrics (GMV, order volume, UV, and conversion rate) by day, week, and month, and analyze trends and year-over-year/month-over-month fluctuations;</description></item>
+                /// <item><description>Break down the data by new vs. existing customers, channel, and region to identify growth drivers and weak spots;</description></item>
+                /// <item><description>Conduct funnel analysis on user behavior paths (view → add to cart → checkout) to locate drop-off points;</description></item>
+                /// </ol>
                 /// </summary>
                 [NameInMap("Instruction")]
                 [Validation(Required=false)]
@@ -321,11 +323,13 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
                 /// <para>The knowledge.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>核心指标定义：
-                /// 1、GMV（成交总额）指订单金额总和，含已支付及未支付成功订单；
-                /// 2、订单量为每日有效下单笔数；
-                /// 3、UV（独立访客）指访问网站或APP的去重用户数；
-                /// 4、转化率=支付订单数 / UV，反映流量转化效率；</para>
+                /// <para>Core metric definitions:</para>
+                /// <ol>
+                /// <item><description>GMV (gross merchandise volume) is the sum of order amounts, including both paid and unpaid successful orders;</description></item>
+                /// <item><description>Order volume is the number of valid orders placed per day;</description></item>
+                /// <item><description>UV (unique visitors) is the number of deduplicated users who visit the website or app;</description></item>
+                /// <item><description>Conversion rate = number of paid orders / UV, which reflects traffic conversion efficiency;</description></item>
+                /// </ol>
                 /// </summary>
                 [NameInMap("Knowledge")]
                 [Validation(Required=false)]
@@ -451,7 +455,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
                 /// <para>The name of the custom agent.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Agent测试名称</para>
+                /// <para>Agent test name</para>
                 /// </summary>
                 [NameInMap("Name")]
                 [Validation(Required=false)]
@@ -577,7 +581,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
                     /// <para>The query for the scheduled task.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>分析一下这份数据，给出简报</para>
+                    /// <para>Analyze this data and provide a brief report</para>
                     /// </summary>
                     [NameInMap("Query")]
                     [Validation(Required=false)]
@@ -609,7 +613,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
                 /// <para>The text report format.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>文字报告要求所有数字不使用阿拉伯数字，全部转为中文数字</para>
+                /// <para>In the text report, do not use Arabic numerals for any numbers; convert all of them to Chinese numerals</para>
                 /// </summary>
                 [NameInMap("TextReportConfig")]
                 [Validation(Required=false)]
@@ -626,7 +630,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
                 /// <para>The web report format.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>网页报告要求所有数字不使用阿拉伯数字，全部转为中文数字</para>
+                /// <para>In the web report, do not use Arabic numerals for any numbers; convert all of them to Chinese numerals</para>
                 /// </summary>
                 [NameInMap("WebReportConfig")]
                 [Validation(Required=false)]
