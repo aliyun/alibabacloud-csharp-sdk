@@ -10,8 +10,6 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
 {
     public class BrandKnowledgeBase : TeaModel {
         /// <summary>
-        /// <para>The creation time, represented as a UNIX timestamp in milliseconds.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>1795658400000</para>
         /// </summary>
@@ -20,18 +18,14 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public long? CreatedAt { get; set; }
 
         /// <summary>
-        /// <para>The profile of the brand or collection object.</para>
-        /// 
         /// <b>Example:</b>
-        /// <para>Provides software services to enterprises</para>
+        /// <para>面向企业提供软件服务</para>
         /// </summary>
         [NameInMap("Description")]
         [Validation(Required=false)]
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The ID of the brand knowledge base.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>bkb_example001</para>
         /// </summary>
@@ -40,18 +34,14 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string KnowledgeBaseId { get; set; }
 
         /// <summary>
-        /// <para>The brand name.</para>
-        /// 
         /// <b>Example:</b>
-        /// <para>Example Technology</para>
+        /// <para>示例科技</para>
         /// </summary>
         [NameInMap("Name")]
         [Validation(Required=false)]
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The URL of the official brand website.</para>
-        /// 
         /// <b>Example:</b>
         /// <para><a href="https://example.com/">https://example.com/</a></para>
         /// </summary>
@@ -59,23 +49,15 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         [Validation(Required=false)]
         public string OfficialSiteUrl { get; set; }
 
-        /// <summary>
-        /// <para>The structured brand profile.</para>
-        /// </summary>
         [NameInMap("Profile")]
         [Validation(Required=false)]
         public BrandKnowledgeProfile Profile { get; set; }
 
-        /// <summary>
-        /// <para>The list of suggested questions for GEO monitoring.</para>
-        /// </summary>
         [NameInMap("Questions")]
         [Validation(Required=false)]
         public List<BrandKnowledgeQuestion> Questions { get; set; }
 
         /// <summary>
-        /// <para>The status of the brand knowledge base.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>ACTIVE</para>
         /// </summary>
@@ -84,8 +66,6 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>The last update time, represented as a UNIX timestamp in milliseconds.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>1795658460000</para>
         /// </summary>
@@ -94,8 +74,6 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public long? UpdatedAt { get; set; }
 
         /// <summary>
-        /// <para>The record version number used to detect concurrent modifications.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>2</para>
         /// </summary>

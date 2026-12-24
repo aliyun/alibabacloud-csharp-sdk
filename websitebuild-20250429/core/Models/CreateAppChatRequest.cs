@@ -50,6 +50,16 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string Messages { get; set; }
 
         /// <summary>
+        /// <para>The JSON object string for the article writing source. Only Wxz3Article supports knowledgeBaseId, projectId, and siteId, which must be consistent with the source in the user message.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;knowledgeBaseId&quot;:&quot;bkb_0123456789abcdef0123456789abcdef&quot;}</para>
+        /// </summary>
+        [NameInMap("MetaData")]
+        [Validation(Required=false)]
+        public string MetaData { get; set; }
+
+        /// <summary>
         /// <para>The site ID.</para>
         /// 
         /// <b>Example:</b>

@@ -10,18 +10,14 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
 {
     public class BrandKnowledgeQuestion : TeaModel {
         /// <summary>
-        /// <para>The full question used for monitoring.</para>
-        /// 
         /// <b>Example:</b>
-        /// <para>How to select enterprise software?</para>
+        /// <para>企业软件如何选型？</para>
         /// </summary>
         [NameInMap("Prompt")]
         [Validation(Required=false)]
         public string Prompt { get; set; }
 
         /// <summary>
-        /// <para>The purpose of the monitoring issue.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>NORMAL</para>
         /// </summary>
@@ -30,8 +26,6 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string Purpose { get; set; }
 
         /// <summary>
-        /// <para>The optional GEO question type. This field is empty if it is not recorded in history.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>product_comparison</para>
         /// </summary>
@@ -40,10 +34,8 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string QuestionType { get; set; }
 
         /// <summary>
-        /// <para>The topic of the monitoring issue.</para>
-        /// 
         /// <b>Example:</b>
-        /// <para>Product selection</para>
+        /// <para>产品选择</para>
         /// </summary>
         [NameInMap("Topic")]
         [Validation(Required=false)]

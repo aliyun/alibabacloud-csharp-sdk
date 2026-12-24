@@ -10,28 +10,22 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
 {
     public class BrandKnowledgeClaim : TeaModel {
         /// <summary>
-        /// <para>The claim in the material.</para>
-        /// 
         /// <b>Example:</b>
-        /// <para>Standard Edition service starts at 2,000 CNY per month</para>
+        /// <para>标准版服务每月 2,000 元起。</para>
         /// </summary>
         [NameInMap("Claim")]
         [Validation(Required=false)]
         public string Claim { get; set; }
 
         /// <summary>
-        /// <para>The source text excerpt.</para>
-        /// 
         /// <b>Example:</b>
-        /// <para>Standard Edition service starts at 2,000 CNY per month, including basic implementation support</para>
+        /// <para>标准版服务每月 2,000 元起，含基础实施支持。</para>
         /// </summary>
         [NameInMap("Excerpt")]
         [Validation(Required=false)]
         public string Excerpt { get; set; }
 
         /// <summary>
-        /// <para>The source material ID.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>bkd_example001</para>
         /// </summary>
@@ -40,10 +34,8 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string SourceId { get; set; }
 
         /// <summary>
-        /// <para>The source material name.</para>
-        /// 
         /// <b>Example:</b>
-        /// <para>Standard Edition service manual</para>
+        /// <para>标准版服务手册</para>
         /// </summary>
         [NameInMap("SourceTitle")]
         [Validation(Required=false)]

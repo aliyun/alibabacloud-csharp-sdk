@@ -10,8 +10,6 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
 {
     public class BrandKnowledgeUpload : TeaModel {
         /// <summary>
-        /// <para>The knowledge base document ID.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>bkd_example001</para>
         /// </summary>
@@ -20,8 +18,6 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string DocumentId { get; set; }
 
         /// <summary>
-        /// <para>The expiration time of the temporary URL, in UNIX milliseconds.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>1795659000000</para>
         /// </summary>
@@ -30,8 +26,6 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public long? ExpiresAt { get; set; }
 
         /// <summary>
-        /// <para>The fields to be submitted as-is during form upload.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>{&quot;key&quot;:&quot;example/document.pdf&quot;}</para>
         /// </summary>
@@ -40,8 +34,6 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public Dictionary<string, string> FormFields { get; set; }
 
         /// <summary>
-        /// <para>The HTTP request headers included in the upload request.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>{&quot;Content-Type&quot;:&quot;application/pdf&quot;}</para>
         /// </summary>
@@ -50,8 +42,6 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public Dictionary<string, string> Headers { get; set; }
 
         /// <summary>
-        /// <para>The HTTP method used for uploading original documents.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>POST</para>
         /// </summary>
@@ -60,8 +50,6 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string Method { get; set; }
 
         /// <summary>
-        /// <para>The temporary destination URL for uploading original documents.</para>
-        /// 
         /// <b>Example:</b>
         /// <para><a href="https://example.com/upload">https://example.com/upload</a></para>
         /// </summary>

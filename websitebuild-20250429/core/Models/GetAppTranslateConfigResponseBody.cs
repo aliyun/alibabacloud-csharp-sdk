@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public bool? AllowRetry { get; set; }
 
         /// <summary>
-        /// <para>The app name.</para>
+        /// <para>The application name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>dewuApp</para>
@@ -50,9 +50,9 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string DynamicCode { get; set; }
 
         /// <summary>
-        /// <para>The dynamic error message, which is used to replace <c>%s</c> in the <b>ErrMessage</b> error message.</para>
+        /// <para>The dynamic error message, which is used to replace <c>%s</c> in the <b>ErrMessage</b> response parameter.</para>
         /// <remarks>
-        /// <para>If <b>ErrMessage</b> returns <b>The Value of Input Parameter %s is not valid</b> and <b>DynamicMessage</b> returns <b>DtsJobId</b>, it indicates that the request parameter <b>DtsJobId</b> is invalid.</para>
+        /// <para>If <b>ErrMessage</b> returns <b>The Value of Input Parameter %s is not valid</b> and <b>DynamicMessage</b> returns <b>DtsJobId</b>, it indicates that the <b>DtsJobId</b> request parameter is invalid.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -63,7 +63,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string DynamicMessage { get; set; }
 
         /// <summary>
-        /// <para>The returned error parameters.</para>
+        /// <para>The error arguments returned.</para>
         /// </summary>
         [NameInMap("ErrorArgs")]
         [Validation(Required=false)]
@@ -104,7 +104,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
                 public string Mode { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether actual fees are charged for newly enabled and unlocked languages in the current request.</para>
+                /// <para>Specifies whether actual charges apply to newly enabled and unlocked languages in this request.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>false</para>
@@ -167,7 +167,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
                 public string Code { get; set; }
 
                 /// <summary>
-                /// <para>The English name.</para>
+                /// <para>The English name of the language.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>English</para>
@@ -187,7 +187,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
                 public bool? IsCommon { get; set; }
 
                 /// <summary>
-                /// <para>The native name.</para>
+                /// <para>The native name of the language.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>English</para>
@@ -197,7 +197,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
                 public string NativeName { get; set; }
 
                 /// <summary>
-                /// <para>The Chinese name.</para>
+                /// <para>The Chinese name of the language.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>英语</para>

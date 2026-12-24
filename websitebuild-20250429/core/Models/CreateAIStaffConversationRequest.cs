@@ -10,6 +10,16 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
 {
     public class CreateAIStaffConversationRequest : TeaModel {
         /// <summary>
+        /// <para>Optional. If you specify an independent brand knowledge base ID, an empty article session is created after ownership verification, and no site is created. If omitted, the original process applies.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>bkb_0123456789abcdef0123456789abcdef</para>
+        /// </summary>
+        [NameInMap("KnowledgeBaseId")]
+        [Validation(Required=false)]
+        public string KnowledgeBaseId { get; set; }
+
+        /// <summary>
         /// <para>The text of the user question. The first 100 characters are truncated and used as the session title.</para>
         /// 
         /// <b>Example:</b>

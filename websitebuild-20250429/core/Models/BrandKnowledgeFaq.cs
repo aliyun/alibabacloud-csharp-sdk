@@ -10,20 +10,16 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
 {
     public class BrandKnowledgeFaq : TeaModel {
         /// <summary>
-        /// <para>The answer to the FAQ.</para>
-        /// 
         /// <b>Example:</b>
-        /// <para>Implementation services can be provided within the agreed scope</para>
+        /// <para>可按约定范围提供实施服务。</para>
         /// </summary>
         [NameInMap("Answer")]
         [Validation(Required=false)]
         public string Answer { get; set; }
 
         /// <summary>
-        /// <para>The FAQ text.</para>
-        /// 
         /// <b>Example:</b>
-        /// <para>Are implementation services provided?</para>
+        /// <para>是否提供实施服务？</para>
         /// </summary>
         [NameInMap("Question")]
         [Validation(Required=false)]

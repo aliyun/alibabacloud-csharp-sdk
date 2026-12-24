@@ -244,6 +244,16 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
                 public string DraftId { get; set; }
 
                 /// <summary>
+                /// <para>The current website draft version. This value is empty or 0 for old batches.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>1</para>
+                /// </summary>
+                [NameInMap("DraftVersion")]
+                [Validation(Required=false)]
+                public long? DraftVersion { get; set; }
+
+                /// <summary>
                 /// <para>The ID returned by the platform.</para>
                 /// 
                 /// <b>Example:</b>

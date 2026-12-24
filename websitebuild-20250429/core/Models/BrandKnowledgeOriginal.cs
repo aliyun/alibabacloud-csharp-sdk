@@ -10,8 +10,6 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
 {
     public class BrandKnowledgeOriginal : TeaModel {
         /// <summary>
-        /// <para>The temporary download URL used to access the original document.</para>
-        /// 
         /// <b>Example:</b>
         /// <para><a href="https://example.com/download/example.pdf">https://example.com/download/example.pdf</a></para>
         /// </summary>
@@ -20,8 +18,6 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string DownloadUrl { get; set; }
 
         /// <summary>
-        /// <para>The expiration time of the temporary link, represented as a UNIX timestamp in milliseconds.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>1795659000000</para>
         /// </summary>

@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string DisplayMode { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable the translation feature.</para>
+        /// <para>Specifies whether the translation feature is enabled.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public bool? Enabled { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to skip real-time translation when a crawler user agent is matched. Default value: false.</para>
+        /// <para>Specifies whether to skip real-time translation when a crawler user agent is detected. Default value: false.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -69,7 +69,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string TargetLanguagesShrink { get; set; }
 
         /// <summary>
-        /// <para>The target DOM CSS selector when DisplayMode is set to selector.</para>
+        /// <para>The target DOM CSS selector when displayMode is set to selector.</para>
         /// 
         /// <b>Example:</b>
         /// <para>#lang-switch</para>

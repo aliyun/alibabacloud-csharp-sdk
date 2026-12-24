@@ -40,7 +40,17 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string ChannelAccountName { get; set; }
 
         /// <summary>
-        /// <para>The collection of channel cover images (full overwrite).</para>
+        /// <para>Specifies whether to clear all channel cover images. If you set this parameter to true, you cannot specify a non-empty cover image list at the same time.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>true</para>
+        /// </summary>
+        [NameInMap("ClearCoverImages")]
+        [Validation(Required=false)]
+        public bool? ClearCoverImages { get; set; }
+
+        /// <summary>
+        /// <para>The collection of channel cover images. This parameter fully overwrites the existing cover images.</para>
         /// </summary>
         [NameInMap("CoverImages")]
         [Validation(Required=false)]
@@ -90,6 +100,26 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         [NameInMap("DraftId")]
         [Validation(Required=false)]
         public string DraftId { get; set; }
+
+        /// <summary>
+        /// <para>The expected version of the website draft. Set this parameter to 0 for the initial request, and use the most recently retrieved value for subsequent requests.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>1</para>
+        /// </summary>
+        [NameInMap("ExpectedWebsiteDraftVersion")]
+        [Validation(Required=false)]
+        public long? ExpectedWebsiteDraftVersion { get; set; }
+
+        /// <summary>
+        /// <para>The ID of the target website corresponding to the current website draft.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>WS20261126000000000001</para>
+        /// </summary>
+        [NameInMap("WebsiteId")]
+        [Validation(Required=false)]
+        public string WebsiteId { get; set; }
 
         /// <summary>
         /// <para>The name of the article column in Wanxiaozhi 1.0. This parameter is required only when the article column is not enabled for the website.</para>

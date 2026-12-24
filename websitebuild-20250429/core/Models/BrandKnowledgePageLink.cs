@@ -10,18 +10,14 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
 {
     public class BrandKnowledgePageLink : TeaModel {
         /// <summary>
-        /// <para>The web page or content title.</para>
-        /// 
         /// <b>Example:</b>
-        /// <para>About Sample Technology</para>
+        /// <para>关于示例科技</para>
         /// </summary>
         [NameInMap("Title")]
         [Validation(Required=false)]
         public string Title { get; set; }
 
         /// <summary>
-        /// <para>The original web address.</para>
-        /// 
         /// <b>Example:</b>
         /// <para><a href="https://example.com/about">https://example.com/about</a></para>
         /// </summary>

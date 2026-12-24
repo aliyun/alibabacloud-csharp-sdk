@@ -2765,6 +2765,10 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.KnowledgeBaseId))
+            {
+                body["KnowledgeBaseId"] = request.KnowledgeBaseId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Text))
             {
                 body["Text"] = request.Text;
@@ -2812,6 +2816,10 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.KnowledgeBaseId))
+            {
+                body["KnowledgeBaseId"] = request.KnowledgeBaseId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Text))
             {
                 body["Text"] = request.Text;
@@ -3228,6 +3236,10 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
             {
                 body["Messages"] = request.Messages;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MetaData))
+            {
+                body["MetaData"] = request.MetaData;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SiteId))
             {
                 body["SiteId"] = request.SiteId;
@@ -3285,6 +3297,10 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Messages))
             {
                 body["Messages"] = request.Messages;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MetaData))
+            {
+                body["MetaData"] = request.MetaData;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SiteId))
             {
@@ -4847,6 +4863,18 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
             {
                 query["Channels"] = request.ChannelsShrink;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExpectedWebsiteDraftVersion))
+            {
+                query["ExpectedWebsiteDraftVersion"] = request.ExpectedWebsiteDraftVersion;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TakeOverWebsite))
+            {
+                query["TakeOverWebsite"] = request.TakeOverWebsite;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.WebsiteId))
             {
                 query["WebsiteId"] = request.WebsiteId;
@@ -4907,6 +4935,18 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ChannelsShrink))
             {
                 query["Channels"] = request.ChannelsShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExpectedWebsiteDraftVersion))
+            {
+                query["ExpectedWebsiteDraftVersion"] = request.ExpectedWebsiteDraftVersion;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TakeOverWebsite))
+            {
+                query["TakeOverWebsite"] = request.TakeOverWebsite;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.WebsiteId))
             {
@@ -27517,6 +27557,14 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
             {
                 query["DraftId"] = request.DraftId;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExpectedWebsiteDraftVersion))
+            {
+                query["ExpectedWebsiteDraftVersion"] = request.ExpectedWebsiteDraftVersion;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.WebsiteId))
+            {
+                query["WebsiteId"] = request.WebsiteId;
+            }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
@@ -27563,6 +27611,14 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DraftId))
             {
                 query["DraftId"] = request.DraftId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExpectedWebsiteDraftVersion))
+            {
+                query["ExpectedWebsiteDraftVersion"] = request.ExpectedWebsiteDraftVersion;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.WebsiteId))
+            {
+                query["WebsiteId"] = request.WebsiteId;
             }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
@@ -27805,9 +27861,17 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
             {
                 query["DraftId"] = request.DraftId;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExpectedWebsiteDraftVersion))
+            {
+                query["ExpectedWebsiteDraftVersion"] = request.ExpectedWebsiteDraftVersion;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UserRequirement))
             {
                 query["UserRequirement"] = request.UserRequirement;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.WebsiteId))
+            {
+                query["WebsiteId"] = request.WebsiteId;
             }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
@@ -27856,9 +27920,17 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
             {
                 query["DraftId"] = request.DraftId;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExpectedWebsiteDraftVersion))
+            {
+                query["ExpectedWebsiteDraftVersion"] = request.ExpectedWebsiteDraftVersion;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UserRequirement))
             {
                 query["UserRequirement"] = request.UserRequirement;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.WebsiteId))
+            {
+                query["WebsiteId"] = request.WebsiteId;
             }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
@@ -28943,6 +29015,10 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
             {
                 query["ChannelAccountName"] = request.ChannelAccountName;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClearCoverImages))
+            {
+                query["ClearCoverImages"] = request.ClearCoverImages;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CoverImagesShrink))
             {
                 query["CoverImages"] = request.CoverImagesShrink;
@@ -28950,6 +29026,14 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DraftId))
             {
                 query["DraftId"] = request.DraftId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExpectedWebsiteDraftVersion))
+            {
+                query["ExpectedWebsiteDraftVersion"] = request.ExpectedWebsiteDraftVersion;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.WebsiteId))
+            {
+                query["WebsiteId"] = request.WebsiteId;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.WebsiteNavName))
             {
@@ -29016,6 +29100,10 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
             {
                 query["ChannelAccountName"] = request.ChannelAccountName;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClearCoverImages))
+            {
+                query["ClearCoverImages"] = request.ClearCoverImages;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CoverImagesShrink))
             {
                 query["CoverImages"] = request.CoverImagesShrink;
@@ -29023,6 +29111,14 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DraftId))
             {
                 query["DraftId"] = request.DraftId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExpectedWebsiteDraftVersion))
+            {
+                query["ExpectedWebsiteDraftVersion"] = request.ExpectedWebsiteDraftVersion;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.WebsiteId))
+            {
+                query["WebsiteId"] = request.WebsiteId;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.WebsiteNavName))
             {
@@ -30693,6 +30789,14 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
             {
                 query["DraftId"] = request.DraftId;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExpectedWebsiteDraftVersion))
+            {
+                query["ExpectedWebsiteDraftVersion"] = request.ExpectedWebsiteDraftVersion;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.WebsiteId))
+            {
+                query["WebsiteId"] = request.WebsiteId;
+            }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
@@ -30739,6 +30843,14 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DraftId))
             {
                 query["DraftId"] = request.DraftId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExpectedWebsiteDraftVersion))
+            {
+                query["ExpectedWebsiteDraftVersion"] = request.ExpectedWebsiteDraftVersion;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.WebsiteId))
+            {
+                query["WebsiteId"] = request.WebsiteId;
             }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
@@ -32688,7 +32800,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Updates the AutoTranslate configuration for a website. This operation supports configuring the enablement switch, source language, target language list, display mode, target selector, and crawler skip switch. When translation is enabled, SourceLanguage and TargetLanguages are required. After the configuration is saved, the platform automatically refreshes the website translation configuration. When translation is disabled, only the switch is turned off and the existing configuration is retained. The caller must be the account to which the application instance corresponding to the BizId belongs.</para>
+        /// <para>Updates the AutoTranslate configuration for a website. This includes the switch, source language, target language list, display mode, target selector, and crawler skip switch. When translation is enabled, sourceLanguage and targetLanguages are required. After saving, the platform automatically refreshes the website translation configuration. When disabled, only the switch is turned off and the existing configuration is retained. The caller must be the account that owns the application instance corresponding to the BizId.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -32765,7 +32877,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Updates the AutoTranslate configuration for a website. This operation supports configuring the enablement switch, source language, target language list, display mode, target selector, and crawler skip switch. When translation is enabled, SourceLanguage and TargetLanguages are required. After the configuration is saved, the platform automatically refreshes the website translation configuration. When translation is disabled, only the switch is turned off and the existing configuration is retained. The caller must be the account to which the application instance corresponding to the BizId belongs.</para>
+        /// <para>Updates the AutoTranslate configuration for a website. This includes the switch, source language, target language list, display mode, target selector, and crawler skip switch. When translation is enabled, sourceLanguage and targetLanguages are required. After saving, the platform automatically refreshes the website translation configuration. When disabled, only the switch is turned off and the existing configuration is retained. The caller must be the account that owns the application instance corresponding to the BizId.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -32842,7 +32954,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Updates the AutoTranslate configuration for a website. This operation supports configuring the enablement switch, source language, target language list, display mode, target selector, and crawler skip switch. When translation is enabled, SourceLanguage and TargetLanguages are required. After the configuration is saved, the platform automatically refreshes the website translation configuration. When translation is disabled, only the switch is turned off and the existing configuration is retained. The caller must be the account to which the application instance corresponding to the BizId belongs.</para>
+        /// <para>Updates the AutoTranslate configuration for a website. This includes the switch, source language, target language list, display mode, target selector, and crawler skip switch. When translation is enabled, sourceLanguage and targetLanguages are required. After saving, the platform automatically refreshes the website translation configuration. When disabled, only the switch is turned off and the existing configuration is retained. The caller must be the account that owns the application instance corresponding to the BizId.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -32865,7 +32977,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Updates the AutoTranslate configuration for a website. This operation supports configuring the enablement switch, source language, target language list, display mode, target selector, and crawler skip switch. When translation is enabled, SourceLanguage and TargetLanguages are required. After the configuration is saved, the platform automatically refreshes the website translation configuration. When translation is disabled, only the switch is turned off and the existing configuration is retained. The caller must be the account to which the application instance corresponding to the BizId belongs.</para>
+        /// <para>Updates the AutoTranslate configuration for a website. This includes the switch, source language, target language list, display mode, target selector, and crawler skip switch. When translation is enabled, sourceLanguage and targetLanguages are required. After saving, the platform automatically refreshes the website translation configuration. When disabled, only the switch is turned off and the existing configuration is retained. The caller must be the account that owns the application instance corresponding to the BizId.</para>
         /// </description>
         /// 
         /// <param name="request">
