@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
 {
     public class DescribeClustersV1ResponseBody : TeaModel {
         /// <summary>
-        /// <para>The list of cluster information.</para>
+        /// <para>The list of cluster details.</para>
         /// </summary>
         [NameInMap("clusters")]
         [Validation(Required=false)]
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public string ClusterDomain { get; set; }
 
             /// <summary>
-            /// <para>The ID of the cluster.</para>
+            /// <para>The cluster ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>c3fb96524f9274b4495df0f12a6b5****</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public string ClusterId { get; set; }
 
             /// <summary>
-            /// <para>The cluster specifications.</para>
+            /// <para>The specification of the cluster.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ack.standard</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public string ClusterType { get; set; }
 
             /// <summary>
-            /// <para>The Pod network CIDR block for Flannel network configuration.</para>
+            /// <para>The CIDR block for pods in the Flannel network configuration.</para>
             /// 
             /// <b>Example:</b>
             /// <para>172.20.xx.xx/16</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public string ContainerCidr { get; set; }
 
             /// <summary>
-            /// <para>The cluster creation time.</para>
+            /// <para>The time when the cluster was created.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2025-04-07T09:57:26+08:00</para>
@@ -87,10 +87,10 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public string CurrentVersion { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether deletion protection is enabled for the cluster to prevent accidental deletion through the console or API operations. Valid values:</para>
+            /// <para>Indicates whether deletion protection is enabled for the cluster to prevent accidental deletion through the console or API. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><c>true</c>: Deletion protection is enabled. The cluster cannot be deleted through the console or API operations.</description></item>
-            /// <item><description><c>false</c>: Deletion protection is disabled. The cluster can be deleted through the console or API operations.</description></item>
+            /// <item><description><c>true</c>: Deletion protection is enabled. The cluster cannot be deleted through the console or API.</description></item>
+            /// <item><description><c>false</c>: Deletion protection is disabled. The cluster can be deleted through the console or API.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -103,7 +103,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             /// <term><b>Obsolete</b></term>
             /// 
             /// <summary>
-            /// <para>The Docker version of the cluster.</para>
+            /// <para>The Docker version used by the cluster.</para>
             /// 
             /// <b>Example:</b>
             /// <para>19.03.5</para>
@@ -116,7 +116,8 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             /// <term><b>Obsolete</b></term>
             /// 
             /// <summary>
-            /// <para>The Ingress Server Load Balancer (SLB) instance in the cluster. Default instance type: guaranteed-performance (slb.s1.small).</para>
+            /// <para>The ID of the Server Load Balancer (SLB) instance used for the Ingress in the cluster.</para>
+            /// <para>Default instance type: guaranteed-performance (slb.s1.small).</para>
             /// 
             /// <b>Example:</b>
             /// <para>lb-2vcrbmlevo6kjpgch****</para>
@@ -127,7 +128,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public string ExternalLoadbalancerId { get; set; }
 
             /// <summary>
-            /// <para>The cluster version. For the Kubernetes versions supported by ACK, see <a href="https://help.aliyun.com/document_detail/185269.html">Kubernetes version overview</a>.</para>
+            /// <para>The cluster version. For the Kubernetes versions supported by ACK, see <a href="https://help.aliyun.com/document_detail/185269.html">Overview of Kubernetes versions</a>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1.32.1-aliyun.1</para>
@@ -137,10 +138,10 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public string InitVersion { get; set; }
 
             /// <summary>
-            /// <para>The IP protocol stack of the cluster. Valid values:</para>
+            /// <para>The IP stack of the cluster. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><c>ipv4</c>: Creates a cluster that supports only the IPv4 protocol stack.</description></item>
-            /// <item><description><c>dual</c>: Creates a cluster that supports the dual-stack IPv4/IPv6 protocol stack.</description></item>
+            /// <item><description>ipv4: Creates a cluster that supports only the IPv4 stack.</description></item>
+            /// <item><description>dual: Creates a cluster that supports both IPv4 and IPv6 stacks.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -151,14 +152,14 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public string IpStack { get; set; }
 
             /// <summary>
-            /// <para>The cluster maintenance window. This feature takes effect only in ACK managed clusters and ACK Serverless clusters.</para>
+            /// <para>The maintenance window of the cluster. This feature takes effect only in ACK managed clusters and ACK Serverless clusters.</para>
             /// </summary>
             [NameInMap("maintenance_window")]
             [Validation(Required=false)]
             public MaintenanceWindow MaintenanceWindow { get; set; }
 
             /// <summary>
-            /// <para>The access addresses of the cluster API server, including the internal network access address and the public network access address.</para>
+            /// <para>The access endpoints of the cluster API server, including the internal network access address and the public network access address.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;api_server_endpoint&quot;:&quot;&quot;,&quot;intranet_api_server_endpoint&quot;:&quot;<a href="https://192.168.xx.xx:6443%5C%22%7D">https://192.168.xx.xx:6443\&quot;}</a></para>
@@ -168,7 +169,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public string MasterUrl { get; set; }
 
             /// <summary>
-            /// <para>The metadata information of the cluster.</para>
+            /// <para>The metadata of the cluster.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;Addons&quot;:[{&quot;config&quot;:***}}</para>
@@ -178,7 +179,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public string MetaData { get; set; }
 
             /// <summary>
-            /// <para>The cluster name. Fuzzy match is supported.</para>
+            /// <para>The cluster name. You can use this parameter to perform a fuzzy search.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cluster-demo</para>
@@ -217,21 +218,21 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public string NextVersion { get; set; }
 
             /// <summary>
-            /// <para>The automated O&amp;M policy of the cluster.</para>
+            /// <para>The cluster auto O&amp;M policy.</para>
             /// </summary>
             [NameInMap("operation_policy")]
             [Validation(Required=false)]
             public DescribeClustersV1ResponseBodyClustersOperationPolicy OperationPolicy { get; set; }
             public class DescribeClustersV1ResponseBodyClustersOperationPolicy : TeaModel {
                 /// <summary>
-                /// <para>The cluster auto-upgrade.</para>
+                /// <para>The cluster auto upgrade.</para>
                 /// </summary>
                 [NameInMap("cluster_auto_upgrade")]
                 [Validation(Required=false)]
                 public DescribeClustersV1ResponseBodyClustersOperationPolicyClusterAutoUpgrade ClusterAutoUpgrade { get; set; }
                 public class DescribeClustersV1ResponseBodyClustersOperationPolicyClusterAutoUpgrade : TeaModel {
                     /// <summary>
-                    /// <para>The cluster auto-upgrade channel. For more information, see <a href="https://help.aliyun.com/document_detail/2712866.html">Upgrade channels</a>.</para>
+                    /// <para>The cluster auto upgrade channel. For more information, see <a href="https://help.aliyun.com/document_detail/2712866.html">Upgrade channels</a>.</para>
                     /// <para>Valid values:</para>
                     /// <list type="bullet">
                     /// <item><description>patch: The latest patch version.</description></item>
@@ -247,7 +248,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                     public string Channel { get; set; }
 
                     /// <summary>
-                    /// <para>Indicates whether cluster auto-upgrade is enabled.</para>
+                    /// <para>Indicates whether cluster auto upgrade is enabled.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>true</para>
@@ -263,7 +264,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             /// <term><b>Obsolete</b></term>
             /// 
             /// <summary>
-            /// <para>The Private Zone configuration of the cluster. Valid values:</para>
+            /// <para>Indicates whether Private Zone is enabled for the cluster. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><c>true</c>: Private Zone is enabled.</description></item>
             /// <item><description><c>false</c>: Private Zone is disabled.</description></item>
@@ -278,7 +279,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public bool? PrivateZone { get; set; }
 
             /// <summary>
-            /// <para>The cluster subtype.</para>
+            /// <para>The subtype of the cluster.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Default</para>
@@ -290,7 +291,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             /// <summary>
             /// <para>The kube-proxy mode. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><c>iptables</c>: The mature and stable kube-proxy mode. Service discovery and load balancing for Kubernetes services are configured by using iptables rules. However, the performance is average and heavily affected by the scale. This mode is suitable for clusters with a small number of services.</description></item>
+            /// <item><description><c>iptables</c>: The mature and stable kube-proxy mode. Service discovery and load balancing for Kubernetes services are configured by using iptables rules. This mode provides average performance and is significantly affected by the scale of services. It is suitable for clusters with a small number of services.</description></item>
             /// <item><description><c>ipvs</c>: The high-performance kube-proxy mode. Service discovery and load balancing for Kubernetes services are configured by using the Linux IPVS module. This mode is suitable for clusters with a large number of services and scenarios that require high-performance load balancing.</description></item>
             /// </list>
             /// 
@@ -332,7 +333,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public string SecurityGroupId { get; set; }
 
             /// <summary>
-            /// <para>The service network CIDR block.</para>
+            /// <para>The CIDR block for services.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -343,7 +344,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public string ServiceCidr { get; set; }
 
             /// <summary>
-            /// <para>The current number of nodes in the cluster, including master nodes and worker nodes.</para>
+            /// <para>The current number of nodes in the cluster, including the master node and worker nodes.</para>
             /// 
             /// <b>Example:</b>
             /// <para>5</para>
@@ -353,7 +354,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public long? Size { get; set; }
 
             /// <summary>
-            /// <para>The running status of the cluster. Valid values:</para>
+            /// <para>The running state of the cluster. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><c>initial</c>: The cluster is being created.</description></item>
             /// <item><description><c>failed</c>: The cluster failed to be created.</description></item>
@@ -368,7 +369,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             /// <item><description><c>deleting</c>: The cluster is being deleted.</description></item>
             /// <item><description><c>deleted</c>: The cluster is deleted.</description></item>
             /// <item><description><c>delete_failed</c>: The cluster failed to be deleted.</description></item>
-            /// <item><description><c>waiting</c>: The cluster is waiting to be connected.</description></item>
+            /// <item><description><c>waiting</c>: Waiting for the accessed state.</description></item>
             /// <item><description><c>disconnected</c>: The cluster is disconnected.</description></item>
             /// </list>
             /// 
@@ -382,7 +383,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             /// <term><b>Obsolete</b></term>
             /// 
             /// <summary>
-            /// <para><b>[Deprecated]</b> Use container_cidr to obtain the Pod network CIDR block.</para>
+            /// <para><b>[Deprecated]</b> Use container_cidr to obtain the pod CIDR block.</para>
             /// 
             /// <b>Example:</b>
             /// <para>null</para>
@@ -452,7 +453,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             /// <term><b>Obsolete</b></term>
             /// 
             /// <summary>
-            /// <para>The name of the worker RAM role, which is used to authorize ECS instances as worker nodes of the cluster.</para>
+            /// <para>The name of the Resource Access Management (RAM) role for worker nodes, which is used for the authorization of an ECS instance to serve as a worker node in the cluster.</para>
             /// 
             /// <b>Example:</b>
             /// <para>KubernetesWorkerRole-ec87d15b-edca-4302-933f-c8a16bf0****</para>
@@ -495,7 +496,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public int? PageNumber { get; set; }
 
             /// <summary>
-            /// <para>The number of entries per page.</para>
+            /// <para>The page size.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -505,7 +506,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public int? PageSize { get; set; }
 
             /// <summary>
-            /// <para>The total number of entries.</para>
+            /// <para>The total count.</para>
             /// 
             /// <b>Example:</b>
             /// <para>50</para>

@@ -30,7 +30,10 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination token. Set the value to the next_token value returned by the previous API call.</para>
+        /// <para>The pagination token. Set the value to the next_token value returned from the previous API call.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>0123456789ab4cde8f0123456789abcd</para>
         /// </summary>
         [NameInMap("next_token")]
         [Validation(Required=false)]
@@ -47,7 +50,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         public long? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of results to display per page.</para>
+        /// <para>The maximum number of results to display on each page.</para>
         /// <para>Valid values: 1 to 100.</para>
         /// <para>Default value: 50.</para>
         /// 

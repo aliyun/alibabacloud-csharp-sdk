@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The tool output text for the TOOL_CALL_RESULT event, which may be truncated.</para>
+        /// <para>The output text of the tool for the TOOL_CALL_RESULT event. The text may be truncated.</para>
         /// 
         /// <b>Example:</b>
         /// <para>done</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         public string Content { get; set; }
 
         /// <summary>
-        /// <para>The incremental fragment of text, reasoning, or tool parameters. Fragments with the same ID are concatenated in order.</para>
+        /// <para>The incremental fragment of text, reasoning, or tool parameters. Fragments with the same ID are concatenated in sequence.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Hello</para>
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 public string ExpiresAt { get; set; }
 
                 /// <summary>
-                /// <para>The interrupt ID, which is used as resume[].interruptId when resuming the run.</para>
+                /// <para>The ID of the interrupt. This ID is used as resume[].interruptId when resuming the run.</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -114,14 +114,14 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 /// <para>The approval description or follow-up question text displayed to the user.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Do you want to proceed?</para>
+                /// <para>Execute?</para>
                 /// </summary>
                 [NameInMap("message")]
                 [Validation(Required=false)]
                 public string Message { get; set; }
 
                 /// <summary>
-                /// <para>The optional extension information of the interrupt, which cannot replace tool events.</para>
+                /// <para>The optional extension information of the interrupt. This information cannot replace tool events.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>{}</para>
@@ -142,7 +142,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 public string Reason { get; set; }
 
                 /// <summary>
-                /// <para>The JSON Schema for the response. Tool approval requires decision=yes/no, and follow-up questions use strings.</para>
+                /// <para>The JSON schema of the response. Tool approval requires decision=yes/no, and follow-up questions use strings.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>{&quot;type&quot;:&quot;object&quot;,&quot;properties&quot;:{&quot;decision&quot;:{&quot;type&quot;:&quot;string&quot;,&quot;enum&quot;:[&quot;yes&quot;,&quot;no&quot;]}},&quot;required&quot;:[&quot;decision&quot;]}</para>
@@ -152,7 +152,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 public Dictionary<string, object> ResponseSchema { get; set; }
 
                 /// <summary>
-                /// <para>The optional associated tool invoke ID, which is the same as the toolCallId of the preceding TOOL_CALL_START event.</para>
+                /// <para>The optional associated tool invoke ID. This ID is the same as the toolCallId of the preceding TOOL_CALL_START event.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>call-1</para>
@@ -164,7 +164,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             }
 
             /// <summary>
-            /// <para>The outcome type. A value of success indicates normal completion, and interrupt indicates waiting for a response. When the value is interrupt, the interrupts array contains at least one item.</para>
+            /// <para>The outcome type. A value of success indicates normal completion. A value of interrupt indicates waiting for a response, and the interrupts array contains at least one item.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -187,7 +187,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         public string ParentMessageId { get; set; }
 
         /// <summary>
-        /// <para>The role of the message. The role is assistant for text messages and tool for tool results.</para>
+        /// <para>The role of the message. The role is assistant for current text messages and tool for tool results.</para>
         /// 
         /// <b>Example:</b>
         /// <para>assistant</para>
@@ -207,7 +207,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         public string RunId { get; set; }
 
         /// <summary>
-        /// <para>The session snapshot for the STATE_SNAPSHOT event, which includes sessionId and requestId.</para>
+        /// <para>The thread snapshot for the STATE_SNAPSHOT event, which includes sessionId and requestId.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;sessionId&quot;:&quot;abcdef0123456789abcdef0123456789&quot;,&quot;requestId&quot;:&quot;req-1&quot;}</para>
@@ -217,7 +217,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         public object Snapshot { get; set; }
 
         /// <summary>
-        /// <para>The thread ID for RUN_STARTED and RUN_FINISHED events. It is consistent with the request and the session snapshot.</para>
+        /// <para>The thread ID for RUN_STARTED and RUN_FINISHED events. This ID is consistent with the request and the thread snapshot.</para>
         /// 
         /// <b>Example:</b>
         /// <para>abcdef0123456789abcdef0123456789</para>
@@ -227,7 +227,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         public string ThreadId { get; set; }
 
         /// <summary>
-        /// <para>The tool invoke ID. It associates TOOL_CALL_START/ARGS/END/RESULT events with approval interrupts.</para>
+        /// <para>The tool invoke ID. This ID associates TOOL_CALL_START, ARGS, END, and RESULT events with approval breaks.</para>
         /// 
         /// <b>Example:</b>
         /// <para>call-1</para>
@@ -247,7 +247,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         public string ToolCallName { get; set; }
 
         /// <summary>
-        /// <para>The event type of the SSE data object. For the required fields of each event type, see the response description.</para>
+        /// <para>The event type of the Server-Sent Events (SSE) data object. For the required fields of each event type, see the response description.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -258,7 +258,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         public string Type { get; set; }
 
         /// <summary>
-        /// <para>The extension value of the CUSTOM event, which can be any JSON object or null.</para>
+        /// <para>The extension value of the CUSTOM event. The value can be any JSON object or null.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;reference&quot;:null,&quot;actions&quot;:[],&quot;messageId&quot;:null}</para>

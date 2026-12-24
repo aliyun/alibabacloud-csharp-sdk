@@ -18,7 +18,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         public List<CreateNodePoolComponentInstancesRequestComponents> Components { get; set; }
         public class CreateNodePoolComponentInstancesRequestComponents : TeaModel {
             /// <summary>
-            /// <para>The component configuration.</para>
+            /// <para>The configuration of the component.</para>
             /// </summary>
             [NameInMap("config")]
             [Validation(Required=false)]
@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 public List<CreateNodePoolComponentInstancesRequestComponentsConfigEnvs> Envs { get; set; }
                 public class CreateNodePoolComponentInstancesRequestComponentsConfigEnvs : TeaModel {
                     /// <summary>
-                    /// <para>The environment variable name.</para>
+                    /// <para>The name of the environment variable.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>LOG_LEVEL</para>
@@ -52,7 +52,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                     public string Name { get; set; }
 
                     /// <summary>
-                    /// <para>The environment variable value.</para>
+                    /// <para>The value of the environment variable.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>info</para>
@@ -66,7 +66,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             }
 
             /// <summary>
-            /// <para>The component name.</para>
+            /// <para>The name of the component.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The component version.</para>
+            /// <para>The version of the component.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         }
 
         /// <summary>
-        /// <para>The list of nodes specified for the rolling update. Default value: all nodes.</para>
+        /// <para>The list of nodes specified for the rolling update. By default, all nodes are updated.</para>
         /// </summary>
         [NameInMap("node_names")]
         [Validation(Required=false)]
@@ -104,7 +104,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         public CreateNodePoolComponentInstancesRequestRollingPolicy RollingPolicy { get; set; }
         public class CreateNodePoolComponentInstancesRequestRollingPolicy : TeaModel {
             /// <summary>
-            /// <para>The upgrade interval between batches, in seconds. Default value: 0.</para>
+            /// <para>The interval between batches in seconds. Default value: 0.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -114,7 +114,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public long? BatchInterval { get; set; }
 
             /// <summary>
-            /// <para>The maximum number of nodes allowed to fail during the rolling update. Default value: 0. A value of 0 indicates that the task fails if any node fails. A value greater than 0 indicates that the task fails and stops if the cumulative number of failed nodes exceeds this value.</para>
+            /// <para>The maximum number of nodes that can fail during the rolling update. Default value: 0. A value of 0 indicates that the task fails if any node fails. A value greater than 0 indicates that the task fails and stops if the cumulative number of failed nodes exceeds this value.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -124,7 +124,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public long? MaxFailedNodes { get; set; }
 
             /// <summary>
-            /// <para>The maximum number of parallel operations per batch. Default value: 1.</para>
+            /// <para>The maximum number of parallel updates per batch. Default value: 1.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -134,7 +134,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public long? MaxParallelism { get; set; }
 
             /// <summary>
-            /// <para>The automatic pause policy during the node upgrade. Valid values: NotPause, FirstBatch, and EveryBatch. Default value: NotPause.</para>
+            /// <para>The auto-pause policy during the node upgrade process. Valid values: NotPause, FirstBatch, and EveryBatch. Default value: NotPause.</para>
             /// 
             /// <b>Example:</b>
             /// <para>NotPause</para>

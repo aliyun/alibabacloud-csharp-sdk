@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
 {
     public class CreateKubernetesTriggerResponseBody : TeaModel {
         /// <summary>
-        /// <para>The action of the trigger. For example, <c>redeploy</c>: Redeploys the resources.</para>
+        /// <para>The action of the trigger. For example, <c>redeploy</c> indicates redeployment.</para>
         /// 
         /// <b>Example:</b>
         /// <para>redeploy</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         public string Id { get; set; }
 
         /// <summary>
-        /// <para>The project name of the trigger.</para>
+        /// <para>The name of the trigger project.</para>
         /// 
         /// <b>Example:</b>
         /// <para>default/test-app</para>
@@ -50,10 +50,13 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         public string ProjectId { get; set; }
 
         /// <summary>
-        /// <para>The type of the trigger. Valid values:</para>
+        /// <para>The type of the trigger.</para>
+        /// <para>Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><c>deployment</c>: The trigger for stateless applications.</description></item>
-        /// <item><description><c>application</c>: The trigger for applications in Hybrid Cloud Application Center.</description></item>
+        /// <item><description><para><c>deployment</c>: the trigger for stateless applications. </para>
+        /// </description></item>
+        /// <item><description><para><c>application</c>: the trigger for Hybrid Cloud Application Center applications.</para>
+        /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

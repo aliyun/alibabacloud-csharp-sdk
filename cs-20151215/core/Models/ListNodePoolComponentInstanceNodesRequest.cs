@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
 {
     public class ListNodePoolComponentInstanceNodesRequest : TeaModel {
         /// <summary>
-        /// <para>Filters nodes by the specified configuration revision of the node component.</para>
+        /// <para>Filters nodes by the specified configuration version number of the node component.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>Specifies the list of node names to query.</para>
+        /// <para>The list of node names to query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[&quot;cn-hangzhou.10.91.xx.xx&quot;]</para>

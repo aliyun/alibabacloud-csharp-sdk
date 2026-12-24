@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
 {
     public class ListTagResourcesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The token for the next query.</para>
+        /// <para>The token used to start the next query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>c374bf4864448****</para>
@@ -30,14 +30,14 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The collection of tagged resources.</para>
+        /// <para>The tag resources.</para>
         /// </summary>
         [NameInMap("tag_resources")]
         [Validation(Required=false)]
         public ListTagResourcesResponseBodyTagResources TagResources { get; set; }
         public class ListTagResourcesResponseBodyTagResources : TeaModel {
             /// <summary>
-            /// <para>The tagged resource.</para>
+            /// <para>The tag resource.</para>
             /// </summary>
             [NameInMap("tag_resource")]
             [Validation(Required=false)]
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 public string ResourceType { get; set; }
 
                 /// <summary>
-                /// <para>The tag key.</para>
+                /// <para>The key of the tag.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>ack.aliyun.com</para>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 public string TagKey { get; set; }
 
                 /// <summary>
-                /// <para>The tag value.</para>
+                /// <para>The value of the tag.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>c71cf3d796c374bf48644482cb0c3****</para>

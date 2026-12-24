@@ -37,16 +37,16 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public string ClusterId { get; set; }
 
             /// <summary>
-            /// <para>The specifications of the cluster. Valid values:</para>
+            /// <para>The cluster specification. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><c>ack.standard</c>: Basic Edition.</description></item>
             /// <item><description><c>ack.pro.small</c>: Pro Edition.</description></item>
             /// <item><description><c>ack.pro.xlarge</c>: Pro XL.</description></item>
             /// <item><description><c>ack.pro.2xlarge</c>: Pro 2XL.</description></item>
-            /// <item><description><c>ack.pro.4xlarge</c>: Pro 4XL (contact customer service to apply for whitelist access).</description></item>
+            /// <item><description><c>ack.pro.4xlarge</c>: Pro 4XL. To use this specification, contact customer service to apply for whitelist access.</description></item>
             /// </list>
-            /// <para>Pro XL, Pro 2XL, and Pro 4XL are the three tiers provided by the &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/ack/ack-managed-and-ack-dedicated/user-guide/ack-pro-provisioned-control-plane">ACK Pro provisioned control plane</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/ack/ack-managed-and-ack-dedicated/user-guide/ack-pro-provisioned-control-plane">ACK Pro provisioned control plane</a>. By pre-allocating and dedicating control plane resources, these tiers ensure that API concurrency and pod scheduling capabilities remain consistently high. They are suitable for AI training and inference, ultra-large-scale clusters, and mission-critical workloads.</para>
-            /// <para>For more information about the cluster management fees for Pro Edition and provisioned control plane editions, see &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/ack/ack-managed-and-ack-dedicated/product-overview/cluster-management-fee">Cluster management fees</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/ack/ack-managed-and-ack-dedicated/product-overview/cluster-management-fee">Cluster management fees</a>.</para>
+            /// <para>Pro XL, Pro 2XL, and Pro 4XL are the three tiers provided by the &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/ack/ack-managed-and-ack-dedicated/user-guide/ack-pro-provisioned-control-plane">ACK Pro provisioned control plane</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/ack/ack-managed-and-ack-dedicated/user-guide/ack-pro-provisioned-control-plane">ACK Pro provisioned control plane</a>. These tiers pre-allocate and reserve control plane resources to ensure that API concurrency and pod scheduling capabilities remain consistently high. They are suitable for AI training and inference, ultra-large-scale clusters, and mission-critical workloads.</para>
+            /// <para>For more information about the cluster management fees for Pro Edition and provisioned control plane clusters, see &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/ack/ack-managed-and-ack-dedicated/product-overview/cluster-management-fee">Cluster management fees</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/ack/ack-managed-and-ack-dedicated/product-overview/cluster-management-fee">Cluster management fees</a>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ack.standard</para>
@@ -58,8 +58,8 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             /// <summary>
             /// <para>The cluster type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>Kubernetes: ACK dedicated cluster.</description></item>
-            /// <item><description>ManagedKubernetes: ACK managed cluster, including ACK managed clusters (Pro Edition and Basic Edition), ACK Serverless clusters (Pro Edition and Basic Edition), ACK Edge clusters (Pro Edition and Basic Edition), and ACK Lingjun clusters (Pro Edition).</description></item>
+            /// <item><description>Kubernetes: dedicated ACK cluster.</description></item>
+            /// <item><description>ManagedKubernetes: managed ACK clusters, including ACK managed clusters (Pro Edition and Basic Edition), ACK Serverless clusters (Pro Edition and Basic Edition), ACK Edge clusters (Pro Edition and Basic Edition), and ACK Lingjun clusters (Pro Edition).</description></item>
             /// <item><description>ExternalKubernetes: registered cluster.</description></item>
             /// </list>
             /// 
@@ -71,7 +71,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public string ClusterType { get; set; }
 
             /// <summary>
-            /// <para>The CIDR block for pods in the cluster.</para>
+            /// <para>The Pod CIDR block of the cluster.</para>
             /// 
             /// <b>Example:</b>
             /// <para>172.20.0.0/16</para>
@@ -125,11 +125,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public string InitVersion { get; set; }
 
             /// <summary>
-            /// <para>The IP stack of the cluster. Valid values:</para>
-            /// <list type="bullet">
-            /// <item><description>ipv4: The cluster supports only the IPv4 protocol stack.</description></item>
-            /// <item><description>dual: The cluster supports both IPv4 and IPv6 protocol stacks.</description></item>
-            /// </list>
+            /// <para>The IP stack of the cluster.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ipv4</para>
@@ -159,12 +155,12 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public string NextVersion { get; set; }
 
             /// <summary>
-            /// <para>The subtype of the cluster. Valid values:</para>
+            /// <para>The cluster subtype. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>Default: ACK managed cluster, including ACK managed cluster Pro Edition and Basic Edition.</description></item>
             /// <item><description>Edge: ACK Edge cluster, including ACK Edge cluster Pro Edition and Basic Edition.</description></item>
             /// <item><description>Serverless: ACK Serverless cluster, including ACK Serverless cluster Pro Edition and Basic Edition.</description></item>
-            /// <item><description>LingJun: ACK Lingjun cluster, which provides only the Pro Edition.</description></item>
+            /// <item><description>LingJun: ACK Lingjun cluster, which provides only Pro Edition.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -215,7 +211,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public string SecurityGroupId { get; set; }
 
             /// <summary>
-            /// <para>The CIDR block for services.</para>
+            /// <para>The service CIDR block.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -263,7 +259,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public string State { get; set; }
 
             /// <summary>
-            /// <para>The version support policy of the cluster. The values are case-sensitive. Valid values:</para>
+            /// <para>The version support policy for the cluster. The values are case-sensitive. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>Standard: standard support.</description></item>
             /// <item><description>Extended: extended support. After the standard support period ends, the cluster enters the extended support period and continues to receive CVE patch updates.

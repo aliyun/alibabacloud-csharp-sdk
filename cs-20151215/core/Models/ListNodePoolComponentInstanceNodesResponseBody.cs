@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
 {
     public class ListNodePoolComponentInstanceNodesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The maximum number of records returned in a single response for pagination.</para>
+        /// <para>The maximum number of records to return in a single response for pagination.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -30,14 +30,14 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The list of nodes.</para>
+        /// <para>The node list.</para>
         /// </summary>
         [NameInMap("node_list")]
         [Validation(Required=false)]
         public List<ListNodePoolComponentInstanceNodesResponseBodyNodeList> NodeList { get; set; }
         public class ListNodePoolComponentInstanceNodesResponseBodyNodeList : TeaModel {
             /// <summary>
-            /// <para>The detailed information about the component on the node.</para>
+            /// <para>The details object of the component on the node.</para>
             /// </summary>
             [NameInMap("component")]
             [Validation(Required=false)]
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 }
 
                 /// <summary>
-                /// <para>The custom configuration revision of the component on the node.</para>
+                /// <para>The custom configuration version number of the component on the node.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>

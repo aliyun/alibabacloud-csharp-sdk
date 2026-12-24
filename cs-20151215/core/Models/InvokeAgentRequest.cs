@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
 {
     public class InvokeAgentRequest : TeaModel {
         /// <summary>
-        /// <para>The AG-UI native context array. Each item contains description and value strings. Undeclared extension keys are still passed through. Currently, the downstream service only logs a warning and ignores them. The ACK resource context is carried by forwardedProps.ackContext. If omitted, it is processed as an empty array. Null values are not accepted.</para>
+        /// <para>The AG-UI native context array. Each item contains description and value strings. Undeclared extension keys are still passed through. The current downstream service only logs a warning and ignores it. The ACK resource context is carried by forwardedProps.ackContext. If omitted, it is processed as an empty array. Null values are not accepted.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[{&quot;description&quot;:&quot;cluster&quot;,&quot;value&quot;:&quot;c-1&quot;}]</para>
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         public List<InvokeAgentRequestMessages> Messages { get; set; }
         public class InvokeAgentRequestMessages : TeaModel {
             /// <summary>
-            /// <para>The plain text content. This parameter can be omitted when the assistant only calls tools. Currently, only the text of the last user message is consumed.</para>
+            /// <para>The plain text content. This parameter can be omitted when an assistant message only calls tools. Currently, only the text of the last user message is consumed.</para>
             /// 
             /// <b>Example:</b>
             /// <para>hello</para>
@@ -110,7 +110,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public string Content { get; set; }
 
             /// <summary>
-            /// <para>The encrypted content of the tool invocation. The example is only a placeholder value.</para>
+            /// <para>The encrypted content used to invoke a tool. The example is only a placeholder value.</para>
             /// 
             /// <b>Example:</b>
             /// <para>&quot;&quot;</para>
@@ -160,7 +160,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public string Role { get; set; }
 
             /// <summary>
-            /// <para>The sub-agent invocation ID.</para>
+            /// <para>The sub-agent call ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>64ea4d94937a4c5c84e2b3b814d14696</para>
@@ -180,7 +180,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public string ToolCallId { get; set; }
 
             /// <summary>
-            /// <para>A structured tool invocation in the historical assistant message. The id, type, and function returned by the server are preserved.</para>
+            /// <para>A structured tool invoke in a historical assistant message. The id, type, and function returned by the server are preserved.</para>
             /// </summary>
             [NameInMap("toolCalls")]
             [Validation(Required=false)]
@@ -197,7 +197,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 public string EncryptedValue { get; set; }
 
                 /// <summary>
-                /// <para>The function information of the historical tool invocation, including the name and arguments in JSON string format. The actual return values should be preserved in subsequent turns.</para>
+                /// <para>The function information of the historical tool invoke, including the name and arguments in JSON string format. The actual return values should be preserved in subsequent turns.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>{&quot;name&quot;: &quot;xxx&quot;, &quot;arguments&quot;: &quot;xxx&quot;}</para>
@@ -207,7 +207,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 public InvokeAgentRequestMessagesToolCallsFunction Function { get; set; }
                 public class InvokeAgentRequestMessagesToolCallsFunction : TeaModel {
                     /// <summary>
-                    /// <para>The JSON string of the tool invocation parameters, not an expanded object.</para>
+                    /// <para>The JSON string of the tool invoke parameters, not an expanded object.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>{}</para>
@@ -249,7 +249,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 public Dictionary<string, object> Metadata { get; set; }
 
                 /// <summary>
-                /// <para>The tool invocation type. The value is fixed to function.</para>
+                /// <para>The tool invoke type. Fixed to function.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>function</para>
@@ -263,7 +263,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         }
 
         /// <summary>
-        /// <para>The parent run identifier. This parameter is optional and currently not used by the downstream service.</para>
+        /// <para>The parent run ID. This parameter is optional and is not used by the current downstream service.</para>
         /// 
         /// <b>Example:</b>
         /// <para>r-0</para>
@@ -273,7 +273,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         public string ParentRunId { get; set; }
 
         /// <summary>
-        /// <para>The AG-UI interrupt resume response list. This list is independent of the private protocol approval parameters. A single request must answer the current complete approval batch.</para>
+        /// <para>The AG-UI interrupt resume response list. Independent of the private protocol approval parameters. A single request must answer the current complete approval batch.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[{&quot;interruptId&quot;:&quot;i-1&quot;,&quot;status&quot;:&quot;resolved&quot;,&quot;payload&quot;:{&quot;decision&quot;:&quot;yes&quot;}}]</para>
@@ -293,7 +293,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public string InterruptId { get; set; }
 
             /// <summary>
-            /// <para>The arbitrary JSON response payload. Tool approval uses an object with decision=yes/no, and ask_human uses a string.</para>
+            /// <para>The arbitrary JSON response. Tool approval uses an object with decision=yes/no, and ask_human uses a string.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;decision&quot;:&quot;yes&quot;}</para>
@@ -303,7 +303,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public object Payload { get; set; }
 
             /// <summary>
-            /// <para>The response status. Valid values: resolved and cancelled. Both approval and rejection use resolved, which are distinguished by payload.decision.</para>
+            /// <para>The response status. Valid values: resolved and cancelled. Both approval and rejection use resolved, which is distinguished by payload.decision.</para>
             /// 
             /// <b>Example:</b>
             /// <para>resolved</para>
@@ -315,7 +315,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         }
 
         /// <summary>
-        /// <para>The AG-UI identifier for the current run. A string must be explicitly provided. An empty string is allowed and generated by the downstream service. Missing or null values are rejected.</para>
+        /// <para>The AG-UI run ID for the current run. Must be explicitly provided as a string. Empty strings are allowed and the downstream service generates the ID. Missing or null values are rejected.</para>
         /// 
         /// <b>Example:</b>
         /// <para>run-1</para>
@@ -325,7 +325,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         public string RunId { get; set; }
 
         /// <summary>
-        /// <para>The AG-UI native state. Accepts any JSON value, including null. This parameter is currently not used by the downstream service.</para>
+        /// <para>The AG-UI native state. Accepts any JSON value, including null. This parameter is not used by the current downstream service.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{}</para>
@@ -335,7 +335,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         public object State { get; set; }
 
         /// <summary>
-        /// <para>The AG-UI session identifier. A string must be explicitly provided. If not empty, only 32 lowercase hexadecimal characters [0-9a-f]{32} are accepted. A regular run can be created or resumed by using this ID. If an empty string is provided, the server generates a session ID. A resume operation must use an existing session ID. Missing or null values are rejected. This API only accepts native requests and does not require a stream parameter.</para>
+        /// <para>The AG-UI thread ID. Must be explicitly provided as a string. If not empty, only 32 lowercase hexadecimal characters [0-9a-f]{32} are accepted. A regular run can be created or resumed by using this ID. If an empty string is provided, the server generates a thread ID. A resume operation must use an existing thread ID. Missing or null values are rejected. This endpoint only accepts native requests and does not require the stream parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>abcdef0123456789abcdef0123456789</para>
@@ -345,7 +345,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         public string ThreadId { get; set; }
 
         /// <summary>
-        /// <para>The AG-UI native tool definitions. The name and description are strings, and parameters is an opaque JSON Schema. The definitions are accepted and passed through. Currently, the downstream service only logs a warning and ignores them. Frontend tool injection is not supported. If omitted, it is processed as an empty array. Null values are not accepted.</para>
+        /// <para>The AG-UI native tool definitions. The name and description are strings, and parameters is an opaque JSON Schema. Accepted and passed through. The current downstream service only logs a warning and ignores it. Frontend tool injection is not supported. If omitted, it is processed as an empty array. Null values are not accepted.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[]</para>
@@ -387,7 +387,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The optional JSON Schema for tool parameters. This parameter cannot be null. The internal structure is defined by the tool.</para>
+            /// <para>The optional JSON Schema for tool parameters. Cannot be null. The internal structure is defined by the tool.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;region&quot;: &quot;cn-shanghai&quot;, &quot;vpcId&quot;: &quot;vpc-uf6bnhlxne8enjurxxjv4&quot;, &quot;functionName&quot;: &quot;filemgr-cn-shanghai-334a349cd2&quot;, &quot;mountPointsServerAddr&quot;: &quot;334a349cd2-umc45.cn-shanghai.nas.aliyuncs.com&quot;}</para>

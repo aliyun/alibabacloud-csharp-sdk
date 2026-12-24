@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
 {
     public class QuotasValue : TeaModel {
         /// <summary>
-        /// <para>The quota value. If the quota is exceeded, <a href="https://quotas.console.aliyun.com/products/csk/quotas">submit an application in Quota Center</a> to increase the quota.</para>
+        /// <para>The quota value. To increase the quota, <a href="https://quotas.console.aliyun.com/products/csk/quotas">submit an application in Quota Center</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         public string OperationCode { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the quota can be adjusted.</para>
+        /// <para>Specifies whether the quota is adjustable.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

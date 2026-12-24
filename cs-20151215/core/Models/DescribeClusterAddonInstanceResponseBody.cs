@@ -32,13 +32,13 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         /// <summary>
         /// <para>The state of the add-on. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>initial: The add-on is being installed.</description></item>
-        /// <item><description>active: The add-on is installed.</description></item>
-        /// <item><description>unhealthy: The add-on is in an abnormal state.</description></item>
-        /// <item><description>upgrading: The add-on is being upgraded.</description></item>
-        /// <item><description>updating: The add-on is being updated.</description></item>
-        /// <item><description>deleting: The add-on is being uninstalled.</description></item>
-        /// <item><description>deleted: The add-on is deleted.</description></item>
+        /// <item><description>initial: Installing.</description></item>
+        /// <item><description>active: Installed.</description></item>
+        /// <item><description>unhealthy: Abnormal state.</description></item>
+        /// <item><description>upgrading: Upgrading.</description></item>
+        /// <item><description>updating: Updating.</description></item>
+        /// <item><description>deleting: Uninstalling.</description></item>
+        /// <item><description>deleted: Deleted.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

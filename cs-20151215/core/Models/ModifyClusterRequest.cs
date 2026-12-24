@@ -12,7 +12,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         /// <term><b>Obsolete</b></term>
         /// 
         /// <summary>
-        /// <para>The access control list of the SLB instance for the API server of the registered cluster.</para>
+        /// <para>The access control list (ACL) for the Server Load Balancer (SLB) instance of the API server in a registered cluster.</para>
         /// </summary>
         [NameInMap("access_control_list")]
         [Validation(Required=false)]
@@ -20,18 +20,17 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         public List<string> AccessControlList { get; set; }
 
         /// <summary>
-        /// <para>The custom Subject Alternative Names (SANs) for the API server certificate. You can add custom IP addresses or domain names to the SAN field of the API server certificate to implement access control for clients.</para>
-        /// <para>Only managed clusters support this parameter.</para>
+        /// <para>The custom Subject Alternative Names (SANs) for the API server certificate. You can add custom IP addresses or domain names to the SAN field of the API server certificate to implement access control for clients. Only managed clusters support this parameter.</para>
         /// </summary>
         [NameInMap("api_server_custom_cert_sans")]
         [Validation(Required=false)]
         public ModifyClusterRequestApiServerCustomCertSans ApiServerCustomCertSans { get; set; }
         public class ModifyClusterRequestApiServerCustomCertSans : TeaModel {
             /// <summary>
-            /// <para>Specifies whether to overwrite or append the SAN configuration. Valid values:</para>
+            /// <para>Specifies whether to overwrite or append SAN configurations. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>overwrite: overwrites the existing configuration.</description></item>
-            /// <item><description>append: appends to the existing configuration.</description></item>
+            /// <item><description>overwrite: overwrites the existing SAN configurations.</description></item>
+            /// <item><description>append: appends the SAN configurations.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -51,10 +50,10 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         }
 
         /// <summary>
-        /// <para>Specifies whether an EIP is attached to the cluster for public network access to the API server. Valid values:</para>
+        /// <para>Specifies whether an elastic IP address (EIP) is attached to the cluster for public network access to the API server. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><c>true</c>: attaches an EIP to the cluster.</description></item>
-        /// <item><description><c>false</c>: does not attach an EIP to the cluster.</description></item>
+        /// <item><description>true: An EIP is attached to the cluster.</description></item>
+        /// <item><description>false: An EIP is not attached to the cluster.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -65,7 +64,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         public bool? ApiServerEip { get; set; }
 
         /// <summary>
-        /// <para>The EIP instance ID attached to the API server of the cluster. This parameter takes effect only when <c>api_server_eip</c> is set to <c>true</c>.</para>
+        /// <para>The EIP instance ID attached to the API server of the cluster. This parameter takes effect only when api_server_eip is set to true.</para>
         /// 
         /// <b>Example:</b>
         /// <para>eip-wz9fnasl6dsfhmvci****</para>
@@ -85,7 +84,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>The custom cluster name. The name must be 1 to 63 characters in length and can contain digits, Chinese characters, letters, and hyphens (-). It cannot start with a hyphen (-).</para>
+        /// <para>The custom cluster name. The name must be 1 to 63 characters in length and can contain digits, Chinese characters, English letters, and hyphens (-). It cannot start with a hyphen (-).</para>
         /// 
         /// <b>Example:</b>
         /// <para>cluster-new-name</para>
@@ -95,14 +94,14 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         public string ClusterName { get; set; }
 
         /// <summary>
-        /// <para>The specification of the cluster when <c>cluster_type</c> is set to <c>ManagedKubernetes</c> and <c>profile</c> is configured. Valid values:</para>
+        /// <para>The specifications of the cluster when cluster_type is set to ManagedKubernetes and profile is configured. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><c>ack.pro.small</c>: Pro Edition</description></item>
-        /// <item><description><c>ack.pro.xlarge</c>: Pro XL</description></item>
-        /// <item><description><c>ack.pro.2xlarge</c>: Pro 2XL</description></item>
-        /// <item><description><c>ack.pro.4xlarge</c>: Pro 4XL (contact customer service to apply for whitelist access)</description></item>
+        /// <item><description>ack.pro.small: Pro Edition</description></item>
+        /// <item><description>ack.pro.xlarge: Pro XL</description></item>
+        /// <item><description>ack.pro.2xlarge: Pro 2XL</description></item>
+        /// <item><description>ack.pro.4xlarge: Pro 4XL (requires whitelist application by contacting customer service)</description></item>
         /// </list>
-        /// <para>Pro XL, Pro 2XL, and Pro 4XL are the three tiers provided by the &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/ack/ack-managed-and-ack-dedicated/user-guide/ack-pro-provisioned-control-plane">ACK Pro provisioned control plane</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/ack/ack-managed-and-ack-dedicated/user-guide/ack-pro-provisioned-control-plane">ACK Pro provisioned control plane</a>. By pre-allocating and reserving control plane resources, these tiers ensure that API concurrency and pod scheduling capabilities are always maintained at a consistently high level. They are suitable for AI training and inference, ultra-large-scale clusters, and mission-critical workloads.</para>
+        /// <para>Pro XL, Pro 2XL, and Pro 4XL are three tiers provided by &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/ack/ack-managed-and-ack-dedicated/user-guide/ack-pro-provisioned-control-plane">ACK Pro provisioned control plane</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/ack/ack-managed-and-ack-dedicated/user-guide/ack-pro-provisioned-control-plane">ACK Pro provisioned control plane</a>. By pre-allocating and fixing control plane resources, these tiers ensure that API concurrency and pod scheduling capabilities are always at a consistently high level. They are suitable for AI training and inference, ultra-large-scale clusters, and mission-critical workloads.</para>
         /// <para>For more information about the cluster management fees for the Pro Edition and provisioned control plane editions, see &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/ack/ack-managed-and-ack-dedicated/product-overview/cluster-management-fee">Cluster management fees</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/ack/ack-managed-and-ack-dedicated/product-overview/cluster-management-fee">Cluster management fees</a>.</para>
         /// 
         /// <b>Example:</b>
@@ -113,19 +112,19 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         public string ClusterSpec { get; set; }
 
         /// <summary>
-        /// <para>The control plane configuration for dedicated clusters.</para>
+        /// <para>The control plane configurations for dedicated clusters.</para>
         /// </summary>
         [NameInMap("control_plane_config")]
         [Validation(Required=false)]
         public ModifyClusterRequestControlPlaneConfig ControlPlaneConfig { get; set; }
         public class ModifyClusterRequestControlPlaneConfig : TeaModel {
             /// <summary>
-            /// <para>Specifies whether to enable auto-renewal for the control plane node instances. This parameter takes effect only when <c>charge_type</c> is set to <c>PrePaid</c>. Valid values:</para>
+            /// <para>Specifies whether to enable auto-renewal for control plane node instances. This parameter takes effect only when charge_type is set to PrePaid. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><c>true</c>: enables auto-renewal.</description></item>
-            /// <item><description><c>false</c>: disables auto-renewal.</description></item>
+            /// <item><description>true: enables auto-renewal.</description></item>
+            /// <item><description>false: disables auto-renewal.</description></item>
             /// </list>
-            /// <para>Default value: <c>false</c>.</para>
+            /// <para>Default value: false.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -135,7 +134,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public bool? AutoRenew { get; set; }
 
             /// <summary>
-            /// <para>The auto-renewal period for the control plane node instances.</para>
+            /// <para>The auto-renewal period for control plane node instances per renewal cycle.</para>
             /// <para>Valid values: 1, 2, 3, 6, and 12. Unit: months.</para>
             /// <para>Default value: 1.</para>
             /// 
@@ -147,12 +146,12 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public long? AutoRenewPeriod { get; set; }
 
             /// <summary>
-            /// <para>The billing method of the control plane node instances. Valid values:</para>
+            /// <para>The billing method for control plane node instances. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><c>PrePaid</c>: subscription</description></item>
-            /// <item><description><c>PostPaid</c>: pay-as-you-go</description></item>
+            /// <item><description>PrePaid: subscription</description></item>
+            /// <item><description>PostPaid: pay-as-you-go</description></item>
             /// </list>
-            /// <para>Default value: <c>PostPaid</c>.</para>
+            /// <para>Default value: PostPaid.</para>
             /// 
             /// <b>Example:</b>
             /// <para>PostPaid</para>
@@ -162,10 +161,10 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public string ChargeType { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to install the CloudMonitor agent on the control plane nodes. Valid values:</para>
+            /// <para>Specifies whether to install the CloudMonitor agent on control plane nodes. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><c>true</c>: installs the CloudMonitor agent.</description></item>
-            /// <item><description><c>false</c>: does not install the CloudMonitor agent.</description></item>
+            /// <item><description>true: installs the CloudMonitor agent.</description></item>
+            /// <item><description>false: does not install the CloudMonitor agent.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -178,10 +177,10 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             /// <summary>
             /// <para>The CPU management policy for nodes. The following two policies are supported when the cluster version is 1.12.6 or later:</para>
             /// <list type="bullet">
-            /// <item><description><c>static</c>: allows pods with specific resource characteristics on the node to be granted enhanced CPU affinity and exclusivity.</description></item>
-            /// <item><description><c>none</c>: indicates that the default CPU affinity scheme is used.</description></item>
+            /// <item><description>static: allows you to enhance CPU affinity and exclusivity for pods with specific resource characteristics on the node.</description></item>
+            /// <item><description>none: uses the default CPU affinity policy.</description></item>
             /// </list>
-            /// <para>Default value: <c>none</c>.</para>
+            /// <para>Default value: none.</para>
             /// 
             /// <b>Example:</b>
             /// <para>none</para>
@@ -211,10 +210,10 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public string ImageId { get; set; }
 
             /// <summary>
-            /// <para>The type of the operating system image. Valid values:</para>
+            /// <para>The operating system image type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><c>AliyunLinux3</c>: Alibaba Cloud Linux 3 image.</description></item>
-            /// <item><description><c>Custom</c>: custom image.</description></item>
+            /// <item><description>AliyunLinux3: Alinux3 image</description></item>
+            /// <item><description>Custom: custom image</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -225,14 +224,14 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public string ImageType { get; set; }
 
             /// <summary>
-            /// <para>The instance type. For more information, see <a href="https://help.aliyun.com/document_detail/25378.html">Instance families</a>.</para>
+            /// <para>The instance types. For more information, see <a href="https://help.aliyun.com/document_detail/25378.html">Instance families</a>.</para>
             /// </summary>
             [NameInMap("instance_types")]
             [Validation(Required=false)]
             public List<string> InstanceTypes { get; set; }
 
             /// <summary>
-            /// <para>The name of the key pair. You must specify this parameter or <c>login_password</c>.</para>
+            /// <para>The key pair name. This parameter is mutually exclusive with login_password.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ack</para>
@@ -242,7 +241,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public string KeyPair { get; set; }
 
             /// <summary>
-            /// <para>The SSH logon password. You must specify this parameter or <c>key_pair</c>. The password must be 8 to 30 characters in length and must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. If you want to use a password for logon, you must specify this parameter during scale-out.</para>
+            /// <para>The SSH logon password. This parameter is mutually exclusive with key_pair. The password must be 8 to 30 characters in length and must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. If you want to use a password for logon, you must specify this parameter during scale-out.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Ack@2000.</para>
@@ -252,8 +251,8 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public string LoginPassword { get; set; }
 
             /// <summary>
-            /// <para>The service port range of the node.
-            /// Valid values: 30000 to 65535.</para>
+            /// <para>The node service port range.
+            /// Valid port range: 30000 to 65535.</para>
             /// <para>Default value: 30000-32767.</para>
             /// 
             /// <b>Example:</b>
@@ -264,8 +263,8 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public string NodePortRange { get; set; }
 
             /// <summary>
-            /// <para>The subscription duration of the control plane node instances. This parameter is required and takes effect only when <c>charge_type</c> is set to <c>PrePaid</c>.</para>
-            /// <para>When <c>period_unit</c> is set to <c>Month</c>, valid values are 1, 2, 3, 6, 12, 24, 36, 48, and 60.</para>
+            /// <para>The subscription period for control plane node instances. This parameter is required and takes effect only when charge_type is set to PrePaid.</para>
+            /// <para>When period_unit is set to Month, valid values are 1, 2, 3, 6, 12, 24, 36, 48, and 60.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -275,8 +274,8 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public long? Period { get; set; }
 
             /// <summary>
-            /// <para>The billing cycle of the control plane node instances. This parameter takes effect only when <c>charge_type</c> is set to <c>PrePaid</c>.</para>
-            /// <para><c>Month</c>: months. Currently, only months are supported.</para>
+            /// <para>The billing cycle for control plane node instances. This parameter takes effect only when charge_type is set to PrePaid.</para>
+            /// <para>Month: billed by month. Currently, only Month is supported.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Month</para>
@@ -286,9 +285,9 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public string PeriodUnit { get; set; }
 
             /// <summary>
-            /// <para>The name of the container runtime. Valid values:</para>
+            /// <para>The container runtime name. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><c>containerd</c>: recommended. Supported by all cluster versions.</description></item>
+            /// <item><description>containerd: recommended. Supported by all cluster versions.</description></item>
             /// </list>
             /// <para>Default value: containerd.</para>
             /// 
@@ -302,10 +301,10 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             /// <summary>
             /// <para>Specifies whether to enable Alibaba Cloud OS security hardening. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><c>true</c>: enables Alibaba Cloud OS security hardening.</description></item>
-            /// <item><description><c>false</c>: disables Alibaba Cloud OS security hardening.</description></item>
+            /// <item><description>true: enables Alibaba Cloud OS security hardening.</description></item>
+            /// <item><description>false: disables Alibaba Cloud OS security hardening.</description></item>
             /// </list>
-            /// <para>Default value: <c>false</c>.</para>
+            /// <para>Default value: false.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -315,7 +314,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public bool? SecurityHardeningOs { get; set; }
 
             /// <summary>
-            /// <para>The number of control plane nodes. If you want to scale out the control plane of a dedicated cluster, set this parameter to the target number of control plane nodes, which must be greater than the current number of control plane nodes.</para>
+            /// <para>The number of control plane nodes. To scale out the control plane of a dedicated cluster, set this parameter to the target number of control plane nodes, which must be greater than the current number.</para>
             /// 
             /// <b>Example:</b>
             /// <para>5</para>
@@ -328,10 +327,10 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             /// <para>Specifies whether to enable MLPS 2.0 security hardening. For more information, see <a href="https://help.aliyun.com/document_detail/196148.html">ACK MLPS 2.0 security hardening instructions</a>.</para>
             /// <para>Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><c>true</c>: enables MLPS 2.0 security hardening.</description></item>
-            /// <item><description><c>false</c>: disables MLPS 2.0 security hardening.</description></item>
+            /// <item><description>true: enables MLPS 2.0 security hardening.</description></item>
+            /// <item><description>false: disables MLPS 2.0 security hardening.</description></item>
             /// </list>
-            /// <para>Default value: <c>false</c>.</para>
+            /// <para>Default value: false.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -341,12 +340,12 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public bool? SocEnabled { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to enable the burst mode for the system cloud disk of the node. Valid values:</para>
+            /// <para>Specifies whether to enable performance burst for the system cloud disk of the node. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><c>true</c>: yes</description></item>
-            /// <item><description><c>false</c>: no</description></item>
+            /// <item><description>true: yes</description></item>
+            /// <item><description>false: no</description></item>
             /// </list>
-            /// <para>This parameter is supported only when <c>system_disk_category</c> is set to <c>cloud_auto</c>. For more information, see <a href="https://help.aliyun.com/document_detail/368372.html">ESSD AutoPL cloud disks</a>.</para>
+            /// <para>This parameter is supported only when system_disk_category is set to cloud_auto. For more information, see <a href="https://help.aliyun.com/document_detail/368372.html">ESSD AutoPL cloud disks</a>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -356,13 +355,13 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public bool? SystemDiskBurstingEnabled { get; set; }
 
             /// <summary>
-            /// <para>The type of the system cloud disk. Valid values:</para>
+            /// <para>The system cloud disk type for the node. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><c>cloud_efficiency</c>: ultra disk</description></item>
-            /// <item><description><c>cloud_ssd</c>: standard SSD</description></item>
-            /// <item><description><c>cloud_essd</c>: ESSD</description></item>
-            /// <item><description><c>cloud_auto</c>: ESSD AutoPL cloud disk</description></item>
-            /// <item><description><c>cloud_essd_entry</c>: ESSD Entry cloud disk</description></item>
+            /// <item><description>cloud_efficiency: ultra disk</description></item>
+            /// <item><description>cloud_ssd: standard SSD</description></item>
+            /// <item><description>cloud_essd: ESSD</description></item>
+            /// <item><description>cloud_auto: ESSD AutoPL cloud disk</description></item>
+            /// <item><description>cloud_essd_entry: ESSD Entry disk</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -373,7 +372,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public string SystemDiskCategory { get; set; }
 
             /// <summary>
-            /// <para>The performance level of the system cloud disk. This parameter takes effect only for ESSDs. The performance level is related to the disk size. For more information, see <a href="https://help.aliyun.com/document_detail/122389.html">ESSD</a>.</para>
+            /// <para>The performance level of the system cloud disk for the node. This parameter takes effect only for ESSDs. The performance level is related to the disk size. For more information, see <a href="https://help.aliyun.com/document_detail/122389.html">ESSDs</a>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>PL1</para>
@@ -383,8 +382,8 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public string SystemDiskPerformanceLevel { get; set; }
 
             /// <summary>
-            /// <para>The provisioned read and write IOPS of the system cloud disk. Valid values: 0 to min{50,000, 1000 × capacity - baseline performance}. Baseline performance = min{1,800 + 50 × capacity, 50000}.</para>
-            /// <para>This parameter is supported only when <c>system_disk_category</c> is set to <c>cloud_auto</c>. For more information, see <a href="https://help.aliyun.com/document_detail/368372.html">ESSD AutoPL cloud disks</a>.</para>
+            /// <para>The provisioned read and write IOPS for the system cloud disk of the node. Valid values: 0 to min(50,000, 1000 × capacity - baseline performance). Baseline performance = min(1,800 + 50 × capacity, 50,000).</para>
+            /// <para>This parameter is supported only when system_disk_category is set to cloud_auto. For more information, see <a href="https://help.aliyun.com/document_detail/368372.html">ESSD AutoPL cloud disks</a>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1000</para>
@@ -394,7 +393,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public long? SystemDiskProvisionedIops { get; set; }
 
             /// <summary>
-            /// <para>The size of the system cloud disk. Valid values: 40 to 500. Unit: GiB.</para>
+            /// <para>The size of the system cloud disk for the node. Valid values: 40 to 500. Unit: GiB.</para>
             /// 
             /// <b>Example:</b>
             /// <para>120</para>
@@ -416,21 +415,21 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         }
 
         /// <summary>
-        /// <para>The cluster connection configuration.</para>
+        /// <para>The control plane endpoint configuration.</para>
         /// </summary>
         [NameInMap("control_plane_endpoints_config")]
         [Validation(Required=false)]
         public ModifyClusterRequestControlPlaneEndpointsConfig ControlPlaneEndpointsConfig { get; set; }
         public class ModifyClusterRequestControlPlaneEndpointsConfig : TeaModel {
             /// <summary>
-            /// <para>The internal DNS configuration for ACK managed clusters. Internal domain names are used by node-side system components such as kubelet and kube-proxy to access the API server. If internal DNS access is not enabled, node-side system components access the API server by using the CLB IP address.</para>
+            /// <para>The internal DNS configuration of the cluster, applicable to ACK managed clusters. The internal domain name is used by node-side system components such as kubelet and kube-proxy to access the API server. If internal DNS access is not enabled, node-side system components access the API server through the CLB IP address.</para>
             /// </summary>
             [NameInMap("internal_dns_config")]
             [Validation(Required=false)]
             public ModifyClusterRequestControlPlaneEndpointsConfigInternalDnsConfig InternalDnsConfig { get; set; }
             public class ModifyClusterRequestControlPlaneEndpointsConfigInternalDnsConfig : TeaModel {
                 /// <summary>
-                /// <para>The VPCs where internal DNS resolution takes effect.</para>
+                /// <para>The VPCs where the internal DNS records take effect.</para>
                 /// </summary>
                 [NameInMap("bind_vpcs")]
                 [Validation(Required=false)]
@@ -439,7 +438,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 /// <summary>
                 /// <para>Specifies whether to enable internal DNS access for the cluster. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>true: Enables internal DNS access. Node-side components such as kubelet and kube-proxy access the API server by using the internal domain name.</description></item>
+                /// <item><description>true: Enables internal DNS access. Node-side components such as kubelet and kube-proxy access the API server through the internal domain name.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -483,10 +482,10 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         }
 
         /// <summary>
-        /// <para>Specifies whether to enable deletion protection for the cluster to prevent accidental deletion through the console or API calls. Valid values:</para>
+        /// <para>Specifies whether to enable deletion protection for the cluster to prevent accidental deletion through the console or API. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><c>true</c>: Enables deletion protection. The cluster cannot be deleted through the console or API calls.</description></item>
-        /// <item><description><c>false</c>: Disables deletion protection. The cluster can be deleted through the console or API calls.</description></item>
+        /// <item><description><c>true</c>: Enables deletion protection. The cluster cannot be deleted through the console or API.</description></item>
+        /// <item><description><c>false</c>: Disables deletion protection. The cluster can be deleted through the console or API.</description></item>
         /// </list>
         /// <para>Default value: <c>false</c>.</para>
         /// 
@@ -498,7 +497,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         public bool? DeletionProtection { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable the RAM Roles for Service Accounts (RRSA) feature. Only managed clusters support this parameter. Valid values:</para>
+        /// <para>Specifies whether to enable the RRSA feature. This parameter is supported only by managed clusters. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><c>true</c>: Enables the feature.</description></item>
         /// <item><description><c>false</c>: Disables the feature.</description></item>
@@ -514,7 +513,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         /// <term><b>Obsolete</b></term>
         /// 
         /// <summary>
-        /// <para>Specifies whether to rebind the test domain name of the cluster to the SLB address of the Ingress. Valid values:</para>
+        /// <para>Specifies whether to rebind the test domain name of the cluster. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><c>true</c>: Rebinds the test domain name of the cluster.</description></item>
         /// <item><description><c>false</c>: Does not rebind the test domain name of the cluster.</description></item>
@@ -532,7 +531,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         /// <term><b>Obsolete</b></term>
         /// 
         /// <summary>
-        /// <para>The instance ID of the SLB for the Ingress of the cluster to be modified.</para>
+        /// <para>The instance ID of the SLB for the Ingress of the modified cluster.</para>
         /// 
         /// <b>Example:</b>
         /// <para>lb-wz97kes8tnndkpodw****</para>
@@ -545,10 +544,10 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         /// <term><b>Obsolete</b></term>
         /// 
         /// <summary>
-        /// <para>Specifies whether to enable deletion protection for instances to prevent accidental deletion or release of nodes through the console or API calls. Valid values:</para>
+        /// <para>Specifies whether to enable deletion protection for instances to prevent accidental deletion or release of nodes through the console or API. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><c>true</c>: Enables deletion protection. Nodes cannot be accidentally deleted or released through the console or API calls.</description></item>
-        /// <item><description><c>false</c>: Disables deletion protection. Nodes can be accidentally deleted or released through the console or API calls.</description></item>
+        /// <item><description><c>true</c>: Nodes cannot be accidentally deleted or released through the console or API.</description></item>
+        /// <item><description><c>false</c>: Nodes can be accidentally deleted or released through the console or API.</description></item>
         /// </list>
         /// <para>Default value: <c>false</c>.</para>
         /// 
@@ -561,28 +560,28 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         public bool? InstanceDeletionProtection { get; set; }
 
         /// <summary>
-        /// <para>The maintenance window of the cluster. This feature takes effect only in ACK managed clusters of the Pro edition.</para>
+        /// <para>The maintenance window of the cluster. This feature takes effect only in ACK Pro managed clusters.</para>
         /// </summary>
         [NameInMap("maintenance_window")]
         [Validation(Required=false)]
         public MaintenanceWindow MaintenanceWindow { get; set; }
 
         /// <summary>
-        /// <para>The automatic O&amp;M policy for the cluster.</para>
+        /// <para>The automatic O&amp;M policy of the cluster.</para>
         /// </summary>
         [NameInMap("operation_policy")]
         [Validation(Required=false)]
         public ModifyClusterRequestOperationPolicy OperationPolicy { get; set; }
         public class ModifyClusterRequestOperationPolicy : TeaModel {
             /// <summary>
-            /// <para>The automatic cluster upgrade configuration.</para>
+            /// <para>The automatic upgrade configuration of the cluster.</para>
             /// </summary>
             [NameInMap("cluster_auto_upgrade")]
             [Validation(Required=false)]
             public ModifyClusterRequestOperationPolicyClusterAutoUpgrade ClusterAutoUpgrade { get; set; }
             public class ModifyClusterRequestOperationPolicyClusterAutoUpgrade : TeaModel {
                 /// <summary>
-                /// <para>The channel for automatic cluster upgrades. For more information, see <a href="https://help.aliyun.com/document_detail/2712866.html">Upgrade channels</a>.</para>
+                /// <para>The upgrade channel for automatic cluster upgrades. For more information, see <a href="https://help.aliyun.com/document_detail/2712866.html">Upgrade channels</a>.</para>
                 /// <para>Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description>patch: The latest patch version.</description></item>
@@ -630,9 +629,9 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         /// <summary>
         /// <para>The ID of the control plane security group.</para>
         /// <list type="bullet">
-        /// <item><description>If you have configured blocking rules in the security group, make sure that the security group rules allow the protocols and ports on which the cluster depends. For more information about the recommended security group rules for cluster management, see <a href="https://help.aliyun.com/document_detail/353191.html">Configure and manage cluster security groups</a>.</description></item>
-        /// <item><description>For ACK clusters other than dedicated clusters, the cluster control plane and installed managed components such as terway-controlplane will be briefly restarted during the procedure. We recommend that you perform this operation during off-peak hours. After the control plane security group is changed, the elastic network interfaces (ENIs) used by the cluster control plane and installed managed components are automatically added to the new security group.</description></item>
-        /// <item><description>For ACK dedicated clusters, after the control plane security group is changed, newly scaled-out master nodes automatically apply the new control plane security group. Existing control plane nodes are not affected.</description></item>
+        /// <item><description>If you have configured blocking rules in the security group, make sure that the security group rules allow the protocols and ports required by the cluster. For more information about the recommended security group rules, see <a href="https://help.aliyun.com/document_detail/353191.html">Configure security groups for cluster management</a>.</description></item>
+        /// <item><description>For non-ACK dedicated clusters, the cluster control plane and installed managed components such as terway-controlplane will be briefly restarted during the procedure. We recommend that you perform this operation during off-peak hours. After the control plane security group is modified, the elastic network interfaces (ENIs) used by the cluster control plane and installed managed components are automatically added to the new security group.</description></item>
+        /// <item><description>For ACK dedicated clusters, after the control plane security group is modified, the new security group is automatically applied to newly scaled-out master nodes. Existing control plane nodes are not affected.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -643,12 +642,12 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         public string SecurityGroupId { get; set; }
 
         /// <summary>
-        /// <para>The version support policy for the cluster. The value is case-sensitive. Valid values:</para>
+        /// <para>The version support policy of the cluster. The value is case-sensitive. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>Standard: Standard support.</description></item>
         /// <item><description>Extended: Extended support. After the standard support period ends, the cluster enters the extended support period and continues to receive CVE patch versions.
-        /// Only ACK managed clusters of the Pro edition (where cluster_spec is set to ack.pro.* and profile is set to Default) support the Extended value. If you specify Extended for ACK standard clusters, ACS clusters, ACK managed clusters of the edge edition, or ACK dedicated clusters, the request will be rejected.
-        /// If you do not specify this parameter, the current value of the cluster remains unchanged. After a cluster is upgraded to an extended support patch version, it cannot be changed back to Standard.</description></item>
+        /// Only ACK Pro managed clusters (where cluster_spec is set to ack.pro.* and profile is set to Default) support the Extended value. Specifying Extended for ACK Standard, ACS, ACK Edge Pro, and ACK dedicated clusters will be rejected.
+        /// If this parameter is not specified, the current value of the cluster remains unchanged. After a cluster is upgraded to an extended support patch version, it cannot be reverted to Standard.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -659,18 +658,18 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         public string SupportPolicy { get; set; }
 
         /// <summary>
-        /// <para>The system event logging configuration.</para>
+        /// <para>The storage configuration for system events.</para>
         /// </summary>
         [NameInMap("system_events_logging")]
         [Validation(Required=false)]
         public ModifyClusterRequestSystemEventsLogging SystemEventsLogging { get; set; }
         public class ModifyClusterRequestSystemEventsLogging : TeaModel {
             /// <summary>
-            /// <para>Specifies whether to enable system event logging. Valid values:</para>
+            /// <para>Specifies whether to enable storage for system events. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>true: Enables system event logging.</para>
+            /// <item><description><para>true: Enables storage for system events.</para>
             /// </description></item>
-            /// <item><description><para>false: Disables system event logging.</para>
+            /// <item><description><para>false: Disables storage for system events.</para>
             /// </description></item>
             /// </list>
             /// 
@@ -682,7 +681,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public bool? Enabled { get; set; }
 
             /// <summary>
-            /// <para>The name of the LogProject for system event logging.</para>
+            /// <para>The name of the LogProject used to store system events.</para>
             /// 
             /// <b>Example:</b>
             /// <para>k8s-log-cb95aa626a47740afbf6aa099b65****</para>
@@ -696,11 +695,11 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         /// <summary>
         /// <para>The time zone of the cluster. For more information, see <a href="https://help.aliyun.com/document_detail/354879.html">Supported time zones</a>.</para>
         /// <list type="bullet">
-        /// <item><description><para>After the time zone is changed, the cluster inspection configuration adopts the new time zone settings.</para>
+        /// <item><description><para>After the time zone is modified, the cluster inspection configuration adopts the new time zone setting.</para>
         /// </description></item>
-        /// <item><description><para>For managed clusters, the cluster control plane and installed managed components such as terway-controlplane will be briefly restarted during the modification. We recommend that you perform this operation during off-peak hours. After the time zone is changed, newly scaled-out nodes automatically apply the new time zone settings. Existing nodes are not affected. You can use the node reset feature in the node pool to apply the new settings to existing nodes.</para>
+        /// <item><description><para>For managed clusters, the cluster control plane and installed managed components such as terway-controlplane will be briefly restarted during the modification. We recommend that you perform this operation during off-peak hours. After the time zone is modified, the new time zone setting is automatically applied to newly scaled-out nodes. Existing nodes are not affected. You can use the node reset feature in the node pool to apply the new setting to existing nodes.</para>
         /// </description></item>
-        /// <item><description><para>For dedicated clusters, after the time zone is changed, newly scaled-out nodes, including control plane nodes, automatically apply the new time zone settings. Existing nodes, including control plane nodes, are not affected. You can use the node reset feature in the node pool to apply the new settings to existing nodes. For control plane nodes, you must scale out and then scale in the nodes to apply the new settings to all control plane nodes.</para>
+        /// <item><description><para>For dedicated clusters, after the time zone is modified, the new time zone setting is automatically applied to newly scaled-out nodes, including control plane nodes. Existing nodes, including control plane nodes, are not affected. You can use the node reset feature in the node pool to apply the new setting to existing nodes. For control plane nodes, you must scale out and then scale in the nodes to apply the new setting to all control plane nodes.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -712,9 +711,9 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         public string Timezone { get; set; }
 
         /// <summary>
-        /// <para>The vSwitches for the cluster control plane. For dedicated clusters, the change takes effect on newly scaled-out control plane nodes. For managed clusters, note the following when changing the control plane vSwitches:</para>
+        /// <para>The vSwitches for the cluster control plane. For dedicated clusters, the modification takes effect on newly scaled-out control plane nodes. When you modify the control plane vSwitches for managed clusters, note the following items:</para>
         /// <list type="bullet">
-        /// <item><description>This parameter overwrites the existing configuration. You must specify the complete list of target vSwitches.</description></item>
+        /// <item><description>This parameter is updated in overwrite mode. You must specify the complete list of target vSwitches.</description></item>
         /// <item><description>Control plane components will be briefly restarted during the modification. Proceed with caution.</description></item>
         /// <item><description>Make sure that the inbound and outbound rules of all security groups in the cluster, including the control plane security group, security groups of all node pools, and security groups used by the container network, allow the CIDR blocks of the new vSwitches. This prevents nodes and containers from failing to connect to the API server.</description></item>
         /// <item><description>If ACL rules are configured for the new control plane vSwitches, make sure that the ACL rules allow communication with the CIDR blocks of cluster nodes and the container network.</description></item>

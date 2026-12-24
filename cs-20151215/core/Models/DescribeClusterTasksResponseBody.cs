@@ -11,6 +11,9 @@ namespace AlibabaCloud.SDK.CS20151215.Models
     public class DescribeClusterTasksResponseBody : TeaModel {
         /// <summary>
         /// <para>The pagination token.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>0123456789ab4cde8f0123456789abcd</para>
         /// </summary>
         [NameInMap("next_token")]
         [Validation(Required=false)]
@@ -34,7 +37,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public long? PageNumber { get; set; }
 
             /// <summary>
-            /// <para>The number of items per page.</para>
+            /// <para>The number of entries per page.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -66,7 +69,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The array of tasks.</para>
+        /// <para>The task array.</para>
         /// </summary>
         [NameInMap("tasks")]
         [Validation(Required=false)]
@@ -83,7 +86,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public string Created { get; set; }
 
             /// <summary>
-            /// <para>The node fault message.</para>
+            /// <para>The task fault message.</para>
             /// </summary>
             [NameInMap("error")]
             [Validation(Required=false)]
@@ -112,7 +115,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             }
 
             /// <summary>
-            /// <para>The task status.</para>
+            /// <para>The task state.</para>
             /// 
             /// <b>Example:</b>
             /// <para>success</para>

@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         public long? MaxParallelism { get; set; }
 
         /// <summary>
-        /// <para>The list of nodes to be rotated. Default value: all nodes.</para>
+        /// <para>The list of nodes to rotate. Default value: all nodes.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[&quot;cn-hangzhou.10.91.xx.xx&quot;]</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         public string NodeNamesShrink { get; set; }
 
         /// <summary>
-        /// <para>The automatic pause policy during node upgrades. Valid values:</para>
+        /// <para>The auto-pause policy during a node upgrade. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>NotPause</description></item>
         /// <item><description>FirstBatch</description></item>

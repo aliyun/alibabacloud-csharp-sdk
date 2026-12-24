@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public string ClusterId { get; set; }
 
             /// <summary>
-            /// <para>The time when the resource was created.</para>
+            /// <para>The resource creation time.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2023-08-15T14:34:42+08:00</para>
@@ -52,7 +52,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public string InstanceId { get; set; }
 
             /// <summary>
-            /// <para>The resource metadata. For more information about the source information of resources, see <a href="https://help.aliyun.com/document_detail/133836.html">ListStackResources</a>.</para>
+            /// <para>The resource information. For more information about the source information of resources, see <a href="https://help.aliyun.com/document_detail/133836.html">ListStackResources</a>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;Id&quot;:&quot;KubernetesWorkerRole&quot;,&quot;Name&quot;:&quot;KubernetesWorkerRole&quot;,&quot;Type&quot;:&quot;ALIYUN::RAM::Role&quot;,&quot;Status&quot;:&quot;CREATE_COMPLETE&quot;,&quot;StatusReason&quot;:&quot;state changed&quot;,&quot;Updated&quot;:&quot;2025-04-10T06:21:17&quot;,&quot;PhysicalId&quot;:&quot;KubernetesWorkerRole-7e611193-225f-40f6-bc3c-ea8633******&quot;}</para>
@@ -75,11 +75,11 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             /// <para>The resource state. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><c>CREATE_COMPLETE</c>: The resource is created.</description></item>
-            /// <item><description><c>CREATE_FAILED</c>: The resource failed to be created.</description></item>
+            /// <item><description><c>CREATE_FAILED</c>: Resource creation failed.</description></item>
             /// <item><description><c>CREATE_IN_PROGRESS</c>: The resource is being created.</description></item>
-            /// <item><description><c>DELETE_FAILED</c>: The resource failed to be deleted.</description></item>
+            /// <item><description><c>DELETE_FAILED</c>: Resource deletion failed.</description></item>
             /// <item><description><c>DELETE_IN_PROGRESS</c>: The resource is being deleted.</description></item>
-            /// <item><description><c>ROLLBACK_COMPLETE</c>: The rollback is successful.</description></item>
+            /// <item><description><c>ROLLBACK_COMPLETE</c>: The rollback succeeded.</description></item>
             /// <item><description><c>ROLLBACK_FAILED</c>: The rollback failed.</description></item>
             /// <item><description><c>ROLLBACK_IN_PROGRESS</c>: The rollback is in progress.</description></item>
             /// </list>
@@ -92,7 +92,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public string State { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether the resource is created by ACK:</para>
+            /// <para>Specifies whether the resource is created by ACK. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>1: The resource is created by ACK.</description></item>
             /// <item><description>0: The resource is an existing resource.</description></item>
@@ -123,7 +123,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 public string ClusterId { get; set; }
 
                 /// <summary>
-                /// <para>The type of the dependent resource.</para>
+                /// <para>The dependent resource type.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>ALIYUN::VPC::NatGateway</para>
@@ -133,7 +133,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 public string ResourceType { get; set; }
 
                 /// <summary>
-                /// <para>The instance ID of the dependent resource.</para>
+                /// <para>The dependent resource instance ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>ngw-wz9sphwk42sdtjixo****</para>
@@ -191,7 +191,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public DescribeClusterResourcesResponseBodyDeleteBehavior DeleteBehavior { get; set; }
             public class DescribeClusterResourcesResponseBodyDeleteBehavior : TeaModel {
                 /// <summary>
-                /// <para>Specifies whether the resource is deleted by default when the cluster is deleted.</para>
+                /// <para>Specifies whether the resource is deleted by default when the cluster is deleted. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description><para>true: The resource is deleted by default.</para>
                 /// </description></item>
@@ -207,11 +207,11 @@ namespace AlibabaCloud.SDK.CS20151215.Models
                 public bool? DeleteByDefault { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether the default behavior returned in <c>delete_by_default</c> can be changed.</para>
+                /// <para>Specifies whether the default behavior returned in <c>delete_by_default</c> can be changed. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para>true: The default behavior can be changed.</para>
+                /// <item><description><para>true: The behavior can be changed.</para>
                 /// </description></item>
-                /// <item><description><para>false: The default behavior cannot be changed.</para>
+                /// <item><description><para>false: The behavior cannot be changed.</para>
                 /// </description></item>
                 /// </list>
                 /// 

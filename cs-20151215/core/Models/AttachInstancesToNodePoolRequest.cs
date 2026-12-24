@@ -12,10 +12,10 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         /// <term><b>Obsolete</b></term>
         /// 
         /// <summary>
-        /// <para><b>[Deprecated]</b> Use <c>format_disk_option</c> instead. Valid values:</para>
+        /// <para><b>[Deprecated]</b> Use format_disk_option instead. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><c>true</c>: equivalent to setting <c>format_disk_option</c> to <c>DataDisk</c>.</description></item>
-        /// <item><description><c>false</c>: equivalent to setting <c>format_disk_option</c> to <c>SystemDisk</c>.</description></item>
+        /// <item><description><c>true</c>: equivalent to setting format_disk_option to <c>DataDisk</c>.</description></item>
+        /// <item><description><c>false</c>: equivalent to setting format_disk_option to <c>SystemDisk</c>.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         public bool? FormatDisk { get; set; }
 
         /// <summary>
-        /// <para>The disk formatting method. This parameter is mutually exclusive with <c>format_disk</c> set to <c>true</c>. Valid values:</para>
+        /// <para>The disk formatting method. This parameter is mutually exclusive with format_disk when format_disk is set to <c>true</c>. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><c>SystemDisk</c>: No additional initialization is performed. Container runtime data is stored on the system cloud disk or any disk that is already mounted to the relevant directory during import.</description></item>
         /// <item><description><c>DataDisk</c>: If a data cloud disk or local disk is mounted, the last disk is formatted and mounted to store container runtime data.</description></item>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         /// <para>Warning: The <c>DataDisk</c> option is retained only for historical compatibility and is strongly discouraged.
         /// This option uses the last disk in lexicographical order of device names under <c>/dev</c> (NVMe is preferred). Note that nvme9 takes precedence over nvme10. Operating systems with newer kernels such as Alinux 4 cannot guarantee a stable device order.</para>
         /// </remarks>
-        /// <para>Disks with recognizable file systems during import skip the formatting step and are mounted directly.</para>
+        /// <para>Disks with recognizable file systems during import skip the formatting step and are directly mounted.</para>
         /// 
         /// <b>Example:</b>
         /// <para>NodePoolDiskConfig</para>
@@ -56,10 +56,8 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         /// <summary>
         /// <para>Specifies whether to retain the original instance name. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><c>true</c>: Retains the instance name.</para>
-        /// </description></item>
-        /// <item><description><para><c>false</c>: Does not retain the instance name.</para>
-        /// </description></item>
+        /// <item><description><c>true</c>: Retains the instance name.</description></item>
+        /// <item><description><c>false</c>: Does not retain the instance name.</description></item>
         /// </list>
         /// <para>Default value: <c>true</c>.</para>
         /// 
@@ -74,7 +72,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         /// <para>The SSH logon password for the instances to be added.</para>
         /// 
         /// <b>Example:</b>
-        /// <hr>
+        /// <para>ExampleOnly123!</para>
         /// </summary>
         [NameInMap("password")]
         [Validation(Required=false)]

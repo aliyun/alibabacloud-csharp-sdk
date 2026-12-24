@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         public string CurrentStage { get; set; }
 
         /// <summary>
-        /// <para>The error message of the node fault.</para>
+        /// <para>The error message of the task.</para>
         /// </summary>
         [NameInMap("error")]
         [Validation(Required=false)]
@@ -139,6 +139,9 @@ namespace AlibabaCloud.SDK.CS20151215.Models
 
         /// <summary>
         /// <para>The output of the task.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;i-example&quot;:&quot;success to bootstrap machines i-example&quot;}</para>
         /// </summary>
         [NameInMap("outputs")]
         [Validation(Required=false)]
@@ -146,6 +149,9 @@ namespace AlibabaCloud.SDK.CS20151215.Models
 
         /// <summary>
         /// <para>The task parameters.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;instances&quot;:[&quot;i-example&quot;],&quot;keep_instance_name&quot;:true}</para>
         /// </summary>
         [NameInMap("parameters")]
         [Validation(Required=false)]
@@ -159,7 +165,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         public List<DescribeTaskInfoResponseBodyStages> Stages { get; set; }
         public class DescribeTaskInfoResponseBodyStages : TeaModel {
             /// <summary>
-            /// <para>The end time of the task stage. The format is YYYY-MM-DD HH:mm:ss.</para>
+            /// <para>The end time of the task stage. Format: YYYY-MM-DD HH:mm:ss.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2022-12-15 23:00:00</para>
@@ -180,13 +186,16 @@ namespace AlibabaCloud.SDK.CS20151215.Models
 
             /// <summary>
             /// <para>The output of the task stage.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>{&quot;i-example&quot;:&quot;success to bootstrap machines i-example&quot;}</para>
             /// </summary>
             [NameInMap("outputs")]
             [Validation(Required=false)]
             public Dictionary<string, object> Outputs { get; set; }
 
             /// <summary>
-            /// <para>The start time of the task stage. The format is YYYY-MM-DD HH:mm:ss.</para>
+            /// <para>The start time of the task stage. Format: YYYY-MM-DD HH:mm:ss.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2022-12-15 23:00:00</para>
@@ -223,14 +232,14 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         public string State { get; set; }
 
         /// <summary>
-        /// <para>The execution target of the task.</para>
+        /// <para>The execution object of the task.</para>
         /// </summary>
         [NameInMap("target")]
         [Validation(Required=false)]
         public DescribeTaskInfoResponseBodyTarget Target { get; set; }
         public class DescribeTaskInfoResponseBodyTarget : TeaModel {
             /// <summary>
-            /// <para>The ID of the task execution target.</para>
+            /// <para>The ID of the execution object.</para>
             /// 
             /// <b>Example:</b>
             /// <para>c78592bfe92244365b3c3ad47f1de****</para>
@@ -240,7 +249,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public string Id { get; set; }
 
             /// <summary>
-            /// <para>The object type of the execute target of the node.</para>
+            /// <para>The object type of the node to execute.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cluster</para>
@@ -269,7 +278,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         public List<DescribeTaskInfoResponseBodyTaskResult> TaskResult { get; set; }
         public class DescribeTaskInfoResponseBodyTaskResult : TeaModel {
             /// <summary>
-            /// <para>The resource operated by the task. For example, if the operated resource during scale-out is an instance, this value is the instance ID.</para>
+            /// <para>The resource operated by the task. For example, if the task is a scale-out task and the operated resource is an instance, this value is the instance ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>i-xxx</para>
@@ -296,7 +305,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         }
 
         /// <summary>
-        /// <para>The task type. The type of a scale-out task is <c>cluster_scaleout</c>.</para>
+        /// <para>The task type. For a scale-out task, the value is <c>cluster_scaleout</c>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cluster_scaleout</para>

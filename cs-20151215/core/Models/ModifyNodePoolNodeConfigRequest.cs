@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
 {
     public class ModifyNodePoolNodeConfigRequest : TeaModel {
         /// <summary>
-        /// <para>The containerd runtime configurations.</para>
+        /// <para>The containerd runtime configuration.</para>
         /// </summary>
         [NameInMap("containerd_config")]
         [Validation(Required=false)]
@@ -38,7 +38,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         public ModifyNodePoolNodeConfigRequestOsConfig OsConfig { get; set; }
         public class ModifyNodePoolNodeConfigRequestOsConfig : TeaModel {
             /// <summary>
-            /// <para>The hugepage configurations.</para>
+            /// <para>The hugepage configuration.</para>
             /// </summary>
             [NameInMap("hugepage")]
             [Validation(Required=false)]
@@ -71,7 +71,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public long? MaxFailedNodes { get; set; }
 
             /// <summary>
-            /// <para>Nodes in the node pool are updated in batches. This parameter specifies the maximum number of nodes that can be updated in parallel in each batch.</para>
+            /// <para>Node updates in the node pool are performed in batches. This parameter specifies the maximum number of nodes that can be updated in parallel in each batch.</para>
             /// <para>Valid values: 1 to 10.</para>
             /// <para>Default value: 10.</para>
             /// 

@@ -65,7 +65,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             }
 
             /// <summary>
-            /// <para>The version number of the component configuration.</para>
+            /// <para>The configuration revision of the component.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>

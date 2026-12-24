@@ -11,9 +11,6 @@ namespace AlibabaCloud.SDK.CS20151215.Models
     public class InstallClusterAddonsRequest : TeaModel {
         /// <summary>
         /// <para>The request body parameters.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>ags-metrics-collector</para>
         /// </summary>
         [NameInMap("body")]
         [Validation(Required=false)]
@@ -30,7 +27,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public string Config { get; set; }
 
             /// <summary>
-            /// <para>The name of the component. You can call the <a href="https://help.aliyun.com/document_detail/2667939.html">ListAddons</a> operation to query the information about available components, including component names and versions.</para>
+            /// <para>The component name. You can call the <a href="https://help.aliyun.com/document_detail/2667939.html">ListAddons</a> operation to query the information about available components, including the component names and versions.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -41,7 +38,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The version of the component. You can call the <a href="https://help.aliyun.com/document_detail/2667939.html">ListAddons</a> operation to query the information about available components, including component names and versions.</para>
+            /// <para>The component version. You can call the <a href="https://help.aliyun.com/document_detail/2667939.html">ListAddons</a> operation to query the information about available components, including the component names and versions.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>

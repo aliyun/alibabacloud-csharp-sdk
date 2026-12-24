@@ -96,7 +96,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public string Subject { get; set; }
 
             /// <summary>
-            /// <para>The time when the event was generated. The time follows the ISO 8601 standard and includes time zone information.</para>
+            /// <para>The time when the event was generated. The time is in ISO 8601 format and includes time zone information.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2025-05-14T10:00:56+08:00</para>
@@ -145,7 +145,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public long? PageNumber { get; set; }
 
             /// <summary>
-            /// <para>The maximum number of results to display per page.</para>
+            /// <para>The maximum number of results to display on each page.</para>
             /// 
             /// <b>Example:</b>
             /// <para>50</para>

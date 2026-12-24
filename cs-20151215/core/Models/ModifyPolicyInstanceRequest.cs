@@ -13,7 +13,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         /// <para>The governance action of the rule. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><c>deny</c>: Blocks non-compliant deployments.</description></item>
-        /// <item><description><c>warn</c>: Generates an alert.</description></item>
+        /// <item><description><c>warn</c>: Triggers an alert.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -41,10 +41,10 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         public List<string> Namespaces { get; set; }
 
         /// <summary>
-        /// <para>The configuration parameters of the current rule instance. For more information about the rules for parameter settings, see <a href="https://help.aliyun.com/document_detail/359819.html">Container security policy rule library</a>.</para>
+        /// <para>The configuration parameters of the current rule instance. For more information about parameter settings rules, see <a href="https://help.aliyun.com/document_detail/359819.html">Container security policy rule library</a>.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>&quot;restrictedNamespaces&quot;: [ &quot;test&quot; ]</para>
+        /// <para>{&quot;restrictedNamespaces&quot;: [&quot;test&quot;]}</para>
         /// </summary>
         [NameInMap("parameters")]
         [Validation(Required=false)]

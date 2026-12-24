@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
 {
     public class AttachInstancesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The list of node addition information.</para>
+        /// <para>The list of node addition results.</para>
         /// </summary>
         [NameInMap("list")]
         [Validation(Required=false)]

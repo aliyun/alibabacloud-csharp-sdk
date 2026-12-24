@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
 {
     public class UpdateNodePoolComponentInstanceRequest : TeaModel {
         /// <summary>
-        /// <para>The node component configuration.</para>
+        /// <para>The configuration of the node component.</para>
         /// </summary>
         [NameInMap("config")]
         [Validation(Required=false)]
@@ -112,7 +112,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public long? MaxParallelism { get; set; }
 
             /// <summary>
-            /// <para>The automatic pause policy during the node upgrade process. Valid values: NotPause, FirstBatch, and EveryBatch. Default value: NotPause.</para>
+            /// <para>The automatic pause policy during the node upgrade. Valid values: NotPause, FirstBatch, and EveryBatch. Default value: NotPause.</para>
             /// 
             /// <b>Example:</b>
             /// <para>NotPause</para>
@@ -124,7 +124,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         }
 
         /// <summary>
-        /// <para>The node component version.</para>
+        /// <para>The version of the node component.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1.33.3-aliyun.1</para>

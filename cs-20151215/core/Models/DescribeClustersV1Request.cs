@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
 {
     public class DescribeClustersV1Request : TeaModel {
         /// <summary>
-        /// <para>The ID of the cluster.</para>
+        /// <para>The cluster ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>c3fb96524f9274b4495df0f12a6b5****</para>
@@ -20,15 +20,15 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         public string ClusterId { get; set; }
 
         /// <summary>
-        /// <para>The specifications of the cluster. This parameter is valid only when cluster_type is set to ManagedKubernetes and profile is configured. Valid values:</para>
+        /// <para>The cluster specifications. This parameter is valid when cluster_type is set to ManagedKubernetes and profile is configured. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><c>ack.standard</c>: Basic Edition</description></item>
-        /// <item><description><c>ack.pro.small</c>: Pro Edition</description></item>
-        /// <item><description><c>ack.pro.xlarge</c>: Pro XL</description></item>
-        /// <item><description><c>ack.pro.2xlarge</c>: Pro 2XL</description></item>
-        /// <item><description><c>ack.pro.4xlarge</c>: Pro 4XL (contact customer service to apply for whitelist access)</description></item>
+        /// <item><description><c>ack.standard</c>: Basic Edition.</description></item>
+        /// <item><description><c>ack.pro.small</c>: Pro Edition.</description></item>
+        /// <item><description><c>ack.pro.xlarge</c>: Pro XL.</description></item>
+        /// <item><description><c>ack.pro.2xlarge</c>: Pro 2XL.</description></item>
+        /// <item><description><c>ack.pro.4xlarge</c>: Pro 4XL. You must contact customer service to add this specification to the whitelist.</description></item>
         /// </list>
-        /// <para>Pro XL, Pro 2XL, and Pro 4XL are the three tiers provided by &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/ack/ack-managed-and-ack-dedicated/user-guide/ack-pro-provisioned-control-plane">ACK Pro provisioned control plane</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/ack/ack-managed-and-ack-dedicated/user-guide/ack-pro-provisioned-control-plane">ACK Pro provisioned control plane</a>. By pre-allocating and dedicating control plane resources, these tiers ensure that API concurrency and pod scheduling capabilities are consistently maintained at a high level. They are suitable for AI training and inference, ultra-large-scale clusters, and mission-critical workloads.</para>
+        /// <para>Pro XL, Pro 2XL, and Pro 4XL are the three tiers provided by the &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/ack/ack-managed-and-ack-dedicated/user-guide/ack-pro-provisioned-control-plane">ACK Pro provisioned control plane</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/ack/ack-managed-and-ack-dedicated/user-guide/ack-pro-provisioned-control-plane">ACK Pro provisioned control plane</a>. By pre-allocating and dedicating control plane resources, these tiers ensure that API concurrency and pod scheduling capabilities remain consistently at a high level. They are suitable for AI training and inference, ultra-large-scale clusters, and mission-critical workloads.</para>
         /// <para>For more information about the cluster management fees for the Pro Edition and provisioned control plane editions, see &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/ack/ack-managed-and-ack-dedicated/product-overview/cluster-management-fee">Cluster management fees</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/ack/ack-managed-and-ack-dedicated/product-overview/cluster-management-fee">Cluster management fees</a>.</para>
         /// 
         /// <b>Example:</b>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         public string ClusterType { get; set; }
 
         /// <summary>
-        /// <para>The cluster name. Fuzzy match is supported.</para>
+        /// <para>The cluster name. You can use this parameter to perform a fuzzy search.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cluster-demo</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The number of the page to return.</para>
+        /// <para>The current page number.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -84,12 +84,16 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         public long? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The subtype of the cluster. This parameter is valid only when cluster_type is set to ManagedKubernetes. Valid values:</para>
+        /// <para>The cluster subtype. This parameter is valid only when cluster_type is set to ManagedKubernetes. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><c>Default</c>: ACK serverless cluster, including ACK serverless cluster Pro Edition and ACK serverless cluster Basic Edition.</description></item>
-        /// <item><description><c>Edge</c>: ACK Edge cluster, including ACK Edge cluster Pro Edition and ACK Edge cluster Basic Edition.</description></item>
-        /// <item><description><c>Serverless</c>: ACK ACK cluster, including ACK ACK cluster Pro Edition and ACK ACK cluster Basic Edition.</description></item>
-        /// <item><description><c>Lingjun</c>: ACK Lingjun cluster, which provides only the Pro Edition.</description></item>
+        /// <item><description><para><c>Default</c>: ACK serverless cluster, including ACK serverless cluster Pro Edition and ACK serverless cluster Basic Edition.</para>
+        /// </description></item>
+        /// <item><description><para><c>Edge</c>: ACK Edge cluster, including ACK Edge cluster Pro Edition and ACK Edge cluster Basic Edition.</para>
+        /// </description></item>
+        /// <item><description><para><c>Serverless</c>: ACK ACK cluster, including ACK ACK cluster Pro Edition and ACK ACK cluster Basic Edition.</para>
+        /// </description></item>
+        /// <item><description><para><c>Lingjun</c>: ACK Lingjun cluster, which provides only the Pro Edition.</para>
+        /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -100,7 +104,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         public string Profile { get; set; }
 
         /// <summary>
-        /// <para>The region of the cluster. You can specify this parameter to filter clusters in a specific region.</para>
+        /// <para>The region of the cluster. You can specify this parameter to filter the cluster list by region.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou</para>

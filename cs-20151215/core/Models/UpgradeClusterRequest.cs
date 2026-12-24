@@ -12,7 +12,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         /// <term><b>Obsolete</b></term>
         /// 
         /// <summary>
-        /// <para><b>[Deprecated]</b> Do not specify this parameter.</para>
+        /// <para><b>[Deprecated]</b> You do not need to specify this parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>null</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             /// 
             /// <summary>
             /// <para>The maximum number of worker nodes that can be upgraded in parallel per batch.</para>
-            /// <para>During the worker node upgrade process, nodes are upgraded in sequence based on the specified maximum parallelism. The number of nodes upgraded in each batch increases in the sequence of 1, 2, 4, 8, and so on, until the maximum parallelism is reached. After the maximum parallelism is reached, each subsequent batch upgrades the maximum number of nodes in parallel.</para>
+            /// <para>During the worker node upgrade process, nodes are upgraded in sequence based on the specified maximum parallelism. The number of nodes upgraded in each batch increases in the sequence of 1, 2, 4, 8, and so on, until the maximum parallelism is reached. After the maximum parallelism is reached, each batch upgrades the maximum number of nodes in parallel.</para>
             /// 
             /// <b>Example:</b>
             /// <para>3</para>
@@ -75,7 +75,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         /// <term><b>Obsolete</b></term>
         /// 
         /// <summary>
-        /// <para><b>[Deprecated]</b> Use the next_version parameter instead.</para>
+        /// <para><b>[Deprecated]</b> Use the <c>next_version</c> parameter instead.</para>
         /// 
         /// <b>Example:</b>
         /// <para>null</para>

@@ -137,6 +137,9 @@ namespace AlibabaCloud.SDK.CS20151215.Models
 
         /// <summary>
         /// <para>The pagination token.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>0123456789ab4cde8f0123456789abcd</para>
         /// </summary>
         [NameInMap("next_token")]
         [Validation(Required=false)]

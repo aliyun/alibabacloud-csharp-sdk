@@ -10,11 +10,11 @@ namespace AlibabaCloud.SDK.CS20151215.Models
 {
     public class DescribeAddonsRequest : TeaModel {
         /// <summary>
-        /// <para>The cluster profile. Valid values:</para>
+        /// <para>The cluster type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>Default: managed cluster.</description></item>
-        /// <item><description>Serverless: Serverless cluster.</description></item>
-        /// <item><description>Edge: edge cluster.</description></item>
+        /// <item><description><c>Default</c>: managed cluster.</description></item>
+        /// <item><description><c>Serverless</c>: Serverless cluster.</description></item>
+        /// <item><description><c>Edge</c>: edge cluster.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -25,11 +25,11 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         public string ClusterProfile { get; set; }
 
         /// <summary>
-        /// <para>The cluster specifications. You can specify this parameter when you set cluster_type to ManagedKubernetes and configure profile. Valid values:</para>
+        /// <para>If you set <c>cluster_type</c> to <c>ManagedKubernetes</c> and configure <c>profile</c>, you can further specify the cluster specifications.</para>
         /// <list type="bullet">
-        /// <item><description><para>ack.pro.small: ACK Pro.</para>
+        /// <item><description><para><c>ack.pro.small</c>: ACK Pro.</para>
         /// </description></item>
-        /// <item><description><para>ack.standard: ACK Basic. This is the default value if this parameter is left empty.</para>
+        /// <item><description><para><c>ack.standard</c>: ACK Basic. This is the default value if the parameter is left empty.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -42,11 +42,11 @@ namespace AlibabaCloud.SDK.CS20151215.Models
 
         /// <summary>
         /// <list type="bullet">
-        /// <item><description><para>Kubernetes: ACK dedicated cluster.</para>
+        /// <item><description><para><c>Kubernetes</c>: ACK dedicated cluster.</para>
         /// </description></item>
-        /// <item><description><para>ManagedKubernetes: ACK ACK clusters, including ACK ACK clusters (ACK Pro and ACK Basic), ACK Serverless clusters (Pro and Basic), ACK Edge clusters (Pro and Basic), and ACK Lingjun clusters (Pro).</para>
+        /// <item><description><para><c>ManagedKubernetes</c>: ACK managed clusters, including ACK managed clusters (ACK Pro and ACK Basic), ACK Serverless clusters (Pro and Basic editions), ACK Edge clusters (Pro and Basic editions), and ACK Lingjun clusters (Pro edition).</para>
         /// </description></item>
-        /// <item><description><para>ExternalKubernetes: registered cluster.</para>
+        /// <item><description><para><c>ExternalKubernetes</c>: registered cluster.</para>
         /// </description></item>
         /// </list>
         /// 

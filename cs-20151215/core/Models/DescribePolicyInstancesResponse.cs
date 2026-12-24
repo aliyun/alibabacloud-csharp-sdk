@@ -22,7 +22,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
         public List<DescribePolicyInstancesResponseBody> Body { get; set; }
         public class DescribePolicyInstancesResponseBody : TeaModel {
             /// <summary>
-            /// <para>The UID of the policy instance enforcer.</para>
+            /// <para>The UID of the policy instance implementer.</para>
             /// 
             /// <b>Example:</b>
             /// <para>16298168****</para>
@@ -102,12 +102,12 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             public string PolicySeverity { get; set; }
 
             /// <summary>
-            /// <para>The enforcement scope of the policy instance. A value of &quot;*&quot; indicates all namespaces in the cluster. Otherwise, the names of the target namespaces are returned, separated by commas (,).</para>
+            /// <para>The enforcement scope of the policy instance.</para>
+            /// <para>A value of * indicates all namespaces in the cluster.</para>
+            /// <para>Otherwise, the names of the affected namespaces are returned. Multiple namespaces are separated by commas (,).</para>
             /// 
             /// <b>Example:</b>
-            /// <list type="bullet">
-            /// <item><description></description></item>
-            /// </list>
+            /// <para>nwnyxfi</para>
             /// </summary>
             [NameInMap("policy_scope")]
             [Validation(Required=false)]
@@ -132,7 +132,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             /// <term><b>Obsolete</b></term>
             /// 
             /// <summary>
-            /// <para><b>[Deprecated]</b> The creation time. Do not use this parameter.</para>
+            /// <para><b>[Deprecated]</b> The creation time. Do not use this field.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2024-10-29T18:09:12+08:00</para>
@@ -145,7 +145,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             /// <term><b>Obsolete</b></term>
             /// 
             /// <summary>
-            /// <para><b>[Deprecated]</b> The update time. Do not use this parameter.</para>
+            /// <para><b>[Deprecated]</b> The update time. Do not use this field.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2024-10-29T18:09:12+08:00</para>
@@ -158,7 +158,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             /// <term><b>Obsolete</b></term>
             /// 
             /// <summary>
-            /// <para><b>[Deprecated]</b> The resource ID. Do not use this parameter.</para>
+            /// <para><b>[Deprecated]</b> The resource ID. Do not use this field.</para>
             /// 
             /// <b>Example:</b>
             /// <para>123456***</para>
@@ -171,7 +171,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             /// <term><b>Obsolete</b></term>
             /// 
             /// <summary>
-            /// <para><b>[Deprecated]</b> The count of processed violations in the cluster. Do not use this parameter.</para>
+            /// <para><b>[Deprecated]</b> The count of processed violations in the cluster. Do not use this field.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -184,7 +184,7 @@ namespace AlibabaCloud.SDK.CS20151215.Models
             /// <term><b>Obsolete</b></term>
             /// 
             /// <summary>
-            /// <para><b>[Deprecated]</b> The deletion status. Do not use this parameter.</para>
+            /// <para><b>[Deprecated]</b> The deletion status. Do not use this field.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
