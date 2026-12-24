@@ -24,6 +24,20 @@ namespace AlibabaCloud.SDK.AgentHITLData20260810.Models
         public string ActionPlan { get; set; }
 
         /// <summary>
+        /// <para>The execution scenario of the agent.</para>
+        /// <list type="bullet">
+        /// <item><description>Chat</description></item>
+        /// <item><description>ScheduledTask</description></item>
+        /// </list>
+        /// 
+        /// <b>Example:</b>
+        /// <para>Chat</para>
+        /// </summary>
+        [NameInMap("AgentScene")]
+        [Validation(Required=false)]
+        public string AgentScene { get; set; }
+
+        /// <summary>
         /// <para>The ID of the approval ticket. You can use this ID to query the details of the approval ticket or process the approval ticket.</para>
         /// 
         /// <b>Example:</b>

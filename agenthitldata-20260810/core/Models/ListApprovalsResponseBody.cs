@@ -17,6 +17,20 @@ namespace AlibabaCloud.SDK.AgentHITLData20260810.Models
         public List<ListApprovalsResponseBodyApprovals> Approvals { get; set; }
         public class ListApprovalsResponseBodyApprovals : TeaModel {
             /// <summary>
+            /// <para>The execution scenario of the agent.</para>
+            /// <list type="bullet">
+            /// <item><description>Chat</description></item>
+            /// <item><description>ScheduledTask</description></item>
+            /// </list>
+            /// 
+            /// <b>Example:</b>
+            /// <para>Chat</para>
+            /// </summary>
+            [NameInMap("AgentScene")]
+            [Validation(Required=false)]
+            public string AgentScene { get; set; }
+
+            /// <summary>
             /// <para>The approval ID. Use this ID to query approval details or process the approval.</para>
             /// 
             /// <b>Example:</b>
