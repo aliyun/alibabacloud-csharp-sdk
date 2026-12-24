@@ -17,6 +17,13 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public List<ListLlmTemplatesResponseBodyData> Data { get; set; }
         public class ListLlmTemplatesResponseBodyData : TeaModel {
             /// <summary>
+            /// <para>When querying by model group, only wuying-plan returns capability codes consistent with the model catalog. An empty array is returned if no matching capabilities are found, and the field is omitted if no model pool data is matched.</para>
+            /// </summary>
+            [NameInMap("Capabilities")]
+            [Validation(Required=false)]
+            public List<string> Capabilities { get; set; }
+
+            /// <summary>
             /// <para>The model configuration JSON object.</para>
             /// 
             /// <b>Example:</b>
