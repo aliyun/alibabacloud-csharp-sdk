@@ -1,3 +1,7 @@
+2026-12-24 Version: 11.16.0
+- Support API ChangeGatewayChargeType.
+
+
 2026-12-23 Version: 11.15.1
 - Update API ListConsumerConsoleSummaries: add response parameters Body.data.agentIdentityImportEnabled.
 
