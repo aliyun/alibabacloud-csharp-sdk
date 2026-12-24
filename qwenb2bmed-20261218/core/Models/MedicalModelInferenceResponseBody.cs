@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.QwenB2BMed20261218.Models
 {
     public class MedicalModelInferenceResponseBody : TeaModel {
         /// <summary>
-        /// <para>The optional list of audio frames in the response. It can be empty or omitted when no audio is present.</para>
+        /// <para>The optional list of audio frames in the response. This list can be empty or omitted when no audio is present.</para>
         /// </summary>
         [NameInMap("audioFrames")]
         [Validation(Required=false)]
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.QwenB2BMed20261218.Models
             public string Data { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether it is the last audio frame.</para>
+            /// <para>Indicates whether this is the last audio frame.</para>
             /// </summary>
             [NameInMap("last")]
             [Validation(Required=false)]
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.QwenB2BMed20261218.Models
             public string RequestId { get; set; }
 
             /// <summary>
-            /// <para>The audio or error frame type.</para>
+            /// <para>The type of the audio or error frame.</para>
             /// 
             /// <b>Example:</b>
             /// <para>audio</para>
@@ -76,14 +76,14 @@ namespace AlibabaCloud.SDK.QwenB2BMed20261218.Models
         }
 
         /// <summary>
-        /// <para>The information used to associate response frames with the original business request and session.</para>
+        /// <para>The information used to associate the response frame with the original business request and session.</para>
         /// </summary>
         [NameInMap("communication")]
         [Validation(Required=false)]
         public MedicalModelInferenceResponseBodyCommunication Communication { get; set; }
         public class MedicalModelInferenceResponseBodyCommunication : TeaModel {
             /// <summary>
-            /// <para>The same as the business request ID when present.</para>
+            /// <para>The business request ID, which is the same as the original request ID when present.</para>
             /// 
             /// <b>Example:</b>
             /// <para>med-model-text-001</para>
@@ -93,7 +93,7 @@ namespace AlibabaCloud.SDK.QwenB2BMed20261218.Models
             public string RequestId { get; set; }
 
             /// <summary>
-            /// <para>The business response frame identifier.</para>
+            /// <para>The business response frame ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -115,7 +115,7 @@ namespace AlibabaCloud.SDK.QwenB2BMed20261218.Models
         }
 
         /// <summary>
-        /// <para>The business data returned in this response, including messages and optional extension information.</para>
+        /// <para>The business data returned in this response, including messages and optional extended information.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
@@ -132,21 +132,21 @@ namespace AlibabaCloud.SDK.QwenB2BMed20261218.Models
             public object Debug { get; set; }
 
             /// <summary>
-            /// <para>The business extension information, which may include inputResources.</para>
+            /// <para>The business extended information, which may include inputResources.</para>
             /// </summary>
             [NameInMap("extraInfo")]
             [Validation(Required=false)]
             public MedicalModelInferenceResponseBodyDataExtraInfo ExtraInfo { get; set; }
             public class MedicalModelInferenceResponseBodyDataExtraInfo : TeaModel {
                 /// <summary>
-                /// <para>The transfer results of the input resources for the current round.</para>
+                /// <para>The transfer results of the input resources for this round.</para>
                 /// </summary>
                 [NameInMap("inputResources")]
                 [Validation(Required=false)]
                 public List<MedicalModelInferenceResponseBodyDataExtraInfoInputResources> InputResources { get; set; }
                 public class MedicalModelInferenceResponseBodyDataExtraInfoInputResources : TeaModel {
                     /// <summary>
-                    /// <para>The original content block index.</para>
+                    /// <para>The index of the original content block.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1</para>
@@ -156,7 +156,7 @@ namespace AlibabaCloud.SDK.QwenB2BMed20261218.Models
                     public int? ContentIndex { get; set; }
 
                     /// <summary>
-                    /// <para>The resource file name.</para>
+                    /// <para>The name of the resource file.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>report.png</para>
@@ -166,7 +166,7 @@ namespace AlibabaCloud.SDK.QwenB2BMed20261218.Models
                     public string FileName { get; set; }
 
                     /// <summary>
-                    /// <para>The resource ID after transfer.</para>
+                    /// <para>The ID of the transferred resource.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>ws_123</para>
@@ -186,7 +186,7 @@ namespace AlibabaCloud.SDK.QwenB2BMed20261218.Models
                     public string Type { get; set; }
 
                     /// <summary>
-                    /// <para>The resource URL after transfer.</para>
+                    /// <para>The URL of the transferred resource.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para><a href="https://example.com/report.png">https://example.com/report.png</a></para>
@@ -217,7 +217,7 @@ namespace AlibabaCloud.SDK.QwenB2BMed20261218.Models
                 public object Content { get; set; }
 
                 /// <summary>
-                /// <para>The extension metadata associated with this message.</para>
+                /// <para>The extended metadata associated with this message.</para>
                 /// </summary>
                 [NameInMap("metaData")]
                 [Validation(Required=false)]
@@ -244,14 +244,14 @@ namespace AlibabaCloud.SDK.QwenB2BMed20261218.Models
                     public object Content { get; set; }
 
                     /// <summary>
-                    /// <para>The optional additional list in compatible responses.</para>
+                    /// <para>The optional additional list in the compatibility response.</para>
                     /// </summary>
                     [NameInMap("multiLoad")]
                     [Validation(Required=false)]
                     public List<MedicalModelInferenceResponseBodyDataMessagesMetaDataMultiLoad> MultiLoad { get; set; }
                     public class MedicalModelInferenceResponseBodyDataMessagesMetaDataMultiLoad : TeaModel {
                         /// <summary>
-                        /// <para>The optional additional item content.</para>
+                        /// <para>The content of the optional additional item.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>{&quot;list&quot;:[{&quot;image_url&quot;:&quot;<a href="https://example.com/image.jpg%22,%22image_width%22:%22800%22,%22image_height%22:%22600%22%7D%5D%7D">https://example.com/image.jpg&quot;,&quot;image_width&quot;:&quot;800&quot;,&quot;image_height&quot;:&quot;600&quot;}]}</a></para>
@@ -261,7 +261,7 @@ namespace AlibabaCloud.SDK.QwenB2BMed20261218.Models
                         public object Content { get; set; }
 
                         /// <summary>
-                        /// <para>The optional additional item correlation identifier.</para>
+                        /// <para>The correlation ID of the optional additional item.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>image_waterfall_1</para>
@@ -271,7 +271,7 @@ namespace AlibabaCloud.SDK.QwenB2BMed20261218.Models
                         public string SourceSeq { get; set; }
 
                         /// <summary>
-                        /// <para>The optional additional item type.</para>
+                        /// <para>The type of the optional additional item.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>image_waterfall</para>
@@ -283,7 +283,7 @@ namespace AlibabaCloud.SDK.QwenB2BMed20261218.Models
                     }
 
                     /// <summary>
-                    /// <para>The optional message correlation identifier.</para>
+                    /// <para>The optional message correlation ID.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>bar_thinking_1</para>
@@ -336,7 +336,7 @@ namespace AlibabaCloud.SDK.QwenB2BMed20261218.Models
         public MedicalModelInferenceResponseBodyError Error { get; set; }
         public class MedicalModelInferenceResponseBodyError : TeaModel {
             /// <summary>
-            /// <para>The business error code for the client to identify the failure type.</para>
+            /// <para>The business error code used by the client to identify the failure type.</para>
             /// 
             /// <b>Example:</b>
             /// <para>INVALID_REQUEST_ERROR</para>
@@ -356,7 +356,7 @@ namespace AlibabaCloud.SDK.QwenB2BMed20261218.Models
             public string Message { get; set; }
 
             /// <summary>
-            /// <para>The business request correlation ID of the failed call, used for troubleshooting.</para>
+            /// <para>The business request correlation ID of the failed call, used to troubleshoot the issue.</para>
             /// 
             /// <b>Example:</b>
             /// <para>med-model-text-001</para>
@@ -368,7 +368,7 @@ namespace AlibabaCloud.SDK.QwenB2BMed20261218.Models
         }
 
         /// <summary>
-        /// <para>The optional business request correlation ID. For the POP request ID, see x-acs-request-id.</para>
+        /// <para>The optional business request correlation ID. For the POP request ID, refer to x-acs-request-id.</para>
         /// 
         /// <b>Example:</b>
         /// <para>med-model-text-001</para>

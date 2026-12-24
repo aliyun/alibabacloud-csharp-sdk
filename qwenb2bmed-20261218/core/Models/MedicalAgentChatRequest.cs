@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.QwenB2BMed20261218.Models
 {
     public class MedicalAgentChatRequest : TeaModel {
         /// <summary>
-        /// <para>Required. Specify requestId, sessionId, and historyOwner. If the credential is not bound to a fixed application, you must also specify appId.</para>
+        /// <para>The correlation ID, session ID, and application identity information for the current request.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("communication")]
@@ -18,7 +18,7 @@ namespace AlibabaCloud.SDK.QwenB2BMed20261218.Models
         public MedicalAgentChatRequestCommunication Communication { get; set; }
         public class MedicalAgentChatRequestCommunication : TeaModel {
             /// <summary>
-            /// <para>Conditionally required. You can omit this parameter if the credential is bound to a fixed application. If you specify this parameter, the value must match the bound value. This parameter is required if the credential is not bound to an application. If the credential restricts available applications, specify an authorized application ID. Otherwise, you can customize the name. The value must be a non-empty string up to 256 UTF-16 code units in length. It cannot contain leading or trailing whitespace characters or control characters.</para>
+            /// <para>The business application ID, such as my-app. This parameter is required for standard OpenAPI calls. You can omit it only when the service provider has configured a fixed application binding and allows omission. The value must comply with the binding and authorization. This value is not issued by the activation API.</para>
             /// 
             /// <b>Example:</b>
             /// <para>my-app</para>
@@ -28,7 +28,7 @@ namespace AlibabaCloud.SDK.QwenB2BMed20261218.Models
             public string AppId { get; set; }
 
             /// <summary>
-            /// <para>Optional string. If omitted, no default value is added and the parameter is passed as is. It is not used for authentication.</para>
+            /// <para>The optional business scenario tag.</para>
             /// 
             /// <b>Example:</b>
             /// <para>medical-qa</para>
@@ -38,7 +38,7 @@ namespace AlibabaCloud.SDK.QwenB2BMed20261218.Models
             public string AppScene { get; set; }
 
             /// <summary>
-            /// <para>Required. GATEWAY indicates that the service manages the history. CLIENT indicates that you provide the history. Ensure session persistence by keeping the value consistent within the same session.</para>
+            /// <para>Required for each request. Valid values: CLIENT and GATEWAY. When using medical_report, we recommend using a new sessionId and specifying CLIENT to pass only the current question and PDF. For follow-up conversations in med_qa, the history owner must remain unchanged.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -49,7 +49,7 @@ namespace AlibabaCloud.SDK.QwenB2BMed20261218.Models
             public string HistoryOwner { get; set; }
 
             /// <summary>
-            /// <para>Required. Use the same value as the X-Request-Id request header. The value must be 1 to 128 characters in length and can contain only letters, digits, periods, underscores, and hyphens. Colons are not allowed. The value cannot start with gw-ingress-.</para>
+            /// <para>The business request ID for each request. The value must match the regular expression [A-Za-z0-9._-]{1,128} and cannot start with gw-ingress-. If X-Request-Id is also passed, it must be consistent with the body. For troubleshooting, refer to the x-acs-request-id response header.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.QwenB2BMed20261218.Models
             public string RequestId { get; set; }
 
             /// <summary>
-            /// <para>Required. Generate the value for the first call and reuse it for subsequent calls in the same session. The value must be 1 to 128 characters in length and can contain only letters, digits, periods, underscores, and hyphens. Colons are not allowed.</para>
+            /// <para>The session ID. The value must match the regular expression [A-Za-z0-9._-]{1,128}. For follow-up conversations, keep the account, application, user ID (communication.userInfo.userId), and session ID consistent. For anonymous calls, assign different session IDs to different end users.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -71,14 +71,14 @@ namespace AlibabaCloud.SDK.QwenB2BMed20261218.Models
             public string SessionId { get; set; }
 
             /// <summary>
-            /// <para>Optional object. If omitted, the user identity remains anonymous. If explicitly provided, it is validated against the credential rules.</para>
+            /// <para>The business user and device information provided by the customer.</para>
             /// </summary>
             [NameInMap("userInfo")]
             [Validation(Required=false)]
             public MedicalAgentChatRequestCommunicationUserInfo UserInfo { get; set; }
             public class MedicalAgentChatRequestCommunicationUserInfo : TeaModel {
                 /// <summary>
-                /// <para>Optional string. The value can be up to 256 UTF-16 code units in length. For media requests, the value must be non-empty and cannot contain control characters.</para>
+                /// <para>The device ID on the customer side.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>device-001</para>
@@ -88,7 +88,7 @@ namespace AlibabaCloud.SDK.QwenB2BMed20261218.Models
                 public string DeviceId { get; set; }
 
                 /// <summary>
-                /// <para>Optional. The value must be a non-empty string up to 256 UTF-16 code units in length. It cannot contain leading or trailing whitespace characters or control characters.</para>
+                /// <para>The business user ID in the customer application.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>user-001</para>
@@ -98,7 +98,7 @@ namespace AlibabaCloud.SDK.QwenB2BMed20261218.Models
                 public string UserId { get; set; }
 
                 /// <summary>
-                /// <para>Optional string. If omitted, no default value is added.</para>
+                /// <para>The user IP address declared by the customer.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>192.0.2.10</para>
@@ -108,7 +108,7 @@ namespace AlibabaCloud.SDK.QwenB2BMed20261218.Models
                 public string UserIp { get; set; }
 
                 /// <summary>
-                /// <para>Optional string. If omitted, no default value is added.</para>
+                /// <para>The username on the customer side.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Sample user</para>
@@ -122,7 +122,7 @@ namespace AlibabaCloud.SDK.QwenB2BMed20261218.Models
         }
 
         /// <summary>
-        /// <para>Required. Pass an object that contains messages.</para>
+        /// <para>The business data that carries the messages for the current request.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("data")]
@@ -130,7 +130,7 @@ namespace AlibabaCloud.SDK.QwenB2BMed20261218.Models
         public MedicalAgentChatRequestData Data { get; set; }
         public class MedicalAgentChatRequestData : TeaModel {
             /// <summary>
-            /// <para>Required. Provide a non-empty array of messages in conversational order. Each item must include role and content. The last message must be the user message for the current turn.</para>
+            /// <para>The list of messages arranged in conversation order.</para>
             /// <para>This parameter is required.</para>
             /// </summary>
             [NameInMap("messages")]
@@ -138,7 +138,7 @@ namespace AlibabaCloud.SDK.QwenB2BMed20261218.Models
             public List<MedicalAgentChatRequestDataMessages> Messages { get; set; }
             public class MedicalAgentChatRequestDataMessages : TeaModel {
                 /// <summary>
-                /// <para>Required. For medical Q&amp;A, you can specify a text or image-text content block. For report interpretation, use an array and provide both a non-empty text block and a file block with type set to file_url. Specify the PDF URL in fileUrl.url.</para>
+                /// <para>The text or image-text content block. For medical Q&amp;A, you can pass text or image-text content blocks. For report interpretation, you must pass an array of content blocks that includes both non-empty text and at least one file_url. Images are not supported.</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -149,7 +149,7 @@ namespace AlibabaCloud.SDK.QwenB2BMed20261218.Models
                 public object Content { get; set; }
 
                 /// <summary>
-                /// <para>Required. Set to user for the current message. For historical messages, set to user or assistant in conversational order.</para>
+                /// <para>The sender of the message.</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -164,7 +164,7 @@ namespace AlibabaCloud.SDK.QwenB2BMed20261218.Models
         }
 
         /// <summary>
-        /// <para>Required. Specify directAgent. Explicitly specify the Boolean value for responseStreaming.</para>
+        /// <para>The medical service parameters.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("params")]
@@ -172,7 +172,7 @@ namespace AlibabaCloud.SDK.QwenB2BMed20261218.Models
         public MedicalAgentChatRequestParams Params { get; set; }
         public class MedicalAgentChatRequestParams : TeaModel {
             /// <summary>
-            /// <para>Optional. For medical Q&amp;A that supports deep thinking, set to the string &quot;true&quot; to enable it or &quot;false&quot; to disable it.</para>
+            /// <para>The deep thinking switch. The value is a string.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -182,7 +182,7 @@ namespace AlibabaCloud.SDK.QwenB2BMed20261218.Models
             public string Deepthink { get; set; }
 
             /// <summary>
-            /// <para>Required. Set to med_qa for medical Q&amp;A. Set to medical_report for physical examination report interpretation. You must have activated this capability and submitted a text question and a PDF file in the current turn.</para>
+            /// <para>Required. The type of medical service. Set to med_qa for medical Q&amp;A, and medical_report for single-turn PDF health report interpretation.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -193,14 +193,14 @@ namespace AlibabaCloud.SDK.QwenB2BMed20261218.Models
             public string DirectAgent { get; set; }
 
             /// <summary>
-            /// <para>Optional. After you activate voice output, set to true to read the response aloud. Set to false or omit this parameter to skip audio requests.</para>
+            /// <para>The HTTP audio output switch.</para>
             /// </summary>
             [NameInMap("outputAudio")]
             [Validation(Required=false)]
             public bool? OutputAudio { get; set; }
 
             /// <summary>
-            /// <para>Explicitly specify a JSON Boolean value. Set to false to return a complete JSON response or true to return an SSE stream. If omitted, the service returns an SSE stream if the received Accept header includes text/event-stream or X-DashScope-SSE is set to enable. Otherwise, it returns a complete JSON response.</para>
+            /// <para>Specifies whether to return an SSE stream. A value of true selects SSE, and false selects complete JSON. Explicit values take precedence. If omitted, you can select SSE by using the Accept: text/event-stream header. We recommend that you explicitly specify this parameter.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
