@@ -878,6 +878,10 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622
             {
                 query["TaskId"] = request.TaskId;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UseNewCommercialFlow))
+            {
+                query["UseNewCommercialFlow"] = request.UseNewCommercialFlow;
+            }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
@@ -955,6 +959,10 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TaskId))
             {
                 query["TaskId"] = request.TaskId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UseNewCommercialFlow))
+            {
+                query["UseNewCommercialFlow"] = request.UseNewCommercialFlow;
             }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
@@ -1076,6 +1084,10 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622
             {
                 body["TaskId"] = request.TaskId;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UseNewCommercialFlow))
+            {
+                body["UseNewCommercialFlow"] = request.UseNewCommercialFlow;
+            }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
@@ -1160,6 +1172,10 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TaskId))
             {
                 body["TaskId"] = request.TaskId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UseNewCommercialFlow))
+            {
+                body["UseNewCommercialFlow"] = request.UseNewCommercialFlow;
             }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {

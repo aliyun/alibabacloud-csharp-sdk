@@ -56,6 +56,10 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622.Models
             [Validation(Required=false)]
             public string FileName { get; set; }
 
+            [NameInMap("TopUpRequired")]
+            [Validation(Required=false)]
+            public bool? TopUpRequired { get; set; }
+
         }
 
         /// <summary>

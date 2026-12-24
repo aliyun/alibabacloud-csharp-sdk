@@ -155,6 +155,10 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622.Models
             [Validation(Required=false)]
             public long? CostTime { get; set; }
 
+            [NameInMap("CreditsDeducted")]
+            [Validation(Required=false)]
+            public bool? CreditsDeducted { get; set; }
+
             /// <summary>
             /// <para>The error message returned when the task fails.</para>
             /// 
@@ -279,6 +283,10 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622.Models
             [NameInMap("Fonts")]
             [Validation(Required=false)]
             public Dictionary<string, List<string>> Fonts { get; set; }
+
+            [NameInMap("FullPreviewAllowed")]
+            [Validation(Required=false)]
+            public bool? FullPreviewAllowed { get; set; }
 
             /// <summary>
             /// <para>The ID of the organization to which the task belongs.</para>

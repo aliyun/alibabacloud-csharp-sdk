@@ -125,6 +125,10 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622.Models
         [Validation(Required=false)]
         public string TaskId { get; set; }
 
+        [NameInMap("UseNewCommercialFlow")]
+        [Validation(Required=false)]
+        public bool? UseNewCommercialFlow { get; set; }
+
     }
 
 }

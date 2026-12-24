@@ -26,6 +26,50 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622.Models
         [Validation(Required=false)]
         public ListTranslationTasksResponseBodyData Data { get; set; }
         public class ListTranslationTasksResponseBodyData : TeaModel {
+            [NameInMap("Concurrency")]
+            [Validation(Required=false)]
+            public ListTranslationTasksResponseBodyDataConcurrency Concurrency { get; set; }
+            public class ListTranslationTasksResponseBodyDataConcurrency : TeaModel {
+                [NameInMap("Categories")]
+                [Validation(Required=false)]
+                public List<ListTranslationTasksResponseBodyDataConcurrencyCategories> Categories { get; set; }
+                public class ListTranslationTasksResponseBodyDataConcurrencyCategories : TeaModel {
+                    /// <summary>
+                    /// <b>Example:</b>
+                    /// <para>1</para>
+                    /// </summary>
+                    [NameInMap("Limit")]
+                    [Validation(Required=false)]
+                    public int? Limit { get; set; }
+
+                    /// <summary>
+                    /// <b>Example:</b>
+                    /// <para>1</para>
+                    /// </summary>
+                    [NameInMap("ProcessingTaskCount")]
+                    [Validation(Required=false)]
+                    public long? ProcessingTaskCount { get; set; }
+
+                    /// <summary>
+                    /// <b>Example:</b>
+                    /// <para>OFFICE</para>
+                    /// </summary>
+                    [NameInMap("Type")]
+                    [Validation(Required=false)]
+                    public string Type { get; set; }
+
+                }
+
+                /// <summary>
+                /// <b>Example:</b>
+                /// <para>FREE</para>
+                /// </summary>
+                [NameInMap("SeatTier")]
+                [Validation(Required=false)]
+                public string SeatTier { get; set; }
+
+            }
+
             /// <summary>
             /// <para>The data list.</para>
             /// </summary>
