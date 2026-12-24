@@ -5447,6 +5447,10 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809
             {
                 body["SceneCode"] = request.SceneCode;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SceneId))
+            {
+                body["SceneId"] = request.SceneId;
+            }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
@@ -5542,6 +5546,10 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SceneCode))
             {
                 body["SceneCode"] = request.SceneCode;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SceneId))
+            {
+                body["SceneId"] = request.SceneId;
             }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
@@ -8150,6 +8158,10 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809
             {
                 query["MerchantBizId"] = request.MerchantBizId;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SceneId))
+            {
+                query["SceneId"] = request.SceneId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SourceFacePictureUrl))
             {
                 query["SourceFacePictureUrl"] = request.SourceFacePictureUrl;
@@ -8225,6 +8237,10 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MerchantBizId))
             {
                 query["MerchantBizId"] = request.MerchantBizId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SceneId))
+            {
+                query["SceneId"] = request.SceneId;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SourceFacePictureUrl))
             {
@@ -8827,6 +8843,10 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809
             {
                 body["SceneCode"] = request.SceneCode;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SceneId))
+            {
+                body["SceneId"] = request.SceneId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SourceFacePicture))
             {
                 body["SourceFacePicture"] = request.SourceFacePicture;
@@ -8942,6 +8962,10 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SceneCode))
             {
                 body["SceneCode"] = request.SceneCode;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SceneId))
+            {
+                body["SceneId"] = request.SceneId;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SourceFacePicture))
             {
@@ -9423,6 +9447,10 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809
             {
                 query["ProductCode"] = request.ProductCode;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SceneId))
+            {
+                query["SceneId"] = request.SceneId;
+            }
             Dictionary<string, object> body = new Dictionary<string, object>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FacePictureBase64))
             {
@@ -9499,6 +9527,10 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ProductCode))
             {
                 query["ProductCode"] = request.ProductCode;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SceneId))
+            {
+                query["SceneId"] = request.SceneId;
             }
             Dictionary<string, object> body = new Dictionary<string, object>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FacePictureBase64))
@@ -10559,6 +10591,10 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809
             {
                 query["ReturnFaces"] = request.ReturnFaces;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SceneId))
+            {
+                query["SceneId"] = request.SceneId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SourceFacePictureFile))
             {
                 query["SourceFacePictureFile"] = request.SourceFacePictureFile;
@@ -10671,6 +10707,10 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ReturnFaces))
             {
                 query["ReturnFaces"] = request.ReturnFaces;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SceneId))
+            {
+                query["SceneId"] = request.SceneId;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SourceFacePictureFile))
             {
@@ -12756,6 +12796,10 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809
             {
                 query["SceneCode"] = request.SceneCode;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SceneId))
+            {
+                query["SceneId"] = request.SceneId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SecurityLevel))
             {
                 query["SecurityLevel"] = request.SecurityLevel;
@@ -13053,6 +13097,10 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SceneCode))
             {
                 query["SceneCode"] = request.SceneCode;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SceneId))
+            {
+                query["SceneId"] = request.SceneId;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SecurityLevel))
             {

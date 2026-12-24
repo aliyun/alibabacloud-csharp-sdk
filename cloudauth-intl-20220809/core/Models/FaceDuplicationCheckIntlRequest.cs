@@ -159,6 +159,10 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
         [Validation(Required=false)]
         public string SceneCode { get; set; }
 
+        [NameInMap("SceneId")]
+        [Validation(Required=false)]
+        public string SceneId { get; set; }
+
         /// <summary>
         /// <para>The Base64-encoded portrait photo.</para>
         /// 
