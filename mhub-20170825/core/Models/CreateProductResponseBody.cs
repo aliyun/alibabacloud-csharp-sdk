@@ -10,6 +10,8 @@ namespace AlibabaCloud.SDK.Mhub20170825.Models
 {
     public class CreateProductResponseBody : TeaModel {
         /// <summary>
+        /// <para>The ID of the project, which uniquely identifies the project.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>123456</para>
         /// </summary>
@@ -18,6 +20,8 @@ namespace AlibabaCloud.SDK.Mhub20170825.Models
         public long? ProductId { get; set; }
 
         /// <summary>
+        /// <para>The ID of the request.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>126D4DDD-05A5-49B1-B18C-39C4A929BFB2</para>
         /// </summary>

@@ -18,6 +18,9 @@ namespace AlibabaCloud.SDK.Mhub20170825
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            this._productId = "Mhub";
+            AlibabaCloud.GatewayPop.Client gatewayClient = new AlibabaCloud.GatewayPop.Client();
+            this._spi = gatewayClient;
             this._endpointRule = "regional";
             CheckConfig(config);
             this._endpoint = GetEndpoint("mhub", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
@@ -37,6 +40,11 @@ namespace AlibabaCloud.SDK.Mhub20170825
             return AlibabaCloud.EndpointUtil.Common.GetEndpointRules(productId, regionId, endpointRule, network, suffix);
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates a new application in a specified workspace.</para>
+        /// </summary>
+        /// 
         /// <param name="request">
         /// CreateAppRequest
         /// </param>
@@ -54,6 +62,14 @@ namespace AlibabaCloud.SDK.Mhub20170825
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BundleId))
             {
                 query["BundleId"] = request.BundleId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ComplianceConfirmed))
+            {
+                query["ComplianceConfirmed"] = request.ComplianceConfirmed;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DataRegion))
+            {
+                query["DataRegion"] = request.DataRegion;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EncodedIcon))
             {
@@ -98,6 +114,11 @@ namespace AlibabaCloud.SDK.Mhub20170825
             return TeaModel.ToObject<CreateAppResponse>(CallApi(params_, req, runtime));
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates a new application in a specified workspace.</para>
+        /// </summary>
+        /// 
         /// <param name="request">
         /// CreateAppRequest
         /// </param>
@@ -115,6 +136,14 @@ namespace AlibabaCloud.SDK.Mhub20170825
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BundleId))
             {
                 query["BundleId"] = request.BundleId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ComplianceConfirmed))
+            {
+                query["ComplianceConfirmed"] = request.ComplianceConfirmed;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DataRegion))
+            {
+                query["DataRegion"] = request.DataRegion;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EncodedIcon))
             {
@@ -159,6 +188,11 @@ namespace AlibabaCloud.SDK.Mhub20170825
             return TeaModel.ToObject<CreateAppResponse>(await CallApiAsync(params_, req, runtime));
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates a new application in a specified workspace.</para>
+        /// </summary>
+        /// 
         /// <param name="request">
         /// CreateAppRequest
         /// </param>
@@ -172,6 +206,11 @@ namespace AlibabaCloud.SDK.Mhub20170825
             return CreateAppWithOptions(request, runtime);
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates a new application in a specified workspace.</para>
+        /// </summary>
+        /// 
         /// <param name="request">
         /// CreateAppRequest
         /// </param>
@@ -185,6 +224,11 @@ namespace AlibabaCloud.SDK.Mhub20170825
             return await CreateAppWithOptionsAsync(request, runtime);
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates a workspace. A workspace is a group of applications used to manage a set of related applications.</para>
+        /// </summary>
+        /// 
         /// <param name="request">
         /// CreateProductRequest
         /// </param>
@@ -226,6 +270,11 @@ namespace AlibabaCloud.SDK.Mhub20170825
             return TeaModel.ToObject<CreateProductResponse>(CallApi(params_, req, runtime));
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates a workspace. A workspace is a group of applications used to manage a set of related applications.</para>
+        /// </summary>
+        /// 
         /// <param name="request">
         /// CreateProductRequest
         /// </param>
@@ -267,6 +316,11 @@ namespace AlibabaCloud.SDK.Mhub20170825
             return TeaModel.ToObject<CreateProductResponse>(await CallApiAsync(params_, req, runtime));
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates a workspace. A workspace is a group of applications used to manage a set of related applications.</para>
+        /// </summary>
+        /// 
         /// <param name="request">
         /// CreateProductRequest
         /// </param>
@@ -280,6 +334,11 @@ namespace AlibabaCloud.SDK.Mhub20170825
             return CreateProductWithOptions(request, runtime);
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates a workspace. A workspace is a group of applications used to manage a set of related applications.</para>
+        /// </summary>
+        /// 
         /// <param name="request">
         /// CreateProductRequest
         /// </param>
@@ -293,6 +352,11 @@ namespace AlibabaCloud.SDK.Mhub20170825
             return await CreateProductWithOptionsAsync(request, runtime);
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes an application. Deleted applications cannot be recovered. If you delete an application that has been published, normal business operations may be affected. Before deleting, make sure you are aware of this risk.</para>
+        /// </summary>
+        /// 
         /// <param name="request">
         /// DeleteAppRequest
         /// </param>
@@ -330,6 +394,11 @@ namespace AlibabaCloud.SDK.Mhub20170825
             return TeaModel.ToObject<DeleteAppResponse>(CallApi(params_, req, runtime));
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes an application. Deleted applications cannot be recovered. If you delete an application that has been published, normal business operations may be affected. Before deleting, make sure you are aware of this risk.</para>
+        /// </summary>
+        /// 
         /// <param name="request">
         /// DeleteAppRequest
         /// </param>
@@ -367,6 +436,11 @@ namespace AlibabaCloud.SDK.Mhub20170825
             return TeaModel.ToObject<DeleteAppResponse>(await CallApiAsync(params_, req, runtime));
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes an application. Deleted applications cannot be recovered. If you delete an application that has been published, normal business operations may be affected. Before deleting, make sure you are aware of this risk.</para>
+        /// </summary>
+        /// 
         /// <param name="request">
         /// DeleteAppRequest
         /// </param>
@@ -380,6 +454,11 @@ namespace AlibabaCloud.SDK.Mhub20170825
             return DeleteAppWithOptions(request, runtime);
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes an application. Deleted applications cannot be recovered. If you delete an application that has been published, normal business operations may be affected. Before deleting, make sure you are aware of this risk.</para>
+        /// </summary>
+        /// 
         /// <param name="request">
         /// DeleteAppRequest
         /// </param>
@@ -393,6 +472,17 @@ namespace AlibabaCloud.SDK.Mhub20170825
             return await DeleteAppWithOptionsAsync(request, runtime);
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes a workspace.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h1>Before you begin</h1>
+        /// <para>Delete all applications in the workspace to ensure that the workspace is empty.</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// DeleteProductRequest
         /// </param>
@@ -430,6 +520,17 @@ namespace AlibabaCloud.SDK.Mhub20170825
             return TeaModel.ToObject<DeleteProductResponse>(CallApi(params_, req, runtime));
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes a workspace.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h1>Before you begin</h1>
+        /// <para>Delete all applications in the workspace to ensure that the workspace is empty.</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// DeleteProductRequest
         /// </param>
@@ -467,6 +568,17 @@ namespace AlibabaCloud.SDK.Mhub20170825
             return TeaModel.ToObject<DeleteProductResponse>(await CallApiAsync(params_, req, runtime));
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes a workspace.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h1>Before you begin</h1>
+        /// <para>Delete all applications in the workspace to ensure that the workspace is empty.</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// DeleteProductRequest
         /// </param>
@@ -480,6 +592,17 @@ namespace AlibabaCloud.SDK.Mhub20170825
             return DeleteProductWithOptions(request, runtime);
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes a workspace.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h1>Before you begin</h1>
+        /// <para>Delete all applications in the workspace to ensure that the workspace is empty.</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// DeleteProductRequest
         /// </param>
@@ -495,7 +618,7 @@ namespace AlibabaCloud.SDK.Mhub20170825
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>获取emas dashboard</para>
+        /// <para>Retrieves the dashboard information of an application across various services.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -565,7 +688,7 @@ namespace AlibabaCloud.SDK.Mhub20170825
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>获取emas dashboard</para>
+        /// <para>Retrieves the dashboard information of an application across various services.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -635,7 +758,7 @@ namespace AlibabaCloud.SDK.Mhub20170825
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>获取emas dashboard</para>
+        /// <para>Retrieves the dashboard information of an application across various services.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -653,7 +776,7 @@ namespace AlibabaCloud.SDK.Mhub20170825
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>获取emas dashboard</para>
+        /// <para>Retrieves the dashboard information of an application across various services.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -671,7 +794,7 @@ namespace AlibabaCloud.SDK.Mhub20170825
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>展示用户应用列表</para>
+        /// <para>Queries the applications in a specified workspace.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -725,7 +848,7 @@ namespace AlibabaCloud.SDK.Mhub20170825
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>展示用户应用列表</para>
+        /// <para>Queries the applications in a specified workspace.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -779,7 +902,7 @@ namespace AlibabaCloud.SDK.Mhub20170825
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>展示用户应用列表</para>
+        /// <para>Queries the applications in a specified workspace.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -797,7 +920,7 @@ namespace AlibabaCloud.SDK.Mhub20170825
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>展示用户应用列表</para>
+        /// <para>Queries the applications in a specified workspace.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -815,7 +938,7 @@ namespace AlibabaCloud.SDK.Mhub20170825
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>分页获取产品(在基座中表达为项目)列表</para>
+        /// <para>Queries a list of workspaces.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -881,7 +1004,7 @@ namespace AlibabaCloud.SDK.Mhub20170825
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>分页获取产品(在基座中表达为项目)列表</para>
+        /// <para>Queries a list of workspaces.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -947,7 +1070,7 @@ namespace AlibabaCloud.SDK.Mhub20170825
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>分页获取产品(在基座中表达为项目)列表</para>
+        /// <para>Queries a list of workspaces.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -965,7 +1088,7 @@ namespace AlibabaCloud.SDK.Mhub20170825
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>分页获取产品(在基座中表达为项目)列表</para>
+        /// <para>Queries a list of workspaces.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -981,6 +1104,11 @@ namespace AlibabaCloud.SDK.Mhub20170825
             return await ListProductsWithOptionsAsync(request, runtime);
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Modifies the application information.</para>
+        /// </summary>
+        /// 
         /// <param name="request">
         /// ModifyAppRequest
         /// </param>
@@ -1038,6 +1166,11 @@ namespace AlibabaCloud.SDK.Mhub20170825
             return TeaModel.ToObject<ModifyAppResponse>(CallApi(params_, req, runtime));
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Modifies the application information.</para>
+        /// </summary>
+        /// 
         /// <param name="request">
         /// ModifyAppRequest
         /// </param>
@@ -1095,6 +1228,11 @@ namespace AlibabaCloud.SDK.Mhub20170825
             return TeaModel.ToObject<ModifyAppResponse>(await CallApiAsync(params_, req, runtime));
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Modifies the application information.</para>
+        /// </summary>
+        /// 
         /// <param name="request">
         /// ModifyAppRequest
         /// </param>
@@ -1108,6 +1246,11 @@ namespace AlibabaCloud.SDK.Mhub20170825
             return ModifyAppWithOptions(request, runtime);
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Modifies the application information.</para>
+        /// </summary>
+        /// 
         /// <param name="request">
         /// ModifyAppRequest
         /// </param>
@@ -1121,6 +1264,11 @@ namespace AlibabaCloud.SDK.Mhub20170825
             return await ModifyAppWithOptionsAsync(request, runtime);
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Modifies the basic information of a workspace.</para>
+        /// </summary>
+        /// 
         /// <param name="request">
         /// ModifyProductRequest
         /// </param>
@@ -1166,6 +1314,11 @@ namespace AlibabaCloud.SDK.Mhub20170825
             return TeaModel.ToObject<ModifyProductResponse>(CallApi(params_, req, runtime));
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Modifies the basic information of a workspace.</para>
+        /// </summary>
+        /// 
         /// <param name="request">
         /// ModifyProductRequest
         /// </param>
@@ -1211,6 +1364,11 @@ namespace AlibabaCloud.SDK.Mhub20170825
             return TeaModel.ToObject<ModifyProductResponse>(await CallApiAsync(params_, req, runtime));
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Modifies the basic information of a workspace.</para>
+        /// </summary>
+        /// 
         /// <param name="request">
         /// ModifyProductRequest
         /// </param>
@@ -1224,6 +1382,11 @@ namespace AlibabaCloud.SDK.Mhub20170825
             return ModifyProductWithOptions(request, runtime);
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Modifies the basic information of a workspace.</para>
+        /// </summary>
+        /// 
         /// <param name="request">
         /// ModifyProductRequest
         /// </param>
@@ -1237,6 +1400,16 @@ namespace AlibabaCloud.SDK.Mhub20170825
             return await ModifyProductWithOptionsAsync(request, runtime);
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Activates EMAS. You can use the product only after the service is activated.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Only Alibaba Cloud accounts can activate EMAS. RAM users cannot perform this operation.</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// OpenEmasServiceRequest
         /// </param>
@@ -1274,6 +1447,16 @@ namespace AlibabaCloud.SDK.Mhub20170825
             return TeaModel.ToObject<OpenEmasServiceResponse>(CallApi(params_, req, runtime));
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Activates EMAS. You can use the product only after the service is activated.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Only Alibaba Cloud accounts can activate EMAS. RAM users cannot perform this operation.</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// OpenEmasServiceRequest
         /// </param>
@@ -1311,6 +1494,16 @@ namespace AlibabaCloud.SDK.Mhub20170825
             return TeaModel.ToObject<OpenEmasServiceResponse>(await CallApiAsync(params_, req, runtime));
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Activates EMAS. You can use the product only after the service is activated.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Only Alibaba Cloud accounts can activate EMAS. RAM users cannot perform this operation.</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// OpenEmasServiceRequest
         /// </param>
@@ -1324,6 +1517,16 @@ namespace AlibabaCloud.SDK.Mhub20170825
             return OpenEmasServiceWithOptions(request, runtime);
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Activates EMAS. You can use the product only after the service is activated.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Only Alibaba Cloud accounts can activate EMAS. RAM users cannot perform this operation.</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// OpenEmasServiceRequest
         /// </param>
@@ -1337,6 +1540,11 @@ namespace AlibabaCloud.SDK.Mhub20170825
             return await OpenEmasServiceWithOptionsAsync(request, runtime);
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the details of an application.</para>
+        /// </summary>
+        /// 
         /// <param name="request">
         /// QueryAppInfoRequest
         /// </param>
@@ -1374,6 +1582,11 @@ namespace AlibabaCloud.SDK.Mhub20170825
             return TeaModel.ToObject<QueryAppInfoResponse>(CallApi(params_, req, runtime));
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the details of an application.</para>
+        /// </summary>
+        /// 
         /// <param name="request">
         /// QueryAppInfoRequest
         /// </param>
@@ -1411,6 +1624,11 @@ namespace AlibabaCloud.SDK.Mhub20170825
             return TeaModel.ToObject<QueryAppInfoResponse>(await CallApiAsync(params_, req, runtime));
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the details of an application.</para>
+        /// </summary>
+        /// 
         /// <param name="request">
         /// QueryAppInfoRequest
         /// </param>
@@ -1424,6 +1642,11 @@ namespace AlibabaCloud.SDK.Mhub20170825
             return QueryAppInfoWithOptions(request, runtime);
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the details of an application.</para>
+        /// </summary>
+        /// 
         /// <param name="request">
         /// QueryAppInfoRequest
         /// </param>
@@ -1439,7 +1662,7 @@ namespace AlibabaCloud.SDK.Mhub20170825
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询应用对应的安全字段</para>
+        /// <para>Queries the AppSecret of a specified application. The AppSecret is a secret key used to verify permissions for API requests.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1481,7 +1704,7 @@ namespace AlibabaCloud.SDK.Mhub20170825
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询应用对应的安全字段</para>
+        /// <para>Queries the AppSecret of a specified application. The AppSecret is a secret key used to verify permissions for API requests.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1523,7 +1746,7 @@ namespace AlibabaCloud.SDK.Mhub20170825
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询应用对应的安全字段</para>
+        /// <para>Queries the AppSecret of a specified application. The AppSecret is a secret key used to verify permissions for API requests.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1541,7 +1764,7 @@ namespace AlibabaCloud.SDK.Mhub20170825
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询应用对应的安全字段</para>
+        /// <para>Queries the AppSecret of a specified application. The AppSecret is a secret key used to verify permissions for API requests.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1559,7 +1782,7 @@ namespace AlibabaCloud.SDK.Mhub20170825
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询基座的Product信息</para>
+        /// <para>Queries the details of a workspace.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1601,7 +1824,7 @@ namespace AlibabaCloud.SDK.Mhub20170825
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询基座的Product信息</para>
+        /// <para>Queries the details of a workspace.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1643,7 +1866,7 @@ namespace AlibabaCloud.SDK.Mhub20170825
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询基座的Product信息</para>
+        /// <para>Queries the details of a workspace.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1661,7 +1884,7 @@ namespace AlibabaCloud.SDK.Mhub20170825
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询基座的Product信息</para>
+        /// <para>Queries the details of a workspace.</para>
         /// </summary>
         /// 
         /// <param name="request">

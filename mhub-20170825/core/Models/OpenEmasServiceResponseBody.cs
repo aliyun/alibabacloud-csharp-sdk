@@ -10,6 +10,8 @@ namespace AlibabaCloud.SDK.Mhub20170825.Models
 {
     public class OpenEmasServiceResponseBody : TeaModel {
         /// <summary>
+        /// <para>The order ID for the service activation.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>20671870151****</para>
         /// </summary>
@@ -18,6 +20,8 @@ namespace AlibabaCloud.SDK.Mhub20170825.Models
         public string OrderId { get; set; }
 
         /// <summary>
+        /// <para>The ID of the activation request.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>126D4DDD-05A5-49B1-B18C-39C4A929BFB2</para>
         /// </summary>

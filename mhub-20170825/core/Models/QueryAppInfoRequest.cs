@@ -10,6 +10,7 @@ namespace AlibabaCloud.SDK.Mhub20170825.Models
 {
     public class QueryAppInfoRequest : TeaModel {
         /// <summary>
+        /// <para>The AppKey that uniquely identifies the application.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

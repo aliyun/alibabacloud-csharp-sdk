@@ -43,6 +43,14 @@ namespace AlibabaCloud.SDK.Mhub20170825.Models
 
                 /// <summary>
                 /// <b>Example:</b>
+                /// <para>cn</para>
+                /// </summary>
+                [NameInMap("DataRegion")]
+                [Validation(Required=false)]
+                public string DataRegion { get; set; }
+
+                /// <summary>
+                /// <b>Example:</b>
                 /// <para>图片 base64 字符串</para>
                 /// </summary>
                 [NameInMap("EncodedIcon")]
@@ -94,6 +102,8 @@ namespace AlibabaCloud.SDK.Mhub20170825.Models
         }
 
         /// <summary>
+        /// <para>The unique identifier of the request.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>126D4DDD-05A5-49B1-B18C-39C4A929BFB2</para>
         /// </summary>
@@ -102,6 +112,8 @@ namespace AlibabaCloud.SDK.Mhub20170825.Models
         public string RequestId { get; set; }
 
         /// <summary>
+        /// <para>The total number of applications.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>10</para>
         /// </summary>
@@ -110,6 +122,14 @@ namespace AlibabaCloud.SDK.Mhub20170825.Models
         public int? Total { get; set; }
 
         /// <summary>
+        /// <para>The current account status. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>enabled: Activated.</description></item>
+        /// <item><description>disabled: Disabled.</description></item>
+        /// <item><description>inDebt: Suspended for 24 hours or less.</description></item>
+        /// <item><description>inDebt24h: Suspended for more than 24 hours.</description></item>
+        /// </list>
+        /// 
         /// <b>Example:</b>
         /// <para>enabled</para>
         /// </summary>

@@ -10,6 +10,7 @@ namespace AlibabaCloud.SDK.Mhub20170825.Models
 {
     public class DeleteAppRequest : TeaModel {
         /// <summary>
+        /// <para>The AppKey of the application. This parameter uniquely identifies an application in API requests.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

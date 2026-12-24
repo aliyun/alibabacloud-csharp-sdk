@@ -10,6 +10,13 @@ namespace AlibabaCloud.SDK.Mhub20170825.Models
 {
     public class ListAppsRequest : TeaModel {
         /// <summary>
+        /// <para>The application type. Valid values:</para>
+        /// <pre><c>1: iOS.
+        /// 2: Android.
+        /// 8: Mobi web.
+        /// 9: Mobi mobile.
+        /// </c></pre>
+        /// 
         /// <b>Example:</b>
         /// <para>1</para>
         /// </summary>
@@ -18,6 +25,8 @@ namespace AlibabaCloud.SDK.Mhub20170825.Models
         public int? OsType { get; set; }
 
         /// <summary>
+        /// <para>The page number. Default value: 1.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>1</para>
         /// </summary>
@@ -26,6 +35,11 @@ namespace AlibabaCloud.SDK.Mhub20170825.Models
         public string Page { get; set; }
 
         /// <summary>
+        /// <list type="bullet">
+        /// <item><description>The number of applications per page. Default value: 20.</description></item>
+        /// <item><description>Valid values: 1 to 100.</description></item>
+        /// </list>
+        /// 
         /// <b>Example:</b>
         /// <para>20</para>
         /// </summary>
@@ -34,6 +48,7 @@ namespace AlibabaCloud.SDK.Mhub20170825.Models
         public string PageSize { get; set; }
 
         /// <summary>
+        /// <para>The workspace ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

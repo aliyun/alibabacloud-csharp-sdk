@@ -86,6 +86,8 @@ namespace AlibabaCloud.SDK.Mhub20170825.Models
         }
 
         /// <summary>
+        /// <para>The ID of the request.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>126D4DDD-05A5-49B1-B18C-39C4A929BFB2</para>
         /// </summary>
@@ -94,6 +96,8 @@ namespace AlibabaCloud.SDK.Mhub20170825.Models
         public string RequestId { get; set; }
 
         /// <summary>
+        /// <para>The total number of query results.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>10</para>
         /// </summary>
@@ -102,6 +106,14 @@ namespace AlibabaCloud.SDK.Mhub20170825.Models
         public int? Total { get; set; }
 
         /// <summary>
+        /// <para>The current account status. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>enabled: The account is activated.</description></item>
+        /// <item><description>disabled: The account is disabled.</description></item>
+        /// <item><description>inDebt: The account is suspended due to overdue payments for 24 hours or less.</description></item>
+        /// <item><description>inDebt24h: The account is suspended due to overdue payments for more than 24 hours.</description></item>
+        /// </list>
+        /// 
         /// <b>Example:</b>
         /// <para>enabled</para>
         /// </summary>
