@@ -1,3 +1,7 @@
+2026-12-24 Version: 3.2.1
+- Update API CreateLangfuseInstance: add request parameters MultiZone.
+
+
 2026-12-16 Version: 3.2.0
 - Support API CreateLangfuseInstance.
 - Support API DescribeLangfuseInstanceAttribute.

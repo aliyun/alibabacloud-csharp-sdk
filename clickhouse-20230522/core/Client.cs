@@ -1318,7 +1318,7 @@ namespace AlibabaCloud.SDK.Clickhouse20230522
         /// <para>Creates a Langfuse instance.</para>
         /// </summary>
         /// 
-        /// <param name="request">
+        /// <param name="tmpReq">
         /// CreateLangfuseInstanceRequest
         /// </param>
         /// <param name="runtime">
@@ -1328,9 +1328,15 @@ namespace AlibabaCloud.SDK.Clickhouse20230522
         /// <returns>
         /// CreateLangfuseInstanceResponse
         /// </returns>
-        public CreateLangfuseInstanceResponse CreateLangfuseInstanceWithOptions(CreateLangfuseInstanceRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public CreateLangfuseInstanceResponse CreateLangfuseInstanceWithOptions(CreateLangfuseInstanceRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            CreateLangfuseInstanceShrinkRequest request = new CreateLangfuseInstanceShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.MultiZone))
+            {
+                request.MultiZoneShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.MultiZone, "MultiZone", "json");
+            }
             Dictionary<string, object> query = new Dictionary<string, object>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClickHouseInstanceId))
             {
@@ -1343,6 +1349,10 @@ namespace AlibabaCloud.SDK.Clickhouse20230522
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
             {
                 query["ClientToken"] = request.ClientToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MultiZoneShrink))
+            {
+                query["MultiZone"] = request.MultiZoneShrink;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
             {
@@ -1372,7 +1382,7 @@ namespace AlibabaCloud.SDK.Clickhouse20230522
         /// <para>Creates a Langfuse instance.</para>
         /// </summary>
         /// 
-        /// <param name="request">
+        /// <param name="tmpReq">
         /// CreateLangfuseInstanceRequest
         /// </param>
         /// <param name="runtime">
@@ -1382,9 +1392,15 @@ namespace AlibabaCloud.SDK.Clickhouse20230522
         /// <returns>
         /// CreateLangfuseInstanceResponse
         /// </returns>
-        public async Task<CreateLangfuseInstanceResponse> CreateLangfuseInstanceWithOptionsAsync(CreateLangfuseInstanceRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<CreateLangfuseInstanceResponse> CreateLangfuseInstanceWithOptionsAsync(CreateLangfuseInstanceRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            CreateLangfuseInstanceShrinkRequest request = new CreateLangfuseInstanceShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.MultiZone))
+            {
+                request.MultiZoneShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.MultiZone, "MultiZone", "json");
+            }
             Dictionary<string, object> query = new Dictionary<string, object>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClickHouseInstanceId))
             {
@@ -1397,6 +1413,10 @@ namespace AlibabaCloud.SDK.Clickhouse20230522
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
             {
                 query["ClientToken"] = request.ClientToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MultiZoneShrink))
+            {
+                query["MultiZone"] = request.MultiZoneShrink;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
             {
@@ -5983,7 +6003,7 @@ namespace AlibabaCloud.SDK.Clickhouse20230522
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the SSO logon configuration of a Langfuse instance.</para>
+        /// <para>Queries the SSO logon configuration information of a Langfuse instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6029,7 +6049,7 @@ namespace AlibabaCloud.SDK.Clickhouse20230522
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the SSO logon configuration of a Langfuse instance.</para>
+        /// <para>Queries the SSO logon configuration information of a Langfuse instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6075,7 +6095,7 @@ namespace AlibabaCloud.SDK.Clickhouse20230522
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the SSO logon configuration of a Langfuse instance.</para>
+        /// <para>Queries the SSO logon configuration information of a Langfuse instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6093,7 +6113,7 @@ namespace AlibabaCloud.SDK.Clickhouse20230522
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the SSO logon configuration of a Langfuse instance.</para>
+        /// <para>Queries the SSO logon configuration information of a Langfuse instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9311,7 +9331,7 @@ namespace AlibabaCloud.SDK.Clickhouse20230522
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the logon configuration of a Langfuse instance.</para>
+        /// <para>Modifies the logon configuration of a Langfuse instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9369,7 +9389,7 @@ namespace AlibabaCloud.SDK.Clickhouse20230522
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the logon configuration of a Langfuse instance.</para>
+        /// <para>Modifies the logon configuration of a Langfuse instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9427,7 +9447,7 @@ namespace AlibabaCloud.SDK.Clickhouse20230522
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the logon configuration of a Langfuse instance.</para>
+        /// <para>Modifies the logon configuration of a Langfuse instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9445,7 +9465,7 @@ namespace AlibabaCloud.SDK.Clickhouse20230522
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the logon configuration of a Langfuse instance.</para>
+        /// <para>Modifies the logon configuration of a Langfuse instance.</para>
         /// </summary>
         /// 
         /// <param name="request">

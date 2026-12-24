@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Clickhouse20230522.Models
         public DescribeLangfuseInstanceAttributeResponseBodyData Data { get; set; }
         public class DescribeLangfuseInstanceAttributeResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The name of the associated AI gateway instance, in the format of cgw- followed by 16 hexadecimal characters. This parameter is empty if no AI gateway is associated.</para>
+            /// <para>The name of the associated AI gateway instance. The format is cgw- followed by 16 hexadecimal characters. If no AI gateway is associated, an empty value is returned.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cgw-3f7a1c9e2b4d6058</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Clickhouse20230522.Models
             public string ClickhouseInstanceType { get; set; }
 
             /// <summary>
-            /// <para>The creation time of the cluster in the yyyy-MM-ddTHH:mm:ssZ format.</para>
+            /// <para>The creation time of the cluster. Format: yyyy-MM-ddTHH:mm:ssZ.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2023-09-14T08:14:48Z</para>
@@ -89,10 +89,10 @@ namespace AlibabaCloud.SDK.Clickhouse20230522.Models
             /// <summary>
             /// <para>The zone deployment status of the cluster. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>single_az: The server is deployed in the primary zone specified by ZoneId.</description></item>
-            /// <item><description>multi_az: The server is deployed in multiple zones specified by MultiZones.
-            /// The keeper is always deployed in multiple zones specified by MultiZones.</description></item>
+            /// <item><description>single_az: The server is deployed to the primary zone specified by ZoneId.</description></item>
+            /// <item><description>multi_az: The server is deployed to multiple zones specified by MultiZones.</description></item>
             /// </list>
+            /// <para>The keeper is always deployed to multiple zones specified by MultiZones.</para>
             /// 
             /// <b>Example:</b>
             /// <para>single_az</para>
@@ -116,7 +116,7 @@ namespace AlibabaCloud.SDK.Clickhouse20230522.Models
             /// <list type="bullet">
             /// <item><description>true: Registration is disabled.</description></item>
             /// <item><description>false: Registration is allowed.
-            /// Default value: false.</description></item>
+            /// If this parameter is not specified, false is returned.</description></item>
             /// </list>
             /// </summary>
             [NameInMap("DisableSignup")]
@@ -124,11 +124,11 @@ namespace AlibabaCloud.SDK.Clickhouse20230522.Models
             public bool? DisableSignup { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether username and password logon is disabled. Valid values:</para>
+            /// <para>Specifies whether logon with a username and password is disabled. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>true: Disabled.</description></item>
-            /// <item><description>false: Allowed.
-            /// Default value: false. If username and password logon is disabled, users can only log on through SSO.</description></item>
+            /// <item><description>true: Logon with a username and password is disabled.</description></item>
+            /// <item><description>false: Logon with a username and password is allowed.
+            /// If this parameter is not specified, false is returned. After logon with a username and password is disabled, users can only log on through SSO.</description></item>
             /// </list>
             /// </summary>
             [NameInMap("DisableUsernamePassword")]
@@ -156,7 +156,10 @@ namespace AlibabaCloud.SDK.Clickhouse20230522.Models
             public string EngineVersion { get; set; }
 
             /// <summary>
-            /// <para>The expiration time of the cluster in the yyyy-MM-ddTHH:mm:ssZ format. This parameter is empty for pay-as-you-go clusters.</para>
+            /// <para>The expiration time of the cluster. Format: yyyy-MM-ddTHH:mm:ssZ.</para>
+            /// <remarks>
+            /// <para>For pay-as-you-go clusters, no expiration time is available and an empty value is returned.</para>
+            /// </remarks>
             /// 
             /// <b>Example:</b>
             /// <para>2024-04-17T08:14:48Z</para>
@@ -209,11 +212,11 @@ namespace AlibabaCloud.SDK.Clickhouse20230522.Models
             public string LockReason { get; set; }
 
             /// <summary>
-            /// <para>The type of the logon access endpoint, which determines whether the SSO callback base URL uses a public endpoint or a VPC internal endpoint. Valid values:</para>
+            /// <para>The type of the logon access endpoint, which determines whether the public endpoint or the VPC internal endpoint is used as the base URL for SSO callbacks. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>public: Public network.</description></item>
-            /// <item><description>vpc: VPC internal network.
-            /// Default value: public.</description></item>
+            /// <item><description>public: The public endpoint.</description></item>
+            /// <item><description>vpc: The VPC internal endpoint.
+            /// If this parameter is not specified, public is returned.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -310,7 +313,7 @@ namespace AlibabaCloud.SDK.Clickhouse20230522.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The scheduled switchover time for the upgrade last requested by calling UpgradeLangfuseMinorVersion, in the yyyy-MM-ddTHH:mm:ssZ format (UTC time). This parameter is empty if no upgrade is scheduled.</para>
+            /// <para>The scheduled switchover time for the upgrade last requested by calling UpgradeLangfuseMinorVersion. Format: yyyy-MM-ddTHH:mm:ssZ (UTC). If no upgrade is scheduled, an empty value is returned.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-05-10T05:00:00Z</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Clickhouse20230522.Models
 {
     public class CreateLangfuseInstanceRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the ApsaraDB for ClickHouse instance. Both Community Edition and Enterprise Edition are supported.</para>
+        /// <para>The ID of the ApsaraDB for ClickHouse instance. Both ApsaraDB for ClickHouse Community Edition and Enterprise Edition are supported.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Clickhouse20230522.Models
         public string ClickHouseInstanceId { get; set; }
 
         /// <summary>
-        /// <para>The type of the ApsaraDB for ClickHouse instance. Both Community Edition and Enterprise Edition are supported.</para>
+        /// <para>The type of the ApsaraDB for ClickHouse instance. Both ApsaraDB for ClickHouse Community Edition and Enterprise Edition are supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>enterprise</para>
@@ -39,6 +39,33 @@ namespace AlibabaCloud.SDK.Clickhouse20230522.Models
         [NameInMap("ClientToken")]
         [Validation(Required=false)]
         public string ClientToken { get; set; }
+
+        /// <summary>
+        /// <para>可选。显式传入时使用完整列表，未传时继承源ClickHouse实例拓扑。支持1至3个不同可用区，每区恰好一个交换机。所有交换机必须属于源ClickHouse实例的VPC及指定可用区，允许与源实例跨可用区。</para>
+        /// </summary>
+        [NameInMap("MultiZone")]
+        [Validation(Required=false)]
+        public List<CreateLangfuseInstanceRequestMultiZone> MultiZone { get; set; }
+        public class CreateLangfuseInstanceRequestMultiZone : TeaModel {
+            /// <summary>
+            /// <para>该可用区的交换机ID列表，仅支持一个交换机；交换机必须属于源ClickHouse实例的VPC及指定可用区。</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>[&quot;vsw-bp17twg9b01cjz4nw2uyh&quot;]</para>
+            /// </summary>
+            [NameInMap("VSwitchIds")]
+            [Validation(Required=false)]
+            public List<string> VSwitchIds { get; set; }
+
+            /// <summary>
+            /// <b>Example:</b>
+            /// <para>cn-hangzhou-h</para>
+            /// </summary>
+            [NameInMap("ZoneId")]
+            [Validation(Required=false)]
+            public string ZoneId { get; set; }
+
+        }
 
         /// <summary>
         /// <para>The region ID.</para>

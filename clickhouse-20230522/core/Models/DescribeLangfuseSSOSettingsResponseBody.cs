@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Clickhouse20230522.Models
                 public string AuthAllowAccountLinking { get; set; }
 
                 /// <summary>
-                /// <para>The authentication check parameters of the SSO configuration. Valid values: pkce, state, nonce, and none. Separate multiple parameters with commas (,).</para>
+                /// <para>The authentication check parameter of the SSO configuration. Valid values: pkce, state, nonce, and none. Separate multiple values with commas (,).</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>pkce,state</para>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Clickhouse20230522.Models
                 public string AuthChecks { get; set; }
 
                 /// <summary>
-                /// <para>The email domain names that require SSO logon. Separate multiple domain names with commas (,).</para>
+                /// <para>The email address domains that require SSO logon. Separate multiple domains with commas (,).</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>company1.com,company2.com</para>
@@ -98,7 +98,7 @@ namespace AlibabaCloud.SDK.Clickhouse20230522.Models
                 public string ClientID { get; set; }
 
                 /// <summary>
-                /// <para>The parameter in the SSO endpoint response used to retrieve the user&quot;s email address.</para>
+                /// <para>The parameter in the response from the SSO endpoint used to retrieve the user&quot;s email address.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>email</para>
@@ -118,7 +118,7 @@ namespace AlibabaCloud.SDK.Clickhouse20230522.Models
                 public string EnableSSOAuth { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether to use the ID token. This parameter must be set to true for OIDC SSO logon.</para>
+                /// <para>Indicates whether the ID token is used. This parameter must be set to true for OIDC SSO logon.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -138,7 +138,7 @@ namespace AlibabaCloud.SDK.Clickhouse20230522.Models
                 public string Issuer { get; set; }
 
                 /// <summary>
-                /// <para>The parameter in the SSO endpoint response used to retrieve the username.</para>
+                /// <para>The parameter in the response from the SSO endpoint used to retrieve the username.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>name</para>
@@ -148,7 +148,7 @@ namespace AlibabaCloud.SDK.Clickhouse20230522.Models
                 public string NameClaim { get; set; }
 
                 /// <summary>
-                /// <para>The scope parameter of the SSO configuration. Separate multiple parameters with spaces.</para>
+                /// <para>The scope parameter of the SSO configuration. Separate multiple values with spaces.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>openid email profile</para>
@@ -178,7 +178,7 @@ namespace AlibabaCloud.SDK.Clickhouse20230522.Models
                 public string SsoConfigName { get; set; }
 
                 /// <summary>
-                /// <para>The parameter in the SSO endpoint response used to retrieve the unique ID of the user.</para>
+                /// <para>The parameter in the response from the SSO endpoint used to retrieve the unique ID of the user.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>sub</para>

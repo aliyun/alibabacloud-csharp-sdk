@@ -46,7 +46,7 @@ namespace AlibabaCloud.SDK.Clickhouse20230522.Models
         public bool? DisableUsernamePassword { get; set; }
 
         /// <summary>
-        /// <para>The logon access endpoint type, which determines whether the SSO callback base URL uses a public endpoint or a VPC internal endpoint. Valid values:</para>
+        /// <para>The type of the logon endpoint. This parameter determines whether the SSO callback base URL uses a public endpoint or a VPC internal endpoint. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>public: public network.</description></item>
         /// <item><description>vpc: VPC internal network.
