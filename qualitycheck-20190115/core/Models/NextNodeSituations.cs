@@ -25,9 +25,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
             /// <summary>
             /// <para>The matching relationship between conditions</para>
-            /// 
-            /// <b>Example:</b>
-            /// <para>1</para>
             /// </summary>
             [NameInMap("Type")]
             [Validation(Required=false)]
@@ -37,9 +34,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
         /// <summary>
         /// <para>The matching relationship between conditions: currently all are OR relationships.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>1</para>
         /// </summary>
         [NameInMap("Type")]
         [Validation(Required=false)]

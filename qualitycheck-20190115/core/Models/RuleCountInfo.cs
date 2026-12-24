@@ -17,9 +17,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
         /// <item><description><para>3: Automatic review</para>
         /// </description></item>
         /// </list>
-        /// 
-        /// <b>Example:</b>
-        /// <para>1</para>
         /// </summary>
         [NameInMap("AutoReview")]
         [Validation(Required=false)]
@@ -48,9 +45,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
         /// <summary>
         /// <para>The number of checked sessions.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>1</para>
         /// </summary>
         [NameInMap("CheckNumber")]
         [Validation(Required=false)]
@@ -58,9 +52,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
         /// <summary>
         /// <para>The comments.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>测试</para>
         /// </summary>
         [NameInMap("Comments")]
         [Validation(Required=false)]
@@ -68,9 +59,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
         /// <summary>
         /// <para>The name of the creator.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>张三</para>
         /// </summary>
         [NameInMap("CreateEmpName")]
         [Validation(Required=false)]
@@ -78,9 +66,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
         /// <summary>
         /// <para>The employee ID of the creator.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>1</para>
         /// </summary>
         [NameInMap("CreateEmpid")]
         [Validation(Required=false)]
@@ -88,9 +73,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
         /// <summary>
         /// <para>The creation time.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>1615133575000</para>
         /// </summary>
         [NameInMap("CreateTime")]
         [Validation(Required=false)]
@@ -98,9 +80,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
         /// <summary>
         /// <para>You can set this parameter to 1 to reject rule edits, or to 0 or null to allow rule edits.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>1</para>
         /// </summary>
         [NameInMap("Deny")]
         [Validation(Required=false)]
@@ -108,9 +87,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
         /// <summary>
         /// <para>Indicates if the rule is active. `0`: No. `1`: Yes.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>1</para>
         /// </summary>
         [NameInMap("Effective")]
         [Validation(Required=false)]
@@ -118,9 +94,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
         /// <summary>
         /// <para>The effective end time.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>1662685868850</para>
         /// </summary>
         [NameInMap("EffectiveEndTime")]
         [Validation(Required=false)]
@@ -128,9 +101,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
         /// <summary>
         /// <para>The effective start time.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>1662685868850</para>
         /// </summary>
         [NameInMap("EffectiveStartTime")]
         [Validation(Required=false)]
@@ -138,9 +108,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
         /// <summary>
         /// <para>The end time.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>1650092585176</para>
         /// </summary>
         [NameInMap("EndTime")]
         [Validation(Required=false)]
@@ -148,9 +115,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
         /// <summary>
         /// <para>Indicates if the rule is active for the entire lifecycle. `0`: No. `1`: Yes.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>1</para>
         /// </summary>
         [NameInMap("FullCycle")]
         [Validation(Required=false)]
@@ -158,9 +122,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
         /// <summary>
         /// <para>The flow canvas, in JSON format.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>较复杂，忽略</para>
         /// </summary>
         [NameInMap("GraphFlow")]
         [Validation(Required=false)]
@@ -168,9 +129,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
         /// <summary>
         /// <para>The number of hit sessions.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>1</para>
         /// </summary>
         [NameInMap("HitNumber")]
         [Validation(Required=false)]
@@ -178,9 +136,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
         /// <summary>
         /// <para>The hit rate.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>1</para>
         /// </summary>
         [NameInMap("HitRate")]
         [Validation(Required=false)]
@@ -188,9 +143,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
         /// <summary>
         /// <para>The hit rate of actual violations.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>1</para>
         /// </summary>
         [NameInMap("HitRealViolationRate")]
         [Validation(Required=false)]
@@ -198,9 +150,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
         /// <summary>
         /// <para>Indicates if the rule is deleted.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>1</para>
         /// </summary>
         [NameInMap("IsDelete")]
         [Validation(Required=false)]
@@ -208,9 +157,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
         /// <summary>
         /// <para>Indicates if the rule is selected.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>true</para>
         /// </summary>
         [NameInMap("IsSelect")]
         [Validation(Required=false)]
@@ -218,9 +164,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
         /// <summary>
         /// <para>The scheduled task name.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>job-1-20221012-105943</para>
         /// </summary>
         [NameInMap("JobName")]
         [Validation(Required=false)]
@@ -228,9 +171,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
         /// <summary>
         /// <para>The name of the user who last updated the rule.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>张三</para>
         /// </summary>
         [NameInMap("LastUpdateEmpName")]
         [Validation(Required=false)]
@@ -238,9 +178,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
         /// <summary>
         /// <para>The employee ID of the user who last updated the rule.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>1</para>
         /// </summary>
         [NameInMap("LastUpdateEmpid")]
         [Validation(Required=false)]
@@ -248,9 +185,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
         /// <summary>
         /// <para>The last update time.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>1648200901000</para>
         /// </summary>
         [NameInMap("LastUpdateTime")]
         [Validation(Required=false)]
@@ -258,9 +192,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
         /// <summary>
         /// <para>The rule name.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>0801转封装测试</para>
         /// </summary>
         [NameInMap("Name")]
         [Validation(Required=false)]
@@ -268,9 +199,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
         /// <summary>
         /// <para>The operation mode.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>1</para>
         /// </summary>
         [NameInMap("OperationMode")]
         [Validation(Required=false)]
@@ -278,9 +206,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
         /// <summary>
         /// <para>The number of items pending review.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>1</para>
         /// </summary>
         [NameInMap("PreReviewNumber")]
         [Validation(Required=false)]
@@ -288,9 +213,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
         /// <summary>
         /// <para>The number of problems found.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>1</para>
         /// </summary>
         [NameInMap("ProblemNumber")]
         [Validation(Required=false)]
@@ -304,9 +226,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
         /// <item><description><para>1: Real-time</para>
         /// </description></item>
         /// </list>
-        /// 
-        /// <b>Example:</b>
-        /// <para>1</para>
         /// </summary>
         [NameInMap("QualityCheckType")]
         [Validation(Required=false)]
@@ -314,9 +233,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
         /// <summary>
         /// <para>The number of actual violations after review.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>1</para>
         /// </summary>
         [NameInMap("RealViolationNumber")]
         [Validation(Required=false)]
@@ -324,9 +240,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
         /// <summary>
         /// <para>The review accuracy rate.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>1</para>
         /// </summary>
         [NameInMap("ReviewAccuracyRate")]
         [Validation(Required=false)]
@@ -334,9 +247,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
         /// <summary>
         /// <para>The number of reviewed items.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>1</para>
         /// </summary>
         [NameInMap("ReviewNumber")]
         [Validation(Required=false)]
@@ -344,9 +254,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
         /// <summary>
         /// <para>The review rate.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>1</para>
         /// </summary>
         [NameInMap("ReviewRate")]
         [Validation(Required=false)]
@@ -354,9 +261,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
         /// <summary>
         /// <para>The review status name.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>通过</para>
         /// </summary>
         [NameInMap("ReviewStatusName")]
         [Validation(Required=false)]
@@ -364,9 +268,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
         /// <summary>
         /// <para>The rule ID.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>123</para>
         /// </summary>
         [NameInMap("Rid")]
         [Validation(Required=false)]
@@ -374,9 +275,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
         /// <summary>
         /// <para>The scoring type. `8`: No score is set.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>1</para>
         /// </summary>
         [NameInMap("RuleScoreSingleType")]
         [Validation(Required=false)]
@@ -390,9 +288,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
         /// <item><description><para>3: Yes</para>
         /// </description></item>
         /// </list>
-        /// 
-        /// <b>Example:</b>
-        /// <para>1</para>
         /// </summary>
         [NameInMap("RuleScoreType")]
         [Validation(Required=false)]
@@ -400,9 +295,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
         /// <summary>
         /// <para>The rule origin. For example, a built-in rule or a user-created rule.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>1</para>
         /// </summary>
         [NameInMap("RuleType")]
         [Validation(Required=false)]
@@ -410,9 +302,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
         /// <summary>
         /// <para>The sub-item ID.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>1</para>
         /// </summary>
         [NameInMap("ScoreSubId")]
         [Validation(Required=false)]
@@ -420,9 +309,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
         /// <summary>
         /// <para>The start time.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>1662685868850</para>
         /// </summary>
         [NameInMap("StartTime")]
         [Validation(Required=false)]
@@ -438,9 +324,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
         /// <item><description><para>2: Expired</para>
         /// </description></item>
         /// </list>
-        /// 
-        /// <b>Example:</b>
-        /// <para>1</para>
         /// </summary>
         [NameInMap("Status")]
         [Validation(Required=false)]
@@ -454,9 +337,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
         /// <item><description><para>11: Flow-based</para>
         /// </description></item>
         /// </list>
-        /// 
-        /// <b>Example:</b>
-        /// <para>10</para>
         /// </summary>
         [NameInMap("TargetType")]
         [Validation(Required=false)]
@@ -464,9 +344,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
         /// <summary>
         /// <para>The rule type.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>1</para>
         /// </summary>
         [NameInMap("Type")]
         [Validation(Required=false)]
@@ -474,9 +351,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
         /// <summary>
         /// <para>The type name.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>全部类别</para>
         /// </summary>
         [NameInMap("TypeName")]
         [Validation(Required=false)]
@@ -484,9 +358,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
         /// <summary>
         /// <para>The number of unreviewed items.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>1</para>
         /// </summary>
         [NameInMap("UnReviewNumber")]
         [Validation(Required=false)]
@@ -494,9 +365,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
         /// <summary>
         /// <para>The user group.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>123abc456</para>
         /// </summary>
         [NameInMap("UserGroup")]
         [Validation(Required=false)]

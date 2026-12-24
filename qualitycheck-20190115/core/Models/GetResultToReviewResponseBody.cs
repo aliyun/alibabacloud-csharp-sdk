@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 {
     public class GetResultToReviewResponseBody : TeaModel {
         /// <summary>
-        /// <para>The result code. A value of <b>200</b> indicates success, and any other value indicates failure. You can use this field to determine the cause of the failure.</para>
+        /// <para>The result code. A value of <b>200</b> indicates success, whereas any other value indicates failure. You can use this field to determine the cause of the failure.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
             public string AudioScheme { get; set; }
 
             /// <summary>
-            /// <para>The audio URL, excluding http:// and https://. This value and AudioScheme form the complete URL.</para>
+            /// <para>The audio URL. This value does not include http:// or https:// and forms a complete URL with AudioScheme.</para>
             /// 
             /// <b>Example:</b>
             /// <para>sca-ccc-test.oss-cn-beijing.aliyuncs.com/xxxxx</para>
@@ -645,11 +645,11 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
             public float? SmartCheckScore { get; set; }
 
             /// <summary>
-            /// <para>The current status of the task. Valid values:</para>
+            /// <para>The current status of the task. You can use this field to determine whether the task is complete. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>0: The task is not completed.</description></item>
-            /// <item><description>1: The task is completed.
-            /// You can use this field to determine whether the task is completed. Any other value indicates an error.</description></item>
+            /// <item><description>0: The task is not complete.</description></item>
+            /// <item><description>1: The task is complete.
+            /// Any other value indicates an error.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -682,7 +682,7 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
         }
 
         /// <summary>
-        /// <para>The error details when an error occurs, or <b>successful</b> when the request is successful.</para>
+        /// <para>The error message. This field displays the error details when an error occurs, or <b>successful</b> when the request succeeds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>successful</para>
@@ -702,7 +702,7 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request is successful. <b>true</b> indicates success, and <b>false</b> or <b>null</b> indicates failure.</para>
+        /// <para>Indicates whether the request is successful. You can use this field to determine the request status. A value of <b>true</b> indicates success, whereas <b>false</b> or <b>null</b> indicates failure.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

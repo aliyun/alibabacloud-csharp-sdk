@@ -18,9 +18,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
         public class ConditionBasicInfoCheckRange : TeaModel {
             /// <summary>
             /// <para>false: relative position; the sentence position is determined in combination with the anchor and the role</para>
-            /// 
-            /// <b>Example:</b>
-            /// <para>true</para>
             /// </summary>
             [NameInMap("Absolute")]
             [Validation(Required=false)]
@@ -28,9 +25,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
             /// <summary>
             /// <para>true: Every sentence must satisfy the condition;</para>
-            /// 
-            /// <b>Example:</b>
-            /// <para>true</para>
             /// </summary>
             [NameInMap("AllSentencesSatisfy")]
             [Validation(Required=false)]
@@ -45,9 +39,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
             public class ConditionBasicInfoCheckRangeAnchor : TeaModel {
                 /// <summary>
                 /// <para>Condition ID</para>
-                /// 
-                /// <b>Example:</b>
-                /// <para>a</para>
                 /// </summary>
                 [NameInMap("Cid")]
                 [Validation(Required=false)]
@@ -55,9 +46,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
                 /// <summary>
                 /// <para>Hit count</para>
-                /// 
-                /// <b>Example:</b>
-                /// <para>1</para>
                 /// </summary>
                 [NameInMap("Hit_time")]
                 [Validation(Required=false)]
@@ -65,9 +53,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
                 /// <summary>
                 /// <para>Location</para>
-                /// 
-                /// <b>Example:</b>
-                /// <para>BEFORE</para>
                 /// </summary>
                 [NameInMap("Location")]
                 [Validation(Required=false)]
@@ -84,9 +69,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
             public class ConditionBasicInfoCheckRangeRange : TeaModel {
                 /// <summary>
                 /// <para>Start index of the conversation</para>
-                /// 
-                /// <b>Example:</b>
-                /// <para>1</para>
                 /// </summary>
                 [NameInMap("From")]
                 [Validation(Required=false)]
@@ -94,9 +76,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
                 /// <summary>
                 /// <para>End index of the conversation</para>
-                /// 
-                /// <b>Example:</b>
-                /// <para>2</para>
                 /// </summary>
                 [NameInMap("To")]
                 [Validation(Required=false)]
@@ -106,9 +85,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
             /// <summary>
             /// <para>Corresponds to RoleType.type</para>
-            /// 
-            /// <b>Example:</b>
-            /// <para>客服</para>
             /// </summary>
             [NameInMap("Role")]
             [Validation(Required=false)]
@@ -116,9 +92,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
             /// <summary>
             /// <para>Corresponds to RoleType.id</para>
-            /// 
-            /// <b>Example:</b>
-            /// <para>1</para>
             /// </summary>
             [NameInMap("RoleId")]
             [Validation(Required=false)]
@@ -128,9 +101,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
         /// <summary>
         /// <para>Condition ID, which may be the primary key in the database or a transformed identifier such as a, b, or c</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>a</para>
         /// </summary>
         [NameInMap("Cid")]
         [Validation(Required=false)]
@@ -138,9 +108,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
         /// <summary>
         /// <para>Exclude</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>0</para>
         /// </summary>
         [NameInMap("Exclusion")]
         [Validation(Required=false)]
@@ -148,9 +115,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
         /// <summary>
         /// <para>Primary key in the database</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>1</para>
         /// </summary>
         [NameInMap("Id")]
         [Validation(Required=false)]
@@ -158,9 +122,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
         /// <summary>
         /// <para>Lambda expression; for example: a&amp;&amp;b</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>a</para>
         /// </summary>
         [NameInMap("Lambda")]
         [Validation(Required=false)]
@@ -168,9 +129,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
         /// <summary>
         /// <para>Condition name</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>示例条件</para>
         /// </summary>
         [NameInMap("Name")]
         [Validation(Required=false)]
@@ -185,9 +143,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
         /// <summary>
         /// <para>ID of the rule to which the condition belongs</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>1</para>
         /// </summary>
         [NameInMap("Rid")]
         [Validation(Required=false)]
@@ -195,9 +150,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
         /// <summary>
         /// <para>User group</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>1234abc56</para>
         /// </summary>
         [NameInMap("UserGroup")]
         [Validation(Required=false)]

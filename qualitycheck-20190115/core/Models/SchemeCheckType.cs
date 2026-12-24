@@ -11,9 +11,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
     public class SchemeCheckType : TeaModel {
         /// <summary>
         /// <para>Check item name</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>流程规则</para>
         /// </summary>
         [NameInMap("CheckName")]
         [Validation(Required=false)]
@@ -21,9 +18,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
         /// <summary>
         /// <para>Quality inspection dimension ID</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>1</para>
         /// </summary>
         [NameInMap("CheckType")]
         [Validation(Required=false)]
@@ -31,9 +25,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
         /// <summary>
         /// <para>Is enabled</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>1</para>
         /// </summary>
         [NameInMap("Enable")]
         [Validation(Required=false)]
@@ -41,9 +32,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
         /// <summary>
         /// <para>Quality inspection scheme ID</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>1</para>
         /// </summary>
         [NameInMap("SchemeId")]
         [Validation(Required=false)]
@@ -58,9 +46,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
         public class SchemeCheckTypeSchemeScoreInfoList : TeaModel {
             /// <summary>
             /// <para>Rule Name</para>
-            /// 
-            /// <b>Example:</b>
-            /// <para>示例规则</para>
             /// </summary>
             [NameInMap("Name")]
             [Validation(Required=false)]
@@ -68,9 +53,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
             /// <summary>
             /// <para>Rule ID</para>
-            /// 
-            /// <b>Example:</b>
-            /// <para>1</para>
             /// </summary>
             [NameInMap("Rid")]
             [Validation(Required=false)]
@@ -78,9 +60,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
             /// <summary>
             /// <para>Agent rating: default 0, [0, 100]</para>
-            /// 
-            /// <b>Example:</b>
-            /// <para>1</para>
             /// </summary>
             [NameInMap("ScoreNum")]
             [Validation(Required=false)]
@@ -88,9 +67,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
             /// <summary>
             /// <para>0 – Add or subtract points after triggering a rule</para>
-            /// 
-            /// <b>Example:</b>
-            /// <para>0</para>
             /// </summary>
             [NameInMap("ScoreNumType")]
             [Validation(Required=false)]
@@ -98,9 +74,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
             /// <summary>
             /// <para>0 – Score when hitting an edge zone</para>
-            /// 
-            /// <b>Example:</b>
-            /// <para>0</para>
             /// </summary>
             [NameInMap("ScoreRuleHitType")]
             [Validation(Required=false)]
@@ -108,9 +81,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
             /// <summary>
             /// <para>1 for adding points, 3 for deducting points; default is 1</para>
-            /// 
-            /// <b>Example:</b>
-            /// <para>1</para>
             /// </summary>
             [NameInMap("ScoreType")]
             [Validation(Required=false)]
@@ -118,9 +88,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
             /// <summary>
             /// <para>Flow ID</para>
-            /// 
-            /// <b>Example:</b>
-            /// <para>1</para>
             /// </summary>
             [NameInMap("TaskFlowId")]
             [Validation(Required=false)]
@@ -128,9 +95,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
             /// <summary>
             /// <para>Flow name</para>
-            /// 
-            /// <b>Example:</b>
-            /// <para>示例流程</para>
             /// </summary>
             [NameInMap("TaskFlowName")]
             [Validation(Required=false)]
@@ -140,9 +104,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
         /// <summary>
         /// <para>Final score</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>50</para>
         /// </summary>
         [NameInMap("Score")]
         [Validation(Required=false)]
@@ -150,9 +111,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
         /// <summary>
         /// <para>Original score</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>1</para>
         /// </summary>
         [NameInMap("SourceScore")]
         [Validation(Required=false)]
@@ -174,9 +132,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
             public class SchemeCheckTypeTaskFlowScoreInfoListSchemeScoreInfoList : TeaModel {
                 /// <summary>
                 /// <para>Rule Name</para>
-                /// 
-                /// <b>Example:</b>
-                /// <para>示例规则</para>
                 /// </summary>
                 [NameInMap("Name")]
                 [Validation(Required=false)]
@@ -184,9 +139,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
                 /// <summary>
                 /// <para>Rule ID</para>
-                /// 
-                /// <b>Example:</b>
-                /// <para>1</para>
                 /// </summary>
                 [NameInMap("Rid")]
                 [Validation(Required=false)]
@@ -194,9 +146,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
                 /// <summary>
                 /// <para>Agent score: default is 0, range [0, 100]</para>
-                /// 
-                /// <b>Example:</b>
-                /// <para>11</para>
                 /// </summary>
                 [NameInMap("ScoreNum")]
                 [Validation(Required=false)]
@@ -204,9 +153,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
                 /// <summary>
                 /// <para>0 – Points added or deducted after a rule is triggered</para>
-                /// 
-                /// <b>Example:</b>
-                /// <para>0</para>
                 /// </summary>
                 [NameInMap("ScoreNumType")]
                 [Validation(Required=false)]
@@ -214,9 +160,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
                 /// <summary>
                 /// <para>0—score when a hit occurs at an edge zone</para>
-                /// 
-                /// <b>Example:</b>
-                /// <para>0</para>
                 /// </summary>
                 [NameInMap("ScoreRuleHitType")]
                 [Validation(Required=false)]
@@ -224,9 +167,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
                 /// <summary>
                 /// <para>1 for adding points, 3 for deducting points; default is 1</para>
-                /// 
-                /// <b>Example:</b>
-                /// <para>1</para>
                 /// </summary>
                 [NameInMap("ScoreType")]
                 [Validation(Required=false)]
@@ -234,9 +174,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
                 /// <summary>
                 /// <para>Flow ID</para>
-                /// 
-                /// <b>Example:</b>
-                /// <para>1</para>
                 /// </summary>
                 [NameInMap("TaskFlowId")]
                 [Validation(Required=false)]
@@ -244,9 +181,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
                 /// <summary>
                 /// <para>flow name</para>
-                /// 
-                /// <b>Example:</b>
-                /// <para>示例流程</para>
                 /// </summary>
                 [NameInMap("TaskFlowName")]
                 [Validation(Required=false)]
@@ -256,9 +190,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
             /// <summary>
             /// <para>Flow ID</para>
-            /// 
-            /// <b>Example:</b>
-            /// <para>1</para>
             /// </summary>
             [NameInMap("TaskFlowId")]
             [Validation(Required=false)]
@@ -266,9 +197,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
             /// <summary>
             /// <para>flow name</para>
-            /// 
-            /// <b>Example:</b>
-            /// <para>示例流程</para>
             /// </summary>
             [NameInMap("TaskFlowName")]
             [Validation(Required=false)]
@@ -276,9 +204,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
             /// <summary>
             /// <para>&quot;Flow version: 0: tree, 1: graph&quot;</para>
-            /// 
-            /// <b>Example:</b>
-            /// <para>1</para>
             /// </summary>
             [NameInMap("TaskFlowType")]
             [Validation(Required=false)]

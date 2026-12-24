@@ -18,9 +18,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
         public class RuleTestDialogueContent : TeaModel {
             /// <summary>
             /// <para>Start Time in long</para>
-            /// 
-            /// <b>Example:</b>
-            /// <para>360</para>
             /// </summary>
             [NameInMap("Begin")]
             [Validation(Required=false)]
@@ -28,9 +25,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
             /// <summary>
             /// <para>Start Time in long</para>
-            /// 
-            /// <b>Example:</b>
-            /// <para>350</para>
             /// </summary>
             [NameInMap("BeginTime")]
             [Validation(Required=false)]
@@ -38,9 +32,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
             /// <summary>
             /// <para>Emotion energy value</para>
-            /// 
-            /// <b>Example:</b>
-            /// <para>1</para>
             /// </summary>
             [NameInMap("EmotionValue")]
             [Validation(Required=false)]
@@ -48,9 +39,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
             /// <summary>
             /// <para>End time in long</para>
-            /// 
-            /// <b>Example:</b>
-            /// <para>1360</para>
             /// </summary>
             [NameInMap("End")]
             [Validation(Required=false)]
@@ -58,9 +46,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
             /// <summary>
             /// <para>Hour, minute, second</para>
-            /// 
-            /// <b>Example:</b>
-            /// <para>00:00:00</para>
             /// </summary>
             [NameInMap("HourMinSec")]
             [Validation(Required=false)]
@@ -68,9 +53,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
             /// <summary>
             /// <para>Identity</para>
-            /// 
-            /// <b>Example:</b>
-            /// <para>客户</para>
             /// </summary>
             [NameInMap("Identity")]
             [Validation(Required=false)]
@@ -78,9 +60,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
             /// <summary>
             /// <para>Role</para>
-            /// 
-            /// <b>Example:</b>
-            /// <para>客户</para>
             /// </summary>
             [NameInMap("Role")]
             [Validation(Required=false)]
@@ -88,9 +67,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
             /// <summary>
             /// <para>Silence duration</para>
-            /// 
-            /// <b>Example:</b>
-            /// <para>100</para>
             /// </summary>
             [NameInMap("SilenceDuration")]
             [Validation(Required=false)]
@@ -98,9 +74,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
             /// <summary>
             /// <para>Speech rate</para>
-            /// 
-            /// <b>Example:</b>
-            /// <para>100</para>
             /// </summary>
             [NameInMap("SpeechRate")]
             [Validation(Required=false)]
@@ -108,9 +81,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
             /// <summary>
             /// <para>Dialogue</para>
-            /// 
-            /// <b>Example:</b>
-            /// <para>方便</para>
             /// </summary>
             [NameInMap("Words")]
             [Validation(Required=false)]
@@ -120,9 +90,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
         /// <summary>
         /// <para>Conversation ID</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>1</para>
         /// </summary>
         [NameInMap("Id")]
         [Validation(Required=false)]
@@ -130,9 +97,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
         /// <summary>
         /// <para>Conversation Name</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>示例对话</para>
         /// </summary>
         [NameInMap("Name")]
         [Validation(Required=false)]
@@ -140,9 +104,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
         /// <summary>
         /// <para>group</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>123abc456</para>
         /// </summary>
         [NameInMap("UserGroup")]
         [Validation(Required=false)]

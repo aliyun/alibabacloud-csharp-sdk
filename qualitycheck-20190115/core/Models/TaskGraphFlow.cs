@@ -11,9 +11,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
     public class TaskGraphFlow : TeaModel {
         /// <summary>
         /// <para>Flow scoring logic settings</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>1</para>
         /// </summary>
         [NameInMap("FlowRuleScoreType")]
         [Validation(Required=false)]
@@ -21,9 +18,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
         /// <summary>
         /// <para>Canvas ID of the flow</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>1</para>
         /// </summary>
         [NameInMap("Id")]
         [Validation(Required=false)]
@@ -38,9 +32,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
         /// <summary>
         /// <para>Rule ID</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>1</para>
         /// </summary>
         [NameInMap("Rid")]
         [Validation(Required=false)]
@@ -48,9 +39,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
         /// <summary>
         /// <para>Rule Name</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>违规</para>
         /// </summary>
         [NameInMap("RuleName")]
         [Validation(Required=false)]
@@ -58,9 +46,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
         /// <summary>
         /// <para>Used for frontend display</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>{}</para>
         /// </summary>
         [NameInMap("ShowProperties")]
         [Validation(Required=false)]
@@ -68,9 +53,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
         /// <summary>
         /// <para>Skip if the first session node is not hit</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>true</para>
         /// </summary>
         [NameInMap("SkipWhenFirstSessionNodeMiss")]
         [Validation(Required=false)]

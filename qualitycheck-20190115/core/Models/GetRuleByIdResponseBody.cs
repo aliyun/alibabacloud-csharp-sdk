@@ -21,9 +21,6 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
 
         /// <summary>
         /// <para>The detailed information about the rule.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>无</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]

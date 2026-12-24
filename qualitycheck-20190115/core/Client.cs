@@ -7306,7 +7306,7 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the quality check result details of a specified file for review. The details include the transcribed text, recording URL, and information about matched check items. You can use this information to listen to the recording, view the transcribed text, and locate the matched check items to review the file.</para>
+        /// <para>Retrieves the quality check result details of a specified file for file review. The details include the transcribed text, recording URL, and hit detection item information. With this information, you can listen to the recording, view the transcribed text, and check the hit locations of the detection items to review the file.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7352,7 +7352,7 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the quality check result details of a specified file for review. The details include the transcribed text, recording URL, and information about matched check items. You can use this information to listen to the recording, view the transcribed text, and locate the matched check items to review the file.</para>
+        /// <para>Retrieves the quality check result details of a specified file for file review. The details include the transcribed text, recording URL, and hit detection item information. With this information, you can listen to the recording, view the transcribed text, and check the hit locations of the detection items to review the file.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7398,7 +7398,7 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the quality check result details of a specified file for review. The details include the transcribed text, recording URL, and information about matched check items. You can use this information to listen to the recording, view the transcribed text, and locate the matched check items to review the file.</para>
+        /// <para>Retrieves the quality check result details of a specified file for file review. The details include the transcribed text, recording URL, and hit detection item information. With this information, you can listen to the recording, view the transcribed text, and check the hit locations of the detection items to review the file.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7416,7 +7416,7 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the quality check result details of a specified file for review. The details include the transcribed text, recording URL, and information about matched check items. You can use this information to listen to the recording, view the transcribed text, and locate the matched check items to review the file.</para>
+        /// <para>Retrieves the quality check result details of a specified file for file review. The details include the transcribed text, recording URL, and hit detection item information. With this information, you can listen to the recording, view the transcribed text, and check the hit locations of the detection items to review the file.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12026,6 +12026,186 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await RunCompletionMessageWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Invokes the Lingque decision model and returns structured decision results and token usage based on the input context and questions.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Uses a single synchronous call to classify, make binary judgments, or score the same material. For example, you can pass in an after-sales conversation to simultaneously determine the refund status, whether the refund is completed, and the processing progress. You do not need to create quality inspection rules or submit quality inspection tasks.</para>
+        /// <ol>
+        /// <item><description><b>Select a model.</b> Explicitly specify <c>ModelCode</c> in the request and set it to <c>JEV_PLUS</c> or <c>JEV_TURBO</c>. Do not specify <c>model</c> in <c>Input</c>.</description></item>
+        /// <item><description><b>Ask questions.</b> Place the business material in <c>Input.state</c> and the questions in <c>Input.questions</c>. To perform a single classification, pass only one <c>choice</c> question.</description></item>
+        /// <item><description><b>Read the results.</b> After a successful call, retrieve the structured results from <c>Data.answers</c> by question ID. The API returns all results at once and does not support streaming text.</description></item>
+        /// </ol>
+        /// </description>
+        /// 
+        /// <param name="tmpReq">
+        /// RunDecisionModelRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// RunDecisionModelResponse
+        /// </returns>
+        public RunDecisionModelResponse RunDecisionModelWithOptions(RunDecisionModelRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            RunDecisionModelShrinkRequest request = new RunDecisionModelShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Input))
+            {
+                request.InputShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Input, "Input", "json");
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InputShrink))
+            {
+                body["Input"] = request.InputShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ModelCode))
+            {
+                body["ModelCode"] = request.ModelCode;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "RunDecisionModel",
+                Version = "2019-01-15",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<RunDecisionModelResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Invokes the Lingque decision model and returns structured decision results and token usage based on the input context and questions.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Uses a single synchronous call to classify, make binary judgments, or score the same material. For example, you can pass in an after-sales conversation to simultaneously determine the refund status, whether the refund is completed, and the processing progress. You do not need to create quality inspection rules or submit quality inspection tasks.</para>
+        /// <ol>
+        /// <item><description><b>Select a model.</b> Explicitly specify <c>ModelCode</c> in the request and set it to <c>JEV_PLUS</c> or <c>JEV_TURBO</c>. Do not specify <c>model</c> in <c>Input</c>.</description></item>
+        /// <item><description><b>Ask questions.</b> Place the business material in <c>Input.state</c> and the questions in <c>Input.questions</c>. To perform a single classification, pass only one <c>choice</c> question.</description></item>
+        /// <item><description><b>Read the results.</b> After a successful call, retrieve the structured results from <c>Data.answers</c> by question ID. The API returns all results at once and does not support streaming text.</description></item>
+        /// </ol>
+        /// </description>
+        /// 
+        /// <param name="tmpReq">
+        /// RunDecisionModelRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// RunDecisionModelResponse
+        /// </returns>
+        public async Task<RunDecisionModelResponse> RunDecisionModelWithOptionsAsync(RunDecisionModelRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            RunDecisionModelShrinkRequest request = new RunDecisionModelShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Input))
+            {
+                request.InputShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Input, "Input", "json");
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InputShrink))
+            {
+                body["Input"] = request.InputShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ModelCode))
+            {
+                body["ModelCode"] = request.ModelCode;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "RunDecisionModel",
+                Version = "2019-01-15",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<RunDecisionModelResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Invokes the Lingque decision model and returns structured decision results and token usage based on the input context and questions.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Uses a single synchronous call to classify, make binary judgments, or score the same material. For example, you can pass in an after-sales conversation to simultaneously determine the refund status, whether the refund is completed, and the processing progress. You do not need to create quality inspection rules or submit quality inspection tasks.</para>
+        /// <ol>
+        /// <item><description><b>Select a model.</b> Explicitly specify <c>ModelCode</c> in the request and set it to <c>JEV_PLUS</c> or <c>JEV_TURBO</c>. Do not specify <c>model</c> in <c>Input</c>.</description></item>
+        /// <item><description><b>Ask questions.</b> Place the business material in <c>Input.state</c> and the questions in <c>Input.questions</c>. To perform a single classification, pass only one <c>choice</c> question.</description></item>
+        /// <item><description><b>Read the results.</b> After a successful call, retrieve the structured results from <c>Data.answers</c> by question ID. The API returns all results at once and does not support streaming text.</description></item>
+        /// </ol>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// RunDecisionModelRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// RunDecisionModelResponse
+        /// </returns>
+        public RunDecisionModelResponse RunDecisionModel(RunDecisionModelRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return RunDecisionModelWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Invokes the Lingque decision model and returns structured decision results and token usage based on the input context and questions.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Uses a single synchronous call to classify, make binary judgments, or score the same material. For example, you can pass in an after-sales conversation to simultaneously determine the refund status, whether the refund is completed, and the processing progress. You do not need to create quality inspection rules or submit quality inspection tasks.</para>
+        /// <ol>
+        /// <item><description><b>Select a model.</b> Explicitly specify <c>ModelCode</c> in the request and set it to <c>JEV_PLUS</c> or <c>JEV_TURBO</c>. Do not specify <c>model</c> in <c>Input</c>.</description></item>
+        /// <item><description><b>Ask questions.</b> Place the business material in <c>Input.state</c> and the questions in <c>Input.questions</c>. To perform a single classification, pass only one <c>choice</c> question.</description></item>
+        /// <item><description><b>Read the results.</b> After a successful call, retrieve the structured results from <c>Data.answers</c> by question ID. The API returns all results at once and does not support streaming text.</description></item>
+        /// </ol>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// RunDecisionModelRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// RunDecisionModelResponse
+        /// </returns>
+        public async Task<RunDecisionModelResponse> RunDecisionModelAsync(RunDecisionModelRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await RunDecisionModelWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Deprecated</b></term>
