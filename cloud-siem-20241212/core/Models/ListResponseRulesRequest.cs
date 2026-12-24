@@ -91,14 +91,15 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The action type of the automatic response rule. Valid values:</para>
+        /// <para>The action type of the automated response rule. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>doPlaybook: Execute a playbook.</description></item>
-        /// <item><description>changeEventStatus: Update the event status.</description></item>
-        /// <item><description>changeThreatLevel: Update the event threat level.</description></item>
-        /// <item><description>addEventTag: Add an event tag.</description></item>
-        /// <item><description>deleteEventTag: Delete an event tag.</description></item>
-        /// <item><description>alertWhitelist: Add an alert to the whitelist.</description></item>
+        /// <item><description>doPlaybook: Executes a playbook.</description></item>
+        /// <item><description>changeEventStatus: Updates the event status.</description></item>
+        /// <item><description>changeThreatLevel: Updates the threat level of the event.</description></item>
+        /// <item><description>addEventTag: Adds an event tag.</description></item>
+        /// <item><description>deleteEventTag: Deletes an event tag.</description></item>
+        /// <item><description>alertWhitelist: Adds an alert to the whitelist.</description></item>
+        /// <item><description>changeOwner: Changes the event owner.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

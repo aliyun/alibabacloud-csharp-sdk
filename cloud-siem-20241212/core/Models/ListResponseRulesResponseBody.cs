@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>Id of the request</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>9AAA9ED9-78F4-5021-86DC-D51C7511****</para>
@@ -88,7 +88,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public long? CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The action configuration of the automatic response rule.</para>
+            /// <para>The configuration of the action executed by the automated response rule. For changeOwner, the owner is the numeric user ID of the RAM user. For addEventTag and deleteEventTag, the eventTag is a JSON array string.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[{&quot;actionType&quot;:&quot;doPlaybook&quot;,&quot;playbookName&quot;:&quot;block waf IP&quot;,&quot;playbookUuid&quot;:&quot;system_aliyun_waf_whole_process_book&quot;,&quot;disposeParam&quot;:{&quot;period&quot;:&quot;7d&quot;}}]</para>
@@ -98,14 +98,15 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public string ResponseActionConfig { get; set; }
 
             /// <summary>
-            /// <para>The action type of the automatic response rule. Valid values:</para>
+            /// <para>The action type of the automated response rule. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>doPlaybook: Execute a playbook.</description></item>
-            /// <item><description>changeEventStatus: Update the event status.</description></item>
-            /// <item><description>changeThreatLevel: Update the event threat level.</description></item>
-            /// <item><description>addEventTag: Add an event tag.</description></item>
-            /// <item><description>deleteEventTag: Delete an event tag.</description></item>
-            /// <item><description>alertWhitelist: Add an alert to the whitelist.</description></item>
+            /// <item><description>doPlaybook: Executes a playbook.</description></item>
+            /// <item><description>changeEventStatus: Updates the event status.</description></item>
+            /// <item><description>changeThreatLevel: Updates the threat level of the event.</description></item>
+            /// <item><description>addEventTag: Adds an event tag.</description></item>
+            /// <item><description>deleteEventTag: Deletes an event tag.</description></item>
+            /// <item><description>alertWhitelist: Adds an alert to the whitelist.</description></item>
+            /// <item><description>changeOwner: Changes the event owner.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
