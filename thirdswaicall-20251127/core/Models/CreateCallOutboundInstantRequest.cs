@@ -75,6 +75,14 @@ namespace AlibabaCloud.SDK.ThirdswAicall20251127.Models
 
         /// <summary>
         /// <b>Example:</b>
+        /// <para>dsadas12312</para>
+        /// </summary>
+        [NameInMap("OutBizId")]
+        [Validation(Required=false)]
+        public string OutBizId { get; set; }
+
+        /// <summary>
+        /// <b>Example:</b>
         /// <para>{&quot;start&quot;:&quot;2220&quot;}</para>
         /// </summary>
         [NameInMap("PromptVariables")]

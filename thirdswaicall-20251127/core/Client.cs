@@ -91,6 +91,10 @@ namespace AlibabaCloud.SDK.ThirdswAicall20251127
             {
                 body["EncryptCall"] = request.EncryptCall;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OutBizId))
+            {
+                body["OutBizId"] = request.OutBizId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PromptVariables))
             {
                 body["PromptVariables"] = request.PromptVariables;
@@ -168,6 +172,10 @@ namespace AlibabaCloud.SDK.ThirdswAicall20251127
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EncryptCall))
             {
                 body["EncryptCall"] = request.EncryptCall;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OutBizId))
+            {
+                body["OutBizId"] = request.OutBizId;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PromptVariables))
             {
