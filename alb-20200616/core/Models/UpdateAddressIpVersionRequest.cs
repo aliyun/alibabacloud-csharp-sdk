@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Alb20200616.Models
 {
     public class UpdateAddressIpVersionRequest : TeaModel {
         /// <summary>
-        /// <para>The target IP address version. A value of <c>Ipv4</c> indicates IPv4 single-stack. A value of <c>DualStack</c> indicates IPv4/IPv6 dual-stack.</para>
+        /// <para>The target IP address version. A value of <c>Ipv4</c> indicates IPv4 single-stack. A value of <c>DualStack</c> indicates IPv4 and IPv6 dual-stack.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Alb20200616.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to perform a dry run. A value of <c>true</c> indicates that only the request parameters and business conditions are verified. If the verification passes, <c>DryRunOperation</c> is returned. If the verification fails, the corresponding error is returned. In both cases, the instance is not changed. A value of <c>false</c> is the default value and indicates that the change is submitted after the verification passes.</para>
+        /// <para>Specifies whether to perform a dry run. A value of <c>true</c> indicates that only the request parameters and business conditions are verified. If the verification passes, <c>DryRunOperation</c> is returned. If the verification fails, a corresponding error is returned. In both cases, the instance is not changed. A value of <c>false</c> is the default value, which indicates that the change is submitted after the verification passes.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

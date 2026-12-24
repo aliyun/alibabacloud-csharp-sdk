@@ -1987,7 +1987,7 @@ namespace AlibabaCloud.SDK.Alb20200616
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The <b>CreateListener</b> operation is asynchronous. The system returns a request ID, but the HTTP, HTTPS, or QUIC listener is not yet created. The creation task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/2254865.html">GetListenerAttribute</a> operation to query the creation status of the HTTP, HTTPS, or QUIC listener:</para>
+        /// <para>The <b>CreateListener</b> operation is asynchronous. The system returns a request ID, but the HTTP, HTTPS, or QUIC listener is not yet created. The creation task is still running in the background. You can call <a href="https://help.aliyun.com/document_detail/2254865.html">GetListenerAttribute</a> to query the creation status of the HTTP, HTTPS, or QUIC listener:</para>
         /// <list type="bullet">
         /// <item><description>If the HTTP, HTTPS, or QUIC listener is in the <b>Provisioning</b> state, the listener is being created.</description></item>
         /// <item><description>If the HTTP, HTTPS, or QUIC listener is in the <b>Running</b> state, the listener is created.</description></item>
@@ -2023,6 +2023,10 @@ namespace AlibabaCloud.SDK.Alb20200616
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
             {
                 query["ClientToken"] = request.ClientToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ConnectTimeout))
+            {
+                query["ConnectTimeout"] = request.ConnectTimeout;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DefaultActions))
             {
@@ -2106,7 +2110,7 @@ namespace AlibabaCloud.SDK.Alb20200616
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The <b>CreateListener</b> operation is asynchronous. The system returns a request ID, but the HTTP, HTTPS, or QUIC listener is not yet created. The creation task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/2254865.html">GetListenerAttribute</a> operation to query the creation status of the HTTP, HTTPS, or QUIC listener:</para>
+        /// <para>The <b>CreateListener</b> operation is asynchronous. The system returns a request ID, but the HTTP, HTTPS, or QUIC listener is not yet created. The creation task is still running in the background. You can call <a href="https://help.aliyun.com/document_detail/2254865.html">GetListenerAttribute</a> to query the creation status of the HTTP, HTTPS, or QUIC listener:</para>
         /// <list type="bullet">
         /// <item><description>If the HTTP, HTTPS, or QUIC listener is in the <b>Provisioning</b> state, the listener is being created.</description></item>
         /// <item><description>If the HTTP, HTTPS, or QUIC listener is in the <b>Running</b> state, the listener is created.</description></item>
@@ -2142,6 +2146,10 @@ namespace AlibabaCloud.SDK.Alb20200616
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
             {
                 query["ClientToken"] = request.ClientToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ConnectTimeout))
+            {
+                query["ConnectTimeout"] = request.ConnectTimeout;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DefaultActions))
             {
@@ -2225,7 +2233,7 @@ namespace AlibabaCloud.SDK.Alb20200616
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The <b>CreateListener</b> operation is asynchronous. The system returns a request ID, but the HTTP, HTTPS, or QUIC listener is not yet created. The creation task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/2254865.html">GetListenerAttribute</a> operation to query the creation status of the HTTP, HTTPS, or QUIC listener:</para>
+        /// <para>The <b>CreateListener</b> operation is asynchronous. The system returns a request ID, but the HTTP, HTTPS, or QUIC listener is not yet created. The creation task is still running in the background. You can call <a href="https://help.aliyun.com/document_detail/2254865.html">GetListenerAttribute</a> to query the creation status of the HTTP, HTTPS, or QUIC listener:</para>
         /// <list type="bullet">
         /// <item><description>If the HTTP, HTTPS, or QUIC listener is in the <b>Provisioning</b> state, the listener is being created.</description></item>
         /// <item><description>If the HTTP, HTTPS, or QUIC listener is in the <b>Running</b> state, the listener is created.</description></item>
@@ -2252,7 +2260,7 @@ namespace AlibabaCloud.SDK.Alb20200616
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The <b>CreateListener</b> operation is asynchronous. The system returns a request ID, but the HTTP, HTTPS, or QUIC listener is not yet created. The creation task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/2254865.html">GetListenerAttribute</a> operation to query the creation status of the HTTP, HTTPS, or QUIC listener:</para>
+        /// <para>The <b>CreateListener</b> operation is asynchronous. The system returns a request ID, but the HTTP, HTTPS, or QUIC listener is not yet created. The creation task is still running in the background. You can call <a href="https://help.aliyun.com/document_detail/2254865.html">GetListenerAttribute</a> to query the creation status of the HTTP, HTTPS, or QUIC listener:</para>
         /// <list type="bullet">
         /// <item><description>If the HTTP, HTTPS, or QUIC listener is in the <b>Provisioning</b> state, the listener is being created.</description></item>
         /// <item><description>If the HTTP, HTTPS, or QUIC listener is in the <b>Running</b> state, the listener is created.</description></item>
@@ -3240,6 +3248,10 @@ namespace AlibabaCloud.SDK.Alb20200616
             {
                 query["ConnectionDrainConfig"] = request.ConnectionDrainConfig;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ConnectionSettings))
+            {
+                query["ConnectionSettings"] = request.ConnectionSettings;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CrossZoneEnabled))
             {
                 query["CrossZoneEnabled"] = request.CrossZoneEnabled;
@@ -3362,6 +3374,10 @@ namespace AlibabaCloud.SDK.Alb20200616
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ConnectionDrainConfig))
             {
                 query["ConnectionDrainConfig"] = request.ConnectionDrainConfig;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ConnectionSettings))
+            {
+                query["ConnectionSettings"] = request.ConnectionSettings;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CrossZoneEnabled))
             {
@@ -6214,15 +6230,15 @@ namespace AlibabaCloud.SDK.Alb20200616
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Dissociates one or more additional certificates from a listener.</para>
+        /// <para>Dissociates additional certificates from a listener.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><em>DissociateAdditionalCertificatesFromListener</em>* is an asynchronous operation. After you send a request, the system returns a request ID, but the operation is still being performed in the background. You can call <a href="t2324486.xdita#"></a>to query the status of the dissociation task:</para>
+        /// <para><em>DissociateAdditionalCertificatesFromListener</em>* is an asynchronous operation. After you call this operation, the system returns a request ID, but the additional certificates are not immediately dissociated. The dissociation task is still running in the background. You can call <a href="https://help.aliyun.com/document_detail/214354.html">ListListenerCertificates</a> to query the dissociation status of the additional certificates:</para>
         /// <list type="bullet">
-        /// <item><description>If an additional certificate is in the <b>Dissociating</b> state, the dissociation is in progress.</description></item>
-        /// <item><description>If an additional certificate is in the <b>Dissociated</b> state, the dissociation is complete.</description></item>
+        /// <item><description>If the status of an additional certificate is <b>Dissociating</b>, the certificate is being dissociated.</description></item>
+        /// <item><description>If the status of an additional certificate is <b>Dissociated</b>, the certificate is dissociated.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -6277,15 +6293,15 @@ namespace AlibabaCloud.SDK.Alb20200616
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Dissociates one or more additional certificates from a listener.</para>
+        /// <para>Dissociates additional certificates from a listener.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><em>DissociateAdditionalCertificatesFromListener</em>* is an asynchronous operation. After you send a request, the system returns a request ID, but the operation is still being performed in the background. You can call <a href="t2324486.xdita#"></a>to query the status of the dissociation task:</para>
+        /// <para><em>DissociateAdditionalCertificatesFromListener</em>* is an asynchronous operation. After you call this operation, the system returns a request ID, but the additional certificates are not immediately dissociated. The dissociation task is still running in the background. You can call <a href="https://help.aliyun.com/document_detail/214354.html">ListListenerCertificates</a> to query the dissociation status of the additional certificates:</para>
         /// <list type="bullet">
-        /// <item><description>If an additional certificate is in the <b>Dissociating</b> state, the dissociation is in progress.</description></item>
-        /// <item><description>If an additional certificate is in the <b>Dissociated</b> state, the dissociation is complete.</description></item>
+        /// <item><description>If the status of an additional certificate is <b>Dissociating</b>, the certificate is being dissociated.</description></item>
+        /// <item><description>If the status of an additional certificate is <b>Dissociated</b>, the certificate is dissociated.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -6340,15 +6356,15 @@ namespace AlibabaCloud.SDK.Alb20200616
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Dissociates one or more additional certificates from a listener.</para>
+        /// <para>Dissociates additional certificates from a listener.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><em>DissociateAdditionalCertificatesFromListener</em>* is an asynchronous operation. After you send a request, the system returns a request ID, but the operation is still being performed in the background. You can call <a href="t2324486.xdita#"></a>to query the status of the dissociation task:</para>
+        /// <para><em>DissociateAdditionalCertificatesFromListener</em>* is an asynchronous operation. After you call this operation, the system returns a request ID, but the additional certificates are not immediately dissociated. The dissociation task is still running in the background. You can call <a href="https://help.aliyun.com/document_detail/214354.html">ListListenerCertificates</a> to query the dissociation status of the additional certificates:</para>
         /// <list type="bullet">
-        /// <item><description>If an additional certificate is in the <b>Dissociating</b> state, the dissociation is in progress.</description></item>
-        /// <item><description>If an additional certificate is in the <b>Dissociated</b> state, the dissociation is complete.</description></item>
+        /// <item><description>If the status of an additional certificate is <b>Dissociating</b>, the certificate is being dissociated.</description></item>
+        /// <item><description>If the status of an additional certificate is <b>Dissociated</b>, the certificate is dissociated.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -6367,15 +6383,15 @@ namespace AlibabaCloud.SDK.Alb20200616
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Dissociates one or more additional certificates from a listener.</para>
+        /// <para>Dissociates additional certificates from a listener.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><em>DissociateAdditionalCertificatesFromListener</em>* is an asynchronous operation. After you send a request, the system returns a request ID, but the operation is still being performed in the background. You can call <a href="t2324486.xdita#"></a>to query the status of the dissociation task:</para>
+        /// <para><em>DissociateAdditionalCertificatesFromListener</em>* is an asynchronous operation. After you call this operation, the system returns a request ID, but the additional certificates are not immediately dissociated. The dissociation task is still running in the background. You can call <a href="https://help.aliyun.com/document_detail/214354.html">ListListenerCertificates</a> to query the dissociation status of the additional certificates:</para>
         /// <list type="bullet">
-        /// <item><description>If an additional certificate is in the <b>Dissociating</b> state, the dissociation is in progress.</description></item>
-        /// <item><description>If an additional certificate is in the <b>Dissociated</b> state, the dissociation is complete.</description></item>
+        /// <item><description>If the status of an additional certificate is <b>Dissociating</b>, the certificate is being dissociated.</description></item>
+        /// <item><description>If the status of an additional certificate is <b>Dissociated</b>, the certificate is dissociated.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -12648,10 +12664,10 @@ namespace AlibabaCloud.SDK.Alb20200616
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Only Standard Edition and WAF-enhanced instances that use the new architecture (ALB on NLB) are supported. The instance must be in the <c>Active</c> state and have a normal business status (<c>Normal</c>).</description></item>
-        /// <item><description>When you change the IP address version to dual-stack, the vSwitches associated with the instance in each zone must be configured with an IPv6 CIDR block and have sufficient available IPv6 addresses.</description></item>
-        /// <item><description>When you change the IP address version to IPv4 single-stack, the instance must not be associated with a server group that has IPv6 enabled. If IPv6 public network access is enabled for the instance, the instance must use the pay-as-you-go billing method, and the IPv6 gateway of the VPC to which the instance belongs must be available and have a normal business status. The change releases the IPv6 address and the enabled IPv6 Internet bandwidth of the instance, and removes the AAAA record of the domain name. IPv6 clients can no longer access the instance over IPv6.</description></item>
-        /// <item><description>When the IP address version is actually changed, the system executes the change asynchronously and returns a <c>JobId</c>. Call the <a href="https://api.aliyun.com/document/Alb/2020-06-16/ListAsynJobs">ListAsynJobs</a> operation to query the task status. If the target version is the same as the current version after the verification passes, the operation directly returns a success response without creating an asynchronous task.</description></item>
+        /// <item><description>Only Standard Edition and WAF-enhanced Edition instances that use the new architecture (ALB on NLB) are supported. The instance must be in the <c>Active</c> state and have a normal business status (<c>Normal</c>).</description></item>
+        /// <item><description>When you change the IP address version to dual-stack, the vSwitches attached to the instance in each zone must be configured with an IPv6 CIDR block and have sufficient available IPv6 addresses.</description></item>
+        /// <item><description>When you change the IP address version to IPv4 single-stack, the instance must not be associated with a server group that has IPv6 enabled. If IPv6 public network access is enabled for the instance, the instance must use the pay-as-you-go billing method, and the IPv6 gateway of the VPC to which the instance belongs must be available and have a normal business status. The change releases the IPv6 address and the enabled IPv6 public network bandwidth of the instance, and removes the AAAA record of the domain name. IPv6 clients can no longer access the instance over IPv6.</description></item>
+        /// <item><description>When the IP address version is actually changed, the system executes the change asynchronously and returns a <c>JobId</c>. You can call the <a href="https://api.aliyun.com/document/Alb/2020-06-16/ListAsynJobs">ListAsynJobs</a> operation to query the task status. If the target version is the same as the current version after the verification passes, the operation directly returns a success response without creating an asynchronous task.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -12712,10 +12728,10 @@ namespace AlibabaCloud.SDK.Alb20200616
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Only Standard Edition and WAF-enhanced instances that use the new architecture (ALB on NLB) are supported. The instance must be in the <c>Active</c> state and have a normal business status (<c>Normal</c>).</description></item>
-        /// <item><description>When you change the IP address version to dual-stack, the vSwitches associated with the instance in each zone must be configured with an IPv6 CIDR block and have sufficient available IPv6 addresses.</description></item>
-        /// <item><description>When you change the IP address version to IPv4 single-stack, the instance must not be associated with a server group that has IPv6 enabled. If IPv6 public network access is enabled for the instance, the instance must use the pay-as-you-go billing method, and the IPv6 gateway of the VPC to which the instance belongs must be available and have a normal business status. The change releases the IPv6 address and the enabled IPv6 Internet bandwidth of the instance, and removes the AAAA record of the domain name. IPv6 clients can no longer access the instance over IPv6.</description></item>
-        /// <item><description>When the IP address version is actually changed, the system executes the change asynchronously and returns a <c>JobId</c>. Call the <a href="https://api.aliyun.com/document/Alb/2020-06-16/ListAsynJobs">ListAsynJobs</a> operation to query the task status. If the target version is the same as the current version after the verification passes, the operation directly returns a success response without creating an asynchronous task.</description></item>
+        /// <item><description>Only Standard Edition and WAF-enhanced Edition instances that use the new architecture (ALB on NLB) are supported. The instance must be in the <c>Active</c> state and have a normal business status (<c>Normal</c>).</description></item>
+        /// <item><description>When you change the IP address version to dual-stack, the vSwitches attached to the instance in each zone must be configured with an IPv6 CIDR block and have sufficient available IPv6 addresses.</description></item>
+        /// <item><description>When you change the IP address version to IPv4 single-stack, the instance must not be associated with a server group that has IPv6 enabled. If IPv6 public network access is enabled for the instance, the instance must use the pay-as-you-go billing method, and the IPv6 gateway of the VPC to which the instance belongs must be available and have a normal business status. The change releases the IPv6 address and the enabled IPv6 public network bandwidth of the instance, and removes the AAAA record of the domain name. IPv6 clients can no longer access the instance over IPv6.</description></item>
+        /// <item><description>When the IP address version is actually changed, the system executes the change asynchronously and returns a <c>JobId</c>. You can call the <a href="https://api.aliyun.com/document/Alb/2020-06-16/ListAsynJobs">ListAsynJobs</a> operation to query the task status. If the target version is the same as the current version after the verification passes, the operation directly returns a success response without creating an asynchronous task.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -12776,10 +12792,10 @@ namespace AlibabaCloud.SDK.Alb20200616
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Only Standard Edition and WAF-enhanced instances that use the new architecture (ALB on NLB) are supported. The instance must be in the <c>Active</c> state and have a normal business status (<c>Normal</c>).</description></item>
-        /// <item><description>When you change the IP address version to dual-stack, the vSwitches associated with the instance in each zone must be configured with an IPv6 CIDR block and have sufficient available IPv6 addresses.</description></item>
-        /// <item><description>When you change the IP address version to IPv4 single-stack, the instance must not be associated with a server group that has IPv6 enabled. If IPv6 public network access is enabled for the instance, the instance must use the pay-as-you-go billing method, and the IPv6 gateway of the VPC to which the instance belongs must be available and have a normal business status. The change releases the IPv6 address and the enabled IPv6 Internet bandwidth of the instance, and removes the AAAA record of the domain name. IPv6 clients can no longer access the instance over IPv6.</description></item>
-        /// <item><description>When the IP address version is actually changed, the system executes the change asynchronously and returns a <c>JobId</c>. Call the <a href="https://api.aliyun.com/document/Alb/2020-06-16/ListAsynJobs">ListAsynJobs</a> operation to query the task status. If the target version is the same as the current version after the verification passes, the operation directly returns a success response without creating an asynchronous task.</description></item>
+        /// <item><description>Only Standard Edition and WAF-enhanced Edition instances that use the new architecture (ALB on NLB) are supported. The instance must be in the <c>Active</c> state and have a normal business status (<c>Normal</c>).</description></item>
+        /// <item><description>When you change the IP address version to dual-stack, the vSwitches attached to the instance in each zone must be configured with an IPv6 CIDR block and have sufficient available IPv6 addresses.</description></item>
+        /// <item><description>When you change the IP address version to IPv4 single-stack, the instance must not be associated with a server group that has IPv6 enabled. If IPv6 public network access is enabled for the instance, the instance must use the pay-as-you-go billing method, and the IPv6 gateway of the VPC to which the instance belongs must be available and have a normal business status. The change releases the IPv6 address and the enabled IPv6 public network bandwidth of the instance, and removes the AAAA record of the domain name. IPv6 clients can no longer access the instance over IPv6.</description></item>
+        /// <item><description>When the IP address version is actually changed, the system executes the change asynchronously and returns a <c>JobId</c>. You can call the <a href="https://api.aliyun.com/document/Alb/2020-06-16/ListAsynJobs">ListAsynJobs</a> operation to query the task status. If the target version is the same as the current version after the verification passes, the operation directly returns a success response without creating an asynchronous task.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -12804,10 +12820,10 @@ namespace AlibabaCloud.SDK.Alb20200616
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Only Standard Edition and WAF-enhanced instances that use the new architecture (ALB on NLB) are supported. The instance must be in the <c>Active</c> state and have a normal business status (<c>Normal</c>).</description></item>
-        /// <item><description>When you change the IP address version to dual-stack, the vSwitches associated with the instance in each zone must be configured with an IPv6 CIDR block and have sufficient available IPv6 addresses.</description></item>
-        /// <item><description>When you change the IP address version to IPv4 single-stack, the instance must not be associated with a server group that has IPv6 enabled. If IPv6 public network access is enabled for the instance, the instance must use the pay-as-you-go billing method, and the IPv6 gateway of the VPC to which the instance belongs must be available and have a normal business status. The change releases the IPv6 address and the enabled IPv6 Internet bandwidth of the instance, and removes the AAAA record of the domain name. IPv6 clients can no longer access the instance over IPv6.</description></item>
-        /// <item><description>When the IP address version is actually changed, the system executes the change asynchronously and returns a <c>JobId</c>. Call the <a href="https://api.aliyun.com/document/Alb/2020-06-16/ListAsynJobs">ListAsynJobs</a> operation to query the task status. If the target version is the same as the current version after the verification passes, the operation directly returns a success response without creating an asynchronous task.</description></item>
+        /// <item><description>Only Standard Edition and WAF-enhanced Edition instances that use the new architecture (ALB on NLB) are supported. The instance must be in the <c>Active</c> state and have a normal business status (<c>Normal</c>).</description></item>
+        /// <item><description>When you change the IP address version to dual-stack, the vSwitches attached to the instance in each zone must be configured with an IPv6 CIDR block and have sufficient available IPv6 addresses.</description></item>
+        /// <item><description>When you change the IP address version to IPv4 single-stack, the instance must not be associated with a server group that has IPv6 enabled. If IPv6 public network access is enabled for the instance, the instance must use the pay-as-you-go billing method, and the IPv6 gateway of the VPC to which the instance belongs must be available and have a normal business status. The change releases the IPv6 address and the enabled IPv6 public network bandwidth of the instance, and removes the AAAA record of the domain name. IPv6 clients can no longer access the instance over IPv6.</description></item>
+        /// <item><description>When the IP address version is actually changed, the system executes the change asynchronously and returns a <c>JobId</c>. You can call the <a href="https://api.aliyun.com/document/Alb/2020-06-16/ListAsynJobs">ListAsynJobs</a> operation to query the task status. If the target version is the same as the current version after the verification passes, the operation directly returns a success response without creating an asynchronous task.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -13100,6 +13116,10 @@ namespace AlibabaCloud.SDK.Alb20200616
             {
                 query["ClientToken"] = request.ClientToken;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ConnectTimeout))
+            {
+                query["ConnectTimeout"] = request.ConnectTimeout;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DefaultActions))
             {
                 query["DefaultActions"] = request.DefaultActions;
@@ -13206,6 +13226,10 @@ namespace AlibabaCloud.SDK.Alb20200616
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
             {
                 query["ClientToken"] = request.ClientToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ConnectTimeout))
+            {
+                query["ConnectTimeout"] = request.ConnectTimeout;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DefaultActions))
             {
@@ -14992,6 +15016,10 @@ namespace AlibabaCloud.SDK.Alb20200616
             {
                 query["ConnectionDrainConfig"] = request.ConnectionDrainConfig;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ConnectionSettings))
+            {
+                query["ConnectionSettings"] = request.ConnectionSettings;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CrossZoneEnabled))
             {
                 query["CrossZoneEnabled"] = request.CrossZoneEnabled;
@@ -15098,6 +15126,10 @@ namespace AlibabaCloud.SDK.Alb20200616
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ConnectionDrainConfig))
             {
                 query["ConnectionDrainConfig"] = request.ConnectionDrainConfig;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ConnectionSettings))
+            {
+                query["ConnectionSettings"] = request.ConnectionSettings;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CrossZoneEnabled))
             {

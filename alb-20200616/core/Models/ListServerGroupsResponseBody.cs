@@ -104,6 +104,28 @@ namespace AlibabaCloud.SDK.Alb20200616.Models
 
             }
 
+            [NameInMap("ConnectionSettings")]
+            [Validation(Required=false)]
+            public List<ListServerGroupsResponseBodyServerGroupsConnectionSettings> ConnectionSettings { get; set; }
+            public class ListServerGroupsResponseBodyServerGroupsConnectionSettings : TeaModel {
+                /// <summary>
+                /// <b>Example:</b>
+                /// <para>RequestTimeout</para>
+                /// </summary>
+                [NameInMap("Key")]
+                [Validation(Required=false)]
+                public string Key { get; set; }
+
+                /// <summary>
+                /// <b>Example:</b>
+                /// <para>600</para>
+                /// </summary>
+                [NameInMap("Value")]
+                [Validation(Required=false)]
+                public string Value { get; set; }
+
+            }
+
             /// <summary>
             /// <para>The time when the resource was created. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.</para>
             /// 

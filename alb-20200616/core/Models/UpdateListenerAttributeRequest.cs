@@ -85,6 +85,14 @@ namespace AlibabaCloud.SDK.Alb20200616.Models
         public string ClientToken { get; set; }
 
         /// <summary>
+        /// <b>Example:</b>
+        /// <para>5</para>
+        /// </summary>
+        [NameInMap("ConnectTimeout")]
+        [Validation(Required=false)]
+        public int? ConnectTimeout { get; set; }
+
+        /// <summary>
         /// <para>The list of default rule actions.</para>
         /// </summary>
         [NameInMap("DefaultActions")]

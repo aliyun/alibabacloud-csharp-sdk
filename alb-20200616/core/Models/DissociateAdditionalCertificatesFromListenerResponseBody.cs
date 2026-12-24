@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Alb20200616.Models
         public string JobId { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>365F4154-92F6-4AE4-92F8-7FF34B******</para>

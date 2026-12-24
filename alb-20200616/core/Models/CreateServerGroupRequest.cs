@@ -65,6 +65,28 @@ namespace AlibabaCloud.SDK.Alb20200616.Models
 
         }
 
+        [NameInMap("ConnectionSettings")]
+        [Validation(Required=false)]
+        public List<CreateServerGroupRequestConnectionSettings> ConnectionSettings { get; set; }
+        public class CreateServerGroupRequestConnectionSettings : TeaModel {
+            /// <summary>
+            /// <b>Example:</b>
+            /// <para>RequestTimeout</para>
+            /// </summary>
+            [NameInMap("Key")]
+            [Validation(Required=false)]
+            public string Key { get; set; }
+
+            /// <summary>
+            /// <b>Example:</b>
+            /// <para>600</para>
+            /// </summary>
+            [NameInMap("Value")]
+            [Validation(Required=false)]
+            public string Value { get; set; }
+
+        }
+
         /// <summary>
         /// <para>Specifies whether to enable cross-zone load balancing for the server group. Valid values:</para>
         /// <list type="bullet">

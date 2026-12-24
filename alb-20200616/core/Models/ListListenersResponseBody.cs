@@ -10,12 +10,22 @@ namespace AlibabaCloud.SDK.Alb20200616.Models
 {
     public class ListListenersResponseBody : TeaModel {
         /// <summary>
-        /// <para>The list of application load balancing listeners.</para>
+        /// <para>The list of Application Load Balancing listeners.</para>
         /// </summary>
         [NameInMap("Listeners")]
         [Validation(Required=false)]
         public List<ListListenersResponseBodyListeners> Listeners { get; set; }
         public class ListListenersResponseBodyListeners : TeaModel {
+            /// <summary>
+            /// <para>The connection timeout period between the ALB and the backend server, in seconds. If the timeout period is exceeded, an HTTP 502 error code is recorded and the ALB retries the next backend server. Set this value to be greater than the health check timeout period.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>5</para>
+            /// </summary>
+            [NameInMap("ConnectTimeout")]
+            [Validation(Required=false)]
+            public int? ConnectTimeout { get; set; }
+
             /// <summary>
             /// <para>The list of default rule actions.</para>
             /// </summary>
@@ -66,8 +76,8 @@ namespace AlibabaCloud.SDK.Alb20200616.Models
             /// <summary>
             /// <para>Specifies whether to enable Gzip compression to compress specific file types. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>true</b>: yes.</description></item>
-            /// <item><description><b>false</b>: no.</description></item>
+            /// <item><description><b>true</b>: Yes.</description></item>
+            /// <item><description><b>false</b>: No.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -80,8 +90,8 @@ namespace AlibabaCloud.SDK.Alb20200616.Models
             /// <summary>
             /// <para>Specifies whether to enable the HTTP/2 feature. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>true</b>: yes.</description></item>
-            /// <item><description><b>false</b>: no.</description></item>
+            /// <item><description><b>true</b>: Yes.</description></item>
+            /// <item><description><b>false</b>: No.</description></item>
             /// </list>
             /// <remarks>
             /// <para>This parameter is supported only by HTTPS listeners.</para>
@@ -96,7 +106,7 @@ namespace AlibabaCloud.SDK.Alb20200616.Models
 
             /// <summary>
             /// <para>Specifies the idle connection timeout period. Unit: seconds. Valid values: <b>1</b> to <b>60</b>.</para>
-            /// <para>If no access request is accepted within the timeout period, load balancing temporarily breaks the current connection and establishes a new connection when the next request is accepted.</para>
+            /// <para>If no access request is received within the timeout period, load balancing temporarily breaks the current connection until a new connection is established when the next request is accepted.</para>
             /// 
             /// <b>Example:</b>
             /// <para>3</para>
@@ -126,7 +136,7 @@ namespace AlibabaCloud.SDK.Alb20200616.Models
             public string ListenerId { get; set; }
 
             /// <summary>
-            /// <para>The frontend port used by the application load balancing instance. Valid values: <b>1</b> to <b>65535</b>.</para>
+            /// <para>The frontend port used by the Application Load Balancing instance. Valid values: <b>1</b> to <b>65535</b>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>80</para>
@@ -171,7 +181,7 @@ namespace AlibabaCloud.SDK.Alb20200616.Models
             public string ListenerStatus { get; set; }
 
             /// <summary>
-            /// <para>The instance ID of the application load balancing.</para>
+            /// <para>The instance ID of the Application Load Balancing instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>alb-bd6oylbckp6k9x****</para>
@@ -190,8 +200,8 @@ namespace AlibabaCloud.SDK.Alb20200616.Models
                 /// <summary>
                 /// <para>Specifies whether to include custom headers in access logs. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>true</b>: yes.</description></item>
-                /// <item><description><b>false</b>: no.</description></item>
+                /// <item><description><b>true</b>: Yes.</description></item>
+                /// <item><description><b>false</b>: No.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -202,7 +212,7 @@ namespace AlibabaCloud.SDK.Alb20200616.Models
                 public bool? AccessLogRecordCustomizedHeadersEnabled { get; set; }
 
                 /// <summary>
-                /// <para>The Xtrace configuration for access logs.</para>
+                /// <para>The configuration information for access log Xtrace.</para>
                 /// </summary>
                 [NameInMap("AccessLogTracingConfig")]
                 [Validation(Required=false)]
@@ -211,8 +221,8 @@ namespace AlibabaCloud.SDK.Alb20200616.Models
                     /// <summary>
                     /// <para>Specifies whether to enable the Xtrace feature. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description><b>true</b>: yes.</description></item>
-                    /// <item><description><b>false</b>: no.</description></item>
+                    /// <item><description><b>true</b>: Yes.</description></item>
+                    /// <item><description><b>false</b>: No.</description></item>
                     /// </list>
                     /// <remarks>
                     /// <para>You can set this parameter to <b>true</b> only when the instance access log switch <b>AccessLogEnabled</b> is turned on.</para>
@@ -226,7 +236,7 @@ namespace AlibabaCloud.SDK.Alb20200616.Models
                     public bool? TracingEnabled { get; set; }
 
                     /// <summary>
-                    /// <para>The Xtrace sampling rate. Valid values: <b>1</b> to <b>10000</b>.</para>
+                    /// <para>The sampling rate for Xtrace. Valid values: <b>1</b> to <b>10000</b>.</para>
                     /// <remarks>
                     /// <para>This value takes effect only when <b>TracingEnabled</b> is set to <b>true</b>.</para>
                     /// </remarks>
@@ -256,7 +266,7 @@ namespace AlibabaCloud.SDK.Alb20200616.Models
             }
 
             /// <summary>
-            /// <para>The configuration for associating a QUIC listener.</para>
+            /// <para>The configuration information when an associated QUIC listener is enabled.</para>
             /// </summary>
             [NameInMap("QuicConfig")]
             [Validation(Required=false)]
@@ -278,8 +288,8 @@ namespace AlibabaCloud.SDK.Alb20200616.Models
                 /// <summary>
                 /// <para>Specifies whether to enable QUIC upgrade. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>true</b>: yes.</description></item>
-                /// <item><description><b>false</b>: no.</description></item>
+                /// <item><description><b>true</b>: Yes.</description></item>
+                /// <item><description><b>false</b>: No.</description></item>
                 /// </list>
                 /// <remarks>
                 /// <para>This parameter takes effect only for HTTPS listeners.</para>
@@ -296,7 +306,7 @@ namespace AlibabaCloud.SDK.Alb20200616.Models
 
             /// <summary>
             /// <para>Specifies the request timeout period. Unit: seconds. Valid values: <b>1</b> to <b>180</b>.</para>
-            /// <para>If a backend server does not send a response within the timeout period, load balancing stops waiting and returns an <c>HTTP 504</c> error code to the client.</para>
+            /// <para>If the backend server does not send a response within the timeout period, load balancing stops waiting and returns an <c>HTTP 504</c> error code to the client.</para>
             /// 
             /// <b>Example:</b>
             /// <para>34</para>
@@ -326,7 +336,7 @@ namespace AlibabaCloud.SDK.Alb20200616.Models
             public List<ListListenersResponseBodyListenersTags> Tags { get; set; }
             public class ListListenersResponseBodyListenersTags : TeaModel {
                 /// <summary>
-                /// <para>The tag key. The key can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.</para>
+                /// <para>The tag key. The tag key can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>env</para>
@@ -336,7 +346,7 @@ namespace AlibabaCloud.SDK.Alb20200616.Models
                 public string Key { get; set; }
 
                 /// <summary>
-                /// <para>The tag value. The value can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.</para>
+                /// <para>The tag value. The tag value can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>product</para>
@@ -348,14 +358,14 @@ namespace AlibabaCloud.SDK.Alb20200616.Models
             }
 
             /// <summary>
-            /// <para>The XForward header field configuration.</para>
+            /// <para>The configuration information for the <c>XForward</c> header fields.</para>
             /// </summary>
             [NameInMap("XForwardedForConfig")]
             [Validation(Required=false)]
             public ListListenersResponseBodyListenersXForwardedForConfig XForwardedForConfig { get; set; }
             public class ListListenersResponseBodyListenersXForwardedForConfig : TeaModel {
                 /// <summary>
-                /// <para>The custom header field name. This value takes effect only when <b>XForwardedForClientCertClientVerifyEnabled</b> is set to <b>true</b>.</para>
+                /// <para>The custom header field name. This value takes effect only when <b>XForwardedForClientCertClientVerifyEnabled</b> is set to <b>true</b>. Otherwise, this value does not take effect.</para>
                 /// <para>The value must be 1 to 40 characters in length and can contain lowercase letters, digits, hyphens (-), and underscores (_).</para>
                 /// <remarks>
                 /// <para>This parameter is supported only by HTTPS listeners.</para>
@@ -371,8 +381,8 @@ namespace AlibabaCloud.SDK.Alb20200616.Models
                 /// <summary>
                 /// <para>Specifies whether to use the <c>X-Forwarded-Clientcert-clientverify</c> header field to obtain the verification result of the client certificate that accesses the load balancing instance. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>true</b>: yes.</description></item>
-                /// <item><description><b>false</b>: no.</description></item>
+                /// <item><description><b>true</b>: Yes.</description></item>
+                /// <item><description><b>false</b>: No.</description></item>
                 /// </list>
                 /// <remarks>
                 /// <para>This parameter is supported only by HTTPS listeners.</para>
@@ -402,8 +412,8 @@ namespace AlibabaCloud.SDK.Alb20200616.Models
                 /// <summary>
                 /// <para>Specifies whether to use the <c>X-Forwarded-Clientcert-fingerprint</c> header field to obtain the fingerprint of the client certificate that accesses the load balancing instance. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>true</b>: yes.</description></item>
-                /// <item><description><b>false</b>: no.</description></item>
+                /// <item><description><b>true</b>: Yes.</description></item>
+                /// <item><description><b>false</b>: No.</description></item>
                 /// </list>
                 /// <remarks>
                 /// <para>This parameter is supported only by HTTPS listeners.</para>
@@ -433,8 +443,8 @@ namespace AlibabaCloud.SDK.Alb20200616.Models
                 /// <summary>
                 /// <para>Specifies whether to use the <c>X-Forwarded-Clientcert-issuerdn</c> header field to obtain the issuer information of the client certificate that accesses the load balancing instance. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>true</b>: yes.</description></item>
-                /// <item><description><b>false</b>: no.</description></item>
+                /// <item><description><b>true</b>: Yes.</description></item>
+                /// <item><description><b>false</b>: No.</description></item>
                 /// </list>
                 /// <remarks>
                 /// <para>This parameter is supported only by HTTPS listeners.</para>
@@ -464,8 +474,8 @@ namespace AlibabaCloud.SDK.Alb20200616.Models
                 /// <summary>
                 /// <para>Specifies whether to use the <c>X-Forwarded-Clientcert-subjectdn</c> header field to obtain the subject information of the client certificate that accesses the load balancing instance. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>true</b>: yes.</description></item>
-                /// <item><description><b>false</b>: no.</description></item>
+                /// <item><description><b>true</b>: Yes.</description></item>
+                /// <item><description><b>false</b>: No.</description></item>
                 /// </list>
                 /// <remarks>
                 /// <para>This parameter is supported only by HTTPS listeners.</para>
@@ -479,11 +489,11 @@ namespace AlibabaCloud.SDK.Alb20200616.Models
                 public bool? XForwardedForClientCertSubjectDNEnabled { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether to allow ALB to retrieve the actual client IP address from the X-Forwarded-For header field. Valid values:</para>
+                /// <para>Specifies whether to allow the ALB to retrieve the actual client IP address from the <c>X-Forwarded-For</c> header field. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para><b>true</b>: yes.</para>
+                /// <item><description><para><b>true</b>: Yes.</para>
                 /// </description></item>
-                /// <item><description><para><b>false</b>: no.</para>
+                /// <item><description><para><b>false</b>: No.</para>
                 /// </description></item>
                 /// </list>
                 /// <remarks>
@@ -499,7 +509,7 @@ namespace AlibabaCloud.SDK.Alb20200616.Models
 
                 /// <summary>
                 /// <para>Specifies the trusted proxy IP addresses.</para>
-                /// <para>Application load balancing ALB traverses the <c>X-Forwarded-For</c> header field from back to front and selects the first IP address that is not in the trusted IP address list as the actual client IP address. This IP address is used for source IP address-based rate limiting.</para>
+                /// <para>The load balancing instance traverses the <c>X-Forwarded-For</c> header field from back to front and selects the first IP address that is not in the trusted IP address list as the actual client IP address. This IP address is used for source IP address-based rate limiting.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>10.1.1.0/24</para>
@@ -509,13 +519,13 @@ namespace AlibabaCloud.SDK.Alb20200616.Models
                 public string XForwardedForClientSourceIpsTrusted { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether to use the <c>X-Forwarded-Client-Port</c> header to obtain the port of the client that accesses the load balancing instance. Valid values:</para>
+                /// <para>Specifies whether to use the <c>X-Forwarded-Client-Port</c> header field to obtain the port of the client that accesses the load balancing instance. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description><b>true</b>: Yes.</description></item>
                 /// <item><description><b>false</b>: No.</description></item>
                 /// </list>
                 /// <remarks>
-                /// <para>HTTP and HTTPS listeners support this parameter.</para>
+                /// <para>This parameter is supported by HTTP and HTTPS listeners.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -526,7 +536,7 @@ namespace AlibabaCloud.SDK.Alb20200616.Models
                 public bool? XForwardedForClientSrcPortEnabled { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether to use the <c>X-Forwarded-For</c> header to obtain the real IP address of the client. Valid values:</para>
+                /// <para>Specifies whether to use the <c>X-Forwarded-For</c> header field to obtain the real IP address of the client. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description><b>true</b> (default): Yes.</description></item>
                 /// <item><description><b>false</b>: No.</description></item>
@@ -534,8 +544,8 @@ namespace AlibabaCloud.SDK.Alb20200616.Models
                 /// <remarks>
                 /// <ol>
                 /// <item><description>If you set this parameter to <b>true</b>, the default value of <b>XForwardedForProcessingMode</b> is <b>append</b>, and you can change it to <b>remove</b>.</description></item>
-                /// <item><description>If you set this parameter to <b>false</b>, the <c>X-Forwarded-For</c> header is retained without additional processing before the request is sent to the backend server.</description></item>
-                /// <item><description>HTTP and HTTPS listeners support this parameter.</description></item>
+                /// <item><description>If you set this parameter to <b>false</b>, the <c>X-Forwarded-For</c> header field is retained without additional processing before the request is sent to the backend server.</description></item>
+                /// <item><description>This parameter is supported by HTTP and HTTPS listeners.</description></item>
                 /// </ol>
                 /// </remarks>
                 /// 
@@ -547,13 +557,13 @@ namespace AlibabaCloud.SDK.Alb20200616.Models
                 public bool? XForwardedForEnabled { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether to use the <c>X-Forwarded-Host</c> header to obtain the domain name of the client that accesses the load balancing instance. Valid values:</para>
+                /// <para>Specifies whether to retrieve the domain name of the client that accesses the load balancing instance from the <c>X-Forwarded-Host</c> header field. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description><b>true</b>: Yes.</description></item>
                 /// <item><description><b>false</b> (default): No.</description></item>
                 /// </list>
                 /// <remarks>
-                /// <para>HTTP, HTTPS, and QUIC listeners support this parameter.</para>
+                /// <para>This parameter is supported by HTTP, HTTPS, and QUIC listeners.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -564,16 +574,16 @@ namespace AlibabaCloud.SDK.Alb20200616.Models
                 public bool? XForwardedForHostEnabled { get; set; }
 
                 /// <summary>
-                /// <para>The processing mode for the <c>X-Forwarded-For</c> header. This parameter takes effect only when <b>XForwardedForEnabled</b> is set to <b>true</b>. Valid values:</para>
+                /// <para>The mode for processing the <c>X-Forwarded-For</c> header field. This value takes effect only when <b>XForwardedForEnabled</b> is set to <b>true</b>. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>append</b> (default): Append.</description></item>
-                /// <item><description><b>remove</b>: Remove.</description></item>
+                /// <item><description><b>append</b> (default): appends the IP address.</description></item>
+                /// <item><description><b>remove</b>: removes the header.</description></item>
                 /// </list>
                 /// <remarks>
                 /// <ol>
-                /// <item><description>If you set this parameter to <b>append</b>, the IP address of the last hop is added to the <c>X-Forwarded-For</c> header before the request is sent to the backend server.</description></item>
-                /// <item><description>If you set this parameter to <b>remove</b>, the <c>X-Forwarded-For</c> header is deleted before the request is sent to the backend server, regardless of whether the request contains the <c>X-Forwarded-For</c> header.</description></item>
-                /// <item><description>HTTP and HTTPS listeners support this parameter.</description></item>
+                /// <item><description>If you set this parameter to <b>append</b>, the IP address of the last hop is added to the <c>X-Forwarded-For</c> header field before the request is sent to the backend server.</description></item>
+                /// <item><description>If you set this parameter to <b>remove</b>, the <c>X-Forwarded-For</c> header is removed before the request is sent to the backend server, regardless of whether the request carries the <c>X-Forwarded-For</c> header field.</description></item>
+                /// <item><description>This parameter is supported by HTTP and HTTPS listeners.</description></item>
                 /// </ol>
                 /// </remarks>
                 /// 
@@ -585,13 +595,13 @@ namespace AlibabaCloud.SDK.Alb20200616.Models
                 public string XForwardedForProcessingMode { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether to use the <c>X-Forwarded-Proto</c> header to obtain the listener protocol of the load balancing instance. Valid values:</para>
+                /// <para>Specifies whether to retrieve the listener protocol of the load balancing instance from the <c>X-Forwarded-Proto</c> header field. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description><b>true</b>: Yes.</description></item>
                 /// <item><description><b>false</b>: No.</description></item>
                 /// </list>
                 /// <remarks>
-                /// <para>HTTP, HTTPS, and QUIC listeners support this parameter.</para>
+                /// <para>This parameter is supported by HTTP, HTTPS, and QUIC listeners.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -602,13 +612,13 @@ namespace AlibabaCloud.SDK.Alb20200616.Models
                 public bool? XForwardedForProtoEnabled { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether to use the <c>SLB-ID</c> header to obtain the load balancing instance ID. Valid values:</para>
+                /// <para>Specifies whether to retrieve the load balancing instance ID from the <c>SLB-ID</c> header field. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description><b>true</b>: Yes.</description></item>
                 /// <item><description><b>false</b>: No.</description></item>
                 /// </list>
                 /// <remarks>
-                /// <para>HTTP, HTTPS, and QUIC listeners support this parameter.</para>
+                /// <para>This parameter is supported by HTTP, HTTPS, and QUIC listeners.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -619,13 +629,13 @@ namespace AlibabaCloud.SDK.Alb20200616.Models
                 public bool? XForwardedForSLBIdEnabled { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether to use the <c>X-Forwarded-Port</c> header to obtain the listener port of the load balancing instance. Valid values:</para>
+                /// <para>Specifies whether to retrieve the listener port of the load balancing instance from the <c>X-Forwarded-Port</c> header field. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description><b>true</b>: Yes.</description></item>
                 /// <item><description><b>false</b>: No.</description></item>
                 /// </list>
                 /// <remarks>
-                /// <para>HTTP, HTTPS, and QUIC listeners support this parameter.</para>
+                /// <para>This parameter is supported by HTTP, HTTPS, and QUIC listeners.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -640,7 +650,7 @@ namespace AlibabaCloud.SDK.Alb20200616.Models
         }
 
         /// <summary>
-        /// <para>The maximum number of records returned for the request.</para>
+        /// <para>The maximum number of records returned for the current request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>50</para>
@@ -650,7 +660,7 @@ namespace AlibabaCloud.SDK.Alb20200616.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The token that indicates the position where the current call starts to read data. An empty value indicates that all data has been read.</para>
+        /// <para>The token that indicates the position where the current call reads data. An empty value indicates that all data has been read.</para>
         /// 
         /// <b>Example:</b>
         /// <para>FFmyTO70tTpLG6I3FmYAXGKPd****</para>

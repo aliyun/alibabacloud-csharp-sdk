@@ -19,9 +19,9 @@ namespace AlibabaCloud.SDK.Alb20200616.Models
         /// <summary>
         /// <para>The listener protocol used for filtering. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>HTTP</b>: The protocol type is HTTP.</description></item>
-        /// <item><description><b>HTTPS</b>: The protocol type is HTTPS.</description></item>
-        /// <item><description><b>QUIC</b>: The protocol type is QUIC.</description></item>
+        /// <item><description><b>HTTP</b>: The Protocol Type is HTTP.</description></item>
+        /// <item><description><b>HTTPS</b>: The Protocol Type is HTTPS.</description></item>
+        /// <item><description><b>QUIC</b>: The Protocol Type is QUIC.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -39,7 +39,7 @@ namespace AlibabaCloud.SDK.Alb20200616.Models
         public List<string> LoadBalancerIds { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries to return in a single call. This parameter is optional. Valid values: <b>1</b> to <b>100</b>. Default value: <b>20</b>.</para>
+        /// <para>The maximum number of entries to return for a single request. This parameter is optional. Valid values: <b>1</b> to <b>100</b>. Default value: <b>20</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>50</para>
@@ -49,10 +49,10 @@ namespace AlibabaCloud.SDK.Alb20200616.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The token that indicates whether a subsequent query is available. Valid values:</para>
+        /// <para>The token for the next query. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>Leave this parameter empty for the first query or when no subsequent query is required.</description></item>
-        /// <item><description>For a subsequent query, set this parameter to the <b>NextToken</b> value returned by the previous API call.</description></item>
+        /// <item><description>For the first query and when there is no next query, you do not need to specify this parameter.</description></item>
+        /// <item><description>If there is a next query, set the value to the <b>NextToken</b> value returned by the previous API call.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Alb20200616.Models
         public List<ListListenersRequestTag> Tag { get; set; }
         public class ListListenersRequestTag : TeaModel {
             /// <summary>
-            /// <para>The tag key. The key can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.</para>
+            /// <para>The tag key. The tag key can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.</para>
             /// 
             /// <b>Example:</b>
             /// <para>env</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.Alb20200616.Models
             public string Key { get; set; }
 
             /// <summary>
-            /// <para>The tag value. The value can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.</para>
+            /// <para>The tag value. The tag value can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.</para>
             /// 
             /// <b>Example:</b>
             /// <para>product</para>

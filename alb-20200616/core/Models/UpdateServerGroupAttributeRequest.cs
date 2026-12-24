@@ -65,6 +65,44 @@ namespace AlibabaCloud.SDK.Alb20200616.Models
         }
 
         /// <summary>
+        /// <para>The server group connection settings.</para>
+        /// </summary>
+        [NameInMap("ConnectionSettings")]
+        [Validation(Required=false)]
+        public List<UpdateServerGroupAttributeRequestConnectionSettings> ConnectionSettings { get; set; }
+        public class UpdateServerGroupAttributeRequestConnectionSettings : TeaModel {
+            /// <summary>
+            /// <para>The name of the supported setting. Maximum length: 256 characters. Valid values: </para>
+            /// <list type="bullet">
+            /// <item><description><b>RequestTimeout</b>: The request timeout period. This specifies the timeout period for Application Load Balancer (ALB) to read a response from the backend server. This timeout period applies only between two consecutive read operations, not the entire response transmission procedure. If the backend server does not respond within the timeout period, the load balancer stops waiting and returns an HTTP 504 error code to the client.</description></item>
+            /// </list>
+            /// <remarks>
+            /// <para>You can apply for a quota increase to extend the request timeout period to a maximum of 3,600 seconds.</para>
+            /// </remarks>
+            /// 
+            /// <b>Example:</b>
+            /// <para>RequestTimeout</para>
+            /// </summary>
+            [NameInMap("Key")]
+            [Validation(Required=false)]
+            public string Key { get; set; }
+
+            /// <summary>
+            /// <para>The value of the setting. Maximum length: 1,024 characters. Valid values: </para>
+            /// <list type="bullet">
+            /// <item><description><b>RequestTimeout</b>: 1 to 600. Unit: seconds. Default value: the request timeout period at the listener level.</description></item>
+            /// </list>
+            /// 
+            /// <b>Example:</b>
+            /// <para>600</para>
+            /// </summary>
+            [NameInMap("Value")]
+            [Validation(Required=false)]
+            public string Value { get; set; }
+
+        }
+
+        /// <summary>
         /// <para>Specifies whether to enable cross-AZ load balancing for the server group. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><para><b>true</b>: enables cross-AZ load balancing (default).</para>
