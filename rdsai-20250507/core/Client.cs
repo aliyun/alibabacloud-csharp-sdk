@@ -12402,6 +12402,10 @@ namespace AlibabaCloud.SDK.RdsAi20250507
             {
                 query["Sources"] = request.Sources;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UsageTypes))
+            {
+                query["UsageTypes"] = request.UsageTypes;
+            }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
@@ -12467,6 +12471,10 @@ namespace AlibabaCloud.SDK.RdsAi20250507
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Sources))
             {
                 query["Sources"] = request.Sources;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UsageTypes))
+            {
+                query["UsageTypes"] = request.UsageTypes;
             }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {

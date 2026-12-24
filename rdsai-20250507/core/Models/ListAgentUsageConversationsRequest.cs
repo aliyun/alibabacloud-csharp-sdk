@@ -79,6 +79,16 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
         [Validation(Required=false)]
         public string Sources { get; set; }
 
+        /// <summary>
+        /// <para>Filters the usage types aggregated by session or task. Valid values: free, postpay, included, and mixed. Separate multiple values with commas. Only the specified types are matched. The total count is calculated and the results are paginated after filtering.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>postpay</para>
+        /// </summary>
+        [NameInMap("UsageTypes")]
+        [Validation(Required=false)]
+        public string UsageTypes { get; set; }
+
     }
 
 }
