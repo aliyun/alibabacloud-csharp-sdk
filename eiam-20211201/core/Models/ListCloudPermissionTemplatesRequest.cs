@@ -10,6 +10,16 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
 {
     public class ListCloudPermissionTemplatesRequest : TeaModel {
         /// <summary>
+        /// <para>The status of the approval exemption configuration. Valid values: enabled and disabled. If this parameter is omitted, this condition is not restricted and intersects with other conditions.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>enabled</para>
+        /// </summary>
+        [NameInMap("ApprovalExemptStatus")]
+        [Validation(Required=false)]
+        public string ApprovalExemptStatus { get; set; }
+
+        /// <summary>
         /// <para>The ID of the cloud account.</para>
         /// <para>This parameter is required.</para>
         /// 
@@ -90,6 +100,16 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
         [NameInMap("NextToken")]
         [Validation(Required=false)]
         public string NextToken { get; set; }
+
+        /// <summary>
+        /// <para>The status of the permission template. Valid values: initializing, init_failed, enabled, disabled, and updating. If this parameter is omitted, this condition is not restricted and intersects with other conditions.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>initializing</para>
+        /// </summary>
+        [NameInMap("Status")]
+        [Validation(Required=false)]
+        public string Status { get; set; }
 
     }
 

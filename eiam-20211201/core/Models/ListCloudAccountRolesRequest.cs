@@ -21,6 +21,26 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
         public string CloudAccountId { get; set; }
 
         /// <summary>
+        /// <para>The health status of the cloud role. Valid values: healthy, unhealthy, and unknown. If omitted, this condition is not applied and is intersected with other conditions.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>healthy</para>
+        /// </summary>
+        [NameInMap("CloudAccountRoleHealth")]
+        [Validation(Required=false)]
+        public string CloudAccountRoleHealth { get; set; }
+
+        /// <summary>
+        /// <para>The prefix of the cloud role name. Matches by name prefix. Wildcards are treated as literal characters. If omitted, this condition is not applied and is intersected with other conditions.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>prod</para>
+        /// </summary>
+        [NameInMap("CloudAccountRoleNameStartsWith")]
+        [Validation(Required=false)]
+        public string CloudAccountRoleNameStartsWith { get; set; }
+
+        /// <summary>
         /// <para>The filter conditions.</para>
         /// </summary>
         [NameInMap("Filter")]
@@ -91,6 +111,16 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
         [NameInMap("NextToken")]
         [Validation(Required=false)]
         public string NextToken { get; set; }
+
+        /// <summary>
+        /// <para>The status of the cloud role. Valid values: enabled and disabled. If omitted, this condition is not applied and is intersected with other conditions.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>enabled</para>
+        /// </summary>
+        [NameInMap("Status")]
+        [Validation(Required=false)]
+        public string Status { get; set; }
 
     }
 

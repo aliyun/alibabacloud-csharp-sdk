@@ -10,6 +10,26 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
 {
     public class ListCloudAccountsRequest : TeaModel {
         /// <summary>
+        /// <para>The health status of the cloud account. Valid values: healthy, unhealthy, and unknown. If omitted, this condition is not applied and is intersected with other conditions.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>healthy</para>
+        /// </summary>
+        [NameInMap("CloudAccountHealth")]
+        [Validation(Required=false)]
+        public string CloudAccountHealth { get; set; }
+
+        /// <summary>
+        /// <para>The prefix of the cloud account name. Matches by name prefix. Wildcards are treated as literal characters. If omitted, this condition is not applied and is intersected with other conditions.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>prod</para>
+        /// </summary>
+        [NameInMap("CloudAccountNameStartsWith")]
+        [Validation(Required=false)]
+        public string CloudAccountNameStartsWith { get; set; }
+
+        /// <summary>
         /// <para>The filter conditions.</para>
         /// </summary>
         [NameInMap("Filter")]
@@ -77,6 +97,16 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
         [NameInMap("NextToken")]
         [Validation(Required=false)]
         public string NextToken { get; set; }
+
+        /// <summary>
+        /// <para>The privilege status. Valid values: enabled and disabled. If omitted, this condition is not applied and is intersected with other conditions.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>enabled</para>
+        /// </summary>
+        [NameInMap("PrivilegeStatus")]
+        [Validation(Required=false)]
+        public string PrivilegeStatus { get; set; }
 
     }
 

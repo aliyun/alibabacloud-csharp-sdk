@@ -26602,12 +26602,12 @@ namespace AlibabaCloud.SDK.Eiam20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the active license information for an instance.</para>
+        /// <para>Queries the active license information of an instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Make sure that the current instance is no longer in use. After an EIAM instance is deleted, all related data is deleted.</para>
+        /// <para>Make sure that the instance is no longer in use. After an EIAM instance is deleted, all related data is deleted.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -26649,12 +26649,12 @@ namespace AlibabaCloud.SDK.Eiam20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the active license information for an instance.</para>
+        /// <para>Queries the active license information of an instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Make sure that the current instance is no longer in use. After an EIAM instance is deleted, all related data is deleted.</para>
+        /// <para>Make sure that the instance is no longer in use. After an EIAM instance is deleted, all related data is deleted.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -26696,12 +26696,12 @@ namespace AlibabaCloud.SDK.Eiam20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the active license information for an instance.</para>
+        /// <para>Queries the active license information of an instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Make sure that the current instance is no longer in use. After an EIAM instance is deleted, all related data is deleted.</para>
+        /// <para>Make sure that the instance is no longer in use. After an EIAM instance is deleted, all related data is deleted.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -26719,12 +26719,12 @@ namespace AlibabaCloud.SDK.Eiam20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the active license information for an instance.</para>
+        /// <para>Queries the active license information of an instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Make sure that the current instance is no longer in use. After an EIAM instance is deleted, all related data is deleted.</para>
+        /// <para>Make sure that the instance is no longer in use. After an EIAM instance is deleted, all related data is deleted.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -30318,7 +30318,7 @@ namespace AlibabaCloud.SDK.Eiam20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of one or more EIAM applications by using paging.</para>
+        /// <para>Queries the information of one or more EIAM applications by paging.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -30420,7 +30420,7 @@ namespace AlibabaCloud.SDK.Eiam20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of one or more EIAM applications by using paging.</para>
+        /// <para>Queries the information of one or more EIAM applications by paging.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -30522,7 +30522,7 @@ namespace AlibabaCloud.SDK.Eiam20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of one or more EIAM applications by using paging.</para>
+        /// <para>Queries the information of one or more EIAM applications by paging.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -30540,7 +30540,7 @@ namespace AlibabaCloud.SDK.Eiam20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of one or more EIAM applications by using paging.</para>
+        /// <para>Queries the information of one or more EIAM applications by paging.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -33011,6 +33011,14 @@ namespace AlibabaCloud.SDK.Eiam20211201
             {
                 query["CloudAccountId"] = request.CloudAccountId;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CloudAccountRoleHealth))
+            {
+                query["CloudAccountRoleHealth"] = request.CloudAccountRoleHealth;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CloudAccountRoleNameStartsWith))
+            {
+                query["CloudAccountRoleNameStartsWith"] = request.CloudAccountRoleNameStartsWith;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Filter))
             {
                 query["Filter"] = request.Filter;
@@ -33026,6 +33034,10 @@ namespace AlibabaCloud.SDK.Eiam20211201
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
             {
                 query["NextToken"] = request.NextToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Status))
+            {
+                query["Status"] = request.Status;
             }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
@@ -33069,6 +33081,14 @@ namespace AlibabaCloud.SDK.Eiam20211201
             {
                 query["CloudAccountId"] = request.CloudAccountId;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CloudAccountRoleHealth))
+            {
+                query["CloudAccountRoleHealth"] = request.CloudAccountRoleHealth;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CloudAccountRoleNameStartsWith))
+            {
+                query["CloudAccountRoleNameStartsWith"] = request.CloudAccountRoleNameStartsWith;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Filter))
             {
                 query["Filter"] = request.Filter;
@@ -33084,6 +33104,10 @@ namespace AlibabaCloud.SDK.Eiam20211201
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
             {
                 query["NextToken"] = request.NextToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Status))
+            {
+                query["Status"] = request.Status;
             }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
@@ -33159,6 +33183,14 @@ namespace AlibabaCloud.SDK.Eiam20211201
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CloudAccountHealth))
+            {
+                query["CloudAccountHealth"] = request.CloudAccountHealth;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CloudAccountNameStartsWith))
+            {
+                query["CloudAccountNameStartsWith"] = request.CloudAccountNameStartsWith;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Filter))
             {
                 query["Filter"] = request.Filter;
@@ -33174,6 +33206,10 @@ namespace AlibabaCloud.SDK.Eiam20211201
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
             {
                 query["NextToken"] = request.NextToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PrivilegeStatus))
+            {
+                query["PrivilegeStatus"] = request.PrivilegeStatus;
             }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
@@ -33213,6 +33249,14 @@ namespace AlibabaCloud.SDK.Eiam20211201
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CloudAccountHealth))
+            {
+                query["CloudAccountHealth"] = request.CloudAccountHealth;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CloudAccountNameStartsWith))
+            {
+                query["CloudAccountNameStartsWith"] = request.CloudAccountNameStartsWith;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Filter))
             {
                 query["Filter"] = request.Filter;
@@ -33228,6 +33272,10 @@ namespace AlibabaCloud.SDK.Eiam20211201
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
             {
                 query["NextToken"] = request.NextToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PrivilegeStatus))
+            {
+                query["PrivilegeStatus"] = request.PrivilegeStatus;
             }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
@@ -33303,6 +33351,10 @@ namespace AlibabaCloud.SDK.Eiam20211201
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ApprovalExemptStatus))
+            {
+                query["ApprovalExemptStatus"] = request.ApprovalExemptStatus;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CloudAccountId))
             {
                 query["CloudAccountId"] = request.CloudAccountId;
@@ -33334,6 +33386,10 @@ namespace AlibabaCloud.SDK.Eiam20211201
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
             {
                 query["NextToken"] = request.NextToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Status))
+            {
+                query["Status"] = request.Status;
             }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
@@ -33373,6 +33429,10 @@ namespace AlibabaCloud.SDK.Eiam20211201
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ApprovalExemptStatus))
+            {
+                query["ApprovalExemptStatus"] = request.ApprovalExemptStatus;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CloudAccountId))
             {
                 query["CloudAccountId"] = request.CloudAccountId;
@@ -33404,6 +33464,10 @@ namespace AlibabaCloud.SDK.Eiam20211201
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
             {
                 query["NextToken"] = request.NextToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Status))
+            {
+                query["Status"] = request.Status;
             }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {

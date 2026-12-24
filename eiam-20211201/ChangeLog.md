@@ -1,3 +1,14 @@
+2026-12-24 Version: 2.1.6
+- Update API ListCloudAccountRoles: add request parameters CloudAccountRoleHealth.
+- Update API ListCloudAccountRoles: add request parameters CloudAccountRoleNameStartsWith.
+- Update API ListCloudAccountRoles: add request parameters Status.
+- Update API ListCloudAccounts: add request parameters CloudAccountHealth.
+- Update API ListCloudAccounts: add request parameters CloudAccountNameStartsWith.
+- Update API ListCloudAccounts: add request parameters PrivilegeStatus.
+- Update API ListCloudPermissionTemplates: add request parameters ApprovalExemptStatus.
+- Update API ListCloudPermissionTemplates: add request parameters Status.
+
+
 2026-12-06 Version: 2.1.5
 - Update API CreateCloudPermissionTemplate: add request parameters ApprovalExemptStatus.
 - Update API GetCloudAccount: add response parameters Body.CloudAccount.CloudAccountOwner.

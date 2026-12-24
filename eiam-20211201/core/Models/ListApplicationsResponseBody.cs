@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             public string ApplicationName { get; set; }
 
             /// <summary>
-            /// <para>The common scenarios. A value of standard indicates a standard application, and a value of model_service indicates a model service application. For existing applications, standard is returned.</para>
+            /// <para>The scenarios of the application. A value of standard indicates a standard application, and a value of model_service indicates a model service application.</para>
             /// 
             /// <b>Example:</b>
             /// <para>standard</para>
@@ -121,12 +121,12 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>The features supported by the application. The value is returned as a JSON array string. Valid values:</para>
+            /// <para>The features supported by the application, returned as a JSON array string. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>sso: single sign-on.</description></item>
             /// <item><description>slo: single logout.</description></item>
             /// <item><description>provision: account synchronization.</description></item>
-            /// <item><description>api_invoke: API publication. </description></item>
+            /// <item><description>api_invoke: API invocation. </description></item>
             /// <item><description>m2m_client: M2M client capability.</description></item>
             /// <item><description>resource_server: API service capability.</description></item>
             /// <item><description>other: fallback.</description></item>
@@ -160,7 +160,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             public string LogoUrl { get; set; }
 
             /// <summary>
-            /// <para>The ServiceCode of the cloud service that manages the application template.</para>
+            /// <para>The service code of the cloud service that manages the application template.</para>
             /// 
             /// <b>Example:</b>
             /// <para>rpa</para>

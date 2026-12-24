@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
         public List<string> ApplicationIds { get; set; }
 
         /// <summary>
-        /// <para>The application name. Only left-side fuzzy matching is supported.</para>
+        /// <para>The application name. Only left fuzzy matching is supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Ram Account SSO</para>
@@ -62,7 +62,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
         /// <summary>
         /// <para>The application access authorization type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>authorize_required: Explicit authorization is required for access.</description></item>
+        /// <item><description>authorize_required: Explicit authorization is required.</description></item>
         /// <item><description>default_all: All members have access permissions by default.</description></item>
         /// </list>
         /// 
@@ -127,7 +127,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
         public string M2MClientStatus { get; set; }
 
         /// <summary>
-        /// <para>The ServiceCode of the cloud service that manages the application template.</para>
+        /// <para>The service code of the cloud service that manages the application template.</para>
         /// 
         /// <b>Example:</b>
         /// <para>waf</para>
@@ -177,7 +177,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
         public bool? ServiceManaged { get; set; }
 
         /// <summary>
-        /// <para>The SSO type search condition. Multiple types can be separated by commas (example: oauth2/m2m,oidc+oauth2/m2m).</para>
+        /// <para>The SSO type search condition. Multiple types can be separated by commas (,). Example: oauth2/m2m,oidc+oauth2/m2m.</para>
         /// 
         /// <b>Example:</b>
         /// <para>oauth2/m2m</para>

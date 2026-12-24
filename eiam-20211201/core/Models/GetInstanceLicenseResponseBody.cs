@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
 {
     public class GetInstanceLicenseResponseBody : TeaModel {
         /// <summary>
-        /// <para>The license information.</para>
+        /// <para>The returned result.</para>
         /// </summary>
         [NameInMap("License")]
         [Validation(Required=false)]
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             public GetInstanceLicenseResponseBodyLicenseInstanceLicenseDetail InstanceLicenseDetail { get; set; }
             public class GetInstanceLicenseResponseBodyLicenseInstanceLicenseDetail : TeaModel {
                 /// <summary>
-                /// <para>The conditional access license status.</para>
+                /// <para>The license status of conditional access.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>enabled</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
                 public string ConditionalAccessPolicyLicenseStatus { get; set; }
 
                 /// <summary>
-                /// <para>一级identity_gateway模块状态，enabled表示已开通，disabled表示未开通。</para>
+                /// <para>The license status of the identity security gateway.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>enabled</para>
@@ -124,7 +124,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
                 public long? PamActiveUserPurchasedQuota { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether elastic billing for PAM is enabled.</para>
+                /// <para>Specifies whether elastic billing is enabled for PAM.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -134,7 +134,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
                 public bool? PamElasticBillingEnabled { get; set; }
 
                 /// <summary>
-                /// <para>The Privileged Access Management (PAM) license status.</para>
+                /// <para>The license status of Privileged Access Management (PAM).</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>enabled</para>
@@ -144,7 +144,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
                 public string PamLicenseStatus { get; set; }
 
                 /// <summary>
-                /// <para>The number of active users in the subscription plan.</para>
+                /// <para>The number of active subscription users.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>100</para>
