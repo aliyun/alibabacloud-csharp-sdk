@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.FC20230330.Models
 {
     public class CreateSessionRequest : TeaModel {
         /// <summary>
-        /// <para>The configuration for creating the session.</para>
+        /// <para>The configuration for creating a session.</para>
         /// </summary>
         [NameInMap("body")]
         [Validation(Required=false)]
         public CreateSessionInput Body { get; set; }
 
         /// <summary>
-        /// <para>The version or alias to which the session belongs.</para>
+        /// <para>The version or alias of the function.</para>
         /// 
         /// <b>Example:</b>
         /// <para>aliasName1</para>

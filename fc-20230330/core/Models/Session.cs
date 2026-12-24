@@ -9,6 +9,9 @@ using Tea;
 namespace AlibabaCloud.SDK.FC20230330.Models
 {
     public class Session : TeaModel {
+        /// <summary>
+        /// <para>Specifies whether to allow the session to access the Internet.</para>
+        /// </summary>
         [NameInMap("allowInternetAccess")]
         [Validation(Required=false)]
         public bool? AllowInternetAccess { get; set; }
@@ -21,7 +24,7 @@ namespace AlibabaCloud.SDK.FC20230330.Models
         public bool? AutoPauseFileSystemOnly { get; set; }
 
         /// <summary>
-        /// <para>The function instance ID associated with the session.</para>
+        /// <para>The instance ID of the function associated with the session.</para>
         /// 
         /// <b>Example:</b>
         /// <para>c-68999e02-16a1955c-d2a03d1ccs</para>
@@ -31,7 +34,7 @@ namespace AlibabaCloud.SDK.FC20230330.Models
         public string ContainerId { get; set; }
 
         /// <summary>
-        /// <para>The creation time of the session.</para>
+        /// <para>The time when the session was created.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2025-04-01T08:15:27Z</para>
@@ -41,7 +44,7 @@ namespace AlibabaCloud.SDK.FC20230330.Models
         public string CreatedTime { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to disable session ID reuse. Default value: False. A value of False indicates that after a session expires, you can continue to send requests with the same session ID, and the system treats it as a new session and binds it to a new instance. A value of True indicates that after a session expires, the session ID cannot be reused.</para>
+        /// <para>Specifies whether to disable session ID reuse. Default value: false. A value of false indicates that after a session expires, you can continue to send requests with the same session ID, and the system treats it as a new session and binds it to a new instance. A value of true indicates that the session ID cannot be reused after the session expires.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -50,10 +53,16 @@ namespace AlibabaCloud.SDK.FC20230330.Models
         [Validation(Required=false)]
         public bool? DisableSessionIdReuse { get; set; }
 
+        /// <summary>
+        /// <para>Specifies whether to enable auto-pause for the session.</para>
+        /// </summary>
         [NameInMap("enableAutoPause")]
         [Validation(Required=false)]
         public bool? EnableAutoPause { get; set; }
 
+        /// <summary>
+        /// <para>Specifies whether to enable auto-resume for the session.</para>
+        /// </summary>
         [NameInMap("enableAutoResume")]
         [Validation(Required=false)]
         public bool? EnableAutoResume { get; set; }
@@ -86,25 +95,28 @@ namespace AlibabaCloud.SDK.FC20230330.Models
         public string LastModifiedTime { get; set; }
 
         /// <summary>
-        /// <para>The NAS configuration. After this configuration is applied, the instance associated with the session can access the specified NAS resources.</para>
+        /// <para>The NAS configuration. After this configuration is applied, the instance associated with the session can access specified NAS resources.</para>
         /// </summary>
         [NameInMap("nasConfig")]
         [Validation(Required=false)]
         public NASConfig NasConfig { get; set; }
 
+        /// <summary>
+        /// <para>The network configuration of the session.</para>
+        /// </summary>
         [NameInMap("network")]
         [Validation(Required=false)]
         public CreateSessionNetworkConfig Network { get; set; }
 
         /// <summary>
-        /// <para>The OSS mount configuration, which allows the associated function instance to access the specified OSS resources.</para>
+        /// <para>The OSS mount configuration, which allows the associated function instance to access specified OSS resources.</para>
         /// </summary>
         [NameInMap("ossMountConfig")]
         [Validation(Required=false)]
         public OSSMountConfig OssMountConfig { get; set; }
 
         /// <summary>
-        /// <para>The deep hibernation retention duration for the saved session, in seconds. The minimum value is 600. The timing starts each time the session successfully enters deep hibernation. If this parameter is not configured, this field may not be returned.</para>
+        /// <para>The retention duration for the session in deep hibernation, in seconds. The minimum value is 600. The timing starts each time the session successfully enters deep hibernation. If not configured, this field may not be returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>600</para>
@@ -114,14 +126,14 @@ namespace AlibabaCloud.SDK.FC20230330.Models
         public long? PausedExpirationSeconds { get; set; }
 
         /// <summary>
-        /// <para>The PolarFS mount configuration, which allows the associated function instance to access the specified PolarFS resources.</para>
+        /// <para>The PolarFS mount configuration, which allows the associated function instance to access specified PolarFS resources.</para>
         /// </summary>
         [NameInMap("polarFsConfig")]
         [Validation(Required=false)]
         public PolarFsConfig PolarFsConfig { get; set; }
 
         /// <summary>
-        /// <para>The qualifier passed by the user when creating the session. If no qualifier is passed, the default value LATEST is used.</para>
+        /// <para>The qualifier passed when the session is created. If not specified, the default value LATEST is used.</para>
         /// 
         /// <b>Example:</b>
         /// <para>AliasName1</para>
@@ -151,7 +163,7 @@ namespace AlibabaCloud.SDK.FC20230330.Models
         public string SessionId { get; set; }
 
         /// <summary>
-        /// <para>The session idle timeout.</para>
+        /// <para>The idle timeout of the session.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1800</para>
@@ -161,7 +173,7 @@ namespace AlibabaCloud.SDK.FC20230330.Models
         public long? SessionIdleTimeoutInSeconds { get; set; }
 
         /// <summary>
-        /// <para>The session status. Active indicates that the session is valid, and Expired indicates that the session has expired.</para>
+        /// <para>The status of the session. Valid values: Active: The session is valid. Expired: The session has expired.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Active</para>
@@ -171,7 +183,7 @@ namespace AlibabaCloud.SDK.FC20230330.Models
         public string SessionStatus { get; set; }
 
         /// <summary>
-        /// <para>The maximum session lifetime.</para>
+        /// <para>The maximum time-to-live (TTL) of the session.</para>
         /// 
         /// <b>Example:</b>
         /// <para>21600</para>
@@ -181,7 +193,7 @@ namespace AlibabaCloud.SDK.FC20230330.Models
         public long? SessionTTLInSeconds { get; set; }
 
         /// <summary>
-        /// <para>The retention duration for subsequent user snapshots saved in the session, in seconds. The minimum value is 600. Updating this policy affects only newly created user snapshots and does not modify the expiration time of existing snapshots.</para>
+        /// <para>The retention duration for subsequent user snapshots saved by the session, in seconds. The minimum value is 600. Updating this policy only affects newly created user snapshots and does not modify the expiration time of existing snapshots.</para>
         /// 
         /// <b>Example:</b>
         /// <para>600</para>
@@ -190,6 +202,12 @@ namespace AlibabaCloud.SDK.FC20230330.Models
         [Validation(Required=false)]
         public long? SnapshotExpirationSeconds { get; set; }
 
+        /// <summary>
+        /// <para>The traffic access token of the session.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>example-traffic-access-token</para>
+        /// </summary>
         [NameInMap("trafficAccessToken")]
         [Validation(Required=false)]
         public string TrafficAccessToken { get; set; }

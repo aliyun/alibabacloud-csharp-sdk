@@ -76,7 +76,7 @@ namespace AlibabaCloud.SDK.FC20230330
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Updates the resource group of a Function Compute resource. You must grant the user the ChangeResourceGroup permission on both the current and target resource groups.</para>
+        /// <para>Updates the resource group of a Function Compute resource. You must grant the user the ChangeResourceGroup permission on both the source and destination resource groups.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -122,7 +122,7 @@ namespace AlibabaCloud.SDK.FC20230330
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Updates the resource group of a Function Compute resource. You must grant the user the ChangeResourceGroup permission on both the current and target resource groups.</para>
+        /// <para>Updates the resource group of a Function Compute resource. You must grant the user the ChangeResourceGroup permission on both the source and destination resource groups.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -168,7 +168,7 @@ namespace AlibabaCloud.SDK.FC20230330
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Updates the resource group of a Function Compute resource. You must grant the user the ChangeResourceGroup permission on both the current and target resource groups.</para>
+        /// <para>Updates the resource group of a Function Compute resource. You must grant the user the ChangeResourceGroup permission on both the source and destination resource groups.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -192,7 +192,7 @@ namespace AlibabaCloud.SDK.FC20230330
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Updates the resource group of a Function Compute resource. You must grant the user the ChangeResourceGroup permission on both the current and target resource groups.</para>
+        /// <para>Updates the resource group of a Function Compute resource. You must grant the user the ChangeResourceGroup permission on both the source and destination resource groups.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -336,7 +336,7 @@ namespace AlibabaCloud.SDK.FC20230330
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>To access applications or functions created in Function Compute through a fixed domain name in a production environment, or to resolve the forced download behavior when accessing HTTP triggers, you can bind a custom domain name to the application or function.</para>
+        /// <para>To access applications or functions created in Function Compute through a fixed domain name in a production environment, or to resolve the forced download behavior when accessing HTTP triggers, bind a custom domain name to the application or function.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -382,7 +382,7 @@ namespace AlibabaCloud.SDK.FC20230330
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>To access applications or functions created in Function Compute through a fixed domain name in a production environment, or to resolve the forced download behavior when accessing HTTP triggers, you can bind a custom domain name to the application or function.</para>
+        /// <para>To access applications or functions created in Function Compute through a fixed domain name in a production environment, or to resolve the forced download behavior when accessing HTTP triggers, bind a custom domain name to the application or function.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -428,7 +428,7 @@ namespace AlibabaCloud.SDK.FC20230330
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>To access applications or functions created in Function Compute through a fixed domain name in a production environment, or to resolve the forced download behavior when accessing HTTP triggers, you can bind a custom domain name to the application or function.</para>
+        /// <para>To access applications or functions created in Function Compute through a fixed domain name in a production environment, or to resolve the forced download behavior when accessing HTTP triggers, bind a custom domain name to the application or function.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -452,7 +452,7 @@ namespace AlibabaCloud.SDK.FC20230330
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>To access applications or functions created in Function Compute through a fixed domain name in a production environment, or to resolve the forced download behavior when accessing HTTP triggers, you can bind a custom domain name to the application or function.</para>
+        /// <para>To access applications or functions created in Function Compute through a fixed domain name in a production environment, or to resolve the forced download behavior when accessing HTTP triggers, bind a custom domain name to the application or function.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -476,7 +476,7 @@ namespace AlibabaCloud.SDK.FC20230330
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>When you create a function by using an OSS code package, if the error &quot;unable to access object xxx in bucket xxx&quot; is returned, you must grant the current user access permissions to the OSS bucket. For example, you can attach the system access policy AliyunOSSReadOnlyAccess or a custom authorization with finer granularity such as oss:GetObject. For details about the policy content, refer to <a href="https://help.aliyun.com/document_detail/199058.html">Grant a Resource Access Management (RAM) user the permissions to read all resources in a specific bucket</a>.</para>
+        /// <para>When you create a function by using an OSS code package, if the error &quot;unable to access object xxx in bucket xxx&quot; is returned, you must grant the current user access permissions to the OSS bucket. For example, you can attach the system access policy AliyunOSSReadOnlyAccess or a custom authorization with finer granularity such as oss:GetObject. For details about the policy content, refer to <a href="https://help.aliyun.com/document_detail/199058.html">Grant a RAM user the access permissions to read all resources in a specific bucket</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -522,7 +522,7 @@ namespace AlibabaCloud.SDK.FC20230330
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>When you create a function by using an OSS code package, if the error &quot;unable to access object xxx in bucket xxx&quot; is returned, you must grant the current user access permissions to the OSS bucket. For example, you can attach the system access policy AliyunOSSReadOnlyAccess or a custom authorization with finer granularity such as oss:GetObject. For details about the policy content, refer to <a href="https://help.aliyun.com/document_detail/199058.html">Grant a Resource Access Management (RAM) user the permissions to read all resources in a specific bucket</a>.</para>
+        /// <para>When you create a function by using an OSS code package, if the error &quot;unable to access object xxx in bucket xxx&quot; is returned, you must grant the current user access permissions to the OSS bucket. For example, you can attach the system access policy AliyunOSSReadOnlyAccess or a custom authorization with finer granularity such as oss:GetObject. For details about the policy content, refer to <a href="https://help.aliyun.com/document_detail/199058.html">Grant a RAM user the access permissions to read all resources in a specific bucket</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -568,7 +568,7 @@ namespace AlibabaCloud.SDK.FC20230330
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>When you create a function by using an OSS code package, if the error &quot;unable to access object xxx in bucket xxx&quot; is returned, you must grant the current user access permissions to the OSS bucket. For example, you can attach the system access policy AliyunOSSReadOnlyAccess or a custom authorization with finer granularity such as oss:GetObject. For details about the policy content, refer to <a href="https://help.aliyun.com/document_detail/199058.html">Grant a Resource Access Management (RAM) user the permissions to read all resources in a specific bucket</a>.</para>
+        /// <para>When you create a function by using an OSS code package, if the error &quot;unable to access object xxx in bucket xxx&quot; is returned, you must grant the current user access permissions to the OSS bucket. For example, you can attach the system access policy AliyunOSSReadOnlyAccess or a custom authorization with finer granularity such as oss:GetObject. For details about the policy content, refer to <a href="https://help.aliyun.com/document_detail/199058.html">Grant a RAM user the access permissions to read all resources in a specific bucket</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -592,7 +592,7 @@ namespace AlibabaCloud.SDK.FC20230330
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>When you create a function by using an OSS code package, if the error &quot;unable to access object xxx in bucket xxx&quot; is returned, you must grant the current user access permissions to the OSS bucket. For example, you can attach the system access policy AliyunOSSReadOnlyAccess or a custom authorization with finer granularity such as oss:GetObject. For details about the policy content, refer to <a href="https://help.aliyun.com/document_detail/199058.html">Grant a Resource Access Management (RAM) user the permissions to read all resources in a specific bucket</a>.</para>
+        /// <para>When you create a function by using an OSS code package, if the error &quot;unable to access object xxx in bucket xxx&quot; is returned, you must grant the current user access permissions to the OSS bucket. For example, you can attach the system access policy AliyunOSSReadOnlyAccess or a custom authorization with finer granularity such as oss:GetObject. For details about the policy content, refer to <a href="https://help.aliyun.com/document_detail/199058.html">Grant a RAM user the access permissions to read all resources in a specific bucket</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2907,12 +2907,12 @@ namespace AlibabaCloud.SDK.FC20230330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disables function invocations. You can also stop all ongoing requests. When a function is disabled, new instances cannot be created and provisioned instances are destroyed. This OpenAPI is in beta.</para>
+        /// <para>Disables a function and optionally terminates all ongoing requests. After the function is disabled, no new instances can be created, and provisioned instances are destroyed. This API operation is in closed beta.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Use caution when calling this API for functions in a production environment because disabling function invocations can disrupt your services.</para>
+        /// <para>Exercise caution when invoking this API operation for functions in the production environment to avoid service disruptions caused by disabled function invocation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2962,12 +2962,12 @@ namespace AlibabaCloud.SDK.FC20230330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disables function invocations. You can also stop all ongoing requests. When a function is disabled, new instances cannot be created and provisioned instances are destroyed. This OpenAPI is in beta.</para>
+        /// <para>Disables a function and optionally terminates all ongoing requests. After the function is disabled, no new instances can be created, and provisioned instances are destroyed. This API operation is in closed beta.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Use caution when calling this API for functions in a production environment because disabling function invocations can disrupt your services.</para>
+        /// <para>Exercise caution when invoking this API operation for functions in the production environment to avoid service disruptions caused by disabled function invocation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3017,12 +3017,12 @@ namespace AlibabaCloud.SDK.FC20230330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disables function invocations. You can also stop all ongoing requests. When a function is disabled, new instances cannot be created and provisioned instances are destroyed. This OpenAPI is in beta.</para>
+        /// <para>Disables a function and optionally terminates all ongoing requests. After the function is disabled, no new instances can be created, and provisioned instances are destroyed. This API operation is in closed beta.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Use caution when calling this API for functions in a production environment because disabling function invocations can disrupt your services.</para>
+        /// <para>Exercise caution when invoking this API operation for functions in the production environment to avoid service disruptions caused by disabled function invocation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3041,12 +3041,12 @@ namespace AlibabaCloud.SDK.FC20230330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disables function invocations. You can also stop all ongoing requests. When a function is disabled, new instances cannot be created and provisioned instances are destroyed. This OpenAPI is in beta.</para>
+        /// <para>Disables a function and optionally terminates all ongoing requests. After the function is disabled, no new instances can be created, and provisioned instances are destroyed. This API operation is in closed beta.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Use caution when calling this API for functions in a production environment because disabling function invocations can disrupt your services.</para>
+        /// <para>Exercise caution when invoking this API operation for functions in the production environment to avoid service disruptions caused by disabled function invocation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4457,7 +4457,7 @@ namespace AlibabaCloud.SDK.FC20230330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a specified session, including the session ID, associated function, affinity type, lifecycle configuration, status, and instance information. This operation queries the current metadata of a single session and supports precise lookup by function name and qualifier to facilitate external system monitoring and debugging. Only sessions in the Active state can be queried.</para>
+        /// <para>Retrieves the details of a specified session, including the session ID, associated function, affinity type, lifecycle configuration, status, and instance information. This operation queries the current metadata of a single session and supports precise lookup by function name and qualifier to facilitate monitoring and debugging by external systems. Only sessions in the Active state can be queried.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4503,7 +4503,7 @@ namespace AlibabaCloud.SDK.FC20230330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a specified session, including the session ID, associated function, affinity type, lifecycle configuration, status, and instance information. This operation queries the current metadata of a single session and supports precise lookup by function name and qualifier to facilitate external system monitoring and debugging. Only sessions in the Active state can be queried.</para>
+        /// <para>Retrieves the details of a specified session, including the session ID, associated function, affinity type, lifecycle configuration, status, and instance information. This operation queries the current metadata of a single session and supports precise lookup by function name and qualifier to facilitate monitoring and debugging by external systems. Only sessions in the Active state can be queried.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4549,7 +4549,7 @@ namespace AlibabaCloud.SDK.FC20230330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a specified session, including the session ID, associated function, affinity type, lifecycle configuration, status, and instance information. This operation queries the current metadata of a single session and supports precise lookup by function name and qualifier to facilitate external system monitoring and debugging. Only sessions in the Active state can be queried.</para>
+        /// <para>Retrieves the details of a specified session, including the session ID, associated function, affinity type, lifecycle configuration, status, and instance information. This operation queries the current metadata of a single session and supports precise lookup by function name and qualifier to facilitate monitoring and debugging by external systems. Only sessions in the Active state can be queried.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4568,7 +4568,7 @@ namespace AlibabaCloud.SDK.FC20230330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a specified session, including the session ID, associated function, affinity type, lifecycle configuration, status, and instance information. This operation queries the current metadata of a single session and supports precise lookup by function name and qualifier to facilitate external system monitoring and debugging. Only sessions in the Active state can be queried.</para>
+        /// <para>Retrieves the details of a specified session, including the session ID, associated function, affinity type, lifecycle configuration, status, and instance information. This operation queries the current metadata of a single session and supports precise lookup by function name and qualifier to facilitate monitoring and debugging by external systems. Only sessions in the Active state can be queried.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5974,7 +5974,7 @@ namespace AlibabaCloud.SDK.FC20230330
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Calling ListFunctions returns only a subset of function property fields. To retrieve more properties of a specific function, including state, stateReasonCode, stateReason, lastUpdateStatus, lastUpdateStatusReasonCode, and lastUpdateStatusReason, use <a href="https://help.aliyun.com/document_detail/2618610.html">GetFunction</a>.</para>
+        /// <para>Calling ListFunctions returns only a subset of fields for function properties. To retrieve more property fields for a specific function, including state, stateReasonCode, stateReason, lastUpdateStatus, lastUpdateStatusReasonCode, and lastUpdateStatusReason, use <a href="https://help.aliyun.com/document_detail/2618610.html">GetFunction</a>.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -6067,7 +6067,7 @@ namespace AlibabaCloud.SDK.FC20230330
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Calling ListFunctions returns only a subset of function property fields. To retrieve more properties of a specific function, including state, stateReasonCode, stateReason, lastUpdateStatus, lastUpdateStatusReasonCode, and lastUpdateStatusReason, use <a href="https://help.aliyun.com/document_detail/2618610.html">GetFunction</a>.</para>
+        /// <para>Calling ListFunctions returns only a subset of fields for function properties. To retrieve more property fields for a specific function, including state, stateReasonCode, stateReason, lastUpdateStatus, lastUpdateStatusReasonCode, and lastUpdateStatusReason, use <a href="https://help.aliyun.com/document_detail/2618610.html">GetFunction</a>.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -6160,7 +6160,7 @@ namespace AlibabaCloud.SDK.FC20230330
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Calling ListFunctions returns only a subset of function property fields. To retrieve more properties of a specific function, including state, stateReasonCode, stateReason, lastUpdateStatus, lastUpdateStatusReasonCode, and lastUpdateStatusReason, use <a href="https://help.aliyun.com/document_detail/2618610.html">GetFunction</a>.</para>
+        /// <para>Calling ListFunctions returns only a subset of fields for function properties. To retrieve more property fields for a specific function, including state, stateReasonCode, stateReason, lastUpdateStatus, lastUpdateStatusReasonCode, and lastUpdateStatusReason, use <a href="https://help.aliyun.com/document_detail/2618610.html">GetFunction</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6184,7 +6184,7 @@ namespace AlibabaCloud.SDK.FC20230330
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Calling ListFunctions returns only a subset of function property fields. To retrieve more properties of a specific function, including state, stateReasonCode, stateReason, lastUpdateStatus, lastUpdateStatusReasonCode, and lastUpdateStatusReason, use <a href="https://help.aliyun.com/document_detail/2618610.html">GetFunction</a>.</para>
+        /// <para>Calling ListFunctions returns only a subset of fields for function properties. To retrieve more property fields for a specific function, including state, stateReasonCode, stateReason, lastUpdateStatus, lastUpdateStatusReasonCode, and lastUpdateStatusReason, use <a href="https://help.aliyun.com/document_detail/2618610.html">GetFunction</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7001,7 +7001,7 @@ namespace AlibabaCloud.SDK.FC20230330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the active or expired sessions of a specified function. Supports filtering by qualifier, status, and session ID, and paging for paged query. Returns the basic session property to help you view session distribution and status in batches, facilitate Service Monitoring and external system integration, and improve session visibility and management.</para>
+        /// <para>Lists the active or expired sessions of a specified function. Supports paging and filtering by qualifier, status, and session ID. Returns the basic property of sessions to facilitate batch viewing of session distribution and status, Service Monitoring, and external system integration, improving session visibility and management capabilities.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7063,7 +7063,7 @@ namespace AlibabaCloud.SDK.FC20230330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the active or expired sessions of a specified function. Supports filtering by qualifier, status, and session ID, and paging for paged query. Returns the basic session property to help you view session distribution and status in batches, facilitate Service Monitoring and external system integration, and improve session visibility and management.</para>
+        /// <para>Lists the active or expired sessions of a specified function. Supports paging and filtering by qualifier, status, and session ID. Returns the basic property of sessions to facilitate batch viewing of session distribution and status, Service Monitoring, and external system integration, improving session visibility and management capabilities.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7125,7 +7125,7 @@ namespace AlibabaCloud.SDK.FC20230330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the active or expired sessions of a specified function. Supports filtering by qualifier, status, and session ID, and paging for paged query. Returns the basic session property to help you view session distribution and status in batches, facilitate Service Monitoring and external system integration, and improve session visibility and management.</para>
+        /// <para>Lists the active or expired sessions of a specified function. Supports paging and filtering by qualifier, status, and session ID. Returns the basic property of sessions to facilitate batch viewing of session distribution and status, Service Monitoring, and external system integration, improving session visibility and management capabilities.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7144,7 +7144,7 @@ namespace AlibabaCloud.SDK.FC20230330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the active or expired sessions of a specified function. Supports filtering by qualifier, status, and session ID, and paging for paged query. Returns the basic session property to help you view session distribution and status in batches, facilitate Service Monitoring and external system integration, and improve session visibility and management.</para>
+        /// <para>Lists the active or expired sessions of a specified function. Supports paging and filtering by qualifier, status, and session ID. Returns the basic property of sessions to facilitate batch viewing of session distribution and status, Service Monitoring, and external system integration, improving session visibility and management capabilities.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7169,11 +7169,11 @@ namespace AlibabaCloud.SDK.FC20230330
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>This API operation lists MicroSandbox snapshots visible to the current account.</description></item>
-        /// <item><description>Only unexpired snapshots in the Available state are returned.</description></item>
-        /// <item><description>Four filtering methods are supported: account-level listing, filtering by function, filtering by function and source session ID, and filtering by function, source session ID, and qualifier at creation time.</description></item>
-        /// <item><description>Results are paginated in stable descending order by creation time and snapshot ID.</description></item>
-        /// <item><description>ListSnapshots uses a search index for queries, so eventual consistency delays may occur within a short period. GetSnapshot and creating a session from a snapshot use strongly consistent reads from the primary table.</description></item>
+        /// <item><description>This operation lists the user MicroSandbox snapshots visible to the current account.</description></item>
+        /// <item><description>Returns only unexpired user snapshots in the Available state.</description></item>
+        /// <item><description>Supports four filtering methods: account-level listing, filtering by function, filtering by function and source session ID, and filtering by function, source session ID, and qualifier at creation.</description></item>
+        /// <item><description>Results are paginated in a stable descending order by creation time and snapshot ID.</description></item>
+        /// <item><description>ListSnapshots uses search index queries and may experience eventual consistency delays within a short period. GetSnapshot and creating a session by using a snapshot are subject to strong reads from the primary table.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -7242,11 +7242,11 @@ namespace AlibabaCloud.SDK.FC20230330
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>This API operation lists MicroSandbox snapshots visible to the current account.</description></item>
-        /// <item><description>Only unexpired snapshots in the Available state are returned.</description></item>
-        /// <item><description>Four filtering methods are supported: account-level listing, filtering by function, filtering by function and source session ID, and filtering by function, source session ID, and qualifier at creation time.</description></item>
-        /// <item><description>Results are paginated in stable descending order by creation time and snapshot ID.</description></item>
-        /// <item><description>ListSnapshots uses a search index for queries, so eventual consistency delays may occur within a short period. GetSnapshot and creating a session from a snapshot use strongly consistent reads from the primary table.</description></item>
+        /// <item><description>This operation lists the user MicroSandbox snapshots visible to the current account.</description></item>
+        /// <item><description>Returns only unexpired user snapshots in the Available state.</description></item>
+        /// <item><description>Supports four filtering methods: account-level listing, filtering by function, filtering by function and source session ID, and filtering by function, source session ID, and qualifier at creation.</description></item>
+        /// <item><description>Results are paginated in a stable descending order by creation time and snapshot ID.</description></item>
+        /// <item><description>ListSnapshots uses search index queries and may experience eventual consistency delays within a short period. GetSnapshot and creating a session by using a snapshot are subject to strong reads from the primary table.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -7315,11 +7315,11 @@ namespace AlibabaCloud.SDK.FC20230330
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>This API operation lists MicroSandbox snapshots visible to the current account.</description></item>
-        /// <item><description>Only unexpired snapshots in the Available state are returned.</description></item>
-        /// <item><description>Four filtering methods are supported: account-level listing, filtering by function, filtering by function and source session ID, and filtering by function, source session ID, and qualifier at creation time.</description></item>
-        /// <item><description>Results are paginated in stable descending order by creation time and snapshot ID.</description></item>
-        /// <item><description>ListSnapshots uses a search index for queries, so eventual consistency delays may occur within a short period. GetSnapshot and creating a session from a snapshot use strongly consistent reads from the primary table.</description></item>
+        /// <item><description>This operation lists the user MicroSandbox snapshots visible to the current account.</description></item>
+        /// <item><description>Returns only unexpired user snapshots in the Available state.</description></item>
+        /// <item><description>Supports four filtering methods: account-level listing, filtering by function, filtering by function and source session ID, and filtering by function, source session ID, and qualifier at creation.</description></item>
+        /// <item><description>Results are paginated in a stable descending order by creation time and snapshot ID.</description></item>
+        /// <item><description>ListSnapshots uses search index queries and may experience eventual consistency delays within a short period. GetSnapshot and creating a session by using a snapshot are subject to strong reads from the primary table.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -7345,11 +7345,11 @@ namespace AlibabaCloud.SDK.FC20230330
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>This API operation lists MicroSandbox snapshots visible to the current account.</description></item>
-        /// <item><description>Only unexpired snapshots in the Available state are returned.</description></item>
-        /// <item><description>Four filtering methods are supported: account-level listing, filtering by function, filtering by function and source session ID, and filtering by function, source session ID, and qualifier at creation time.</description></item>
-        /// <item><description>Results are paginated in stable descending order by creation time and snapshot ID.</description></item>
-        /// <item><description>ListSnapshots uses a search index for queries, so eventual consistency delays may occur within a short period. GetSnapshot and creating a session from a snapshot use strongly consistent reads from the primary table.</description></item>
+        /// <item><description>This operation lists the user MicroSandbox snapshots visible to the current account.</description></item>
+        /// <item><description>Returns only unexpired user snapshots in the Available state.</description></item>
+        /// <item><description>Supports four filtering methods: account-level listing, filtering by function, filtering by function and source session ID, and filtering by function, source session ID, and qualifier at creation.</description></item>
+        /// <item><description>Results are paginated in a stable descending order by creation time and snapshot ID.</description></item>
+        /// <item><description>ListSnapshots uses search index queries and may experience eventual consistency delays within a short period. GetSnapshot and creating a session by using a snapshot are subject to strong reads from the primary table.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -7804,7 +7804,7 @@ namespace AlibabaCloud.SDK.FC20230330
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Pauses an active session, persists the state of its associated environment to execute, and then releases compute resources. After you invoke it, the session state changes to Paused, and the session no longer accepts function calling requests. This operation retains the session configurations, such as SessionTTL, and the SessionID. You can use it to break long-running nodes or save snapshots of development environments to achieve cost optimization and state management. This operation applies to custom image functions configured with the HEADER_FIELD or GENERATED_COOKIE affinity type and session isolation.</para>
+        /// <para>Pauses an active session, persists the state of its associated execute environment, and then releases compute resources. After the invoke, the session state changes to Paused, and the session no longer accepts function calling requests. This operation retains the session configurations, such as SessionTTL, and the SessionID. You can use it to break long-running nodes or save snapshots of development environments for cost optimization and state management. This operation applies to custom image functions configured with the HEADER_FIELD or GENERATED_COOKIE affinity type and session isolation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7859,7 +7859,7 @@ namespace AlibabaCloud.SDK.FC20230330
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Pauses an active session, persists the state of its associated environment to execute, and then releases compute resources. After you invoke it, the session state changes to Paused, and the session no longer accepts function calling requests. This operation retains the session configurations, such as SessionTTL, and the SessionID. You can use it to break long-running nodes or save snapshots of development environments to achieve cost optimization and state management. This operation applies to custom image functions configured with the HEADER_FIELD or GENERATED_COOKIE affinity type and session isolation.</para>
+        /// <para>Pauses an active session, persists the state of its associated execute environment, and then releases compute resources. After the invoke, the session state changes to Paused, and the session no longer accepts function calling requests. This operation retains the session configurations, such as SessionTTL, and the SessionID. You can use it to break long-running nodes or save snapshots of development environments for cost optimization and state management. This operation applies to custom image functions configured with the HEADER_FIELD or GENERATED_COOKIE affinity type and session isolation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7914,7 +7914,7 @@ namespace AlibabaCloud.SDK.FC20230330
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Pauses an active session, persists the state of its associated environment to execute, and then releases compute resources. After you invoke it, the session state changes to Paused, and the session no longer accepts function calling requests. This operation retains the session configurations, such as SessionTTL, and the SessionID. You can use it to break long-running nodes or save snapshots of development environments to achieve cost optimization and state management. This operation applies to custom image functions configured with the HEADER_FIELD or GENERATED_COOKIE affinity type and session isolation.</para>
+        /// <para>Pauses an active session, persists the state of its associated execute environment, and then releases compute resources. After the invoke, the session state changes to Paused, and the session no longer accepts function calling requests. This operation retains the session configurations, such as SessionTTL, and the SessionID. You can use it to break long-running nodes or save snapshots of development environments for cost optimization and state management. This operation applies to custom image functions configured with the HEADER_FIELD or GENERATED_COOKIE affinity type and session isolation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7938,7 +7938,7 @@ namespace AlibabaCloud.SDK.FC20230330
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Pauses an active session, persists the state of its associated environment to execute, and then releases compute resources. After you invoke it, the session state changes to Paused, and the session no longer accepts function calling requests. This operation retains the session configurations, such as SessionTTL, and the SessionID. You can use it to break long-running nodes or save snapshots of development environments to achieve cost optimization and state management. This operation applies to custom image functions configured with the HEADER_FIELD or GENERATED_COOKIE affinity type and session isolation.</para>
+        /// <para>Pauses an active session, persists the state of its associated execute environment, and then releases compute resources. After the invoke, the session state changes to Paused, and the session no longer accepts function calling requests. This operation retains the session configurations, such as SessionTTL, and the SessionID. You can use it to break long-running nodes or save snapshots of development environments for cost optimization and state management. This operation applies to custom image functions configured with the HEADER_FIELD or GENERATED_COOKIE affinity type and session isolation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8736,7 +8736,7 @@ namespace AlibabaCloud.SDK.FC20230330
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Recovers a session in the Paused state. The system quickly recovers the session in a new execution environment based on the previously persisted state, restoring it to the state before it was paused. After the session is successfully recovered, its state changes back to Active, and it can continue to receive requests to invoke functions and route them to the recovered instance. This operation applies to custom image functions configured with the HEADER_FIELD or GENERATED_COOKIE affinity type and session isolation.</para>
+        /// <para>Recovers a session in the Paused state. The system quickly recovers the session in a new environment in which to execute based on the previously persisted state, returning it to the state before it was paused. After the session is successfully recovered, its state changes back to Active, and it can continue to receive function calling requests, routing them to the recovered instance to invoke. This operation applies to custom image functions configured with the HEADER_FIELD or GENERATED_COOKIE affinity type and session isolation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8791,7 +8791,7 @@ namespace AlibabaCloud.SDK.FC20230330
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Recovers a session in the Paused state. The system quickly recovers the session in a new execution environment based on the previously persisted state, restoring it to the state before it was paused. After the session is successfully recovered, its state changes back to Active, and it can continue to receive requests to invoke functions and route them to the recovered instance. This operation applies to custom image functions configured with the HEADER_FIELD or GENERATED_COOKIE affinity type and session isolation.</para>
+        /// <para>Recovers a session in the Paused state. The system quickly recovers the session in a new environment in which to execute based on the previously persisted state, returning it to the state before it was paused. After the session is successfully recovered, its state changes back to Active, and it can continue to receive function calling requests, routing them to the recovered instance to invoke. This operation applies to custom image functions configured with the HEADER_FIELD or GENERATED_COOKIE affinity type and session isolation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8846,7 +8846,7 @@ namespace AlibabaCloud.SDK.FC20230330
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Recovers a session in the Paused state. The system quickly recovers the session in a new execution environment based on the previously persisted state, restoring it to the state before it was paused. After the session is successfully recovered, its state changes back to Active, and it can continue to receive requests to invoke functions and route them to the recovered instance. This operation applies to custom image functions configured with the HEADER_FIELD or GENERATED_COOKIE affinity type and session isolation.</para>
+        /// <para>Recovers a session in the Paused state. The system quickly recovers the session in a new environment in which to execute based on the previously persisted state, returning it to the state before it was paused. After the session is successfully recovered, its state changes back to Active, and it can continue to receive function calling requests, routing them to the recovered instance to invoke. This operation applies to custom image functions configured with the HEADER_FIELD or GENERATED_COOKIE affinity type and session isolation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8870,7 +8870,7 @@ namespace AlibabaCloud.SDK.FC20230330
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Recovers a session in the Paused state. The system quickly recovers the session in a new execution environment based on the previously persisted state, restoring it to the state before it was paused. After the session is successfully recovered, its state changes back to Active, and it can continue to receive requests to invoke functions and route them to the recovered instance. This operation applies to custom image functions configured with the HEADER_FIELD or GENERATED_COOKIE affinity type and session isolation.</para>
+        /// <para>Recovers a session in the Paused state. The system quickly recovers the session in a new environment in which to execute based on the previously persisted state, returning it to the state before it was paused. After the session is successfully recovered, its state changes back to Active, and it can continue to receive function calling requests, routing them to the recovered instance to invoke. This operation applies to custom image functions configured with the HEADER_FIELD or GENERATED_COOKIE affinity type and session isolation.</para>
         /// </description>
         /// 
         /// <param name="request">

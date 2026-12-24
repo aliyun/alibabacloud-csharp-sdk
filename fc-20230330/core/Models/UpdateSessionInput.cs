@@ -9,19 +9,22 @@ using Tea;
 namespace AlibabaCloud.SDK.FC20230330.Models
 {
     public class UpdateSessionInput : TeaModel {
+        /// <summary>
+        /// <para>Specifies whether to allow the session to access the Internet.</para>
+        /// </summary>
         [NameInMap("allowInternetAccess")]
         [Validation(Required=false)]
         public bool? AllowInternetAccess { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to save only the file system during auto-pause.</para>
+        /// <para>The auto-pause file system only.</para>
         /// </summary>
         [NameInMap("autoPauseFileSystemOnly")]
         [Validation(Required=false)]
         public bool? AutoPauseFileSystemOnly { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to disable session ID reuse. Default value: false. A value of false indicates that after a session ID expires, you can continue to send requests with the same session ID, and the system treats it as a new session and binds it to a new instance. A value of true indicates that the session ID cannot be reused after the session expires.</para>
+        /// <para>Default value: false. Indicates that after a session ID expires, you can continue to send requests with the same session ID, and the system treats it as a new session and binds it to a new instance. When set to true, the session ID cannot be reused after the session expires.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -30,10 +33,16 @@ namespace AlibabaCloud.SDK.FC20230330.Models
         [Validation(Required=false)]
         public bool? DisableSessionIdReuse { get; set; }
 
+        /// <summary>
+        /// <para>Specifies whether to enable automatic session pause.</para>
+        /// </summary>
         [NameInMap("enableAutoPause")]
         [Validation(Required=false)]
         public bool? EnableAutoPause { get; set; }
 
+        /// <summary>
+        /// <para>Specifies whether to enable automatic session resume.</para>
+        /// </summary>
         [NameInMap("enableAutoResume")]
         [Validation(Required=false)]
         public bool? EnableAutoResume { get; set; }
@@ -46,25 +55,28 @@ namespace AlibabaCloud.SDK.FC20230330.Models
         public JuiceFsConfig JuiceFsConfig { get; set; }
 
         /// <summary>
-        /// <para>The NAS mount point configuration for the session.</para>
+        /// <para>The session NAS mount point configuration.</para>
         /// </summary>
         [NameInMap("nasConfig")]
         [Validation(Required=false)]
         public NASConfig NasConfig { get; set; }
 
+        /// <summary>
+        /// <para>The session network configuration to be updated.</para>
+        /// </summary>
         [NameInMap("network")]
         [Validation(Required=false)]
         public UpdateSessionNetworkConfig Network { get; set; }
 
         /// <summary>
-        /// <para>The OSS mount point configuration for the session.</para>
+        /// <para>The session OSS mount point configuration.</para>
         /// </summary>
         [NameInMap("ossMountConfig")]
         [Validation(Required=false)]
         public OSSMountConfig OssMountConfig { get; set; }
 
         /// <summary>
-        /// <para>The deep sleep retention period in seconds. The minimum value is 600, and the maximum value is determined by the plan configuration. If this parameter is not specified, the original value is retained. The update takes effect upon the next successful pause. This parameter cannot be modified when the session is in the Paused state.</para>
+        /// <para>The deep sleep retention duration in seconds. The minimum value is 600, and the upper limit is determined by the plan configuration. If not specified, the original value is retained. The update takes effect on the next successful pause. Modification is not allowed in the paused state.</para>
         /// 
         /// <b>Example:</b>
         /// <para>86400</para>
@@ -74,7 +86,7 @@ namespace AlibabaCloud.SDK.FC20230330.Models
         public long? PausedExpirationSeconds { get; set; }
 
         /// <summary>
-        /// <para>The PolarFS mount point configuration for the session.</para>
+        /// <para>The session PolarFS mount point configuration.</para>
         /// </summary>
         [NameInMap("polarFsConfig")]
         [Validation(Required=false)]
@@ -91,7 +103,7 @@ namespace AlibabaCloud.SDK.FC20230330.Models
         public long? SessionIdleTimeoutInSeconds { get; set; }
 
         /// <summary>
-        /// <para>The session time-to-live.</para>
+        /// <para>The session lifecycle.</para>
         /// 
         /// <b>Example:</b>
         /// <para>21600</para>
@@ -101,7 +113,7 @@ namespace AlibabaCloud.SDK.FC20230330.Models
         public long? SessionTTLInSeconds { get; set; }
 
         /// <summary>
-        /// <para>The retention period for subsequently created user snapshots in seconds. The minimum value is 600, and the maximum value is determined by the plan configuration. If this parameter is not specified, the original value is retained. This update only affects snapshots created after the update, and the expiration time of existing snapshots remains unchanged.</para>
+        /// <para>The retention duration for subsequently created user snapshots in seconds. The minimum value is 600, and the upper limit is determined by the plan configuration. If not specified, the original value is retained. This only affects snapshots created after the update, and the expiration time of existing snapshots remains unchanged.</para>
         /// 
         /// <b>Example:</b>
         /// <para>86400</para>

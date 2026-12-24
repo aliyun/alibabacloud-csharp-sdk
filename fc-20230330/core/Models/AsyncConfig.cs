@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.FC20230330.Models
 {
     public class AsyncConfig : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to enable the asynchronous task feature.</para>
+        /// <para>Specifies whether the asynchronous task is enabled.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.FC20230330.Models
         public bool? AsyncTask { get; set; }
 
         /// <summary>
-        /// <para>The time when the asynchronous invocation configuration was created.</para>
+        /// <para>The creation time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2006-01-02T15:04:05Z07:00</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.FC20230330.Models
         public DestinationConfig DestinationConfig { get; set; }
 
         /// <summary>
-        /// <para>The Alibaba Cloud Resource Name (ARN) of the function.</para>
+        /// <para>The function ARN.</para>
         /// 
         /// <b>Example:</b>
         /// <para>acs:fc:cn-shanghai:1234/functions/my-func</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.FC20230330.Models
         public string FunctionArn { get; set; }
 
         /// <summary>
-        /// <para>The time when the asynchronous invocation was last modified.</para>
+        /// <para>The last modified time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2006-01-02T15:04:05Z07:00</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.FC20230330.Models
         public string LastModifiedTime { get; set; }
 
         /// <summary>
-        /// <para>The maximum time to live (TTL) value of an event.</para>
+        /// <para>The maximum event age in seconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>3600</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.FC20230330.Models
         public long? MaxAsyncEventAgeInSeconds { get; set; }
 
         /// <summary>
-        /// <para>The number of times when an asynchronous invocation is retried.</para>
+        /// <para>The maximum number of retries for asynchronous invocations.</para>
         /// 
         /// <b>Example:</b>
         /// <para>3</para>

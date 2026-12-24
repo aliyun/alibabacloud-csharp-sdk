@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.FC20230330.Models
 {
     public class AsyncTaskEvent : TeaModel {
         /// <summary>
-        /// <para>The details of the event payload.</para>
+        /// <para>The event payload content.</para>
         /// 
         /// <b>Example:</b>
         /// <para>body</para>
@@ -30,17 +30,26 @@ namespace AlibabaCloud.SDK.FC20230330.Models
         public long? EventId { get; set; }
 
         /// <summary>
-        /// <para>The state of the event.</para>
+        /// <para>The event execution status. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>Enqueued: The asynchronous invocation is enqueued and is waiting to be executed.</description></item>
-        /// <item><description>Succeeded: The invocation is successful.</description></item>
-        /// <item><description>Failed: The invocation fails.</description></item>
-        /// <item><description>Running: The invocation is being executed.</description></item>
-        /// <item><description>Stopped: The invocation is terminated.</description></item>
-        /// <item><description>Stopping: The invocation is being terminated.</description></item>
-        /// <item><description>Invalid: The invocation is invalid and not executed due to specific reasons. For example, the function is deleted.</description></item>
-        /// <item><description>Expired: The maximum validity period of messages is specified for asynchronous invocation. The invocation is discarded and not executed because the specified maximum validity period of has elapsed.</description></item>
-        /// <item><description>Retrying: The asynchronous invocation is being retried due to an execution error.</description></item>
+        /// <item><description><para>Enqueued: The asynchronous message is enqueued and waiting to be processed.</para>
+        /// </description></item>
+        /// <item><description><para>Succeeded: The call succeeded.</para>
+        /// </description></item>
+        /// <item><description><para>Failed: The call failed.</para>
+        /// </description></item>
+        /// <item><description><para>Running: The call is running.</para>
+        /// </description></item>
+        /// <item><description><para>Stopped: The call is stopped.</para>
+        /// </description></item>
+        /// <item><description><para>Stopping: The execution is stopping.</para>
+        /// </description></item>
+        /// <item><description><para>Invalid: The execution is in an invalid state because the function was deleted or for other reasons. The task was not executed.</para>
+        /// </description></item>
+        /// <item><description><para>Expired: A maximum queue waiting period was configured for the task. The task was discarded because it expired. The task was not executed.</para>
+        /// </description></item>
+        /// <item><description><para>Retrying: The asynchronous call is being retried due to an execution error.</para>
+        /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -51,7 +60,7 @@ namespace AlibabaCloud.SDK.FC20230330.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>The timestamp when the event occurred. Unit: milliseconds.</para>
+        /// <para>The time when the event occurred, in milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1647420449721</para>

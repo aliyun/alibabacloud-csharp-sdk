@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.FC20230330.Models
         public long? AlreadyRetriedTimes { get; set; }
 
         /// <summary>
-        /// <para>The final state of the asynchronous task.</para>
+        /// <para>The final status of the asynchronous task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Succeeded</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.FC20230330.Models
         public long? DurationMs { get; set; }
 
         /// <summary>
-        /// <para>The end time of the asynchronous task. Unit: milliseconds.</para>
+        /// <para>The end time of the asynchronous task, in milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1633449590000</para>
@@ -50,14 +50,14 @@ namespace AlibabaCloud.SDK.FC20230330.Models
         public long? EndTime { get; set; }
 
         /// <summary>
-        /// <para>The events of the asynchronous task.</para>
+        /// <para>The list of asynchronous task events.</para>
         /// </summary>
         [NameInMap("events")]
         [Validation(Required=false)]
         public List<AsyncTaskEvent> Events { get; set; }
 
         /// <summary>
-        /// <para>The Alibaba Cloud Resource Name (ARN) of the function.</para>
+        /// <para>The function resource identifier.</para>
         /// 
         /// <b>Example:</b>
         /// <para>acs:fc:cn-shanghai:1234/functions/my-func</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.FC20230330.Models
         public string FunctionArn { get; set; }
 
         /// <summary>
-        /// <para>The ID of the instance that corresponds to the asynchronous task.</para>
+        /// <para>The ID of the instance corresponding to the asynchronous task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>D4-*******9FD1-882707E</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.FC20230330.Models
         public string Qualifier { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request corresponding to this asynchronous task.</para>
+        /// <para>The request ID corresponding to the asynchronous task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>e026ae92-61e5-472f-b32d-1c9e3c4e****</para>
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.FC20230330.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The content of the response after the asynchronous task is executed. The maximum size is 1 MB. This parameter is in public preview. If you want to use this parameter, <a href="https://help.aliyun.com/document_detail/2513733.html">contact us</a>.</para>
+        /// <para>The response content after the asynchronous task execution is complete. The size limit is 1 MB. This field is currently in closed beta. To use it, <a href="https://help.aliyun.com/document_detail/2513733.html">contact us</a> to request access.</para>
         /// 
         /// <b>Example:</b>
         /// <para>result</para>
@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.FC20230330.Models
         public string ReturnPayload { get; set; }
 
         /// <summary>
-        /// <para>The start time of the asynchronous task. Unit: milliseconds.</para>
+        /// <para>The start time of the asynchronous task, in milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1633449590000</para>
@@ -117,16 +117,16 @@ namespace AlibabaCloud.SDK.FC20230330.Models
         public long? StartedTime { get; set; }
 
         /// <summary>
-        /// <para>The state of the asynchronous task.</para>
+        /// <para>The execution status of the asynchronous task. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>Enqueued: The asynchronous invocation is enqueued and waiting to be executed.</description></item>
-        /// <item><description>Succeeded: The invocation is successful.</description></item>
-        /// <item><description>Failed: The invocation fails.</description></item>
-        /// <item><description>Running: The invocation is being executed.</description></item>
-        /// <item><description>Stopped: The invocation is terminated.</description></item>
-        /// <item><description>Stopping: The invocation is being terminated.</description></item>
-        /// <item><description>Invalid: The invocation is invalid and not executed due to specific reasons. For example, the function is deleted.</description></item>
-        /// <item><description>Expired: The maximum validity period of messages is specified for asynchronous invocation. The invocation is discarded and not executed because the specified maximum validity period of messages expires.</description></item>
+        /// <item><description>Enqueued: The asynchronous message is enqueued and waiting to be processed.</description></item>
+        /// <item><description>Succeeded: The invocation succeeded.</description></item>
+        /// <item><description>Failed: The invocation failed.</description></item>
+        /// <item><description>Running: The invocation is running.</description></item>
+        /// <item><description>Stopped: The invocation was stopped.</description></item>
+        /// <item><description>Stopping: The invocation is being stopped.</description></item>
+        /// <item><description>Invalid: The invocation is in an invalid state because the function was deleted or for other reasons. The task was not executed.</description></item>
+        /// <item><description>Expired: A maximum queue waiting period was configured for the task, and the task was discarded due to expiration. The task was not executed.</description></item>
         /// <item><description>Retrying: The asynchronous invocation is being retried due to an execution error.</description></item>
         /// </list>
         /// 
@@ -138,7 +138,7 @@ namespace AlibabaCloud.SDK.FC20230330.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>The error message for an asynchronous task failure.</para>
+        /// <para>The error message for the asynchronous task failure.</para>
         /// 
         /// <b>Example:</b>
         /// <para>UnhandledInvocationError</para>
@@ -158,7 +158,7 @@ namespace AlibabaCloud.SDK.FC20230330.Models
         public string TaskId { get; set; }
 
         /// <summary>
-        /// <para>The content of the input parameter during asynchronous task execution.</para>
+        /// <para>The input payload during the execution of the asynchronous task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>body</para>

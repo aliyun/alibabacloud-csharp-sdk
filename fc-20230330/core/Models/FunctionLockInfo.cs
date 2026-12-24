@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.FC20230330.Models
         public string LockedAt { get; set; }
 
         /// <summary>
-        /// <para>The name of the locking entity.</para>
+        /// <para>The name of the lock owner.</para>
         /// 
         /// <b>Example:</b>
         /// <para>AgentRun</para>

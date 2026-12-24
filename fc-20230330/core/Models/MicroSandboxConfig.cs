@@ -10,7 +10,10 @@ namespace AlibabaCloud.SDK.FC20230330.Models
 {
     public class MicroSandboxConfig : TeaModel {
         /// <summary>
-        /// <para>The ID of the ACR Enterprise Edition image repository instance. It is used in combination with MicroSandbox images. This parameter is optional. If it is not provided, the server resolves it on demand.</para>
+        /// <para>The ID of the ACR Enterprise Edition image repository instance. It is used in pair with the MicroSandbox image. This parameter is optional. If it is not provided, the server resolves it on demand.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>cri-xxxxxxxxxx</para>
         /// </summary>
         [NameInMap("acrInstanceId")]
         [Validation(Required=false)]
@@ -18,6 +21,9 @@ namespace AlibabaCloud.SDK.FC20230330.Models
 
         /// <summary>
         /// <para>The image address.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>fc-e2b-registry.cn-hangzhou.cr.aliyuncs.com/runtime/base:v0.0.53</para>
         /// </summary>
         [NameInMap("image")]
         [Validation(Required=false)]
@@ -51,7 +57,7 @@ namespace AlibabaCloud.SDK.FC20230330.Models
         public RegistryConfig RegistryConfig { get; set; }
 
         /// <summary>
-        /// <para>The startup command.</para>
+        /// <para>The start command.</para>
         /// 
         /// <b>Example:</b>
         /// <para>/usr/local/bin/start-service</para>

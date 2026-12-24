@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.FC20230330.Models
 {
     public class RegexRule : TeaModel {
         /// <summary>
-        /// <para>The matching rule.</para>
+        /// <para>The match rule.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

@@ -10,7 +10,12 @@ namespace AlibabaCloud.SDK.FC20230330.Models
 {
     public class PutLayerACLRequest : TeaModel {
         /// <summary>
-        /// <para>The access permissions of the layer. Valid values: 1 (public) and 0 (private). The default value is 0.</para>
+        /// <para>Sets the access permissions for the layer. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>1: Public.</description></item>
+        /// <item><description>0: Private.
+        /// Default value: 0.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -22,7 +27,7 @@ namespace AlibabaCloud.SDK.FC20230330.Models
         /// <term><b>Obsolete</b></term>
         /// 
         /// <summary>
-        /// <para>Specifies whether to make the layer public. Valid values: true and false.</para>
+        /// <para>Specifies whether the layer is public. Valid values: true and false.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

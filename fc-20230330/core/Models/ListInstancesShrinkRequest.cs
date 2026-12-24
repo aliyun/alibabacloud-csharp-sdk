@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.FC20230330.Models
 {
     public class ListInstancesShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The end time (UNIX timestamp in milliseconds).</para>
+        /// <para>The end time. The value is a UNIX timestamp in milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1790899200000</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.FC20230330.Models
         public string StartKey { get; set; }
 
         /// <summary>
-        /// <para>The start time (UNIX timestamp in milliseconds).</para>
+        /// <para>The start time. The value is a UNIX timestamp in milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1790812800000</para>

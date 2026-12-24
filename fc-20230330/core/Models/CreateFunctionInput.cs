@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.FC20230330.Models
 {
     public class CreateFunctionInput : TeaModel {
         /// <summary>
-        /// <para>The ZIP package of the function code. Specify either code or customContainerConfig.</para>
+        /// <para>The function code ZIP package. Specify either code or customContainerConfig.</para>
         /// </summary>
         [NameInMap("code")]
         [Validation(Required=false)]
         public InputCodeLocation Code { get; set; }
 
         /// <summary>
-        /// <para>The CPU specification of the function in vCPU. The value must be a multiple of 0.05 vCPU. The minimum value is 0.05 and the maximum value is 16. The ratio of cpu to memorySize (in GB) must be between 1:1 and 1:4.</para>
+        /// <para>The CPU specification of the function, in vCPUs. The value must be a multiple of 0.05 vCPU. Minimum value: 0.05. Maximum value: 16. The ratio of CPU to memorySize (in GB) must be between 1:1 and 1:4.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.FC20230330.Models
         public float? Cpu { get; set; }
 
         /// <summary>
-        /// <para>The configuration of the custom container runtime. After successful configuration, the function can use a custom container image to execute the function. Specify either code or customContainerConfig.</para>
+        /// <para>The configuration for the custom container runtime. After successful configuration, the function can use a custom container image for execution. Specify either code or customContainerConfig.</para>
         /// </summary>
         [NameInMap("customContainerConfig")]
         [Validation(Required=false)]
@@ -60,10 +60,10 @@ namespace AlibabaCloud.SDK.FC20230330.Models
         /// <summary>
         /// <para>Specifies whether to disable STS token injection. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>None: Injects STS tokens in all methods.</description></item>
-        /// <item><description>Env: Does not inject STS tokens into environment variables.</description></item>
-        /// <item><description>Request: Does not inject STS tokens into requests, including context and headers.</description></item>
-        /// <item><description>All: Does not inject STS tokens in any method.</description></item>
+        /// <item><description>None: Injects tokens into both environment variables and requests.</description></item>
+        /// <item><description>Env: Does not inject tokens into environment variables.</description></item>
+        /// <item><description>Request: Does not inject tokens into requests, including context and headers.</description></item>
+        /// <item><description>All: Does not inject tokens into either environment variables or requests.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -76,7 +76,7 @@ namespace AlibabaCloud.SDK.FC20230330.Models
         /// <term><b>Obsolete</b></term>
         /// 
         /// <summary>
-        /// <para>Specifies whether to disable the creation of on-demand instances. After this feature is enabled, on-demand instances are not created and only provisioned instances can be used.</para>
+        /// <para>Specifies whether to disable the creation of on-demand instances. After this feature is enabled, on-demand instances are not created, and only provisioned instances can be used.</para>
         /// </summary>
         [NameInMap("disableOndemand")]
         [Validation(Required=false)]
@@ -84,7 +84,7 @@ namespace AlibabaCloud.SDK.FC20230330.Models
         public bool? DisableOndemand { get; set; }
 
         /// <summary>
-        /// <para>The disk specification of the function in MB. Valid values: 512 and 10240.</para>
+        /// <para>The disk specification of the function, in MB. Valid values: 512 and 10240.</para>
         /// 
         /// <b>Example:</b>
         /// <para>512</para>
@@ -96,7 +96,7 @@ namespace AlibabaCloud.SDK.FC20230330.Models
         /// <term><b>Obsolete</b></term>
         /// 
         /// <summary>
-        /// <para>Specifies whether to allow provisioned instances of GPU functions to be long-running. When this feature is enabled, function instances that are created are not injected with STS tokens.</para>
+        /// <para>Specifies whether to allow provisioned instances of GPU functions to remain long-running. When this feature is enabled, STS tokens are not injected into the created function instances.</para>
         /// </summary>
         [NameInMap("enableLongLiving")]
         [Validation(Required=false)]
@@ -111,7 +111,7 @@ namespace AlibabaCloud.SDK.FC20230330.Models
         public Dictionary<string, string> EnvironmentVariables { get; set; }
 
         /// <summary>
-        /// <para>The name of the function. The name can contain only letters, digits, underscores (_), and hyphens (-). It cannot start with a digit or hyphen (-). The name must be 1 to 64 characters in length.</para>
+        /// <para>The name of the function. The name can contain only letters, digits, underscores (_), and hyphens (-). It cannot start with a digit or a hyphen (-). The name must be 1 to 64 characters in length.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -129,7 +129,7 @@ namespace AlibabaCloud.SDK.FC20230330.Models
         public GPUConfig GpuConfig { get; set; }
 
         /// <summary>
-        /// <para>The function entry point. The specific format is related to the runtime.</para>
+        /// <para>The function entry point. The specific format depends on the runtime.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -140,7 +140,7 @@ namespace AlibabaCloud.SDK.FC20230330.Models
         public string Handler { get; set; }
 
         /// <summary>
-        /// <para>The instance deferred release time.</para>
+        /// <para>The idle timeout before an instance is released.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>
@@ -150,7 +150,7 @@ namespace AlibabaCloud.SDK.FC20230330.Models
         public int? IdleTimeout { get; set; }
 
         /// <summary>
-        /// <para>The maximum concurrency of an instance.</para>
+        /// <para>The maximum concurrency of the instance.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -161,20 +161,23 @@ namespace AlibabaCloud.SDK.FC20230330.Models
 
         /// <summary>
         /// <para>The instance isolation mode.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>SHARE</para>
         /// </summary>
         [NameInMap("instanceIsolationMode")]
         [Validation(Required=false)]
         public string InstanceIsolationMode { get; set; }
 
         /// <summary>
-        /// <para>The instance lifecycle hook method configuration.</para>
+        /// <para>The instance lifecycle hook configuration.</para>
         /// </summary>
         [NameInMap("instanceLifecycleConfig")]
         [Validation(Required=false)]
         public InstanceLifecycleConfig InstanceLifecycleConfig { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the function can access the Internet. Default value: true.</para>
+        /// <para>Specifies whether to allow the function to access the Internet. Default value: true.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -184,14 +187,14 @@ namespace AlibabaCloud.SDK.FC20230330.Models
         public bool? InternetAccess { get; set; }
 
         /// <summary>
-        /// <para>The JuiceFs mount configuration.</para>
+        /// <para>The JuiceFS mount configuration.</para>
         /// </summary>
         [NameInMap("juiceFsConfig")]
         [Validation(Required=false)]
         public JuiceFsConfig JuiceFsConfig { get; set; }
 
         /// <summary>
-        /// <para>The list of layers. Multiple layers are merged in descending order of array index. Content from a layer with a smaller index overwrites files with the same name from a layer with a larger index.</para>
+        /// <para>The list of layers. Multiple layers are merged in descending order of array index. The content of a layer with a smaller index overwrites files with the same name in layers with larger indexes.</para>
         /// </summary>
         [NameInMap("layers")]
         [Validation(Required=false)]
@@ -205,7 +208,7 @@ namespace AlibabaCloud.SDK.FC20230330.Models
         public LogConfig LogConfig { get; set; }
 
         /// <summary>
-        /// <para>The memory specification of the function in MB. The value must be a multiple of 64 MB. The minimum value is 128 MB and the maximum value is 32 GB. The ratio of cpu to memorySize (in GB) must be between 1:1 and 1:4.</para>
+        /// <para>The memory specification of the function, in MB. The value must be a multiple of 64 MB. Minimum value: 128 MB. Maximum value: 32 GB. The ratio of CPU to memorySize (in GB) must be between 1:1 and 1:4. Memory specifications vary based on the function instance type.</para>
         /// 
         /// <b>Example:</b>
         /// <para>512</para>
@@ -214,12 +217,15 @@ namespace AlibabaCloud.SDK.FC20230330.Models
         [Validation(Required=false)]
         public int? MemorySize { get; set; }
 
+        /// <summary>
+        /// <para>The MicroSandbox configuration.</para>
+        /// </summary>
         [NameInMap("microSandboxConfig")]
         [Validation(Required=false)]
         public MicroSandboxConfig MicroSandboxConfig { get; set; }
 
         /// <summary>
-        /// <para>The NAS configuration. After you configure this parameter, the function can access the specified NAS resources.</para>
+        /// <para>The NAS configuration. After this parameter is configured, the function can access the specified NAS resources.</para>
         /// </summary>
         [NameInMap("nasConfig")]
         [Validation(Required=false)]
@@ -233,18 +239,24 @@ namespace AlibabaCloud.SDK.FC20230330.Models
         public OSSMountConfig OssMountConfig { get; set; }
 
         /// <summary>
-        /// <para>The PolarFs configuration. After you configure this parameter, the function can access the specified PolarFs resources.</para>
+        /// <para>The PolarFS configuration. After this parameter is configured, the function can access the specified PolarFS resources.</para>
         /// </summary>
         [NameInMap("polarFsConfig")]
         [Validation(Required=false)]
         public PolarFsConfig PolarFsConfig { get; set; }
 
+        /// <summary>
+        /// <para>The ID of the resource group to which the function belongs.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>rg-a1b2c3d4e5f6g7h</para>
+        /// </summary>
         [NameInMap("resourceGroupId")]
         [Validation(Required=false)]
         public string ResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>The RAM role that you grant to Function Compute. After the role is configured, Function Compute assumes this role to generate temporary access credentials. You can use the temporary access credentials of this role in the function to access specified Alibaba Cloud services such as OSS and OTS.</para>
+        /// <para>The RAM role authorized by the user for Function Compute. After this role is configured, Function Compute assumes the role to generate temporary access credentials. The function can use the temporary access credentials of this role to access specified Alibaba Cloud services, such as OSS and Tablestore.</para>
         /// 
         /// <b>Example:</b>
         /// <para>acs:ram::188077086902****:role/fc-test</para>
@@ -254,7 +266,7 @@ namespace AlibabaCloud.SDK.FC20230330.Models
         public string Role { get; set; }
 
         /// <summary>
-        /// <para>The runtime environment of the function. Currently supported runtime environments include: nodejs12, nodejs14, nodejs16, nodejs18, nodejs20, go1, python3, python3.9, python3.10, python3.12, java8, java11, php7.2, dotnetcore3.1, custom, custom.debian10, custom.debian11, custom.debian12, and custom-container.</para>
+        /// <para>The runtime environment of the function. Supported runtime environments include nodejs12, nodejs14, nodejs16, nodejs18, nodejs20, go1, python3, python3.9, python3.10, python3.12, java8, java11, php7.2, dotnetcore3.1, custom, custom.debian10, custom.debian11, custom.debian12, and custom-container.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -265,7 +277,14 @@ namespace AlibabaCloud.SDK.FC20230330.Models
         public string Runtime { get; set; }
 
         /// <summary>
-        /// <para>The session affinity policy for Function Compute invocation requests. To implement request affinity for the MCP SSE protocol, set this parameter to MCP_SSE. To use cookie-based affinity, set this parameter to GENERATED_COOKIE. To use header-based affinity, set this parameter to HEADER_FIELD. If this parameter is not set or is set to NONE, no affinity is applied and requests are routed based on the default scheduling policy of Function Compute.</para>
+        /// <para>The function Server Guard configuration.</para>
+        /// </summary>
+        [NameInMap("securityGuardConfig")]
+        [Validation(Required=false)]
+        public SecurityGuardConfig SecurityGuardConfig { get; set; }
+
+        /// <summary>
+        /// <para>The session affinity policy for Function Compute invocation requests. To implement request affinity for the MCP SSE protocol, set this parameter to MCP_SSE. To use cookie affinity, set this parameter to GENERATED_COOKIE. To use header affinity, set this parameter to HEADER_FIELD. If this parameter is not set or is set to NONE, no affinity is applied, and requests are routed based on the default scheduling policy of Function Compute.</para>
         /// 
         /// <b>Example:</b>
         /// <para>MCP_SSE</para>
@@ -275,10 +294,10 @@ namespace AlibabaCloud.SDK.FC20230330.Models
         public string SessionAffinity { get; set; }
 
         /// <summary>
-        /// <para>The session affinity configuration that corresponds to the sessionAffinity type. For MCP_SSE affinity, configure MCPSSESessionAffinityConfig. For cookie-based affinity, configure CookieSessionAffinityConfig. For header field affinity, configure HeaderFieldSessionAffinityConfig.</para>
+        /// <para>The session affinity configuration. When a sessionAffinity type is set, you must configure the corresponding affinity settings. For MCP_SSE affinity, specify the MCPSSESessionAffinityConfig configuration. For cookie affinity, specify the CookieSessionAffinityConfig configuration. For header field affinity, specify the HeaderFieldSessionAffinityConfig configuration.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{\&quot;sseEndpointPath\&quot;:\&quot;/sse\&quot;, \&quot;sessionConcurrencyPerInstance\&quot;:20}</para>
+        /// <para>{&quot;sseEndpointPath&quot;:&quot;/sse&quot;, &quot;sessionConcurrencyPerInstance&quot;:20}</para>
         /// </summary>
         [NameInMap("sessionAffinityConfig")]
         [Validation(Required=false)]
@@ -292,7 +311,7 @@ namespace AlibabaCloud.SDK.FC20230330.Models
         public List<Tag> Tags { get; set; }
 
         /// <summary>
-        /// <para>The timeout period for function execution in seconds. The minimum value is 1, the maximum value is 86400, and the default value is 3. The function is terminated if it exceeds this time limit.</para>
+        /// <para>The timeout period for function execution, in seconds. Minimum value: 1. Maximum value: 86400. Default value: 3. If the execution exceeds this period, the function is terminated.</para>
         /// 
         /// <b>Example:</b>
         /// <para>60</para>
@@ -302,14 +321,14 @@ namespace AlibabaCloud.SDK.FC20230330.Models
         public int? Timeout { get; set; }
 
         /// <summary>
-        /// <para>The tracing configuration. After Function Compute is integrated with Tracing Analysis, you can record the time consumed by requests in Function Compute, view the cold start time of functions, and record the time consumed by internal operations of functions.</para>
+        /// <para>The Tracing Analysis configuration. After Function Compute is integrated with Tracing Analysis, you can record the time consumed by requests in Function Compute, view the cold start time of functions, and record the time consumed within functions.</para>
         /// </summary>
         [NameInMap("tracingConfig")]
         [Validation(Required=false)]
         public TracingConfig TracingConfig { get; set; }
 
         /// <summary>
-        /// <para>The VPC configuration. After you configure this parameter, the function can access the specified VPC resources.</para>
+        /// <para>The VPC configuration. After this parameter is configured, the function can access the specified VPC resources.</para>
         /// </summary>
         [NameInMap("vpcConfig")]
         [Validation(Required=false)]

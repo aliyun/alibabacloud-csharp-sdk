@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.FC20230330.Models
         public InputCodeLocation Code { get; set; }
 
         /// <summary>
-        /// <para>The runtimes that are supported by the layer.</para>
+        /// <para>The list of runtime environments supported by the layer.</para>
         /// </summary>
         [NameInMap("compatibleRuntime")]
         [Validation(Required=false)]
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.FC20230330.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The license agreement for the layer.</para>
+        /// <para>The license agreement of the layer.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Apache</para>

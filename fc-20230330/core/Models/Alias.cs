@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.FC20230330.Models
         public Dictionary<string, float?> AdditionalVersionWeight { get; set; }
 
         /// <summary>
-        /// <para>The name of the alias.</para>
+        /// <para>The alias.</para>
         /// 
         /// <b>Example:</b>
         /// <para>prod</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.FC20230330.Models
         public string AliasName { get; set; }
 
         /// <summary>
-        /// <para>The time when the alias was created.</para>
+        /// <para>The creation time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2006-01-02T15:04:05Z07:00</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.FC20230330.Models
         public string CreatedTime { get; set; }
 
         /// <summary>
-        /// <para>The description of the alias.</para>
+        /// <para>The alias description.</para>
         /// 
         /// <b>Example:</b>
         /// <para>alias for pre env</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.FC20230330.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The time when the alias was modified.</para>
+        /// <para>The modification time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2006-01-02T15:04:05Z07:00</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.FC20230330.Models
         public string LastModifiedTime { get; set; }
 
         /// <summary>
-        /// <para>The version to which the alias points.</para>
+        /// <para>The version pointed to by the alias.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

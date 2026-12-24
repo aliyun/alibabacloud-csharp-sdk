@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.FC20230330.Models
         public string FunctionName { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of snapshots to return. Valid values: 1 to 100. Default value: 20.</para>
+        /// <para>The maximum number of snapshots to return in this request. Valid values: 1 to 100. Default value: 20.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.FC20230330.Models
         public int? Limit { get; set; }
 
         /// <summary>
-        /// <para>The pagination token used to retrieve more results.</para>
+        /// <para>The starting token used to return more results.</para>
         /// 
         /// <b>Example:</b>
         /// <para>caeba0be03****f84eb48b699f0a4883</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.FC20230330.Models
         public string Qualifier { get; set; }
 
         /// <summary>
-        /// <para>The source session ID from which the snapshot was created. When specified, functionName must also be specified.</para>
+        /// <para>The source session ID used to create the snapshot. If specified, functionName must also be specified.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test-session-id-1</para>

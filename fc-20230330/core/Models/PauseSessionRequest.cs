@@ -9,6 +9,12 @@ using Tea;
 namespace AlibabaCloud.SDK.FC20230330.Models
 {
     public class PauseSessionRequest : TeaModel {
+        /// <summary>
+        /// <para>Specifies whether to save only the file system.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>true</para>
+        /// </summary>
         [NameInMap("fileSystemOnly")]
         [Validation(Required=false)]
         public string FileSystemOnly { get; set; }

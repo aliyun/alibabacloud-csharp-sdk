@@ -43,6 +43,9 @@ namespace AlibabaCloud.SDK.FC20230330.Models
         [Validation(Required=false)]
         public CertConfig CertConfig { get; set; }
 
+        /// <summary>
+        /// <para>The Cross-Origin Resource Sharing (CORS) configuration of the custom domain name.</para>
+        /// </summary>
         [NameInMap("corsConfig")]
         [Validation(Required=false)]
         public CORSConfig CorsConfig { get; set; }
@@ -67,6 +70,9 @@ namespace AlibabaCloud.SDK.FC20230330.Models
         [Validation(Required=false)]
         public string DomainName { get; set; }
 
+        /// <summary>
+        /// <para>Specifies whether the custom domain name is used for E2B micro-sandboxes.</para>
+        /// </summary>
         [NameInMap("isE2B")]
         [Validation(Required=false)]
         public bool? IsE2B { get; set; }
@@ -82,7 +88,7 @@ namespace AlibabaCloud.SDK.FC20230330.Models
         public string LastModifiedTime { get; set; }
 
         /// <summary>
-        /// <para>The protocol types supported by the domain name. HTTP: supports only the HTTP protocol. HTTPS: supports only the HTTPS protocol. HTTP,HTTPS: supports both the HTTP and HTTPS protocols.</para>
+        /// <para>The protocol types supported by the domain name. HTTP: supports only the HTTP protocol. HTTPS: supports only the HTTPS protocol. HTTP,HTTPS: supports both HTTP and HTTPS protocols.</para>
         /// 
         /// <b>Example:</b>
         /// <para>HTTP</para>
@@ -92,7 +98,7 @@ namespace AlibabaCloud.SDK.FC20230330.Models
         public string Protocol { get; set; }
 
         /// <summary>
-        /// <para>The route table that maps paths to functions when the custom domain name is accessed.</para>
+        /// <para>The route table that maps the PATH to the function when the custom domain name is accessed.</para>
         /// </summary>
         [NameInMap("routeConfig")]
         [Validation(Required=false)]
@@ -109,14 +115,14 @@ namespace AlibabaCloud.SDK.FC20230330.Models
         public string SubdomainCount { get; set; }
 
         /// <summary>
-        /// <para>The TLS configuration.</para>
+        /// <para>The TLS configuration information.</para>
         /// </summary>
         [NameInMap("tlsConfig")]
         [Validation(Required=false)]
         public TLSConfig TlsConfig { get; set; }
 
         /// <summary>
-        /// <para>The Web Application Firewall (WAF) configuration.</para>
+        /// <para>The Web Application Firewall configuration information.</para>
         /// </summary>
         [NameInMap("wafConfig")]
         [Validation(Required=false)]

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.FC20230330.Models
 {
     public class AccelerationInfo : TeaModel {
         /// <summary>
-        /// <para>The status of image acceleration.</para>
+        /// <para>The image acceleration status.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Ready</para>

@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.FC20230330.Models
         public CORSConfig CorsConfig { get; set; }
 
         /// <summary>
-        /// <para>The domain name. Specify a custom domain name that has an ICP filing obtained through Alibaba Cloud or has been added to Alibaba Cloud for ICP filing.</para>
+        /// <para>The domain name. Enter a custom domain name that has an ICP filing or has been transferred for ICP filing on Alibaba Cloud.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -41,6 +41,9 @@ namespace AlibabaCloud.SDK.FC20230330.Models
         [Validation(Required=false)]
         public string DomainName { get; set; }
 
+        /// <summary>
+        /// <para>Specifies whether the custom domain name is used for the E2B micro-sandbox.</para>
+        /// </summary>
         [NameInMap("isE2B")]
         [Validation(Required=false)]
         public bool? IsE2B { get; set; }
@@ -48,9 +51,9 @@ namespace AlibabaCloud.SDK.FC20230330.Models
         /// <summary>
         /// <para>The protocol types supported by the domain name. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>HTTP: Only the HTTP protocol is supported.</description></item>
-        /// <item><description>HTTPS: Only the HTTPS protocol is supported.</description></item>
-        /// <item><description>HTTP,HTTPS: Both the HTTP and HTTPS protocols are supported.</description></item>
+        /// <item><description>HTTP: Supports only the HTTP protocol.</description></item>
+        /// <item><description>HTTPS: Supports only the HTTPS protocol.</description></item>
+        /// <item><description>HTTP,HTTPS: Supports both the HTTP and HTTPS protocols.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -75,7 +78,7 @@ namespace AlibabaCloud.SDK.FC20230330.Models
         public TLSConfig TlsConfig { get; set; }
 
         /// <summary>
-        /// <para>The WAF configuration information.</para>
+        /// <para>The Web Application Firewall (WAF) configuration information.</para>
         /// </summary>
         [NameInMap("wafConfig")]
         [Validation(Required=false)]

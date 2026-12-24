@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.FC20230330.Models
 {
     public class ListScalingConfigsRequest : TeaModel {
         /// <summary>
-        /// <para>The name of the function.</para>
+        /// <para>The function name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>my-func</para>

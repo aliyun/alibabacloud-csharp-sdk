@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.FC20230330.Models
 {
     public class ListCustomDomainsRequest : TeaModel {
         /// <summary>
-        /// <para>The number of custom domain names to return.</para>
+        /// <para>The number of custom domain names returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>

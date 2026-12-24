@@ -11,9 +11,6 @@ namespace AlibabaCloud.SDK.FC20230330.Models
     public class PutScalingConfigInput : TeaModel {
         /// <summary>
         /// <para>Specifies whether to enable the mix mode.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>False</para>
         /// </summary>
         [NameInMap("enableMixMode")]
         [Validation(Required=false)]
@@ -21,9 +18,6 @@ namespace AlibabaCloud.SDK.FC20230330.Models
 
         /// <summary>
         /// <para>Specifies whether to enable on-demand scaling.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>True</para>
         /// </summary>
         [NameInMap("enableOnDemandScaling")]
         [Validation(Required=false)]
@@ -38,9 +32,6 @@ namespace AlibabaCloud.SDK.FC20230330.Models
 
         /// <summary>
         /// <para>The minimum number of instances.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>1</para>
         /// </summary>
         [NameInMap("minInstances")]
         [Validation(Required=false)]
@@ -48,9 +39,6 @@ namespace AlibabaCloud.SDK.FC20230330.Models
 
         /// <summary>
         /// <para>The request dispatch policy.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>Balanced</para>
         /// </summary>
         [NameInMap("requestDispatchPolicy")]
         [Validation(Required=false)]
@@ -58,9 +46,6 @@ namespace AlibabaCloud.SDK.FC20230330.Models
 
         /// <summary>
         /// <para>The ID of the resident resource pool.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>fc-pool-a2b664c1f87171j4******</para>
         /// </summary>
         [NameInMap("residentPoolId")]
         [Validation(Required=false)]

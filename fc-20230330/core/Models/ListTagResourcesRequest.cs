@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.FC20230330.Models
 {
     public class ListTagResourcesRequest : TeaModel {
         /// <summary>
-        /// <para>The number of resources to return.</para>
+        /// <para>The resource count.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.FC20230330.Models
         public int? Limit { get; set; }
 
         /// <summary>
-        /// <para>The token that is used to retrieve the next page of results.</para>
+        /// <para>The token used to start the next query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>MTIzNCNhYmM=</para>
@@ -49,7 +49,7 @@ namespace AlibabaCloud.SDK.FC20230330.Models
 
         /// <summary>
         /// <para>The list of tags.</para>
-        /// <para>You can specify up to 20 tags.</para>
+        /// <para>You can specify up to 20 tags in a single query.</para>
         /// </summary>
         [NameInMap("Tag")]
         [Validation(Required=false)]
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.FC20230330.Models
         public class ListTagResourcesRequestTag : TeaModel {
             /// <summary>
             /// <para>The tag key.</para>
-            /// <para>The tag key can be up to 64 characters in length. It cannot start with <c>aliyun</c> or <c>acs:</c> and cannot contain <c>http://</c> or <c>https://</c>.</para>
+            /// <para>The key can be up to 64 characters in length. It cannot start with <c>aliyun</c> or <c>acs:</c>, and cannot contain <c>http://</c> or <c>https://</c>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>k1</para>
@@ -68,7 +68,7 @@ namespace AlibabaCloud.SDK.FC20230330.Models
 
             /// <summary>
             /// <para>The tag value.</para>
-            /// <para>The tag value can be up to 128 characters in length. It can be an empty string.</para>
+            /// <para>The value can be up to 128 characters in length and can be an empty string.</para>
             /// 
             /// <b>Example:</b>
             /// <para>v1</para>

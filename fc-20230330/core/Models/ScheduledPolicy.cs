@@ -11,9 +11,6 @@ namespace AlibabaCloud.SDK.FC20230330.Models
     public class ScheduledPolicy : TeaModel {
         /// <summary>
         /// <para>The end time.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>1633449590000</para>
         /// </summary>
         [NameInMap("endTime")]
         [Validation(Required=false)]
@@ -21,9 +18,6 @@ namespace AlibabaCloud.SDK.FC20230330.Models
 
         /// <summary>
         /// <para>The policy name.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>student_app_shop_analyzer</para>
         /// </summary>
         [NameInMap("name")]
         [Validation(Required=false)]
@@ -31,9 +25,6 @@ namespace AlibabaCloud.SDK.FC20230330.Models
 
         /// <summary>
         /// <para>The schedule configuration.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>。</para>
         /// </summary>
         [NameInMap("scheduleExpression")]
         [Validation(Required=false)]
@@ -41,9 +32,6 @@ namespace AlibabaCloud.SDK.FC20230330.Models
 
         /// <summary>
         /// <para>The start time.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>1764432000000</para>
         /// </summary>
         [NameInMap("startTime")]
         [Validation(Required=false)]
@@ -61,9 +49,6 @@ namespace AlibabaCloud.SDK.FC20230330.Models
         /// </description></item>
         /// </list>
         /// </remarks>
-        /// 
-        /// <b>Example:</b>
-        /// <para>5</para>
         /// </summary>
         [NameInMap("target")]
         [Validation(Required=false)]
@@ -71,9 +56,6 @@ namespace AlibabaCloud.SDK.FC20230330.Models
 
         /// <summary>
         /// <para>The time zone. If this parameter is left empty, the times for startTime, endTime, and scheduleExpression must be in UTC format.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>。</para>
         /// </summary>
         [NameInMap("timeZone")]
         [Validation(Required=false)]

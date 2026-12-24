@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.FC20230330.Models
 {
     public class PutScalingConfigRequest : TeaModel {
         /// <summary>
-        /// <para>The elastic configuration for the function.</para>
+        /// <para>The elastic configuration of the function.</para>
         /// </summary>
         [NameInMap("body")]
         [Validation(Required=false)]
         public PutScalingConfigInput Body { get; set; }
 
         /// <summary>
-        /// <para>The function alias.</para>
+        /// <para>The alias of the function.</para>
         /// 
         /// <b>Example:</b>
         /// <para>LATEST</para>

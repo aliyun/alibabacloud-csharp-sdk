@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.FC20230330.Models
 {
     public class VPCConfig : TeaModel {
         /// <summary>
-        /// <para>The RAM role that is assumed by Function Compute to access VPC.</para>
+        /// <para>The RAM role that grants Function Compute the required permissions to access the user VPC.</para>
         /// 
         /// <b>Example:</b>
         /// <para>acs:ram::188077086902****:role/fc-test</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.FC20230330.Models
         public string SecurityGroupId { get; set; }
 
         /// <summary>
-        /// <para>The list of vSwitches.</para>
+        /// <para>The vSwitch list.</para>
         /// </summary>
         [NameInMap("vSwitchIds")]
         [Validation(Required=false)]

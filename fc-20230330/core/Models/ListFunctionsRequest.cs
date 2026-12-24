@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.FC20230330.Models
 {
     public class ListFunctionsRequest : TeaModel {
         /// <summary>
-        /// <para>The description used to filter functions.</para>
+        /// <para>The function descriptions used for filtering.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test_description</para>
@@ -20,12 +20,12 @@ namespace AlibabaCloud.SDK.FC20230330.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The version of the function. Valid values:</para>
+        /// <para>The version to which the function belongs. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>v3: Lists only Function Compute 3.0 functions.</description></item>
         /// <item><description>v2: Lists only Function Compute 2.0 functions.</description></item>
         /// </list>
-        /// <para>Default value: empty. An empty value indicates that both Function Compute 3.0 and Function Compute 2.0 functions are listed.</para>
+        /// <para>If you leave this parameter empty, both Function Compute 3.0 and Function Compute 2.0 functions are listed.</para>
         /// 
         /// <b>Example:</b>
         /// <para>v3</para>
@@ -45,7 +45,7 @@ namespace AlibabaCloud.SDK.FC20230330.Models
         public string FunctionName { get; set; }
 
         /// <summary>
-        /// <para>The GPU type used to filter functions.</para>
+        /// <para>The GPU types of the functions used for filtering.</para>
         /// 
         /// <b>Example:</b>
         /// <para>fc.gpu.tesla.1</para>
@@ -55,7 +55,7 @@ namespace AlibabaCloud.SDK.FC20230330.Models
         public string GpuType { get; set; }
 
         /// <summary>
-        /// <para>The number of functions to return. Valid values: 1 to 100.</para>
+        /// <para>The number of functions to return. Minimum value: 1. Maximum value: 100.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -95,7 +95,7 @@ namespace AlibabaCloud.SDK.FC20230330.Models
         public string ResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>The runtime used to filter functions.</para>
+        /// <para>The function runtimes used for filtering.</para>
         /// 
         /// <b>Example:</b>
         /// <para>python3.10</para>
@@ -105,7 +105,7 @@ namespace AlibabaCloud.SDK.FC20230330.Models
         public string Runtime { get; set; }
 
         /// <summary>
-        /// <para>The tags used to filter functions.</para>
+        /// <para>The function tags used for filtering.</para>
         /// </summary>
         [NameInMap("tags")]
         [Validation(Required=false)]

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.FC20230330.Models
 {
     public class DescribeRegionsRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies the language of the returned region list, such as Chinese or English. For more information, see RFC 7231. Valid values:</para>
+        /// <para>Specifies the language of the returned region list, such as Simplified Chinese or English. For more information, see RFC 7231. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><para>zh-CN: Simplified Chinese.</para>
         /// </description></item>

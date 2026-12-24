@@ -79,8 +79,7 @@ namespace AlibabaCloud.SDK.FC20230330.Models
         /// <summary>
         /// <para>The current target number of resources. If a metric-based scaling policy or scheduled scaling policy exists, this value is the number of resources calculated by the policy. Otherwise, it is the default number of provisioned instances.</para>
         /// <remarks>
-        /// <para>What is the difference between target and defaultTarget?\
-        /// Assume that the number of provisioned instances is configured as 1, and then a scheduled scaling policy is added to set the number of provisioned instances to 5 during a specific time period.</para>
+        /// <para>What is the difference between target and defaultTarget?<br>Assume that the number of provisioned instances is configured as 1, and then a scheduled scaling policy is added to set the number of provisioned instances to 5 during a specific time period.</para>
         /// <list type="bullet">
         /// <item><description>During the <b>active period</b> of the scheduled scaling policy, target and defaultTarget are 5 and 1, respectively.</description></item>
         /// <item><description>During the <b>inactive period</b> of the scheduled scaling policy, both target and defaultTarget are 1.</description></item>

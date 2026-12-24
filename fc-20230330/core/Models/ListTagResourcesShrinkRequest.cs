@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.FC20230330.Models
 {
     public class ListTagResourcesShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The number of resources to return.</para>
+        /// <para>The resource count.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.FC20230330.Models
         public int? Limit { get; set; }
 
         /// <summary>
-        /// <para>The token that is used to retrieve the next page of results.</para>
+        /// <para>The token used to start the next query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>MTIzNCNhYmM=</para>
@@ -49,7 +49,7 @@ namespace AlibabaCloud.SDK.FC20230330.Models
 
         /// <summary>
         /// <para>The list of tags.</para>
-        /// <para>You can specify up to 20 tags.</para>
+        /// <para>You can specify up to 20 tags in a single query.</para>
         /// </summary>
         [NameInMap("Tag")]
         [Validation(Required=false)]
