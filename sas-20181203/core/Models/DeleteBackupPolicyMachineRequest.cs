@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DeleteBackupPolicyMachineRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the anti-ransomware policy.</para>
+        /// <para>The ID of the anti-ransomware backup policy.</para>
         /// <remarks>
-        /// <para>You can call the <a href="~~DescribeBackupPolicies~~">DescribeBackupPolicies</a> operation to query the IDs of anti-ransomware policies.</para>
+        /// <para>You can call the <a href="~~DescribeBackupPolicies~~">DescribeBackupPolicies</a> operation to obtain this parameter.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -24,14 +24,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? PolicyId { get; set; }
 
         /// <summary>
-        /// <para>The version of the anti-ransomware policy. Valid values:</para>
+        /// <para>The version of the policy. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>1.0.0</b></description></item>
-        /// <item><description><b>2.0.0</b></description></item>
-        /// </list>
-        /// <remarks>
-        /// <para> You can call the <a href="~~DescribeBackupPolicies~~">DescribeBackupPolicies</a> operation to query the versions of anti-ransomware policies.</para>
+        /// <item><description><b>2.0.0</b><remarks>
+        /// <para>You can call the <a href="~~DescribeBackupPolicies~~">DescribeBackupPolicies</a> operation to obtain this parameter.</para>
         /// </remarks>
+        /// </description></item>
+        /// </list>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -42,9 +42,17 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string PolicyVersion { get; set; }
 
         /// <summary>
-        /// <para>The UUID of the server to which the anti-ransomware policy is applied.</para>
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
+        /// <summary>
+        /// <para>The UUID of the server protected by the anti-ransomware backup policy.</para>
         /// <remarks>
-        /// <para>You must specify at least one of the <c>UuidList</c> and <c>Uuid</c> parameters.</para>
+        /// <para>Either UuidList or UUID must be specified.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -55,9 +63,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Uuid { get; set; }
 
         /// <summary>
-        /// <para>The UUIDs of the servers to which the anti-ransomware policy is applied.</para>
+        /// <para>The list of UUIDs of the servers protected by the anti-ransomware backup policy.</para>
         /// <remarks>
-        /// <para>You must specify at least one of the <c>UuidList</c> and <c>Uuid</c> parameters.</para>
+        /// <para>Either UuidList or UUID must be specified.</para>
         /// </remarks>
         /// </summary>
         [NameInMap("UuidList")]

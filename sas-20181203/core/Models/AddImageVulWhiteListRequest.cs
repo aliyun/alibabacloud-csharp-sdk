@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The reason for adding the whitelist.</para>
+        /// <para>The reason for adding the entry to the whitelist.</para>
         /// 
         /// <b>Example:</b>
         /// <para>already config in another way</para>
@@ -32,6 +32,19 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [NameInMap("Reason")]
         [Validation(Required=false)]
         public string Reason { get; set; }
+
+        /// <summary>
+        /// <para>The ID of the resource folder member accounts (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
 
         /// <summary>
         /// <para>The source of the whitelist. Valid values:</para>
@@ -51,7 +64,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <para>The operation target. This parameter is in JSON format and contains the following fields:</para>
         /// <list type="bullet">
         /// <item><description><b>type</b>: the target type. Set the value to repo.</description></item>
-        /// <item><description><b>target</b>: the target content. Format: namespace/image repository.</description></item>
+        /// <item><description><b>target</b>: the target content. Format: namespace/repository.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -79,8 +92,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <para>The whitelist. This parameter is in JSON format and contains the following fields:</para>
         /// <list type="bullet">
         /// <item><description><b>Type</b>: the vulnerability type. Valid values: cve and sca.</description></item>
-        /// <item><description><b>Name</b>: the name in the vulnerability advisory.</description></item>
-        /// <item><description><b>AliasName</b>: the alias in the vulnerability advisory.</description></item>
+        /// <item><description><b>Name</b>: the name in the vulnerability announcement.</description></item>
+        /// <item><description><b>AliasName</b>: the alias in the vulnerability announcement.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

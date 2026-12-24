@@ -119,6 +119,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string PolicyName { get; set; }
 
         /// <summary>
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
+        /// <summary>
         /// <para>The number of days for which backups are retained.</para>
         /// <para>This parameter is required.</para>
         /// 

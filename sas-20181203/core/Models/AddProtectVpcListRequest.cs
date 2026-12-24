@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class AddProtectVpcListRequest : TeaModel {
         /// <summary>
-        /// <para>Collection of new VPC instance IDs.</para>
+        /// <para>The list of VPC-connected instance IDs to add.</para>
         /// <remarks>
-        /// <para>Call the <a href="~~DescribeVpcList~~">DescribeVpcList</a> interface to obtain this parameter.</para>
+        /// <para>Call the <a href="~~DescribeVpcList~~">DescribeVpcList</a> operation to obtain this parameter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -23,9 +23,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string AddVpcInstanceIdList { get; set; }
 
         /// <summary>
-        /// <para>Collection of VPC instance IDs to be deleted.</para>
+        /// <para>The list of VPC-connected instance IDs to delete.</para>
         /// <remarks>
-        /// <para>Call the <a href="~~DescribeVpcList~~">DescribeVpcList</a> interface to obtain this parameter.</para>
+        /// <para>Call the <a href="~~DescribeVpcList~~">DescribeVpcList</a> operation to obtain this parameter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -34,6 +34,19 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [NameInMap("DelVpcInstanceIdList")]
         [Validation(Required=false)]
         public string DelVpcInstanceIdList { get; set; }
+
+        /// <summary>
+        /// <para>The ID of the member account in the resource folder (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>Call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
 
     }
 

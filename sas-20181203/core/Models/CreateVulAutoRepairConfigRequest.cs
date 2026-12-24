@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class CreateVulAutoRepairConfigRequest : TeaModel {
         /// <summary>
-        /// <para>The reason for adding the vulnerabilities that can be automatically fixed.</para>
+        /// <para>The reason for adding the auto-fixable vulnerability.</para>
         /// 
         /// <b>Example:</b>
         /// <para>TestAutoRepair</para>
@@ -20,10 +20,23 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Reason { get; set; }
 
         /// <summary>
-        /// <para>The type of the vulnerability. Valid values:</para>
+        /// <para>The ID of the member accounts (Alibaba Cloud account) in the resource folder.</para>
+        /// <remarks>
+        /// <para>Invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
+        /// <summary>
+        /// <para>The vulnerability type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>cve</b>: Linux software vulnerability.</description></item>
-        /// <item><description><b>sys</b>: Windows system vulnerability.</description></item>
+        /// <item><description><b>cve</b>: Linux software vulnerability</description></item>
+        /// <item><description><b>sys</b>: Windows system vulnerability</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

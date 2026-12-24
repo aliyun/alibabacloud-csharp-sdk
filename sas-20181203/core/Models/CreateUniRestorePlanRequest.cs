@@ -80,6 +80,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [Validation(Required=false)]
         public string ResetTime { get; set; }
 
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
         /// <summary>
         /// <para>The database recovery information when the recovered database type is MSSQL. The value is a JSON string that contains the following fields:</para>
         /// <list type="bullet">

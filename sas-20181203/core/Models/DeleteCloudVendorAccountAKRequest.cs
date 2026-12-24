@@ -10,7 +10,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DeleteCloudVendorAccountAKRequest : TeaModel {
         /// <summary>
-        /// <para>The unique ID of the AccessKey pair.</para>
+        /// <para>The unique ID of the AccessKey (AK).</para>
+        /// <remarks>
+        /// <h2>You can call the <a href="~~DescribeCloudVendorAccountAKList~~">DescribeCloudVendorAccountAKList</a> operation to obtain the AuthId.</h2>
+        /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,11 +24,15 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? AuthId { get; set; }
 
         /// <summary>
-        /// <para>The modules that are associated with the AccessKey pair.</para>
+        /// <para>The list of modules associated with the AK.</para>
         /// </summary>
         [NameInMap("AuthModules")]
         [Validation(Required=false)]
         public List<string> AuthModules { get; set; }
+
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
 
     }
 

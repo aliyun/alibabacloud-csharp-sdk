@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public List<BatchCreateMaliciousNoteRequestImageMaliciousFileList> ImageMaliciousFileList { get; set; }
         public class BatchCreateMaliciousNoteRequestImageMaliciousFileList : TeaModel {
             /// <summary>
-            /// <para>The alert ID. You can call the <a href="~~DescribeSuspEvents~~">DescribeSuspEvents</a> operation to query this parameter.</para>
+            /// <para>The ID of the alert. You can call the <a href="~~DescribeSuspEvents~~">DescribeSuspEvents</a> operation to query the ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -37,6 +37,16 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Note { get; set; }
 
         }
+
+        /// <summary>
+        /// <para>The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts. You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
 
     }
 

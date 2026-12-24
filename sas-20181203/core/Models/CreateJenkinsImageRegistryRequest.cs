@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class CreateJenkinsImageRegistryRequest : TeaModel {
         /// <summary>
-        /// <para>The domain name of the image repository.</para>
+        /// <para>The domain name of the repository.</para>
         /// 
         /// <b>Example:</b>
         /// <para>example.com</para>
@@ -20,10 +20,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string DomainName { get; set; }
 
         /// <summary>
-        /// <para>The additional parameters of the image repository. The value of this parameter contains the following fields:</para>
+        /// <para>The additional parameters for the image repository. Parameters include:</para>
         /// <list type="bullet">
-        /// <item><description><b>namespace</b>: the namespace</description></item>
-        /// <item><description><b>authToken</b>: the authorization token</description></item>
+        /// <item><description><b>namespace</b>: The namespace.</description></item>
+        /// <item><description><b>authToken</b>: The authorization token.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -36,8 +36,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The network type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>1</b>: Internet</description></item>
-        /// <item><description><b>2</b>: Virtual Private Cloud (VPC)</description></item>
+        /// <item><description><b>1</b>: Internet.</description></item>
+        /// <item><description><b>2</b>: VPC.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -58,7 +58,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Password { get; set; }
 
         /// <summary>
-        /// <para>The number of days during which assets can be retained.</para>
+        /// <para>The validity period of the asset in days.</para>
         /// 
         /// <b>Example:</b>
         /// <para>30</para>
@@ -68,10 +68,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? PersistenceDay { get; set; }
 
         /// <summary>
-        /// <para>The type of the protocol. Valid values:</para>
+        /// <para>The protocol type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>1</b>: HTTP</description></item>
-        /// <item><description><b>2</b>: HTTPS</description></item>
+        /// <item><description><b>1</b>: HTTP.</description></item>
+        /// <item><description><b>2</b>: HTTPS.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -82,7 +82,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? ProtocolType { get; set; }
 
         /// <summary>
-        /// <para>The region ID of the image repository.</para>
+        /// <para>The region ID of the repository.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-shanghai</para>
@@ -92,7 +92,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The IP address of the image repository.</para>
+        /// <para>The IP address of the repository.</para>
         /// 
         /// <b>Example:</b>
         /// <para>114.55.XXX.XXX</para>
@@ -114,7 +114,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The type of the image repository. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>CI/CD</b>: Jenkins</description></item>
+        /// <item><description><b>CI/CD</b>: Jenkins environment.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -125,11 +125,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RegistryType { get; set; }
 
         /// <summary>
-        /// <para>The version of the image repository. Default value: -. Valid values:</para>
+        /// <para>The version of the image repository. Default value: <b>-</b>. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>-</b>: the default version</description></item>
-        /// <item><description><b>V1</b>: V1.0</description></item>
-        /// <item><description><b>V2</b>: V2.0</description></item>
+        /// <item><description><b>-</b>: Default.</description></item>
+        /// <item><description><b>V1</b>: Version 1.0.</description></item>
+        /// <item><description><b>V2</b>: Version 2.0.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -140,7 +140,15 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RegistryVersion { get; set; }
 
         /// <summary>
-        /// <para>The source IP address of the request.</para>
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
+        /// <summary>
+        /// <para>The IP address of the request source.</para>
         /// 
         /// <b>Example:</b>
         /// <para>41.121.XXX.XXX</para>
@@ -150,7 +158,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string SourceIp { get; set; }
 
         /// <summary>
-        /// <para>The number of images that can be scanned per hour.</para>
+        /// <para>The number of images scanned per hour.</para>
         /// 
         /// <b>Example:</b>
         /// <para>30</para>
@@ -170,7 +178,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string UserName { get; set; }
 
         /// <summary>
-        /// <para>The ID of the VPC.</para>
+        /// <para>The instance ID of the VPC.</para>
         /// 
         /// <b>Example:</b>
         /// <para>vpc-2ze4aoqgeu51ydfb8****</para>
@@ -180,7 +188,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string VpcId { get; set; }
 
         /// <summary>
-        /// <para>The whitelist of IP addresses.</para>
+        /// <para>The IP address whitelist.</para>
         /// 
         /// <b>Example:</b>
         /// <para>192.168.XXX.XXX</para>

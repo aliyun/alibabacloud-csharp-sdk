@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class CreateOrUpdateAssetGroupRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the server group for which you want to add to or remove servers.</para>
+        /// <para>The ID of the server group for which you want to modify the server list.</para>
         /// <remarks>
-        /// <para> To modify the mapping between an asset and an asset group, you must provide the ID of the asset group. You can call the <a href="~~DescribeAllGroups~~">DescribeAllGroups</a> to query the IDs of asset groups. If you do not configure this parameter when you call this operation, an asset group is created.</para>
+        /// <para>When you modify the relationship between an asset and an asset group, you must specify the ID of the asset group to be modified. You can call the <a href="~~DescribeAllGroups~~">DescribeAllGroups</a> operation to retrieve the ID. If you do not specify this parameter, this operation creates a new asset group.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -23,9 +23,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? GroupId { get; set; }
 
         /// <summary>
-        /// <para>The name of the server group that you want to create or the server group for which you want to add or remove a server.</para>
+        /// <para>The name of the server group for which you want to create or modify the server list.</para>
         /// <remarks>
-        /// <para> To modify the mapping between a server and a server group, you must provide the name of the server group. You can call the <a href="~~DescribeAllGroups~~">DescribeAllGroups</a> operation to query the names of server groups. If you do not configure GroupID when you call this operation, a server group is created. In this case, you must configure GroupName.</para>
+        /// <para>When you modify the relationship between a server and a server group, you must specify the name of the server group to be modified. You can invoke the <a href="~~DescribeAllGroups~~">DescribeAllGroups</a> operation to retrieve the name. If the GroupId request parameter is not specified, this operation creates a new asset group, and you must specify this parameter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -36,9 +36,17 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string GroupName { get; set; }
 
         /// <summary>
-        /// <para>The UUID of the server in the server group that you want to create or the server group for which you want to add or remove servers. Separate multiple UUIDs with commas (,).</para>
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
+        /// <summary>
+        /// <para>The UUIDs of the servers in the server group to be created or modified. Separate multiple UUIDs with commas (,).</para>
         /// <remarks>
-        /// <para> You can call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to query the UUIDs of servers.</para>
+        /// <para>You can call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to retrieve the UUIDs of the servers.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

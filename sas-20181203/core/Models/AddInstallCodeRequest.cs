@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class AddInstallCodeRequest : TeaModel {
         /// <summary>
-        /// <para>The validity period of the installation command. The value is a 13-digit timestamp.</para>
+        /// <para>The expiration date of the installation verification code. The value is a 13-digit timestamp.</para>
         /// <remarks>
-        /// <para> The installation command is valid only within the validity period. An expired installation command cannot be used to install the Security Center agent.</para>
+        /// <para>The installation verification code can only be used within its validity period. An expired installation verification code cannot be used.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -23,9 +23,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? ExpiredDate { get; set; }
 
         /// <summary>
-        /// <para>The ID of the asset group to which you want to add the asset.</para>
+        /// <para>The ID of the group to which the asset is to be bound.</para>
         /// <remarks>
-        /// <para>You can call the <a href="~~DescribeAllGroups~~">DescribeAllGroups</a> operation to query the IDs of asset groups.</para>
+        /// <para>You can call the <a href="~~DescribeAllGroups~~">DescribeAllGroups</a> operation to query the value of this parameter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -38,8 +38,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>Specifies whether to create an image. Default value: <b>false</b>. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>false</b>: does not create an image.</description></item>
-        /// <item><description><b>true</b>: creates an image.</description></item>
+        /// <item><description><para><b>false</b>: No</para>
+        /// </description></item>
+        /// <item><description><para><b>true</b>: Yes</para>
+        /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -50,10 +52,12 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public bool? OnlyImage { get; set; }
 
         /// <summary>
-        /// <para>The operating system of the asset. Default value: <b>linux</b>. Valid values:</para>
+        /// <para>The operating system of the instance. Default value: <b>linux</b>. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>linux</b></description></item>
-        /// <item><description><b>windows</b></description></item>
+        /// <item><description><para><b>linux</b>: Linux</para>
+        /// </description></item>
+        /// <item><description><para><b>windows</b>: Windows</para>
+        /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -83,10 +87,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [Validation(Required=false)]
         public string ProxyCluster { get; set; }
 
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
         /// <summary>
-        /// <para>The name of the service provider for the asset. Default value: <b>ALIYUN</b>.</para>
+        /// <para>The name of the service provider of the asset. Default value: <b>ALIYUN</b>.</para>
         /// <remarks>
-        /// <para> You can call the <a href="~~DescribeVendorList~~">DescribeVendorList</a> operation to query the names of service providers.</para>
+        /// <para>You can call the <a href="~~DescribeVendorList~~">DescribeVendorList</a> operation to query the value of this parameter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

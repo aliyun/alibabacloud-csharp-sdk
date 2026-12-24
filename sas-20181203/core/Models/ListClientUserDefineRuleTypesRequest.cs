@@ -10,6 +10,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ListClientUserDefineRuleTypesRequest : TeaModel {
         /// <summary>
+        /// <para>The ID of the primary Alibaba Cloud account of the member accounts in the resource folder.</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to query the value of this parameter.</para>
+        /// </remarks>
+        /// 
         /// <b>Example:</b>
         /// <para>127608589417****</para>
         /// </summary>

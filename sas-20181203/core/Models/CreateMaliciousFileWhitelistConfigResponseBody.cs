@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class CreateMaliciousFileWhitelistConfigResponseBody : TeaModel {
         /// <summary>
-        /// <para>API status code.</para>
+        /// <para>The status code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -20,16 +20,16 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>Returned data.</para>
+        /// <para>The returned data.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public CreateMaliciousFileWhitelistConfigResponseBodyData Data { get; set; }
         public class CreateMaliciousFileWhitelistConfigResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>Number of effective assets.</para>
+            /// <para>The number of assets to which the rule applies.</para>
             /// <remarks>
-            /// <para>This field has a value when targetType is SELECTION_KEY</para>
+            /// <para>This field has a value only when targetType is set to SELECTION_KEY.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -40,9 +40,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Count { get; set; }
 
             /// <summary>
-            /// <para>Alert name:</para>
+            /// <para>The alerting name. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>ALL: All alert types</description></item>
+            /// <item><description>ALL: All Alarm Metrics.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -53,7 +53,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string EventName { get; set; }
 
             /// <summary>
-            /// <para>Whitelisted field.</para>
+            /// <para>The whitelisted field.</para>
             /// 
             /// <b>Example:</b>
             /// <para>fileMd5</para>
@@ -63,7 +63,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Field { get; set; }
 
             /// <summary>
-            /// <para>Whitelisted field value.</para>
+            /// <para>The value of the whitelisted field.</para>
             /// 
             /// <b>Example:</b>
             /// <para>b2cf9747ee49d8d9b105cf16e078cc16</para>
@@ -73,7 +73,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string FieldValue { get; set; }
 
             /// <summary>
-            /// <para>Creation time.</para>
+            /// <para>The creation time.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1671607025000</para>
@@ -83,7 +83,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string GmtCreate { get; set; }
 
             /// <summary>
-            /// <para>Modification time.</para>
+            /// <para>The update time.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1671607025000</para>
@@ -93,7 +93,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string GmtModified { get; set; }
 
             /// <summary>
-            /// <para>Rule ID.</para>
+            /// <para>The rule ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -103,9 +103,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Id { get; set; }
 
             /// <summary>
-            /// <para>Rule judgment operator:</para>
+            /// <para>The operator used for rule evaluation. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>strEqual: String equals</description></item>
+            /// <item><description>strEqual: String equality.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -116,9 +116,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Operator { get; set; }
 
             /// <summary>
-            /// <para>Business source:</para>
+            /// <para>The business source. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>agentless: Agentless detection</description></item>
+            /// <item><description>agentless: Agentless detection.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -129,10 +129,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Source { get; set; }
 
             /// <summary>
-            /// <para>Effective target type:</para>
+            /// <para>The target type to which the rule applies. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>ALL: All assets</description></item>
-            /// <item><description>SELECTION_KEY: Assets selected via the asset selection component</description></item>
+            /// <item><description>ALL: All assets.</description></item>
+            /// <item><description>SELECTION_KEY: Assets selected by using the asset selection component.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -143,10 +143,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string TargetType { get; set; }
 
             /// <summary>
-            /// <para>Target effective scope:</para>
+            /// <para>The target scope. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>ALL: All assets</description></item>
-            /// <item><description>Other: Key of the asset range selected by the asset selection component</description></item>
+            /// <item><description>ALL: All assets.</description></item>
+            /// <item><description>Other values: The key of the asset scope selected by using the asset selection component.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -159,7 +159,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>HTTP status code.</para>
+        /// <para>The HTTP status code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -169,7 +169,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>Prompt message for the returned result.</para>
+        /// <para>The message returned in the response.</para>
         /// 
         /// <b>Example:</b>
         /// <para>successful</para>
@@ -179,7 +179,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The ID of this request, which is a unique identifier generated by Alibaba Cloud for the request and can be used for troubleshooting and problem localization.</para>
+        /// <para>The ID of the request. The ID is generated by Alibaba Cloud for the request and can be used to troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>A4EB8B1C-1DEC-5E18-BCD0-XXXXXXXXX</para>
@@ -189,10 +189,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Whether the API call was successful. Values:</para>
+        /// <para>Indicates whether the API call is successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: Success</description></item>
-        /// <item><description><b>false</b>: Failure</description></item>
+        /// <item><description><b>true</b>: The call is successful.</description></item>
+        /// <item><description><b>false</b>: The call fails.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

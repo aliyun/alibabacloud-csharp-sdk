@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class AddContainerPluginRuleRequest : TeaModel {
         /// <summary>
-        /// <para>The language of the content within the request and response. Default value: <b>zh</b>. Valid values:</para>
+        /// <para>The language of the request and response messages. Default value: <b>zh</b>. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>zh</b>: Chinese</description></item>
-        /// <item><description><b>en</b>: English</description></item>
+        /// <item><description><b>zh</b>: Chinese.</description></item>
+        /// <item><description><b>en</b>: English.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -24,10 +24,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The action that you want to specify for the rule. Valid values:</para>
+        /// <para>The action mode of the rule. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>1</b>: triggers alerts.</description></item>
-        /// <item><description><b>2</b>: blocks escapes.</description></item>
+        /// <item><description><b>1</b>: Alert.</description></item>
+        /// <item><description><b>2</b>: Block.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -38,8 +38,12 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [Validation(Required=false)]
         public int? Mode { get; set; }
 
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
         /// <summary>
-        /// <para>The name of the rule. The name must be 1 to 80 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), and underscores (_). The names of rules that are created for the same user must be unique.</para>
+        /// <para>The name of the rule. The name must be 1 to 80 characters in length and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), and underscores (_). Note: The rule name must be unique within the same account.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -50,7 +54,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RuleName { get; set; }
 
         /// <summary>
-        /// <para>The ID of the rule template. You can call the ListSystemClientRules operation to query the ID of the rule template.</para>
+        /// <para>The ID of the rule template. You can call the ListSystemClientRules operation to obtain the template ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -63,8 +67,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The type of the rule. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>0</b>: custom rule</description></item>
-        /// <item><description><b>1</b>: system rule</description></item>
+        /// <item><description><b>0</b>: Custom.</description></item>
+        /// <item><description><b>1</b>: Built-in.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -75,7 +79,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? RuleType { get; set; }
 
         /// <summary>
-        /// <para>The check items that are enabled for the rule.</para>
+        /// <para>The access policy information used to enable the rule.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("SelectedPolicy")]
@@ -83,7 +87,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public List<string> SelectedPolicy { get; set; }
 
         /// <summary>
-        /// <para>The images that are added to the whitelist.</para>
+        /// <para>The list of whitelisted images.</para>
         /// </summary>
         [NameInMap("WhiteImages")]
         [Validation(Required=false)]

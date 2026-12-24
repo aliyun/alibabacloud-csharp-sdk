@@ -10,10 +10,6 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class AddCloudVendorTrialConfigRequest : TeaModel {
         /// <summary>
-        /// <para>The unique ID of the AccessKey.</para>
-        /// <remarks>
-        /// <h2>You can call <a href="~~DescribeCloudVendorAccountAKList~~">DescribeCloudVendorAccountAKList</a> to retrieve the AuthId.</h2>
-        /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -24,11 +20,6 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? AuthId { get; set; }
 
         /// <summary>
-        /// <para>The multi-cloud configuration information:</para>
-        /// <list type="bullet">
-        /// <item><description><em>AWS</em>: Specify the sqsQueueName and sqsRegion parameters.</description></item>
-        /// <item><description><em>Tencent</em>: Specify the kafkaUserName, kafkaBootstrapServers, and kafkaTopic parameters.</description></item>
-        /// </list>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -39,18 +30,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string AuthInfo { get; set; }
 
         /// <summary>
-        /// <para>The cloud asset vendor. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description><b>Tencent</b>: Tencent Cloud</description></item>
-        /// <item><description><b>HUAWEICLOUD</b>: Huawei Cloud</description></item>
-        /// <item><description><b>Azure</b>: Azure</description></item>
-        /// <item><description><b>AWS</b>: AWS</description></item>
-        /// <item><description><b>VOLCENGINE</b>: Volcengine</description></item>
-        /// <item><description><b>google</b>: Google Cloud</description></item>
-        /// <item><description><b>CHAITIN</b>: Chaitin Tech</description></item>
-        /// <item><description><b>FORTINET</b>: Fortinet</description></item>
-        /// <item><description><b>THREATBOOK</b>: ThreatBook</description></item>
-        /// </list>
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
+        /// <summary>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

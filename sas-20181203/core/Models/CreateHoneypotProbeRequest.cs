@@ -202,6 +202,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string ProxyIp { get; set; }
 
         /// <summary>
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
+        /// <summary>
         /// <para>The UUID of the instance.</para>
         /// <remarks>
         /// <para>This parameter is required when <b>ProbeType</b> is set to <b>host_probe</b>.</para>

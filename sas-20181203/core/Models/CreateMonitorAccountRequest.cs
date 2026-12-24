@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class CreateMonitorAccountRequest : TeaModel {
         /// <summary>
-        /// <para>The account IDs of members in the resource directory.</para>
+        /// <para>The list of member account IDs in the resource directory.</para>
         /// <remarks>
-        /// <para> You can call the <a href="~~ListAccountsInResourceDirectory~~">ListAccountsInResourceDirectory</a> operation to obtain the account IDs. Separate multiple account IDs with commas (,). If you specify a value for this parameter, the existing list of members is replaced by the new list that you specify. Otherwise, the existing list is cleared.</para>
+        /// <para>You can call the <a href="~~ListAccountsInResourceDirectory~~">ListAccountsInResourceDirectory</a> operation to obtain member account IDs. Separate multiple member account IDs with commas. The list of member accounts is fully replaced based on the specified list. If you do not specify this parameter, the existing list of member accounts is cleared.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -21,6 +21,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [NameInMap("AccountIds")]
         [Validation(Required=false)]
         public string AccountIds { get; set; }
+
+        /// <summary>
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
 
     }
 

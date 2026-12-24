@@ -86,6 +86,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? LastModifiedStartTime { get; set; }
 
         /// <summary>
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
+        /// <summary>
         /// <para>The detection mode. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><para><b>1</b>: full file detection</para>

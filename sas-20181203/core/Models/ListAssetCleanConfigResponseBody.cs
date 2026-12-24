@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? Count { get; set; }
 
         /// <summary>
-        /// <para>The asset cleanup configurations.</para>
+        /// <para>The list of host cleanup configurations.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public List<ListAssetCleanConfigResponseBodyData> Data { get; set; }
         public class ListAssetCleanConfigResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The number of days before hosts whose provider cannot be identified are automatically cleaned after they enter the offline state. Valid value: an integer that ranges from 1 to 30.</para>
+            /// <para>The number of days an external host can remain offline before it is automatically cleaned up. Valid values: integers from 1 to 30.</para>
             /// 
             /// <b>Example:</b>
             /// <para>7</para>
@@ -37,10 +37,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? CleanDays { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the configuration takes effect. Valid values:</para>
+            /// <para>Indicates whether the configuration is effective. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>0</b>: The configuration does not take effect.</description></item>
-            /// <item><description><b>1</b>: The configuration takes effect.</description></item>
+            /// <item><description><b>0</b>: invalid</description></item>
+            /// <item><description><b>1</b>: valid</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -51,9 +51,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? Status { get; set; }
 
             /// <summary>
-            /// <para>The type of hosts that are cleaned.</para>
+            /// <para>The type of host to clean up. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>The value is set to <b>1</b>, which indicates hosts whose provider cannot be identified.</description></item>
+            /// <item><description><b>1</b>: external host</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -66,7 +66,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20456DD5-5CBF-5015-9173-12CA4246B***</para>

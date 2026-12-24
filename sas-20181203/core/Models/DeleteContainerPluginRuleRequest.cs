@@ -24,6 +24,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Lang { get; set; }
 
         /// <summary>
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
+        /// <summary>
         /// <para>The ID of the rule. You can obtain the rule ID by calling the addContainerWebDefenseRule operation.</para>
         /// <para>This parameter is required.</para>
         /// 

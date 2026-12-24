@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class CreateMaliciousFileWhitelistConfigRequest : TeaModel {
         /// <summary>
-        /// <para>Alert name:</para>
+        /// <para>The alert name. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>ALL: All alerts</description></item>
+        /// <item><description>ALL: All alerts.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -23,7 +23,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string EventName { get; set; }
 
         /// <summary>
-        /// <para>Field used for whitelist in sensitive file alerts.</para>
+        /// <para>The field used to determine the whitelist for sensitive file alerts.</para>
         /// 
         /// <b>Example:</b>
         /// <para>fileMd5</para>
@@ -33,7 +33,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Field { get; set; }
 
         /// <summary>
-        /// <para>Expected value of the field to be whitelisted.</para>
+        /// <para>The expected field value to be whitelisted.</para>
         /// 
         /// <b>Example:</b>
         /// <para>b2cf9747ee49d8d9b105cf16e078cc16</para>
@@ -43,9 +43,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string FieldValue { get; set; }
 
         /// <summary>
-        /// <para>Rule judgment operator:</para>
+        /// <para>The operator used for rule evaluation. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>strEqual: String equals</description></item>
+        /// <item><description>strEqual: String equality.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -56,7 +56,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Operator { get; set; }
 
         /// <summary>
-        /// <para>Remarks.</para>
+        /// <para>The remark.</para>
         /// 
         /// <b>Example:</b>
         /// <para>whitelist</para>
@@ -66,9 +66,17 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Remark { get; set; }
 
         /// <summary>
-        /// <para>Business source:</para>
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
+        /// <summary>
+        /// <para>The business source. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>agentless: Agentless detection</description></item>
+        /// <item><description>agentless: Agentless detection.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -79,10 +87,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Source { get; set; }
 
         /// <summary>
-        /// <para>Effective target type:</para>
+        /// <para>The target type to which the rule applies. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>ALL: All assets</description></item>
-        /// <item><description>SELECTION_KEY: Assets selected via the asset selection component</description></item>
+        /// <item><description>ALL: All assets.</description></item>
+        /// <item><description>SELECTION_KEY: Assets selected by using the asset selection component.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -93,10 +101,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string TargetType { get; set; }
 
         /// <summary>
-        /// <para>Target effective scope:</para>
+        /// <para>The target scope. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>ALL: All assets</description></item>
-        /// <item><description>Other: Key of the asset range selected by the asset selection component</description></item>
+        /// <item><description>ALL: All assets.</description></item>
+        /// <item><description>Other values: The key of the asset scope selected by using the asset selection component.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

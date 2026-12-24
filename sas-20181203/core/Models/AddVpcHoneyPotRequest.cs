@@ -10,6 +10,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class AddVpcHoneyPotRequest : TeaModel {
         /// <summary>
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
+        /// <summary>
         /// <para>The ID of the VPC where the cloud honeypot is created.</para>
         /// <remarks>
         /// <para>You can call the <a href="~~DescribeVpcList~~">DescribeVpcList</a> operation to obtain the VPC ID from the InstanceId response parameter.</para>

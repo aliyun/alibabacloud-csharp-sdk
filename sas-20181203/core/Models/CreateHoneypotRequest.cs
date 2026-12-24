@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class CreateHoneypotRequest : TeaModel {
         /// <summary>
-        /// <para>The honeypot image ID.</para>
+        /// <para>The ID of the honeypot image.</para>
         /// <remarks>
         /// <para>You can obtain this value from the <b>HoneypotImageId</b> field returned by the <a href="~~ListAvailableHoneypot~~">ListAvailableHoneypot</a> operation.</para>
         /// </remarks>
@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string HoneypotImageId { get; set; }
 
         /// <summary>
-        /// <para>The honeypot image name.</para>
+        /// <para>The name of the honeypot image.</para>
         /// <remarks>
         /// <para>You can obtain this value from the <b>HoneypotImageName</b> field returned by the <a href="~~ListAvailableHoneypot~~">ListAvailableHoneypot</a> operation.</para>
         /// </remarks>
@@ -49,24 +49,24 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string HoneypotName { get; set; }
 
         /// <summary>
-        /// <para>The custom configuration of the honeypot in JSON format. The following fields are included:</para>
+        /// <para>The custom configurations of the honeypot. The value is in JSON format and includes the following fields:</para>
         /// <list type="bullet">
-        /// <item><description><b>trojan_git</b>: The Git counter-intelligence method. Valid values:<list type="bullet">
-        /// <item><description><b>zip</b>: Git source code package.</description></item>
-        /// <item><description><b>web</b>: .git folder leak.</description></item>
-        /// <item><description><b>close</b>: Shutdown.</description></item>
+        /// <item><description><b>trojan_git</b>: the Git countermeasure. Valid values:<list type="bullet">
+        /// <item><description><b>zip</b>: Git source code package</description></item>
+        /// <item><description><b>web</b>: .git folder leak</description></item>
+        /// <item><description><b>close</b>: shutdown</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><b>trojan_git_addr</b>: The Git counter-intelligence endpoint.</description></item>
-        /// <item><description><b>trojan_git.zip</b>: The Git counter-intelligence trojan package.</description></item>
-        /// <item><description><b>burp</b>: The Burp counter-intelligence method. Valid values:<list type="bullet">
-        /// <item><description><b>open</b>: Enabled.</description></item>
-        /// <item><description><b>close</b>: Shutdown.</description></item>
+        /// <item><description><b>trojan_git_addr</b>: the endpoint for the Git countermeasure</description></item>
+        /// <item><description><b>trojan_git.zip</b>: the trojan package for the Git countermeasure</description></item>
+        /// <item><description><b>burp</b>: the Burp countermeasure. Valid values:<list type="bullet">
+        /// <item><description><b>open</b>: enabled</description></item>
+        /// <item><description><b>close</b>: shutdown</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><b>portrait_option</b>: The tracing configuration. Valid values:<list type="bullet">
-        /// <item><description><b>false</b>: Shutdown.</description></item>
-        /// <item><description><b>true</b>: Enabled.</description></item>
+        /// <item><description><b>portrait_option</b>: the tracing configuration. Valid values:<list type="bullet">
+        /// <item><description><b>false</b>: disabled</description></item>
+        /// <item><description><b>true</b>: enabled</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -81,7 +81,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The ID of the honeypot management node.</para>
         /// <remarks>
-        /// <para>Call the <a href="~~ListHoneypotNode~~">ListHoneypotNode</a> operation to obtain this value.</para>
+        /// <para>You can call the <a href="~~ListHoneypotNode~~">ListHoneypotNode</a> operation to obtain this value.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -91,6 +91,19 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [NameInMap("NodeId")]
         [Validation(Required=false)]
         public string NodeId { get; set; }
+
+        /// <summary>
+        /// <para>The ID of the member accounts in the resource folder (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
 
     }
 

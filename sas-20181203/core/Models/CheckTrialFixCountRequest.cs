@@ -10,22 +10,19 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class CheckTrialFixCountRequest : TeaModel {
         /// <summary>
-        /// <para>The information about the vulnerability. The value of this parameter is in the JSON format and contains the following fields:</para>
+        /// <para>The information about the vulnerability to be handled. This parameter is in JSON format and contains the following fields:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>name</b>: the name of the vulnerability.</para>
-        /// </description></item>
-        /// <item><description><para><b>uuid</b>: the UUID of the server on which the vulnerability is detected.</para>
-        /// </description></item>
-        /// <item><description><para><b>tag</b>: the tag that is added to the vulnerability. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description><b>oval</b>: Linux software vulnerability.</description></item>
-        /// <item><description><b>system</b>: Windows system vulnerability.</description></item>
-        /// <item><description><b>cms</b>: Web-CMS vulnerability.</description></item>
+        /// <item><description><b>name</b>: The name of the vulnerability.</description></item>
+        /// <item><description><b>uuid</b>: The UUID of the server where the vulnerability exists.</description></item>
+        /// <item><description><b>tag</b>: The tag of the vulnerability. Valid values:<list type="bullet">
+        /// <item><description><b>oval</b>: Linux software vulnerability</description></item>
+        /// <item><description><b>system</b>: Windows system vulnerability</description></item>
+        /// <item><description><b>cms</b>: Web-CMS vulnerability</description></item>
         /// </list>
         /// </description></item>
         /// </list>
         /// <remarks>
-        /// <para> You must specify a value for Info or values for VulNames and Uuids to identify a vulnerability.</para>
+        /// <para>Pass this parameter by using Info or by using a combination of VulNames and Uuids.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -36,11 +33,19 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Info { get; set; }
 
         /// <summary>
-        /// <para>The type of the vulnerability that you want to fix. Valid values:</para>
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
+        /// <summary>
+        /// <para>The type of the vulnerability to be fixed. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>cve</b>: Linux software vulnerability.</description></item>
-        /// <item><description><b>sys</b>: Windows system vulnerability.</description></item>
-        /// <item><description><b>cms</b>: Web-CMS vulnerability.</description></item>
+        /// <item><description><b>cve</b>: Linux vulnerability</description></item>
+        /// <item><description><b>sys</b>: Windows vulnerability</description></item>
+        /// <item><description><b>cms</b>: Web-CMS vulnerability</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -52,14 +57,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Type { get; set; }
 
         /// <summary>
-        /// <para>The UUIDs of the servers.</para>
+        /// <para>The list of server UUIDs.</para>
         /// </summary>
         [NameInMap("Uuids")]
         [Validation(Required=false)]
         public List<string> Uuids { get; set; }
 
         /// <summary>
-        /// <para>The names of the vulnerabilities.</para>
+        /// <para>The list of vulnerability names.</para>
         /// </summary>
         [NameInMap("VulNames")]
         [Validation(Required=false)]

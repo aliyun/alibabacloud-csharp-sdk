@@ -29,7 +29,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The alerting name. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>ALL</b>: all Alarm Metrics.</description></item>
+            /// <item><description><b>ALL</b>: All Alarm Metrics.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string EventName { get; set; }
 
             /// <summary>
-            /// <para>The field used to determine the whitelist for sensitive file alerts.</para>
+            /// <para>The field used for whitelist determination in sensitive file alerts.</para>
             /// 
             /// <b>Example:</b>
             /// <para>fileMd5</para>
@@ -60,9 +60,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string FieldValue { get; set; }
 
             /// <summary>
-            /// <para>The operator used to evaluate the rule. Valid values:</para>
+            /// <para>The operator used for rule determination. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>strEqual: equal to.</description></item>
+            /// <item><description>strEqual: String equality.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -75,7 +75,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The business source. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>agentless: agentless detection.</description></item>
+            /// <item><description>agentless: Agentless detection.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -88,8 +88,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The type of the target to which the rule applies. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>ALL: all assets.</description></item>
-            /// <item><description>SELECTION_KEY: assets selected by using the asset selection component.</description></item>
+            /// <item><description>ALL: All assets.</description></item>
+            /// <item><description>SELECTION_KEY: Assets selected by using the asset selection component.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -100,10 +100,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string TargetType { get; set; }
 
             /// <summary>
-            /// <para>The scope of the target to which the rule applies. Valid values:</para>
+            /// <para>The target scope to which the rule applies. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>ALL: all assets.</description></item>
-            /// <item><description>Other values: the key of the asset scope selected by using the asset selection component.</description></item>
+            /// <item><description>ALL: All assets.</description></item>
+            /// <item><description>Other values: The key of the asset scope selected by using the asset selection component.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -114,6 +114,19 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string TargetValue { get; set; }
 
         }
+
+        /// <summary>
+        /// <para>The ID of the member accounts in the resource folder (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain the value of this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
 
     }
 

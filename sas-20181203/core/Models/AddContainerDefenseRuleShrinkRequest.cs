@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class AddContainerDefenseRuleShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The description.</para>
+        /// <para>The description of the rule.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test-proc-defense</para>
@@ -20,7 +20,20 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The action to take when the rule is matched. Valid values:</para>
+        /// <para>The ID of the member accounts in the resource folder (Alibaba Cloud accounts).</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
+        /// <summary>
+        /// <para>The action to perform when the rule is matched. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><para><b>1</b>: Alert.</para>
         /// </description></item>
@@ -36,7 +49,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? RuleAction { get; set; }
 
         /// <summary>
-        /// <para>The rule ID. You do not need to specify this parameter when creating a rule.</para>
+        /// <para>The ID of the rule. You do not need to specify this parameter when creating a rule.</para>
         /// 
         /// <b>Example:</b>
         /// <para>500018</para>
@@ -46,7 +59,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? RuleId { get; set; }
 
         /// <summary>
-        /// <para>The rule name.</para>
+        /// <para>The name of the rule.</para>
         /// 
         /// <b>Example:</b>
         /// <para>auto-test-rule-lt9umq</para>
@@ -56,7 +69,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RuleName { get; set; }
 
         /// <summary>
-        /// <para>The rule switch. Valid values:</para>
+        /// <para>Specifies whether to enable the rule. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><para><b>0</b>: Disabled.</para>
         /// </description></item>
@@ -72,9 +85,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? RuleSwitch { get; set; }
 
         /// <summary>
-        /// <para>The rule type. Valid values:</para>
+        /// <para>The type of the rule. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>2: user rule</description></item>
+        /// <item><description>2: Custom rule</description></item>
         /// </list>
         /// <remarks>
         /// <para>Notice: Only the value 2 is supported.</para>
@@ -88,7 +101,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? RuleType { get; set; }
 
         /// <summary>
-        /// <para>The scope. This parameter is required. Specify at least one Scope entry, such as Scope.1.AllNamespace=1, which indicates that the rule applies to all namespaces. If this parameter is not specified, the API returns a 400 error.</para>
+        /// <para>The scope. This parameter is required. You must specify at least one scope entry, such as Scope.1.AllNamespace=1, which indicates that the rule applies to all namespaces. If this parameter is not specified, the API returns a 400 error.</para>
         /// </summary>
         [NameInMap("Scope")]
         [Validation(Required=false)]
@@ -97,9 +110,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>Specifies whether to include all namespaces. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>0</b>: Specifies the namespaces to include by using the Namespaces parameter.</para>
+            /// <item><description><para><b>0</b>: Specify the namespaces to include by using the Namespaces parameter.</para>
             /// </description></item>
-            /// <item><description><para><b>1</b>: Includes all namespaces.</para>
+            /// <item><description><para><b>1</b>: Include all namespaces.</para>
             /// </description></item>
             /// </list>
             /// 
@@ -111,9 +124,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? AllNamespace { get; set; }
 
             /// <summary>
-            /// <para>The cluster ID.</para>
+            /// <para>The ID of the cluster.</para>
             /// <remarks>
-            /// <para>You can call the <a href="https://help.aliyun.com/document_detail/182997.html">DescribeGroupedContainerInstances</a> operation to obtain this parameter.</para>
+            /// <para>You can call the <a href="https://help.aliyun.com/document_detail/182997.html">DescribeGroupedContainerInstances</a> operation to query this parameter.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -124,7 +137,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string ClusterId { get; set; }
 
             /// <summary>
-            /// <para>The list of included namespaces.</para>
+            /// <para>The list of namespaces to include.</para>
             /// </summary>
             [NameInMap("Namespaces")]
             [Validation(Required=false)]

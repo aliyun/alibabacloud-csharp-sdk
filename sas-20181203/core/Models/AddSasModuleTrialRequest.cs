@@ -12,8 +12,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The language of the request and response. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>zh</b>: Chinese</description></item>
-        /// <item><description><b>en</b>: English</description></item>
+        /// <item><description><b>zh</b>: Chinese.</description></item>
+        /// <item><description><b>en</b>: English.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -26,8 +26,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The module code. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>vulFix</b>: vulnerability remediation</description></item>
-        /// <item><description><b>cloudSiem</b>: threat analysis and response</description></item>
+        /// <item><description><b>vulFix</b>: Vulnerability fixing.</description></item>
+        /// <item><description><b>cloudSiem</b>: Threat analysis and response.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -36,6 +36,19 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [NameInMap("ModuleCode")]
         [Validation(Required=false)]
         public string ModuleCode { get; set; }
+
+        /// <summary>
+        /// <para>The ID of the member accounts (Alibaba Cloud accounts) in the resource folder.</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain the value of this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
 
     }
 

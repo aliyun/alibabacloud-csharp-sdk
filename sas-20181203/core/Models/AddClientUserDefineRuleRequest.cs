@@ -194,6 +194,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RegistryKey { get; set; }
 
         /// <summary>
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
+        /// <summary>
         /// <para>Specifies whether to automatically add the machine to the rule. Default value: add. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>add</b>: Added by default.</description></item>

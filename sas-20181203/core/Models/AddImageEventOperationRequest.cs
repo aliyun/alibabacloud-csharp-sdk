@@ -81,6 +81,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string OperationCode { get; set; }
 
         /// <summary>
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
+        /// <summary>
         /// <para>The rule scope in JSON format. Valid keys:</para>
         /// <list type="bullet">
         /// <item><description><b>type</b>: The scope type.</description></item>

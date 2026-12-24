@@ -74,6 +74,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public bool? ReleaseAfterScan { get; set; }
 
         /// <summary>
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
+        /// <summary>
         /// <para>The region ID of the resource to be detected, such as cn-hangzhou.</para>
         /// 
         /// <b>Example:</b>

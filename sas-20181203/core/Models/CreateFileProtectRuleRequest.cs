@@ -12,13 +12,13 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The alert notification level. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>0: no alert</para>
+        /// <item><description><para>0: No alert.</para>
         /// </description></item>
-        /// <item><description><para>1: reminder</para>
+        /// <item><description><para>1: Reminder.</para>
         /// </description></item>
-        /// <item><description><para>2: suspicious</para>
+        /// <item><description><para>2: Suspicious.</para>
         /// </description></item>
-        /// <item><description><para>3: high-risk</para>
+        /// <item><description><para>3: High-risk.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? AlertLevel { get; set; }
 
         /// <summary>
-        /// <para>The list of file operations.</para>
+        /// <para>The list of operations performed on files.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("FileOps")]
@@ -38,7 +38,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public List<string> FileOps { get; set; }
 
         /// <summary>
-        /// <para>The list of file paths to monitor. Wildcards are supported.</para>
+        /// <para>The list of monitored file paths. Wildcards are supported.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("FilePaths")]
@@ -48,8 +48,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The operating system type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>windows</b>: Windows</description></item>
-        /// <item><description><b>linux</b>: Linux</description></item>
+        /// <item><description><b>windows</b>: Windows.</description></item>
+        /// <item><description><b>linux</b>: Linux.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Platform { get; set; }
 
         /// <summary>
-        /// <para>The list of process paths to monitor. Wildcards are supported.</para>
+        /// <para>The list of paths monitored by processes. Wildcards are supported.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("ProcPaths")]
@@ -68,11 +68,24 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public List<string> ProcPaths { get; set; }
 
         /// <summary>
-        /// <para>The action that the rule takes on the client. Valid values:</para>
+        /// <para>The ID of the member accounts in the resource folder (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
+        /// <summary>
+        /// <para>The action of the rule on the client. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>pass: allow</para>
+        /// <item><description><para>pass: Allow.</para>
         /// </description></item>
-        /// <item><description><para>alert: alert</para>
+        /// <item><description><para>alert: Alert.</para>
         /// </description></item>
         /// </list>
         /// <para>This parameter is required.</para>
@@ -96,7 +109,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RuleName { get; set; }
 
         /// <summary>
-        /// <para>The rule status. Valid values:</para>
+        /// <para>The status of the rule.</para>
         /// <list type="bullet">
         /// <item><description><b>1</b>: Enabled.</description></item>
         /// <item><description><b>0</b>: Disabled.</description></item>
@@ -110,7 +123,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? Status { get; set; }
 
         /// <summary>
-        /// <para>The switch ID associated with the rule.</para>
+        /// <para>The ID of the switch associated with the rule.</para>
         /// 
         /// <b>Example:</b>
         /// <para>FILE_PROTECT_RULE_SWITCH_TYPE_0000</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class CreateJenkinsImageRegistryResponseBody : TeaModel {
         /// <summary>
-        /// <para>The result of creating the image repository.</para>
+        /// <para>The repository creation result.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string BlackList { get; set; }
 
             /// <summary>
-            /// <para>The domain name of the image repository.</para>
+            /// <para>The domain name of the repository.</para>
             /// 
             /// <b>Example:</b>
             /// <para>example.com</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string DomainName { get; set; }
 
             /// <summary>
-            /// <para>The creation time. The time is in the yyyy-MM-dd HH:mm:ss format.</para>
+            /// <para>The time when the repository was created. The time is in the yyyy-MM-dd HH:mm:ss format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2022-10-16 18:17:16</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string GmtCreate { get; set; }
 
             /// <summary>
-            /// <para>The update time. The time is in the yyyy-MM-dd HH:mm:ss format.</para>
+            /// <para>The time when the repository was updated. The time is in the yyyy-MM-dd HH:mm:ss format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2022-11-21 10:40:01</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string GmtModified { get; set; }
 
             /// <summary>
-            /// <para>The ID of the image repository.</para>
+            /// <para>The unique ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>443496</para>
@@ -69,8 +69,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The network type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>1</b>: Internet</description></item>
-            /// <item><description><b>2</b>: VPC</description></item>
+            /// <item><description><b>1</b>: Internet.</description></item>
+            /// <item><description><b>2</b>: VPC.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -91,7 +91,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Password { get; set; }
 
             /// <summary>
-            /// <para>The number of days during which assets can be retained.</para>
+            /// <para>The retention period of the asset in days.</para>
             /// 
             /// <b>Example:</b>
             /// <para>30</para>
@@ -101,10 +101,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? PersistenceDay { get; set; }
 
             /// <summary>
-            /// <para>The type of the protocol. Valid values:</para>
+            /// <para>The protocol type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>1</b>: HTTP</description></item>
-            /// <item><description><b>2</b>: HTTPS</description></item>
+            /// <item><description><b>1</b>: HTTP.</description></item>
+            /// <item><description><b>2</b>: HTTPS.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -115,7 +115,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? ProtocolType { get; set; }
 
             /// <summary>
-            /// <para>The region ID of the image repository.</para>
+            /// <para>The region ID of the repository.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-shanghai</para>
@@ -125,7 +125,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string RegionId { get; set; }
 
             /// <summary>
-            /// <para>The IP address of the image repository.</para>
+            /// <para>The IP address of the repository.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1.13.XXX.XXX</para>
@@ -147,7 +147,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The type of the image repository. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>CI/CD</b>: Jenkins</description></item>
+            /// <item><description><b>CI/CD</b>: Jenkins environment.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -168,7 +168,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Token { get; set; }
 
             /// <summary>
-            /// <para>The number of images that can be scanned per hour.</para>
+            /// <para>The number of scan tasks per hour.</para>
             /// 
             /// <b>Example:</b>
             /// <para>30</para>
@@ -188,7 +188,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string UserName { get; set; }
 
             /// <summary>
-            /// <para>The ID of the VPC.</para>
+            /// <para>The instance ID of the VPC.</para>
             /// 
             /// <b>Example:</b>
             /// <para>vpc-2vchkxmf2j9yjt3x2****</para>
@@ -210,7 +210,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The HTTP status code returned.</para>
+        /// <para>The HTTP status code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -230,7 +230,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The time consumed. Unit: seconds.</para>
+        /// <para>The time taken to create the repository, in seconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

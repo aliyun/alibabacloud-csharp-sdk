@@ -10,9 +10,17 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DeleteContainerDefenseRuleRequest : TeaModel {
         /// <summary>
-        /// <para>The IDs of the rules that you want to delete.</para>
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
+        /// <summary>
+        /// <para>The IDs of the rules to delete.</para>
         /// <remarks>
-        /// <para> You can call the <a href="https://help.aliyun.com/document_detail/2590599.html">ListContainerDefenseRule</a> operation to query the rule IDs.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/2590599.html">ListContainerDefenseRule</a> operation to query this parameter.</para>
         /// </remarks>
         /// </summary>
         [NameInMap("RuleIds")]
