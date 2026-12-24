@@ -97,9 +97,6 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
 
             /// <summary>
             /// <para>The extended information.</para>
-            /// 
-            /// <b>Example:</b>
-            /// <para>{}</para>
             /// </summary>
             [NameInMap("Extras")]
             [Validation(Required=false)]

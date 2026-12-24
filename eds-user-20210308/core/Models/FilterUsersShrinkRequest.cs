@@ -38,9 +38,6 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
 
         /// <summary>
         /// <para>The mapping of fuzzy match conditions for user information. This parameter supports fields such as username, description, phone number, email address, nickname, and employee ID.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>{&quot;nameFilter&quot;:&quot;alice&quot;}</para>
         /// </summary>
         [NameInMap("FilterMap")]
         [Validation(Required=false)]
@@ -201,9 +198,6 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
 
         /// <summary>
         /// <para>The mapping of switches for additional return information. This parameter controls whether to display desktop policy information.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>{&quot;resourcePolicy&quot;:&quot;true&quot;}</para>
         /// </summary>
         [NameInMap("ShowExtras")]
         [Validation(Required=false)]

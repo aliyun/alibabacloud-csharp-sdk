@@ -57,9 +57,6 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
 
             /// <summary>
             /// <para>The list of allocated resources.</para>
-            /// 
-            /// <b>Example:</b>
-            /// <para>{}</para>
             /// </summary>
             [NameInMap("AuthedResources")]
             [Validation(Required=false)]

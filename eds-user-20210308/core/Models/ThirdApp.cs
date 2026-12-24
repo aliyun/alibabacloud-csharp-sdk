@@ -23,7 +23,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
         /// <para>The application name.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>示例业务应用</para>
+        /// <para>Sample business application</para>
         /// </summary>
         [NameInMap("Name")]
         [Validation(Required=false)]
@@ -57,14 +57,14 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
             public int? CodeEffectiveTime { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to enable authorized logon.</para>
+            /// <para>Specifies whether authorization logon is enabled.</para>
             /// </summary>
             [NameInMap("EnableAuthLogin")]
             [Validation(Required=false)]
             public bool? EnableAuthLogin { get; set; }
 
             /// <summary>
-            /// <para>The endpoints.</para>
+            /// <para>The domain name.</para>
             /// </summary>
             [NameInMap("Endpoints")]
             [Validation(Required=false)]
@@ -122,6 +122,9 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
 
                 /// <summary>
                 /// <para>The logout endpoint.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para><a href="https://example.com/app/login/app-example/oidc/logout">https://example.com/app/login/app-example/oidc/logout</a></para>
                 /// </summary>
                 [NameInMap("LogoutEndpoint")]
                 [Validation(Required=false)]
@@ -129,6 +132,9 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
 
                 /// <summary>
                 /// <para>The revocation endpoint.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para><a href="https://example.com/app/login/app-example/oidc/revoke">https://example.com/app/login/app-example/oidc/revoke</a></para>
                 /// </summary>
                 [NameInMap("RevokeEndpoint")]
                 [Validation(Required=false)]
@@ -157,14 +163,14 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
             }
 
             /// <summary>
-            /// <para>The grant scopes.</para>
+            /// <para>The authorization.</para>
             /// </summary>
             [NameInMap("GrantScopes")]
             [Validation(Required=false)]
             public List<string> GrantScopes { get; set; }
 
             /// <summary>
-            /// <para>The grant types.</para>
+            /// <para>The type.</para>
             /// </summary>
             [NameInMap("GrantTypes")]
             [Validation(Required=false)]
@@ -217,7 +223,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
         public List<ThirdAppSecrets> Secrets { get; set; }
         public class ThirdAppSecrets : TeaModel {
             /// <summary>
-            /// <para>Specifies whether it is enabled.</para>
+            /// <para>Specifies whether the secret is enabled.</para>
             /// </summary>
             [NameInMap("Enable")]
             [Validation(Required=false)]
