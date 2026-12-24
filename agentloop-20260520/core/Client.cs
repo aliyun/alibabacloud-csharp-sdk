@@ -8378,12 +8378,12 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>为指定的 Loopie 产物文件生成临时下载地址。</para>
+        /// <para>Generates a temporary download URL for a specified Loopie artifact file.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>请在返回的 <c>expire</c> 时间前使用下载地址。<c>artifactPath</c> 须指向具体文件（不能以 <c>/</c> 结尾）。地址包含签名信息，请勿写入日志或转发给无权访问的人员；失效后可重新申请。</para>
+        /// <para>Use the download URL before the returned <c>expire</c> time. The <c>artifactPath</c> must point to a specific file and cannot end with a slash (<c>/</c>). The URL contains signature information. Do not write it to logs or forward it to unauthorized personnel. If the URL expires, you can request a new one.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8433,12 +8433,12 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>为指定的 Loopie 产物文件生成临时下载地址。</para>
+        /// <para>Generates a temporary download URL for a specified Loopie artifact file.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>请在返回的 <c>expire</c> 时间前使用下载地址。<c>artifactPath</c> 须指向具体文件（不能以 <c>/</c> 结尾）。地址包含签名信息，请勿写入日志或转发给无权访问的人员；失效后可重新申请。</para>
+        /// <para>Use the download URL before the returned <c>expire</c> time. The <c>artifactPath</c> must point to a specific file and cannot end with a slash (<c>/</c>). The URL contains signature information. Do not write it to logs or forward it to unauthorized personnel. If the URL expires, you can request a new one.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8488,12 +8488,12 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>为指定的 Loopie 产物文件生成临时下载地址。</para>
+        /// <para>Generates a temporary download URL for a specified Loopie artifact file.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>请在返回的 <c>expire</c> 时间前使用下载地址。<c>artifactPath</c> 须指向具体文件（不能以 <c>/</c> 结尾）。地址包含签名信息，请勿写入日志或转发给无权访问的人员；失效后可重新申请。</para>
+        /// <para>Use the download URL before the returned <c>expire</c> time. The <c>artifactPath</c> must point to a specific file and cannot end with a slash (<c>/</c>). The URL contains signature information. Do not write it to logs or forward it to unauthorized personnel. If the URL expires, you can request a new one.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8512,12 +8512,12 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>为指定的 Loopie 产物文件生成临时下载地址。</para>
+        /// <para>Generates a temporary download URL for a specified Loopie artifact file.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>请在返回的 <c>expire</c> 时间前使用下载地址。<c>artifactPath</c> 须指向具体文件（不能以 <c>/</c> 结尾）。地址包含签名信息，请勿写入日志或转发给无权访问的人员；失效后可重新申请。</para>
+        /// <para>Use the download URL before the returned <c>expire</c> time. The <c>artifactPath</c> must point to a specific file and cannot end with a slash (<c>/</c>). The URL contains signature information. Do not write it to logs or forward it to unauthorized personnel. If the URL expires, you can request a new one.</para>
         /// </description>
         /// 
         /// <param name="request">

@@ -20,6 +20,95 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string AgentSpace { get; set; }
 
         /// <summary>
+        /// <para>复制自数据广场时的开源许可证与来源归属快照信息。</para>
+        /// </summary>
+        [NameInMap("attribution")]
+        [Validation(Required=false)]
+        public GetDatasetResponseBodyAttribution Attribution { get; set; }
+        public class GetDatasetResponseBodyAttribution : TeaModel {
+            /// <summary>
+            /// <b>Example:</b>
+            /// <para>Datacurve AI</para>
+            /// </summary>
+            [NameInMap("author")]
+            [Validation(Required=false)]
+            public string Author { get; set; }
+
+            /// <summary>
+            /// <b>Example:</b>
+            /// <para>deepswe</para>
+            /// </summary>
+            [NameInMap("catalogId")]
+            [Validation(Required=false)]
+            public string CatalogId { get; set; }
+
+            /// <summary>
+            /// <b>Example:</b>
+            /// <para>Apache-2.0</para>
+            /// </summary>
+            [NameInMap("license")]
+            [Validation(Required=false)]
+            public string License { get; set; }
+
+            /// <summary>
+            /// <b>Example:</b>
+            /// <para>Apache License, Version 2.0</para>
+            /// </summary>
+            [NameInMap("licenseText")]
+            [Validation(Required=false)]
+            public string LicenseText { get; set; }
+
+            /// <summary>
+            /// <b>Example:</b>
+            /// <para>DeepSWE</para>
+            /// </summary>
+            [NameInMap("name")]
+            [Validation(Required=false)]
+            public string Name { get; set; }
+
+            /// <summary>
+            /// <b>Example:</b>
+            /// <para>DeepSWE by Datacurve AI, licensed under Apache-2.0</para>
+            /// </summary>
+            [NameInMap("notice")]
+            [Validation(Required=false)]
+            public string Notice { get; set; }
+
+            /// <summary>
+            /// <b>Example:</b>
+            /// <para>2026-12-21</para>
+            /// </summary>
+            [NameInMap("releaseId")]
+            [Validation(Required=false)]
+            public string ReleaseId { get; set; }
+
+            /// <summary>
+            /// <b>Example:</b>
+            /// <para>0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef</para>
+            /// </summary>
+            [NameInMap("sha256")]
+            [Validation(Required=false)]
+            public string Sha256 { get; set; }
+
+            /// <summary>
+            /// <b>Example:</b>
+            /// <para><a href="https://github.com/datacurve-ai/deep-swe">https://github.com/datacurve-ai/deep-swe</a></para>
+            /// </summary>
+            [NameInMap("sourceUrl")]
+            [Validation(Required=false)]
+            public string SourceUrl { get; set; }
+
+            /// <summary>
+            /// <b>Example:</b>
+            /// <para>sample-20</para>
+            /// </summary>
+            [NameInMap("variantId")]
+            [Validation(Required=false)]
+            public string VariantId { get; set; }
+
+        }
+
+        /// <summary>
         /// <para>The time when the resource was created in RFC 3339 format.</para>
         /// <para>Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ</para>
         /// 
