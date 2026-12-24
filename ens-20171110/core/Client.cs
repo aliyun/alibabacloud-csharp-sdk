@@ -46155,6 +46155,10 @@ namespace AlibabaCloud.SDK.Ens20171110
             {
                 query["AutoInstallCloudAssistant"] = request.AutoInstallCloudAssistant;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AutoInstallSAS))
+            {
+                query["AutoInstallSAS"] = request.AutoInstallSAS;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AutoReleaseTime))
             {
                 query["AutoReleaseTime"] = request.AutoReleaseTime;
@@ -46394,6 +46398,10 @@ namespace AlibabaCloud.SDK.Ens20171110
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AutoInstallCloudAssistant))
             {
                 query["AutoInstallCloudAssistant"] = request.AutoInstallCloudAssistant;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AutoInstallSAS))
+            {
+                query["AutoInstallSAS"] = request.AutoInstallSAS;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AutoReleaseTime))
             {

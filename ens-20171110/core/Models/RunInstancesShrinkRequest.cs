@@ -27,6 +27,13 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         public bool? AutoInstallCloudAssistant { get; set; }
 
         /// <summary>
+        /// <para>Specifies whether to install the cloud security component.</para>
+        /// </summary>
+        [NameInMap("AutoInstallSAS")]
+        [Validation(Required=false)]
+        public bool? AutoInstallSAS { get; set; }
+
+        /// <summary>
         /// <para>The automatic release time of the pay-as-you-go instance. Specify the time in the <a href="https://help.aliyun.com/document_detail/25696.html">ISO 8601</a> standard in the <c>yyyy-MM-ddTHH:mm:ssZ</c> format. The time must be in UTC.</para>
         /// <list type="bullet">
         /// <item><description><para>If the value of seconds (<c>ss</c>) is not <c>00</c>, the time is automatically set to the start of the current minute (<c>mm</c>).</para>
