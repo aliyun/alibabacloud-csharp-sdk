@@ -47,6 +47,16 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             public string EndDate { get; set; }
 
             /// <summary>
+            /// <para>The aggregated region to which the report belongs. For security daily reports, this value is fixed to cn-shanghai. This parameter is returned only for security daily reports.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>cn-shanghai</para>
+            /// </summary>
+            [NameInMap("Region")]
+            [Validation(Required=false)]
+            public string Region { get; set; }
+
+            /// <summary>
             /// <para>The diagnosis date. The format is YYYY-MM-DD.</para>
             /// 
             /// <b>Example:</b>
@@ -67,7 +77,17 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             public string ReportId { get; set; }
 
             /// <summary>
-            /// <para>The report type. Valid values: daily, weekly, and monthly. Historical data may return null, which is treated as a daily report.</para>
+            /// <para>The language of the report, such as zh-CN or en-US. This parameter is returned only for security daily reports.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>zh-CN</para>
+            /// </summary>
+            [NameInMap("ReportLanguage")]
+            [Validation(Required=false)]
+            public string ReportLanguage { get; set; }
+
+            /// <summary>
+            /// <para>The type of the report. Valid values: daily (daily report), weekly (weekly report), and monthly (monthly report). If null is returned for historical data, it is processed as a daily report.</para>
             /// 
             /// <b>Example:</b>
             /// <para>monthly</para>
@@ -75,6 +95,13 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             [NameInMap("ReportType")]
             [Validation(Required=false)]
             public string ReportType { get; set; }
+
+            /// <summary>
+            /// <para>The sections enabled for the security daily report. This parameter is returned only for security daily reports.</para>
+            /// </summary>
+            [NameInMap("Sections")]
+            [Validation(Required=false)]
+            public List<string> Sections { get; set; }
 
             /// <summary>
             /// <para>The start date of the report period. The format is yyyy-MM-dd. This parameter may return null for daily reports.</para>

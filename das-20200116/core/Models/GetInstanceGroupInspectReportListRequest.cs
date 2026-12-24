@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
 {
     public class GetInstanceGroupInspectReportListRequest : TeaModel {
         /// <summary>
-        /// <para>Optional. By default, the default agent is used. You can also specify an agent that is generated after DAS Agent is activated or manually created.</para>
+        /// <para>Optional. The default agent is used if this parameter is not specified. You can also specify an agent generated after the DAS agent service is enabled or a manually created agent.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ag-472T0DxtmjIxxxxx</para>

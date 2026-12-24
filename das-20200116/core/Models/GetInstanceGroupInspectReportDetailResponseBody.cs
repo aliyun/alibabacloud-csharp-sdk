@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public GetInstanceGroupInspectReportDetailResponseBodyData Data { get; set; }
         public class GetInstanceGroupInspectReportDetailResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The content of the operations report, which mainly includes the report date and diagnostic details of managed instances.</para>
+            /// <para>The content of the O&amp;M report, which mainly includes the report date and the diagnostic details of the managed instances.</para>
             /// 
             /// <b>Example:</b>
             /// <para>&quot;### Summary\n\nReport date: 2025-12-10  \nComparison period: [previous day] → 2025-12-10 The rest is omitted&quot;</para>

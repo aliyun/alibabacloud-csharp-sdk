@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
 {
     public class GetInstanceGroupInspectReportDetailRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the agent that the user purchased.</para>
+        /// <para>The ID of the purchased agent.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ag-472T0DxtmjIxxxxx</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string AgentId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the operations report.</para>
+        /// <para>The O&amp;M report ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string ReportId { get; set; }
 
         /// <summary>
-        /// <para>The type of the report.</para>
+        /// <para>The report type.</para>
         /// 
         /// <b>Example:</b>
         /// <para>daily</para>
