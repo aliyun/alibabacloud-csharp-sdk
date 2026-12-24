@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ModelStudio20260210.Models
 {
     public class UpdateOrganizationMemberResponseBody : TeaModel {
         /// <summary>
-        /// <para>The error code. This parameter is empty if the request is successful.</para>
+        /// <para>The response status code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -23,14 +23,14 @@ namespace AlibabaCloud.SDK.ModelStudio20260210.Models
         /// <para>The HTTP status code.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>None</para>
+        /// <para>200</para>
         /// </summary>
         [NameInMap("HttpStatusCode")]
         [Validation(Required=false)]
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The error message. This parameter is empty if the request is successful.</para>
+        /// <para>The response message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Successful</para>

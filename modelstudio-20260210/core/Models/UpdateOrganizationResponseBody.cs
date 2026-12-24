@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.ModelStudio20260210.Models
         public UpdateOrganizationResponseBodyData Data { get; set; }
         public class UpdateOrganizationResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The description of the organization.</para>
+            /// <para>The organization description.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Organization description</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.ModelStudio20260210.Models
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>The time when the organization was created.</para>
+            /// <para>The creation time.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2025-12-11T02:19:27Z</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.ModelStudio20260210.Models
             public string GmtCreate { get; set; }
 
             /// <summary>
-            /// <para>The time when the organization was updated.</para>
+            /// <para>The update time.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2025-07-08 13:59:11</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.ModelStudio20260210.Models
             public string GmtModified { get; set; }
 
             /// <summary>
-            /// <para>The name of the organization.</para>
+            /// <para>The organization name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Organization name</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.ModelStudio20260210.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The ID of the product namespace.</para>
+            /// <para>The product namespace ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>namespace-1</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.ModelStudio20260210.Models
             public string NamespaceId { get; set; }
 
             /// <summary>
-            /// <para>The ID of the organization.</para>
+            /// <para>The organization ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>org_123456789</para>
@@ -126,7 +126,7 @@ namespace AlibabaCloud.SDK.ModelStudio20260210.Models
         /// <para>The HTTP status code.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>None</para>
+        /// <para>200</para>
         /// </summary>
         [NameInMap("HttpStatusCode")]
         [Validation(Required=false)]
@@ -143,7 +143,7 @@ namespace AlibabaCloud.SDK.ModelStudio20260210.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The unique ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>EC0B0D42-A88C-55F5-AF48-498B8207F6BC</para>

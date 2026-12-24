@@ -57,6 +57,16 @@ namespace AlibabaCloud.SDK.ModelStudio20260210.Models
             public string AccountName { get; set; }
 
             /// <summary>
+            /// <para>The total number of undeleted enabled primary and derived keys by member accounts in the current environment without an increase in workspace filtering.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>1</para>
+            /// </summary>
+            [NameInMap("ApiKeyCount")]
+            [Validation(Required=false)]
+            public int? ApiKeyCount { get; set; }
+
+            /// <summary>
             /// <para>API Key ID</para>
             /// 
             /// <b>Example:</b>
@@ -155,9 +165,10 @@ namespace AlibabaCloud.SDK.ModelStudio20260210.Models
 
                 /// <summary>
                 /// <para>Indicates whether a quota limit exists for the shared usage package.</para>
+                /// <para>Example values: true/false.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>true/false</para>
+                /// <para>true</para>
                 /// </summary>
                 [NameInMap("HasShareLimit")]
                 [Validation(Required=false)]
@@ -165,9 +176,10 @@ namespace AlibabaCloud.SDK.ModelStudio20260210.Models
 
                 /// <summary>
                 /// <para>Indicates whether the quota is currently available.</para>
+                /// <para>Example values: true/false.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>true/false</para>
+                /// <para>true</para>
                 /// </summary>
                 [NameInMap("IsAvailable")]
                 [Validation(Required=false)]

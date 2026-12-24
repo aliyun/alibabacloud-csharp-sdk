@@ -57,6 +57,16 @@ namespace AlibabaCloud.SDK.ModelStudio20260210.Models
             public string Description { get; set; }
 
             /// <summary>
+            /// <para>The key type. Valid values: MAIN: primary key. DERIVED: derived key.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>MAIN</para>
+            /// </summary>
+            [NameInMap("KeyType")]
+            [Validation(Required=false)]
+            public string KeyType { get; set; }
+
+            /// <summary>
             /// <para>The masked API key returned by Model Studio, such as sk_***cdef.</para>
             /// 
             /// <b>Example:</b>
@@ -65,6 +75,26 @@ namespace AlibabaCloud.SDK.ModelStudio20260210.Models
             [NameInMap("MaskedApiKey")]
             [Validation(Required=false)]
             public string MaskedApiKey { get; set; }
+
+            /// <summary>
+            /// <para>The name of the API key.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>Default API key</para>
+            /// </summary>
+            [NameInMap("Name")]
+            [Validation(Required=false)]
+            public string Name { get; set; }
+
+            /// <summary>
+            /// <para>The ID of the primary seat key corresponding to the derived key. This field is empty for primary keys.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>12345</para>
+            /// </summary>
+            [NameInMap("ParentApiKeyId")]
+            [Validation(Required=false)]
+            public string ParentApiKeyId { get; set; }
 
             /// <summary>
             /// <para>The plaintext API key returned by Model Studio. This key is returned only once upon creation.</para>

@@ -848,6 +848,10 @@ namespace AlibabaCloud.SDK.ModelStudio20260210
             {
                 query["Description"] = request.Description;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Name))
+            {
+                query["Name"] = request.Name;
+            }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Headers = headers,
@@ -897,6 +901,10 @@ namespace AlibabaCloud.SDK.ModelStudio20260210
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Description))
             {
                 query["Description"] = request.Description;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Name))
+            {
+                query["Name"] = request.Name;
             }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
@@ -1498,6 +1506,228 @@ namespace AlibabaCloud.SDK.ModelStudio20260210
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Performs a shutdown of log delivery of audit logs or inference logs for all models in a specified workspace.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>This operation performs a shutdown of log delivery of audit logs or inference logs for all models in a specified workspace.</para>
+        /// <h3>Before you begin</h3>
+        /// <para>The identity used to invoke the operation must have access permissions to the target workspace. Before the shutdown of audit logs, you must first perform a shutdown of inference logs for the same workspace.</para>
+        /// <h3>Usage notes</h3>
+        /// <list type="bullet">
+        /// <item><description>Currently, only <c>resourceType=model</c> and <c>resourceId=all</c> are supported.</description></item>
+        /// <item><description>If both audit logs and inference logs are enabled, invoke this operation with <c>telemetryType=InferenceLog</c> first, and then invoke it with <c>telemetryType=AuditLog</c>.</description></item>
+        /// <item><description>Repeated invocations with the same configuration after shutdown do not update the configuration again. However, concurrent changes may still return a fault indicating that status changes are too frequent.</description></item>
+        /// <item><description>This operation performs a shutdown of the log delivery configuration. The retention of historical logs is managed by the data retention policy in Simple Log Service.</description></item>
+        /// <item><description>After a successful invocation, you can query the configuration by using <c>GetTelemetrySettings</c>. To re-enable the configuration, invoke <c>EnableTelemetry</c>.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DisableTelemetryRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DisableTelemetryResponse
+        /// </returns>
+        public DisableTelemetryResponse DisableTelemetryWithOptions(DisableTelemetryRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Locale))
+            {
+                query["locale"] = request.Locale;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceId))
+            {
+                query["resourceId"] = request.ResourceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceType))
+            {
+                query["resourceType"] = request.ResourceType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TelemetryType))
+            {
+                query["telemetryType"] = request.TelemetryType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.WorkspaceId))
+            {
+                query["workspaceId"] = request.WorkspaceId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DisableTelemetry",
+                Version = "2026-02-10",
+                Protocol = "HTTPS",
+                Pathname = "/modelstudio/telemetry-settings/disable",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DisableTelemetryResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Performs a shutdown of log delivery of audit logs or inference logs for all models in a specified workspace.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>This operation performs a shutdown of log delivery of audit logs or inference logs for all models in a specified workspace.</para>
+        /// <h3>Before you begin</h3>
+        /// <para>The identity used to invoke the operation must have access permissions to the target workspace. Before the shutdown of audit logs, you must first perform a shutdown of inference logs for the same workspace.</para>
+        /// <h3>Usage notes</h3>
+        /// <list type="bullet">
+        /// <item><description>Currently, only <c>resourceType=model</c> and <c>resourceId=all</c> are supported.</description></item>
+        /// <item><description>If both audit logs and inference logs are enabled, invoke this operation with <c>telemetryType=InferenceLog</c> first, and then invoke it with <c>telemetryType=AuditLog</c>.</description></item>
+        /// <item><description>Repeated invocations with the same configuration after shutdown do not update the configuration again. However, concurrent changes may still return a fault indicating that status changes are too frequent.</description></item>
+        /// <item><description>This operation performs a shutdown of the log delivery configuration. The retention of historical logs is managed by the data retention policy in Simple Log Service.</description></item>
+        /// <item><description>After a successful invocation, you can query the configuration by using <c>GetTelemetrySettings</c>. To re-enable the configuration, invoke <c>EnableTelemetry</c>.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DisableTelemetryRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DisableTelemetryResponse
+        /// </returns>
+        public async Task<DisableTelemetryResponse> DisableTelemetryWithOptionsAsync(DisableTelemetryRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Locale))
+            {
+                query["locale"] = request.Locale;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceId))
+            {
+                query["resourceId"] = request.ResourceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceType))
+            {
+                query["resourceType"] = request.ResourceType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TelemetryType))
+            {
+                query["telemetryType"] = request.TelemetryType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.WorkspaceId))
+            {
+                query["workspaceId"] = request.WorkspaceId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DisableTelemetry",
+                Version = "2026-02-10",
+                Protocol = "HTTPS",
+                Pathname = "/modelstudio/telemetry-settings/disable",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DisableTelemetryResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Performs a shutdown of log delivery of audit logs or inference logs for all models in a specified workspace.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>This operation performs a shutdown of log delivery of audit logs or inference logs for all models in a specified workspace.</para>
+        /// <h3>Before you begin</h3>
+        /// <para>The identity used to invoke the operation must have access permissions to the target workspace. Before the shutdown of audit logs, you must first perform a shutdown of inference logs for the same workspace.</para>
+        /// <h3>Usage notes</h3>
+        /// <list type="bullet">
+        /// <item><description>Currently, only <c>resourceType=model</c> and <c>resourceId=all</c> are supported.</description></item>
+        /// <item><description>If both audit logs and inference logs are enabled, invoke this operation with <c>telemetryType=InferenceLog</c> first, and then invoke it with <c>telemetryType=AuditLog</c>.</description></item>
+        /// <item><description>Repeated invocations with the same configuration after shutdown do not update the configuration again. However, concurrent changes may still return a fault indicating that status changes are too frequent.</description></item>
+        /// <item><description>This operation performs a shutdown of the log delivery configuration. The retention of historical logs is managed by the data retention policy in Simple Log Service.</description></item>
+        /// <item><description>After a successful invocation, you can query the configuration by using <c>GetTelemetrySettings</c>. To re-enable the configuration, invoke <c>EnableTelemetry</c>.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DisableTelemetryRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DisableTelemetryResponse
+        /// </returns>
+        public DisableTelemetryResponse DisableTelemetry(DisableTelemetryRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return DisableTelemetryWithOptions(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Performs a shutdown of log delivery of audit logs or inference logs for all models in a specified workspace.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>This operation performs a shutdown of log delivery of audit logs or inference logs for all models in a specified workspace.</para>
+        /// <h3>Before you begin</h3>
+        /// <para>The identity used to invoke the operation must have access permissions to the target workspace. Before the shutdown of audit logs, you must first perform a shutdown of inference logs for the same workspace.</para>
+        /// <h3>Usage notes</h3>
+        /// <list type="bullet">
+        /// <item><description>Currently, only <c>resourceType=model</c> and <c>resourceId=all</c> are supported.</description></item>
+        /// <item><description>If both audit logs and inference logs are enabled, invoke this operation with <c>telemetryType=InferenceLog</c> first, and then invoke it with <c>telemetryType=AuditLog</c>.</description></item>
+        /// <item><description>Repeated invocations with the same configuration after shutdown do not update the configuration again. However, concurrent changes may still return a fault indicating that status changes are too frequent.</description></item>
+        /// <item><description>This operation performs a shutdown of the log delivery configuration. The retention of historical logs is managed by the data retention policy in Simple Log Service.</description></item>
+        /// <item><description>After a successful invocation, you can query the configuration by using <c>GetTelemetrySettings</c>. To re-enable the configuration, invoke <c>EnableTelemetry</c>.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DisableTelemetryRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DisableTelemetryResponse
+        /// </returns>
+        public async Task<DisableTelemetryResponse> DisableTelemetryAsync(DisableTelemetryRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await DisableTelemetryWithOptionsAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Enables an API key.</para>
         /// </summary>
         /// 
@@ -1632,6 +1862,336 @@ namespace AlibabaCloud.SDK.ModelStudio20260210
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             Dictionary<string, string> headers = new Dictionary<string, string>(){};
             return await EnableApiKeyWithOptionsAsync(apiKeyId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Enables audit or inference log delivery for all models in a specified workspace.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para><em>Make sure that you fully understand the <a href="https://www.alibabacloud.com/help/en/sls/billing-overview/">Billable methods and pricing</a> of Simple Log Service before you invoke this operation.</em>*
+        /// This operation enables model log telemetry for a specified workspace and configures log delivery to a log storage instance after initialization.
+        /// The following telemetry types are supported:</para>
+        /// <list type="bullet">
+        /// <item><description><b>Model audit logs</b>: Records information such as the request identity, model name, duration, invocation status, and usage of model invocations.</description></item>
+        /// <item><description><b>Model inference logs</b>: Records the input and output information of model invocations.</description></item>
+        /// </list>
+        /// <h3>Before you begin</h3>
+        /// <ol>
+        /// <item><description>Simple Log Service is activated, and the service-linked role for Simple Log Service is authorized.</description></item>
+        /// <item><description>The caller has access permissions to the target workspace.</description></item>
+        /// <item><description>You have called <c>InitTelemetryStoreInstance</c> to initialize the storage instance for the corresponding log type, and confirmed that <c>instanceStatus</c> is <c>Ready</c> by calling <c>GetTelemetryStoreInstance</c>.</description></item>
+        /// <item><description>Before enabling inference logs, you must first enable audit logs for the same workspace.
+        /// The mapping between the log types of this operation and the storage instance operations is as follows:<table>
+        /// <thead>
+        /// <tr>
+        /// <th><c>telemetryType</c> of this operation</th>
+        /// <th><c>serviceType</c> of the storage instance operation</th>
+        /// </tr>
+        /// </thead>
+        /// <tbody><tr>
+        /// <td><c>AuditLog</c></td>
+        /// <td><c>ModelAuditLog</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>InferenceLog</c></td>
+        /// <td><c>ModelInferenceLog</c></td>
+        /// </tr>
+        /// </tbody></table>
+        /// </description></item>
+        /// </ol>
+        /// <h3>Usage notes</h3>
+        /// <list type="bullet">
+        /// <item><description>Currently, log delivery can only be enabled for all models in the target workspace. <c>resourceType</c> must be set to <c>model</c>, and <c>resourceId</c> must be set to <c>all</c>.</description></item>
+        /// <item><description>You must call this operation separately to enable audit logs and inference logs.</description></item>
+        /// <item><description>Repeated calls with the same configuration that is already enabled do not update the configuration again. Concurrent changes may still return an error indicating that the status changes too frequently.</description></item>
+        /// <item><description>After a successful call, you can query the telemetry settings by calling <c>GetTelemetrySettings</c> and disable log delivery by calling <c>DisableTelemetry</c>.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// EnableTelemetryRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// EnableTelemetryResponse
+        /// </returns>
+        public EnableTelemetryResponse EnableTelemetryWithOptions(EnableTelemetryRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Locale))
+            {
+                query["locale"] = request.Locale;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceId))
+            {
+                query["resourceId"] = request.ResourceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceType))
+            {
+                query["resourceType"] = request.ResourceType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TelemetryType))
+            {
+                query["telemetryType"] = request.TelemetryType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.WorkspaceId))
+            {
+                query["workspaceId"] = request.WorkspaceId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "EnableTelemetry",
+                Version = "2026-02-10",
+                Protocol = "HTTPS",
+                Pathname = "/modelstudio/telemetry-settings/enable",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<EnableTelemetryResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Enables audit or inference log delivery for all models in a specified workspace.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para><em>Make sure that you fully understand the <a href="https://www.alibabacloud.com/help/en/sls/billing-overview/">Billable methods and pricing</a> of Simple Log Service before you invoke this operation.</em>*
+        /// This operation enables model log telemetry for a specified workspace and configures log delivery to a log storage instance after initialization.
+        /// The following telemetry types are supported:</para>
+        /// <list type="bullet">
+        /// <item><description><b>Model audit logs</b>: Records information such as the request identity, model name, duration, invocation status, and usage of model invocations.</description></item>
+        /// <item><description><b>Model inference logs</b>: Records the input and output information of model invocations.</description></item>
+        /// </list>
+        /// <h3>Before you begin</h3>
+        /// <ol>
+        /// <item><description>Simple Log Service is activated, and the service-linked role for Simple Log Service is authorized.</description></item>
+        /// <item><description>The caller has access permissions to the target workspace.</description></item>
+        /// <item><description>You have called <c>InitTelemetryStoreInstance</c> to initialize the storage instance for the corresponding log type, and confirmed that <c>instanceStatus</c> is <c>Ready</c> by calling <c>GetTelemetryStoreInstance</c>.</description></item>
+        /// <item><description>Before enabling inference logs, you must first enable audit logs for the same workspace.
+        /// The mapping between the log types of this operation and the storage instance operations is as follows:<table>
+        /// <thead>
+        /// <tr>
+        /// <th><c>telemetryType</c> of this operation</th>
+        /// <th><c>serviceType</c> of the storage instance operation</th>
+        /// </tr>
+        /// </thead>
+        /// <tbody><tr>
+        /// <td><c>AuditLog</c></td>
+        /// <td><c>ModelAuditLog</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>InferenceLog</c></td>
+        /// <td><c>ModelInferenceLog</c></td>
+        /// </tr>
+        /// </tbody></table>
+        /// </description></item>
+        /// </ol>
+        /// <h3>Usage notes</h3>
+        /// <list type="bullet">
+        /// <item><description>Currently, log delivery can only be enabled for all models in the target workspace. <c>resourceType</c> must be set to <c>model</c>, and <c>resourceId</c> must be set to <c>all</c>.</description></item>
+        /// <item><description>You must call this operation separately to enable audit logs and inference logs.</description></item>
+        /// <item><description>Repeated calls with the same configuration that is already enabled do not update the configuration again. Concurrent changes may still return an error indicating that the status changes too frequently.</description></item>
+        /// <item><description>After a successful call, you can query the telemetry settings by calling <c>GetTelemetrySettings</c> and disable log delivery by calling <c>DisableTelemetry</c>.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// EnableTelemetryRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// EnableTelemetryResponse
+        /// </returns>
+        public async Task<EnableTelemetryResponse> EnableTelemetryWithOptionsAsync(EnableTelemetryRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Locale))
+            {
+                query["locale"] = request.Locale;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceId))
+            {
+                query["resourceId"] = request.ResourceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceType))
+            {
+                query["resourceType"] = request.ResourceType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TelemetryType))
+            {
+                query["telemetryType"] = request.TelemetryType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.WorkspaceId))
+            {
+                query["workspaceId"] = request.WorkspaceId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "EnableTelemetry",
+                Version = "2026-02-10",
+                Protocol = "HTTPS",
+                Pathname = "/modelstudio/telemetry-settings/enable",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<EnableTelemetryResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Enables audit or inference log delivery for all models in a specified workspace.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para><em>Make sure that you fully understand the <a href="https://www.alibabacloud.com/help/en/sls/billing-overview/">Billable methods and pricing</a> of Simple Log Service before you invoke this operation.</em>*
+        /// This operation enables model log telemetry for a specified workspace and configures log delivery to a log storage instance after initialization.
+        /// The following telemetry types are supported:</para>
+        /// <list type="bullet">
+        /// <item><description><b>Model audit logs</b>: Records information such as the request identity, model name, duration, invocation status, and usage of model invocations.</description></item>
+        /// <item><description><b>Model inference logs</b>: Records the input and output information of model invocations.</description></item>
+        /// </list>
+        /// <h3>Before you begin</h3>
+        /// <ol>
+        /// <item><description>Simple Log Service is activated, and the service-linked role for Simple Log Service is authorized.</description></item>
+        /// <item><description>The caller has access permissions to the target workspace.</description></item>
+        /// <item><description>You have called <c>InitTelemetryStoreInstance</c> to initialize the storage instance for the corresponding log type, and confirmed that <c>instanceStatus</c> is <c>Ready</c> by calling <c>GetTelemetryStoreInstance</c>.</description></item>
+        /// <item><description>Before enabling inference logs, you must first enable audit logs for the same workspace.
+        /// The mapping between the log types of this operation and the storage instance operations is as follows:<table>
+        /// <thead>
+        /// <tr>
+        /// <th><c>telemetryType</c> of this operation</th>
+        /// <th><c>serviceType</c> of the storage instance operation</th>
+        /// </tr>
+        /// </thead>
+        /// <tbody><tr>
+        /// <td><c>AuditLog</c></td>
+        /// <td><c>ModelAuditLog</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>InferenceLog</c></td>
+        /// <td><c>ModelInferenceLog</c></td>
+        /// </tr>
+        /// </tbody></table>
+        /// </description></item>
+        /// </ol>
+        /// <h3>Usage notes</h3>
+        /// <list type="bullet">
+        /// <item><description>Currently, log delivery can only be enabled for all models in the target workspace. <c>resourceType</c> must be set to <c>model</c>, and <c>resourceId</c> must be set to <c>all</c>.</description></item>
+        /// <item><description>You must call this operation separately to enable audit logs and inference logs.</description></item>
+        /// <item><description>Repeated calls with the same configuration that is already enabled do not update the configuration again. Concurrent changes may still return an error indicating that the status changes too frequently.</description></item>
+        /// <item><description>After a successful call, you can query the telemetry settings by calling <c>GetTelemetrySettings</c> and disable log delivery by calling <c>DisableTelemetry</c>.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// EnableTelemetryRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// EnableTelemetryResponse
+        /// </returns>
+        public EnableTelemetryResponse EnableTelemetry(EnableTelemetryRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return EnableTelemetryWithOptions(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Enables audit or inference log delivery for all models in a specified workspace.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para><em>Make sure that you fully understand the <a href="https://www.alibabacloud.com/help/en/sls/billing-overview/">Billable methods and pricing</a> of Simple Log Service before you invoke this operation.</em>*
+        /// This operation enables model log telemetry for a specified workspace and configures log delivery to a log storage instance after initialization.
+        /// The following telemetry types are supported:</para>
+        /// <list type="bullet">
+        /// <item><description><b>Model audit logs</b>: Records information such as the request identity, model name, duration, invocation status, and usage of model invocations.</description></item>
+        /// <item><description><b>Model inference logs</b>: Records the input and output information of model invocations.</description></item>
+        /// </list>
+        /// <h3>Before you begin</h3>
+        /// <ol>
+        /// <item><description>Simple Log Service is activated, and the service-linked role for Simple Log Service is authorized.</description></item>
+        /// <item><description>The caller has access permissions to the target workspace.</description></item>
+        /// <item><description>You have called <c>InitTelemetryStoreInstance</c> to initialize the storage instance for the corresponding log type, and confirmed that <c>instanceStatus</c> is <c>Ready</c> by calling <c>GetTelemetryStoreInstance</c>.</description></item>
+        /// <item><description>Before enabling inference logs, you must first enable audit logs for the same workspace.
+        /// The mapping between the log types of this operation and the storage instance operations is as follows:<table>
+        /// <thead>
+        /// <tr>
+        /// <th><c>telemetryType</c> of this operation</th>
+        /// <th><c>serviceType</c> of the storage instance operation</th>
+        /// </tr>
+        /// </thead>
+        /// <tbody><tr>
+        /// <td><c>AuditLog</c></td>
+        /// <td><c>ModelAuditLog</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>InferenceLog</c></td>
+        /// <td><c>ModelInferenceLog</c></td>
+        /// </tr>
+        /// </tbody></table>
+        /// </description></item>
+        /// </ol>
+        /// <h3>Usage notes</h3>
+        /// <list type="bullet">
+        /// <item><description>Currently, log delivery can only be enabled for all models in the target workspace. <c>resourceType</c> must be set to <c>model</c>, and <c>resourceId</c> must be set to <c>all</c>.</description></item>
+        /// <item><description>You must call this operation separately to enable audit logs and inference logs.</description></item>
+        /// <item><description>Repeated calls with the same configuration that is already enabled do not update the configuration again. Concurrent changes may still return an error indicating that the status changes too frequently.</description></item>
+        /// <item><description>After a successful call, you can query the telemetry settings by calling <c>GetTelemetrySettings</c> and disable log delivery by calling <c>DisableTelemetry</c>.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// EnableTelemetryRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// EnableTelemetryResponse
+        /// </returns>
+        public async Task<EnableTelemetryResponse> EnableTelemetryAsync(EnableTelemetryRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await EnableTelemetryWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -2734,6 +3294,558 @@ namespace AlibabaCloud.SDK.ModelStudio20260210
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Queries the observability settings for model audit logs or inference logs of the current account.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>This operation queries the observability configurations for model audit logs or inference logs of the current account.</para>
+        /// <h3>Query scope</h3>
+        /// <list type="bullet">
+        /// <item><description>resourceType currently supports only <c>model</c>. resourceIds currently supports only <c>[&quot;all&quot;]</c>.</description></item>
+        /// <item><description>If a sub-workspace ID is used, only the configurations of that workspace are returned.</description></item>
+        /// <item><description>If a main workspace ID is used, configurations of multiple workspaces under the account may be returned. Refer to the workspaceId in each record.</description></item>
+        /// <item><description>Use telemetryType=AuditLog to query audit logs and telemetryType=InferenceLog to query inference logs.</description></item>
+        /// </list>
+        /// <h3>Result description</h3>
+        /// <para>This operation returns the saved observability settings. It does not perform storage initialization or toggle operations, nor does it check the actual delivery status of Simple Log Service (SLS) or CloudMonitor (CMS) in real time. If no matching configuration is found, data: [] is returned. An empty array is not equivalent to returning a <c>disable</c> record.
+        /// telemetryStatus=<c>enable</c> indicates that the configuration is enabled, and <c>disable</c> indicates that the configuration is disabled. To verify the storage readiness, call GetTelemetryStoreInstance.</para>
+        /// </description>
+        /// 
+        /// <param name="tmpReq">
+        /// GetTelemetrySettingsRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetTelemetrySettingsResponse
+        /// </returns>
+        public GetTelemetrySettingsResponse GetTelemetrySettingsWithOptions(GetTelemetrySettingsRequest tmpReq, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            GetTelemetrySettingsShrinkRequest request = new GetTelemetrySettingsShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.ResourceIds))
+            {
+                request.ResourceIdsShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.ResourceIds, "resourceIds", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Locale))
+            {
+                query["locale"] = request.Locale;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceIdsShrink))
+            {
+                query["resourceIds"] = request.ResourceIdsShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceType))
+            {
+                query["resourceType"] = request.ResourceType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TelemetryType))
+            {
+                query["telemetryType"] = request.TelemetryType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.WorkspaceId))
+            {
+                query["workspaceId"] = request.WorkspaceId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetTelemetrySettings",
+                Version = "2026-02-10",
+                Protocol = "HTTPS",
+                Pathname = "/modelstudio/telemetry-settings",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetTelemetrySettingsResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the observability settings for model audit logs or inference logs of the current account.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>This operation queries the observability configurations for model audit logs or inference logs of the current account.</para>
+        /// <h3>Query scope</h3>
+        /// <list type="bullet">
+        /// <item><description>resourceType currently supports only <c>model</c>. resourceIds currently supports only <c>[&quot;all&quot;]</c>.</description></item>
+        /// <item><description>If a sub-workspace ID is used, only the configurations of that workspace are returned.</description></item>
+        /// <item><description>If a main workspace ID is used, configurations of multiple workspaces under the account may be returned. Refer to the workspaceId in each record.</description></item>
+        /// <item><description>Use telemetryType=AuditLog to query audit logs and telemetryType=InferenceLog to query inference logs.</description></item>
+        /// </list>
+        /// <h3>Result description</h3>
+        /// <para>This operation returns the saved observability settings. It does not perform storage initialization or toggle operations, nor does it check the actual delivery status of Simple Log Service (SLS) or CloudMonitor (CMS) in real time. If no matching configuration is found, data: [] is returned. An empty array is not equivalent to returning a <c>disable</c> record.
+        /// telemetryStatus=<c>enable</c> indicates that the configuration is enabled, and <c>disable</c> indicates that the configuration is disabled. To verify the storage readiness, call GetTelemetryStoreInstance.</para>
+        /// </description>
+        /// 
+        /// <param name="tmpReq">
+        /// GetTelemetrySettingsRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetTelemetrySettingsResponse
+        /// </returns>
+        public async Task<GetTelemetrySettingsResponse> GetTelemetrySettingsWithOptionsAsync(GetTelemetrySettingsRequest tmpReq, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            GetTelemetrySettingsShrinkRequest request = new GetTelemetrySettingsShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.ResourceIds))
+            {
+                request.ResourceIdsShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.ResourceIds, "resourceIds", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Locale))
+            {
+                query["locale"] = request.Locale;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceIdsShrink))
+            {
+                query["resourceIds"] = request.ResourceIdsShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceType))
+            {
+                query["resourceType"] = request.ResourceType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TelemetryType))
+            {
+                query["telemetryType"] = request.TelemetryType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.WorkspaceId))
+            {
+                query["workspaceId"] = request.WorkspaceId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetTelemetrySettings",
+                Version = "2026-02-10",
+                Protocol = "HTTPS",
+                Pathname = "/modelstudio/telemetry-settings",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetTelemetrySettingsResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the observability settings for model audit logs or inference logs of the current account.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>This operation queries the observability configurations for model audit logs or inference logs of the current account.</para>
+        /// <h3>Query scope</h3>
+        /// <list type="bullet">
+        /// <item><description>resourceType currently supports only <c>model</c>. resourceIds currently supports only <c>[&quot;all&quot;]</c>.</description></item>
+        /// <item><description>If a sub-workspace ID is used, only the configurations of that workspace are returned.</description></item>
+        /// <item><description>If a main workspace ID is used, configurations of multiple workspaces under the account may be returned. Refer to the workspaceId in each record.</description></item>
+        /// <item><description>Use telemetryType=AuditLog to query audit logs and telemetryType=InferenceLog to query inference logs.</description></item>
+        /// </list>
+        /// <h3>Result description</h3>
+        /// <para>This operation returns the saved observability settings. It does not perform storage initialization or toggle operations, nor does it check the actual delivery status of Simple Log Service (SLS) or CloudMonitor (CMS) in real time. If no matching configuration is found, data: [] is returned. An empty array is not equivalent to returning a <c>disable</c> record.
+        /// telemetryStatus=<c>enable</c> indicates that the configuration is enabled, and <c>disable</c> indicates that the configuration is disabled. To verify the storage readiness, call GetTelemetryStoreInstance.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetTelemetrySettingsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetTelemetrySettingsResponse
+        /// </returns>
+        public GetTelemetrySettingsResponse GetTelemetrySettings(GetTelemetrySettingsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return GetTelemetrySettingsWithOptions(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the observability settings for model audit logs or inference logs of the current account.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>This operation queries the observability configurations for model audit logs or inference logs of the current account.</para>
+        /// <h3>Query scope</h3>
+        /// <list type="bullet">
+        /// <item><description>resourceType currently supports only <c>model</c>. resourceIds currently supports only <c>[&quot;all&quot;]</c>.</description></item>
+        /// <item><description>If a sub-workspace ID is used, only the configurations of that workspace are returned.</description></item>
+        /// <item><description>If a main workspace ID is used, configurations of multiple workspaces under the account may be returned. Refer to the workspaceId in each record.</description></item>
+        /// <item><description>Use telemetryType=AuditLog to query audit logs and telemetryType=InferenceLog to query inference logs.</description></item>
+        /// </list>
+        /// <h3>Result description</h3>
+        /// <para>This operation returns the saved observability settings. It does not perform storage initialization or toggle operations, nor does it check the actual delivery status of Simple Log Service (SLS) or CloudMonitor (CMS) in real time. If no matching configuration is found, data: [] is returned. An empty array is not equivalent to returning a <c>disable</c> record.
+        /// telemetryStatus=<c>enable</c> indicates that the configuration is enabled, and <c>disable</c> indicates that the configuration is disabled. To verify the storage readiness, call GetTelemetryStoreInstance.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetTelemetrySettingsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetTelemetrySettingsResponse
+        /// </returns>
+        public async Task<GetTelemetrySettingsResponse> GetTelemetrySettingsAsync(GetTelemetrySettingsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await GetTelemetrySettingsWithOptionsAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the service activation status and observability storage instance status for the log type associated with the current account.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries the activation status of Simple Log Service and the observability storage instance status for the log type associated with the current account. This operation does not create a new observability storage instance or enable log delivery for the workspace.</para>
+        /// <h3>Prerequisites and sharing scope</h3>
+        /// <list type="bullet">
+        /// <item><description>The caller has workspace access permissions and has completed the authorization of the service-linked role for Simple Log Service.</description></item>
+        /// <item><description>Model log storage instances are shared by account, current service region, and log type. The <c>workspaceId</c> is used for authentication and call context, and does not mean that each workspace has an independent storage instance.</description></item>
+        /// <item><description><c>serviceType=ModelAuditLog</c> corresponds to model audit logs. <c>ModelInferenceLog</c> corresponds to model inference logs.</description></item>
+        /// </list>
+        /// <h3>Response status</h3>
+        /// <para>If Simple Log Service is not activated, the operation can still return <c>success=true</c> and <c>serviceOpenStatus=false</c>. In this case, the instance status and instance information may be empty. Activate Simple Log Service first.
+        /// If Simple Log Service is activated, determine the instance status based on <c>instanceStatus</c>:</para>
+        /// <table>
+        /// <thead>
+        /// <tr>
+        /// <th>instanceStatus</th>
+        /// <th>Meaning</th>
+        /// <th>Recommended action</th>
+        /// </tr>
+        /// </thead>
+        /// <tbody><tr>
+        /// <td><c>NotExist</c></td>
+        /// <td>No storage instance is found.</td>
+        /// <td>Call <c>InitTelemetryStoreInstance</c> to initialize the instance.</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>NotReady</c></td>
+        /// <td>The instance is being initialized or is temporarily unavailable for queries.</td>
+        /// <td>Retry the query later.</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>Ready</c></td>
+        /// <td>The storage instance is ready.</td>
+        /// <td>Call <c>EnableTelemetry</c> to enable log delivery.</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>success=true</c> only indicates that the current query is successful. It does not mean that the instance is ready or that log delivery is enabled. To check the log delivery switch, call <c>GetTelemetrySettings</c>.</td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// </tbody></table>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetTelemetryStoreInstanceRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetTelemetryStoreInstanceResponse
+        /// </returns>
+        public GetTelemetryStoreInstanceResponse GetTelemetryStoreInstanceWithOptions(GetTelemetryStoreInstanceRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Locale))
+            {
+                query["locale"] = request.Locale;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ServiceType))
+            {
+                query["serviceType"] = request.ServiceType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.WorkspaceId))
+            {
+                query["workspaceId"] = request.WorkspaceId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetTelemetryStoreInstance",
+                Version = "2026-02-10",
+                Protocol = "HTTPS",
+                Pathname = "/modelstudio/telemetry-store-instances",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetTelemetryStoreInstanceResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the service activation status and observability storage instance status for the log type associated with the current account.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries the activation status of Simple Log Service and the observability storage instance status for the log type associated with the current account. This operation does not create a new observability storage instance or enable log delivery for the workspace.</para>
+        /// <h3>Prerequisites and sharing scope</h3>
+        /// <list type="bullet">
+        /// <item><description>The caller has workspace access permissions and has completed the authorization of the service-linked role for Simple Log Service.</description></item>
+        /// <item><description>Model log storage instances are shared by account, current service region, and log type. The <c>workspaceId</c> is used for authentication and call context, and does not mean that each workspace has an independent storage instance.</description></item>
+        /// <item><description><c>serviceType=ModelAuditLog</c> corresponds to model audit logs. <c>ModelInferenceLog</c> corresponds to model inference logs.</description></item>
+        /// </list>
+        /// <h3>Response status</h3>
+        /// <para>If Simple Log Service is not activated, the operation can still return <c>success=true</c> and <c>serviceOpenStatus=false</c>. In this case, the instance status and instance information may be empty. Activate Simple Log Service first.
+        /// If Simple Log Service is activated, determine the instance status based on <c>instanceStatus</c>:</para>
+        /// <table>
+        /// <thead>
+        /// <tr>
+        /// <th>instanceStatus</th>
+        /// <th>Meaning</th>
+        /// <th>Recommended action</th>
+        /// </tr>
+        /// </thead>
+        /// <tbody><tr>
+        /// <td><c>NotExist</c></td>
+        /// <td>No storage instance is found.</td>
+        /// <td>Call <c>InitTelemetryStoreInstance</c> to initialize the instance.</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>NotReady</c></td>
+        /// <td>The instance is being initialized or is temporarily unavailable for queries.</td>
+        /// <td>Retry the query later.</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>Ready</c></td>
+        /// <td>The storage instance is ready.</td>
+        /// <td>Call <c>EnableTelemetry</c> to enable log delivery.</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>success=true</c> only indicates that the current query is successful. It does not mean that the instance is ready or that log delivery is enabled. To check the log delivery switch, call <c>GetTelemetrySettings</c>.</td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// </tbody></table>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetTelemetryStoreInstanceRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetTelemetryStoreInstanceResponse
+        /// </returns>
+        public async Task<GetTelemetryStoreInstanceResponse> GetTelemetryStoreInstanceWithOptionsAsync(GetTelemetryStoreInstanceRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Locale))
+            {
+                query["locale"] = request.Locale;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ServiceType))
+            {
+                query["serviceType"] = request.ServiceType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.WorkspaceId))
+            {
+                query["workspaceId"] = request.WorkspaceId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetTelemetryStoreInstance",
+                Version = "2026-02-10",
+                Protocol = "HTTPS",
+                Pathname = "/modelstudio/telemetry-store-instances",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetTelemetryStoreInstanceResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the service activation status and observability storage instance status for the log type associated with the current account.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries the activation status of Simple Log Service and the observability storage instance status for the log type associated with the current account. This operation does not create a new observability storage instance or enable log delivery for the workspace.</para>
+        /// <h3>Prerequisites and sharing scope</h3>
+        /// <list type="bullet">
+        /// <item><description>The caller has workspace access permissions and has completed the authorization of the service-linked role for Simple Log Service.</description></item>
+        /// <item><description>Model log storage instances are shared by account, current service region, and log type. The <c>workspaceId</c> is used for authentication and call context, and does not mean that each workspace has an independent storage instance.</description></item>
+        /// <item><description><c>serviceType=ModelAuditLog</c> corresponds to model audit logs. <c>ModelInferenceLog</c> corresponds to model inference logs.</description></item>
+        /// </list>
+        /// <h3>Response status</h3>
+        /// <para>If Simple Log Service is not activated, the operation can still return <c>success=true</c> and <c>serviceOpenStatus=false</c>. In this case, the instance status and instance information may be empty. Activate Simple Log Service first.
+        /// If Simple Log Service is activated, determine the instance status based on <c>instanceStatus</c>:</para>
+        /// <table>
+        /// <thead>
+        /// <tr>
+        /// <th>instanceStatus</th>
+        /// <th>Meaning</th>
+        /// <th>Recommended action</th>
+        /// </tr>
+        /// </thead>
+        /// <tbody><tr>
+        /// <td><c>NotExist</c></td>
+        /// <td>No storage instance is found.</td>
+        /// <td>Call <c>InitTelemetryStoreInstance</c> to initialize the instance.</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>NotReady</c></td>
+        /// <td>The instance is being initialized or is temporarily unavailable for queries.</td>
+        /// <td>Retry the query later.</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>Ready</c></td>
+        /// <td>The storage instance is ready.</td>
+        /// <td>Call <c>EnableTelemetry</c> to enable log delivery.</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>success=true</c> only indicates that the current query is successful. It does not mean that the instance is ready or that log delivery is enabled. To check the log delivery switch, call <c>GetTelemetrySettings</c>.</td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// </tbody></table>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetTelemetryStoreInstanceRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetTelemetryStoreInstanceResponse
+        /// </returns>
+        public GetTelemetryStoreInstanceResponse GetTelemetryStoreInstance(GetTelemetryStoreInstanceRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return GetTelemetryStoreInstanceWithOptions(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the service activation status and observability storage instance status for the log type associated with the current account.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries the activation status of Simple Log Service and the observability storage instance status for the log type associated with the current account. This operation does not create a new observability storage instance or enable log delivery for the workspace.</para>
+        /// <h3>Prerequisites and sharing scope</h3>
+        /// <list type="bullet">
+        /// <item><description>The caller has workspace access permissions and has completed the authorization of the service-linked role for Simple Log Service.</description></item>
+        /// <item><description>Model log storage instances are shared by account, current service region, and log type. The <c>workspaceId</c> is used for authentication and call context, and does not mean that each workspace has an independent storage instance.</description></item>
+        /// <item><description><c>serviceType=ModelAuditLog</c> corresponds to model audit logs. <c>ModelInferenceLog</c> corresponds to model inference logs.</description></item>
+        /// </list>
+        /// <h3>Response status</h3>
+        /// <para>If Simple Log Service is not activated, the operation can still return <c>success=true</c> and <c>serviceOpenStatus=false</c>. In this case, the instance status and instance information may be empty. Activate Simple Log Service first.
+        /// If Simple Log Service is activated, determine the instance status based on <c>instanceStatus</c>:</para>
+        /// <table>
+        /// <thead>
+        /// <tr>
+        /// <th>instanceStatus</th>
+        /// <th>Meaning</th>
+        /// <th>Recommended action</th>
+        /// </tr>
+        /// </thead>
+        /// <tbody><tr>
+        /// <td><c>NotExist</c></td>
+        /// <td>No storage instance is found.</td>
+        /// <td>Call <c>InitTelemetryStoreInstance</c> to initialize the instance.</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>NotReady</c></td>
+        /// <td>The instance is being initialized or is temporarily unavailable for queries.</td>
+        /// <td>Retry the query later.</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>Ready</c></td>
+        /// <td>The storage instance is ready.</td>
+        /// <td>Call <c>EnableTelemetry</c> to enable log delivery.</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>success=true</c> only indicates that the current query is successful. It does not mean that the instance is ready or that log delivery is enabled. To check the log delivery switch, call <c>GetTelemetrySettings</c>.</td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// </tbody></table>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetTelemetryStoreInstanceRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetTelemetryStoreInstanceResponse
+        /// </returns>
+        public async Task<GetTelemetryStoreInstanceResponse> GetTelemetryStoreInstanceAsync(GetTelemetryStoreInstanceRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await GetTelemetryStoreInstanceWithOptionsAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Retrieves the details and organization information of a TokenPlan account.</para>
         /// </summary>
         /// 
@@ -3140,6 +4252,348 @@ namespace AlibabaCloud.SDK.ModelStudio20260210
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             Dictionary<string, string> headers = new Dictionary<string, string>(){};
             return await GetTokenPlanOrgInviteConfigWithOptionsAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Initializes the observability storage instance for the specified log type of the current account and returns the service activation status and instance status.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para><em>Before you invoke this operation, make sure that you fully understand the <a href="https://www.alibabacloud.com/help/en/sls/billing-overview/">Billable methods and pricing</a> of Simple Log Service (SLS).</em>*
+        /// Initializes the observability storage instance for the specified log type of the current account. If the instance is ready, the current instance status is returned. If initialization is required, the corresponding storage resources are created or prepared. After initialization, you must invoke <c>EnableTelemetry</c> to enable log delivery for the workspace.</para>
+        /// <h3>Prerequisites and sharing scope</h3>
+        /// <list type="bullet">
+        /// <item><description>The caller has workspace access permissions and has completed the authorization of the service-linked role for Simple Log Service.</description></item>
+        /// <item><description>Activate Simple Log Service first. This operation does not activate Simple Log Service on your behalf.</description></item>
+        /// <item><description>Model log storage instances are shared by account, current service region, and log type. The <c>workspaceId</c> is used for authentication and call context, and does not mean that each workspace has an independent storage instance.</description></item>
+        /// <item><description><c>serviceType=ModelAuditLog</c> corresponds to model audit logs. <c>ModelInferenceLog</c> corresponds to model inference logs. The two log types must be initialized separately.</description></item>
+        /// </list>
+        /// <h3>Status and What to do next</h3>
+        /// <para>If Simple Log Service is not activated, the operation can return a Normal response with <c>success=true</c> and <c>serviceOpenStatus=false</c>. The instance status and instance information may be empty. Activate Simple Log Service first.</para>
+        /// <table>
+        /// <thead>
+        /// <tr>
+        /// <th>instanceStatus</th>
+        /// <th>Meaning</th>
+        /// <th>Recommended operation</th>
+        /// </tr>
+        /// </thead>
+        /// <tbody><tr>
+        /// <td><c>NotExist</c></td>
+        /// <td>No storage instance is found.</td>
+        /// <td>Invoke <c>InitTelemetryStoreInstance</c> to initialize the instance.</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>NotReady</c></td>
+        /// <td>The instance is in initialization or is temporarily unqueryable.</td>
+        /// <td>Query again later.</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>Ready</c></td>
+        /// <td>The storage instance is ready.</td>
+        /// <td>Invoke <c>EnableTelemetry</c> to enable delivery.</td>
+        /// </tr>
+        /// <tr>
+        /// <td>Initialization may not be completed within a single invoke. If <c>NotReady</c> is returned, invoke <c>GetTelemetryStoreInstance</c> later to query the status, and then invoke <c>EnableTelemetry</c> after the status becomes <c>Ready</c>. If a ready instance already exists, repeated invokes return the existing instance status.</td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>success=true</c> indicates that the current request is processed successfully. It does not indicate that the instance is ready or that log delivery for the workspace is enabled.</td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// </tbody></table>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// InitTelemetryStoreInstanceRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// InitTelemetryStoreInstanceResponse
+        /// </returns>
+        public InitTelemetryStoreInstanceResponse InitTelemetryStoreInstanceWithOptions(InitTelemetryStoreInstanceRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Locale))
+            {
+                query["locale"] = request.Locale;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ServiceType))
+            {
+                query["serviceType"] = request.ServiceType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.WorkspaceId))
+            {
+                query["workspaceId"] = request.WorkspaceId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "InitTelemetryStoreInstance",
+                Version = "2026-02-10",
+                Protocol = "HTTPS",
+                Pathname = "/modelstudio/telemetry-store-instances",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<InitTelemetryStoreInstanceResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Initializes the observability storage instance for the specified log type of the current account and returns the service activation status and instance status.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para><em>Before you invoke this operation, make sure that you fully understand the <a href="https://www.alibabacloud.com/help/en/sls/billing-overview/">Billable methods and pricing</a> of Simple Log Service (SLS).</em>*
+        /// Initializes the observability storage instance for the specified log type of the current account. If the instance is ready, the current instance status is returned. If initialization is required, the corresponding storage resources are created or prepared. After initialization, you must invoke <c>EnableTelemetry</c> to enable log delivery for the workspace.</para>
+        /// <h3>Prerequisites and sharing scope</h3>
+        /// <list type="bullet">
+        /// <item><description>The caller has workspace access permissions and has completed the authorization of the service-linked role for Simple Log Service.</description></item>
+        /// <item><description>Activate Simple Log Service first. This operation does not activate Simple Log Service on your behalf.</description></item>
+        /// <item><description>Model log storage instances are shared by account, current service region, and log type. The <c>workspaceId</c> is used for authentication and call context, and does not mean that each workspace has an independent storage instance.</description></item>
+        /// <item><description><c>serviceType=ModelAuditLog</c> corresponds to model audit logs. <c>ModelInferenceLog</c> corresponds to model inference logs. The two log types must be initialized separately.</description></item>
+        /// </list>
+        /// <h3>Status and What to do next</h3>
+        /// <para>If Simple Log Service is not activated, the operation can return a Normal response with <c>success=true</c> and <c>serviceOpenStatus=false</c>. The instance status and instance information may be empty. Activate Simple Log Service first.</para>
+        /// <table>
+        /// <thead>
+        /// <tr>
+        /// <th>instanceStatus</th>
+        /// <th>Meaning</th>
+        /// <th>Recommended operation</th>
+        /// </tr>
+        /// </thead>
+        /// <tbody><tr>
+        /// <td><c>NotExist</c></td>
+        /// <td>No storage instance is found.</td>
+        /// <td>Invoke <c>InitTelemetryStoreInstance</c> to initialize the instance.</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>NotReady</c></td>
+        /// <td>The instance is in initialization or is temporarily unqueryable.</td>
+        /// <td>Query again later.</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>Ready</c></td>
+        /// <td>The storage instance is ready.</td>
+        /// <td>Invoke <c>EnableTelemetry</c> to enable delivery.</td>
+        /// </tr>
+        /// <tr>
+        /// <td>Initialization may not be completed within a single invoke. If <c>NotReady</c> is returned, invoke <c>GetTelemetryStoreInstance</c> later to query the status, and then invoke <c>EnableTelemetry</c> after the status becomes <c>Ready</c>. If a ready instance already exists, repeated invokes return the existing instance status.</td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>success=true</c> indicates that the current request is processed successfully. It does not indicate that the instance is ready or that log delivery for the workspace is enabled.</td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// </tbody></table>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// InitTelemetryStoreInstanceRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// InitTelemetryStoreInstanceResponse
+        /// </returns>
+        public async Task<InitTelemetryStoreInstanceResponse> InitTelemetryStoreInstanceWithOptionsAsync(InitTelemetryStoreInstanceRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Locale))
+            {
+                query["locale"] = request.Locale;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ServiceType))
+            {
+                query["serviceType"] = request.ServiceType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.WorkspaceId))
+            {
+                query["workspaceId"] = request.WorkspaceId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "InitTelemetryStoreInstance",
+                Version = "2026-02-10",
+                Protocol = "HTTPS",
+                Pathname = "/modelstudio/telemetry-store-instances",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<InitTelemetryStoreInstanceResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Initializes the observability storage instance for the specified log type of the current account and returns the service activation status and instance status.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para><em>Before you invoke this operation, make sure that you fully understand the <a href="https://www.alibabacloud.com/help/en/sls/billing-overview/">Billable methods and pricing</a> of Simple Log Service (SLS).</em>*
+        /// Initializes the observability storage instance for the specified log type of the current account. If the instance is ready, the current instance status is returned. If initialization is required, the corresponding storage resources are created or prepared. After initialization, you must invoke <c>EnableTelemetry</c> to enable log delivery for the workspace.</para>
+        /// <h3>Prerequisites and sharing scope</h3>
+        /// <list type="bullet">
+        /// <item><description>The caller has workspace access permissions and has completed the authorization of the service-linked role for Simple Log Service.</description></item>
+        /// <item><description>Activate Simple Log Service first. This operation does not activate Simple Log Service on your behalf.</description></item>
+        /// <item><description>Model log storage instances are shared by account, current service region, and log type. The <c>workspaceId</c> is used for authentication and call context, and does not mean that each workspace has an independent storage instance.</description></item>
+        /// <item><description><c>serviceType=ModelAuditLog</c> corresponds to model audit logs. <c>ModelInferenceLog</c> corresponds to model inference logs. The two log types must be initialized separately.</description></item>
+        /// </list>
+        /// <h3>Status and What to do next</h3>
+        /// <para>If Simple Log Service is not activated, the operation can return a Normal response with <c>success=true</c> and <c>serviceOpenStatus=false</c>. The instance status and instance information may be empty. Activate Simple Log Service first.</para>
+        /// <table>
+        /// <thead>
+        /// <tr>
+        /// <th>instanceStatus</th>
+        /// <th>Meaning</th>
+        /// <th>Recommended operation</th>
+        /// </tr>
+        /// </thead>
+        /// <tbody><tr>
+        /// <td><c>NotExist</c></td>
+        /// <td>No storage instance is found.</td>
+        /// <td>Invoke <c>InitTelemetryStoreInstance</c> to initialize the instance.</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>NotReady</c></td>
+        /// <td>The instance is in initialization or is temporarily unqueryable.</td>
+        /// <td>Query again later.</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>Ready</c></td>
+        /// <td>The storage instance is ready.</td>
+        /// <td>Invoke <c>EnableTelemetry</c> to enable delivery.</td>
+        /// </tr>
+        /// <tr>
+        /// <td>Initialization may not be completed within a single invoke. If <c>NotReady</c> is returned, invoke <c>GetTelemetryStoreInstance</c> later to query the status, and then invoke <c>EnableTelemetry</c> after the status becomes <c>Ready</c>. If a ready instance already exists, repeated invokes return the existing instance status.</td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>success=true</c> indicates that the current request is processed successfully. It does not indicate that the instance is ready or that log delivery for the workspace is enabled.</td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// </tbody></table>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// InitTelemetryStoreInstanceRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// InitTelemetryStoreInstanceResponse
+        /// </returns>
+        public InitTelemetryStoreInstanceResponse InitTelemetryStoreInstance(InitTelemetryStoreInstanceRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return InitTelemetryStoreInstanceWithOptions(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Initializes the observability storage instance for the specified log type of the current account and returns the service activation status and instance status.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para><em>Before you invoke this operation, make sure that you fully understand the <a href="https://www.alibabacloud.com/help/en/sls/billing-overview/">Billable methods and pricing</a> of Simple Log Service (SLS).</em>*
+        /// Initializes the observability storage instance for the specified log type of the current account. If the instance is ready, the current instance status is returned. If initialization is required, the corresponding storage resources are created or prepared. After initialization, you must invoke <c>EnableTelemetry</c> to enable log delivery for the workspace.</para>
+        /// <h3>Prerequisites and sharing scope</h3>
+        /// <list type="bullet">
+        /// <item><description>The caller has workspace access permissions and has completed the authorization of the service-linked role for Simple Log Service.</description></item>
+        /// <item><description>Activate Simple Log Service first. This operation does not activate Simple Log Service on your behalf.</description></item>
+        /// <item><description>Model log storage instances are shared by account, current service region, and log type. The <c>workspaceId</c> is used for authentication and call context, and does not mean that each workspace has an independent storage instance.</description></item>
+        /// <item><description><c>serviceType=ModelAuditLog</c> corresponds to model audit logs. <c>ModelInferenceLog</c> corresponds to model inference logs. The two log types must be initialized separately.</description></item>
+        /// </list>
+        /// <h3>Status and What to do next</h3>
+        /// <para>If Simple Log Service is not activated, the operation can return a Normal response with <c>success=true</c> and <c>serviceOpenStatus=false</c>. The instance status and instance information may be empty. Activate Simple Log Service first.</para>
+        /// <table>
+        /// <thead>
+        /// <tr>
+        /// <th>instanceStatus</th>
+        /// <th>Meaning</th>
+        /// <th>Recommended operation</th>
+        /// </tr>
+        /// </thead>
+        /// <tbody><tr>
+        /// <td><c>NotExist</c></td>
+        /// <td>No storage instance is found.</td>
+        /// <td>Invoke <c>InitTelemetryStoreInstance</c> to initialize the instance.</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>NotReady</c></td>
+        /// <td>The instance is in initialization or is temporarily unqueryable.</td>
+        /// <td>Query again later.</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>Ready</c></td>
+        /// <td>The storage instance is ready.</td>
+        /// <td>Invoke <c>EnableTelemetry</c> to enable delivery.</td>
+        /// </tr>
+        /// <tr>
+        /// <td>Initialization may not be completed within a single invoke. If <c>NotReady</c> is returned, invoke <c>GetTelemetryStoreInstance</c> later to query the status, and then invoke <c>EnableTelemetry</c> after the status becomes <c>Ready</c>. If a ready instance already exists, repeated invokes return the existing instance status.</td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>success=true</c> indicates that the current request is processed successfully. It does not indicate that the instance is ready or that log delivery for the workspace is enabled.</td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// </tbody></table>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// InitTelemetryStoreInstanceRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// InitTelemetryStoreInstanceResponse
+        /// </returns>
+        public async Task<InitTelemetryStoreInstanceResponse> InitTelemetryStoreInstanceAsync(InitTelemetryStoreInstanceRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await InitTelemetryStoreInstanceWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -5510,7 +6964,7 @@ namespace AlibabaCloud.SDK.ModelStudio20260210
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the organization information.</para>
+        /// <para>Updates the organization information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5560,7 +7014,7 @@ namespace AlibabaCloud.SDK.ModelStudio20260210
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the organization information.</para>
+        /// <para>Updates the organization information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5610,7 +7064,7 @@ namespace AlibabaCloud.SDK.ModelStudio20260210
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the organization information.</para>
+        /// <para>Updates the organization information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5629,7 +7083,7 @@ namespace AlibabaCloud.SDK.ModelStudio20260210
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the organization information.</para>
+        /// <para>Updates the organization information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5648,7 +7102,7 @@ namespace AlibabaCloud.SDK.ModelStudio20260210
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the roles of organization members.</para>
+        /// <para>Updates the roles of organization members.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5698,7 +7152,7 @@ namespace AlibabaCloud.SDK.ModelStudio20260210
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the roles of organization members.</para>
+        /// <para>Updates the roles of organization members.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5748,7 +7202,7 @@ namespace AlibabaCloud.SDK.ModelStudio20260210
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the roles of organization members.</para>
+        /// <para>Updates the roles of organization members.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5767,7 +7221,7 @@ namespace AlibabaCloud.SDK.ModelStudio20260210
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the roles of organization members.</para>
+        /// <para>Updates the roles of organization members.</para>
         /// </summary>
         /// 
         /// <param name="request">

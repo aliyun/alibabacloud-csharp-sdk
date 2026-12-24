@@ -30,6 +30,16 @@ namespace AlibabaCloud.SDK.ModelStudio20260210.Models
         [Validation(Required=false)]
         public string Description { get; set; }
 
+        /// <summary>
+        /// <para>The name of the API key. If this parameter is omitted or left blank, the default API key is used.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>Default API key</para>
+        /// </summary>
+        [NameInMap("Name")]
+        [Validation(Required=false)]
+        public string Name { get; set; }
+
     }
 
 }
