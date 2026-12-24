@@ -43,7 +43,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
         /// <summary>
         /// <para>The language in which messages are received. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>zh</b> (default): Chinese.</description></item>
+        /// <item><description><b>zh</b>: Chinese. This is the default value.</description></item>
         /// <item><description><b>en</b>: English.</description></item>
         /// </list>
         /// 
