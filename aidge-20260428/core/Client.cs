@@ -17412,9 +17412,17 @@ namespace AlibabaCloud.SDK.Aidge20260428
             {
                 query["aspect_ratio"] = request.AspectRatio;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AudioMode))
+            {
+                query["audio_mode"] = request.AudioMode;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Duration))
             {
                 query["duration"] = request.Duration;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Model))
+            {
+                query["model"] = request.Model;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ProductImagesShrink))
             {
@@ -17739,9 +17747,17 @@ namespace AlibabaCloud.SDK.Aidge20260428
             {
                 query["aspect_ratio"] = request.AspectRatio;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AudioMode))
+            {
+                query["audio_mode"] = request.AudioMode;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Duration))
             {
                 query["duration"] = request.Duration;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Model))
+            {
+                query["model"] = request.Model;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ProductImagesShrink))
             {

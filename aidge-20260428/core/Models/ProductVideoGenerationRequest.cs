@@ -19,11 +19,27 @@ namespace AlibabaCloud.SDK.Aidge20260428.Models
 
         /// <summary>
         /// <b>Example:</b>
+        /// <para>auto</para>
+        /// </summary>
+        [NameInMap("audio_mode")]
+        [Validation(Required=false)]
+        public string AudioMode { get; set; }
+
+        /// <summary>
+        /// <b>Example:</b>
         /// <para>15</para>
         /// </summary>
         [NameInMap("duration")]
         [Validation(Required=false)]
         public long? Duration { get; set; }
+
+        /// <summary>
+        /// <b>Example:</b>
+        /// <para>standard</para>
+        /// </summary>
+        [NameInMap("model")]
+        [Validation(Required=false)]
+        public string Model { get; set; }
 
         /// <summary>
         /// <para>This parameter is required.</para>
