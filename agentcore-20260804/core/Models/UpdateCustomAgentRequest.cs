@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
 {
     public class UpdateCustomAgentRequest : TeaModel {
         /// <summary>
-        /// <para>The update configuration for the custom code or image agent. You must provide at least one top-level field. Omitted top-level fields retain their original values. When submitting <c>artifact</c>, specify <c>port</c> and the required fields for the corresponding artifact source. When submitting <c>runtime</c>, specify <c>compute</c> and <c>sessionPolicy</c>, and include the complete <c>hpa</c> that you want to retain. <c>environment.variables</c> and other arrays are replaced as complete lists.</para>
+        /// <para>The update configuration of the custom code or image agent. You must provide at least one top-level field. Omitted top-level fields retain their original values. When submitting artifact, specify port and the required fields for the corresponding artifact source. If a complete runtime configuration already exists, you only need to submit the fields to be modified for runtime. environment.variables and other arrays are replaced as complete lists.</para>
         /// </summary>
         [NameInMap("body")]
         [Validation(Required=false)]
@@ -37,14 +37,34 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string AccessScope { get; set; }
 
             /// <summary>
-            /// <para>The NAS storage mount configuration. Currently, the AgenticFS type is supported, which is used to mount file directories in access points to agent runtime instances. The AgenticFS directory mount list and <c>ossMounts</c> can contain a maximum of 10 items in total. If omitted or set to <c>[]</c> during creation, it indicates no mounts. If omitted during an update, the original value is retained. If set to <c>[]</c>, the list is cleared. <c>null</c> is not accepted.</para>
+            /// <para>The NAS storage mount configuration. Currently, the AgenticFS type is supported, which is used to mount file directories in access points to agent runtime instances. The AgenticFS directory mount list and ossMounts can have a total of up to 10 items. Omitting it or passing [] during creation indicates no mounts. Omitting it during an update retains the original value, and passing [] clears it. It does not accept null.</para>
             /// </summary>
             [NameInMap("agenticFsMounts")]
             [Validation(Required=false)]
             public List<UpdateCustomAgentRequestBodyAgenticFsMounts> AgenticFsMounts { get; set; }
             public class UpdateCustomAgentRequestBodyAgenticFsMounts : TeaModel {
                 /// <summary>
-                /// <para>The absolute mount path in the container, such as /data/train. Mount targets must not be duplicated or form parent-child directory overwrites, and must avoid platform reserved directories.</para>
+                /// <para>The ID of the NAS access point. It is optional and provided in pairs with fileSystemId. It must correspond to the server and is used for form population and RAM authorization.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>ap-0123456789abcdef0</para>
+                /// </summary>
+                [NameInMap("accessPointId")]
+                [Validation(Required=false)]
+                public string AccessPointId { get; set; }
+
+                /// <summary>
+                /// <para>The ID of the NAS file system. It is optional and provided in pairs with accessPointId. It must correspond to the server and is used for form population and RAM authorization.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>0123456789</para>
+                /// </summary>
+                [NameInMap("fileSystemId")]
+                [Validation(Required=false)]
+                public string FileSystemId { get; set; }
+
+                /// <summary>
+                /// <para>The absolute mount path in the container, such as /data/train. Mount targets must not be duplicated or form parent-child overrides, and must avoid platform reserved directories.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>/mnt/agenticfs/data</para>
@@ -54,7 +74,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string MountPath { get; set; }
 
                 /// <summary>
-                /// <para>The existing non-empty relative directory under the access point. This parameter is required for each mount item. Root directories, absolute paths, or parent directory traversals are not allowed.</para>
+                /// <para>An existing non-empty relative directory under the access point. It is required for each mount item and verified by the backend. Root directories, absolute paths, or parent directory jumps are not allowed.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>workspace/data</para>
@@ -64,7 +84,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string Path { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether the mount is read-only. A value of true indicates read-only, and a value of false indicates read and write. If omitted, the default value is false.</para>
+                /// <para>Specifies whether the mount is read-only. true indicates read-only, and false indicates read and write. The default value is false when omitted.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>false</para>
@@ -74,7 +94,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public bool? ReadOnly { get; set; }
 
                 /// <summary>
-                /// <para>The domain name of the access point. This parameter is required for each mount item. It is the DomainName in the response of the NAS ListAccessPoints operation and does not include a protocol, port, or path.</para>
+                /// <para>The domain name of the access point. It is required for each mount item and verified by the backend. It is the DomainName from the NAS ListAccessPoints response and does not include a protocol, port, or path.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>ap-0123456789abcdef0.0123456789-vlm36.cn-hangzhou.nas.aliyuncs.com</para>
@@ -93,7 +113,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public UpdateCustomAgentRequestBodyArtifact Artifact { get; set; }
             public class UpdateCustomAgentRequestBodyArtifact : TeaModel {
                 /// <summary>
-                /// <para>The code package deployment configuration. This parameter is mutually exclusive with container. You must specify sourceUri, languageRuntime, and entrypoint at the same time, and fill in artifact.port. ZIP and TAR.GZ formats are supported. Dependencies must be provided by the caller within the package.</para>
+                /// <para>The code package deployment configuration. This parameter is mutually exclusive with container. You must specify sourceUri, languageRuntime, and entrypoint at the same time, and specify artifact.port. ZIP and TAR.GZ formats are supported. Dependencies must be provided by the caller within the package.</para>
                 /// </summary>
                 [NameInMap("code")]
                 [Validation(Required=false)]
@@ -110,7 +130,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public string Entrypoint { get; set; }
 
                     /// <summary>
-                    /// <para>The identifier of the code runtime environment, such as python3.12. When you create or switch the environment, use the identifier returned by ListAgentCodeRuntimes. The identifier is verified by the current version catalog and is not a fixed enum value.</para>
+                    /// <para>The identifier of the code runtime environment, such as python3.12. When you create or switch the environment, use the identifier returned by ListAgentCodeRuntimes. The identifier is verified by the current version catalog and is not a fixed enumeration.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>python3.12</para>
@@ -149,7 +169,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public string AccountType { get; set; }
 
                     /// <summary>
-                    /// <para>The optional executable program and startup parameters. If specified, this parameter must be a non-empty string. If you submit the container object but do not specify entrypoint, the default startup method of the image is used. Quotes and escape characters are supported. Variables, pipes, and logical operations are not automatically expanded.</para>
+                    /// <para>The optional executable program and startup parameters. If specified, this parameter must be a non-empty string. If you submit the container object without specifying entrypoint, the default startup method of the image is used. Quotes and escape characters are supported. Variables, pipes, and logical operations are not automatically expanded.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>python app.py</para>
@@ -209,12 +229,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public string Tag { get; set; }
 
                     /// <summary>
-                    /// <para>The type of the image source. Valid values:</para>
-                    /// <list type="bullet">
-                    /// <item><description>acr: ACR image.</description></item>
-                    /// <item><description>custom: Custom image source.
-                    /// For the corresponding source configurations, refer to the descriptions of artifact.container and customImage.</description></item>
-                    /// </list>
+                    /// <para>The type of the image source. A value of acr indicates an ACR image. A value of custom indicates a custom image source. For the configuration of the corresponding source, see the descriptions of artifact.container and customImage.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>acr</para>
@@ -238,14 +253,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             }
 
             /// <summary>
-            /// <para>If omitted, the original source is retained. A complete submission indicates that the custom image is actively updated. You do not need to submit this parameter if only the port and startup command are changed.</para>
+            /// <para>Omitting it retains the source. Submitting it completely indicates actively updating the custom image. You do not need to submit it if only the port and startup command change.</para>
             /// </summary>
             [NameInMap("customImage")]
             [Validation(Required=false)]
             public UpdateCustomAgentRequestBodyCustomImage CustomImage { get; set; }
             public class UpdateCustomAgentRequestBodyCustomImage : TeaModel {
                 /// <summary>
-                /// <para>The image address. This parameter is required and verified by the backend when submitting <c>customImage</c>. It must be a complete registry[:port]/repository:tag or registry[:port]/repository@sha256:digest format. Multi-level paths are supported. It does not include a protocol or user information.</para>
+                /// <para>Required when submitting customImage and verified by the backend. It is the complete registry[:port]/repository:tag or registry[:port]/repository@sha256:digest. It supports multi-level paths and does not include a protocol or user information.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>registry.example.com/team/agent:v1</para>
@@ -255,7 +270,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string Image { get; set; }
 
                 /// <summary>
-                /// <para>The password or token for the repository.</para>
+                /// <para>The password or token for the current repository.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>example-registry-token</para>
@@ -265,14 +280,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string Password { get; set; }
 
                 /// <summary>
-                /// <para>The independent pull network configuration. This parameter is required and verified by the backend when submitting <c>customImage</c>. For public networks, only pass type=public.</para>
+                /// <para>Required when submitting customImage and verified by the backend. It is the complete independent pull network configuration. For the public network, only pass type=public.</para>
                 /// </summary>
                 [NameInMap("pullNetwork")]
                 [Validation(Required=false)]
                 public UpdateCustomAgentRequestBodyCustomImagePullNetwork PullNetwork { get; set; }
                 public class UpdateCustomAgentRequestBodyCustomImagePullNetwork : TeaModel {
                     /// <summary>
-                    /// <para>The vSwitch ID. This parameter is required when type is set to vpc. It must belong to the selected VPC.</para>
+                    /// <para>Required when type=vpc. It must belong to the selected VPC.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>sg-example</para>
@@ -282,7 +297,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public string SecurityGroupId { get; set; }
 
                     /// <summary>
-                    /// <para>The type of the pull network. This parameter is required and verified by the backend when submitting <c>pullNetwork</c>. The default value for new creations is public network, which is independent of the agent runtime network.</para>
+                    /// <para>Required when submitting pullNetwork and verified by the backend. The default is the public network for new creations. It is independent of the agent runtime network.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>public</para>
@@ -292,7 +307,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public string Type { get; set; }
 
                     /// <summary>
-                    /// <para>The vSwitch ID. This parameter is required when type is set to vpc. It must belong to the selected VPC.</para>
+                    /// <para>Required when type=vpc. It must belong to the selected VPC.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>vsw-example</para>
@@ -302,7 +317,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public string VSwitchId { get; set; }
 
                     /// <summary>
-                    /// <para>The VPC ID. This parameter is required when type is set to vpc. The associated account and region are verified by the backend.</para>
+                    /// <para>Required when type=vpc. The associated account and region are verified by the backend.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>vpc-example</para>
@@ -324,7 +339,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public bool? SkipTlsVerify { get; set; }
 
                 /// <summary>
-                /// <para>The username for the repository.</para>
+                /// <para>The username for the current repository.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>reader</para>
@@ -336,7 +351,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             }
 
             /// <summary>
-            /// <para>The description of the agent purpose. The maximum length is 1024 characters after leading and trailing spaces are removed. If omitted, the original value is retained. Pass null to clear the description.</para>
+            /// <para>The description of the agent purpose. The maximum length is 1024 characters after removing leading and trailing spaces. Omitting it retains the original value. Passing null clears the description.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Custom agent that provides conversation services</para>
@@ -346,14 +361,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>The user environment variable configuration for the agent process. If the entire environment object is omitted, the original values are retained. If variables is provided, the entire list is replaced, and the variables to be retained must be submitted together. Setting variables to an empty array [], setting environment to null, or providing environment but omitting variables clears the user-configured environment variables.</para>
+            /// <para>The user environment variable configuration for the agent process. If the entire environment object is omitted, the original value is retained. If variables is provided, the list is replaced as a whole, and the variables to be retained must be submitted together. Setting variables to an empty array, setting environment to null, or providing environment but omitting variables clears the user-configured environment variables.</para>
             /// </summary>
             [NameInMap("environment")]
             [Validation(Required=false)]
             public UpdateCustomAgentRequestBodyEnvironment Environment { get; set; }
             public class UpdateCustomAgentRequestBodyEnvironment : TeaModel {
                 /// <summary>
-                /// <para>The complete list of user environment variables. A non-empty list replaces the original list entirely, and an empty array clears the list. The name of each item must be non-empty and unique in the list. The value must be a string, and empty strings are allowed.</para>
+                /// <para>The complete list of user environment variables. A non-empty list replaces the original list as a whole, and an empty array clears the list. The name of each item must be non-empty and unique in the list. The value must be a string, and empty strings are allowed.</para>
                 /// </summary>
                 [NameInMap("variables")]
                 [Validation(Required=false)]
@@ -386,7 +401,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             }
 
             /// <summary>
-            /// <para>The optional HTTP health check configuration. When this object is provided, port is required, and unspecified items use default values. Omitting this field during creation means no configuration is applied. During an update, omitting this top-level field retains the original configuration, and passing null removes the health check.</para>
+            /// <para>The optional HTTP health check configuration. If this object is provided, the port field is required, and other unspecified fields use default values. Omitting this field during creation means no health check is configured. During an update, omitting this top-level field retains the original configuration, while passing null removes the health check.</para>
             /// </summary>
             [NameInMap("healthCheck")]
             [Validation(Required=false)]
@@ -395,7 +410,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 /// <term><b>Obsolete</b></term>
                 /// 
                 /// <summary>
-                /// <para>This parameter does not take effect. Omit this parameter.</para>
+                /// <para>This parameter is currently invalid. Omit this field.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -426,7 +441,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string Path { get; set; }
 
                 /// <summary>
-                /// <para>The port accessed for health checks. This parameter is required when health checks are configured. Valid values: 1 to 65535.</para>
+                /// <para>The port accessed for health checks. This field is required when configuring a health check. Valid values: 1 to 65535.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>8080</para>
@@ -436,7 +451,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public int? Port { get; set; }
 
                 /// <summary>
-                /// <para>The timeout period for a single health check, in seconds. It must be a positive integer and less than intervalSeconds. If omitted, the default value is 2.</para>
+                /// <para>The timeout for a single health check, in seconds. It must be a positive integer and less than intervalSeconds. If omitted, the default value is 2.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2</para>
@@ -446,7 +461,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public int? TimeoutSeconds { get; set; }
 
                 /// <summary>
-                /// <para>The number of consecutive health check failures required to mark the target as unhealthy. It must be a positive integer. If omitted, the default value is 3.</para>
+                /// <para>The number of consecutive health check failures required to mark the instance as unhealthy. It must be a positive integer. If omitted, the default value is 3.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>3</para>
@@ -458,14 +473,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             }
 
             /// <summary>
-            /// <para>The agent log delivery configuration. You can specify the Simple Log Service project and Logstore. After a successful creation or update, verify whether logs are delivered normally.</para>
+            /// <para>The agent log delivery configuration. You can specify the Simple Log Service project and Logstore. After a successful creation or update, verify whether logs are delivered properly.</para>
             /// </summary>
             [NameInMap("logging")]
             [Validation(Required=false)]
             public UpdateCustomAgentRequestBodyLogging Logging { get; set; }
             public class UpdateCustomAgentRequestBodyLogging : TeaModel {
                 /// <summary>
-                /// <para>The Simple Log Service log delivery destination. When you update this object, project and logstore must be provided at the same time and cannot be empty.</para>
+                /// <para>The Simple Log Service log delivery destination. When you update this object, you must specify both project and logstore, and they cannot be empty.</para>
                 /// </summary>
                 [NameInMap("sls")]
                 [Validation(Required=false)]
@@ -496,7 +511,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             }
 
             /// <summary>
-            /// <para>The name of the custom code or image agent. The length is 1 to 128 characters after leading and trailing spaces are removed. The name must be unique within the same workspace. If omitted, the original value is retained. It cannot be null or a blank name.</para>
+            /// <para>The name of the custom code or image agent. The length is 1 to 128 characters after removing leading and trailing spaces. It cannot be duplicated in the same workspace. Omitting it retains the original value. It cannot be null or a blank name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>my-custom-agent</para>
@@ -506,7 +521,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The network access configuration of the agent. When this object is provided, omitted access items are treated as allowed. The actual accessible range is still limited by the network configuration of the workspace. To retain the original restrictions during an update, specify both accessInternet and accessVpc.</para>
+            /// <para>The network access configuration of the agent. When this object is provided, omitted access items are processed as allowed. The actual accessible range is still limited by the network configuration of the workspace. To retain the original restrictions during an update, specify both accessInternet and accessVpc.</para>
             /// </summary>
             [NameInMap("network")]
             [Validation(Required=false)]
@@ -536,7 +551,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public UpdateCustomAgentRequestBodyNetworkAccessVpc AccessVpc { get; set; }
                 public class UpdateCustomAgentRequestBodyNetworkAccessVpc : TeaModel {
                     /// <summary>
-                    /// <para>Specifies whether to allow the agent to access the user VPC configured in the workspace. A Boolean value must be provided when you configure accessVpc. For this configuration to take effect, the workspace must also allow VPC access.</para>
+                    /// <para>Specifies whether to allow the agent to access the user VPC configured for the workspace. A Boolean value must be provided when you configure accessVpc. For this configuration to take effect, the workspace must also allow VPC access.</para>
                     /// </summary>
                     [NameInMap("enabled")]
                     [Validation(Required=false)]
@@ -570,7 +585,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public List<UpdateCustomAgentRequestBodyOssMounts> OssMounts { get; set; }
             public class UpdateCustomAgentRequestBodyOssMounts : TeaModel {
                 /// <summary>
-                /// <para>The name of the OSS bucket. This parameter is required for each mount item. The name must be 3 to 63 characters in length and can contain only lowercase letters, digits, and hyphens. It cannot start or end with a hyphen.</para>
+                /// <para>The name of the OSS bucket. This field is required for each mount item. The name must be 3 to 63 characters in length and can contain only lowercase letters, digits, and hyphens. It cannot start or end with a hyphen.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>my-agent-data</para>
@@ -580,7 +595,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string BucketName { get; set; }
 
                 /// <summary>
-                /// <para>The absolute mount path in the container, such as /data/train. Mount targets must not be duplicated or form parent-child directory overwrites, and must avoid platform reserved directories.</para>
+                /// <para>The absolute mount path in the container, such as /data/train. Mount targets must not be duplicated or form parent-child overrides, and must avoid platform reserved directories.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>/mnt/oss/train</para>
@@ -590,7 +605,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string MountPath { get; set; }
 
                 /// <summary>
-                /// <para>The non-empty relative object directory prefix in the bucket. This parameter is required for each mount item.</para>
+                /// <para>This field is required for each OSS mount item. Pass / to mount the entire bucket, or pass a non-empty object prefix such as datasets/train. Path segments like .. are not supported.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>datasets/train</para>
@@ -600,7 +615,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string Path { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether the mount is read-only. A value of true indicates read-only, and a value of false indicates read and write. If omitted, the default value is false.</para>
+                /// <para>Specifies whether the mount is read-only. true indicates read-only, and false indicates read and write. The default value is false when omitted.</para>
                 /// </summary>
                 [NameInMap("readOnly")]
                 [Validation(Required=false)]
@@ -630,7 +645,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public List<UpdateCustomAgentRequestBodyProtocolPaths> Paths { get; set; }
                 public class UpdateCustomAgentRequestBodyProtocolPaths : TeaModel {
                     /// <summary>
-                    /// <para>The usage description of the current API path.</para>
+                    /// <para>The purpose description of the current API path.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>AG-UI conversation API</para>
@@ -655,9 +670,9 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 /// <summary>
                 /// <para>The invocation protocol type. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>agui: AG-UI protocol</description></item>
-                /// <item><description>openai-chat-completion: OpenAI Chat Completions compatible protocol</description></item>
-                /// <item><description>custom: custom protocol</description></item>
+                /// <item><description>agui: AG-UI protocol.</description></item>
+                /// <item><description>openai-chat-completion: OpenAI Chat Completions compatible protocol.</description></item>
+                /// <item><description>custom: Custom protocol.</description></item>
                 /// </list>
                 /// <para>This parameter is required.</para>
                 /// 
@@ -671,7 +686,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             }
 
             /// <summary>
-            /// <para>The ARN of the RAM role that the agent uses to access user cloud resources. The role must have the permissions to access the cloud resources.</para>
+            /// <para>The ARN of the RAM role used by the agent to access user cloud resources. The role must have the permissions to access the cloud resources.</para>
             /// 
             /// <b>Example:</b>
             /// <para>acs:ram::1234567890123456:role/agentcore-runtime-role</para>
@@ -681,27 +696,24 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string RoleArn { get; set; }
 
             /// <summary>
-            /// <para>The runtime configuration. If the entire object is omitted, the original configuration is retained. If this object is provided, specify compute and sessionPolicy at the same time. Omitted fields in hpa use default values.</para>
+            /// <para>The runtime configuration. If a complete configuration already exists, the server merges the submitted fields with the original configuration for verification. You can specify only compute, sessionPolicy, or hpa. Omitted fields retain their original values. When you set the configuration for the first time or reset it after clearing, you must specify both compute and sessionPolicy. To clear the entire configuration, explicitly set runtime to null. You cannot clear compute or sessionPolicy individually.</para>
+            /// 
+            /// <b>if can be null:</b>
+            /// <c>true</c>
             /// </summary>
             [NameInMap("runtime")]
             [Validation(Required=false)]
             public UpdateCustomAgentRequestBodyRuntime Runtime { get; set; }
             public class UpdateCustomAgentRequestBodyRuntime : TeaModel {
                 /// <summary>
-                /// <para>The compute resource configuration of the agent runtime instance.</para>
-                /// <para>This parameter is required.</para>
+                /// <para>The compute specification. If a complete runtime configuration already exists, you can update this parameter individually. If omitted, the original value is retained. When you submit compute, you must specify computeClass.</para>
                 /// </summary>
                 [NameInMap("compute")]
                 [Validation(Required=false)]
                 public UpdateCustomAgentRequestBodyRuntimeCompute Compute { get; set; }
                 public class UpdateCustomAgentRequestBodyRuntimeCompute : TeaModel {
                     /// <summary>
-                    /// <para>The computing specification. Valid values:</para>
-                    /// <list type="bullet">
-                    /// <item><description>INTERACTIVE: 1 vCPU and 2 GiB of memory.</description></item>
-                    /// <item><description>STANDARD: 2 vCPUs and 4 GiB of memory.</description></item>
-                    /// <item><description>HEAVY: 4 vCPUs and 8 GiB of memory.</description></item>
-                    /// </list>
+                    /// <para>The compute specification. Valid values: INTERACTIVE: 1 vCPU and 2 GiB of memory; STANDARD: 2 vCPUs and 4 GiB of memory; HEAVY: 4 vCPUs and 8 GiB of memory.</para>
                     /// <para>This parameter is required.</para>
                     /// 
                     /// <b>Example:</b>
@@ -714,32 +726,37 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 }
 
                 /// <summary>
-                /// <para>The elastic and session configuration. Omitted fields use default values. To retain the original policy during an update, submit the complete hpa object or omit the entire runtime object.</para>
+                /// <para>The elasticity and session configuration. Fields are merged, and omitted items retain their original values. You can update the concurrency limit or idle timeout individually without submitting enabled or the upper and lower limits of the instance count. For the default endpoints of Router and hybrid ingress, use UpdateServiceEndpoint to switch elasticity.</para>
                 /// </summary>
                 [NameInMap("hpa")]
                 [Validation(Required=false)]
                 public UpdateCustomAgentRequestBodyRuntimeHpa Hpa { get; set; }
                 public class UpdateCustomAgentRequestBodyRuntimeHpa : TeaModel {
                     /// <summary>
-                    /// <para>Specifies whether to enable elastic scaling. Default value: false.</para>
-                    /// <para>This parameter is required.</para>
+                    /// <para>The elasticity switch. For Router and hybrid ingress, omit this field or keep the original value, and use UpdateServiceEndpoint to switch the switch. Direct switching returns InvalidParameter.Runtime.Hpa.Enabled. For compatibility with legacy forms, if you submit runtime.compute.computeClass, enabled=true, and the other four non-empty HPA fields at the same time, the original switch is retained. If the original value is false, the return value and query result remain false even if the update is successful. For pure GATEWAY_API default ingress, you can modify the switch by using this operation.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>false</para>
                     /// </summary>
                     [NameInMap("enabled")]
                     [Validation(Required=false)]
                     public bool? Enabled { get; set; }
 
                     /// <summary>
-                    /// <para>The maximum number of concurrent sessions allowed for a single instance. Valid values: 1 to 20. Default value: 20.</para>
+                    /// <para>The upper limit of concurrent sessions per instance. Valid values: 1 to 100. If omitted, the original value is retained. If you explicitly pass null, the value is restored to 20. For example, if the original value is 5 and you only update the idle timeout, the value remains 5.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>20</para>
+                    /// 
+                    /// <b>if can be null:</b>
+                    /// <c>true</c>
                     /// </summary>
                     [NameInMap("maxConcurrentSessionsPerSandbox")]
                     [Validation(Required=false)]
                     public int? MaxConcurrentSessionsPerSandbox { get; set; }
 
                     /// <summary>
-                    /// <para>The upper limit of the number of instances. Valid values: 0 to 100. Default value: 10. The value cannot be less than minSandboxCount.</para>
+                    /// <para>The upper limit of the instance count. Valid values: 0 to 100. The value cannot be less than the updated lower limit. If omitted, the original value is retained. You can modify this parameter when the default endpoint inherits the agent configuration. If an independent elastic policy already exists, use UpdateServiceEndpoint to modify it.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>10</para>
@@ -749,7 +766,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public int? MaxSandboxCount { get; set; }
 
                     /// <summary>
-                    /// <para>The lower limit of the number of instances. Valid values: 0 to 100. Default value: 1. The value cannot be greater than maxSandboxCount.</para>
+                    /// <para>The lower limit of the instance count. Valid values: 0 to 100. The value cannot exceed the updated upper limit. If omitted, the original value is retained. You can modify this parameter when the default endpoint inherits the agent configuration. If an independent elastic policy already exists, use UpdateServiceEndpoint to modify it.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1</para>
@@ -759,10 +776,13 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public int? MinSandboxCount { get; set; }
 
                     /// <summary>
-                    /// <para>The maximum idle time of a session, in seconds. Valid values: 60 to 86400. Default value: 600.</para>
+                    /// <para>The session idle timeout, in seconds. Valid values: 20 to 86400. If omitted, the original value is retained. If you explicitly pass null, the value is restored to 600 seconds. For example, if the original value is 3600 and you only update the concurrency limit, the value remains 3600.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>600</para>
+                    /// 
+                    /// <b>if can be null:</b>
+                    /// <c>true</c>
                     /// </summary>
                     [NameInMap("sessionTtlSeconds")]
                     [Validation(Required=false)]
@@ -771,15 +791,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 }
 
                 /// <summary>
-                /// <para>The session policy configuration, which is used to set the session association method for requests.</para>
-                /// <para>This parameter is required.</para>
+                /// <para>The session policy. If a complete runtime configuration already exists, you can update this parameter individually. If omitted, the original value is retained. When you submit sessionPolicy, you must specify type.</para>
                 /// </summary>
                 [NameInMap("sessionPolicy")]
                 [Validation(Required=false)]
                 public UpdateCustomAgentRequestBodyRuntimeSessionPolicy SessionPolicy { get; set; }
                 public class UpdateCustomAgentRequestBodyRuntimeSessionPolicy : TeaModel {
                     /// <summary>
-                    /// <para>The name of the request header for session identification. This parameter is required when type is set to ISOLATED_HEADER_FIELD and must be a valid HTTP request header name. Do not specify this parameter for other policies.</para>
+                    /// <para>The name of the request header used for session identification. This parameter is required when type is set to ISOLATED_HEADER_FIELD and must be a valid HTTP request header name. Do not specify this parameter for other policies.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>X-Session-Id</para>
@@ -789,13 +808,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public string HeaderName { get; set; }
 
                     /// <summary>
-                    /// <para>The session policy type. Valid values:</para>
-                    /// <list type="bullet">
-                    /// <item><description>AFFINITY: Session affinity.</description></item>
-                    /// <item><description>ISOLATED_HEADER_FIELD: Associates sessions by using the request header specified by headerName.</description></item>
-                    /// <item><description>ISOLATED_COOKIE: Not recommended.</description></item>
-                    /// <item><description>DISABLED: A compatibility option. The response returns AFFINITY.</description></item>
-                    /// </list>
+                    /// <para>The type of the session policy. Valid values: AFFINITY: session affinity; ISOLATED_HEADER_FIELD: uses the request header specified by headerName to associate sessions; ISOLATED_COOKIE: not recommended; DISABLED: compatibility option, where the response returns AFFINITY.</para>
                     /// <para>This parameter is required.</para>
                     /// 
                     /// <b>Example:</b>
@@ -810,7 +823,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             }
 
             /// <summary>
-            /// <para>Specifies whether to use the image cache. If not passed during an update, the original value is retained. Explicit true or false settings do not automatically default to false. The new contract rejects null and invalid types. Existing compatible endpoints are processed according to migration agreements.</para>
+            /// <para>If not passed during an update, the original value is retained. Explicit true or false settings do not automatically default to false. New contracts reject null and invalid types. Existing compatible entry points are processed according to migration agreements. In the current phase, the custom source is normalized to false by the console and omitted by the frontend. Explicit true is rejected. Platform copies are still retained.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -820,7 +833,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public bool? UseImageCache { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to mount workspace storage. If omitted, the original value is retained. A value of true indicates that the platform or private OSS configured for the current workspace is mounted. A value of false indicates that mounting is disabled and existing files are retained. The configuration takes effect when the corresponding version is deployed.</para>
+            /// <para>Specifies whether to mount the workspace storage.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -832,7 +845,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         }
 
         /// <summary>
-        /// <para>The idempotency token passed as a query parameter. This parameter is required when explicitly submitting customImage or container.type=custom, and is optional for ACR image and code package submissions. The token must be 1 to 128 characters in length and can contain letters, digits, periods, underscores, colons, and hyphens. Reuse the same token for retries of the same submission. Using the same token for different parameters will be rejected.</para>
+        /// <para>The idempotency token passed as a query parameter. This field is required when explicitly submitting customImage or container.type=custom, and optional for ACR image and code package submissions. The token must be 1 to 128 characters in length and can contain letters, digits, periods, underscores, colons, and hyphens. Reuse the same token for retries of the same submission. Using the same token with different parameters will be rejected.</para>
         /// 
         /// <b>Example:</b>
         /// <para>custom-agent-request-20261010-001</para>

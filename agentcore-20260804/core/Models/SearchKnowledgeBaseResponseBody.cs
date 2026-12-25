@@ -74,6 +74,16 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string ChunkToken { get; set; }
 
                 /// <summary>
+                /// <para>TEXT 表示正文，IMAGE 表示独立图片或文档中的图片，AUDIO 和 VIDEO 表示音视频片段。省略时按 TEXT 处理。</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>IMAGE</para>
+                /// </summary>
+                [NameInMap("chunkType")]
+                [Validation(Required=false)]
+                public string ChunkType { get; set; }
+
+                /// <summary>
                 /// <para>The chunk content that has passed permission, enablement status, and published version validations.</para>
                 /// 
                 /// <b>Example:</b>
@@ -84,6 +94,36 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string Content { get; set; }
 
                 /// <summary>
+                /// <para>OCR 为识别文字，CAPTION 为图注，OCR_AND_CAPTION 为两者合并，ASR 为转写，SUBTITLE 为字幕，MIXED 为多来源，NONE 为无文字。</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>OCR</para>
+                /// </summary>
+                [NameInMap("contentSource")]
+                [Validation(Required=false)]
+                public string ContentSource { get; set; }
+
+                /// <summary>
+                /// <para>签名地址对应媒体文件的 MIME 类型。</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>video/mp4</para>
+                /// </summary>
+                [NameInMap("contentType")]
+                [Validation(Required=false)]
+                public string ContentType { get; set; }
+
+                /// <summary>
+                /// <para>媒体签名地址过期的 UTC 时间。</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>2026-12-17T10:00:45Z</para>
+                /// </summary>
+                [NameInMap("expiresAt")]
+                [Validation(Required=false)]
+                public string ExpiresAt { get; set; }
+
+                /// <summary>
                 /// <para>The file name that matches the published original file. It is not affected by changes to the asset display name.</para>
                 /// 
                 /// <b>Example:</b>
@@ -92,6 +132,135 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 [NameInMap("fileName")]
                 [Validation(Required=false)]
                 public string FileName { get; set; }
+
+                /// <summary>
+                /// <para>文档页码、段落、整图或音视频起止时间。</para>
+                /// </summary>
+                [NameInMap("location")]
+                [Validation(Required=false)]
+                public SearchKnowledgeBaseResponseBodyDataChunksLocation Location { get; set; }
+                public class SearchKnowledgeBaseResponseBodyDataChunksLocation : TeaModel {
+                    /// <summary>
+                    /// <para>相对于页面左上角，依次为左、上、右、下边界，无法定位时省略。</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>[50,80,850,620]</para>
+                    /// </summary>
+                    [NameInMap("boxPx")]
+                    [Validation(Required=false)]
+                    public List<int?> BoxPx { get; set; }
+
+                    /// <summary>
+                    /// <para>相对原始媒体起点的毫秒数。</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>768000</para>
+                    /// </summary>
+                    [NameInMap("endMs")]
+                    [Validation(Required=false)]
+                    public long? EndMs { get; set; }
+
+                    /// <summary>
+                    /// <para>图片在对应位置的序号，从 1 开始。</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>1</para>
+                    /// </summary>
+                    [NameInMap("figure")]
+                    [Validation(Required=false)]
+                    public int? Figure { get; set; }
+
+                    /// <summary>
+                    /// <para>page 表示页，slide 表示幻灯片，paragraph 表示段落，image 表示整图，time 表示时间区间。</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>page</para>
+                    /// </summary>
+                    [NameInMap("kind")]
+                    [Validation(Required=false)]
+                    public string Kind { get; set; }
+
+                    /// <summary>
+                    /// <para>视觉检索命中视频画面的毫秒位置。</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>754000</para>
+                    /// </summary>
+                    [NameInMap("matchedFrameMs")]
+                    [Validation(Required=false)]
+                    public long? MatchedFrameMs { get; set; }
+
+                    /// <summary>
+                    /// <para>从 1 开始，仅在 kind 为 page 时返回。</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>3</para>
+                    /// </summary>
+                    [NameInMap("page")]
+                    [Validation(Required=false)]
+                    public int? Page { get; set; }
+
+                    /// <summary>
+                    /// <para>依次为宽和高，无法定位页面时省略。</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>[1200,1600]</para>
+                    /// </summary>
+                    [NameInMap("pageSizePx")]
+                    [Validation(Required=false)]
+                    public List<int?> PageSizePx { get; set; }
+
+                    /// <summary>
+                    /// <para>从 1 开始，仅在 kind 为 paragraph 时返回。</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>5</para>
+                    /// </summary>
+                    [NameInMap("paragraph")]
+                    [Validation(Required=false)]
+                    public int? Paragraph { get; set; }
+
+                    /// <summary>
+                    /// <para>从 1 开始，仅在 kind 为 slide 时返回。</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>2</para>
+                    /// </summary>
+                    [NameInMap("slide")]
+                    [Validation(Required=false)]
+                    public int? Slide { get; set; }
+
+                    /// <summary>
+                    /// <para>相对原始媒体起点的毫秒数。</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>750000</para>
+                    /// </summary>
+                    [NameInMap("startMs")]
+                    [Validation(Required=false)]
+                    public long? StartMs { get; set; }
+
+                }
+
+                /// <summary>
+                /// <para>有效期 15 分钟。拥有目标知识库 agentcore:GetChunkMediaUrl 权限的用户可将此令牌原样传给 GetChunkMediaUrl，获取该切片的媒体签名地址。过期后请重新查询。</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>mt-example</para>
+                /// </summary>
+                [NameInMap("mediaToken")]
+                [Validation(Required=false)]
+                public string MediaToken { get; set; }
+
+                /// <summary>
+                /// <para>URL 模式直返的媒体签名地址，有效期 15 分钟，以 expiresAt 为准。请勿持久保存或写入日志。</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para><a href="https://example.com/media/clip.mp4">https://example.com/media/clip.mp4</a></para>
+                /// </summary>
+                [NameInMap("mediaUrl")]
+                [Validation(Required=false)]
+                public string MediaUrl { get; set; }
 
                 /// <summary>
                 /// <para>The ranking score interpreted by scoreType. It is not guaranteed to be normalized and cannot be directly compared across different modes or queries.</para>
@@ -149,6 +318,16 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     [NameInMap("vector")]
                     [Validation(Required=false)]
                     public double? Vector { get; set; }
+
+                    /// <summary>
+                    /// <para>图文模型的视觉向量通道归一化分数，仅视觉向量命中时返回。</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>0.85</para>
+                    /// </summary>
+                    [NameInMap("visual")]
+                    [Validation(Required=false)]
+                    public double? Visual { get; set; }
 
                 }
 

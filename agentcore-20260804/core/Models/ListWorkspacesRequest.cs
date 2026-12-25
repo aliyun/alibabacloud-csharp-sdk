@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The cursor used to query the next page.</para>
+        /// <para>The cursor for querying the next page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>d29ya3NwYWNlLW9mZnNldDoyMA</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>If specified, only workspaces that belong to the resource group are returned.</para>
+        /// <para>If specified, only workspaces that belong to this resource group are returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rg-acfm1234567890</para>

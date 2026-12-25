@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public CreateWorkspaceRequestBody Body { get; set; }
         public class CreateWorkspaceRequestBody : TeaModel {
             /// <summary>
-            /// <para>The name of the existing AgentSpace of the user. If this parameter is specified, the workspace is directly bound to the AgentSpace without creating a new one. The CloudMonitor workspace to which the AgentSpace belongs is subject to the server-side reverse lookup result, and the CmsWorkspace parameter does not need to be verified. When the workspace is deleted, it is only unbound, and the AgentSpace is not deleted. The AgentSpace must match the current account and region, and the associated CloudMonitor workspace must be obtained through reverse lookup. Otherwise, InvalidParameter is returned.</para>
+            /// <para>If this parameter is specified, the workspace is directly bound to the specified AgentSpace, and a new one is not created. The CMS workspace to which the AgentSpace belongs is subject to the server-side reverse lookup result, and CmsWorkspace does not need to be verified in this case. When the workspace is deleted, it is only unbound, and the AgentSpace is not deleted. The specified AgentSpace must match the current account and region, and the associated CMS workspace must be obtained through reverse lookup. Otherwise, InvalidParameter is returned.</para>
             /// 
             /// <b>Example:</b>
             /// <para>my-agent-space</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string AgentSpace { get; set; }
 
             /// <summary>
-            /// <para>The name of the existing CloudMonitor workspace of the user. If this parameter is specified, the workspace is bound to the CloudMonitor workspace, and the platform does not create a new one. When the workspace is deleted, it is only unbound, and the CloudMonitor workspace is not deleted. The CloudMonitor workspace must match the current account and region. Otherwise, InvalidParameter is returned.</para>
+            /// <para>If this parameter is specified, the workspace is bound to the specified CMS workspace, and the platform does not create a new one. When the workspace is deleted, it is only unbound, and the CMS workspace is not deleted. The specified CMS workspace must match the current account and region. Otherwise, InvalidParameter is returned.</para>
             /// 
             /// <b>Example:</b>
             /// <para>my-cms-workspace</para>
@@ -55,7 +55,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public CreateWorkspaceRequestBodyNetworkConfiguration NetworkConfiguration { get; set; }
             public class CreateWorkspaceRequestBodyNetworkConfiguration : TeaModel {
                 /// <summary>
-                /// <para>Specifies whether to enable private network ingress access. If this parameter is set to true, a VPC must be bound. If this parameter is not specified, the default value is false.</para>
+                /// <para>Specifies whether to enable private ingress access. If you enable this feature, you must associate a VPC. If this parameter is not specified, the feature is disabled by default.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -65,7 +65,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public bool? PrivateIngressEnabled { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether to allow public network egress access from the platform. If this parameter is not specified, the default value is true. This parameter only controls whether the latest versions of managed and custom agents use the public network egress of the platform. It does not control fixed historical versions, model or MCP proxy egress, or the public network egress of the user VPC.</para>
+                /// <para>Specifies whether to allow public egress access from the platform. If this parameter is not specified, the feature is enabled by default. This parameter only controls whether the latest versions of managed and custom agents use the public egress of the platform. It does not control fixed historical versions, model or MCP proxy egress, or the public egress of the user VPC.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -75,7 +75,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public bool? PublicEgressEnabled { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether to allow public network ingress access. If this parameter is not specified, the default value is true. If this parameter is set to false, the public network entrances of all agent endpoints in the workspace are closed. If this parameter is set to true again, the original public network entrances are restored. INNER_DIRECT and user VPC entrances are not affected. Collaboration and Element Web entrances are not controlled by this parameter. If this parameter is set to false, the workspace VPC must be enabled.</para>
+                /// <para>Specifies whether to allow public ingress access. If this parameter is not specified, the feature is enabled by default. If you disable this feature, the public ingress endpoints of all agent endpoints in the workspace are closed. If you re-enable this feature, the original public ingress endpoints are restored. INNER_DIRECT and user VPC ingress endpoints are not affected. Collaboration and Element Web ingress endpoints are not controlled by this parameter. If this parameter is set to false, the workspace VPC must be enabled.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -85,14 +85,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public bool? PublicIngressEnabled { get; set; }
 
                 /// <summary>
-                /// <para>The VPC network configuration of the user.</para>
+                /// <para>The network configuration of the user VPC.</para>
                 /// </summary>
                 [NameInMap("vpc")]
                 [Validation(Required=false)]
                 public CreateWorkspaceRequestBodyNetworkConfigurationVpc Vpc { get; set; }
                 public class CreateWorkspaceRequestBodyNetworkConfigurationVpc : TeaModel {
                     /// <summary>
-                    /// <para>The ID of the security group bound to the egress direction of the user VPC. If this parameter is omitted, the platform creates an exclusive common egress security group for the workspace in the VPC. If this parameter is specified, the system verifies that the security group exists and matches the tenant, region, and VPC of the workspace. Otherwise, InvalidParameter is returned. The ingress and egress directions are independent of each other, and the same security group ID can be specified for both directions.</para>
+                    /// <para>The ID of the security group bound to the egress direction of the user VPC. If this parameter is not specified, the platform creates an exclusive standard egress security group for the workspace in the VPC. If this parameter is specified, the system verifies that the security group exists and matches the tenant, region, and VPC of the workspace. Otherwise, InvalidParameter is returned. The ingress and egress directions are independent of each other, and you can specify the same security group ID for both directions.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>sg-bp1234567890</para>
@@ -112,7 +112,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public bool? Enabled { get; set; }
 
                     /// <summary>
-                    /// <para>The ID of the security group bound to the ingress direction of the user VPC. If this parameter is omitted, the platform creates an exclusive common ingress security group for the workspace, which is bound to the dedicated endpoint of the workspace when the VPC ingress is enabled. If this parameter is specified, the system verifies that the security group exists and matches the tenant, region, and VPC of the workspace. Otherwise, InvalidParameter is returned. If the workspace is bound to a VPC but the ingress is not enabled, you can save the ingress security group selection first, and the endpoint is allocated when the ingress is enabled. The ingress and egress directions are independent of each other, and the same security group ID can be specified for both directions.</para>
+                    /// <para>The ID of the security group bound to the ingress direction of the user VPC. If this parameter is not specified, the platform creates an exclusive standard ingress security group for the workspace, which is bound to the dedicated endpoint of the workspace when VPC ingress is enabled. If this parameter is specified, the system verifies that the security group exists and matches the tenant, region, and VPC of the workspace. Otherwise, InvalidParameter is returned. If the workspace is bound to a VPC but ingress is not enabled, you can save the ingress security group selection first, and the endpoint is allocated when ingress is enabled. The ingress and egress directions are independent of each other, and you can specify the same security group ID for both directions.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>sg-bp1234567890</para>
@@ -143,7 +143,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             }
 
             /// <summary>
-            /// <para>The optional JSON string of the workspace skill security scan policy. If this parameter is omitted, the existing compatibility behavior is maintained.</para>
+            /// <para>The optional JSON string for the workspace skill security scan policy. If this parameter is not specified, the existing compatibility behavior is maintained.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;enabled&quot;:false,&quot;minBlockRiskLevel&quot;:&quot;medium&quot;,&quot;maxSkipRatio&quot;:0.8}</para>
@@ -153,7 +153,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string ScanPolicy { get; set; }
 
             /// <summary>
-            /// <para>The storage type of the workspace. PLATFORM indicates platform-managed storage, and PRIVATE indicates user-owned private Object Storage Service (OSS) storage.</para>
+            /// <para>The storage type of the workspace. PLATFORM indicates platform-managed storage, and PRIVATE indicates private OSS storage owned by the user.</para>
             /// 
             /// <b>Example:</b>
             /// <para>PRIVATE</para>
@@ -175,7 +175,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>The ID of the region where the workspace is located.</para>
+        /// <para>The region ID of the workspace.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou</para>
@@ -185,7 +185,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>Specifies the resource group to which the workspace belongs when it is created. If this parameter is omitted, the default resource group of the account is used.</para>
+        /// <para>Specifies the resource group to which the workspace belongs when you create the workspace. If this parameter is not specified, the default resource group of the account is used.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rg-acfm1234567890</para>

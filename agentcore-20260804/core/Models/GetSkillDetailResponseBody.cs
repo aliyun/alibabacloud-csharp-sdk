@@ -37,8 +37,10 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string Description { get; set; }
 
             /// <summary>
+            /// <para>The display name of the skill. This value is null if not configured.</para>
+            /// 
             /// <b>Example:</b>
-            /// <para>代码审查助手</para>
+            /// <para>Code Review Assistant</para>
             /// 
             /// <b>if can be null:</b>
             /// <c>true</c>

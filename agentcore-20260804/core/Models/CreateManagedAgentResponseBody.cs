@@ -64,6 +64,22 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public List<CreateManagedAgentResponseBodyDataAgenticFsMounts> AgenticFsMounts { get; set; }
             public class CreateManagedAgentResponseBodyDataAgenticFsMounts : TeaModel {
                 /// <summary>
+                /// <b>Example:</b>
+                /// <para>ap-0123456789abcdef0</para>
+                /// </summary>
+                [NameInMap("accessPointId")]
+                [Validation(Required=false)]
+                public string AccessPointId { get; set; }
+
+                /// <summary>
+                /// <b>Example:</b>
+                /// <para>0123456789</para>
+                /// </summary>
+                [NameInMap("fileSystemId")]
+                [Validation(Required=false)]
+                public string FileSystemId { get; set; }
+
+                /// <summary>
                 /// <para>The absolute mount path in the container, such as /data/train. Mount targets must not be duplicated or overlap in parent-child relationships, and must avoid platform-reserved directories.</para>
                 /// 
                 /// <b>Example:</b>

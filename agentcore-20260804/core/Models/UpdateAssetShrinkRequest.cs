@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
 {
     public class UpdateAssetShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>Provide at least one of the following: name, enabled, metadata, or chunkConfiguration.</para>
+        /// <para>At least one of the following fields must be provided: name, enabled, metadata, or chunkConfiguration.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("body")]

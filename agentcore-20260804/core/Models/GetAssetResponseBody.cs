@@ -37,6 +37,16 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string AssetId { get; set; }
 
             /// <summary>
+            /// <para>当前已发布的音频片段数量。</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>0</para>
+            /// </summary>
+            [NameInMap("audioChunkCount")]
+            [Validation(Required=false)]
+            public int? AudioChunkCount { get; set; }
+
+            /// <summary>
             /// <para>The effective chunking configuration used for processing this asset. Explicitly uploaded configurations take precedence over the knowledge base default values. Subsequent modifications to the knowledge base configuration do not change this snapshot.</para>
             /// </summary>
             [NameInMap("chunkConfiguration")]
@@ -156,6 +166,16 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string CreatedAt { get; set; }
 
             /// <summary>
+            /// <para>音频或视频总时长，单位为毫秒。</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>3600000</para>
+            /// </summary>
+            [NameInMap("durationMs")]
+            [Validation(Required=false)]
+            public long? DurationMs { get; set; }
+
+            /// <summary>
             /// <para>Specifies whether the asset is enabled. If disabled, the asset does not participate in regular viewing, retrieval, and downloading. Management APIs are still controlled by management permissions.</para>
             /// 
             /// <b>Example:</b>
@@ -174,6 +194,16 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             [NameInMap("fileName")]
             [Validation(Required=false)]
             public string FileName { get; set; }
+
+            /// <summary>
+            /// <para>当前已发布结果中独立图片和文档内嵌图片的切片数。无已发布图片时为 0。</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>2</para>
+            /// </summary>
+            [NameInMap("imageChunkCount")]
+            [Validation(Required=false)]
+            public int? ImageChunkCount { get; set; }
 
             /// <summary>
             /// <para>The knowledge base to which the asset belongs.</para>
@@ -318,6 +348,16 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string Status { get; set; }
 
             /// <summary>
+            /// <para>当前已发布的资产标签，未打标签时为空数组。</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>[&quot;设备维护&quot;]</para>
+            /// </summary>
+            [NameInMap("tags")]
+            [Validation(Required=false)]
+            public List<string> Tags { get; set; }
+
+            /// <summary>
             /// <para>The creation time in ISO 8601 UTC format.</para>
             /// 
             /// <b>Example:</b>
@@ -326,6 +366,16 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             [NameInMap("updatedAt")]
             [Validation(Required=false)]
             public string UpdatedAt { get; set; }
+
+            /// <summary>
+            /// <para>已发布的视频片段数量，代表帧不单独计数。</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>120</para>
+            /// </summary>
+            [NameInMap("videoChunkCount")]
+            [Validation(Required=false)]
+            public int? VideoChunkCount { get; set; }
 
             /// <summary>
             /// <para>The workspace to which the asset belongs.</para>

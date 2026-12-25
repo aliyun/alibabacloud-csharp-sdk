@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public int? ChunkSize { get; set; }
 
             /// <summary>
-            /// <para>The opaque token to be passed back as-is during updates. It is verified against the current published result at the beginning of the request. An error is reported if it has expired. After a simple enable or disable operation starts, it does not follow new results from concurrent publishing. Do not parse or generate it manually.</para>
+            /// <para>The opaque token to be passed back as-is during updates. It is verified against the current published result at the beginning of the request. An error is reported if it has expired. It does not follow new results of concurrent publishing after a pure start or stop operation. Do not parse or generate it manually.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ct-0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef</para>
@@ -65,6 +65,16 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             [NameInMap("chunkToken")]
             [Validation(Required=false)]
             public string ChunkToken { get; set; }
+
+            /// <summary>
+            /// <para>The chunk type. TEXT indicates text content, IMAGE indicates a standalone image or an image in a document, and AUDIO and VIDEO indicate audio and video clips. If omitted, it is processed as TEXT.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>IMAGE</para>
+            /// </summary>
+            [NameInMap("chunkType")]
+            [Validation(Required=false)]
+            public string ChunkType { get; set; }
 
             /// <summary>
             /// <para>The content of the currently published chunk.</para>
@@ -77,6 +87,16 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string Content { get; set; }
 
             /// <summary>
+            /// <para>The text source. OCR indicates recognized text, CAPTION indicates image captions, OCR_AND_CAPTION indicates a combination of both, ASR indicates transcription, SUBTITLE indicates subtitles, MIXED indicates multiple sources, and NONE indicates no text.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>OCR</para>
+            /// </summary>
+            [NameInMap("contentSource")]
+            [Validation(Required=false)]
+            public string ContentSource { get; set; }
+
+            /// <summary>
             /// <para>The time in ISO 8601 UTC format.</para>
             /// 
             /// <b>Example:</b>
@@ -87,7 +107,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string CreatedAt { get; set; }
 
             /// <summary>
-            /// <para>Disabled chunks do not participate in retrieval. Administrative permissions are still required for chunk O&amp;M queries.</para>
+            /// <para>Indicates whether the chunk is enabled. Disabled chunks do not participate in retrieval. Administrative permissions are still required for chunk O&amp;M queries.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -107,7 +127,126 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string FileName { get; set; }
 
             /// <summary>
-            /// <para>The location in the original file, following the EB format, such as p.3 for PDF, s.2 for PPT, or the worksheet name for tables. The old location is not returned if manual editing invalidates the mapping.</para>
+            /// <para>The document page number, paragraph, full image, or the start and end time of audio and video.</para>
+            /// </summary>
+            [NameInMap("location")]
+            [Validation(Required=false)]
+            public GetChunkResponseBodyDataLocation Location { get; set; }
+            public class GetChunkResponseBodyDataLocation : TeaModel {
+                /// <summary>
+                /// <para>The left, top, right, and bottom boundaries relative to the upper-left corner of the page in sequence. This field is omitted when the location cannot be determined.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>[50,80,850,620]</para>
+                /// </summary>
+                [NameInMap("boxPx")]
+                [Validation(Required=false)]
+                public List<int?> BoxPx { get; set; }
+
+                /// <summary>
+                /// <para>The number of milliseconds relative to the start of the original media.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>768000</para>
+                /// </summary>
+                [NameInMap("endMs")]
+                [Validation(Required=false)]
+                public long? EndMs { get; set; }
+
+                /// <summary>
+                /// <para>The 1-based sequence number of the image at the corresponding location.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>1</para>
+                /// </summary>
+                [NameInMap("figure")]
+                [Validation(Required=false)]
+                public int? Figure { get; set; }
+
+                /// <summary>
+                /// <para>The location type. page indicates a page, slide indicates a slide, paragraph indicates a paragraph, image indicates a full image, and time indicates a time interval.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>page</para>
+                /// </summary>
+                [NameInMap("kind")]
+                [Validation(Required=false)]
+                public string Kind { get; set; }
+
+                /// <summary>
+                /// <para>The millisecond position of the video frame matched by visual retrieval.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>754000</para>
+                /// </summary>
+                [NameInMap("matchedFrameMs")]
+                [Validation(Required=false)]
+                public long? MatchedFrameMs { get; set; }
+
+                /// <summary>
+                /// <para>The 1-based page number. This field is returned only when kind is page.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>3</para>
+                /// </summary>
+                [NameInMap("page")]
+                [Validation(Required=false)]
+                public int? Page { get; set; }
+
+                /// <summary>
+                /// <para>The width and height in sequence. This field is omitted when the page cannot be located.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>[1200,1600]</para>
+                /// </summary>
+                [NameInMap("pageSizePx")]
+                [Validation(Required=false)]
+                public List<int?> PageSizePx { get; set; }
+
+                /// <summary>
+                /// <para>The 1-based paragraph number. This field is returned only when kind is paragraph.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>5</para>
+                /// </summary>
+                [NameInMap("paragraph")]
+                [Validation(Required=false)]
+                public int? Paragraph { get; set; }
+
+                /// <summary>
+                /// <para>The 1-based slide number. This field is returned only when kind is slide.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>2</para>
+                /// </summary>
+                [NameInMap("slide")]
+                [Validation(Required=false)]
+                public int? Slide { get; set; }
+
+                /// <summary>
+                /// <para>The number of milliseconds relative to the start of the original media.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>750000</para>
+                /// </summary>
+                [NameInMap("startMs")]
+                [Validation(Required=false)]
+                public long? StartMs { get; set; }
+
+            }
+
+            /// <summary>
+            /// <para>The media access token. Valid for 15 minutes. Users with the agentcore:GetChunkMediaUrl permission for the target knowledge base can pass this token as-is to GetChunkMediaUrl to obtain the signed media URL for the chunk. Query again after it expires.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>mt-example</para>
+            /// </summary>
+            [NameInMap("mediaToken")]
+            [Validation(Required=false)]
+            public string MediaToken { get; set; }
+
+            /// <summary>
+            /// <para>Follows the EB location format, such as p.3 for PDF, s.2 for PPT, or the worksheet name for a spreadsheet. The previous location is not returned if manual editing invalidates the mapping.</para>
             /// 
             /// <b>Example:</b>
             /// <para>p.3</para>
@@ -117,7 +256,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string SourceLocation { get; set; }
 
             /// <summary>
-            /// <para>The hierarchical title path where the chunk is located. This field is not returned if the location cannot be determined.</para>
+            /// <para>The hierarchical heading path where the chunk is located. This field is not returned if the location cannot be determined.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Product Guide &gt; Configuration</para>
@@ -149,7 +288,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The description of the desensitization result.</para>
+        /// <para>The description of the data masking result.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>

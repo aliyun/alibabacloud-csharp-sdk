@@ -37,8 +37,10 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string CommitMsg { get; set; }
 
             /// <summary>
+            /// <para>The display name of the skill. This parameter is optional. The name can be up to 128 Unicode characters in length and cannot contain line breaks or control characters.</para>
+            /// 
             /// <b>Example:</b>
-            /// <para>代码审查助手</para>
+            /// <para>Code Review Assistant</para>
             /// </summary>
             [NameInMap("displayName")]
             [Validation(Required=false)]
