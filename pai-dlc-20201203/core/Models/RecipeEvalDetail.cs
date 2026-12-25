@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
 {
     public class RecipeEvalDetail : TeaModel {
         /// <summary>
-        /// <para>The evaluation startup command in argv format. This parameter is optional. If left empty, the template does not specify a command, and the caller must provide it when creating a job. The string-type pai.entrypoint at the parameter level takes precedence over this field. In this case, the Command is stored but does not take effect.</para>
+        /// <para>评测启动命令（argv 形态）。选填：留空表示模板不表态，建作业时由调用方供给；参数层的字符串型 pai.entrypoint（模块形态）优先于本字段，此时 Command 存而不生效</para>
         /// 
         /// <b>Example:</b>
         /// <para>python -m verl.trainer.main_ppo val_only=true</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string Command { get; set; }
 
         /// <summary>
-        /// <para>The template environment variables in map&lt;string,string&gt; format. Evaluation jobs use the values from this child table, which are independent of the training child table because the images on both sides are different. When creating a job, these variables are merged with the Envs in the request by key. If a key exists in both, the value in the request takes precedence. Credentials are not allowed. Names starting with <em>PAI_PRIVATE_ENV</em> are rejected.</para>
+        /// <para>模板环境变量，map&lt;string,string&gt;；评测作业取本子表的值（与训练子表各自独立，因为两侧镜像不同）。建作业时与请求的 Envs 按 key 合并，同名以请求为准；禁止放入凭据，以 <em>PAI_PRIVATE_ENV</em> 开头的名字会被拒</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;PYTHONPATH&quot;:&quot;/opt/eval/verl&quot;}</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public Dictionary<string, string> Envs { get; set; }
 
         /// <summary>
-        /// <para>The evaluation image. This parameter is optional. If left empty, the template does not specify an image, and the caller must provide it when creating a job. If specified, it must be pinned to a SHA-256 digest (name@sha256:&lt;64-bit hexadecimal&gt;) or an explicit tag (name:tag). Bare image names with an implicit :latest tag are rejected.</para>
+        /// <para>评测镜像。选填：留空表示模板不表态，建作业时由调用方供给。填写时必须固定到 sha256 摘要（name@sha256:&lt;64 位十六进制&gt;）或显式 tag（name:tag）；裸镜像名（隐式 :latest）会被拒绝</para>
         /// 
         /// <b>Example:</b>
         /// <para>registry.example.com/rls/verl@sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string Image { get; set; }
 
         /// <summary>
-        /// <para>Only platform callers can set this parameter to true, and they must still pass RAM authentication for the current WorkspaceId. Custom-published defaults are restricted to their workspace. Official preset-published defaults are not bound to a user workspace and serve as a public official fallback. Inheritance first queries the default of the current workspace and then falls back to the public official default. A value of false indicates a normal detail that does not participate in default inheritance, but it can still be referenced by ID after passing the read authentication of the source Recipe. Details in other empty workspaces are not automatically made public.</para>
+        /// <para>仅平台调用方可置 true，且仍须通过本次 WorkspaceId 的 RAM 鉴权。custom 发布的默认限其工作空间；官方 preset 发布的默认不绑定用户空间，作为公共官方回退。继承先查当前空间默认，再回退公共官方默认。false 为普通明细，不参加默认继承，但通过来源 Recipe 的读取鉴权后仍可按 ID 引用；其他空空间明细不会自动公开。</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public bool? IsDefaultDetail { get; set; }
 
         /// <summary>
-        /// <para>The name of the model to which the child table belongs. If left empty, the Model of the main row is inherited.</para>
+        /// <para>子表所属模型名；留空则继承主行 Model</para>
         /// 
         /// <b>Example:</b>
         /// <para>qwen</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string Model { get; set; }
 
         /// <summary>
-        /// <para>The framework default parameter layer as a raw JSON object. It serves as the default value layer. Reserved key validation is not performed during creation. If specified, it must be valid JSON.</para>
+        /// <para>框架默认参数层，原始 JSON 对象；作为默认值层，创建时不做保留键校验，出现时必须是合法 JSON</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;data.val_files&quot;:[&quot;/mnt/input/gsm8k/test.parquet&quot;]}</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public Dictionary<string, object> ParamsJson { get; set; }
 
         /// <summary>
-        /// <para>The configuration renderer. Valid values: hydra. Only hydra is implemented in the first phase. If left empty, the default value is used.</para>
+        /// <para>配置渲染器，取值：hydra；一期仅实现 hydra，留空即默认</para>
         /// 
         /// <b>Example:</b>
         /// <para>hydra</para>
@@ -80,14 +80,14 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string Renderer { get; set; }
 
         /// <summary>
-        /// <para>The inline resource pool. This parameter and ResourceId are mutually exclusive. The inline resource must be of the eval type. When referencing an existing pool, the workspace scope and read permissions of the source Recipe must be met.</para>
+        /// <para>内联资源池；与 ResourceId 二选一，内联资源必须为 eval 类型。引用既有池时须满足来源 Recipe 的工作空间范围和读取权限。</para>
         /// </summary>
         [NameInMap("Resource")]
         [Validation(Required=false)]
         public RecipeResource Resource { get; set; }
 
         /// <summary>
-        /// <para>The ID of the existing evaluation resource pool row to reference. This parameter and Resource are mutually exclusive. If the ID does not exist, Recipe.InvalidParameter (400) is returned, and the original resource type validation is retained. The row must be reachable from the source Recipe of the current tenant and workspace or a public official source Recipe, and must pass the current paidlc:CreateRecipe and source paidlc:GetRecipe authentication. Any readable source for the same row is sufficient, and SourceRecipeId is not required.</para>
+        /// <para>引用既有评测资源池行 ID；与 Resource 二选一，不存在返回 Recipe.InvalidParameter（400），原有资源类型校验保持。该行须从当前租户及工作空间的来源 Recipe 或公共官方来源 Recipe 到达，同时通过本次 paidlc:CreateRecipe 与来源 paidlc:GetRecipe 鉴权；同一行的任一可读来源即可，无需 SourceRecipeId。</para>
         /// 
         /// <b>Example:</b>
         /// <para>1002</para>
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public long? ResourceId { get; set; }
 
         /// <summary>
-        /// <para>The estimated runtime duration in minutes. The value must be greater than or equal to 0. A value of 0 or the default value indicates that the template does not specify a duration, and no upper limit is set for the job runtime. No platform default value is applied.</para>
+        /// <para>预计运行时长（分钟），须 &gt;= 0；0 与缺省均表示模板不表态，作业不设运行时长上限（无平台默认值）</para>
         /// 
         /// <b>Example:</b>
         /// <para>30</para>

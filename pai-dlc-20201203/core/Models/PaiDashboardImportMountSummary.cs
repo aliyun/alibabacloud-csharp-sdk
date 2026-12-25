@@ -10,8 +10,6 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
 {
     public class PaiDashboardImportMountSummary : TeaModel {
         /// <summary>
-        /// <para>The read-only mount count.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>2</para>
         /// </summary>
@@ -20,8 +18,6 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public int? Count { get; set; }
 
         /// <summary>
-        /// <para>The publish status of the import configuration.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>Published</para>
         /// </summary>
@@ -30,8 +26,6 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>The mounted storage types.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>[&quot;nas&quot;]</para>
         /// </summary>

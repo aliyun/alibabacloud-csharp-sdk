@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string Signal { get; set; }
 
         /// <summary>
-        /// <para>The target scope for sending the signal.</para>
+        /// <para>The signal delivery scope.</para>
         /// </summary>
         [NameInMap("Target")]
         [Validation(Required=false)]

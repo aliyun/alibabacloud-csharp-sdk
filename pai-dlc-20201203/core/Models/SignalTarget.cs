@@ -25,9 +25,6 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
 
         /// <summary>
         /// <para>The send scope.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>pods</para>
         /// </summary>
         [NameInMap("Scope")]
         [Validation(Required=false)]

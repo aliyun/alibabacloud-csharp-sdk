@@ -842,8 +842,8 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
         /// <h2>Request description</h2>
         /// <list type="bullet">
         /// <item><description>This API operation sends a specific signal to one or more pods of a specified job.</description></item>
-        /// <item><description>After the signal is sent, the API operation immediately returns a <c>SignalId</c>. The actual signal delivery is handled by background workers.</description></item>
-        /// <item><description>You can query the status of the signal by calling the <c>GetSignal</c> or <c>ListSignals</c> API operation.</description></item>
+        /// <item><description>After the signal is sent, the API immediately returns a <c>SignalId</c>. The actual signal delivery is processed by a background worker.</description></item>
+        /// <item><description>You can query the signal status by calling the <c>GetSignal</c> or <c>ListSignals</c> operation.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -902,8 +902,8 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
         /// <h2>Request description</h2>
         /// <list type="bullet">
         /// <item><description>This API operation sends a specific signal to one or more pods of a specified job.</description></item>
-        /// <item><description>After the signal is sent, the API operation immediately returns a <c>SignalId</c>. The actual signal delivery is handled by background workers.</description></item>
-        /// <item><description>You can query the status of the signal by calling the <c>GetSignal</c> or <c>ListSignals</c> API operation.</description></item>
+        /// <item><description>After the signal is sent, the API immediately returns a <c>SignalId</c>. The actual signal delivery is processed by a background worker.</description></item>
+        /// <item><description>You can query the signal status by calling the <c>GetSignal</c> or <c>ListSignals</c> operation.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -962,8 +962,8 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
         /// <h2>Request description</h2>
         /// <list type="bullet">
         /// <item><description>This API operation sends a specific signal to one or more pods of a specified job.</description></item>
-        /// <item><description>After the signal is sent, the API operation immediately returns a <c>SignalId</c>. The actual signal delivery is handled by background workers.</description></item>
-        /// <item><description>You can query the status of the signal by calling the <c>GetSignal</c> or <c>ListSignals</c> API operation.</description></item>
+        /// <item><description>After the signal is sent, the API immediately returns a <c>SignalId</c>. The actual signal delivery is processed by a background worker.</description></item>
+        /// <item><description>You can query the signal status by calling the <c>GetSignal</c> or <c>ListSignals</c> operation.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -991,8 +991,8 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
         /// <h2>Request description</h2>
         /// <list type="bullet">
         /// <item><description>This API operation sends a specific signal to one or more pods of a specified job.</description></item>
-        /// <item><description>After the signal is sent, the API operation immediately returns a <c>SignalId</c>. The actual signal delivery is handled by background workers.</description></item>
-        /// <item><description>You can query the status of the signal by calling the <c>GetSignal</c> or <c>ListSignals</c> API operation.</description></item>
+        /// <item><description>After the signal is sent, the API immediately returns a <c>SignalId</c>. The actual signal delivery is processed by a background worker.</description></item>
+        /// <item><description>You can query the signal status by calling the <c>GetSignal</c> or <c>ListSignals</c> operation.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1396,7 +1396,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes unused task templates. A template cannot be deleted if it is already used by a task.</para>
+        /// <para>Deletes an unused task template. You cannot delete a template that is already used by a task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1436,7 +1436,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes unused task templates. A template cannot be deleted if it is already used by a task.</para>
+        /// <para>Deletes an unused task template. You cannot delete a template that is already used by a task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1476,7 +1476,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes unused task templates. A template cannot be deleted if it is already used by a task.</para>
+        /// <para>Deletes an unused task template. You cannot delete a template that is already used by a task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1495,7 +1495,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes unused task templates. A template cannot be deleted if it is already used by a task.</para>
+        /// <para>Deletes an unused task template. You cannot delete a template that is already used by a task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1519,9 +1519,9 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/171758.html">pricing</a> of PAI-DLC.</para>
+        /// <para>Make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/171758.html">pricing</a> of PAI-DLC before you call this operation.</para>
         /// <remarks>
-        /// <para>Notice: The total length of the parameters in the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.</para>
+        /// <para>Notice: The total length of the request parameters for the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -1567,9 +1567,9 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/171758.html">pricing</a> of PAI-DLC.</para>
+        /// <para>Make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/171758.html">pricing</a> of PAI-DLC before you call this operation.</para>
         /// <remarks>
-        /// <para>Notice: The total length of the parameters in the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.</para>
+        /// <para>Notice: The total length of the request parameters for the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -1615,9 +1615,9 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/171758.html">pricing</a> of PAI-DLC.</para>
+        /// <para>Make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/171758.html">pricing</a> of PAI-DLC before you call this operation.</para>
         /// <remarks>
-        /// <para>Notice: The total length of the parameters in the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.</para>
+        /// <para>Notice: The total length of the request parameters for the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -1642,9 +1642,9 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/171758.html">pricing</a> of PAI-DLC.</para>
+        /// <para>Make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/171758.html">pricing</a> of PAI-DLC before you call this operation.</para>
         /// <remarks>
-        /// <para>Notice: The total length of the parameters in the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.</para>
+        /// <para>Notice: The total length of the request parameters for the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -1664,7 +1664,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a stopped TensorBoard.</para>
+        /// <para>Deletes a stopped Tensorboard.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1710,7 +1710,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a stopped TensorBoard.</para>
+        /// <para>Deletes a stopped Tensorboard.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1756,7 +1756,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a stopped TensorBoard.</para>
+        /// <para>Deletes a stopped Tensorboard.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1775,7 +1775,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a stopped TensorBoard.</para>
+        /// <para>Deletes a stopped Tensorboard.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5520,7 +5520,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request description</h2>
-        /// <para>This API allows you to retrieve the details of a signal corresponding to a specified <c>JobId</c> and <c>SignalId</c>, including the signal status and delivery scope. Note that the returned results no longer include the raw result structure for each Pod. Instead, the overall signal processing status is expressed through the <c>Status</c>, <c>Reason</c>, and <c>Message</c> fields.</para>
+        /// <para>You can use this API to retrieve the details of a signal specified by JobId and SignalId, including the signal status and delivery scope. Note that the returned results no longer contain the raw result structure for each pod. Instead, the overall signal processing status is indicated by the Status, Reason, and Message fields.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5572,7 +5572,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request description</h2>
-        /// <para>This API allows you to retrieve the details of a signal corresponding to a specified <c>JobId</c> and <c>SignalId</c>, including the signal status and delivery scope. Note that the returned results no longer include the raw result structure for each Pod. Instead, the overall signal processing status is expressed through the <c>Status</c>, <c>Reason</c>, and <c>Message</c> fields.</para>
+        /// <para>You can use this API to retrieve the details of a signal specified by JobId and SignalId, including the signal status and delivery scope. Note that the returned results no longer contain the raw result structure for each pod. Instead, the overall signal processing status is indicated by the Status, Reason, and Message fields.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5624,7 +5624,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request description</h2>
-        /// <para>This API allows you to retrieve the details of a signal corresponding to a specified <c>JobId</c> and <c>SignalId</c>, including the signal status and delivery scope. Note that the returned results no longer include the raw result structure for each Pod. Instead, the overall signal processing status is expressed through the <c>Status</c>, <c>Reason</c>, and <c>Message</c> fields.</para>
+        /// <para>You can use this API to retrieve the details of a signal specified by JobId and SignalId, including the signal status and delivery scope. Note that the returned results no longer contain the raw result structure for each pod. Instead, the overall signal processing status is indicated by the Status, Reason, and Message fields.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5649,7 +5649,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request description</h2>
-        /// <para>This API allows you to retrieve the details of a signal corresponding to a specified <c>JobId</c> and <c>SignalId</c>, including the signal status and delivery scope. Note that the returned results no longer include the raw result structure for each Pod. Instead, the overall signal processing status is expressed through the <c>Status</c>, <c>Reason</c>, and <c>Message</c> fields.</para>
+        /// <para>You can use this API to retrieve the details of a signal specified by JobId and SignalId, including the signal status and delivery scope. Note that the returned results no longer contain the raw result structure for each pod. Instead, the overall signal processing status is indicated by the Status, Reason, and Message fields.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8798,14 +8798,14 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Stops the Ray History Server.</para>
+        /// <para>Stops a Ray History Server.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/171758.html">pricing</a> of PAI-DLC.</para>
+        /// <para>Before calling this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/171758.html">pricing</a> of PAI-DLC.</para>
         /// <remarks>
-        /// <para>Notice: The total length of the parameters in the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.</para>
+        /// <para>Notice: The total length of the parameters for the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -8846,14 +8846,14 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Stops the Ray History Server.</para>
+        /// <para>Stops a Ray History Server.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/171758.html">pricing</a> of PAI-DLC.</para>
+        /// <para>Before calling this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/171758.html">pricing</a> of PAI-DLC.</para>
         /// <remarks>
-        /// <para>Notice: The total length of the parameters in the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.</para>
+        /// <para>Notice: The total length of the parameters for the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -8894,14 +8894,14 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Stops the Ray History Server.</para>
+        /// <para>Stops a Ray History Server.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/171758.html">pricing</a> of PAI-DLC.</para>
+        /// <para>Before calling this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/171758.html">pricing</a> of PAI-DLC.</para>
         /// <remarks>
-        /// <para>Notice: The total length of the parameters in the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.</para>
+        /// <para>Notice: The total length of the parameters for the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -8921,14 +8921,14 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Stops the Ray History Server.</para>
+        /// <para>Stops a Ray History Server.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/171758.html">pricing</a> of PAI-DLC.</para>
+        /// <para>Before calling this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/171758.html">pricing</a> of PAI-DLC.</para>
         /// <remarks>
-        /// <para>Notice: The total length of the parameters in the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.</para>
+        /// <para>Notice: The total length of the parameters for the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -9252,7 +9252,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Removes tags from the specified resources.</para>
+        /// <para>Disassociates tags from the specified resources.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -9320,7 +9320,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Removes tags from the specified resources.</para>
+        /// <para>Disassociates tags from the specified resources.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -9388,7 +9388,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Removes tags from the specified resources.</para>
+        /// <para>Disassociates tags from the specified resources.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9407,7 +9407,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Removes tags from the specified resources.</para>
+        /// <para>Disassociates tags from the specified resources.</para>
         /// </summary>
         /// 
         /// <param name="request">

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
 {
     public class RecipeSummary : TeaModel {
         /// <summary>
-        /// <para>The list of algorithm labels.</para>
+        /// <para>算法标签列表</para>
         /// 
         /// <b>Example:</b>
         /// <para>[&quot;grpo&quot;]</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public List<string> AlgorithmLabel { get; set; }
 
         /// <summary>
-        /// <para>The ID of the creator. This ID is used for auditing and Owner=mine filtering, and is not used as a basis for permissions.</para>
+        /// <para>创建者用户 ID，用于审计及 Owner=mine 过滤，不作为权限依据。</para>
         /// 
         /// <b>Example:</b>
         /// <para>123456789</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string Creator { get; set; }
 
         /// <summary>
-        /// <para>The recipe description.</para>
+        /// <para>Recipe 描述</para>
         /// 
         /// <b>Example:</b>
         /// <para>GRPO training recipe for Qwen2.5-7B-Instruct</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The creation time in UTC RFC 3339 format.</para>
+        /// <para>创建时间（UTC RFC 3339）</para>
         /// 
         /// <b>Example:</b>
         /// <para>2026-09-08T07:00:00Z</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string GmtCreateTime { get; set; }
 
         /// <summary>
-        /// <para>The update time in UTC RFC 3339 format.</para>
+        /// <para>修改时间（UTC RFC 3339）</para>
         /// 
         /// <b>Example:</b>
         /// <para>2026-09-08T09:30:00Z</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string GmtModifyTime { get; set; }
 
         /// <summary>
-        /// <para>The default recipe indicator. The list can return both the default recipe for the current workspace and the public official default recipe. Job parsing prioritizes the default recipe of the current workspace and falls back to the public official default if no match is found. All read operations still require RAM authentication in the current workspace. Other empty workspace records are not made public due to the default flag.</para>
+        /// <para>模型默认标记；列表可同时返回当前工作空间默认和公共官方默认。作业解析先使用当前工作空间默认，无匹配项再回退公共官方默认；所有读取仍须通过当前操作空间的 RAM 鉴权，其他空空间记录不因默认标记而公开。</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public bool? IsDefaultRecipe { get; set; }
 
         /// <summary>
-        /// <para>The name of the associated model.</para>
+        /// <para>所属模型名</para>
         /// 
         /// <b>Example:</b>
         /// <para>qwen</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string Model { get; set; }
 
         /// <summary>
-        /// <para>The recipe name.</para>
+        /// <para>Recipe 名称</para>
         /// 
         /// <b>Example:</b>
         /// <para>qwen-grpo</para>
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The owner type derived from the source. Valid values: platform and user. A recipe is considered a public official preset only when Source is preset, OwnerType is platform, and the persistent WorkspaceId is empty. The presence of OwnerType or an empty workspace alone is not sufficient to make the record public.</para>
+        /// <para>由 Source 推导（preset→platform，custom→user）。只有 Source=preset、OwnerType=platform 且持久化 WorkspaceId 为空共同满足时才是公共官方预置；OwnerType 或空空间单独出现都不足以公开记录。</para>
         /// 
         /// <b>Example:</b>
         /// <para>user</para>
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string OwnerType { get; set; }
 
         /// <summary>
-        /// <para>The recipe ID. This field is always returned.</para>
+        /// <para>Recipe ID（恒返回）</para>
         /// 
         /// <b>Example:</b>
         /// <para>recipe-20260908-qwen-grpo</para>
@@ -110,7 +110,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string RecipeId { get; set; }
 
         /// <summary>
-        /// <para>The list of recipe types. Valid values: train and eval. [&quot;train&quot;] indicates training, [&quot;eval&quot;] indicates independent evaluation, and [&quot;train&quot;,&quot;eval&quot;] indicates both.</para>
+        /// <para>Recipe 类型元素列表，取值 train / eval；[&quot;train&quot;] 训练、[&quot;eval&quot;] 独立评测、[&quot;train&quot;,&quot;eval&quot;] 两者兼具</para>
         /// 
         /// <b>Example:</b>
         /// <para>[&quot;train&quot;]</para>
@@ -120,7 +120,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public List<string> RecipeType { get; set; }
 
         /// <summary>
-        /// <para>The source. Valid values: preset (platform preset) and custom (user-created).</para>
+        /// <para>来源，取值：preset（平台预置）/ custom（用户创建）</para>
         /// 
         /// <b>Example:</b>
         /// <para>custom</para>
@@ -130,7 +130,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string Source { get; set; }
 
         /// <summary>
-        /// <para>The persistent workspace. For custom recipes, the actual workspace ID is returned. For public official preset recipes, an empty string is returned. Public official preset recipes must meet the following conditions simultaneously: Source is preset, OwnerType is platform, and WorkspaceId is empty. Other empty workspace records are not made public. When accessing official items, the RAM permissions of the current request workspace are used.</para>
+        /// <para>持久化归属空间：custom 返回实际工作空间，公共官方预置返回空字符串。公共官方预置须同时满足 Source=preset、OwnerType=platform、WorkspaceId 为空；其他空空间记录不会公开。访问官方项时使用当前请求空间的 RAM 权限。</para>
         /// 
         /// <b>Example:</b>
         /// <para>ws-20210126170216-mtl37ge7gkvdz</para>

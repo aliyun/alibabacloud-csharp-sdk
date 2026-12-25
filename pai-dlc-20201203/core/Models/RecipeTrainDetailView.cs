@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
 {
     public class RecipeTrainDetailView : TeaModel {
         /// <summary>
-        /// <para>The training startup command.</para>
+        /// <para>训练启动命令</para>
         /// 
         /// <b>Example:</b>
         /// <para>python -m verl.trainer.main_ppo</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string Command { get; set; }
 
         /// <summary>
-        /// <para>The ID of the training child table row, which is always the specifically parsed row.</para>
+        /// <para>训练子表行 ID，恒为具体解析出的行</para>
         /// 
         /// <b>Example:</b>
         /// <para>2001</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public long? DetailId { get; set; }
 
         /// <summary>
-        /// <para>The template environment variables of the training child table, in map&lt;string,string&gt; format. The values are fully echoed without masking, so credentials must not be stored in the template. An empty value indicates that the template does not set environment variables. When a job is created, these variables are merged with the requested Envs by key, and the requested values take precedence for identical keys.</para>
+        /// <para>训练子表的模板环境变量，map&lt;string,string&gt;，含值全量回显（不脱敏）；因此模板内不得存放凭据。为空表示模板不设环境变量；建作业时与请求 Envs 按 key 合并且同名以请求为准</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;PYTHONPATH&quot;:&quot;/workspace/verl&quot;}</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public Dictionary<string, string> Envs { get; set; }
 
         /// <summary>
-        /// <para>The training image with a fixed digest.</para>
+        /// <para>训练镜像，digest 固定</para>
         /// 
         /// <b>Example:</b>
         /// <para>registry.example.com/rls/verl@sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string Image { get; set; }
 
         /// <summary>
-        /// <para>The inference-side rollout image with a fixed digest. This image is consumed by created jobs only when TrainerMode is set to SeparateAsync. An empty value indicates that the template does not provide an inference-side image.</para>
+        /// <para>推理侧（rollout）镜像，digest 固定；仅 TrainerMode=SeparateAsync 时被建作业消费，为空表示模板未提供推理侧镜像</para>
         /// 
         /// <b>Example:</b>
         /// <para>registry.example.com/rls/sglang@sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string InferenceImage { get; set; }
 
         /// <summary>
-        /// <para>The default parameter layer of the inference-side framework, which echoes the original JSON object. This layer participates in merging and overrides TrainingParamsJson only when TrainerMode is set to SeparateAsync. In other modes, it is echoed but does not take effect.</para>
+        /// <para>推理侧框架默认参数层，原始 JSON 对象回显；仅 TrainerMode=SeparateAsync 时参与合并并压过 TrainingParamsJson，其余形态下回显但不生效</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;actor_rollout_ref.rollout.name&quot;:&quot;sglang&quot;,&quot;trainer.disaggregated.enable&quot;:true}</para>
@@ -70,14 +70,14 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public Dictionary<string, object> InferenceParamsJson { get; set; }
 
         /// <summary>
-        /// <para>The parsed inference-side resource pool of the inference type. This pool is consumed by created jobs only when TrainerMode is set to SeparateAsync. An empty value indicates that the template does not provide inference-side resources.</para>
+        /// <para>已解析的推理侧资源池（inference 类型）；仅 TrainerMode=SeparateAsync 时被建作业消费，为空表示模板未提供推理侧资源</para>
         /// </summary>
         [NameInMap("InferenceResource")]
         [Validation(Required=false)]
         public RecipeResourceView InferenceResource { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the training child table is explicitly published by the platform as a shared default. The parsing process first checks the default of the current workspace, and then falls back to the public default published by official presets. A value of false indicates a private detail. Details in other empty workspaces are not automatically used as public defaults. Inheritance still requires RAM permissions for the current workspace.</para>
+        /// <para>是否由平台显式发布为共享默认训练子表。解析先查当前工作空间默认，再回退官方预置发布的公共默认。false 为私有明细；其他空空间明细不会自动作为公共默认。继承仍需当前操作工作空间 RAM 权限。</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public bool? IsDefaultDetail { get; set; }
 
         /// <summary>
-        /// <para>The name of the model to which the child table belongs.</para>
+        /// <para>子表所属模型名</para>
         /// 
         /// <b>Example:</b>
         /// <para>qwen</para>
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string Model { get; set; }
 
         /// <summary>
-        /// <para>The configuration renderer. Valid value: hydra.</para>
+        /// <para>配置渲染器，取值：hydra</para>
         /// 
         /// <b>Example:</b>
         /// <para>hydra</para>
@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string Renderer { get; set; }
 
         /// <summary>
-        /// <para>The estimated runtime in minutes. A value of 0 indicates that the template does not specify a runtime, and no upper limit is set for the job runtime.</para>
+        /// <para>预计运行时长（分钟）；0 表示模板不表态，作业不设运行时长上限</para>
         /// 
         /// <b>Example:</b>
         /// <para>120</para>
@@ -117,7 +117,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public int? RuntimeMinutes { get; set; }
 
         /// <summary>
-        /// <para>The default checkpoint save interval in steps. A value of -1 indicates that checkpoints are not saved.</para>
+        /// <para>默认 checkpoint 保存间隔步数；-1 表示不保存</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -127,14 +127,14 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public int? SaveIntervalStepsDefault { get; set; }
 
         /// <summary>
-        /// <para>The parsed training-side resource pool.</para>
+        /// <para>已解析的训练侧资源池</para>
         /// </summary>
         [NameInMap("TrainResource")]
         [Validation(Required=false)]
         public RecipeResourceView TrainResource { get; set; }
 
         /// <summary>
-        /// <para>The training and inference execution mode. Valid values: Sync, ColocateAsync, and SeparateAsync.</para>
+        /// <para>训推执行形态，取值：Sync / ColocateAsync / SeparateAsync</para>
         /// 
         /// <b>Example:</b>
         /// <para>Sync</para>
@@ -144,7 +144,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string TrainerMode { get; set; }
 
         /// <summary>
-        /// <para>The default parameter layer of the training-side framework, which echoes the original JSON object.</para>
+        /// <para>训练侧框架默认参数层，原始 JSON 对象回显</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;algorithm.adv_estimator&quot;:&quot;gae&quot;}</para>

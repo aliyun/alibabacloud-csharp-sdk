@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
 {
     public class RLJobDataSourceConfig : TeaModel {
         /// <summary>
-        /// <para>The AI computing CPFS access point ID.</para>
+        /// <para>智算 CPFS 接入点 ID</para>
         /// 
         /// <b>Example:</b>
         /// <para>ap-example</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string AccessPointId { get; set; }
 
         /// <summary>
-        /// <para>The datasource ID. You must specify one of DataSourceId, Uri, or ModelId.</para>
+        /// <para>数据源 ID，与 Uri、ModelId 三选一</para>
         /// 
         /// <b>Example:</b>
         /// <para>d-gx8xxxxx</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string DataSourceId { get; set; }
 
         /// <summary>
-        /// <para>The datasource version.</para>
+        /// <para>数据源版本</para>
         /// 
         /// <b>Example:</b>
         /// <para>v1</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string DataSourceVersion { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable data caching.</para>
+        /// <para>是否启用数据缓存</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public bool? EnableCache { get; set; }
 
         /// <summary>
-        /// <para>The ModelGallery model ID to mount. The latest version of the model that you have access to is used. You must specify one of DataSourceId, Uri, or ModelId. Model mounting supports read-only access only.</para>
+        /// <para>要挂载的 ModelGallery 模型 ID，使用有权访问的模型最新版本。与 DataSourceId、Uri 三选一；模型挂载仅支持只读访问。</para>
         /// 
         /// <b>Example:</b>
         /// <para>model-v63llpfh7u824imbni</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string ModelId { get; set; }
 
         /// <summary>
-        /// <para>The mount access mode.</para>
+        /// <para>挂载访问模式</para>
         /// 
         /// <b>Example:</b>
         /// <para>RO</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string MountAccess { get; set; }
 
         /// <summary>
-        /// <para>The absolute mount path in the worker container. This parameter is required for RLJob datasources.</para>
+        /// <para>工作容器内的绝对挂载路径，RLJob 数据源必填</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -81,7 +81,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string MountPath { get; set; }
 
         /// <summary>
-        /// <para>The extended datasource configuration.</para>
+        /// <para>数据源扩展配置</para>
         /// 
         /// <b>Example:</b>
         /// <para>{}</para>
@@ -91,7 +91,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string Options { get; set; }
 
         /// <summary>
-        /// <para>The ARN of the RAM role used to access the datasource.</para>
+        /// <para>访问该数据源使用的 RAM 角色 ARN</para>
         /// 
         /// <b>Example:</b>
         /// <para>acs:ram::1872xxxxxxxxx:role/account-pai-prod</para>
@@ -101,7 +101,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string RoleArn { get; set; }
 
         /// <summary>
-        /// <para>The JSON string of the role chain used to access the datasource.</para>
+        /// <para>访问数据源使用的角色链 JSON 字符串</para>
         /// 
         /// <b>Example:</b>
         /// <para>[]</para>
@@ -111,7 +111,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string RoleChain { get; set; }
 
         /// <summary>
-        /// <para>The datasource URI. You must specify one of DataSourceId, Uri, or ModelId.</para>
+        /// <para>数据源 URI，与 DataSourceId、ModelId 三选一</para>
         /// 
         /// <b>Example:</b>
         /// <para>oss://example-bucket/data/</para>

@@ -10,8 +10,6 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
 {
     public class AgentPlatformJob : TeaModel {
         /// <summary>
-        /// <para>The AP task ID.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>agent-job-example</para>
         /// </summary>
@@ -20,8 +18,6 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string AgentJobId { get; set; }
 
         /// <summary>
-        /// <para>The current task attempt number.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>0</para>
         /// </summary>
@@ -30,8 +26,6 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public long? Attempt { get; set; }
 
         /// <summary>
-        /// <para>The creation time in UTC RFC3339 format.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>2026-10-30T06:00:00Z</para>
         /// </summary>
@@ -40,8 +34,6 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string CreatedAt { get; set; }
 
         /// <summary>
-        /// <para>The execution duration of the current attempt in milliseconds. This value is returned only when the task is in a terminal state and both the completion time and duration are valid. Otherwise, the value is null.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>1250</para>
         /// 
@@ -53,8 +45,6 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public long? DurationMs { get; set; }
 
         /// <summary>
-        /// <para>The completion time in UTC RFC3339 format. Null if the task is not in a terminal state or the completion time is invalid.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>2026-10-30T06:00:01.250Z</para>
         /// 
@@ -66,8 +56,6 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string FinishedAt { get; set; }
 
         /// <summary>
-        /// <para>The AP task instance ID.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>sample-001</para>
         /// </summary>
@@ -76,8 +64,6 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the DLC job to which the task belongs.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>dlc5yfk7eyg95lac</para>
         /// </summary>
@@ -86,8 +72,6 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string JobId { get; set; }
 
         /// <summary>
-        /// <para>The sandbox ID of the current attempt. Null if no matching information is available.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>sandbox-example</para>
         /// 
@@ -99,8 +83,6 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string SandboxId { get; set; }
 
         /// <summary>
-        /// <para>The sandbox resource summary of the current attempt. Null if no matching information is available.</para>
-        /// 
         /// <b>if can be null:</b>
         /// <c>true</c>
         /// </summary>
@@ -109,8 +91,6 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public AgentSandboxInfo SandboxInfo { get; set; }
 
         /// <summary>
-        /// <para>The AP task status.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>Succeeded</para>
         /// </summary>
@@ -119,8 +99,6 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>The AP task labels, returned in their original content and order. If missing, null, or an empty array, an empty array [] is returned.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>[&quot;scenario:swe&quot;]</para>
         /// </summary>
@@ -129,8 +107,6 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public List<string> Tags { get; set; }
 
         /// <summary>
-        /// <para>The AP template name.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>swe-bench</para>
         /// </summary>

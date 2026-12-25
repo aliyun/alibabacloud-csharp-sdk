@@ -475,6 +475,16 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public int? RetryCount { get; set; }
 
         /// <summary>
+        /// <para>按作业状态历史累计运行（Running）和扩缩容（Scaling）时长，单位为秒，可包含小数。排队和环境准备时间不计入。0 表示累计时长为零，-1 表示无法计算或已关闭计算。</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>473.5</para>
+        /// </summary>
+        [NameInMap("RunningDuration")]
+        [Validation(Required=false)]
+        public double? RunningDuration { get; set; }
+
+        /// <summary>
         /// <para>The scheduling strategy for the job.</para>
         /// 
         /// <b>Example:</b>

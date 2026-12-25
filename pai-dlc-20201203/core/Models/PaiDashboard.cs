@@ -10,7 +10,27 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
 {
     public class PaiDashboard : TeaModel {
         /// <summary>
-        /// <para>The ID of the managed Dashboard instance.</para>
+        /// <para>实例创建时间，采用 RFC 3339 格式</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>2026-12-01T00:00:00Z</para>
+        /// </summary>
+        [NameInMap("CreationTime")]
+        [Validation(Required=false)]
+        public string CreationTime { get; set; }
+
+        /// <summary>
+        /// <para>实例创建人的用户 ID</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>123456789</para>
+        /// </summary>
+        [NameInMap("CreatorId")]
+        [Validation(Required=false)]
+        public string CreatorId { get; set; }
+
+        /// <summary>
+        /// <para>托管 Dashboard 实例 ID</para>
         /// 
         /// <b>Example:</b>
         /// <para>pdb0123456789abc</para>
@@ -20,7 +40,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string DashboardId { get; set; }
 
         /// <summary>
-        /// <para>The user-specified name of the instance.</para>
+        /// <para>用户指定的实例名称</para>
         /// 
         /// <b>Example:</b>
         /// <para>training-dashboard</para>
@@ -30,7 +50,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string DisplayName { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to request enabling public network write access. This does not mean that the public network endpoint is ready.</para>
+        /// <para>是否申请开启公网写入；不等同于公网入口已就绪</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -40,7 +60,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public bool? EnablePublicIngest { get; set; }
 
         /// <summary>
-        /// <para>The reason for the instance operation or resource preparation failure. This is returned only when a failure occurs.</para>
+        /// <para>实例操作或资源准备失败的原因，有失败时返回</para>
         /// 
         /// <b>Example:</b>
         /// <para>Insufficient quota</para>
@@ -50,7 +70,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string FailureReason { get; set; }
 
         /// <summary>
-        /// <para>The server-side import path whitelist. Whitelist details are returned only by GetPaiDashboard. An empty array disables path import.</para>
+        /// <para>仅 GetPaiDashboard 返回白名单明细。空数组关闭路径导入。</para>
         /// 
         /// <b>Example:</b>
         /// <para>[&quot;/mnt/imports/a1b2c3d4e5f6/experiments/2026&quot;]</para>
@@ -60,8 +80,6 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public List<string> ImportAllowlist { get; set; }
 
         /// <summary>
-        /// <para>The reason why the import configuration is incomplete or rolled back.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>The imported dataset version is not published yet.</para>
         /// </summary>
@@ -70,21 +88,21 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string ImportFailureReason { get; set; }
 
         /// <summary>
-        /// <para>The import mount summary, including the count, storage type, and publish status.</para>
+        /// <para>包含数量、存储类型和发布状态。</para>
         /// </summary>
         [NameInMap("ImportMountSummary")]
         [Validation(Required=false)]
         public PaiDashboardImportMountSummary ImportMountSummary { get; set; }
 
         /// <summary>
-        /// <para>The read-only mounts and container paths. Mount details are returned only by GetPaiDashboard.</para>
+        /// <para>仅 GetPaiDashboard 返回挂载明细。</para>
         /// </summary>
         [NameInMap("ImportMounts")]
         [Validation(Required=false)]
         public List<PaiDashboardImportMount> ImportMounts { get; set; }
 
         /// <summary>
-        /// <para>The import configuration status. A value of Published indicates that the configuration has been published to the workload.</para>
+        /// <para>Published 表示配置已向工作负载发布。</para>
         /// 
         /// <b>Example:</b>
         /// <para>Published</para>
@@ -94,7 +112,17 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string ImportStatus { get; set; }
 
         /// <summary>
-        /// <para>The ID of the NAS data source used for persistence in the workspace.</para>
+        /// <para>列表中的实例记录更新时间，采用 RFC 3339 格式</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>2026-12-21T00:00:00Z</para>
+        /// </summary>
+        [NameInMap("ModifiedTime")]
+        [Validation(Required=false)]
+        public string ModifiedTime { get; set; }
+
+        /// <summary>
+        /// <para>工作空间内用于持久化的 NAS 数据源 ID</para>
         /// 
         /// <b>Example:</b>
         /// <para>d-nasexample</para>
@@ -104,7 +132,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string NasDataSourceId { get; set; }
 
         /// <summary>
-        /// <para>The absolute subdirectory in NAS dedicated to the instance.</para>
+        /// <para>NAS 内专供该实例使用的绝对子目录</para>
         /// 
         /// <b>Example:</b>
         /// <para>/dashboards/training-dashboard</para>
@@ -114,7 +142,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string NasPath { get; set; }
 
         /// <summary>
-        /// <para>The direct mount URI for the home directory. This is returned by GetPaiDashboard when URI direct mounting is used.</para>
+        /// <para>主目录使用 URI 直挂时，由 GetPaiDashboard 返回。</para>
         /// 
         /// <b>Example:</b>
         /// <para>nas://0b7974854d.cn-hangzhou/training/</para>
@@ -124,7 +152,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string NasUri { get; set; }
 
         /// <summary>
-        /// <para>The resource configuration for a single pod.</para>
+        /// <para>单个 Pod 的资源配置</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;Cpu&quot;:2,&quot;MemoryGiB&quot;:4,&quot;Gpu&quot;:0}</para>
@@ -134,7 +162,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public PaiDashboardPodResources PodResources { get; set; }
 
         /// <summary>
-        /// <para>The quota queue priority of the Dashboard. Valid values: 1 to 9. Default value: 9.</para>
+        /// <para>Dashboard 的 Quota 队列优先级，取值 1–9。未设置的实例使用 9。</para>
         /// 
         /// <b>Example:</b>
         /// <para>9</para>
@@ -144,7 +172,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public int? Priority { get; set; }
 
         /// <summary>
-        /// <para>The private IP address of the current instance in the user VPC. This may change when the pod is rebuilt.</para>
+        /// <para>当前实例用户 VPC 网卡 IP，可随 Pod 重建变化</para>
         /// 
         /// <b>Example:</b>
         /// <para>192.0.2.10</para>
@@ -154,7 +182,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string PrivateIp { get; set; }
 
         /// <summary>
-        /// <para>The ID of the elastic IP address (EIP) in NAT mode.</para>
+        /// <para>NAT 模式下的弹性公网 IP ID</para>
         /// 
         /// <b>Example:</b>
         /// <para>eip-bp1example</para>
@@ -164,7 +192,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string PublicEipId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the configured NAT gateway or public NLB.</para>
+        /// <para>配置的 NAT 网关或公网 NLB ID</para>
         /// 
         /// <b>Example:</b>
         /// <para>ngw-bp1example</para>
@@ -174,7 +202,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string PublicGatewayId { get; set; }
 
         /// <summary>
-        /// <para>The public network access method, which can be NAT or NLB. Default value: NLB.</para>
+        /// <para>公网接入方式 NAT 或 NLB，未配置时默认为 NLB</para>
         /// 
         /// <b>Example:</b>
         /// <para>NAT</para>
@@ -184,7 +212,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string PublicGatewayType { get; set; }
 
         /// <summary>
-        /// <para>The verified public network forwarding endpoint, which can be the public IP address of the NAT gateway or the NLB domain name. This is used for troubleshooting.</para>
+        /// <para>已验证的公网转发地址：NAT 公网 IP 或 NLB 域名，供排查使用</para>
         /// 
         /// <b>Example:</b>
         /// <para>sdk.example.com</para>
@@ -194,7 +222,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string PublicIngestEndpoint { get; set; }
 
         /// <summary>
-        /// <para>The effective public network access port, including the automatically allocated port.</para>
+        /// <para>已生效的实际公网访问端口，包含自动分配结果</para>
         /// 
         /// <b>Example:</b>
         /// <para>32097</para>
@@ -204,7 +232,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public int? PublicIngestPort { get; set; }
 
         /// <summary>
-        /// <para>The supplementary description of the public network write status, which can be used to troubleshoot the cause of the not-ready state.</para>
+        /// <para>公网写入状态的补充说明，可用于定位未就绪原因</para>
         /// 
         /// <b>Example:</b>
         /// <para>Listener is being prepared</para>
@@ -214,7 +242,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string PublicIngestReason { get; set; }
 
         /// <summary>
-        /// <para>The public network write status. Valid values: Disabled, Pending, Invalid, and Ready.</para>
+        /// <para>公网写入状态：Disabled、Pending、Invalid 或 Ready</para>
         /// 
         /// <b>Example:</b>
         /// <para>Ready</para>
@@ -224,7 +252,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string PublicIngestStatus { get; set; }
 
         /// <summary>
-        /// <para>The full HTTPS URL for public network access. This is returned only when the public network listener, certificate, source restrictions, and routing are all ready.</para>
+        /// <para>仅当公网监听、证书、来源限制和路由均就绪时返回完整 HTTPS 地址</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="https://sdk.example.com:32097/">https://sdk.example.com:32097/</a></para>
@@ -234,7 +262,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string PublicIngestUrl { get; set; }
 
         /// <summary>
-        /// <para>The requested public port in the configuration. A value of 0 indicates automatic allocation.</para>
+        /// <para>配置中要求的公网端口，0 表示自动分配</para>
         /// 
         /// <b>Example:</b>
         /// <para>32097</para>
@@ -244,7 +272,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public int? PublicPort { get; set; }
 
         /// <summary>
-        /// <para>The ID of the quota used by the instance.</para>
+        /// <para>实例使用的 quota ID</para>
         /// 
         /// <b>Example:</b>
         /// <para>quota-example01</para>
@@ -254,7 +282,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string QuotaId { get; set; }
 
         /// <summary>
-        /// <para>The configuration version of the instance. Obtain the latest value from the details before writing.</para>
+        /// <para>实例配置版本，写入前从详情获取最新值</para>
         /// 
         /// <b>Example:</b>
         /// <para>3</para>
@@ -264,7 +292,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public long? Revision { get; set; }
 
         /// <summary>
-        /// <para>The listening port of the Dashboard SDK container. Default value: 8197.</para>
+        /// <para>Dashboard SDK 容器监听端口，默认 8197</para>
         /// 
         /// <b>Example:</b>
         /// <para>8197</para>
@@ -274,7 +302,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public int? SdkPort { get; set; }
 
         /// <summary>
-        /// <para>The SDK service name. Default value: Dashboard SDK.</para>
+        /// <para>SDK 服务名称，默认 Dashboard SDK</para>
         /// 
         /// <b>Example:</b>
         /// <para>Dashboard SDK</para>
@@ -284,7 +312,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string SdkServiceName { get; set; }
 
         /// <summary>
-        /// <para>The ID of the security group used by the instance.</para>
+        /// <para>实例使用的安全组 ID</para>
         /// 
         /// <b>Example:</b>
         /// <para>sg-bp1example</para>
@@ -294,7 +322,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string SecurityGroupId { get; set; }
 
         /// <summary>
-        /// <para>The current lifecycle status of the instance.</para>
+        /// <para>实例当前的生命周期状态</para>
         /// 
         /// <b>Example:</b>
         /// <para>Running</para>
@@ -304,7 +332,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>The ID of the vSwitch used by the instance.</para>
+        /// <para>实例使用的交换机 ID</para>
         /// 
         /// <b>Example:</b>
         /// <para>vsw-bp1example</para>
@@ -314,7 +342,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string VSwitchId { get; set; }
 
         /// <summary>
-        /// <para>The private DNS write URL for the Dashboard SDK. This is returned when the instance is running and the private DNS is ready, allowing SDKs in the user VPC to write data.</para>
+        /// <para>实例运行且私网 DNS 就绪时返回，供用户 VPC 内的 SDK 写入数据。</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="http://pdb0123456789abc-sdk.pai.internal:8197">http://pdb0123456789abc-sdk.pai.internal:8197</a></para>
@@ -324,7 +352,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string VpcDomainIngestUrl { get; set; }
 
         /// <summary>
-        /// <para>The ID of the virtual private cloud (VPC) to which the instance belongs.</para>
+        /// <para>实例所属专有网络 ID</para>
         /// 
         /// <b>Example:</b>
         /// <para>vpc-bp1example</para>
@@ -334,7 +362,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string VpcId { get; set; }
 
         /// <summary>
-        /// <para>The full HTTPS URL for VPC SDK write access.</para>
+        /// <para>VPC SDK 写入的完整 HTTPS 地址</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="https://sdk-internal.example.com/">https://sdk-internal.example.com/</a></para>
@@ -344,7 +372,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string VpcIngestUrl { get; set; }
 
         /// <summary>
-        /// <para>The backend port of the PAI web proxy, which is not exposed to training clients.</para>
+        /// <para>PAI 网页代理的后端端口，不对训练客户端暴露</para>
         /// 
         /// <b>Example:</b>
         /// <para>8196</para>
@@ -354,7 +382,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public int? WebPort { get; set; }
 
         /// <summary>
-        /// <para>The web URL that requires PAI logon and workspace authorization.</para>
+        /// <para>需要 PAI 登录和工作空间授权的网页地址</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="https://dashboard.example.com/">https://dashboard.example.com/</a></para>
@@ -364,7 +392,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string WebUrl { get; set; }
 
         /// <summary>
-        /// <para>The ID of the workspace to which the instance belongs.</para>
+        /// <para>实例所属工作空间 ID</para>
         /// 
         /// <b>Example:</b>
         /// <para>123456</para>

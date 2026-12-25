@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
 {
     public class RLJobItem : TeaModel {
         /// <summary>
-        /// <para>The algorithm.</para>
+        /// <para>算法</para>
         /// 
         /// <b>Example:</b>
         /// <para>grpo</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string Algorithm { get; set; }
 
         /// <summary>
-        /// <para>The display name.</para>
+        /// <para>显示名</para>
         /// 
         /// <b>Example:</b>
         /// <para>swebench-lite-grpo-qwen27b</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string DisplayName { get; set; }
 
         /// <summary>
-        /// <para>The creation time in UTC RFC 3339 format.</para>
+        /// <para>创建时间（UTC RFC 3339）</para>
         /// 
         /// <b>Example:</b>
         /// <para>2026-09-08T07:00:00Z</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string GmtCreateTime { get; set; }
 
         /// <summary>
-        /// <para>The completion time in UTC RFC 3339 format. Consistent with DLC GetJob, the job end time is used first. If missing, the stop time is used. If both are missing, this field is not returned. The same value rule is used for sorting.</para>
+        /// <para>结束时间（UTC RFC 3339）。与 DLC GetJob 一致：优先使用作业结束时间，缺失时使用停止时间；两者均缺失时不返回。排序使用同一取值规则。</para>
         /// 
         /// <b>Example:</b>
         /// <para>2026-09-08T09:30:00Z</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string GmtFinishTime { get; set; }
 
         /// <summary>
-        /// <para>The execution start time in UTC RFC 3339 format.</para>
+        /// <para>开始运行时间（UTC RFC 3339）</para>
         /// 
         /// <b>Example:</b>
         /// <para>2026-09-08T07:05:00Z</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string GmtRunningTime { get; set; }
 
         /// <summary>
-        /// <para>The RLJob ID. This field is required and always returned.</para>
+        /// <para>RLJob ID（必填，恒返回）</para>
         /// 
         /// <b>Example:</b>
         /// <para>dlc5yfk7eyg95lac</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string JobId { get; set; }
 
         /// <summary>
-        /// <para>The job type. Valid value: Train.</para>
+        /// <para>作业类型：Train</para>
         /// 
         /// <b>Example:</b>
         /// <para>Train</para>
@@ -80,14 +80,14 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string JobType { get; set; }
 
         /// <summary>
-        /// <para>The model names and container paths associated with the job.</para>
+        /// <para>作业关联的模型名称与容器内路径。</para>
         /// </summary>
         [NameInMap("Models")]
         [Validation(Required=false)]
         public List<RLJobModelConfig> Models { get; set; }
 
         /// <summary>
-        /// <para>The reason code. This is an independent field and must not be parsed from the ReasonMessage text.</para>
+        /// <para>原因码；独立字段，不得从 ReasonMessage 文本解析</para>
         /// 
         /// <b>Example:</b>
         /// <para>JobStoppedByUser</para>
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string ReasonCode { get; set; }
 
         /// <summary>
-        /// <para>The reason description.</para>
+        /// <para>原因描述</para>
         /// 
         /// <b>Example:</b>
         /// <para>Job is stopped by user.</para>
@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string ReasonMessage { get; set; }
 
         /// <summary>
-        /// <para>The job-level resource group or quota ID persisted in the current job record. This is consistent with DLC GetJob and GetRLJob, and is not the original request value. It is returned from the job record even if the execution snapshot is unreadable.</para>
+        /// <para>当前作业记录中持久化的作业级资源组/配额 ID，与 DLC GetJob 和 GetRLJob 一致，不是原始请求值。即使执行快照不可读，也从作业记录返回。</para>
         /// 
         /// <b>Example:</b>
         /// <para>dlc-quota</para>
@@ -117,7 +117,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string ResourceId { get; set; }
 
         /// <summary>
-        /// <para>The job configuration summary. Uses a supported subset of DLC JobSettings fields. The list returns only the current job tags in Settings.Tags. For the complete configuration, call GetRLJob.</para>
+        /// <para>采用已支持的 DLC JobSettings 字段子集。列表仅返回 Settings.Tags 中的当前作业标签；完整配置请使用 GetRLJob。</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;Tags&quot;:{&quot;rls.scene&quot;:&quot;code-rl&quot;}}</para>
@@ -127,7 +127,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public RLJobSettings Settings { get; set; }
 
         /// <summary>
-        /// <para>The job status. Uses the same vocabulary as DLC ValidJobStatus: Creating, Queuing, Running, Stopping, Succeeded, Failed, or Stopped.</para>
+        /// <para>作业状态；与 DLC ValidJobStatus 同词表：Creating / Queuing / Running / Stopping / Succeeded / Failed / Stopped</para>
         /// 
         /// <b>Example:</b>
         /// <para>Running</para>
@@ -137,7 +137,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>The substatus. Valid values include Evaluating, WritingResults, EarlyStopped, Validating, Deleting, and Archived.</para>
+        /// <para>子状态，例如 Evaluating / WritingResults / EarlyStopped / Validating / Deleting / Archived</para>
         /// 
         /// <b>Example:</b>
         /// <para>Evaluating</para>
@@ -147,7 +147,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string SubStatus { get; set; }
 
         /// <summary>
-        /// <para>The training and sampling execution mode that takes effect for the job. Valid values: ColocateSync and DisaggregateAsync.</para>
+        /// <para>作业生效的训练与采样执行模式，ColocateSync 或 DisaggregateAsync。</para>
         /// 
         /// <b>Example:</b>
         /// <para>ColocateSync</para>
@@ -157,7 +157,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string TrainerMode { get; set; }
 
         /// <summary>
-        /// <para>The ID of the user who submitted the job. This is consistent with the UserId in DLC.</para>
+        /// <para>提交作业的用户 ID，与 DLC 的 UserId 含义一致。</para>
         /// 
         /// <b>Example:</b>
         /// <para>123456789</para>
@@ -167,7 +167,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string UserId { get; set; }
 
         /// <summary>
-        /// <para>The workspace ID.</para>
+        /// <para>工作空间 ID</para>
         /// 
         /// <b>Example:</b>
         /// <para>ws-20210126170216-mtl37ge7gkvdz</para>

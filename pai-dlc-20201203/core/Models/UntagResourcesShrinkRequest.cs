@@ -10,11 +10,11 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
 {
     public class UntagResourcesShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to remove all tags from the instance. Valid values:</para>
+        /// <para>Specifies whether to disassociate all tags from the instance. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>true: Removes all tags from the instance.</para>
+        /// <item><description><para>true: Disassociates all tags from the instance.</para>
         /// </description></item>
-        /// <item><description><para>false: Does not remove all tags from the instance.</para>
+        /// <item><description><para>false: Does not disassociate all tags from the instance.</para>
         /// </description></item>
         /// </list>
         /// <para>Default value: false.</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string All { get; set; }
 
         /// <summary>
-        /// <para>The IDs of the resources. You can specify up to 50 IDs.</para>
+        /// <para>The resource IDs. A maximum of 50 items are supported.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("ResourceId")]
@@ -46,7 +46,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string ResourceType { get; set; }
 
         /// <summary>
-        /// <para>The tag keys. You can specify up to 20 tag keys.</para>
+        /// <para>The tag keys. A maximum of 20 items are supported.</para>
         /// </summary>
         [NameInMap("TagKey")]
         [Validation(Required=false)]

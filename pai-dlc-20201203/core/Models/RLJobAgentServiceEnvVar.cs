@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
 {
     public class RLJobAgentServiceEnvVar : TeaModel {
         /// <summary>
-        /// <para>The name of the environment variable, which must be non-empty and unique within the list.</para>
+        /// <para>环境变量名，非空且在列表内唯一</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The value of the environment variable.</para>
+        /// <para>环境变量值</para>
         /// 
         /// <b>Example:</b>
         /// <para>example.com</para>

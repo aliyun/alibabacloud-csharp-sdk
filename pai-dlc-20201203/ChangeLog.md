@@ -1,3 +1,6 @@
+2026-12-25 Version: 1.15.5
+- Generated csharp 2020-12-03 for pai-dlc.
+
 2026-12-18 Version: 1.15.4
 - Update API CreateJob: add request parameters body.ProfileSpec.
 - Update API GetJob: add response parameters Body.GPUProfilingInjected.

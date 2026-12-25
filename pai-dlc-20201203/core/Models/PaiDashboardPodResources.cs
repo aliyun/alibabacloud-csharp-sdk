@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
 {
     public class PaiDashboardPodResources : TeaModel {
         /// <summary>
-        /// <para>The number of vCPUs for a Dashboard pod.</para>
+        /// <para>Dashboard Pod 的 vCPU 数量</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public int? Cpu { get; set; }
 
         /// <summary>
-        /// <para>The number of GPUs for a Dashboard pod. A value of 0 indicates that no GPU is requested.</para>
+        /// <para>Dashboard Pod 的 GPU 卡数，0 表示不申请 GPU</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public int? Gpu { get; set; }
 
         /// <summary>
-        /// <para>The memory in GiB for a Dashboard pod.</para>
+        /// <para>Dashboard Pod 的内存（GiB）</para>
         /// 
         /// <b>Example:</b>
         /// <para>4</para>
