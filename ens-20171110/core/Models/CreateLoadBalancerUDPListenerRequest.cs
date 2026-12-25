@@ -10,6 +10,30 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
 {
     public class CreateLoadBalancerUDPListenerRequest : TeaModel {
         /// <summary>
+        /// <b>Example:</b>
+        /// <para>[&quot;lbacl-5l6z7htcvy5hjrrfap2gt9vxb&quot;]</para>
+        /// </summary>
+        [NameInMap("AclIds")]
+        [Validation(Required=false)]
+        public List<string> AclIds { get; set; }
+
+        /// <summary>
+        /// <b>Example:</b>
+        /// <para>on</para>
+        /// </summary>
+        [NameInMap("AclStatus")]
+        [Validation(Required=false)]
+        public string AclStatus { get; set; }
+
+        /// <summary>
+        /// <b>Example:</b>
+        /// <para>white</para>
+        /// </summary>
+        [NameInMap("AclType")]
+        [Validation(Required=false)]
+        public string AclType { get; set; }
+
+        /// <summary>
         /// <para>The port used by the backend servers. Valid values: <b>1</b> to <b>65535</b>.</para>
         /// 
         /// <b>Example:</b>

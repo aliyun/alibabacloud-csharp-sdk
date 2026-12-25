@@ -17,6 +17,44 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
             [Validation(Required=false)]
             public List<DescribeLoadBalancerListenersResponseBodyListenersListener> Listener { get; set; }
             public class DescribeLoadBalancerListenersResponseBodyListenersListener : TeaModel {
+                /// <summary>
+                /// <b>Example:</b>
+                /// <para>[&quot;lbacl-5l6z7htcvy5hjrrfap2gt9vxb&quot;]</para>
+                /// </summary>
+                [NameInMap("AclIds")]
+                [Validation(Required=false)]
+                public DescribeLoadBalancerListenersResponseBodyListenersListenerAclIds AclIds { get; set; }
+                public class DescribeLoadBalancerListenersResponseBodyListenersListenerAclIds : TeaModel {
+                    [NameInMap("AclId")]
+                    [Validation(Required=false)]
+                    public List<string> AclId { get; set; }
+
+                }
+
+                /// <summary>
+                /// <b>Example:</b>
+                /// <para>success</para>
+                /// </summary>
+                [NameInMap("AclOpStatus")]
+                [Validation(Required=false)]
+                public string AclOpStatus { get; set; }
+
+                /// <summary>
+                /// <b>Example:</b>
+                /// <para>on</para>
+                /// </summary>
+                [NameInMap("AclStatus")]
+                [Validation(Required=false)]
+                public string AclStatus { get; set; }
+
+                /// <summary>
+                /// <b>Example:</b>
+                /// <para>white</para>
+                /// </summary>
+                [NameInMap("AclType")]
+                [Validation(Required=false)]
+                public string AclType { get; set; }
+
                 [NameInMap("BackendServerPort")]
                 [Validation(Required=false)]
                 public int? BackendServerPort { get; set; }

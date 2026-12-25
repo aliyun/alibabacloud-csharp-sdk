@@ -10,7 +10,47 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
 {
     public class DescribeLoadBalancerUDPListenerAttributeResponseBody : TeaModel {
         /// <summary>
-        /// <para>The port used by the backend servers. Valid values: <b>1</b> to <b>65535</b>.</para>
+        /// <para>The list of access control policy group IDs associated with the listener. Each element is a policy group ID that starts with <c>lbacl-</c>.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>[&quot;lbacl-5l6z7htcvy5hjrrfap2gt9vxb&quot;]</para>
+        /// </summary>
+        [NameInMap("AclIds")]
+        [Validation(Required=false)]
+        public List<string> AclIds { get; set; }
+
+        /// <summary>
+        /// <para>The synchronization status of the ACL entries associated with the listener. <c>success</c>: synchronized. <c>pending</c>: pending synchronization. <c>failed</c>: synchronization failed. This field does not indicate the result of starting or stopping the listener, or enabling or disabling access control.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>success</para>
+        /// </summary>
+        [NameInMap("AclOpStatus")]
+        [Validation(Required=false)]
+        public string AclOpStatus { get; set; }
+
+        /// <summary>
+        /// <para>Specifies whether access control is enabled for the listener. <c>on</c>: enabled. <c>off</c>: disabled.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>on</para>
+        /// </summary>
+        [NameInMap("AclStatus")]
+        [Validation(Required=false)]
+        public string AclStatus { get; set; }
+
+        /// <summary>
+        /// <para>The access control type. <c>white</c>: whitelist, which allows only access from sources that match the ACL entries. <c>black</c>: blacklist, which denies access from sources that match the ACL entries. This parameter is empty if access control is not configured.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>white</para>
+        /// </summary>
+        [NameInMap("AclType")]
+        [Validation(Required=false)]
+        public string AclType { get; set; }
+
+        /// <summary>
+        /// <para>The port used by the backend server of the load balancing instance. Valid values: <b>1</b> to <b>65535</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>8080</para>
@@ -20,7 +60,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         public int? BackendServerPort { get; set; }
 
         /// <summary>
-        /// <para>The peak bandwidth of the load balancer. A value of -1 indicates that no rate limit is applied.</para>
+        /// <para>The peak bandwidth of the load balancing instance. Default value: -1, which indicates that no bandwidth limit is applied.</para>
         /// 
         /// <b>Example:</b>
         /// <para>5</para>
@@ -30,7 +70,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         public int? Bandwidth { get; set; }
 
         /// <summary>
-        /// <para>The listener name.</para>
+        /// <para>The name of the listener.</para>
         /// 
         /// <b>Example:</b>
         /// <para>example</para>
@@ -40,12 +80,10 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable EIP passthrough. Valid values:</para>
+        /// <para>Specifies whether to enable EIP pass-through. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>on</b>: Enabled.</para>
-        /// </description></item>
-        /// <item><description><para><b>off</b> (default): Disabled.</para>
-        /// </description></item>
+        /// <item><description><b>on</b>: enabled.</description></item>
+        /// <item><description><b>off</b> (default): disabled.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -66,12 +104,10 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         public int? EstablishedTimeout { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable health checks. Valid values:</para>
+        /// <para>Specifies whether to enable the health check. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>on</b>: Enabled.</para>
-        /// </description></item>
-        /// <item><description><para><b>off</b>: Disabled.</para>
-        /// </description></item>
+        /// <item><description><b>on</b>: enabled.</description></item>
+        /// <item><description><b>off</b>: disabled.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -82,7 +118,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         public string HealthCheck { get; set; }
 
         /// <summary>
-        /// <para>The port used for health checks. Valid values: <b>1</b> to <b>65535</b>. If you do not specify this parameter, the value of <c>BackendServerPort</c> is used.</para>
+        /// <para>The port used for health checks. Valid values: <b>1</b> to <b>65535</b>. If this parameter is not specified in Settings, the backend service port (BackendServerPort) is used.</para>
         /// 
         /// <b>Example:</b>
         /// <para>8000</para>
@@ -92,23 +128,18 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         public int? HealthCheckConnectPort { get; set; }
 
         /// <summary>
-        /// <para>The timeout period for a health check response. If a backend ENS instance does not respond within the specified timeout period, the health check fails.</para>
+        /// <para>The timeout period for a health check response. If a backend server does not respond within the specified timeout period, the health check fails.</para>
         /// <list type="bullet">
-        /// <item><description><para>Default value: 5.</para>
-        /// </description></item>
-        /// <item><description><para>Valid values: <b>1</b> to <b>300</b>.</para>
-        /// </description></item>
-        /// <item><description><para>Unit: seconds.</para>
-        /// </description></item>
-        /// </list>
-        /// <remarks>
+        /// <item><description>Default value: 5.</description></item>
+        /// <item><description>Valid values: <b>1</b> to <b>300</b>.</description></item>
+        /// <item><description>Unit: seconds.<remarks>
         /// <list type="bullet">
-        /// <item><description><para>This parameter takes effect only when <c>HealthCheck</c> is set to <c>on</c>.</para>
-        /// </description></item>
-        /// <item><description><para>If the value of <c>HealthCheckConnectTimeout</c> is less than the value of <c>HealthCheckInterval</c>, the value of <c>HealthCheckInterval</c> is used as the timeout period.</para>
-        /// </description></item>
+        /// <item><description>This parameter takes effect only when HealthCheck is set to on.</description></item>
+        /// <item><description>If the value of HealthCheckConnectTimeout is less than the value of HealthCheckInterval, HealthCheckConnectTimeout is ignored and the timeout period is the value of HealthCheckInterval.</description></item>
         /// </list>
         /// </remarks>
+        /// </description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>
@@ -118,7 +149,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         public int? HealthCheckConnectTimeout { get; set; }
 
         /// <summary>
-        /// <para>The response string for UDP health checks. The string can contain only letters and digits and can be up to 64 characters in length.</para>
+        /// <para>The response string for UDP listener health checks. The string can contain only letters and digits, and can be up to 64 characters in length.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ok</para>
@@ -128,9 +159,9 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         public string HealthCheckExp { get; set; }
 
         /// <summary>
-        /// <para>The interval between health checks. Valid values: <b>1</b> to <b>50</b>. Unit: seconds.</para>
+        /// <para>The interval between two consecutive health checks. Valid values: <b>1</b> to <b>50</b>. Unit: seconds.</para>
         /// <remarks>
-        /// <para>This parameter takes effect only when <c>HealthCheck</c> is set to <c>on</c>.</para>
+        /// <para>This parameter takes effect only when HealthCheck is set to on.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -141,7 +172,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         public int? HealthCheckInterval { get; set; }
 
         /// <summary>
-        /// <para>The request string for UDP health checks. The string can contain only letters and digits and can be up to 64 characters in length.</para>
+        /// <para>The request string for UDP listener health checks. The string can contain only letters and digits, and can be up to 64 characters in length.</para>
         /// 
         /// <b>Example:</b>
         /// <para>hello</para>
@@ -151,9 +182,9 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         public string HealthCheckReq { get; set; }
 
         /// <summary>
-        /// <para>The number of consecutive successful health checks that must occur before a backend server can be declared healthy. Valid values: <b>2</b> to <b>10</b>.</para>
+        /// <para>The number of consecutive successful health checks that must occur before the health check status of a backend server changes from fail to success. Valid values: <b>2</b> to <b>10</b>.</para>
         /// <remarks>
-        /// <para>This parameter takes effect only when <c>HealthCheck</c> is set to <c>on</c>.</para>
+        /// <para>This parameter takes effect only when HealthCheck is set to on.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -186,20 +217,13 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         /// <summary>
         /// <para>The scheduling algorithm. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>wrr</b> (Weighted Round Robin): Backend servers with higher weights receive a larger proportion of requests.</para>
-        /// </description></item>
-        /// <item><description><para><b>wlc</b> (Weighted Least Connections): Requests are distributed based on both the weight and the current connection count of each backend server. If backend servers have the same weight, the server with the fewest connections receives more new requests.</para>
-        /// </description></item>
-        /// <item><description><para><b>rr</b> (Round Robin): Requests are distributed to backend servers sequentially.</para>
-        /// </description></item>
-        /// <item><description><para><b>sch</b> (Source IP Hash): Routes requests from the same source IP address to the same backend server by using a consistent hash of the source IP address.</para>
-        /// </description></item>
-        /// <item><description><para><b>tch</b> (4-tuple Hash): Routes packets from the same flow to the same backend server by using a consistent hash of the 4-tuple (source IP address, destination IP address, source port, and destination port).</para>
-        /// </description></item>
-        /// <item><description><para><b>qch</b> (QUIC Connection ID Hash): Uses a consistent hashing algorithm on the QUIC Connection ID to ensure that requests with the same connection ID are always routed to the same backend server.</para>
-        /// </description></item>
-        /// <item><description><para><b>iqch</b> (iQUIC CID Hash): Uses a consistent hashing algorithm on bytes 2, 3, and 4 of the iQUIC CID. Requests where these three bytes are the same are routed to the same backend server.</para>
-        /// </description></item>
+        /// <item><description><b>wrr</b>: Backend servers with higher weights receive more requests.</description></item>
+        /// <item><description><b>wlc</b>: Requests are distributed based on the weights and actual loads (connections) of backend servers. If the weights are the same, backend servers with fewer connections receive more requests.</description></item>
+        /// <item><description><b>rr</b>: Requests are evenly and sequentially distributed to backend servers.</description></item>
+        /// <item><description><b>sch</b>: Consistent hashing based on source IP addresses. Requests from the same source IP address are distributed to the same backend server.</description></item>
+        /// <item><description><b>tch</b>: Consistent hashing based on a 4-tuple (source IP address, destination IP address, source port, and destination port). Requests from the same stream are distributed to the same backend server.</description></item>
+        /// <item><description><b>qch</b>: Consistent hashing based on QUIC connection IDs. Requests with the same QUIC connection ID are distributed to the same backend server.</description></item>
+        /// <item><description><b>iqch</b>: Consistent hashing based on specific three bytes of the iQUIC connection ID. Requests with the same second to fourth bytes are distributed to the same backend server.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -212,16 +236,11 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         /// <summary>
         /// <para>The status of the listener. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>Running</b>: The listener is running.</para>
-        /// </description></item>
-        /// <item><description><para><b>Stopped</b>: The listener is stopped.</para>
-        /// </description></item>
-        /// <item><description><para><b>Starting</b>: The listener is starting.</para>
-        /// </description></item>
-        /// <item><description><para><b>Configuring</b>: The listener is being configured.</para>
-        /// </description></item>
-        /// <item><description><para><b>Stopping</b>: The listener is being stopped.</para>
-        /// </description></item>
+        /// <item><description><b>Running</b>: The listener is running.</description></item>
+        /// <item><description><b>Stopped</b>: The listener is stopped.</description></item>
+        /// <item><description><b>Starting</b>: The listener is starting.</description></item>
+        /// <item><description><b>Configuring</b>: The listener is being configured.</description></item>
+        /// <item><description><b>Stopping</b>: The listener is being stopped.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -232,9 +251,9 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>The number of consecutive failed health checks that must occur before a backend server can be declared unhealthy. Valid values: <b>2</b> to <b>10</b>.</para>
+        /// <para>The number of consecutive failed health checks that must occur before the health check status of a backend server changes from success to fail. Valid values: <b>2</b> to <b>10</b>.</para>
         /// <remarks>
-        /// <para>This parameter takes effect only when <c>HealthCheck</c> is set to <c>on</c>.</para>
+        /// <para>This parameter takes effect only when HealthCheck is set to on.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

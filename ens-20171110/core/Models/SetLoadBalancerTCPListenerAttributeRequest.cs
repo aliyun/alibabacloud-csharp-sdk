@@ -10,6 +10,46 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
 {
     public class SetLoadBalancerTCPListenerAttributeRequest : TeaModel {
         /// <summary>
+        /// <para>The complete list of access control policy group IDs to associate. Specify this parameter only when <c>AclStatus</c> is set to <c>on</c>. You must specify 1 to 3 different policy group IDs. This list replaces the original associations entirely instead of appending to them.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>[&quot;lbacl-5l6z7htcvy5hjrrfap2gt9vxb&quot;]</para>
+        /// </summary>
+        [NameInMap("AclIds")]
+        [Validation(Required=false)]
+        public List<string> AclIds { get; set; }
+
+        /// <summary>
+        /// <para>The access control switch. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description><c>on</c>: enables or updates access control. You must also specify <c>AclType</c> and <c>AclIds</c>.</description></item>
+        /// <item><description><c>off</c>: disables access control and dissociates all policy groups. Do not specify <c>AclType</c> or <c>AclIds</c>.
+        /// If none of the three parameters are specified, the original access control configuration remains unchanged.</description></item>
+        /// </list>
+        /// 
+        /// <b>Example:</b>
+        /// <para>on</para>
+        /// </summary>
+        [NameInMap("AclStatus")]
+        [Validation(Required=false)]
+        public string AclStatus { get; set; }
+
+        /// <summary>
+        /// <para>The access control type. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description><c>white</c>: whitelist. Only access from sources that match the policy group entries is allowed.</description></item>
+        /// <item><description><c>black</c>: blacklist. Access from sources that match the policy group entries is denied.
+        /// Specify this parameter only when <c>AclStatus</c> is set to <c>on</c>. This parameter is required when <c>AclStatus</c> is set to <c>on</c>.</description></item>
+        /// </list>
+        /// 
+        /// <b>Example:</b>
+        /// <para>white</para>
+        /// </summary>
+        [NameInMap("AclType")]
+        [Validation(Required=false)]
+        public string AclType { get; set; }
+
+        /// <summary>
         /// <para>The port used by the backend server of the load balancing instance. Valid values: 1 to 65535.</para>
         /// 
         /// <b>Example:</b>

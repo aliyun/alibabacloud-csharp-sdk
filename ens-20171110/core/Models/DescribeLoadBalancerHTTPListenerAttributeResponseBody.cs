@@ -10,6 +10,46 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
 {
     public class DescribeLoadBalancerHTTPListenerAttributeResponseBody : TeaModel {
         /// <summary>
+        /// <para>The IDs of the access control policy groups associated with the listener. Each element is a policy group ID that starts with <c>lbacl-</c>.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>[&quot;lbacl-5l6z7htcvy5hjrrfap2gt9vxb&quot;]</para>
+        /// </summary>
+        [NameInMap("AclIds")]
+        [Validation(Required=false)]
+        public List<string> AclIds { get; set; }
+
+        /// <summary>
+        /// <para>The synchronization status of the ACL entries associated with the listener. Valid values: <c>success</c>: synchronized; <c>pending</c>: pending synchronization; <c>failed</c>: synchronization failed. This field does not indicate the result of starting or stopping the listener, or enabling or disabling access control.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>success</para>
+        /// </summary>
+        [NameInMap("AclOpStatus")]
+        [Validation(Required=false)]
+        public string AclOpStatus { get; set; }
+
+        /// <summary>
+        /// <para>Indicates whether access control is enabled for the listener. Valid values: <c>on</c>: enabled; <c>off</c>: disabled.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>on</para>
+        /// </summary>
+        [NameInMap("AclStatus")]
+        [Validation(Required=false)]
+        public string AclStatus { get; set; }
+
+        /// <summary>
+        /// <para>The access control type. Valid values: <c>white</c>: whitelist, which allows access only from sources that match the policy group entries; <c>black</c>: blacklist, which denies access from sources that match the policy group entries. No value is returned if access control is not configured.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>white</para>
+        /// </summary>
+        [NameInMap("AclType")]
+        [Validation(Required=false)]
+        public string AclType { get; set; }
+
+        /// <summary>
         /// <para>The port used by the backend server of the load balancing instance. Valid values: <b>1</b> to <b>65535</b>.</para>
         /// 
         /// <b>Example:</b>

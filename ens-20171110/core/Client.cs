@@ -7078,12 +7078,12 @@ namespace AlibabaCloud.SDK.Ens20171110
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>up to 100 times per second per account.</description></item>
-        /// <item><description>up to 10 times per second per user.</description></item>
+        /// <item><description>API call rate: 100 calls per second.</description></item>
+        /// <item><description>API call rate per user: 10 calls per second.</description></item>
         /// </list>
         /// </description>
         /// 
-        /// <param name="request">
+        /// <param name="tmpReq">
         /// CreateLoadBalancerHTTPListenerRequest
         /// </param>
         /// <param name="runtime">
@@ -7093,10 +7093,28 @@ namespace AlibabaCloud.SDK.Ens20171110
         /// <returns>
         /// CreateLoadBalancerHTTPListenerResponse
         /// </returns>
-        public CreateLoadBalancerHTTPListenerResponse CreateLoadBalancerHTTPListenerWithOptions(CreateLoadBalancerHTTPListenerRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public CreateLoadBalancerHTTPListenerResponse CreateLoadBalancerHTTPListenerWithOptions(CreateLoadBalancerHTTPListenerRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            CreateLoadBalancerHTTPListenerShrinkRequest request = new CreateLoadBalancerHTTPListenerShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.AclIds))
+            {
+                request.AclIdsShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.AclIds, "AclIds", "json");
+            }
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AclIdsShrink))
+            {
+                query["AclIds"] = request.AclIdsShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AclStatus))
+            {
+                query["AclStatus"] = request.AclStatus;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AclType))
+            {
+                query["AclType"] = request.AclType;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BackendServerPort))
             {
                 query["BackendServerPort"] = request.BackendServerPort;
@@ -7204,12 +7222,12 @@ namespace AlibabaCloud.SDK.Ens20171110
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>up to 100 times per second per account.</description></item>
-        /// <item><description>up to 10 times per second per user.</description></item>
+        /// <item><description>API call rate: 100 calls per second.</description></item>
+        /// <item><description>API call rate per user: 10 calls per second.</description></item>
         /// </list>
         /// </description>
         /// 
-        /// <param name="request">
+        /// <param name="tmpReq">
         /// CreateLoadBalancerHTTPListenerRequest
         /// </param>
         /// <param name="runtime">
@@ -7219,10 +7237,28 @@ namespace AlibabaCloud.SDK.Ens20171110
         /// <returns>
         /// CreateLoadBalancerHTTPListenerResponse
         /// </returns>
-        public async Task<CreateLoadBalancerHTTPListenerResponse> CreateLoadBalancerHTTPListenerWithOptionsAsync(CreateLoadBalancerHTTPListenerRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<CreateLoadBalancerHTTPListenerResponse> CreateLoadBalancerHTTPListenerWithOptionsAsync(CreateLoadBalancerHTTPListenerRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            CreateLoadBalancerHTTPListenerShrinkRequest request = new CreateLoadBalancerHTTPListenerShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.AclIds))
+            {
+                request.AclIdsShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.AclIds, "AclIds", "json");
+            }
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AclIdsShrink))
+            {
+                query["AclIds"] = request.AclIdsShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AclStatus))
+            {
+                query["AclStatus"] = request.AclStatus;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AclType))
+            {
+                query["AclType"] = request.AclType;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BackendServerPort))
             {
                 query["BackendServerPort"] = request.BackendServerPort;
@@ -7330,8 +7366,8 @@ namespace AlibabaCloud.SDK.Ens20171110
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>up to 100 times per second per account.</description></item>
-        /// <item><description>up to 10 times per second per user.</description></item>
+        /// <item><description>API call rate: 100 calls per second.</description></item>
+        /// <item><description>API call rate per user: 10 calls per second.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -7356,8 +7392,8 @@ namespace AlibabaCloud.SDK.Ens20171110
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>up to 100 times per second per account.</description></item>
-        /// <item><description>up to 10 times per second per user.</description></item>
+        /// <item><description>API call rate: 100 calls per second.</description></item>
+        /// <item><description>API call rate per user: 10 calls per second.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -7382,12 +7418,12 @@ namespace AlibabaCloud.SDK.Ens20171110
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>up to 100 times per second per account.</description></item>
-        /// <item><description>up to 10 times per second per user.</description></item>
+        /// <item><description>API call frequency: 100 calls per second.</description></item>
+        /// <item><description>Call frequency per user: 10 calls per second.</description></item>
         /// </list>
         /// </description>
         /// 
-        /// <param name="request">
+        /// <param name="tmpReq">
         /// CreateLoadBalancerHTTPSListenerRequest
         /// </param>
         /// <param name="runtime">
@@ -7397,10 +7433,28 @@ namespace AlibabaCloud.SDK.Ens20171110
         /// <returns>
         /// CreateLoadBalancerHTTPSListenerResponse
         /// </returns>
-        public CreateLoadBalancerHTTPSListenerResponse CreateLoadBalancerHTTPSListenerWithOptions(CreateLoadBalancerHTTPSListenerRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public CreateLoadBalancerHTTPSListenerResponse CreateLoadBalancerHTTPSListenerWithOptions(CreateLoadBalancerHTTPSListenerRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            CreateLoadBalancerHTTPSListenerShrinkRequest request = new CreateLoadBalancerHTTPSListenerShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.AclIds))
+            {
+                request.AclIdsShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.AclIds, "AclIds", "json");
+            }
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AclIdsShrink))
+            {
+                query["AclIds"] = request.AclIdsShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AclStatus))
+            {
+                query["AclStatus"] = request.AclStatus;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AclType))
+            {
+                query["AclType"] = request.AclType;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BackendServerPort))
             {
                 query["BackendServerPort"] = request.BackendServerPort;
@@ -7520,12 +7574,12 @@ namespace AlibabaCloud.SDK.Ens20171110
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>up to 100 times per second per account.</description></item>
-        /// <item><description>up to 10 times per second per user.</description></item>
+        /// <item><description>API call frequency: 100 calls per second.</description></item>
+        /// <item><description>Call frequency per user: 10 calls per second.</description></item>
         /// </list>
         /// </description>
         /// 
-        /// <param name="request">
+        /// <param name="tmpReq">
         /// CreateLoadBalancerHTTPSListenerRequest
         /// </param>
         /// <param name="runtime">
@@ -7535,10 +7589,28 @@ namespace AlibabaCloud.SDK.Ens20171110
         /// <returns>
         /// CreateLoadBalancerHTTPSListenerResponse
         /// </returns>
-        public async Task<CreateLoadBalancerHTTPSListenerResponse> CreateLoadBalancerHTTPSListenerWithOptionsAsync(CreateLoadBalancerHTTPSListenerRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<CreateLoadBalancerHTTPSListenerResponse> CreateLoadBalancerHTTPSListenerWithOptionsAsync(CreateLoadBalancerHTTPSListenerRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            CreateLoadBalancerHTTPSListenerShrinkRequest request = new CreateLoadBalancerHTTPSListenerShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.AclIds))
+            {
+                request.AclIdsShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.AclIds, "AclIds", "json");
+            }
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AclIdsShrink))
+            {
+                query["AclIds"] = request.AclIdsShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AclStatus))
+            {
+                query["AclStatus"] = request.AclStatus;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AclType))
+            {
+                query["AclType"] = request.AclType;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BackendServerPort))
             {
                 query["BackendServerPort"] = request.BackendServerPort;
@@ -7658,8 +7730,8 @@ namespace AlibabaCloud.SDK.Ens20171110
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>up to 100 times per second per account.</description></item>
-        /// <item><description>up to 10 times per second per user.</description></item>
+        /// <item><description>API call frequency: 100 calls per second.</description></item>
+        /// <item><description>Call frequency per user: 10 calls per second.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -7684,8 +7756,8 @@ namespace AlibabaCloud.SDK.Ens20171110
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>up to 100 times per second per account.</description></item>
-        /// <item><description>up to 10 times per second per user.</description></item>
+        /// <item><description>API call frequency: 100 calls per second.</description></item>
+        /// <item><description>Call frequency per user: 10 calls per second.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -7704,18 +7776,18 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>To create a TCP listener, call <c>CreateLoadBalancerTCPListener</c>.</para>
+        /// <para>Creates a TCP listener.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>API call rate: 100 requests per second.</description></item>
-        /// <item><description>Per-user call rate: 10 requests per second.</description></item>
+        /// <item><description>API call rate: 100 calls per second.</description></item>
+        /// <item><description>Call rate per user: 10 calls per second.</description></item>
         /// </list>
         /// </description>
         /// 
-        /// <param name="request">
+        /// <param name="tmpReq">
         /// CreateLoadBalancerTCPListenerRequest
         /// </param>
         /// <param name="runtime">
@@ -7725,10 +7797,28 @@ namespace AlibabaCloud.SDK.Ens20171110
         /// <returns>
         /// CreateLoadBalancerTCPListenerResponse
         /// </returns>
-        public CreateLoadBalancerTCPListenerResponse CreateLoadBalancerTCPListenerWithOptions(CreateLoadBalancerTCPListenerRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public CreateLoadBalancerTCPListenerResponse CreateLoadBalancerTCPListenerWithOptions(CreateLoadBalancerTCPListenerRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            CreateLoadBalancerTCPListenerShrinkRequest request = new CreateLoadBalancerTCPListenerShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.AclIds))
+            {
+                request.AclIdsShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.AclIds, "AclIds", "json");
+            }
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AclIdsShrink))
+            {
+                query["AclIds"] = request.AclIdsShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AclStatus))
+            {
+                query["AclStatus"] = request.AclStatus;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AclType))
+            {
+                query["AclType"] = request.AclType;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BackendServerPort))
             {
                 query["BackendServerPort"] = request.BackendServerPort;
@@ -7818,18 +7908,18 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>To create a TCP listener, call <c>CreateLoadBalancerTCPListener</c>.</para>
+        /// <para>Creates a TCP listener.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>API call rate: 100 requests per second.</description></item>
-        /// <item><description>Per-user call rate: 10 requests per second.</description></item>
+        /// <item><description>API call rate: 100 calls per second.</description></item>
+        /// <item><description>Call rate per user: 10 calls per second.</description></item>
         /// </list>
         /// </description>
         /// 
-        /// <param name="request">
+        /// <param name="tmpReq">
         /// CreateLoadBalancerTCPListenerRequest
         /// </param>
         /// <param name="runtime">
@@ -7839,10 +7929,28 @@ namespace AlibabaCloud.SDK.Ens20171110
         /// <returns>
         /// CreateLoadBalancerTCPListenerResponse
         /// </returns>
-        public async Task<CreateLoadBalancerTCPListenerResponse> CreateLoadBalancerTCPListenerWithOptionsAsync(CreateLoadBalancerTCPListenerRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<CreateLoadBalancerTCPListenerResponse> CreateLoadBalancerTCPListenerWithOptionsAsync(CreateLoadBalancerTCPListenerRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            CreateLoadBalancerTCPListenerShrinkRequest request = new CreateLoadBalancerTCPListenerShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.AclIds))
+            {
+                request.AclIdsShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.AclIds, "AclIds", "json");
+            }
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AclIdsShrink))
+            {
+                query["AclIds"] = request.AclIdsShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AclStatus))
+            {
+                query["AclStatus"] = request.AclStatus;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AclType))
+            {
+                query["AclType"] = request.AclType;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BackendServerPort))
             {
                 query["BackendServerPort"] = request.BackendServerPort;
@@ -7932,14 +8040,14 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>To create a TCP listener, call <c>CreateLoadBalancerTCPListener</c>.</para>
+        /// <para>Creates a TCP listener.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>API call rate: 100 requests per second.</description></item>
-        /// <item><description>Per-user call rate: 10 requests per second.</description></item>
+        /// <item><description>API call rate: 100 calls per second.</description></item>
+        /// <item><description>Call rate per user: 10 calls per second.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -7958,14 +8066,14 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>To create a TCP listener, call <c>CreateLoadBalancerTCPListener</c>.</para>
+        /// <para>Creates a TCP listener.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>API call rate: 100 requests per second.</description></item>
-        /// <item><description>Per-user call rate: 10 requests per second.</description></item>
+        /// <item><description>API call rate: 100 calls per second.</description></item>
+        /// <item><description>Call rate per user: 10 calls per second.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -7995,7 +8103,7 @@ namespace AlibabaCloud.SDK.Ens20171110
         /// </list>
         /// </description>
         /// 
-        /// <param name="request">
+        /// <param name="tmpReq">
         /// CreateLoadBalancerUDPListenerRequest
         /// </param>
         /// <param name="runtime">
@@ -8005,10 +8113,28 @@ namespace AlibabaCloud.SDK.Ens20171110
         /// <returns>
         /// CreateLoadBalancerUDPListenerResponse
         /// </returns>
-        public CreateLoadBalancerUDPListenerResponse CreateLoadBalancerUDPListenerWithOptions(CreateLoadBalancerUDPListenerRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public CreateLoadBalancerUDPListenerResponse CreateLoadBalancerUDPListenerWithOptions(CreateLoadBalancerUDPListenerRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            CreateLoadBalancerUDPListenerShrinkRequest request = new CreateLoadBalancerUDPListenerShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.AclIds))
+            {
+                request.AclIdsShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.AclIds, "AclIds", "json");
+            }
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AclIdsShrink))
+            {
+                query["AclIds"] = request.AclIdsShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AclStatus))
+            {
+                query["AclStatus"] = request.AclStatus;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AclType))
+            {
+                query["AclType"] = request.AclType;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BackendServerPort))
             {
                 query["BackendServerPort"] = request.BackendServerPort;
@@ -8097,7 +8223,7 @@ namespace AlibabaCloud.SDK.Ens20171110
         /// </list>
         /// </description>
         /// 
-        /// <param name="request">
+        /// <param name="tmpReq">
         /// CreateLoadBalancerUDPListenerRequest
         /// </param>
         /// <param name="runtime">
@@ -8107,10 +8233,28 @@ namespace AlibabaCloud.SDK.Ens20171110
         /// <returns>
         /// CreateLoadBalancerUDPListenerResponse
         /// </returns>
-        public async Task<CreateLoadBalancerUDPListenerResponse> CreateLoadBalancerUDPListenerWithOptionsAsync(CreateLoadBalancerUDPListenerRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<CreateLoadBalancerUDPListenerResponse> CreateLoadBalancerUDPListenerWithOptionsAsync(CreateLoadBalancerUDPListenerRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            CreateLoadBalancerUDPListenerShrinkRequest request = new CreateLoadBalancerUDPListenerShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.AclIds))
+            {
+                request.AclIdsShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.AclIds, "AclIds", "json");
+            }
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AclIdsShrink))
+            {
+                query["AclIds"] = request.AclIdsShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AclStatus))
+            {
+                query["AclStatus"] = request.AclStatus;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AclType))
+            {
+                query["AclType"] = request.AclType;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BackendServerPort))
             {
                 query["BackendServerPort"] = request.BackendServerPort;
@@ -26388,14 +26532,14 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call <c>DescribeLoadBalancerUDPListenerAttribute</c> to get a UDP listener\&quot;s configuration.</para>
+        /// <para>Queries the configuration of a UDP listener.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>API rate limit: 100 requests per second (RPS).</description></item>
-        /// <item><description>Per-user rate limit: 10 RPS.</description></item>
+        /// <item><description>API call rate limit: 100 calls per second.</description></item>
+        /// <item><description>Rate limit per user: 10 calls per second.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -26442,14 +26586,14 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call <c>DescribeLoadBalancerUDPListenerAttribute</c> to get a UDP listener\&quot;s configuration.</para>
+        /// <para>Queries the configuration of a UDP listener.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>API rate limit: 100 requests per second (RPS).</description></item>
-        /// <item><description>Per-user rate limit: 10 RPS.</description></item>
+        /// <item><description>API call rate limit: 100 calls per second.</description></item>
+        /// <item><description>Rate limit per user: 10 calls per second.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -26496,14 +26640,14 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call <c>DescribeLoadBalancerUDPListenerAttribute</c> to get a UDP listener\&quot;s configuration.</para>
+        /// <para>Queries the configuration of a UDP listener.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>API rate limit: 100 requests per second (RPS).</description></item>
-        /// <item><description>Per-user rate limit: 10 RPS.</description></item>
+        /// <item><description>API call rate limit: 100 calls per second.</description></item>
+        /// <item><description>Rate limit per user: 10 calls per second.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -26522,14 +26666,14 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call <c>DescribeLoadBalancerUDPListenerAttribute</c> to get a UDP listener\&quot;s configuration.</para>
+        /// <para>Queries the configuration of a UDP listener.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>API rate limit: 100 requests per second (RPS).</description></item>
-        /// <item><description>Per-user rate limit: 10 RPS.</description></item>
+        /// <item><description>API call rate limit: 100 calls per second.</description></item>
+        /// <item><description>Rate limit per user: 10 calls per second.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -47287,7 +47431,7 @@ namespace AlibabaCloud.SDK.Ens20171110
         /// </list>
         /// </description>
         /// 
-        /// <param name="request">
+        /// <param name="tmpReq">
         /// SetLoadBalancerHTTPListenerAttributeRequest
         /// </param>
         /// <param name="runtime">
@@ -47297,10 +47441,28 @@ namespace AlibabaCloud.SDK.Ens20171110
         /// <returns>
         /// SetLoadBalancerHTTPListenerAttributeResponse
         /// </returns>
-        public SetLoadBalancerHTTPListenerAttributeResponse SetLoadBalancerHTTPListenerAttributeWithOptions(SetLoadBalancerHTTPListenerAttributeRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public SetLoadBalancerHTTPListenerAttributeResponse SetLoadBalancerHTTPListenerAttributeWithOptions(SetLoadBalancerHTTPListenerAttributeRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            SetLoadBalancerHTTPListenerAttributeShrinkRequest request = new SetLoadBalancerHTTPListenerAttributeShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.AclIds))
+            {
+                request.AclIdsShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.AclIds, "AclIds", "json");
+            }
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AclIdsShrink))
+            {
+                query["AclIds"] = request.AclIdsShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AclStatus))
+            {
+                query["AclStatus"] = request.AclStatus;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AclType))
+            {
+                query["AclType"] = request.AclType;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Description))
             {
                 query["Description"] = request.Description;
@@ -47401,7 +47563,7 @@ namespace AlibabaCloud.SDK.Ens20171110
         /// </list>
         /// </description>
         /// 
-        /// <param name="request">
+        /// <param name="tmpReq">
         /// SetLoadBalancerHTTPListenerAttributeRequest
         /// </param>
         /// <param name="runtime">
@@ -47411,10 +47573,28 @@ namespace AlibabaCloud.SDK.Ens20171110
         /// <returns>
         /// SetLoadBalancerHTTPListenerAttributeResponse
         /// </returns>
-        public async Task<SetLoadBalancerHTTPListenerAttributeResponse> SetLoadBalancerHTTPListenerAttributeWithOptionsAsync(SetLoadBalancerHTTPListenerAttributeRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<SetLoadBalancerHTTPListenerAttributeResponse> SetLoadBalancerHTTPListenerAttributeWithOptionsAsync(SetLoadBalancerHTTPListenerAttributeRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            SetLoadBalancerHTTPListenerAttributeShrinkRequest request = new SetLoadBalancerHTTPListenerAttributeShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.AclIds))
+            {
+                request.AclIdsShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.AclIds, "AclIds", "json");
+            }
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AclIdsShrink))
+            {
+                query["AclIds"] = request.AclIdsShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AclStatus))
+            {
+                query["AclStatus"] = request.AclStatus;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AclType))
+            {
+                query["AclType"] = request.AclType;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Description))
             {
                 query["Description"] = request.Description;
@@ -47567,7 +47747,7 @@ namespace AlibabaCloud.SDK.Ens20171110
         /// </list>
         /// </description>
         /// 
-        /// <param name="request">
+        /// <param name="tmpReq">
         /// SetLoadBalancerHTTPSListenerAttributeRequest
         /// </param>
         /// <param name="runtime">
@@ -47577,10 +47757,28 @@ namespace AlibabaCloud.SDK.Ens20171110
         /// <returns>
         /// SetLoadBalancerHTTPSListenerAttributeResponse
         /// </returns>
-        public SetLoadBalancerHTTPSListenerAttributeResponse SetLoadBalancerHTTPSListenerAttributeWithOptions(SetLoadBalancerHTTPSListenerAttributeRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public SetLoadBalancerHTTPSListenerAttributeResponse SetLoadBalancerHTTPSListenerAttributeWithOptions(SetLoadBalancerHTTPSListenerAttributeRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            SetLoadBalancerHTTPSListenerAttributeShrinkRequest request = new SetLoadBalancerHTTPSListenerAttributeShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.AclIds))
+            {
+                request.AclIdsShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.AclIds, "AclIds", "json");
+            }
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AclIdsShrink))
+            {
+                query["AclIds"] = request.AclIdsShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AclStatus))
+            {
+                query["AclStatus"] = request.AclStatus;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AclType))
+            {
+                query["AclType"] = request.AclType;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Description))
             {
                 query["Description"] = request.Description;
@@ -47681,7 +47879,7 @@ namespace AlibabaCloud.SDK.Ens20171110
         /// </list>
         /// </description>
         /// 
-        /// <param name="request">
+        /// <param name="tmpReq">
         /// SetLoadBalancerHTTPSListenerAttributeRequest
         /// </param>
         /// <param name="runtime">
@@ -47691,10 +47889,28 @@ namespace AlibabaCloud.SDK.Ens20171110
         /// <returns>
         /// SetLoadBalancerHTTPSListenerAttributeResponse
         /// </returns>
-        public async Task<SetLoadBalancerHTTPSListenerAttributeResponse> SetLoadBalancerHTTPSListenerAttributeWithOptionsAsync(SetLoadBalancerHTTPSListenerAttributeRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<SetLoadBalancerHTTPSListenerAttributeResponse> SetLoadBalancerHTTPSListenerAttributeWithOptionsAsync(SetLoadBalancerHTTPSListenerAttributeRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            SetLoadBalancerHTTPSListenerAttributeShrinkRequest request = new SetLoadBalancerHTTPSListenerAttributeShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.AclIds))
+            {
+                request.AclIdsShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.AclIds, "AclIds", "json");
+            }
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AclIdsShrink))
+            {
+                query["AclIds"] = request.AclIdsShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AclStatus))
+            {
+                query["AclStatus"] = request.AclStatus;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AclType))
+            {
+                query["AclType"] = request.AclType;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Description))
             {
                 query["Description"] = request.Description;
@@ -48007,7 +48223,7 @@ namespace AlibabaCloud.SDK.Ens20171110
         /// </list>
         /// </description>
         /// 
-        /// <param name="request">
+        /// <param name="tmpReq">
         /// SetLoadBalancerTCPListenerAttributeRequest
         /// </param>
         /// <param name="runtime">
@@ -48017,10 +48233,28 @@ namespace AlibabaCloud.SDK.Ens20171110
         /// <returns>
         /// SetLoadBalancerTCPListenerAttributeResponse
         /// </returns>
-        public SetLoadBalancerTCPListenerAttributeResponse SetLoadBalancerTCPListenerAttributeWithOptions(SetLoadBalancerTCPListenerAttributeRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public SetLoadBalancerTCPListenerAttributeResponse SetLoadBalancerTCPListenerAttributeWithOptions(SetLoadBalancerTCPListenerAttributeRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            SetLoadBalancerTCPListenerAttributeShrinkRequest request = new SetLoadBalancerTCPListenerAttributeShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.AclIds))
+            {
+                request.AclIdsShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.AclIds, "AclIds", "json");
+            }
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AclIdsShrink))
+            {
+                query["AclIds"] = request.AclIdsShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AclStatus))
+            {
+                query["AclStatus"] = request.AclStatus;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AclType))
+            {
+                query["AclType"] = request.AclType;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BackendServerPort))
             {
                 query["BackendServerPort"] = request.BackendServerPort;
@@ -48121,7 +48355,7 @@ namespace AlibabaCloud.SDK.Ens20171110
         /// </list>
         /// </description>
         /// 
-        /// <param name="request">
+        /// <param name="tmpReq">
         /// SetLoadBalancerTCPListenerAttributeRequest
         /// </param>
         /// <param name="runtime">
@@ -48131,10 +48365,28 @@ namespace AlibabaCloud.SDK.Ens20171110
         /// <returns>
         /// SetLoadBalancerTCPListenerAttributeResponse
         /// </returns>
-        public async Task<SetLoadBalancerTCPListenerAttributeResponse> SetLoadBalancerTCPListenerAttributeWithOptionsAsync(SetLoadBalancerTCPListenerAttributeRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<SetLoadBalancerTCPListenerAttributeResponse> SetLoadBalancerTCPListenerAttributeWithOptionsAsync(SetLoadBalancerTCPListenerAttributeRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            SetLoadBalancerTCPListenerAttributeShrinkRequest request = new SetLoadBalancerTCPListenerAttributeShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.AclIds))
+            {
+                request.AclIdsShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.AclIds, "AclIds", "json");
+            }
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AclIdsShrink))
+            {
+                query["AclIds"] = request.AclIdsShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AclStatus))
+            {
+                query["AclStatus"] = request.AclStatus;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AclType))
+            {
+                query["AclType"] = request.AclType;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BackendServerPort))
             {
                 query["BackendServerPort"] = request.BackendServerPort;
@@ -48287,7 +48539,7 @@ namespace AlibabaCloud.SDK.Ens20171110
         /// </list>
         /// </description>
         /// 
-        /// <param name="request">
+        /// <param name="tmpReq">
         /// SetLoadBalancerUDPListenerAttributeRequest
         /// </param>
         /// <param name="runtime">
@@ -48297,10 +48549,28 @@ namespace AlibabaCloud.SDK.Ens20171110
         /// <returns>
         /// SetLoadBalancerUDPListenerAttributeResponse
         /// </returns>
-        public SetLoadBalancerUDPListenerAttributeResponse SetLoadBalancerUDPListenerAttributeWithOptions(SetLoadBalancerUDPListenerAttributeRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public SetLoadBalancerUDPListenerAttributeResponse SetLoadBalancerUDPListenerAttributeWithOptions(SetLoadBalancerUDPListenerAttributeRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            SetLoadBalancerUDPListenerAttributeShrinkRequest request = new SetLoadBalancerUDPListenerAttributeShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.AclIds))
+            {
+                request.AclIdsShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.AclIds, "AclIds", "json");
+            }
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AclIdsShrink))
+            {
+                query["AclIds"] = request.AclIdsShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AclStatus))
+            {
+                query["AclStatus"] = request.AclStatus;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AclType))
+            {
+                query["AclType"] = request.AclType;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BackendServerPort))
             {
                 query["BackendServerPort"] = request.BackendServerPort;
@@ -48389,7 +48659,7 @@ namespace AlibabaCloud.SDK.Ens20171110
         /// </list>
         /// </description>
         /// 
-        /// <param name="request">
+        /// <param name="tmpReq">
         /// SetLoadBalancerUDPListenerAttributeRequest
         /// </param>
         /// <param name="runtime">
@@ -48399,10 +48669,28 @@ namespace AlibabaCloud.SDK.Ens20171110
         /// <returns>
         /// SetLoadBalancerUDPListenerAttributeResponse
         /// </returns>
-        public async Task<SetLoadBalancerUDPListenerAttributeResponse> SetLoadBalancerUDPListenerAttributeWithOptionsAsync(SetLoadBalancerUDPListenerAttributeRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<SetLoadBalancerUDPListenerAttributeResponse> SetLoadBalancerUDPListenerAttributeWithOptionsAsync(SetLoadBalancerUDPListenerAttributeRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            SetLoadBalancerUDPListenerAttributeShrinkRequest request = new SetLoadBalancerUDPListenerAttributeShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.AclIds))
+            {
+                request.AclIdsShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.AclIds, "AclIds", "json");
+            }
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AclIdsShrink))
+            {
+                query["AclIds"] = request.AclIdsShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AclStatus))
+            {
+                query["AclStatus"] = request.AclStatus;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AclType))
+            {
+                query["AclType"] = request.AclType;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BackendServerPort))
             {
                 query["BackendServerPort"] = request.BackendServerPort;

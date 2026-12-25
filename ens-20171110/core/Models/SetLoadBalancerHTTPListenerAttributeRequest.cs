@@ -10,6 +10,36 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
 {
     public class SetLoadBalancerHTTPListenerAttributeRequest : TeaModel {
         /// <summary>
+        /// <para>The complete list of access control policy group IDs to associate. Specify this parameter only when <c>AclStatus</c> is set to <c>on</c>. You must specify 1 to 3 different policy group IDs. This list replaces the original associations instead of appending to them.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>[&quot;lbacl-5l6z7htcvy5hjrrfap2gt9vxb&quot;]</para>
+        /// </summary>
+        [NameInMap("AclIds")]
+        [Validation(Required=false)]
+        public List<string> AclIds { get; set; }
+
+        /// <summary>
+        /// <para>The access control status. <c>on</c>: enables or updates access control. You must specify both <c>AclType</c> and <c>AclIds</c>. <c>off</c>: disables access control and dissociates all policy groups. Do not specify <c>AclType</c> or <c>AclIds</c>. If none of the three parameters are specified, the original access control configuration remains unchanged.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>on</para>
+        /// </summary>
+        [NameInMap("AclStatus")]
+        [Validation(Required=false)]
+        public string AclStatus { get; set; }
+
+        /// <summary>
+        /// <para>The access control type. <c>white</c>: whitelist, which allows only access from sources that match the policy group entries. <c>black</c>: blacklist, which denies access from sources that match the policy group entries. Specify this parameter only when <c>AclStatus</c> is set to <c>on</c>. This parameter is required when <c>AclStatus</c> is set to <c>on</c>.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>white</para>
+        /// </summary>
+        [NameInMap("AclType")]
+        [Validation(Required=false)]
+        public string AclType { get; set; }
+
+        /// <summary>
         /// <para>The listener name. The name must be <b>1</b> to <b>80</b> characters in length.</para>
         /// <remarks>
         /// <para>The name cannot start with <c>http://</c> or <c>https://</c>.</para>

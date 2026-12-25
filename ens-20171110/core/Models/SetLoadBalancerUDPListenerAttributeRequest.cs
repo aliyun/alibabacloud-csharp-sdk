@@ -10,6 +10,36 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
 {
     public class SetLoadBalancerUDPListenerAttributeRequest : TeaModel {
         /// <summary>
+        /// <para>The list of access control policy group IDs to associate. Specify this parameter only when <c>AclStatus</c> is set to <c>on</c>. You must specify 1 to 3 different policy group IDs. The specified list completely replaces the original associations instead of appending to them.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>[&quot;lbacl-5l6z7htcvy5hjrrfap2gt9vxb&quot;]</para>
+        /// </summary>
+        [NameInMap("AclIds")]
+        [Validation(Required=false)]
+        public List<string> AclIds { get; set; }
+
+        /// <summary>
+        /// <para>The access control status. Valid values: <c>on</c>: Enables or updates access control. You must also specify <c>AclType</c> and <c>AclIds</c>. <c>off</c>: Disables access control and disassociates all policy groups. Do not specify <c>AclType</c> or <c>AclIds</c>. If none of the three parameters are specified, the original access control configuration remains unchanged.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>on</para>
+        /// </summary>
+        [NameInMap("AclStatus")]
+        [Validation(Required=false)]
+        public string AclStatus { get; set; }
+
+        /// <summary>
+        /// <para>The access control type. Valid values: <c>white</c>: Whitelist. Only access from sources that match the policy group entries is allowed. <c>black</c>: Blacklist. Access from sources that match the policy group entries is denied. Specify this parameter only when <c>AclStatus</c> is set to <c>on</c>. This parameter is required when <c>AclStatus</c> is set to <c>on</c>.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>white</para>
+        /// </summary>
+        [NameInMap("AclType")]
+        [Validation(Required=false)]
+        public string AclType { get; set; }
+
+        /// <summary>
         /// <para>The port used by the backend server of the load balancing instance. Valid values: 1 to 65535.</para>
         /// 
         /// <b>Example:</b>
