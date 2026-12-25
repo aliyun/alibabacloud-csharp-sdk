@@ -10,14 +10,17 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
 {
     public class ExperimentConfig : TeaModel {
         /// <summary>
-        /// <para>The endpoint connector ID, which is required in user or agent mode.</para>
+        /// <para>The ID of the endpoint connector. This parameter is required when the mode is set to user or agent.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>otv-odezh-1x1h75w7330v19783f2n4ootvro96751</para>
         /// </summary>
         [NameInMap("endpointConnectorId")]
         [Validation(Required=false)]
         public string EndpointConnectorId { get; set; }
 
         /// <summary>
-        /// <para>The experiment label (A, B, C, D, or E).</para>
+        /// <para>The experiment label (A/B/C/D/E).</para>
         /// 
         /// <b>Example:</b>
         /// <para>A</para>
@@ -27,7 +30,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string Label { get; set; }
 
         /// <summary>
-        /// <para>The model name, which can be set to agent for agent scenarios.</para>
+        /// <para>The model name. Set this parameter to agent for agent scenarios.</para>
         /// 
         /// <b>Example:</b>
         /// <para>qwen-max</para>
@@ -64,7 +67,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The prompt message template, which supports {{variable name}} placeholders.</para>
+        /// <para>The prompt message template. This template supports the {{variable name}} placeholder.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[{&quot;role&quot;:&quot;user&quot;,&quot;content&quot;:&quot;Please answer: {{question}}&quot;}]</para>
@@ -74,7 +77,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public List<PromptTemplateItem> PromptTemplate { get; set; }
 
         /// <summary>
-        /// <para>The agent request body template, which is required in agent mode and supports {{variable name}} placeholders.</para>
+        /// <para>The request body template for the agent. This parameter is required in agent mode and supports the {{variable name}} placeholder.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;input&quot;:&quot;{{question}}&quot;}</para>
@@ -84,7 +87,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string RequestBodyTemplate { get; set; }
 
         /// <summary>
-        /// <para>The agent request header template, which is optional in agent mode and supports {{variable name}} placeholders.</para>
+        /// <para>The request header template for the agent. This parameter is optional in agent mode and supports the {{variable name}} placeholder.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;Content-Type: application/json&quot; }</para>
@@ -94,7 +97,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string RequestHeaderTemplate { get; set; }
 
         /// <summary>
-        /// <para>The agent request method. Valid values: POST (default) and GET.</para>
+        /// <para>The request method for the agent. Valid values: POST (default) and GET.</para>
         /// 
         /// <b>Example:</b>
         /// <para>POST</para>

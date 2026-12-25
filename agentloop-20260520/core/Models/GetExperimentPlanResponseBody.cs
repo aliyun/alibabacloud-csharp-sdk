@@ -40,6 +40,16 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string DatasetId { get; set; }
 
         /// <summary>
+        /// <para>The historical version number of the dataset.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>v1</para>
+        /// </summary>
+        [NameInMap("datasetVersion")]
+        [Validation(Required=false)]
+        public string DatasetVersion { get; set; }
+
+        /// <summary>
         /// <para>The description.</para>
         /// 
         /// <b>Example:</b>

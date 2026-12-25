@@ -40,6 +40,16 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string DatasetProject { get; set; }
 
         /// <summary>
+        /// <para>Optional. If omitted, the original value is retained. If an empty string or an explicit null is specified, the system reverts to the current real-time data.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>v1</para>
+        /// </summary>
+        [NameInMap("datasetVersion")]
+        [Validation(Required=false)]
+        public string DatasetVersion { get; set; }
+
+        /// <summary>
         /// <para>The description.</para>
         /// 
         /// <b>Example:</b>

@@ -2167,6 +2167,10 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
             {
                 body["datasetId"] = request.DatasetId;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DatasetVersion))
+            {
+                body["datasetVersion"] = request.DatasetVersion;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Description))
             {
                 body["description"] = request.Description;
@@ -2257,6 +2261,10 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DatasetId))
             {
                 body["datasetId"] = request.DatasetId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DatasetVersion))
+            {
+                body["datasetVersion"] = request.DatasetVersion;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Description))
             {
@@ -16615,6 +16623,10 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
             {
                 body["datasetProject"] = request.DatasetProject;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DatasetVersion))
+            {
+                body["datasetVersion"] = request.DatasetVersion;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Description))
             {
                 body["description"] = request.Description;
@@ -16709,6 +16721,10 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DatasetProject))
             {
                 body["datasetProject"] = request.DatasetProject;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DatasetVersion))
+            {
+                body["datasetVersion"] = request.DatasetVersion;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Description))
             {

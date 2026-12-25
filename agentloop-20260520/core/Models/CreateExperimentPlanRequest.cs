@@ -30,6 +30,16 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string DatasetId { get; set; }
 
         /// <summary>
+        /// <para>Optional. If missing or blank, the current real-time data is used.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>v1</para>
+        /// </summary>
+        [NameInMap("datasetVersion")]
+        [Validation(Required=false)]
+        public string DatasetVersion { get; set; }
+
+        /// <summary>
         /// <para>The description of the experiment plan.</para>
         /// 
         /// <b>Example:</b>
