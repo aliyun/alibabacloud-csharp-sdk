@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
 {
     public class OfflineFactTableRequest : TeaModel {
         /// <summary>
-        /// <para>必填，传事实表的 ModelId，可取自 CreateFactTable 或 ListLogicalTables 的 FACT 行。</para>
+        /// <para>Required. The ModelId of the fact table. You can obtain it from the FACT row returned by CreateFactTable or ListLogicalTables.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         public long? ModelId { get; set; }
 
         /// <summary>
-        /// <para>选填，下线原因或变更说明。最多 128 个字符，省略时使用空字符串。</para>
+        /// <para>Optional. The reason for taking the table offline or the change description. The maximum length is 128 characters. If omitted, an empty string is used.</para>
         /// 
         /// <b>Example:</b>
         /// <para>c21c3ac0a</para>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         public string OfflineComment { get; set; }
 
         /// <summary>
-        /// <para>必填，操作所在的租户 ID。项目、业务板块及引用的模型必须属于该租户。后续查询和提交使用同一租户。</para>
+        /// <para>The tenant ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         public long? OpTenantId { get; set; }
 
         /// <summary>
-        /// <para>选填，实际操作用户的 ID 字符串。操作后查询异步结果时，须保持操作用户一致。</para>
+        /// <para>The ID of the operation user.</para>
         /// 
         /// <b>Example:</b>
         /// <para>30001011</para>
@@ -52,7 +52,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         public string OpUserId { get; set; }
 
         /// <summary>
-        /// <para>必填，传目标项目的正整数 ID。基础模式操作生产环境，标准模式操作开发环境，无需另传 Env。</para>
+        /// <para>Required. The positive integer ID of the target project. In basic mode, operations are performed in the production environment. In standard mode, operations are performed in the development environment. You do not need to specify Env.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

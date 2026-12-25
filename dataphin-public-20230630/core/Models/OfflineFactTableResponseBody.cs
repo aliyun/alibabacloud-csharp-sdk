@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
 {
     public class OfflineFactTableResponseBody : TeaModel {
         /// <summary>
-        /// <para>请求结果码。请求失败时结合 Message 排查参数、权限或业务校验错误。</para>
+        /// <para>The result code of the request. If the request fails, check Message to troubleshoot parameter, permission, or business validation errors.</para>
         /// 
         /// <b>Example:</b>
         /// <para>OK</para>
@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>受理结果。请保存 SubmissionId，调用 GetModelAsyncResult 查询最终状态。</para>
+        /// <para>The acceptance result. Save SubmissionId and call GetModelAsyncResult to query the final status.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public OfflineFactTableResponseBodyData Data { get; set; }
         public class OfflineFactTableResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>本次操作的异步查询凭证。完整保留 S_ 或 T_ 前缀和后续字符，连同原 ProjectId、租户和操作用户传给 GetModelAsyncResult。</para>
+            /// <para>The asynchronous query credential for this operation. Keep the S_ or T_ prefix and subsequent characters intact, and pass them to GetModelAsyncResult along with the original ProjectId, tenant, and operation user.</para>
             /// 
             /// <b>Example:</b>
             /// <para>T_14151</para>
@@ -39,7 +39,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         }
 
         /// <summary>
-        /// <para>本次请求的 HTTP 状态码。业务是否成功以 Success 和具体操作结果为准。</para>
+        /// <para>The HTTP status code of the request. Business success depends on Success and the specific operation result.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -49,7 +49,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>请求结果说明。异步操作中各对象的失败原因另见 GetModelAsyncResult 返回的 Items[].ErrorMessage。</para>
+        /// <para>The result description of the request. For the failure reasons of each object in asynchronous operations, see Items[].ErrorMessage returned by GetModelAsyncResult.</para>
         /// 
         /// <b>Example:</b>
         /// <para>successful</para>
@@ -59,7 +59,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>本次请求的追踪 ID。排查接口错误时提供此值，不可用作模型 ID 或异步查询凭证。</para>
+        /// <para>The tracking ID of the request. Provide this value when troubleshooting API errors. Do not use it as a model ID or an asynchronous query credential.</para>
         /// 
         /// <b>Example:</b>
         /// <para>75DD06F8-1661-5A6E-B0A6-7E23133BDC60</para>
@@ -69,7 +69,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>本次请求是否成功。false 时检查 Code 和 Message。异步操作受理成功后还须查询最终状态。</para>
+        /// <para>Indicates whether the request is successful. If the value is false, check Code and Message. After an asynchronous operation is accepted, you must query the final status.</para>
         /// </summary>
         [NameInMap("Success")]
         [Validation(Required=false)]
