@@ -12,10 +12,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The name of the feature module. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>trail_file_detect_api_reward: File detection API trial.</para>
-        /// </description></item>
-        /// <item><description><para>trail_honeypot_reward: Honeypot trial.</para>
-        /// </description></item>
+        /// <item><description>trail_file_detect_api_reward: file detection API trial</description></item>
+        /// <item><description>trail_honeypot_reward: honeypot trial</description></item>
         /// </list>
         /// <remarks>
         /// <para>This parameter is required. If it is not provided, the API returns an HTTP 400 error with the error code -101.</para>
@@ -27,6 +25,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [NameInMap("FunctionName")]
         [Validation(Required=false)]
         public string FunctionName { get; set; }
+
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
 
     }
 

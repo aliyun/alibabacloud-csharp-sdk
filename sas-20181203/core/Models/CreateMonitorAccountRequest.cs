@@ -12,7 +12,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The list of member account IDs in the resource directory.</para>
         /// <remarks>
-        /// <para>You can call the <a href="~~ListAccountsInResourceDirectory~~">ListAccountsInResourceDirectory</a> operation to obtain member account IDs. Separate multiple member account IDs with commas. The list of member accounts is fully replaced based on the specified list. If you do not specify this parameter, the existing list of member accounts is cleared.</para>
+        /// <para>You can call the <a href="~~ListAccountsInResourceDirectory~~">ListAccountsInResourceDirectory</a> operation to obtain member account IDs. Separate multiple member account IDs with commas (,). The list of member accounts is fully replaced based on the specified list. If you do not specify this parameter, the existing list of member accounts is cleared.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -23,6 +23,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string AccountIds { get; set; }
 
         /// <summary>
+        /// <para>The ID of the member accounts (Alibaba Cloud account) in the resource folder.</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain the value of this parameter.</para>
+        /// </remarks>
+        /// 
         /// <b>Example:</b>
         /// <para>127608589417****</para>
         /// </summary>

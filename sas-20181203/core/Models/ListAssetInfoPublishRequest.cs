@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ListAssetInfoPublishRequest : TeaModel {
         /// <summary>
-        /// <para>An extension field. This parameter is currently not used.</para>
+        /// <para>The extended field. This field is currently unused.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test</para>
@@ -19,8 +19,12 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [Validation(Required=false)]
         public string Name { get; set; }
 
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
         /// <summary>
-        /// <para>The list of server UUIDs to query.</para>
+        /// <para>The UUIDs of the servers to query.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("UuidList")]

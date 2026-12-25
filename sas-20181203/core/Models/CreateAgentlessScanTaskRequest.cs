@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>The source of the API call. This parameter is used to collect statistics on the number of scan tasks and the amount of scanned data by source. If this parameter is not specified, it is left empty.</para>
+        /// <para>The source of the API call, which is used to collect statistics on the number of scan tasks and the amount of scanned data by source. If this parameter is not specified, it is left empty.</para>
         /// 
         /// <b>Example:</b>
         /// <para>image-console</para>
@@ -62,8 +62,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>Specifies whether to enable the cost-saving mode. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: Enable.</description></item>
-        /// <item><description><b>false</b>: Disable.</description></item>
+        /// <item><description><b>true</b>: Enables the cost-saving mode.</description></item>
+        /// <item><description><b>false</b>: Disables the cost-saving mode.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -74,6 +74,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public bool? ReleaseAfterScan { get; set; }
 
         /// <summary>
+        /// <para>The ID of the member accounts (Alibaba Cloud account) in the resource folder.</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
         /// <b>Example:</b>
         /// <para>127608589417****</para>
         /// </summary>
@@ -82,7 +87,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? ResourceDirectoryAccountId { get; set; }
 
         /// <summary>
-        /// <para>The region ID of the resource to be detected, such as cn-hangzhou.</para>
+        /// <para>The region ID of the resource to be scanned, such as cn-hangzhou.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou</para>
@@ -92,10 +97,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string ResourceRegionId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to detect data cloud disks. Valid values:</para>
+        /// <para>Specifies whether to scan data cloud disks. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: Yes.</description></item>
-        /// <item><description><b>false</b>: No.</description></item>
+        /// <item><description><b>true</b>: Scans data cloud disks.</description></item>
+        /// <item><description><b>false</b>: Does not scan data cloud disks.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -170,7 +175,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string RegionId { get; set; }
 
             /// <summary>
-            /// <para>The list of vulnerability identifiers to be remediated in this task. You must specify at least one vulnerability identifier. The identifiers cannot be empty or duplicate.</para>
+            /// <para>The list of vulnerability identifiers to be remediated in this task. You must specify at least one vulnerability identifier, and the identifiers cannot be empty or duplicate.</para>
             /// </summary>
             [NameInMap("VulnerabilityIds")]
             [Validation(Required=false)]
@@ -179,7 +184,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The UUIDs of the assets to be detected.</para>
+        /// <para>Specifies the UUIDs of the assets to be scanned.</para>
         /// <remarks>
         /// <para>You can call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to obtain the UUID of the server.</para>
         /// </remarks>

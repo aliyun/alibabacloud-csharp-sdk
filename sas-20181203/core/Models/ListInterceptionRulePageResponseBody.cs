@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ListInterceptionRulePageResponseBody : TeaModel {
         /// <summary>
-        /// <para>The list of queried rules.</para>
+        /// <para>The information about the queried rules.</para>
         /// </summary>
         [NameInMap("InterceptionRuleList")]
         [Validation(Required=false)]
@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public ListInterceptionRulePageResponseBodyInterceptionRuleListDstTarget DstTarget { get; set; }
             public class ListInterceptionRulePageResponseBodyInterceptionRuleListDstTarget : TeaModel {
                 /// <summary>
-                /// <para>The application name.</para>
+                /// <para>The name of the application.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>console</para>
@@ -58,11 +58,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public List<string> Ports { get; set; }
 
                 /// <summary>
-                /// <para>The rule type. Valid values:</para>
+                /// <para>The type of the rule. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>suggest</b>: intelligent recommendation</description></item>
-                /// <item><description><b>customize</b>: user-defined</description></item>
-                /// <item><description><b>system</b>: system</description></item>
+                /// <item><description><b>suggest</b>: Intelligent recommendation.</description></item>
+                /// <item><description><b>customize</b>: Custom.</description></item>
+                /// <item><description><b>system</b>: System.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -114,10 +114,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The interception mode. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>0</b>: monitor mode</description></item>
-            /// <item><description><b>1</b>: Block Mode</description></item>
-            /// <item><description><b>2</b>: alert mode</description></item>
-            /// <item><description><b>3</b>: allow mode</description></item>
+            /// <item><description><b>0</b>: Monitor mode.</description></item>
+            /// <item><description><b>1</b>: Block mode.</description></item>
+            /// <item><description><b>2</b>: Alert mode.</description></item>
+            /// <item><description><b>3</b>: Allow mode.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -138,7 +138,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? OrderIndex { get; set; }
 
             /// <summary>
-            /// <para>The rule ID.</para>
+            /// <para>The ID of the rule.</para>
             /// 
             /// <b>Example:</b>
             /// <para>30****</para>
@@ -148,7 +148,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? RuleId { get; set; }
 
             /// <summary>
-            /// <para>The rule name.</para>
+            /// <para>The name of the rule.</para>
             /// 
             /// <b>Example:</b>
             /// <para>test</para>
@@ -158,7 +158,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string RuleName { get; set; }
 
             /// <summary>
-            /// <para>The switch status of the scheduling rule. Valid values:</para>
+            /// <para>The enabled status of the rule. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>1</b>: Enabled.</description></item>
             /// <item><description><b>0</b>: Disabled.</description></item>
@@ -172,7 +172,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? RuleSwitch { get; set; }
 
             /// <summary>
-            /// <para>The rule type.</para>
+            /// <para>The type of the rule.</para>
             /// 
             /// <b>Example:</b>
             /// <para>customize</para>
@@ -189,7 +189,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public ListInterceptionRulePageResponseBodyInterceptionRuleListSrcTarget SrcTarget { get; set; }
             public class ListInterceptionRulePageResponseBodyInterceptionRuleListSrcTarget : TeaModel {
                 /// <summary>
-                /// <para>The application name.</para>
+                /// <para>The name of the application.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>ack-jenkins-lawr****</para>
@@ -199,7 +199,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string AppName { get; set; }
 
                 /// <summary>
-                /// <para>The list of associated images.</para>
+                /// <para>The list of corresponding images.</para>
                 /// </summary>
                 [NameInMap("ImageList")]
                 [Validation(Required=false)]
@@ -216,11 +216,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string Namespace { get; set; }
 
                 /// <summary>
-                /// <para>The rule type. Valid values:</para>
+                /// <para>The type of the rule. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>suggest</b>: intelligent recommendation</description></item>
-                /// <item><description><b>customize</b>: user-defined</description></item>
-                /// <item><description><b>system</b>: system</description></item>
+                /// <item><description><b>suggest</b>: Intelligent recommendation.</description></item>
+                /// <item><description><b>customize</b>: Custom.</description></item>
+                /// <item><description><b>system</b>: System.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -258,7 +258,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string TargetName { get; set; }
 
                 /// <summary>
-                /// <para>The type of the affected asset.</para>
+                /// <para>The affected Asset Type.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>containerId</para>
@@ -279,7 +279,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public ListInterceptionRulePageResponseBodyPageInfo PageInfo { get; set; }
         public class ListInterceptionRulePageResponseBodyPageInfo : TeaModel {
             /// <summary>
-            /// <para>The number of entries on the current page when using paging.</para>
+            /// <para>The number of entries returned on the current page for paging in a paged query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -289,7 +289,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? Count { get; set; }
 
             /// <summary>
-            /// <para>The page number of the current page when using paging.</para>
+            /// <para>The number of the current page for paging in a paged query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>19</para>
@@ -299,7 +299,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? CurrentPage { get; set; }
 
             /// <summary>
-            /// <para>The maximum number of entries per page when using paging.</para>
+            /// <para>The maximum number of entries returned per page for paging in a paged query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -309,7 +309,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? PageSize { get; set; }
 
             /// <summary>
-            /// <para>The total number of records in the query result.</para>
+            /// <para>The total number of entries returned.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -321,7 +321,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The request ID, which is a unique identifier generated by Alibaba Cloud for this request. You can use it to troubleshoot issues.</para>
+        /// <para>The ID of the request, which is a unique identifier generated by Alibaba Cloud for the request. You can use this ID to troubleshoot and locate issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ACF97412-FD09-4D1F-994F-34DF12BR****</para>

@@ -12,7 +12,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The ID of the anti-ransomware backup policy.</para>
         /// <remarks>
-        /// <para>You can call the <a href="~~DescribeBackupPolicies~~">DescribeBackupPolicies</a> operation to obtain this parameter.</para>
+        /// <para>You can call the <a href="~~DescribeBackupPolicies~~">DescribeBackupPolicies</a> operation to obtain the value of this parameter.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -28,7 +28,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <list type="bullet">
         /// <item><description><b>1.0.0</b></description></item>
         /// <item><description><b>2.0.0</b><remarks>
-        /// <para>You can call the <a href="~~DescribeBackupPolicies~~">DescribeBackupPolicies</a> operation to obtain this parameter.</para>
+        /// <para>You can call the <a href="~~DescribeBackupPolicies~~">DescribeBackupPolicies</a> operation to obtain the value of this parameter.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -42,6 +42,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string PolicyVersion { get; set; }
 
         /// <summary>
+        /// <para>The ID of the resource folder member accounts (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain the value of this parameter.</para>
+        /// </remarks>
+        /// 
         /// <b>Example:</b>
         /// <para>127608589417****</para>
         /// </summary>
@@ -52,7 +57,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The UUID of the server protected by the anti-ransomware backup policy.</para>
         /// <remarks>
-        /// <para>Either UuidList or UUID must be specified.</para>
+        /// <para><c>UuidList</c> and <c>UUID</c> cannot both be empty.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -63,9 +68,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Uuid { get; set; }
 
         /// <summary>
-        /// <para>The list of UUIDs of the servers protected by the anti-ransomware backup policy.</para>
+        /// <para>The UUIDs of the servers protected by the anti-ransomware backup policy.</para>
         /// <remarks>
-        /// <para>Either UuidList or UUID must be specified.</para>
+        /// <para><c>UuidList</c> and <c>UUID</c> cannot both be empty.</para>
         /// </remarks>
         /// </summary>
         [NameInMap("UuidList")]

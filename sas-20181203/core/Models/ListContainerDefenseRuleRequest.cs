@@ -17,9 +17,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public List<ListContainerDefenseRuleRequestConditions> Conditions { get; set; }
         public class ListContainerDefenseRuleRequestConditions : TeaModel {
             /// <summary>
-            /// <para>The condition type. The following types are supported:</para>
+            /// <para>The condition type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>ruleName</b>: rule name</description></item>
+            /// <item><description><b>ruleName</b>: The rule name.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The page number of the page to return. Default value: <b>1</b>.</para>
+        /// <para>Specifies the page number of the returned results. Default value: <b>1</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <term><b>Obsolete</b></term>
         /// 
         /// <summary>
-        /// <para>Specifies whether the rule is a default system rule. &gt;Notice: This parameter is deprecated.</para>
+        /// <para>Specifies whether the rule is a default system rule. <notice><b>[Deprecated]</b></notice></para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -67,8 +67,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The language of the request and response. Default value: <b>zh</b>. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>zh</b>: Chinese</description></item>
-        /// <item><description><b>en</b>: English</description></item>
+        /// <item><description><b>zh</b>: Chinese.</description></item>
+        /// <item><description><b>en</b>: English.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -79,7 +79,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries to return per page in a paged query. Default value: 20. If this parameter is left empty, 20 entries are returned during paging. We recommend that you do not leave this parameter empty.</para>
+        /// <para>Specifies the maximum number of entries to return on each page during a paged query. The default number of entries per page is 20. If the PageSize parameter is left empty, 20 entries are returned by default for paging.</para>
+        /// <remarks>
+        /// <para>Specify a value for PageSize.</para>
+        /// </remarks>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -89,10 +92,23 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? PageSize { get; set; }
 
         /// <summary>
+        /// <para>The ID of the member accounts in the resource folder (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>Invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to retrieve this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
+        /// <summary>
         /// <para>The rule type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>1: system rule</description></item>
-        /// <item><description>2: user rule</description></item>
+        /// <item><description>1: System rule.</description></item>
+        /// <item><description>2: User rule.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

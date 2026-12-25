@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ListCheckTypesRequest : TeaModel {
         /// <summary>
-        /// <para>The page number. Default value: <b>1</b>.</para>
+        /// <para>The number of the page to return. Default value: <b>1</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>The language of the content within the request and response. Default value: <b>zh</b>. Valid values:</para>
+        /// <para>The language of the request and response. Default value: <b>zh</b>. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>zh</b>: Chinese</description></item>
         /// <item><description><b>en</b>: English</description></item>
@@ -34,9 +34,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page. Default value: 20. If you leave this parameter empty, 20 entries are returned per page.</para>
+        /// <para>The maximum number of entries to return on each page in a paged query. Default value: 20. If this parameter is left empty, 20 entries are returned per page during paging.</para>
         /// <remarks>
-        /// <para> We recommend that you do not leave this parameter empty.</para>
+        /// <para>Specify a value for this parameter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -46,10 +46,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [Validation(Required=false)]
         public int? PageSize { get; set; }
 
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
         /// <summary>
         /// <para>The ID of the baseline.</para>
         /// <remarks>
-        /// <para> You can call the <a href="https://help.aliyun.com/document_detail/116179.html">DescribeCheckWarningSummary</a> operation to query the IDs of baselines.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/116179.html">DescribeCheckWarningSummary</a> operation to obtain the baseline ID.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -60,24 +64,24 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? RiskId { get; set; }
 
         /// <summary>
-        /// <para>Whether to query the check item list. The default value is false. Valid values:</para>
+        /// <para>Specifies whether to query the list of check items. Default value: false. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>false</b>: Not Query</description></item>
-        /// <item><description><b>true</b>: Query</description></item>
+        /// <item><description><b>false</b>: no</description></item>
+        /// <item><description><b>true</b>: yes</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
-        /// <para>false</para>
+        /// <para>true</para>
         /// </summary>
         [NameInMap("ShowChecks")]
         [Validation(Required=false)]
         public bool? ShowChecks { get; set; }
 
         /// <summary>
-        /// <para>The data source. Default value: <b>default</b>. Valid values:</para>
+        /// <para>The source of the data. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>agentless</b>: The check items of baselines for agentless detection.</description></item>
-        /// <item><description><b>default</b>: The check items of baselines for hosts.</description></item>
+        /// <item><description><b>default</b>: host baseline</description></item>
+        /// <item><description><b>agentless</b>: agentless baseline</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -90,7 +94,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The UUID of the server.</para>
         /// <remarks>
-        /// <para> You can call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to query the UUIDs of servers.</para>
+        /// <para>You can call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to obtain the UUID.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

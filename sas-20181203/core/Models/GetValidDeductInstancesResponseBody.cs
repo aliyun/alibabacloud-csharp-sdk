@@ -17,10 +17,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public GetValidDeductInstancesResponseBodyData Data { get; set; }
         public class GetValidDeductInstancesResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>Indicates whether you are eligible for a trial. Valid values:</para>
+            /// <para>Indicates whether the user is eligible for a trial. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>true</b>: Eligible.</description></item>
-            /// <item><description><b>false</b>: Not eligible.</description></item>
+            /// <item><description><b>true</b>: eligible</description></item>
+            /// <item><description><b>false</b>: not eligible</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -38,7 +38,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public List<GetValidDeductInstancesResponseBodyDataDeductPackageList> DeductPackageList { get; set; }
             public class GetValidDeductInstancesResponseBodyDataDeductPackageList : TeaModel {
                 /// <summary>
-                /// <para>The number of consumed authorizations in the current metering cycle.</para>
+                /// <para>The number of consumed quotas in the current metering cycle.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>10</para>
@@ -48,7 +48,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public long? CurrentPeriodUsed { get; set; }
 
                 /// <summary>
-                /// <para>The end time. This value is a UNIX timestamp in milliseconds.</para>
+                /// <para>The end timestamp. The value is a UNIX timestamp. Unit: milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1737734400000</para>
@@ -58,7 +58,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public long? EndTime { get; set; }
 
                 /// <summary>
-                /// <para>The total capacity of the resource plan.</para>
+                /// <para>The total quota of the resource plan.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1000</para>
@@ -78,11 +78,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string InstanceId { get; set; }
 
                 /// <summary>
-                /// <para>The module code. Valid values:</para>
+                /// <para>The code of the module. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>POST_HOST</b>: Host and container protection.</description></item>
-                /// <item><description><b>CSPM</b>: Cloud product configuration check.</description></item>
-                /// <item><description><b>VUL</b>: Vulnerability scanning.</description></item>
+                /// <item><description><b>POST_HOST</b>: host and container protection</description></item>
+                /// <item><description><b>CSPM</b>: cloud service configuration check</description></item>
+                /// <item><description><b>VUL</b>: vulnerability scanning</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -93,7 +93,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string Module { get; set; }
 
                 /// <summary>
-                /// <para>The number of consumed authorizations up to the end of the previous billing cycle.</para>
+                /// <para>The number of consumed quotas up to the previous billing cycle.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>100</para>
@@ -103,7 +103,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public double? PeriodCapacity { get; set; }
 
                 /// <summary>
-                /// <para>The start timestamp, in milliseconds.</para>
+                /// <para>The start timestamp. Unit: milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1737734400000</para>
@@ -115,8 +115,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 /// <summary>
                 /// <para>The status of the resource plan. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>valid</b>: Active.</description></item>
-                /// <item><description><b>invalid</b>: Expired.</description></item>
+                /// <item><description><b>valid</b>: valid</description></item>
+                /// <item><description><b>invalid</b>: invalid</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -141,7 +141,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The request ID. It is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.</para>
+        /// <para>The ID of the request. The ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>6D56A5C4-9C78-5EB1-9246-60B7FAECA1D5</para>

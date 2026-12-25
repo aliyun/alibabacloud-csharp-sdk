@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? Count { get; set; }
 
         /// <summary>
-        /// <para>The page number of the returned file list.</para>
+        /// <para>The current page number of the returned file list.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of quarantined files returned on each page.</para>
+        /// <para>The maximum number of quarantined files returned per page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string InstanceId { get; set; }
 
             /// <summary>
-            /// <para>The name of the server where the quarantined file is located.</para>
+            /// <para>The name of the server where the quarantined file resides.</para>
             /// 
             /// <b>Example:</b>
             /// <para>iZwz98dkiw3vbrtqrt5v****</para>
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string InstanceName { get; set; }
 
             /// <summary>
-            /// <para>The public IP address of the server where the quarantined file is located.</para>
+            /// <para>The public IP address of the server where the quarantined file resides.</para>
             /// 
             /// <b>Example:</b>
             /// <para>47.XX.XX.131</para>
@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string InternetIp { get; set; }
 
             /// <summary>
-            /// <para>The private IP address of the server where the quarantined file is located.</para>
+            /// <para>The private IP address of the server where the quarantined file resides.</para>
             /// 
             /// <b>Example:</b>
             /// <para>192.168.XX.XX</para>
@@ -117,7 +117,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string IntranetIp { get; set; }
 
             /// <summary>
-            /// <para>The public IP address of the server where the quarantined file is located.</para>
+            /// <para>The public IP address of the server where the quarantined file resides.</para>
             /// 
             /// <b>Example:</b>
             /// <para>47.XX.XX.131</para>

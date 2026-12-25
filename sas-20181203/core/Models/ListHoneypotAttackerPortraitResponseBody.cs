@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ListHoneypotAttackerPortraitResponseBody : TeaModel {
         /// <summary>
-        /// <para>The status code that is returned. The status code <b>200</b> indicates that the request was successful. Other status codes indicate that the request failed. You can identify the cause of the failure based on the status code.</para>
+        /// <para>The result code. A value of <b>200</b> indicates success, whereas any other value indicates failure. You can use this field to identify the cause of the failure.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The HTTP status code.</para>
+        /// <para>The HTTP status code of the response.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The details of the attacker profile.</para>
+        /// <para>The list of attacker profiles.</para>
         /// </summary>
         [NameInMap("List")]
         [Validation(Required=false)]
@@ -47,21 +47,21 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? AttackCount { get; set; }
 
             /// <summary>
-            /// <para>The information about the browsers of the attack source.</para>
+            /// <para>The list of browser information about the attack source.</para>
             /// </summary>
             [NameInMap("Browser")]
             [Validation(Required=false)]
             public List<string> Browser { get; set; }
 
             /// <summary>
-            /// <para>The information about the hosts of the attack source.</para>
+            /// <para>The list of host information about the attack source.</para>
             /// </summary>
             [NameInMap("Host")]
             [Validation(Required=false)]
             public List<string> Host { get; set; }
 
             /// <summary>
-            /// <para>The timestamp at which the attack was last detected. Unit: milliseconds.</para>
+            /// <para>The timestamp of the latest discovery. Unit: milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1679896965</para>
@@ -78,21 +78,21 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public ListHoneypotAttackerPortraitResponseBodyListNetwork Network { get; set; }
             public class ListHoneypotAttackerPortraitResponseBodyListNetwork : TeaModel {
                 /// <summary>
-                /// <para>The public IP addresses.</para>
+                /// <para>The list of public IP addresses.</para>
                 /// </summary>
                 [NameInMap("ExternalIp")]
                 [Validation(Required=false)]
                 public List<string> ExternalIp { get; set; }
 
                 /// <summary>
-                /// <para>The private IP addresses.</para>
+                /// <para>The list of private IP addresses.</para>
                 /// </summary>
                 [NameInMap("InternalIp")]
                 [Validation(Required=false)]
                 public List<string> InternalIp { get; set; }
 
                 /// <summary>
-                /// <para>The originating IP addresses.</para>
+                /// <para>The list of originating IP addresses.</para>
                 /// </summary>
                 [NameInMap("RealIp")]
                 [Validation(Required=false)]
@@ -101,7 +101,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             }
 
             /// <summary>
-            /// <para>The attacker profile ID.</para>
+            /// <para>The ID of the attacker profile.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cd48604a-1694-4f03-ade0-ec6994c3****</para>
@@ -111,7 +111,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string PortraitId { get; set; }
 
             /// <summary>
-            /// <para>The social information about the attack source.</para>
+            /// <para>The list of social information about the attack source.</para>
             /// </summary>
             [NameInMap("Social")]
             [Validation(Required=false)]
@@ -120,7 +120,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The returned message.</para>
+        /// <para>The message returned for the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>successful</para>
@@ -130,14 +130,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The pagination information.</para>
+        /// <para>The paging information for a paged query.</para>
         /// </summary>
         [NameInMap("PageInfo")]
         [Validation(Required=false)]
         public ListHoneypotAttackerPortraitResponseBodyPageInfo PageInfo { get; set; }
         public class ListHoneypotAttackerPortraitResponseBodyPageInfo : TeaModel {
             /// <summary>
-            /// <para>The number of entries returned on the current page.</para>
+            /// <para>The number of entries returned on the current page for paging in a paged query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>11</para>
@@ -147,7 +147,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? Count { get; set; }
 
             /// <summary>
-            /// <para>The page number.</para>
+            /// <para>The page number of the current page for paging in a paged query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -157,7 +157,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? CurrentPage { get; set; }
 
             /// <summary>
-            /// <para>The number of entries per page.</para>
+            /// <para>The maximum number of entries returned per page for paging in a paged query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -167,7 +167,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? PageSize { get; set; }
 
             /// <summary>
-            /// <para>The total number of entries returned.</para>
+            /// <para>The total number of entries.</para>
             /// 
             /// <b>Example:</b>
             /// <para>25</para>
@@ -179,7 +179,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request. It is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot and locate issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>8A5A2DA6-67EA-5968-960F-6B20FD0C*****</para>
@@ -189,12 +189,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful. Valid values:</para>
+        /// <para>Indicates whether the API call is successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>true</b></para>
-        /// </description></item>
-        /// <item><description><para><b>false</b></para>
-        /// </description></item>
+        /// <item><description><b>true</b>: The API call is successful.</description></item>
+        /// <item><description><b>false</b>: The API call fails.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

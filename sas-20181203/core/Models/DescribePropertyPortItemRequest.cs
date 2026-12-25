@@ -9,33 +9,25 @@ using Tea;
 namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DescribePropertyPortItemRequest : TeaModel {
-        /// <summary>
-        /// <para>The page number of the current page to display in a paged query.</para>
-        /// </summary>
         [NameInMap("CurrentPage")]
         [Validation(Required=false)]
         public int? CurrentPage { get; set; }
 
-        /// <summary>
-        /// <para>Specifies whether to forcibly refresh the data to be queried.</para>
-        /// </summary>
         [NameInMap("ForceFlush")]
         [Validation(Required=false)]
         public bool? ForceFlush { get; set; }
 
-        /// <summary>
-        /// <para>The maximum number of entries to display on each page in a paged query.</para>
-        /// </summary>
         [NameInMap("PageSize")]
         [Validation(Required=false)]
         public int? PageSize { get; set; }
 
-        /// <summary>
-        /// <para>The port number.</para>
-        /// </summary>
         [NameInMap("Port")]
         [Validation(Required=false)]
         public string Port { get; set; }
+
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
 
     }
 

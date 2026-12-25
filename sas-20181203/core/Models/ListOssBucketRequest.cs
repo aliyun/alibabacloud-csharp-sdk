@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ListOssBucketRequest : TeaModel {
         /// <summary>
-        /// <para>The bucket name.</para>
+        /// <para>The name of the bucket.</para>
         /// 
         /// <b>Example:</b>
         /// <para>iboxpublic****</para>
@@ -20,10 +20,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string BucketName { get; set; }
 
         /// <summary>
-        /// <para>The language type for requests and responses. Default value: <b>zh</b>. Valid values:</para>
+        /// <para>Specifies the language type for requests and response messages. Default value: <b>zh</b>. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>zh</b>: Chinese</description></item>
-        /// <item><description><b>en</b>: English</description></item>
+        /// <item><description><b>zh</b>: Chinese.</description></item>
+        /// <item><description><b>en</b>: English.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -34,10 +34,18 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Lang { get; set; }
 
         /// <summary>
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
+        /// <summary>
         /// <para>The business source. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>OSS</b>: OSS</description></item>
-        /// <item><description><b>NAS</b>: NAS</description></item>
+        /// <item><description><b>OSS</b>: OSS.</description></item>
+        /// <item><description><b>NAS</b>: NAS.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

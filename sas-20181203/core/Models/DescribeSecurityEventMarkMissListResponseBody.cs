@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public List<DescribeSecurityEventMarkMissListResponseBodyList> List { get; set; }
         public class DescribeSecurityEventMarkMissListResponseBodyList : TeaModel {
             /// <summary>
-            /// <para>The ID of the user.</para>
+            /// <para>The user ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>176618589410****</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string EventNameOriginal { get; set; }
 
             /// <summary>
-            /// <para>The alerting event type (child class).</para>
+            /// <para>The alert event type (subtype).</para>
             /// 
             /// <b>Example:</b>
             /// <para>Unusual Logon</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string EventType { get; set; }
 
             /// <summary>
-            /// <para>The alerting event type (parent type).</para>
+            /// <para>The alert event type (parent type).</para>
             /// 
             /// <b>Example:</b>
             /// <para>login_common_location</para>
@@ -149,8 +149,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The operator. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>contains</b>: includes</description></item>
-            /// <item><description><b>notContains</b>: does not include</description></item>
+            /// <item><description><b>contains</b>: contains</description></item>
+            /// <item><description><b>notContains</b>: does not contain</description></item>
             /// <item><description><b>strEqual</b>: equals</description></item>
             /// <item><description><b>strNotEqual</b>: does not equal</description></item>
             /// <item><description><b>regex</b>: regular expression</description></item>
@@ -183,7 +183,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public DescribeSecurityEventMarkMissListResponseBodyPageInfo PageInfo { get; set; }
         public class DescribeSecurityEventMarkMissListResponseBodyPageInfo : TeaModel {
             /// <summary>
-            /// <para>The number of whitelist rules on the current page.</para>
+            /// <para>The number of whitelist rules returned on the current page.</para>
             /// 
             /// <b>Example:</b>
             /// <para>9</para>
@@ -193,7 +193,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? Count { get; set; }
 
             /// <summary>
-            /// <para>The page number of the current page during paging.</para>
+            /// <para>The page number of the current page in a paging query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -203,7 +203,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? CurrentPage { get; set; }
 
             /// <summary>
-            /// <para>The number of whitelist rules to return on each page during paging. Default value: <b>20</b>, which indicates that 20 whitelist rules are returned on each page.</para>
+            /// <para>The number of whitelist rules to return on each page in a paging query. Default value: <b>20</b>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -213,7 +213,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? PageSize { get; set; }
 
             /// <summary>
-            /// <para>The total number of whitelist rules returned.</para>
+            /// <para>The total number of returned whitelist rules.</para>
             /// 
             /// <b>Example:</b>
             /// <para>200</para>

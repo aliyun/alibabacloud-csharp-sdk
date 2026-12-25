@@ -12,7 +12,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The ID of the export task.</para>
         /// <remarks>
-        /// <para> You can can call the <a href="~~ExportWarning~~">ExportWarning</a> operation to query the IDs of export tasks.</para>
+        /// <para>The <b>ExportWarning</b> operation is deprecated. Call the <a href="~~ExportRecord~~">ExportRecord</a> operation, set <b>ExportType</b> to <b>exportHcWarning</b> (system baseline risk list) to initiate the export, and use the returned <b>Id</b> as the value for this parameter.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -22,6 +22,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [NameInMap("ExportId")]
         [Validation(Required=false)]
         public long? ExportId { get; set; }
+
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
 
     }
 

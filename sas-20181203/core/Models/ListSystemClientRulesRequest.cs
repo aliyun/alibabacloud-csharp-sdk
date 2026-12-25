@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ListSystemClientRulesRequest : TeaModel {
         /// <summary>
-        /// <para>The IDs of the aggregation types for rules.</para>
+        /// <para>The rule aggregation ID.</para>
         /// </summary>
         [NameInMap("AggregationIds")]
         [Validation(Required=false)]
         public List<int?> AggregationIds { get; set; }
 
         /// <summary>
-        /// <para>The number of the page to return.</para>
+        /// <para>The page number of the current page in a paging query.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -30,10 +30,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>Specifies whether to query only container images. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>0</b>: no</para>
-        /// </description></item>
-        /// <item><description><para><b>1</b>: yes</para>
-        /// </description></item>
+        /// <item><description><b>0</b>: No.</description></item>
+        /// <item><description><b>1</b>: Yes.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -44,12 +42,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? IsContainer { get; set; }
 
         /// <summary>
-        /// <para>The language of the content within the request and response. Default value: <b>zh</b>. Valid values:</para>
+        /// <para>Specifies the language type for requests and responses. Default value: <b>zh</b>. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>zh</b>: Chinese</para>
-        /// </description></item>
-        /// <item><description><para><b>en</b>: English</para>
-        /// </description></item>
+        /// <item><description><b>zh</b>: Chinese.</description></item>
+        /// <item><description><b>en</b>: English.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -60,7 +56,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The number of entries to return on each page.</para>
+        /// <para>The maximum number of entries per page in a paging query.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -70,32 +66,33 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [Validation(Required=false)]
         public int? PageSize { get; set; }
 
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
         /// <summary>
-        /// <para>The name of the system defense rule.</para>
+        /// <para>The name of the system rule.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>规则****</para>
+        /// <para>Rule****</para>
         /// </summary>
         [NameInMap("RuleName")]
         [Validation(Required=false)]
         public string RuleName { get; set; }
 
         /// <summary>
-        /// <para>The types of the system defense rules.</para>
+        /// <para>The type of the system rule.</para>
         /// </summary>
         [NameInMap("RuleTypes")]
         [Validation(Required=false)]
         public List<int?> RuleTypes { get; set; }
 
         /// <summary>
-        /// <para>The type of the OS. Valid values:</para>
+        /// <para>The type of the operating system. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>2</b>: Windows</para>
-        /// </description></item>
-        /// <item><description><para><b>1</b>: Linux</para>
-        /// </description></item>
-        /// <item><description><para><b>0</b>: all types</para>
-        /// </description></item>
+        /// <item><description><b>2</b>: Windows.</description></item>
+        /// <item><description><b>1</b>: Linux.</description></item>
+        /// <item><description><b>0</b>: All.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

@@ -10,17 +10,17 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DescribeWebLockConfigListResponseBody : TeaModel {
         /// <summary>
-        /// <para>The configurations of web tamper proofing.</para>
+        /// <para>The list of web tamper-proofing protection settings.</para>
         /// </summary>
         [NameInMap("ConfigList")]
         [Validation(Required=false)]
         public List<DescribeWebLockConfigListResponseBodyConfigList> ConfigList { get; set; }
         public class DescribeWebLockConfigListResponseBodyConfigList : TeaModel {
             /// <summary>
-            /// <para>The prevention mode. Valid values:</para>
+            /// <para>The protection pattern. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>block</b>: Interception Mode</description></item>
-            /// <item><description><b>audit</b>: Alert Mode</description></item>
+            /// <item><description><b>block</b>: Block</description></item>
+            /// <item><description><b>audit</b>: Alert</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string DefenceMode { get; set; }
 
             /// <summary>
-            /// <para>The directory that has web tamper proofing enabled.</para>
+            /// <para>The web tamper-proofing protected directory.</para>
             /// 
             /// <b>Example:</b>
             /// <para>/www/tmp/</para>
@@ -41,9 +41,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Dir { get; set; }
 
             /// <summary>
-            /// <para>The directory that has web tamper proofing disabled.</para>
+            /// <para>The directories excluded from tamper-proofing protection.</para>
             /// <remarks>
-            /// <para>If the value of <b>Mode</b> is <b>blacklist</b>, this parameter is returned.</para>
+            /// <para>This parameter is returned when the protection pattern <b>Mode</b> is set to <b>blacklist</b>.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -54,9 +54,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string ExclusiveDir { get; set; }
 
             /// <summary>
-            /// <para>The file that has web tamper proofing disabled.</para>
+            /// <para>The files excluded from tamper-proofing protection.</para>
             /// <remarks>
-            /// <para>If the value of <b>Mode</b> is <b>blacklist</b>, this parameter is returned.</para>
+            /// <para>This parameter is returned when the protection pattern <b>Mode</b> is set to <b>blacklist</b>.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -67,9 +67,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string ExclusiveFile { get; set; }
 
             /// <summary>
-            /// <para>The type of the file that has web tamper proofing disabled.</para>
+            /// <para>The file types excluded from tamper-proofing protection.</para>
             /// <remarks>
-            /// <para>If the value of <b>Mode</b> is <b>blacklist</b>, this parameter is returned.</para>
+            /// <para>This parameter is returned when the protection pattern <b>Mode</b> is set to <b>blacklist</b>.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string ExclusiveFileType { get; set; }
 
             /// <summary>
-            /// <para>The configuration ID of the protected directory.</para>
+            /// <para>The ID of the protected directory configuration.</para>
             /// 
             /// <b>Example:</b>
             /// <para>11</para>
@@ -90,9 +90,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Id { get; set; }
 
             /// <summary>
-            /// <para>The file that has web tamper proofing enabled.</para>
+            /// <para>The files protected by tamper-proofing.</para>
             /// <remarks>
-            /// <para>If the value of <b>Mode</b> is <b>whitelist</b>, this parameter is returned.</para>
+            /// <para>This parameter is returned when the protection pattern <b>Mode</b> is set to <b>whitelist</b>.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -103,9 +103,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string InclusiveFile { get; set; }
 
             /// <summary>
-            /// <para>The type of the file that has web tamper proofing enabled.</para>
+            /// <para>The file types protected by tamper-proofing.</para>
             /// <remarks>
-            /// <para>If the value of <b>Mode</b> is <b>whitelist</b>, this parameter is returned.</para>
+            /// <para>This parameter is returned when the protection pattern <b>Mode</b> is set to <b>whitelist</b>.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -116,7 +116,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string InclusiveFileType { get; set; }
 
             /// <summary>
-            /// <para>The local path to the backup files of the protected directory.</para>
+            /// <para>The local backup path used to securely back up the protected directory.</para>
             /// 
             /// <b>Example:</b>
             /// <para>/usr/local/backup</para>
@@ -126,10 +126,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string LocalBackupDir { get; set; }
 
             /// <summary>
-            /// <para>The protection mode of web tamper proofing. Valid values:</para>
+            /// <para>The web tamper-proofing protection pattern. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>whitelist</b>: In this mode, web tamper proofing is enabled for the specified directories and file types.</description></item>
-            /// <item><description><b>blacklist</b>: In this mode, web tamper proofing is enabled for the unspecified subdirectories, file types, and files in the protected directory.</description></item>
+            /// <item><description><b>whitelist</b>: Whitelist mode. Protects the added protected directories and file types.</description></item>
+            /// <item><description><b>blacklist</b>: Blacklist mode. Protects all non-excluded subdirectories, file types, and specified files under the added protected directory.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -140,7 +140,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Mode { get; set; }
 
             /// <summary>
-            /// <para>The UUID of the server that has web tamper proofing enabled.</para>
+            /// <para>The UUID of the server protected by web tamper-proofing.</para>
             /// 
             /// <b>Example:</b>
             /// <para>80d2f7d6-31a9-4d7f-8ff4-7ecc42f8****</para>
@@ -152,7 +152,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The unique identifier generated by Alibaba Cloud for the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>D9354C1A-D709-4873-9AAE-41513327B247</para>
@@ -162,7 +162,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of directories that have web tamper proofing enabled on the server.</para>
+        /// <para>The total number of web tamper-proofing protected directories configured for the server.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

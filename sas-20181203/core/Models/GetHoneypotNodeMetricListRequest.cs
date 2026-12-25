@@ -24,9 +24,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string EndTime { get; set; }
 
         /// <summary>
-        /// <para>The expression used to perform real-time calculations on the queried results.</para>
+        /// <para>The expression used to perform real-time computation on the queried results.</para>
         /// <remarks>
-        /// <para>Currently, only groupby (similar to the GROUP BY clause in databases) is supported.</para>
+        /// <para>Currently, only groupby (similar to the GROUP BY statement in databases) is supported.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Express { get; set; }
 
         /// <summary>
-        /// <para>The number of records to return on each page for paged queries.</para>
+        /// <para>The number of records to return on each page for paging in a paged query.</para>
         /// <remarks>
         /// <para>The maximum value of Length for a single request is 1440.</para>
         /// </remarks>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string MetricName { get; set; }
 
         /// <summary>
-        /// <para>The data namespace of the cloud service. Naming convention: acs_ServiceName.</para>
+        /// <para>The data namespace of the cloud service. Naming format: acs_<service_name>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>acs_ecs_dashboard</para>
@@ -71,6 +71,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 
         /// <summary>
         /// <para>The ID of the management node.</para>
+        /// <remarks>
+        /// <para>Call the <a href="~~ListHoneypotNode~~">ListHoneypotNode</a> operation to query the honeypot node list, and use the returned <b>NodeId</b> as the value of this parameter.</para>
+        /// </remarks>
         /// <para>This parameter is required. If you do not specify this parameter, the API returns an IllegalParam error (HTTP 400).</para>
         /// 
         /// <b>Example:</b>
@@ -89,6 +92,19 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [NameInMap("Period")]
         [Validation(Required=false)]
         public string Period { get; set; }
+
+        /// <summary>
+        /// <para>The ID of the member account in the resource folder (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
 
         /// <summary>
         /// <para>The start time. Supported formats:</para>

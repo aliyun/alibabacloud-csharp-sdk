@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ListInstanceRiskLevelsRequest : TeaModel {
         /// <summary>
-        /// <para>The instances.</para>
+        /// <para>The instance list.</para>
         /// </summary>
         [NameInMap("InstanceList")]
         [Validation(Required=false)]
         public List<ListInstanceRiskLevelsRequestInstanceList> InstanceList { get; set; }
         public class ListInstanceRiskLevelsRequestInstanceList : TeaModel {
             /// <summary>
-            /// <para>The ID of the instance.</para>
+            /// <para>The instance ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>i-m5efigezp50l2cmb****</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string InstanceId { get; set; }
 
             /// <summary>
-            /// <para>The serial number of the instance.</para>
+            /// <para>The UUID of the instance. You can call the <a href="https://help.aliyun.com/document_detail/141932.html">DescribeCloudCenterInstances</a> operation to obtain the UUID of the server.</para>
             /// 
             /// <b>Example:</b>
             /// <para>f2d6e901-1004-4ca8-9dae-53ec04a9****</para>
@@ -37,6 +37,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Uuid { get; set; }
 
         }
+
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
 
     }
 

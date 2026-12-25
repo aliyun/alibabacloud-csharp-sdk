@@ -29,14 +29,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The business category under the CloudMonitor notification configuration. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>Incident</b>: Security event.</description></item>
-            /// <item><description><b>Suspicious</b>: Security alert.</description></item>
-            /// <item><description><b>Hc</b>: Baseline check.</description></item>
+            /// <item><description><b>Incident</b>: security events.</description></item>
+            /// <item><description><b>Suspicious</b>: security alerts.</description></item>
+            /// <item><description><b>Hc</b>: baseline checks.</description></item>
             /// <item><description><b>Cspm</b>: Cloud Security Posture Management (CSPM).</description></item>
-            /// <item><description><b>Agentless</b>: Agentless detection.</description></item>
-            /// <item><description><b>Filedetect</b>: Malicious file SDK.</description></item>
-            /// <item><description><b>Vul</b>: Vulnerability.</description></item>
-            /// <item><description><b>Rasp</b>: Application protection.</description></item>
+            /// <item><description><b>Agentless</b>: agentless detection.</description></item>
+            /// <item><description><b>Filedetect</b>: malicious file SDK.</description></item>
+            /// <item><description><b>Vul</b>: vulnerabilities.</description></item>
+            /// <item><description><b>Rasp</b>: application protection.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Category { get; set; }
 
             /// <summary>
-            /// <para>The page number of the current page returned during paging for a paged query.</para>
+            /// <para>The page number of the current page displayed during paging for a paged query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -59,35 +59,35 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The project identity. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>yundun_security_Weekreport</b>: Vulnerability notification.</description></item>
-            /// <item><description><b>yundun_sas_antiransomware_tas</b>k: Anti-ransomware node execute result notification.</description></item>
-            /// <item><description><b>sas_healthcheck</b>: Baseline check notification.</description></item>
-            /// <item><description><b>sas_suspicious</b>: Threat Detection Service security alerting notification.</description></item>
-            /// <item><description><b>yundun_aegis_AV_true</b>: Precise defense notification.</description></item>
-            /// <item><description><b>yundun_sas_ak_leakage</b>: AccessKey leak intelligence notification.</description></item>
-            /// <item><description><b>yundun_sas_config_alert</b>: Cloud platform configuration check notification.</description></item>
-            /// <item><description><b>yundun_sas_vul_Emergency</b>: Emergency vulnerability intelligence notification.</description></item>
-            /// <item><description><b>yundun_webguard_event</b>: Web tamper-proofing notification.</description></item>
-            /// <item><description><b>yundun_sas_cloud_native_firewall</b>: Container firewall anomaly alerting notification.</description></item>
-            /// <item><description><b>yundun_sas_cloud_native_firewall_Defense</b>: Container firewall proactive defense notification.</description></item>
-            /// <item><description><b>yundun_IP_Blocking</b>: Malicious IP blocking alerting notification.</description></item>
-            /// <item><description><b>yundun_sas_anti_virus_config</b>: Virus scan notification.</description></item>
-            /// <item><description><b>yundun_sas_log</b>: Log volume exceeded notification.</description></item>
-            /// <item><description><b>yundun_honeypot_alarm</b>: Cloud honeypot alerting notification.</description></item>
-            /// <item><description><b>aliyun_rasp_alarm</b>: Application security alerting notification.</description></item>
-            /// <item><description><b>virusScheduleTask</b>: Scheduled virus scan completion notification.</description></item>
-            /// <item><description><b>yundun_anti_Virus</b>: Security scan not performed notification.</description></item>
-            /// <item><description><b>sas_vulnerability</b>: Vulnerability notification.</description></item>
-            /// <item><description><b>weeklyreport</b>: Weekly report notification.</description></item>
-            /// <item><description><b>agent</b>: Client offline notification.</description></item>
-            /// <item><description><b>bruteforcesuccess</b>: Anti-brute-force attacks notification.</description></item>
-            /// <item><description><b>webshell</b>: Webshell notification.</description></item>
-            /// <item><description><b>suspicious</b>: Server Guard alerting notification.</description></item>
-            /// <item><description><b>patch</b>: Deprecated. Ignore this value.</description></item>
-            /// <item><description><b>remotelogin</b>: Remote logon notification.</description></item>
-            /// <item><description><b>health</b>: Security check notification.</description></item>
-            /// <item><description><b>yundun_sas_cloudsiem_log</b>: Threat analysis log volume exceeded reminder notification.<remarks>
-            /// <para><b>yundun_security_Weekreport</b> sends a weekly report to notify you of unhandled vulnerabilities.</para>
+            /// <item><description><b>yundun_security_Weekreport</b>: vulnerability notifications.</description></item>
+            /// <item><description><b>yundun_sas_antiransomware_task</b>: notifications for the execute results of the anti-ransomware node.</description></item>
+            /// <item><description><b>sas_healthcheck</b>: baseline check notifications.</description></item>
+            /// <item><description><b>sas_suspicious</b>: Threat Detection Service security alerting notifications.</description></item>
+            /// <item><description><b>yundun_aegis_AV_true</b>: precise defense notifications.</description></item>
+            /// <item><description><b>yundun_sas_ak_leakage</b>: AccessKey leak intelligence notifications.</description></item>
+            /// <item><description><b>yundun_sas_config_alert</b>: cloud platform configuration check notifications.</description></item>
+            /// <item><description><b>yundun_sas_vul_Emergency</b>: emergency vulnerability intelligence notifications.</description></item>
+            /// <item><description><b>yundun_webguard_event</b>: web tamper-proofing notifications.</description></item>
+            /// <item><description><b>yundun_sas_cloud_native_firewall</b>: container firewall anomaly alerting notifications.</description></item>
+            /// <item><description><b>yundun_sas_cloud_native_firewall_Defense</b>: container firewall proactive defense notifications.</description></item>
+            /// <item><description><b>yundun_IP_Blocking</b>: malicious IP blocking alerting notifications.</description></item>
+            /// <item><description><b>yundun_sas_anti_virus_config</b>: virus scan notifications.</description></item>
+            /// <item><description><b>yundun_sas_log</b>: log volume exceeded notifications.</description></item>
+            /// <item><description><b>yundun_honeypot_alarm</b>: cloud honeypot alerting notifications.</description></item>
+            /// <item><description><b>aliyun_rasp_alarm</b>: application security alerting notifications.</description></item>
+            /// <item><description><b>virusScheduleTask</b>: notifications for the completion of scheduled virus defense scans.</description></item>
+            /// <item><description><b>yundun_anti_Virus</b>: notifications for unperformed security scans.</description></item>
+            /// <item><description><b>sas_vulnerability</b>: vulnerability notifications.</description></item>
+            /// <item><description><b>weeklyreport</b>: weekly report notifications.</description></item>
+            /// <item><description><b>agent</b>: client offline notifications.</description></item>
+            /// <item><description><b>bruteforcesuccess</b>: brute-force attacks prevention notifications.</description></item>
+            /// <item><description><b>webshell</b>: webshell notifications.</description></item>
+            /// <item><description><b>suspicious</b>: Server Guard alerting notifications.</description></item>
+            /// <item><description><b>patch</b>: deprecated and can be ignored.</description></item>
+            /// <item><description><b>remotelogin</b>: remote logon notifications.</description></item>
+            /// <item><description><b>health</b>: security check notifications.</description></item>
+            /// <item><description><b>yundun_sas_cloudsiem_log</b>: CTDR log volume exceeded reminder notifications.<remarks>
+            /// <para>The system will send <b>yundun_security_Weekreport</b> as a weekly report to notify you of unhandled vulnerabilities.</para>
             /// </remarks>
             /// </description></item>
             /// </list>
@@ -102,13 +102,13 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The notification method. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>1</b>: SMS enabled.</description></item>
-            /// <item><description><b>2</b>: Email enabled.</description></item>
-            /// <item><description><b>4</b>: Internal message enabled.</description></item>
-            /// <item><description><b>3</b>: SMS and email enabled.</description></item>
-            /// <item><description><b>5</b>: SMS and internal message enabled.</description></item>
-            /// <item><description><b>6</b>: Email and internal message enabled.</description></item>
-            /// <item><description><b>7</b>: SMS, email, and internal message enabled.</description></item>
+            /// <item><description><b>1</b>: text message enabled.</description></item>
+            /// <item><description><b>2</b>: email enabled.</description></item>
+            /// <item><description><b>4</b>: internal message enabled.</description></item>
+            /// <item><description><b>3</b>: text message and email enabled.</description></item>
+            /// <item><description><b>5</b>: text message and internal message enabled.</description></item>
+            /// <item><description><b>6</b>: email and internal message enabled.</description></item>
+            /// <item><description><b>7</b>: text message, email, and internal message enabled.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -121,8 +121,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The time limit for notifications. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>0</b>: No limit.</description></item>
-            /// <item><description><b>1</b>: Send notifications between 08:00 and 22:00.</description></item>
+            /// <item><description><b>0</b>: no limit.</description></item>
+            /// <item><description><b>1</b>: Notifications are sent between 08:00 and 22:00.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -135,7 +135,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request. This ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot and locate issues.</para>
+        /// <para>The ID of the request. The ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>D185B7FF-E24C-422D-83D3-C2A25C7A2727</para>

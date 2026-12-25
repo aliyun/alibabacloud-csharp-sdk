@@ -12,8 +12,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The action type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>0</b>: Whitelist</description></item>
-        /// <item><description><b>1</b>: Blacklist</description></item>
+        /// <item><description><b>0</b>: Add to whitelist</description></item>
+        /// <item><description><b>1</b>: Add to blacklist</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -35,7 +35,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Cmdline { get; set; }
 
         /// <summary>
-        /// <para>The traffic direction for common IP rules (Type is 9). in indicates inbound traffic, and out indicates outbound traffic.</para>
+        /// <para>The traffic direction for standard IP rules (Type 9). A value of in indicates inbound traffic, and a value of out indicates outbound traffic.</para>
         /// 
         /// <b>Example:</b>
         /// <para>out</para>
@@ -96,7 +96,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The new file path after the file is renamed.</para>
+        /// <para>The new file path for file renaming.</para>
         /// 
         /// <b>Example:</b>
         /// <para>/etc/pam****</para>
@@ -143,7 +143,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <term><b>Obsolete</b></term>
         /// 
         /// <summary>
-        /// <para>The port number. <b>[Deprecated]</b></para>
+        /// <para><b>[Deprecated]</b> The port number.</para>
         /// 
         /// <b>Example:</b>
         /// <para>22</para>
@@ -194,6 +194,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RegistryKey { get; set; }
 
         /// <summary>
+        /// <para>The ID of the member accounts in the resource folder, which is an Alibaba Cloud account.</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
         /// <b>Example:</b>
         /// <para>127608589417****</para>
         /// </summary>
@@ -202,7 +207,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? ResourceDirectoryAccountId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to automatically add the machine to the rule. Default value: add. Valid values:</para>
+        /// <para>Specifies whether machines are automatically added to the rule. Default value: add. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>add</b>: Added by default.</description></item>
         /// <item><description><b>del</b>: Not added by default.</description></item>
@@ -216,18 +221,18 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string TargetDefault { get; set; }
 
         /// <summary>
-        /// <para>The type of the rule. Valid values:</para>
+        /// <para>The rule type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>1</b>: Process hash</description></item>
-        /// <item><description><b>2</b>: Command line</description></item>
-        /// <item><description><b>3</b>: Process network</description></item>
-        /// <item><description><b>4</b>: File read and write</description></item>
-        /// <item><description><b>5</b>: Registry operation</description></item>
-        /// <item><description><b>6</b>: Dynamic-link library loading</description></item>
-        /// <item><description><b>7</b>: File renaming</description></item>
-        /// <item><description><b>8</b>: Network domain name</description></item>
-        /// <item><description><b>9</b>: Network IP address</description></item>
-        /// <item><description><b>10</b>: File path</description></item>
+        /// <item><description><b>1</b>: Process hash.</description></item>
+        /// <item><description><b>2</b>: Command line.</description></item>
+        /// <item><description><b>3</b>: Process network.</description></item>
+        /// <item><description><b>4</b>: File read and write.</description></item>
+        /// <item><description><b>5</b>: Registry operation.</description></item>
+        /// <item><description><b>6</b>: Dynamic-link library loading.</description></item>
+        /// <item><description><b>7</b>: File renaming.</description></item>
+        /// <item><description><b>8</b>: Network domain name.</description></item>
+        /// <item><description><b>9</b>: Network IP address.</description></item>
+        /// <item><description><b>10</b>: File path.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

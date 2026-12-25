@@ -43,8 +43,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 /// <summary>
                 /// <para>The type of the endpoint domain name. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>internet</b>: public network</description></item>
-                /// <item><description><b>intranet</b>: private network.</description></item>
+                /// <item><description><b>internet</b>: Internet.</description></item>
+                /// <item><description><b>intranet</b>: internal network.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Image { get; set; }
 
             /// <summary>
-            /// <para>The registration status of the image repository. Valid values:</para>
+            /// <para>The registration status of the image repository in Security Center. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>IN_SAS</b>: The repository is registered in Security Center.</description></item>
             /// <item><description><b>NOT_IN_SAS</b>: The repository is not registered in Security Center.</description></item>
@@ -91,7 +91,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string ImageAccessType { get; set; }
 
             /// <summary>
-            /// <para>The image ID.</para>
+            /// <para>The ID of the image.</para>
             /// 
             /// <b>Example:</b>
             /// <para>f922bfeb6960436fe3f0e7b62fc6b9a0b47980986669c367c22433269404****</para>
@@ -101,7 +101,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string ImageId { get; set; }
 
             /// <summary>
-            /// <para>The public network access URL of the image repository.</para>
+            /// <para>The public network access address of the image repository.</para>
             /// 
             /// <b>Example:</b>
             /// <para><b><b>registry-registry.cn-shenzhen-finance-1.cr.aliyuncs.com/xxxx/docker-</b></b></para>
@@ -123,9 +123,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The type of the image registry. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>acr</b>: ACR</description></item>
-            /// <item><description><b>harbor</b>: Harbor</description></item>
-            /// <item><description><b>quay</b>: Quay</description></item>
+            /// <item><description><b>acr</b>: ACR.</description></item>
+            /// <item><description><b>harbor</b>: Harbor.</description></item>
+            /// <item><description><b>quay</b>: Quay.</description></item>
             /// <item><description><b>CI/CD</b>: Jenkins.</description></item>
             /// </list>
             /// 
@@ -157,7 +157,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string RepoName { get; set; }
 
             /// <summary>
-            /// <para>The image namespace.</para>
+            /// <para>The namespace of the image.</para>
             /// 
             /// <b>Example:</b>
             /// <para>vultar***</para>
@@ -167,9 +167,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string RepoNamespace { get; set; }
 
             /// <summary>
-            /// <para>The repository type. Valid values:</para>
+            /// <para>The type of the repository. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><c>PUBLIC</c>: public</para>
+            /// <item><description><para><c>PUBLIC</c>: public.</para>
             /// </description></item>
             /// <item><description><para><c>PRIVATE</c>: private.</para>
             /// </description></item>
@@ -183,7 +183,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string RepoType { get; set; }
 
             /// <summary>
-            /// <para>The statistics of security events.</para>
+            /// <para>The statistics on security events.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{
@@ -197,7 +197,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Statistics { get; set; }
 
             /// <summary>
-            /// <para>The image tag.</para>
+            /// <para>The tag of the image.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0.1.0</para>
@@ -207,10 +207,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Tag { get; set; }
 
             /// <summary>
-            /// <para>The tag immutability setting. If immutability is enabled, image versions other than latest cannot be used to overwrite existing versions in this repository. Valid values:</para>
+            /// <para>The immutability of image versions. If immutable, you cannot overwrite image versions other than latest in the repository. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>0</b>: Mutable.</description></item>
-            /// <item><description><b>1</b>: Immutable.</description></item>
+            /// <item><description><b>0</b>: mutable.</description></item>
+            /// <item><description><b>1</b>: immutable.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -231,7 +231,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Uuid { get; set; }
 
             /// <summary>
-            /// <para>The VPC access URL of the image repository.</para>
+            /// <para>The VPC endpoint of the image repository.</para>
             /// 
             /// <b>Example:</b>
             /// <para><b><b>-registry-registry-vpc.cn-shenzhen-finance-1.cr.aliyuncs.com/xxxx/docker-</b></b></para>
@@ -260,7 +260,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? Count { get; set; }
 
             /// <summary>
-            /// <para>The page number of the current page in a paging query.</para>
+            /// <para>The current page number in a paging query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -270,7 +270,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? CurrentPage { get; set; }
 
             /// <summary>
-            /// <para>The maximum number of entries per page in a paging query.</para>
+            /// <para>The maximum number of entries returned per page in a paging query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -292,7 +292,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The request ID, which is a unique identifier generated by Alibaba Cloud for the request. You can use this ID to troubleshoot issues.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>050ACC7A-D4FD-55C6-B861-BA9569C1****</para>

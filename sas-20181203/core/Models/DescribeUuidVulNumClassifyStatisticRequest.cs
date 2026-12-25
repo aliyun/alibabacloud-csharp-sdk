@@ -10,7 +10,12 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DescribeUuidVulNumClassifyStatisticRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to query the statistics on image vulnerabilities. Valid values: true: The Uuids parameter specifies image IDs. false: The Uuids parameter specifies server UUIDs. Default value: false.</para>
+        /// <para>Specifies whether to query the statistics of image vulnerabilities. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>true: The Uuids parameter specifies image IDs.</description></item>
+        /// <item><description>false: The Uuids parameter specifies server UUIDs.
+        /// Default value: false.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -20,7 +25,15 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public bool? ImageVul { get; set; }
 
         /// <summary>
-        /// <para>The unique identifier of the asset. If ImageVul is set to false, specify the UUID of the server. If ImageVul is set to true, specify the image ID. Separate multiple values with commas (,).</para>
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
+        /// <summary>
+        /// <para>The unique identifier of the asset. If ImageVul is false, specify the server UUID. If ImageVul is true, specify the image ID. Separate multiple values with commas (,).</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

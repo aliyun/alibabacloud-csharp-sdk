@@ -31,6 +31,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public List<string> NoneUuids { get; set; }
 
         /// <summary>
+        /// <para>The ID of member accounts in the resource folder. The ID is an Alibaba Cloud account ID.</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to query the value of this parameter.</para>
+        /// </remarks>
+        /// 
         /// <b>Example:</b>
         /// <para>127608589417****</para>
         /// </summary>

@@ -106,7 +106,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? StrategyId { get; set; }
 
             /// <summary>
-            /// <para>The policy name.</para>
+            /// <para>The Policy Name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>default</para>
@@ -128,9 +128,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The type of the baseline check policy. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>default</b>: Default policy</description></item>
-            /// <item><description><b>full</b>: Full baseline item policy</description></item>
-            /// <item><description><b>normal</b>: Standard baseline item policy</description></item>
+            /// <item><description><b>default</b>: default policy</description></item>
+            /// <item><description><b>full</b>: full baseline item policy</description></item>
+            /// <item><description><b>normal</b>: standard baseline item policy</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Clusters { get; set; }
 
         /// <summary>
-        /// <para>The policy name.</para>
+        /// <para>The policy name. This parameter is required. If it is not specified, the service returns an InvalidParam error (HTTP 400).</para>
         /// 
         /// <b>Example:</b>
         /// <para>test-policy-04-11</para>
@@ -33,8 +33,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The policy content in JSON format. Valid keys:</para>
         /// <list type="bullet">
-        /// <item><description><b>policyMode</b>: The policy type. Default value: requireAttestor.</description></item>
-        /// <item><description><b>requiredAttestors</b>: The required attestors.</description></item>
+        /// <item><description><b>policyMode</b>: the policy type. Default value: requireAttestor.</description></item>
+        /// <item><description><b>requiredAttestors</b>: the required attestors.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -46,7 +46,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Policy { get; set; }
 
         /// <summary>
-        /// <para>The remarks.</para>
+        /// <para>The remark. This parameter is required. If it is not specified, the service returns an InvalidParam error (HTTP 400).</para>
         /// 
         /// <b>Example:</b>
         /// <para>Remark</para>
@@ -55,12 +55,20 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [Validation(Required=false)]
         public string Remark { get; set; }
 
+        /// <summary>
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
         [NameInMap("ResourceOwnerId")]
         [Validation(Required=false)]
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The IP address of the access source.</para>
+        /// <para>The source IP address.</para>
         /// 
         /// <b>Example:</b>
         /// <para>115.213.XX.XX</para>
@@ -72,9 +80,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>Settings to enable or disable the policy. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>enabled</b>: Enables the mitigation policies.</description></item>
-        /// <item><description><b>disabled</b>: Disables the mitigation policies.</description></item>
+        /// <item><description><b>enabled</b>: enables the mitigation policies.</description></item>
+        /// <item><description><b>disabled</b>: disables the mitigation policies.</description></item>
         /// </list>
+        /// <para>This parameter is required. If it is not specified, the service returns an InvalidParam error (HTTP 400).</para>
         /// 
         /// <b>Example:</b>
         /// <para>enabled</para>

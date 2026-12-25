@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string AppName { get; set; }
 
         /// <summary>
-        /// <para>The number of the page to return. Default value: <b>1</b>.</para>
+        /// <para>Specifies the page number from which to display the query results. Default value: <b>1</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -30,14 +30,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>The list of images included in the network object.</para>
+        /// <para>The list of images contained in the network object.</para>
         /// </summary>
         [NameInMap("ImageList")]
         [Validation(Required=false)]
         public List<string> ImageList { get; set; }
 
         /// <summary>
-        /// <para>The namespace to which the network object belongs.</para>
+        /// <para>The namespace of the network object.</para>
         /// 
         /// <b>Example:</b>
         /// <para>default</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Namespace { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries to return per page in a paging query. Default value: 20. If this parameter is left empty, 20 entries are returned by default.</para>
+        /// <para>Specifies the maximum number of entries to return on each page in a paging query. Default value: 20. If this parameter is left empty, 20 entries are returned by default.</para>
         /// <remarks>
         /// <para>Do not leave this parameter empty.</para>
         /// </remarks>
@@ -59,8 +59,12 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [Validation(Required=false)]
         public int? PageSize { get; set; }
 
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
         /// <summary>
-        /// <para>The list of tags included in the network object.</para>
+        /// <para>The list of tags contained in the network object.</para>
         /// </summary>
         [NameInMap("TagList")]
         [Validation(Required=false)]

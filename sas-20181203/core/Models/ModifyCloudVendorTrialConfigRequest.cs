@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ModifyCloudVendorTrialConfigRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the audit log configuration to be modified.</para>
+        /// <para>The ID of the ActionTrail configuration to be modified.</para>
         /// <remarks>
-        /// <para>The ID can be queried via <a href="~~DescribeCloudVendorAccountAKList~~">DescribeCloudVendorAccountAKList</a>.</para>
+        /// <para>You can query the ID by calling <a href="~~DescribeCloudVendorAccountAKList~~">DescribeCloudVendorAccountAKList</a>.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -24,10 +24,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? AuthId { get; set; }
 
         /// <summary>
-        /// <para>Enter the multi-cloud configuration information:</para>
+        /// <para>The multi-cloud configuration information. Specify the following parameters based on the vendor:</para>
         /// <list type="bullet">
-        /// <item><description>AWS: parameters sqsQueueName, sqsRegion</description></item>
-        /// <item><description>Tencent: parameters kafkaUserName, kafkaBootstrapServers, kafkaTopic</description></item>
+        /// <item><description>AWS: sqsQueueName and sqsRegion</description></item>
+        /// <item><description>Tencent: kafkaUserName, kafkaBootstrapServers, and kafkaTopic</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -38,10 +38,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string AuthInfo { get; set; }
 
         /// <summary>
-        /// <para>Whether to delete this audit log configuration:</para>
+        /// <para>Specifies whether to delete the ActionTrail configuration. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: Delete</description></item>
-        /// <item><description>false: Do not delete</description></item>
+        /// <item><description>true: Deletes the configuration.</description></item>
+        /// <item><description>false: Does not delete the configuration.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -52,7 +52,20 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public bool? DeleteTrail { get; set; }
 
         /// <summary>
-        /// <para>Cloud asset vendor. Values:</para>
+        /// <para>The ID of the member account in the resource directory (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
+        /// <summary>
+        /// <para>The cloud asset vendor. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>Tencent</b>: Tencent Cloud</description></item>
         /// <item><description><b>AWS</b>: AWS</description></item>

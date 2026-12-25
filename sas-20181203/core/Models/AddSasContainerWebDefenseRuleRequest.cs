@@ -52,7 +52,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string DefensePath { get; set; }
 
             /// <summary>
-            /// <para>The excluded files.</para>
+            /// <para>The excluded file.</para>
             /// 
             /// <b>Example:</b>
             /// <para>/usr/test/aa</para>
@@ -82,7 +82,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string ExcludeFileType { get; set; }
 
             /// <summary>
-            /// <para>Defense mode. Valid values:</para>
+            /// <para>The Defense mode. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>0</b>: Basic pattern (whitelist).</description></item>
             /// <item><description><b>1</b>: Complex pattern (blacklist).</description></item>
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? GuardType { get; set; }
 
             /// <summary>
-            /// <para>The included files.</para>
+            /// <para>The included file.</para>
             /// 
             /// <b>Example:</b>
             /// <para>/usr/test/t1</para>
@@ -127,6 +127,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
+        /// <para>The ID of the member accounts in the resource folder (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
         /// <b>Example:</b>
         /// <para>127608589417****</para>
         /// </summary>

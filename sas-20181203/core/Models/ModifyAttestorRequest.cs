@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string KeyId { get; set; }
 
         /// <summary>
-        /// <para>The region ID of the Key Management Service (KMS) key.</para>
+        /// <para>The region ID of the KMS key.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string KeyRegionId { get; set; }
 
         /// <summary>
-        /// <para>The version ID of the KMS key.</para>
+        /// <para>The ID of the KMS key version.</para>
         /// 
         /// <b>Example:</b>
         /// <para>key-****</para>
@@ -40,7 +40,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string KeyVersionId { get; set; }
 
         /// <summary>
-        /// <para>The name of the witness.</para>
+        /// <para>The name of the attester.</para>
+        /// <remarks>
+        /// <para>Note: This parameter is required. If it is not provided, the API returns an InvalidParam error (HTTP 400) with the error message &quot;The parameter Name should not be empty&quot;.</para>
+        /// </remarks>
         /// 
         /// <b>Example:</b>
         /// <para>attestor-auto-ad5316</para>
@@ -50,7 +53,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The description.</para>
+        /// <para>The remark.</para>
         /// 
         /// <b>Example:</b>
         /// <para>remark</para>
@@ -59,12 +62,16 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [Validation(Required=false)]
         public string Remark { get; set; }
 
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
         [NameInMap("ResourceOwnerId")]
         [Validation(Required=false)]
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The source IP address of the request.</para>
+        /// <para>The source IP address.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1.2.XX.XX</para>

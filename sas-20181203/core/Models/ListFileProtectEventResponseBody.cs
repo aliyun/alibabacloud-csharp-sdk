@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string CmdLine { get; set; }
 
             /// <summary>
-            /// <para>The file path on which the process operated.</para>
+            /// <para>The path of the file on which the process performed the operation.</para>
             /// 
             /// <b>Example:</b>
             /// <para>/etc/pam.d/su</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string FilePath { get; set; }
 
             /// <summary>
-            /// <para>The time when the event was handled. This value is a UNIX timestamp in milliseconds.</para>
+            /// <para>The time when the event was handled. The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1694576692000</para>
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string InternetIp { get; set; }
 
             /// <summary>
-            /// <para>The private IP address of the asset.</para>
+            /// <para>The private IP address of the current asset.</para>
             /// 
             /// <b>Example:</b>
             /// <para>172.22.XX.XX</para>
@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string IntranetIp { get; set; }
 
             /// <summary>
-            /// <para>The most recent time when the event occurred. This value is a UNIX timestamp in milliseconds.</para>
+            /// <para>The time when the event last occurred. The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1694576692000</para>
@@ -151,7 +151,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string ProcPath { get; set; }
 
             /// <summary>
-            /// <para>The process permission.</para>
+            /// <para>The process permissions.</para>
             /// 
             /// <b>Example:</b>
             /// <para>rwxr-xr-x</para>
@@ -171,7 +171,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string ProcessId { get; set; }
 
             /// <summary>
-            /// <para>The remarks.</para>
+            /// <para>The remark.</para>
             /// 
             /// <b>Example:</b>
             /// <para>test</para>
@@ -219,14 +219,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The pagination information of the query result.</para>
+        /// <para>The pagination information of the query results.</para>
         /// </summary>
         [NameInMap("PageInfo")]
         [Validation(Required=false)]
         public ListFileProtectEventResponseBodyPageInfo PageInfo { get; set; }
         public class ListFileProtectEventResponseBodyPageInfo : TeaModel {
             /// <summary>
-            /// <para>The number of the page to return in a paged query.</para>
+            /// <para>The page number of the current page in a paged query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -236,7 +236,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? CurrentPage { get; set; }
 
             /// <summary>
-            /// <para>The maximum number of entries returned per page in a paged query.</para>
+            /// <para>The maximum number of entries returned on each page in a paged query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -258,7 +258,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request. Alibaba Cloud generates a unique identifier for each request. You can use the ID to troubleshoot issues.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>23AD0BD2-8771-5647-819E-6BA51E212F80</para>

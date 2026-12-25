@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DeleteHoneypotPresetRequest : TeaModel {
         /// <summary>
-        /// <para>The unique ID of the honeypot template.</para>
+        /// <para>The unique ID of the honeypot preset.</para>
         /// <remarks>
         /// <para>You can call the <a href="~~ListHoneypotPreset~~">ListHoneypotPreset</a> operation to obtain this parameter.</para>
         /// </remarks>
@@ -38,6 +38,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Lang { get; set; }
 
         /// <summary>
+        /// <para>The ID of the member accounts in the resource folder (Alibaba Cloud accounts).</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
         /// <b>Example:</b>
         /// <para>127608589417****</para>
         /// </summary>

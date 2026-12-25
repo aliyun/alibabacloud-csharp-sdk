@@ -10,11 +10,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ModifyAntiBruteForceRuleRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether the defense rule against brute-force attacks is set as the default policy in Settings. Valid values:</para>
+        /// <para>Specifies whether the added defense rule against brute-force attacks is set as the default policy Settings. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>true</b>: The rule is set as the default policy.</para>
+        /// <item><description><para><b>true</b>: Sets the rule as the default policy.</para>
         /// </description></item>
-        /// <item><description><para><b>false</b>: The rule is not set as the default policy.</para>
+        /// <item><description><para><b>false</b>: Does not set the rule as the default policy.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -26,16 +26,16 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public bool? DefaultRule { get; set; }
 
         /// <summary>
-        /// <para>The threshold for the number of logon failures. Valid values:</para>
+        /// <para>The threshold for the number of account logon failures. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>2</b>: 2 times</description></item>
-        /// <item><description><b>3</b>: 3 times</description></item>
-        /// <item><description><b>4</b>: 4 times</description></item>
-        /// <item><description><b>5</b>: 5 times</description></item>
-        /// <item><description><b>10</b>: 10 times</description></item>
-        /// <item><description><b>50</b>: 50 times</description></item>
-        /// <item><description><b>80</b>: 80 times</description></item>
-        /// <item><description><b>100</b>: 100 times.</description></item>
+        /// <item><description><b>2</b>: 2</description></item>
+        /// <item><description><b>3</b>: 3</description></item>
+        /// <item><description><b>4</b>: 4</description></item>
+        /// <item><description><b>5</b>: 5</description></item>
+        /// <item><description><b>10</b>: 10</description></item>
+        /// <item><description><b>50</b>: 50</description></item>
+        /// <item><description><b>80</b>: 80</description></item>
+        /// <item><description><b>100</b>: 100</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -46,7 +46,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? FailCount { get; set; }
 
         /// <summary>
-        /// <para>The duration for which logon is prohibited, in minutes. Valid values:</para>
+        /// <para>The duration for which account logon is prohibited, in minutes. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>5</b>: 5 minutes</description></item>
         /// <item><description><b>15</b>: 15 minutes</description></item>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <item><description><b>720</b>: 12 hours</description></item>
         /// <item><description><b>1440</b>: 24 hours</description></item>
         /// <item><description><b>10080</b>: 7 days</description></item>
-        /// <item><description><b>52560000</b>: permanent (100 years).</description></item>
+        /// <item><description><b>52560000</b>: Permanent (100 years)</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -89,17 +89,17 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The protocol types that the defense rule against brute-force attacks supports for interception.</para>
+        /// <para>The protocol types supported for interception by the defense rule against brute-force attacks.</para>
         /// </summary>
         [NameInMap("ProtocolType")]
         [Validation(Required=false)]
         public ModifyAntiBruteForceRuleRequestProtocolType ProtocolType { get; set; }
         public class ModifyAntiBruteForceRuleRequestProtocolType : TeaModel {
             /// <summary>
-            /// <para>Specifies whether to enable RDP interception. This is enabled by default. Valid values:</para>
+            /// <para>Specifies whether to modify the Remote Desktop Protocol (RDP) interception method. Default value: on. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>on</b>: enabled</description></item>
-            /// <item><description><b>off</b>: disabled.</description></item>
+            /// <item><description><b>on</b>: Enable</description></item>
+            /// <item><description><b>off</b>: Disable</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -110,10 +110,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Rdp { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to enable SqlServer interception. This is disabled by default. Valid values:</para>
+            /// <para>Specifies whether to modify the SQL Server interception method. Default value: off. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>on</b>: enabled</description></item>
-            /// <item><description><b>off</b>: disabled.</description></item>
+            /// <item><description><b>on</b>: Enable</description></item>
+            /// <item><description><b>off</b>: Disable</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -124,10 +124,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string SqlServer { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to enable SSH interception. This is enabled by default. Valid values:</para>
+            /// <para>Specifies whether to modify the SSH interception method. Default value: on. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>on</b>: enabled</description></item>
-            /// <item><description><b>off</b>: disabled.</description></item>
+            /// <item><description><b>on</b>: Enable</description></item>
+            /// <item><description><b>off</b>: Disable</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -139,12 +139,16 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 
         }
 
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
         [NameInMap("ResourceOwnerId")]
         [Validation(Required=false)]
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The IP address of the access source.</para>
+        /// <para>The source IP address.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1.2.XX.XX</para>
@@ -154,13 +158,13 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string SourceIp { get; set; }
 
         /// <summary>
-        /// <para>The threshold for the period of time during which logon failures are counted, in minutes. Valid values:</para>
+        /// <para>The time threshold for account logon failures, in minutes. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>1</b>: 1 minute</description></item>
         /// <item><description><b>2</b>: 2 minutes</description></item>
         /// <item><description><b>5</b>: 5 minutes</description></item>
         /// <item><description><b>10</b>: 10 minutes</description></item>
-        /// <item><description><b>15</b>: 15 minutes.</description></item>
+        /// <item><description><b>15</b>: 15 minutes</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -172,9 +176,6 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 
         /// <summary>
         /// <para>The list of servers to which the defense rule against brute-force attacks applies.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>uuid-13213-dasda</para>
         /// </summary>
         [NameInMap("UuidList")]
         [Validation(Required=false)]

@@ -9,10 +9,14 @@ using Tea;
 namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class GetDockerhubImageRiskRankInfoRequest : TeaModel {
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
         /// <summary>
-        /// <para>The image dimension types to be aggregated.</para>
+        /// <para>The types of image dimensions for which to collect statistics.</para>
         /// <remarks>
-        /// <para>This parameter is required. You must specify at least one valid value. If no value is specified or all specified values are invalid, the API returns HTTP 400 with the error code -101.</para>
+        /// <para>This parameter is required. You must specify at least one valid value. If no value is specified or all specified values are invalid, the API returns HTTP 400 and the error code -101.</para>
         /// </remarks>
         /// </summary>
         [NameInMap("Types")]

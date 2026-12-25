@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ListVirusScanTaskRequest : TeaModel {
         /// <summary>
-        /// <para>The page number of the page to return. Default value: <b>1</b>.</para>
+        /// <para>Specifies the number of the page to return. Default value: <b>1</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>The end time of the queried task. The value is a UNIX timestamp in milliseconds.</para>
+        /// <para>The end time of the task to query. The value is a timestamp in milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1680919232999</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string InternetIp { get; set; }
 
         /// <summary>
-        /// <para>The private IP address.</para>
+        /// <para>The internal IP address.</para>
         /// 
         /// <b>Example:</b>
         /// <para>172.26.XX.XX</para>
@@ -50,7 +50,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string IntranetIp { get; set; }
 
         /// <summary>
-        /// <para>The language of the request and response. Default value: <b>zh</b>. Valid values:</para>
+        /// <para>Specifies the language of the request and response. Default value: <b>zh</b>.
+        /// Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>zh</b>: Chinese</description></item>
         /// <item><description><b>en</b>: English</description></item>
@@ -74,7 +75,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string MachineName { get; set; }
 
         /// <summary>
-        /// <para>The paging Settings for the number of nodes per page in a paged query. Default value: <b>20</b>, which indicates 20 nodes per page.</para>
+        /// <para>The Settings for paging in a paged query. Specifies the number of nodes to return on each page. Default value: <b>20</b>, which indicates that each page contains 20 nodes.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -84,7 +85,15 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the queried task is the main virus scan task.</para>
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
+        /// <summary>
+        /// <para>Specifies whether the task to query is the main virus scan task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -96,7 +105,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The ID of the root task.</para>
         /// <remarks>
-        /// <para>You can call the <a href="~~GetVirusScanLatestTaskStatistic~~">GetVirusScanLatestTaskStatistic</a> operation to obtain the value of this parameter.</para>
+        /// <para>You can call the <a href="~~GetVirusScanLatestTaskStatistic~~">GetVirusScanLatestTaskStatistic</a> operation to obtain this parameter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -107,9 +116,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RootTaskId { get; set; }
 
         /// <summary>
-        /// <para>The scan type of the virus scan task to query. Valid values:</para>
+        /// <para>Specifies the scan type of the virus scan task to query.
+        /// Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>system</b>: automatic scan</description></item>
+        /// <item><description><b>system</b>: automatic system scan</description></item>
         /// <item><description><b>user</b>: custom scan</description></item>
         /// </list>
         /// 
@@ -121,7 +131,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string ScanType { get; set; }
 
         /// <summary>
-        /// <para>The start time of the queried task. The value is a UNIX timestamp in milliseconds.</para>
+        /// <para>The start time of the task to query. The value is a timestamp in milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1680919232000</para>
@@ -131,7 +141,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? StartTime { get; set; }
 
         /// <summary>
-        /// <para>The execution status of the virus scan task. Valid values:</para>
+        /// <para>The execution status of the virus scan task.
+        /// Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>1</b>: scanning</description></item>
         /// <item><description><b>2</b>: completed</description></item>
@@ -147,16 +158,16 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? Status { get; set; }
 
         /// <summary>
-        /// <para>The list of statuses used to filter the query results.</para>
+        /// <para>The list of statuses used for filtering.</para>
         /// </summary>
         [NameInMap("StatusList")]
         [Validation(Required=false)]
         public List<int?> StatusList { get; set; }
 
         /// <summary>
-        /// <para>The ID of the virus scan task to query.</para>
+        /// <para>Specifies the ID of the virus scan task to query.</para>
         /// <remarks>
-        /// <para>You can call the <a href="~~ListVirusScanTask~~">ListVirusScanTask</a> operation to obtain the value of this parameter.</para>
+        /// <para>You can call the <a href="~~ListVirusScanTask~~">ListVirusScanTask</a> operation to obtain this parameter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

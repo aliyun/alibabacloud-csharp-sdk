@@ -10,9 +10,17 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class GetVirusScanConfigRequest : TeaModel {
         /// <summary>
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
+        /// <summary>
         /// <para>The task type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>VIRUS_VUL_SCHEDULE_SCAN</b>: virus scan.</description></item>
+        /// <item><description><b>VIRUS_VUL_SCHEDULE_SCAN</b>: Virus scan.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

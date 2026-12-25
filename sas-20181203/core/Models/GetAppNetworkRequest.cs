@@ -24,9 +24,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string ClusterId { get; set; }
 
         /// <summary>
-        /// <para>The timestamp of the end time. Unit: milliseconds.</para>
+        /// <para>The end timestamp. Unit: milliseconds.</para>
         /// <remarks>
-        /// <para>Both <b>StartTime</b> and <b>EndTime</b> are required. <b>StartTime</b> must be earlier than <b>EndTime</b>, and the interval between them cannot exceed 7 days. If either parameter is not provided or the requirements are not met, the API returns HTTP 400 with the error code -101.</para>
+        /// <para>Both <b>StartTime</b> and <b>EndTime</b> are required, and <b>StartTime</b> must be earlier than <b>EndTime</b>. The interval between them cannot exceed 7 days. If either parameter is not provided or the requirements are not met, the API returns HTTP 400 with the error code -101.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -36,10 +36,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [Validation(Required=false)]
         public long? EndTime { get; set; }
 
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
         /// <summary>
-        /// <para>The timestamp of the start time. Unit: milliseconds.</para>
+        /// <para>The start timestamp. Unit: milliseconds.</para>
         /// <remarks>
-        /// <para>Both <b>StartTime</b> and <b>EndTime</b> are required. <b>StartTime</b> must be earlier than <b>EndTime</b>, and the interval between them cannot exceed 7 days. If either parameter is not provided or the requirements are not met, the API returns HTTP 400 with the error code -101.</para>
+        /// <para>Both <b>StartTime</b> and <b>EndTime</b> are required, and <b>StartTime</b> must be earlier than <b>EndTime</b>. The interval between them cannot exceed 7 days. If either parameter is not provided or the requirements are not met, the API returns HTTP 400 with the error code -101.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

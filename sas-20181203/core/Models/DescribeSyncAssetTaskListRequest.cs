@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DescribeSyncAssetTaskListRequest : TeaModel {
         /// <summary>
-        /// <para>The page number of the page to return. Default value: 1, which indicates that the first page is returned.</para>
+        /// <para>Specifies the page number of the page to return. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>The end timestamp of the IDC scan task to query. Unit: milliseconds.</para>
+        /// <para>The end timestamp of the IDC scan task to query, in milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1662430077000</para>
@@ -30,10 +30,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? EndTime { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries per page in a paged query. Default value: 20. If the PageSize parameter is left empty, 20 entries are returned by default.</para>
-        /// <remarks>
-        /// <para>Do not leave PageSize empty.</para>
-        /// </remarks>
+        /// <para>Specifies the maximum number of entries to return on each page in a paged query. The default number of entries per page for paging is 20. If the PageSize parameter is left empty, 20 entries are returned by default. Specify a value for this parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -43,7 +40,15 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The start timestamp of the IDC scan task to query. Unit: milliseconds.</para>
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
+        /// <summary>
+        /// <para>The start timestamp of the IDC scan task to query, in milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1652063828796</para>
@@ -53,7 +58,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? StartTime { get; set; }
 
         /// <summary>
-        /// <para>The task name.</para>
+        /// <para>The name of the task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>IDC_PROBE_SCAN***</para>

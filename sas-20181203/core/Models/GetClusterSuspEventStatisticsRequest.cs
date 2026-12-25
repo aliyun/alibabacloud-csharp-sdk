@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class GetClusterSuspEventStatisticsRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the container cluster that you want to query.</para>
+        /// <para>The ID of the container cluster to query.</para>
         /// <remarks>
         /// <para>You can call the <a href="~~DescribeGroupedContainerInstances~~">DescribeGroupedContainerInstances</a> operation to obtain this parameter.</para>
         /// </remarks>
@@ -23,7 +23,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string ClusterId { get; set; }
 
         /// <summary>
-        /// <para>The source of the request. Set this parameter to sas.</para>
+        /// <para>The identifier of the request source. The value is fixed to sas.</para>
         /// 
         /// <b>Example:</b>
         /// <para>sas</para>
@@ -31,6 +31,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [NameInMap("From")]
         [Validation(Required=false)]
         public string From { get; set; }
+
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
 
     }
 

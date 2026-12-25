@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ListUuidsByWebPathRequest : TeaModel {
         /// <summary>
-        /// <para>The page number of the current page to display in a paging query.</para>
+        /// <para>The page number of the current page in a paging query.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries to display on each page in a paging query.</para>
+        /// <para>The maximum number of entries to return on each page in a paging query.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -32,10 +32,18 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? PageSize { get; set; }
 
         /// <summary>
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
+        /// <summary>
         /// <para>The type of the web path. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>def</b>: automatically identified by the system</description></item>
-        /// <item><description><b>customize</b>: manually added.</description></item>
+        /// <item><description><b>def</b>: Automatically identified by the system.</description></item>
+        /// <item><description><b>customize</b>: Manually added.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

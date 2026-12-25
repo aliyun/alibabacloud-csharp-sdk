@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? EventId { get; set; }
 
         /// <summary>
-        /// <para>The language of the request and response. Valid values:</para>
+        /// <para>The language of the request and response messages. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>zh</b>: Chinese.</description></item>
         /// <item><description><b>en</b>: English.</description></item>
@@ -37,10 +37,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The handling action. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>addWhitelist: Adds the alert to the whitelist.</description></item>
-        /// <item><description>offWhitelist: Removes the alert from the whitelist.</description></item>
-        /// <item><description>offline_handled: Marks the alert as handled offline.</description></item>
-        /// <item><description>mark_mis_info: Submits the alert as a false positive.</description></item>
+        /// <item><description>addWhitelist: Adds to the whitelist.</description></item>
+        /// <item><description>offWhitelist: Removes from the whitelist.</description></item>
+        /// <item><description>offline_handled: Handled offline.</description></item>
+        /// <item><description>mark_mis_info: Submits as a false positive.</description></item>
         /// <item><description>ignore: Ignores the alert.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
@@ -52,8 +52,12 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [Validation(Required=false)]
         public string Operation { get; set; }
 
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
         /// <summary>
-        /// <para>The file source. Valid values:</para>
+        /// <para>The source of the file. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>agentless: Host detection.</description></item>
         /// <item><description>ecs_snapshot: User snapshot detection.</description></item>
@@ -70,8 +74,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The scenario for batch processing. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>same_file_md5: The same file MD5.</description></item>
-        /// <item><description>default: The same alerting type. This is the default value.</description></item>
+        /// <item><description>same_file_md5: Same file MD5.</description></item>
+        /// <item><description>default: Same alerting type. This is the default value.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

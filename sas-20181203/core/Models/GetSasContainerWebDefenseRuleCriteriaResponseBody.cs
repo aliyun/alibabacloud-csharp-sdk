@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public List<GetSasContainerWebDefenseRuleCriteriaResponseBodyCriteriaList> CriteriaList { get; set; }
         public class GetSasContainerWebDefenseRuleCriteriaResponseBodyCriteriaList : TeaModel {
             /// <summary>
-            /// <para>The name of the query criterion.</para>
+            /// <para>The name of the query condition.</para>
             /// 
             /// <b>Example:</b>
             /// <para>name</para>
@@ -27,10 +27,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The type of the query criterion. Valid values:</para>
+            /// <para>The type of the query condition. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>input</b>: Input type. You must manually enter the query content when using this query criterion.</description></item>
-            /// <item><description><b>select</b>: Selection type. You must select a value from the options list (the <b>Values</b> field) when using this query criterion.</description></item>
+            /// <item><description><b>input</b>: Input type. Indicates that you must manually enter the query content when using this query condition.</description></item>
+            /// <item><description><b>select</b>: Selection type. Indicates that you must select an option from the list of options (the <b>Values</b> parameter) when using this query condition.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -41,9 +41,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Type { get; set; }
 
             /// <summary>
-            /// <para>The available options when <b>Type</b> (the type of the query criterion) is set to <b>select</b> (selection type).</para>
+            /// <para>The values of the options when <b>Type</b> is set to <b>select</b>.</para>
             /// <remarks>
-            /// <para>When <b>Type</b> (the type of the query criterion) is set to <b>input</b> (input type), this parameter returns an empty value.</para>
+            /// <para>If <b>Type</b> is set to <b>input</b>, this parameter is empty.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -56,7 +56,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>F8B6F758-BCD4-597A-8A2C-DA5A552C****</para>

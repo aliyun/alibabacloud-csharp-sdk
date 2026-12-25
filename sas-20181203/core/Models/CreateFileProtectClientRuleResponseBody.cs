@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class CreateFileProtectClientRuleResponseBody : TeaModel {
         /// <summary>
-        /// <para>The ID of the rule.</para>
+        /// <para>The ID of the policy.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

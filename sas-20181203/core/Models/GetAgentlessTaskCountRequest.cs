@@ -9,8 +9,12 @@ using Tea;
 namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class GetAgentlessTaskCountRequest : TeaModel {
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
         /// <summary>
-        /// <para>The instance ID of the asset.</para>
+        /// <para>The target instance.</para>
         /// 
         /// <b>Example:</b>
         /// <para>s-m5edddcwq7d57d******</para>
@@ -20,10 +24,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Target { get; set; }
 
         /// <summary>
-        /// <para>Specifies the type of the object being inspected. Valid values:</para>
+        /// <para>The detection target. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>3</b>: User Snapshot.</description></item>
-        /// <item><description><b>4</b>: User Image.</description></item>
+        /// <item><description><b>3</b>: User snapshot detection.</description></item>
+        /// <item><description><b>4</b>: Custom image detection.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

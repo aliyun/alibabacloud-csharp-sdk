@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DescribeUniBackupDatabaseRequest : TeaModel {
         /// <summary>
-        /// <para>The page number of the page to return. Default value: <b>1</b>, which indicates the first page.</para>
+        /// <para>The page number of the page to return. Default value: <b>1</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -20,11 +20,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>The type of the database. Valid values:</para>
+        /// <para>The database type. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>MYSQL</b></description></item>
         /// <item><description><b>MSSQL</b></description></item>
-        /// <item><description><b>Oracle</b>.</description></item>
+        /// <item><description><b>Oracle</b></description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -45,9 +45,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string InstanceName { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries per page in a paging query. Default value: 20. If you leave this parameter empty, 20 entries are returned per page by default.</para>
+        /// <para>The maximum number of entries to return per page in a paging query. Default value: 20. If this parameter is left empty, 20 entries are returned by default.</para>
         /// <remarks>
-        /// <para>Do not leave PageSize empty.</para>
+        /// <para>Specify a value for this parameter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -58,10 +58,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The query type for the database. Valid values:</para>
+        /// <para>The database query type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>create</b>: create</description></item>
-        /// <item><description><b>restore</b>: restore.</description></item>
+        /// <item><description><b>create</b>: creation</description></item>
+        /// <item><description><b>restore</b>: restoration</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -70,6 +70,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [NameInMap("QueryType")]
         [Validation(Required=false)]
         public string QueryType { get; set; }
+
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
 
         /// <summary>
         /// <para>The region ID of the database server.</para>

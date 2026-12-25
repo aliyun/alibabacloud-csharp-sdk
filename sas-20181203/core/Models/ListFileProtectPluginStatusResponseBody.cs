@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public List<ListFileProtectPluginStatusResponseBodyData> Data { get; set; }
         public class ListFileProtectPluginStatusResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The version of the Security Center agent.</para>
+            /// <para>The version of the client.</para>
             /// 
             /// <b>Example:</b>
             /// <para>00_41</para>
@@ -27,13 +27,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string ClientVersion { get; set; }
 
             /// <summary>
-            /// <para>The returned code after you install the Security Center agent. Valid values:</para>
-            /// <ol>
-            /// <item><description><para>0: The installation is successful.</para>
-            /// </description></item>
-            /// <item><description><para>-2: The kernel does not support the installation.</para>
-            /// </description></item>
-            /// </ol>
+            /// <para>The installation return code. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description>0: Success.</description></item>
+            /// <item><description>-2: The kernel is not supported.</description></item>
+            /// </list>
             /// 
             /// <b>Example:</b>
             /// <para>-2</para>
@@ -43,7 +41,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string InstallCode { get; set; }
 
             /// <summary>
-            /// <para>The returned message after you install the Security Center agent.</para>
+            /// <para>The message returned for the installation.</para>
             /// 
             /// <b>Example:</b>
             /// <para>driver file not exist</para>
@@ -53,7 +51,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string InstallMessage { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the Security Center agent is installed.</para>
+            /// <para>Indicates whether the plugin is installed.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -73,7 +71,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string InstanceName { get; set; }
 
             /// <summary>
-            /// <para>The public IP address that is associated with the instance.</para>
+            /// <para>The public IP address of the associated instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>172.16.XX.XX</para>
@@ -83,7 +81,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string InternetIp { get; set; }
 
             /// <summary>
-            /// <para>The private IP address that is associated with the instance.</para>
+            /// <para>The private IP address of the associated instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10.42.XX.XX</para>
@@ -93,12 +91,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string IntranetIp { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the Security Center agent is online. Valid value:</para>
+            /// <para>Indicates whether the client is online. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>true</b></para>
-            /// </description></item>
-            /// <item><description><para><b>false</b></para>
-            /// </description></item>
+            /// <item><description><b>true</b>: The client is online.</description></item>
+            /// <item><description><b>false</b>: The client is offline.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -111,10 +107,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The type of the operating system. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>windows</b>: Windows</para>
-            /// </description></item>
-            /// <item><description><para><b>linux</b>: Linux</para>
-            /// </description></item>
+            /// <item><description><b>windows</b>: Windows.</description></item>
+            /// <item><description><b>linux</b>: Linux.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -125,7 +119,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Platform { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the core file monitoring file is supported.</para>
+            /// <para>Indicates whether the core file monitoring feature is supported.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -135,7 +129,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public bool? SupportFile { get; set; }
 
             /// <summary>
-            /// <para>The UUID of the asset.</para>
+            /// <para>The UUID of the asset instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>6690a46c-0edb-4663-a641-3629d1a9****</para>
@@ -147,14 +141,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The pagination information.</para>
+        /// <para>The pagination information of the query results.</para>
         /// </summary>
         [NameInMap("PageInfo")]
         [Validation(Required=false)]
         public ListFileProtectPluginStatusResponseBodyPageInfo PageInfo { get; set; }
         public class ListFileProtectPluginStatusResponseBodyPageInfo : TeaModel {
             /// <summary>
-            /// <para>The page number.</para>
+            /// <para>The page number of the current page in a paging query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -164,7 +158,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? CurrentPage { get; set; }
 
             /// <summary>
-            /// <para>The number of entries per page.</para>
+            /// <para>The maximum number of entries to return on each page in a paging query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -186,7 +180,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The request ID. This ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot and locate issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>60F289EC-BAA3-5DF1-8476-B3F05A14EBC2</para>

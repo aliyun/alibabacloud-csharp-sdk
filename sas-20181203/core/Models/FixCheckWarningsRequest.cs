@@ -10,13 +10,17 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class FixCheckWarningsRequest : TeaModel {
         /// <summary>
-        /// <para>The parameters of the baseline check items to be fixed. Parameter description:</para>
+        /// <para>The parameters of the baseline check items to be fixed. The parameters are described as follows:</para>
         /// <list type="bullet">
         /// <item><description><b>checkId</b>: The ID of the check item.</description></item>
-        /// <item><description><b>rules</b>: The fix rules. This parameter is an array.<list type="bullet">
+        /// <item><description><b>rules</b>: The fix rules. Format: array.<list type="bullet">
         /// <item><description><b>value</b>: Specifies whether the fix method is selected. Valid values: <b>0</b> (not selected) and <b>1</b> (selected).</description></item>
         /// <item><description><b>ruleId</b>: The ID of the fix method.</description></item>
-        /// <item><description><b>paramList</b>: The list of fix methods. This parameter is an array.<br>      • <b>paramName</b>: The name of the fix method.<br>      • <b>value</b>: The specific value of the fix method.</description></item>
+        /// <item><description><b>paramList</b>: The list of fix methods. Format: array.  <list type="bullet">
+        /// <item><description><b>paramName</b>: The name of the fix method.  </description></item>
+        /// <item><description><b>value</b>: The specific value of the fix method.</description></item>
+        /// </list>
+        /// </description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -32,8 +36,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The language of the request and response. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>zh</b>: Chinese.</description></item>
-        /// <item><description><b>en</b>: English.</description></item>
+        /// <item><description><b>zh</b>: Chinese</description></item>
+        /// <item><description><b>en</b>: English</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -42,6 +46,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [NameInMap("Lang")]
         [Validation(Required=false)]
         public string Lang { get; set; }
+
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
 
         /// <summary>
         /// <para>The retention period of the snapshot created when the baseline fix operation is performed. Valid values: 1 to 365. Unit: days.</para>

@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ModifyContainerPluginRuleRequest : TeaModel {
         /// <summary>
-        /// <para>The language type for requests and responses. Default value: <b>zh</b>. Valid values:</para>
+        /// <para>The language type of the request and response messages. Default value: <b>zh</b>. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>zh</b>: Chinese</description></item>
-        /// <item><description><b>en</b>: English.</description></item>
+        /// <item><description><b>en</b>: English</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -26,8 +26,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The action mode of the rule. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>1</b>: Alert.</description></item>
-        /// <item><description><b>2</b>: Block.</description></item>
+        /// <item><description><b>1</b>: alert</description></item>
+        /// <item><description><b>2</b>: block</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -37,10 +37,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [Validation(Required=false)]
         public int? Mode { get; set; }
 
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
         /// <summary>
         /// <para>The rule ID.</para>
         /// <remarks>
-        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/2623606.html">ListSasContainerWebDefenseRule</a> operation to obtain this parameter.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/2623606.html">ListSasContainerWebDefenseRule</a> operation to query the value of this parameter.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -64,8 +68,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The rule type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>0</b>: User-defined.</description></item>
-        /// <item><description><b>1</b>: System built-in.</description></item>
+        /// <item><description><b>0</b>: custom</description></item>
+        /// <item><description><b>1</b>: built-in</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

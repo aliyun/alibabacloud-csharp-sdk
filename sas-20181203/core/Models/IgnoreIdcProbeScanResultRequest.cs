@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class IgnoreIdcProbeScanResultRequest : TeaModel {
         /// <summary>
-        /// <para>The action to perform. Valid values:</para>
+        /// <para>Specifies the operation to perform. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>1</b>: whitelist</description></item>
-        /// <item><description><b>2</b>: ignore.</description></item>
+        /// <item><description><b>1</b>: Whitelist.</description></item>
+        /// <item><description><b>2</b>: Ignore.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -25,7 +25,15 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? IgnoreAction { get; set; }
 
         /// <summary>
-        /// <para>The IDs of scan results. Separate multiple IDs with commas (,).</para>
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
+        /// <summary>
+        /// <para>The IDs of the scan results. Separate multiple IDs with commas (,).</para>
         /// <remarks>
         /// <para>Call the <a href="~~DescribeIdcProbeScanResultList~~">DescribeIdcProbeScanResultList</a> operation to obtain this parameter.</para>
         /// </remarks>

@@ -17,10 +17,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public List<long?> CheckIds { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to forcibly execute the specified check item. Default value: false.</para>
+        /// <para>Specifies whether to forcibly execute the specified check items. Default value: false.</para>
         /// <list type="bullet">
-        /// <item><description>true: Forcibly executes the specified check item. Forcible execution means that the check item is initiated directly without being subject to frequency or quantity limits, which may result in repeated executions of the same check within a short period of time.</description></item>
-        /// <item><description>false (default): Does not forcibly execute the specified check item. This ensures that the same check item is executed only once within a short period of time.</description></item>
+        /// <item><description>true: Forcibly executes the specified check items. Forcible execution bypasses frequency and quantity limits and directly initiates the check items, which may cause repeated executions within a short period.</description></item>
+        /// <item><description>false (default): Does not forcibly execute the specified check items. This ensures that the same check item is executed only once within a short period.</description></item>
         /// </list>
         /// </summary>
         [NameInMap("Force")]
@@ -28,13 +28,18 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public bool? Force { get; set; }
 
         /// <summary>
-        /// <para>The list of instance IDs for the assets of the check items.</para>
+        /// <para>The list of instance IDs of the assets for the check items.</para>
         /// </summary>
         [NameInMap("InstanceIds")]
         [Validation(Required=false)]
         public List<string> InstanceIds { get; set; }
 
         /// <summary>
+        /// <para>The ID of the member accounts in the resource folder (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
         /// <b>Example:</b>
         /// <para>127608589417****</para>
         /// </summary>

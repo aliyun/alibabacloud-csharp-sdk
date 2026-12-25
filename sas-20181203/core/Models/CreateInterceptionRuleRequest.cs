@@ -14,7 +14,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <remarks>
         /// <para>You can call the <a href="~~DescribeGroupedContainerInstances~~">DescribeGroupedContainerInstances</a> operation to obtain this parameter.</para>
         /// </remarks>
-        /// <para>This parameter must be from an ACK cluster. You can query existing clusters by calling the DescribeClustersV1 operation of Container Service, or create a cluster by calling the CreateCluster operation, and then call the DescribeGroupedContainerInstances operation of Security Center to obtain the ID of the managed cluster.</para>
+        /// <para>The value of this parameter must be from an ACK cluster. You can call the DescribeClustersV1 operation of Container Service for Kubernetes (CS) to query existing clusters, or call the CreateCluster operation to create a cluster. Then, call the DescribeGroupedContainerInstances operation of Security Center to obtain the ID of a managed cluster.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -60,9 +60,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The interception mode. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>1</b>: Block mode.</description></item>
-        /// <item><description><b>2</b>: Alert mode.</description></item>
-        /// <item><description><b>3</b>: Allow mode.</description></item>
+        /// <item><description><b>1</b>: block mode</description></item>
+        /// <item><description><b>2</b>: alert mode</description></item>
+        /// <item><description><b>3</b>: allow mode</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -85,6 +85,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? OrderIndex { get; set; }
 
         /// <summary>
+        /// <para>The ID of the Resource folder member accounts (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
         /// <b>Example:</b>
         /// <para>127608589417****</para>
         /// </summary>
@@ -104,10 +109,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RuleName { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable the rule. Valid values:</para>
+        /// <para>Specifies whether the rule is enabled. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>0</b>: Disabled.</description></item>
-        /// <item><description><b>1</b>: Enabled.</description></item>
+        /// <item><description><b>0</b>: disabled</description></item>
+        /// <item><description><b>1</b>: enabled</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -119,9 +124,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? RuleSwitch { get; set; }
 
         /// <summary>
-        /// <para>The type of the rule. Valid values:</para>
+        /// <para>The rule type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>customize: custom rule.</description></item>
+        /// <item><description>customize: custom rule</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

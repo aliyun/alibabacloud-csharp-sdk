@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class CheckTrialFixCountRequest : TeaModel {
         /// <summary>
-        /// <para>The information about the vulnerability to be handled. This parameter is in JSON format and contains the following fields:</para>
+        /// <para>The information about the vulnerability to be handled. This parameter is in JSON format and includes the following fields:</para>
         /// <list type="bullet">
         /// <item><description><b>name</b>: The name of the vulnerability.</description></item>
         /// <item><description><b>uuid</b>: The UUID of the server where the vulnerability exists.</description></item>
@@ -33,6 +33,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Info { get; set; }
 
         /// <summary>
+        /// <para>The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID.</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
         /// <b>Example:</b>
         /// <para>127608589417****</para>
         /// </summary>
@@ -64,7 +69,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public List<string> Uuids { get; set; }
 
         /// <summary>
-        /// <para>The list of vulnerability names.</para>
+        /// <para>The collection of vulnerability names.</para>
         /// </summary>
         [NameInMap("VulNames")]
         [Validation(Required=false)]

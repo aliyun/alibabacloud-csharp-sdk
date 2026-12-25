@@ -53,7 +53,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? GroupingId { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries to return on each page during paging in a paged query.</para>
+        /// <para>The maximum number of entries to return on each page during paging.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -73,7 +73,15 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string QuaraTag { get; set; }
 
         /// <summary>
-        /// <para>The source IP address.</para>
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
+        /// <summary>
+        /// <para>The IP address of the access source.</para>
         /// 
         /// <b>Example:</b>
         /// <para>59.82.XX.XX</para>
@@ -83,7 +91,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string SourceIp { get; set; }
 
         /// <summary>
-        /// <para>The status of the quarantined files that you want to query. Valid values:  </para>
+        /// <para>The status of the quarantined files to query. Valid values:  </para>
         /// <list type="bullet">
         /// <item><description><b>quaraFailed</b>: Quarantine failed.</description></item>
         /// <item><description><b>quaraDone</b>: Quarantine succeeded.</description></item>

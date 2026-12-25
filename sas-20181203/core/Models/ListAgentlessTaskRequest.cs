@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ListAgentlessTaskRequest : TeaModel {
         /// <summary>
-        /// <para>The page number of the current page in a paging query.</para>
+        /// <para>The page number of the current page returned for a paging query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>The timestamp of the end time.</para>
+        /// <para>The end timestamp.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1635575219000</para>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string MachineName { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries to return per page in a paging query.</para>
+        /// <para>The maximum number of entries per page returned for a paging query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -83,11 +83,15 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [Validation(Required=false)]
         public int? PageSize { get; set; }
 
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
         /// <summary>
         /// <para>Specifies whether to query the root task list. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: Queries root tasks.</description></item>
-        /// <item><description><b>false</b>: Queries subtasks.</description></item>
+        /// <item><description><b>true</b>: root task</description></item>
+        /// <item><description><b>false</b>: subtask</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -108,7 +112,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RootTaskId { get; set; }
 
         /// <summary>
-        /// <para>The timestamp of the start time.</para>
+        /// <para>The start timestamp.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1651290987000</para>
@@ -118,9 +122,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? StartTime { get; set; }
 
         /// <summary>
-        /// <para>The status of the detection task. Valid values:</para>
+        /// <para>The scan status. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>1</b>: running</description></item>
+        /// <item><description><b>1</b>: scanning</description></item>
         /// <item><description><b>2</b>: completed</description></item>
         /// <item><description><b>3</b>: failed</description></item>
         /// <item><description><b>4</b>: timed out</description></item>
@@ -144,7 +148,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string TargetName { get; set; }
 
         /// <summary>
-        /// <para>The object type of the scan. Valid values:</para>
+        /// <para>The object type of the scan target. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>1</b>: snapshot </description></item>
         /// <item><description><b>2</b>: image</description></item>
@@ -158,7 +162,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? TargetType { get; set; }
 
         /// <summary>
-        /// <para>The ID of the root task. Specify this parameter when you query the list of subtasks under a root task.</para>
+        /// <para>The ID of the root task. Specify this parameter to query the subtasks of a root task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>d7b2acf8d362742123e4a84e1bf8****</para>
@@ -168,7 +172,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string TaskId { get; set; }
 
         /// <summary>
-        /// <para>The list of task IDs to return. You can specify up to 100 IDs. You must specify RootTask and cannot specify this parameter together with TaskId. If RootTask is set to true, root tasks are queried. If RootTask is set to false, subtasks are queried, and cross-root task queries are allowed. If RootTaskId is specified, the intersection is returned.</para>
+        /// <para>The list of task IDs to return. You can specify up to 100 IDs. You must specify RootTask, and you cannot specify this parameter together with TaskId. If RootTask is set to true, root tasks are queried. If RootTask is set to false, subtasks are queried, and cross-root task queries are allowed. If RootTaskId is specified, the intersection is returned.</para>
         /// </summary>
         [NameInMap("TaskIdList")]
         [Validation(Required=false)]

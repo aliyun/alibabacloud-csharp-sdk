@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? FirstScanTime { get; set; }
 
             /// <summary>
-            /// <para>The number of images that have baseline risk issues with a risk level of <b>high</b>.</para>
+            /// <para>The number of images that have <b>high-risk</b> baseline risk issues.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -177,7 +177,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? LastScanTime { get; set; }
 
             /// <summary>
-            /// <para>The number of images that have baseline risk issues with a risk level of <b>low</b>.</para>
+            /// <para>The number of images that have <b>low-risk</b> baseline risk issues.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -187,7 +187,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? LowRiskImage { get; set; }
 
             /// <summary>
-            /// <para>The number of images that have baseline risk issues with a risk level of <b>medium</b>.</para>
+            /// <para>The number of images that have <b>medium-risk</b> baseline risk issues.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -279,8 +279,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>Indicates whether the image has security risks. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>YES</b>: yes</description></item>
-            /// <item><description><b>NO</b>: no</description></item>
+            /// <item><description><b>YES</b>: The image has security risks.</description></item>
+            /// <item><description><b>NO</b>: The image does not have security risks.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -291,7 +291,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string RiskStatus { get; set; }
 
             /// <summary>
-            /// <para>The image tag.</para>
+            /// <para>The version of the image.</para>
             /// 
             /// <b>Example:</b>
             /// <para>v1</para>
@@ -301,7 +301,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Tag { get; set; }
 
             /// <summary>
-            /// <para>The ID of the scanned object.</para>
+            /// <para>The ID of the scan target.</para>
             /// 
             /// <b>Example:</b>
             /// <para>m-bp17m0pc0xprzbwo****</para>
@@ -311,7 +311,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string TargetId { get; set; }
 
             /// <summary>
-            /// <para>The name of the scanned object.</para>
+            /// <para>The name of the scan target.</para>
             /// 
             /// <b>Example:</b>
             /// <para>spod</para>
@@ -321,7 +321,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string TargetName { get; set; }
 
             /// <summary>
-            /// <para>The scan object type. Valid values:</para>
+            /// <para>The object type of the scan target. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>** ECS_IMAGE**: image</description></item>
             /// <item><description>** ECS_SNAPSHOT**: snapshot</description></item>
@@ -345,7 +345,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? TotalItemCount { get; set; }
 
             /// <summary>
-            /// <para>The unique identifier of the image.</para>
+            /// <para>The UUID of the image.</para>
             /// 
             /// <b>Example:</b>
             /// <para>f58681174f944623345379e23b7b****</para>
@@ -357,7 +357,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The information displayed on the page during paging for a paged query.</para>
+        /// <para>The paging information displayed on the page during a paged query.</para>
         /// </summary>
         [NameInMap("PageInfo")]
         [Validation(Required=false)]
@@ -384,7 +384,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? CurrentPage { get; set; }
 
             /// <summary>
-            /// <para>The Settings for the number of image baseline check results to return on each page in a paged query. Default value: <b>10</b>, which indicates that 10 image baseline check results are displayed on each page during paging.</para>
+            /// <para>The Settings for the number of image baseline check results to return on each page in a paged query. Default value: <b>10</b>, which indicates that 10 image baseline check results are displayed on each page for paging.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -406,7 +406,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The ID of the request. This ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>5B8C2156-2DB9-5A42-99E7-F2ED5AE9EA1F</para>

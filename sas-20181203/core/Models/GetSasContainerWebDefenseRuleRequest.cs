@@ -10,10 +10,18 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class GetSasContainerWebDefenseRuleRequest : TeaModel {
         /// <summary>
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
+        /// <summary>
         /// <para>The rule ID.</para>
         /// <remarks>
         /// <para>You can call the <a href="~~ListSasContainerWebDefenseRule~~">ListSasContainerWebDefenseRule</a> operation to obtain this parameter.
-        /// This parameter is required. If you do not specify this parameter, the API returns an HTTP 400 error with the error code -101.</para>
+        /// This parameter is required. If it is not provided, the API returns HTTP 400 with the error code -101.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

@@ -12,7 +12,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The key of the configuration item. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>vul_scan_ip_list</b>: the collection of vulnerability scanning IP addresses.</description></item>
+        /// <item><description><b>vul_scan_ip_list</b>: the IP address collection for vulnerability scanning.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -21,6 +21,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [NameInMap("ConfigKey")]
         [Validation(Required=false)]
         public string ConfigKey { get; set; }
+
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
 
     }
 

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DescribeOnceTaskLeafRecordPageRequest : TeaModel {
         /// <summary>
-        /// <para>The page number of the current page in a paged query.</para>
+        /// <para>The number of the current page when paging in a paged query.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? EndTime { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries per page in a paged query. Default value: 20.</para>
+        /// <para>Specifies the maximum number of entries to return on each page when paging in a paged query. Default value: 20.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -52,8 +52,12 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [Validation(Required=false)]
         public bool? RelateInfo { get; set; }
 
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
         /// <summary>
-        /// <para>The request source.</para>
+        /// <para>The source of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>console_batch</para>
@@ -73,14 +77,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? StartTime { get; set; }
 
         /// <summary>
-        /// <para>The status list.</para>
+        /// <para>The list of statuses.</para>
         /// </summary>
         [NameInMap("StatusList")]
         [Validation(Required=false)]
         public List<string> StatusList { get; set; }
 
         /// <summary>
-        /// <para>The ID of the task to retrieve.</para>
+        /// <para>The ID of the task to query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1471d8ebb96795b41ede090b9758****</para>
@@ -92,8 +96,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The task type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>IMAGE_SCAN</b>: image scanning.</description></item>
-        /// <item><description><b>IMAGE_REGISTRY_PULL</b>: image asset synchronization.</description></item>
+        /// <item><description><b>IMAGE_SCAN</b>: Image scanning.</description></item>
+        /// <item><description><b>IMAGE_REGISTRY_PULL</b>: Image asset synchronization.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

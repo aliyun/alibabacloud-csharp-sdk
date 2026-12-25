@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string HandleRemark { get; set; }
 
         /// <summary>
-        /// <para>The list of processes.</para>
+        /// <para>The process list.</para>
         /// </summary>
         [NameInMap("ProcessList")]
         [Validation(Required=false)]
@@ -76,6 +76,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
+        /// <para>The ID of the member accounts in the resource folder (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
         /// <b>Example:</b>
         /// <para>127608589417****</para>
         /// </summary>
@@ -84,7 +89,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? ResourceDirectoryAccountId { get; set; }
 
         /// <summary>
-        /// <para>The list of asset UUIDs to which the processes are to be added.</para>
+        /// <para>The list of UUIDs of the assets to which the process is to be added.</para>
         /// </summary>
         [NameInMap("UuidList")]
         [Validation(Required=false)]

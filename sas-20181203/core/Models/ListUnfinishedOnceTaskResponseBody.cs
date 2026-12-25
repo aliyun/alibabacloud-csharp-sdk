@@ -27,10 +27,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? EndTime { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the task is completed. Valid values:</para>
+            /// <para>Specifies whether the task is completed. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>0</b>: Not completed.</description></item>
-            /// <item><description><b>1</b>: Completed.</description></item>
+            /// <item><description><b>0</b>: not completed</description></item>
+            /// <item><description><b>1</b>: completed</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? FinishCount { get; set; }
 
             /// <summary>
-            /// <para>The export progress in percentage.</para>
+            /// <para>The export progress percentage (%).</para>
             /// 
             /// <b>Example:</b>
             /// <para>75</para>
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? Progress { get; set; }
 
             /// <summary>
-            /// <para>The task execution time. The value is a UNIX timestamp in milliseconds.</para>
+            /// <para>The execution time of the task. The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1670307567000</para>
@@ -103,10 +103,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The running status of the task. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>INIT</b>: Pending.</description></item>
-            /// <item><description><b>START</b>: Started.</description></item>
-            /// <item><description><b>SUCCESS</b>: Completed.</description></item>
-            /// <item><description><b>TIMEOUT</b>: Timed out.</description></item>
+            /// <item><description><b>INIT</b>: pending</description></item>
+            /// <item><description><b>START</b>: started</description></item>
+            /// <item><description><b>SUCCESS</b>: completed</description></item>
+            /// <item><description><b>TIMEOUT</b>: timed out</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -117,7 +117,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string StatusText { get; set; }
 
             /// <summary>
-            /// <para>The task target.</para>
+            /// <para>The target of the task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>238cf050a7270dd6940602e70f1e5a11eeaf4e02035f445b7f613ff5e064****</para>
@@ -127,10 +127,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Target { get; set; }
 
             /// <summary>
-            /// <para>The scanned object type. Valid values:</para>
+            /// <para>The object type of the scan. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>IMAGE_REPO</b>: Image repository.</description></item>
-            /// <item><description><b>IMAGE</b>: Image.</description></item>
+            /// <item><description><b>IMAGE_REPO</b>: image repository</description></item>
+            /// <item><description><b>IMAGE</b>: image</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -141,7 +141,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string TargetType { get; set; }
 
             /// <summary>
-            /// <para>The task ID.</para>
+            /// <para>The ID of the task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>9fb50f2af8bb67c9fdb684194c83****</para>
@@ -158,7 +158,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public ListUnfinishedOnceTaskResponseBodyOnceTasksTaskImageInfo TaskImageInfo { get; set; }
             public class ListUnfinishedOnceTaskResponseBodyOnceTasksTaskImageInfo : TeaModel {
                 /// <summary>
-                /// <para>The application name.</para>
+                /// <para>The name of the application.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>ack-jenkins-****</para>
@@ -178,7 +178,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string ClusterId { get; set; }
 
                 /// <summary>
-                /// <para>The parameter required to query the list of instances in a cluster under the service.</para>
+                /// <para>The name of the cluster. This parameter is required when querying the instance list of a cluster under the service.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>ACK-test-****</para>
@@ -188,7 +188,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string ClusterName { get; set; }
 
                 /// <summary>
-                /// <para>The image digest.</para>
+                /// <para>The digest of the image.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>default_digest</para>
@@ -298,7 +298,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string RepoRegionId { get; set; }
 
                 /// <summary>
-                /// <para>The image tag.</para>
+                /// <para>The tag of the image.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>v1.20-002-a2*****</para>
@@ -310,7 +310,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             }
 
             /// <summary>
-            /// <para>The task name.</para>
+            /// <para>The name of the task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>IMAGE_SCAN</para>
@@ -330,7 +330,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string TaskType { get; set; }
 
             /// <summary>
-            /// <para>The total count. This parameter takes effect during paging in a paged query.</para>
+            /// <para>The total number of entries. This parameter takes effect during paging.</para>
             /// 
             /// <b>Example:</b>
             /// <para>30</para>
@@ -342,7 +342,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The ID of the request. It is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>F5CF78A7-30AA-59DB-847F-13EE3AE7****</para>

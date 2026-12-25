@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string BackupRegionId { get; set; }
 
         /// <summary>
-        /// <para>The Settings of the paging page number for the paged query. Default value: <b>1</b>.</para>
+        /// <para>The Settings for the page number of the current page during paging in a paged query. Default value: <b>1</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>The identification information of the server protected by the anti-ransomware policy that you want to query. You can enter the IP address or instance ID of the server.</para>
+        /// <para>The identification information of the server protected by the anti-ransomware policy to query. You can enter the IP address or instance ID of the server.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1.1.XX.XX</para>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string MachineRemark { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries to return on each page for the paged query. This paging parameter defines the page size.</para>
+        /// <para>The maximum number of entries to return per page during paging in a paged query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -49,6 +49,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [NameInMap("PageSize")]
         [Validation(Required=false)]
         public int? PageSize { get; set; }
+
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
 
         /// <summary>
         /// <para>The backup status. Valid values:</para>

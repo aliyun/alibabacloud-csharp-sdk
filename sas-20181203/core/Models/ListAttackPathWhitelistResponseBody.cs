@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ListAttackPathWhitelistResponseBody : TeaModel {
         /// <summary>
-        /// <para>The list of attack path whitelists.</para>
+        /// <para>The attack path whitelists.</para>
         /// </summary>
         [NameInMap("AttackPathWhitelistList")]
         [Validation(Required=false)]
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? LastModifiedTimestamp { get; set; }
 
             /// <summary>
-            /// <para>The name of the path.</para>
+            /// <para>The path name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ecs_get_credential_by_create_login_profile</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string PathName { get; set; }
 
             /// <summary>
-            /// <para>The type of the path.</para>
+            /// <para>The path type.</para>
             /// 
             /// <b>Example:</b>
             /// <para>role_escalation</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Remark { get; set; }
 
             /// <summary>
-            /// <para>The name of the whitelist.</para>
+            /// <para>The whitelist name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>test</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string WhitelistName { get; set; }
 
             /// <summary>
-            /// <para>The type of the whitelist.</para>
+            /// <para>The whitelist type.</para>
             /// 
             /// <b>Example:</b>
             /// <para>PART_ASSET</para>
@@ -106,7 +106,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? Count { get; set; }
 
             /// <summary>
-            /// <para>The current page number during paging in a paged query.</para>
+            /// <para>The page number of the current page during paging in a paged query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -116,7 +116,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? CurrentPage { get; set; }
 
             /// <summary>
-            /// <para>The number of entries per page.</para>
+            /// <para>The number of entries returned per page.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>

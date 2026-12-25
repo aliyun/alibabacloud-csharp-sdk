@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public GenerateK8sAccessInfoResponseBodyData Data { get; set; }
         public class GenerateK8sAccessInfoResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The Alibaba Cloud user ID.</para>
+            /// <para>The AliUid of the user.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1766185894104***</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? AliUid { get; set; }
 
             /// <summary>
-            /// <para>The SLS Logstore for the audit log.</para>
+            /// <para>The Simple Log Service Logstore for audit logs.</para>
             /// 
             /// <b>Example:</b>
             /// <para>audit-cf6baf6afa106eca665296fdf68b65bf</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string AuditLogStore { get; set; }
 
             /// <summary>
-            /// <para>The SLS project for the audit log.</para>
+            /// <para>The Simple Log Service project for audit logs.</para>
             /// 
             /// <b>Example:</b>
             /// <para>k8s-log-custom-your-project-sd89ehaaa</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string AuditProject { get; set; }
 
             /// <summary>
-            /// <para>The ID of the region where the server is located.</para>
+            /// <para>The region ID of the server.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-hangzhou</para>
@@ -77,10 +77,12 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string ClusterName { get; set; }
 
             /// <summary>
-            /// <para>The CPU architecture, which can be the ARM architecture or the x86 architecture. Examples:</para>
+            /// <para>The CPU architecture, which can be ARM or x86 architecture. Examples:</para>
             /// <list type="bullet">
-            /// <item><description>arm64</description></item>
-            /// <item><description>x86</description></item>
+            /// <item><description><para>arm64</para>
+            /// </description></item>
+            /// <item><description><para>x86</para>
+            /// </description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -135,7 +137,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string GroupPolicy { get; set; }
 
             /// <summary>
-            /// <para>The key used for server installation.</para>
+            /// <para>The installation key for the server.</para>
             /// 
             /// <b>Example:</b>
             /// <para>BC66185***</para>
@@ -145,7 +147,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string InstallKey { get; set; }
 
             /// <summary>
-            /// <para>The installation policy version. If omitted, historical records retain the v1 semantics.</para>
+            /// <para>The version of the installation policy. If this parameter is omitted, historical records maintain the v1 semantics.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cloud-k8s-install-v2</para>
@@ -155,7 +157,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string InstallPolicyVersion { get; set; }
 
             /// <summary>
-            /// <para>The independent multi-cloud installation record ID. This ID does not replace the ClusterId.</para>
+            /// <para>The ID of the independent multi-cloud installation record. This ID does not replace the ClusterId.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>

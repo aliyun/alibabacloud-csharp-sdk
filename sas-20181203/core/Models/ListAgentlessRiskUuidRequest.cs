@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ListAgentlessRiskUuidRequest : TeaModel {
         /// <summary>
-        /// <para>The page number of the current page for paging in a paged query.</para>
+        /// <para>The page number of the current page for paging.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -62,8 +62,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The language of the report. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><c>zh</c>: Chinese.</description></item>
-        /// <item><description><c>en</c>: English.</description></item>
+        /// <item><description><c>zh</c>: Chinese</description></item>
+        /// <item><description><c>en</c>: English</description></item>
         /// </list>
         /// <para>If this parameter is not specified or is left empty, a Chinese report is returned by default.</para>
         /// 
@@ -75,7 +75,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The name of the instance.</para>
+        /// <para>The instance name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>oracle-win-001****</para>
@@ -85,7 +85,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string MachineName { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries to return on each page for paging in a paged query.</para>
+        /// <para>The maximum number of entries to return on each page for paging.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -93,6 +93,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [NameInMap("PageSize")]
         [Validation(Required=false)]
         public int? PageSize { get; set; }
+
+        /// <summary>
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
 
         /// <summary>
         /// <para>Specifies whether a risk exists. Valid values:</para>

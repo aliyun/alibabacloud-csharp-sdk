@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class CreateRestoreJobRequest : TeaModel {
         /// <summary>
-        /// <para>The directories included in the restored files. These directories are specified when the anti-ransomware protection policy is created and indicate the directories to be protected.</para>
+        /// <para>The directories included in the recovered files. These directories are specified when the anti-ransomware protection policy is created and are the directories to be protected.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,6 +21,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Includes { get; set; }
 
         /// <summary>
+        /// <para>The ID of the member account in the resource directory (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
         /// <b>Example:</b>
         /// <para>127608589417****</para>
         /// </summary>
@@ -71,10 +76,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string SnapshotVersion { get; set; }
 
         /// <summary>
-        /// <para>The data source type. Valid values:</para>
+        /// <para>The type of the data source. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>ECS_FILE</b>: Backup snapshots of ECS files.</description></item>
-        /// <item><description><b>File</b>: Backup snapshots of on-premises servers.</description></item>
+        /// <item><description><b>ECS_FILE</b>: backup snapshots of ECS files</description></item>
+        /// <item><description><b>File</b>: backup snapshots of local servers</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

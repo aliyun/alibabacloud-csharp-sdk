@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class AddPublishBatchRequest : TeaModel {
         /// <summary>
-        /// <para>The name of the release batch.</para>
+        /// <para>The name of the rollout batch.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string BatchName { get; set; }
 
         /// <summary>
-        /// <para>The interval between release batches.</para>
+        /// <para>The interval between rollout batches.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -32,9 +32,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? Interval { get; set; }
 
         /// <summary>
-        /// <para>The asset selection dimension. Valid values:</para>
+        /// <para>The dimension for asset selection. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>0</b>: server instance</description></item>
+        /// <item><description><b>0</b>: instance</description></item>
         /// <item><description><b>1</b>: server group</description></item>
         /// <item><description><b>2</b>: VPC-connected instance ID</description></item>
         /// </list>
@@ -46,12 +46,21 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [Validation(Required=false)]
         public int? OperationBase { get; set; }
 
+        /// <summary>
+        /// <para>The ID of the resource folder member accounts (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
         [NameInMap("ResourceDirectoryAccountId")]
         [Validation(Required=false)]
         public long? ResourceDirectoryAccountId { get; set; }
 
         /// <summary>
-        /// <para>Specifies the target upgrade version.</para>
+        /// <para>The target version to upgrade to.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

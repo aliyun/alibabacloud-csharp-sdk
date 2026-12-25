@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? EndTime { get; set; }
 
             /// <summary>
-            /// <para>The extended information of the task. For an image security fix subtask, this parameter returns the identifiers of the selected vulnerabilities and the name of the fixed image. The keys include vulnerabilityIds and outputImageName.</para>
+            /// <para>The extended information of the task. For an image security fix subtask, the selected vulnerability IDs and the name of the fixed image are returned. The keys include vulnerabilityIds and outputImageName.</para>
             /// </summary>
             [NameInMap("Extension")]
             [Validation(Required=false)]
@@ -77,14 +77,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <para>The amount of scanned data. Unit: MB.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>154.11</para>
+            /// <para>10</para>
             /// </summary>
             [NameInMap("MeasureSpace")]
             [Validation(Required=false)]
             public long? MeasureSpace { get; set; }
 
             /// <summary>
-            /// <para>The progress of the task.</para>
+            /// <para>The task progress.</para>
             /// 
             /// <b>Example:</b>
             /// <para>60</para>
@@ -94,7 +94,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? Progress { get; set; }
 
             /// <summary>
-            /// <para>The execution progress of each check item.</para>
+            /// <para>The execution progress of the check items.</para>
             /// 
             /// <b>Example:</b>
             /// <para>&quot;{&quot;scaVul&quot;:100,&quot;binary&quot;:100,&quot;baseline&quot;:100,&quot;vul&quot;:100,&quot;webshell&quot;:100,&quot;script&quot;:100,&quot;sensitiveInfo&quot;:100}&quot;</para>
@@ -114,7 +114,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string ReportDownloadUrl { get; set; }
 
             /// <summary>
-            /// <para>The status of the report. Valid values:</para>
+            /// <para>The report status. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>PREPARED</b>: preparing</description></item>
             /// <item><description><b>RUNNING</b>: running</description></item>
@@ -131,7 +131,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string ReportStatus { get; set; }
 
             /// <summary>
-            /// <para>The detection result.</para>
+            /// <para>The scan result.</para>
             /// 
             /// <b>Example:</b>
             /// <para>True</para>
@@ -151,9 +151,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? StartTime { get; set; }
 
             /// <summary>
-            /// <para>The status of the detection task. Valid values:</para>
+            /// <para>The scan status. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>1</b>: running</description></item>
+            /// <item><description><b>1</b>: scanning</description></item>
             /// <item><description><b>2</b>: completed</description></item>
             /// <item><description><b>3</b>: failed</description></item>
             /// <item><description><b>4</b>: timed out</description></item>
@@ -191,7 +191,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? TargetType { get; set; }
 
             /// <summary>
-            /// <para>The ID of the task.</para>
+            /// <para>The task ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1538****</para>
@@ -201,7 +201,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string TaskId { get; set; }
 
             /// <summary>
-            /// <para>The name of the detection task.</para>
+            /// <para>The name of the scan task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>AGENTLESS_SCAN</para>
@@ -230,7 +230,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public ListAgentlessTaskResponseBodyPageInfo PageInfo { get; set; }
         public class ListAgentlessTaskResponseBodyPageInfo : TeaModel {
             /// <summary>
-            /// <para>The page number of the current page in a paging query.</para>
+            /// <para>The page number of the current page returned for a paging query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -240,7 +240,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? CurrentPage { get; set; }
 
             /// <summary>
-            /// <para>The maximum number of entries to return per page in a paging query.</para>
+            /// <para>The maximum number of entries per page returned for a paging query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -262,7 +262,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request. This ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot and locate issues.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1A975D03-5F49-5354-B2CB-3918D5DA****</para>

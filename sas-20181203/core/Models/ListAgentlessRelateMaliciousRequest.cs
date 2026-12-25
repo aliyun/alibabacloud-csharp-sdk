@@ -22,6 +22,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 
         /// <summary>
         /// <para>The event ID.</para>
+        /// <remarks>
+        /// <para>Note: This parameter is actually required. If it is not provided, the API returns HTTP 400, Code -101, and Message: aliUid or eventId is null.
+        /// You can call the <a href="~~ListAgentlessMaliciousFiles~~">ListAgentlessMaliciousFiles</a> operation to obtain this parameter from the List[].Id field in the response.</para>
+        /// </remarks>
         /// 
         /// <b>Example:</b>
         /// <para>80****</para>
@@ -45,7 +49,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries per page in a paging query.</para>
+        /// <para>The maximum number of entries to return per page in a paging query.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -55,11 +59,15 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [Validation(Required=false)]
         public string PageSize { get; set; }
 
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
         /// <summary>
         /// <para>The scenario for batch processing. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>same_file_md5: same file MD5.</description></item>
-        /// <item><description>default (default value): same alerting type.</description></item>
+        /// <item><description>same_file_md5: Same file MD5.</description></item>
+        /// <item><description>default: Same alerting type. This is the default value.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

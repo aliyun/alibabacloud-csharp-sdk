@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DescribeImageListByBuildRiskResponseBody : TeaModel {
         /// <summary>
-        /// <para>The HTTP status code.</para>
+        /// <para>The status code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The returned data.</para>
+        /// <para>The response data.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string InstanceId { get; set; }
 
                 /// <summary>
-                /// <para>The timestamp of the most recent scan. Unit: milliseconds.</para>
+                /// <para>The timestamp of the latest scan. Unit: milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1723710827999</para>
@@ -106,9 +106,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 /// <summary>
                 /// <para>The risk level. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>high</b></description></item>
-                /// <item><description><b>medium</b></description></item>
-                /// <item><description><b>low</b>.</description></item>
+                /// <item><description><b>high</b>: high risk</description></item>
+                /// <item><description><b>medium</b>: medium risk</description></item>
+                /// <item><description><b>low</b>: low risk</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -121,9 +121,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 /// <summary>
                 /// <para>The status of the alert event to query. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>0</b>: Unhandled.</description></item>
-                /// <item><description><b>1</b>: Ignored.</description></item>
-                /// <item><description><b>2</b>: False positive.</description></item>
+                /// <item><description><b>0</b>: unhandled</description></item>
+                /// <item><description><b>1</b>: ignored</description></item>
+                /// <item><description><b>2</b>: false positive</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -163,7 +163,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public DescribeImageListByBuildRiskResponseBodyDataPageInfo PageInfo { get; set; }
             public class DescribeImageListByBuildRiskResponseBodyDataPageInfo : TeaModel {
                 /// <summary>
-                /// <para>The page number of the current page in paging query. Default value: <b>1</b>.</para>
+                /// <para>The page number Settings for the current page during a paged query with paging. Default value: <b>1</b>.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -173,9 +173,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public int? CurrentPage { get; set; }
 
                 /// <summary>
-                /// <para>The maximum number of entries per page in paging query. Default value: 20. If you leave this parameter empty, 20 entries are returned.</para>
+                /// <para>The maximum number of entries to return on each page during a paged query with paging. Default value: 20. If this parameter is left empty, 20 entries are returned by default.</para>
                 /// <remarks>
-                /// <para>Do not leave PageSize empty.</para>
+                /// <para>Specify a value for this parameter.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -186,7 +186,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public int? PageSize { get; set; }
 
                 /// <summary>
-                /// <para>The total number of entries returned.</para>
+                /// <para>The total number of returned entries.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>109</para>
@@ -200,7 +200,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The detailed information about the error code.</para>
+        /// <para>The error message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>successful</para>
@@ -210,7 +210,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>52870893-48A7-5A9E-9E05-6253E5B6****</para>
@@ -220,7 +220,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the call was successful. Valid values:</para>
+        /// <para>The status of the API call result. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>true</b>: The call was successful.</description></item>
         /// <item><description><b>false</b>: The call failed.</description></item>

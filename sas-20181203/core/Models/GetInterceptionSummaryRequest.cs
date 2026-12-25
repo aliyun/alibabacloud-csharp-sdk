@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class GetInterceptionSummaryRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the cluster to query. This parameter takes effect only on the InterceptionCountInDays response parameter.</para>
+        /// <para>Specifies the ID of the cluster to query. This parameter takes effect only on the InterceptionCountInDays response parameter.</para>
         /// <remarks>
         /// <para>You can call the <a href="~~DescribeGroupedContainerInstances~~">DescribeGroupedContainerInstances</a> operation to obtain this parameter.</para>
         /// </remarks>
@@ -23,11 +23,19 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string ClusterId { get; set; }
 
         /// <summary>
-        /// <para>The list of cluster types to exclude.</para>
+        /// <para>The list of excluded cluster types.</para>
         /// </summary>
         [NameInMap("ExcludeClusterTypes")]
         [Validation(Required=false)]
         public List<string> ExcludeClusterTypes { get; set; }
+
+        /// <summary>
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
 
     }
 

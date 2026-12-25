@@ -10,10 +10,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class GetHoneypotPresetRequest : TeaModel {
         /// <summary>
-        /// <para>The unique ID of the honeypot template.</para>
-        /// <remarks>
-        /// <para>You can call the <a href="~~ListHoneypotPreset~~">ListHoneypotPreset</a> operation to query the value of this parameter.</para>
-        /// </remarks>
+        /// <para>The unique ID of the honeypot template.
+        /// You can call the <a href="~~ListHoneypotPreset~~">ListHoneypotPreset</a> operation to obtain this parameter.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -24,7 +22,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string HoneypotPresetId { get; set; }
 
         /// <summary>
-        /// <para>Specifies the language of the request and response. Default value: <b>zh</b>. Valid values:</para>
+        /// <para>The language of the request and response messages. Default value: <b>zh</b>. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>zh</b>: Chinese</description></item>
         /// <item><description><b>en</b>: English</description></item>
@@ -36,6 +34,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [NameInMap("Lang")]
         [Validation(Required=false)]
         public string Lang { get; set; }
+
+        /// <summary>
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
 
     }
 

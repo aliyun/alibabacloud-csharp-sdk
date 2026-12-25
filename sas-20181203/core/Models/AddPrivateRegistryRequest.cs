@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string DomainName { get; set; }
 
         /// <summary>
-        /// <para>The additional parameters of the image repository. This parameter is required when <b>quay</b> is used. The parameters include:</para>
+        /// <para>The additional parameters for the image repository. This parameter is required when you use <b>quay</b>. The parameters include:</para>
         /// <list type="bullet">
         /// <item><description><b>namespace</b>: The namespace.</description></item>
         /// <item><description><b>authToken</b>: The authorization token.</description></item>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 
         /// <summary>
         /// <para>The IP address of the repository.</para>
-        /// <para>Enter a valid IPv4 address that can be used to connect to the image repository. If you want to specify a domain name for the image repository, use the DomainName parameter.</para>
+        /// <para>Enter a valid IPv4 address that can be used to connect to the image repository. For the domain name of the image repository, specify the DomainName parameter.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -114,8 +114,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The type of the private image repository. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>harbor</b>: harbor environment.</description></item>
-        /// <item><description><b>quay</b>: quay environment.</description></item>
+        /// <item><description><b>harbor</b>: Harbor environment.</description></item>
+        /// <item><description><b>quay</b>: Quay environment.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -141,6 +141,15 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [Validation(Required=false)]
         public string RegistryVersion { get; set; }
 
+        /// <summary>
+        /// <para>The ID of the member accounts in the resource folder (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
         [NameInMap("ResourceDirectoryAccountId")]
         [Validation(Required=false)]
         public long? ResourceDirectoryAccountId { get; set; }

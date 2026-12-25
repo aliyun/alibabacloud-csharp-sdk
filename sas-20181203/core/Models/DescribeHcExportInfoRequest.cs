@@ -12,8 +12,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The ID of the export task.</para>
         /// <remarks>
-        /// <para>The <b>ExportWarning</b> operation is deprecated. Call the <a href="~~ExportRecord~~">ExportRecord</a> operation, set <b>ExportType</b> to <b>exportHcWarning</b> (system baseline risk list) to initiate an export, and use the returned <b>Id</b> as the value for this parameter.
-        /// This parameter is required. If it is not provided, the API returns HTTP 400 with error code -101.</para>
+        /// <para>The <b>ExportWarning</b> operation is deprecated. Call the <a href="~~ExportRecord~~">ExportRecord</a> operation, set <b>ExportType</b> to <b>exportHcWarning</b> (system baseline risk list) to initiate the export, and use the returned <b>Id</b> as the value for this parameter.
+        /// This parameter is required. If it is not provided, the API returns HTTP 400 with the error code -101.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -24,6 +24,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? ExportId { get; set; }
 
         /// <summary>
+        /// <para>The ID of the member accounts of the resource folder (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
         /// <b>Example:</b>
         /// <para>127608589417****</para>
         /// </summary>

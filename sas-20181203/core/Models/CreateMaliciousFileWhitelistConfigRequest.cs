@@ -12,7 +12,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The alert name. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>ALL: All alerts.</description></item>
+        /// <item><description>ALL: all alerts.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -43,9 +43,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string FieldValue { get; set; }
 
         /// <summary>
-        /// <para>The operator used for rule evaluation. Valid values:</para>
+        /// <para>The rule evaluation operator. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>strEqual: String equality.</description></item>
+        /// <item><description>strEqual: string equality.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -66,6 +66,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Remark { get; set; }
 
         /// <summary>
+        /// <para>The ID of the member account in the resource directory (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
         /// <b>Example:</b>
         /// <para>127608589417****</para>
         /// </summary>
@@ -76,7 +81,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The business source. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>agentless: Agentless detection.</description></item>
+        /// <item><description>agentless: agentless detection.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -87,10 +92,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Source { get; set; }
 
         /// <summary>
-        /// <para>The target type to which the rule applies. Valid values:</para>
+        /// <para>The target type for the rule to take effect. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>ALL: All assets.</description></item>
-        /// <item><description>SELECTION_KEY: Assets selected by using the asset selection component.</description></item>
+        /// <item><description>ALL: all assets.</description></item>
+        /// <item><description>SELECTION_KEY: assets selected by using the asset selection component.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -103,8 +108,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The target scope. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>ALL: All assets.</description></item>
-        /// <item><description>Other values: The key of the asset scope selected by using the asset selection component.</description></item>
+        /// <item><description>ALL: all assets.</description></item>
+        /// <item><description>Other values: the key of the asset scope selected by using the asset selection component.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

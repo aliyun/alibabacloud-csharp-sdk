@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DescribeStrategyExecDetailRequest : TeaModel {
         /// <summary>
-        /// <para>The number of the page to return. Default value: <b>1</b>.</para>
+        /// <para>The number of the page to return. Default value: <b>1</b>, which indicates that the first page is returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -20,10 +20,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>The number of entries to return on each page. Default value: 10. If you leave this parameter empty, 10 entries are returned on each page.</para>
-        /// <remarks>
-        /// <para> We recommend that you do not leave this parameter empty.</para>
-        /// </remarks>
+        /// <para>Specifies the number of baseline check results to return on each page when you configure the Settings for a paged query. Default value: <b>10</b>, which indicates that 10 baseline check results are returned on each page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -32,8 +29,12 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [Validation(Required=false)]
         public int? PageSize { get; set; }
 
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
         /// <summary>
-        /// <para>The source IP address of the request.</para>
+        /// <para>The source IP address.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1.2.XX.XX</para>
@@ -45,7 +46,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The ID of the baseline check policy.</para>
         /// <remarks>
-        /// <para> You can call the <a href="~~DescribeStrategy~~">DescribeStrategy</a> operation to query the IDs of baseline check policies.</para>
+        /// <para>Call the <a href="~~DescribeStrategy~~">DescribeStrategy</a> operation to query this parameter.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 

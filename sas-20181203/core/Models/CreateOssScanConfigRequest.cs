@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public bool? AllKeyPrefix { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to add new OSS buckets to this policy by default. Valid values:</para>
+        /// <para>Specifies whether to add OSS buckets to this policy by default. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>true</b>: yes.</description></item>
         /// <item><description><b>false</b>: no.</description></item>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of files to decompress. Minimum value: 1. Maximum value: 1000. If the number of files exceeds this value, decompression stops, but the scan of already decompressed files is not affected.</para>
+        /// <para>The maximum number of files to decompress. Minimum value: 1. Maximum value: 1000. If the number of files exceeds the maximum value, the decompression operation stops immediately. The scanning of already decompressed files is not affected.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? DecompressMaxFileCount { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of decompression layers for nested archives. Minimum value: 1. Maximum value: 5. If the nesting depth exceeds this value, decompression stops, but the scan of already decompressed files is not affected.</para>
+        /// <para>The maximum number of decompression layers for nested compressed files. Minimum value: 1. Maximum value: 5. If the number of layers exceeds the maximum value, the decompression operation stops immediately. The scanning of already decompressed files is not affected.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -80,8 +80,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>Specifies whether to perform a dry run. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: performs a dry run without executing the actual operation.</description></item>
-        /// <item><description><b>false</b>: executes the actual operation.
+        /// <item><description><b>true</b>: performs a dry run only. The request is checked but no actual operation is performed.</description></item>
+        /// <item><description><b>false</b>: performs the actual operation.
         /// Default value: false.</description></item>
         /// </list>
         /// </summary>
@@ -92,8 +92,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>Specifies whether to enable the policy. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>1</b>: enabled.</description></item>
-        /// <item><description><b>0</b>: disabled.</description></item>
+        /// <item><description><b>1</b>: Enabled.</description></item>
+        /// <item><description><b>0</b>: Disabled.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -104,7 +104,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? Enable { get; set; }
 
         /// <summary>
-        /// <para>The end time of the scan, in the HH:mm:ss format.</para>
+        /// <para>The end time of the scan. The time is in the HH:mm:ss format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>01:01:00</para>
@@ -121,14 +121,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public List<string> KeyPrefixList { get; set; }
 
         /// <summary>
-        /// <para>The list of file name extensions to scan.</para>
+        /// <para>The list of file name extensions to be scanned.</para>
         /// </summary>
         [NameInMap("KeySuffixList")]
         [Validation(Required=false)]
         public List<string> KeySuffixList { get; set; }
 
         /// <summary>
-        /// <para>The timestamp after which the files to be scanned were last modified. Unit: milliseconds.</para>
+        /// <para>The start timestamp for the last modification time of the files to be scanned. Only files modified after the specified timestamp are scanned. Unit: milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1724301769834</para>
@@ -158,6 +158,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public bool? RealTimeIncr { get; set; }
 
         /// <summary>
+        /// <para>The ID of the member accounts (Alibaba Cloud account) in the resource directory.</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
         /// <b>Example:</b>
         /// <para>127608589417****</para>
         /// </summary>
@@ -166,14 +171,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? ResourceDirectoryAccountId { get; set; }
 
         /// <summary>
-        /// <para>The days of the week when the scan is performed, represented by numbers.</para>
+        /// <para>The scan days of the week. The numbers represent the days of the week.</para>
         /// </summary>
         [NameInMap("ScanDayList")]
         [Validation(Required=false)]
         public List<int?> ScanDayList { get; set; }
 
         /// <summary>
-        /// <para>The source service. Valid values:</para>
+        /// <para>The business source. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>OSS</b>: OSS.</description></item>
         /// <item><description><b>NAS</b>: NAS.</description></item>
@@ -187,7 +192,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Source { get; set; }
 
         /// <summary>
-        /// <para>The start time of the scan, in the HH:mm:ss format.</para>
+        /// <para>The start time of the scan. The time is in the HH:mm:ss format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>00:00:00</para>

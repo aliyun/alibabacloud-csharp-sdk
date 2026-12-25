@@ -12,8 +12,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The notification configuration type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>Default (not specified)</b>: SMS, email, and internal message.</description></item>
-        /// <item><description><b>cms</b>: CloudMonitor push notification.</description></item>
+        /// <item><description><b>Default (not specified)</b>: text message, email, and internal message.</description></item>
+        /// <item><description><b>cms</b>: CloudMonitor push notifications.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -24,7 +24,20 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string BizType { get; set; }
 
         /// <summary>
-        /// <para>The IP address of the access source.</para>
+        /// <para>The ID of the member accounts in the resource folder (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
+        /// <summary>
+        /// <para>The source IP address.</para>
         /// 
         /// <b>Example:</b>
         /// <para>60.191.XX.XX</para>

@@ -197,7 +197,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Remark { get; set; }
 
             /// <summary>
-            /// <para>The action of the interception rule.</para>
+            /// <para>The action of the blocking rule.</para>
             /// 
             /// <b>Example:</b>
             /// <para>block</para>

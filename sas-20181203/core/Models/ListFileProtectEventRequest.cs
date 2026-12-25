@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public List<int?> AlertLevels { get; set; }
 
         /// <summary>
-        /// <para>The number of the page to return in a paged query.</para>
+        /// <para>The page number of the current page in a paged query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>The timestamp of the end time.</para>
+        /// <para>The end timestamp.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1683257937775</para>
@@ -79,11 +79,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The type of operation performed on the file. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>DELETE</b>: Delete the file.</description></item>
-        /// <item><description><b>WRITE</b>: Write to the file.</description></item>
-        /// <item><description><b>READ</b>: Read the file.</description></item>
-        /// <item><description><b>RENAME</b>: Rename the file.</description></item>
-        /// <item><description><b>CHOWN</b>: Change the file owner and associated group.</description></item>
+        /// <item><description><b>DELETE</b>: Deletes a file.</description></item>
+        /// <item><description><b>WRITE</b>: Writes to a file.</description></item>
+        /// <item><description><b>READ</b>: Reads a file.</description></item>
+        /// <item><description><b>RENAME</b>: Renames a file.</description></item>
+        /// <item><description><b>CHOWN</b>: Changes the owner and group of a file.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -103,6 +103,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [Validation(Required=false)]
         public string PageSize { get; set; }
 
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
         /// <summary>
         /// <para>The rule name.</para>
         /// 
@@ -114,7 +118,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RuleName { get; set; }
 
         /// <summary>
-        /// <para>The timestamp of the start time.</para>
+        /// <para>The start timestamp.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1656038740435</para>

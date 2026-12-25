@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public DescribeImageBaselineDetailResponseBodyBaselineDetail BaselineDetail { get; set; }
         public class DescribeImageBaselineDetailResponseBodyBaselineDetail : TeaModel {
             /// <summary>
-            /// <para>The hardening suggestions for the baseline check risk items.</para>
+            /// <para>The hardening suggestions for the baseline check risk item.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Delete the leaked AccessKey information</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <para>The alias of the baseline sub-item.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>AccessKey leak</para>
+            /// <para>AccessKey leakage</para>
             /// </summary>
             [NameInMap("BaselineItemAlias")]
             [Validation(Required=false)]
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <para>The alias of the baseline main item name.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>AccessKey leak</para>
+            /// <para>AccessKey leakage</para>
             /// </summary>
             [NameInMap("BaselineNameAlias")]
             [Validation(Required=false)]
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <para>The description of the baseline risk item.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>An AccessKey leak may result in the unauthorized use of the AccessKey</para>
+            /// <para>AccessKey leakage may lead to the risk of AccessKey misuse</para>
             /// </summary>
             [NameInMap("Description")]
             [Validation(Required=false)]

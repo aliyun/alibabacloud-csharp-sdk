@@ -10,12 +10,12 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ListClusterInterceptionConfigRequest : TeaModel {
         /// <summary>
-        /// <para>The container firewall status of the cluster. Valid values:</para>
+        /// <para>The status of the container firewall for the cluster. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>-1</b>: unknown</description></item>
         /// <item><description><b>0</b>: abnormal</description></item>
         /// <item><description><b>1</b>: normal</description></item>
-        /// <item><description><b>2</b>: normal pending confirmation</description></item>
+        /// <item><description><b>2</b>: normal and pending confirmation</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -28,7 +28,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The ID of the container cluster.</para>
         /// <remarks>
-        /// <para>You can call the <a href="~~DescribeContainerInstances~~">DescribeContainerInstances</a> operation to obtain this parameter.</para>
+        /// <para>You can call the <a href="~~DescribeContainerInstances~~">DescribeContainerInstances</a> operation to query the value of this parameter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -39,7 +39,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string ClusterId { get; set; }
 
         /// <summary>
-        /// <para>The cluster name.</para>
+        /// <para>The name of the cluster.</para>
         /// 
         /// <b>Example:</b>
         /// <para>sas</para>
@@ -49,7 +49,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string ClusterName { get; set; }
 
         /// <summary>
-        /// <para>The page number of the page to return. Default value: 1, which indicates the first page.</para>
+        /// <para>The number of the page to return. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -59,14 +59,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>The list of excluded cluster types.</para>
+        /// <para>The cluster types to exclude.</para>
         /// </summary>
         [NameInMap("ExcludeClusterTypes")]
         [Validation(Required=false)]
         public List<string> ExcludeClusterTypes { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries per page in a paging query. Default value: 20.</para>
+        /// <para>The maximum number of entries to return per page during paging in a paged query. Default value: 20.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -74,6 +74,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [NameInMap("PageSize")]
         [Validation(Required=false)]
         public int? PageSize { get; set; }
+
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
 
     }
 

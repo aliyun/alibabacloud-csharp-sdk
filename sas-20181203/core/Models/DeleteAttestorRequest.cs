@@ -10,7 +10,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DeleteAttestorRequest : TeaModel {
         /// <summary>
-        /// <para>The name of the attester. This parameter is required. If you do not specify this parameter, the service returns InvalidParam (HTTP 400), and the fault message is &quot;The parameter Name should not be empty.&quot;</para>
+        /// <para>The name of the attester.</para>
+        /// <para>This parameter is required. If it is not provided, the service returns InvalidParam (HTTP 400) with the error message The parameter Name should not be empty.</para>
         /// 
         /// <b>Example:</b>
         /// <para>attestor</para>
@@ -20,6 +21,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Name { get; set; }
 
         /// <summary>
+        /// <para>The ID of the member accounts in the resource folder (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
         /// <b>Example:</b>
         /// <para>127608589417****</para>
         /// </summary>

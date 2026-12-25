@@ -22,8 +22,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The type of the operation. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>addWhitelist: Adds the security alerts to the whitelist.</description></item>
-        /// <item><description>offWhitelist: Removes the security alerts from the whitelist.</description></item>
+        /// <item><description>addWhitelist: Adds the alerts to the whitelist.</description></item>
+        /// <item><description>offWhitelist: Removes the alerts from the whitelist.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -32,6 +32,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [NameInMap("Operation")]
         [Validation(Required=false)]
         public string Operation { get; set; }
+
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
 
     }
 

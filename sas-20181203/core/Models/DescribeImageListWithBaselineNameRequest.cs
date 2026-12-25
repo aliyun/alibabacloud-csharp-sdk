@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <para>The query type for the baseline. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>BaselineNameAlias</b>: baseline name</description></item>
-        /// <item><description><b>BaselineClassAlias</b>: baseline classification</description></item>
+        /// <item><description><b>BaselineClassAlias</b>: baseline category</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -132,7 +132,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Namespace { get; set; }
 
         /// <summary>
-        /// <para>The Settings for the number of image baseline check result details to return on each page in a paged query. Default value: <b>10</b>, which indicates that 10 image baseline check result details are displayed on each page during paging.</para>
+        /// <para>The Settings for the number of image baseline check result details to return on each page in a paged query. Default value: <b>10</b>, which indicates that 10 image baseline check result details are displayed on each page for paging.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -181,8 +181,12 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [Validation(Required=false)]
         public string RepoNamespace { get; set; }
 
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
         /// <summary>
-        /// <para>The collection of scan ranges.</para>
+        /// <para>The scan scopes.</para>
         /// </summary>
         [NameInMap("ScanRange")]
         [Validation(Required=false)]

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DescribeImageBuildRiskByKeyRequest : TeaModel {
         /// <summary>
-        /// <para>The page number of the current page in a paged query. Default value: <b>1</b>.</para>
+        /// <para>The page number of the current page in a paging query. Default value: <b>1</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -30,9 +30,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string ImageUuid { get; set; }
 
         /// <summary>
-        /// <para>The language of the content in the request and response. Valid values:</para>
+        /// <para>The language of the request and response. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>zh</b>: Chinese</description></item>
+        /// <item><description><b>zh</b>: Chinese.</description></item>
         /// <item><description><b>en</b>: English.</description></item>
         /// </list>
         /// 
@@ -44,9 +44,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries per page in a paging query. Default value: 20. If you leave this parameter empty, 20 entries are returned per page.</para>
+        /// <para>The maximum number of entries to return per page in a paging query. Default value: 20. If you do not specify this parameter, 20 entries are returned by default.</para>
         /// <remarks>
-        /// <para>Do not leave PageSize empty.</para>
+        /// <para>Specify a value for this parameter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -57,9 +57,22 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? PageSize { get; set; }
 
         /// <summary>
+        /// <para>The ID of the member account in the resource folder (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
+        /// <summary>
         /// <para>The key of the build risk rule.</para>
         /// <remarks>
-        /// <para>You can call the <a href="~~DescribeImageBuildRiskList~~">DescribeImageBuildRiskList</a> operation to obtain this parameter.</para>
+        /// <para>You can obtain this parameter by calling the <a href="~~DescribeImageBuildRiskList~~">DescribeImageBuildRiskList</a> operation.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -70,11 +83,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RiskKey { get; set; }
 
         /// <summary>
-        /// <para>The status of the alert event to query. Valid values:</para>
+        /// <para>The status of the alert events to query. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>0</b>: unhandled.</description></item>
-        /// <item><description><b>1</b>: ignored.</description></item>
-        /// <item><description><b>2</b>: false positive.</description></item>
+        /// <item><description><b>0</b>: Unhandled.</description></item>
+        /// <item><description><b>1</b>: Ignored.</description></item>
+        /// <item><description><b>2</b>: False positive.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

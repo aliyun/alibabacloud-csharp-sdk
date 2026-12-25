@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DescribeImageFixTaskRequest : TeaModel {
         /// <summary>
-        /// <para>The page number of the results to return. Default value: <b>1</b>, which indicates that the results start from page 1.</para>
+        /// <para>The page number of the returned results. Default value: <b>1</b>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>The end timestamp of the repair task that you want to query. Unit: milliseconds.</para>
+        /// <para>The end timestamp of the repair tasks to query, in milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1635575219000</para>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? EndTime { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page in a paginated query. Default value: <b>20</b>, which indicates that up to 20 entries are returned per page.</para>
+        /// <para>The page size Settings in a paged query specify the number of repair nodes to return on each page during paging. Default value: <b>20</b>, which indicates that 20 repair nodes are displayed on each page.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -41,8 +41,12 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [Validation(Required=false)]
         public int? PageSize { get; set; }
 
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
         /// <summary>
-        /// <para>The start timestamp of the repair task that you want to query. Unit: milliseconds.</para>
+        /// <para>The start timestamp of the repair tasks to query, in milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1634725571000</para>
@@ -52,11 +56,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? StartTime { get; set; }
 
         /// <summary>
-        /// <para>The status of the image repair task that you want to query. Valid values:</para>
+        /// <para>The status of the image repair tasks to query. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>1</b>: Repairing</description></item>
-        /// <item><description><b>2</b>: Repaired</description></item>
-        /// <item><description><b>3</b>: Repair failed</description></item>
+        /// <item><description><b>1</b>: Repairing.</description></item>
+        /// <item><description><b>2</b>: Succeeded.</description></item>
+        /// <item><description><b>3</b>: Failed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

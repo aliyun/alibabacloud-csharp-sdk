@@ -23,7 +23,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <para>Specifies whether the event is handled. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>Y</b>: Handled. </description></item>
-        /// <item><description><b>N</b>: Not handled. </description></item>
+        /// <item><description><b>N</b>: Unhandled. </description></item>
         /// <item><description><b>A</b>: All.</description></item>
         /// </list>
         /// 
@@ -35,7 +35,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Dealed { get; set; }
 
         /// <summary>
-        /// <para>The SHA256 value of the image digest.</para>
+        /// <para>The SHA-256 value of the image digest.</para>
         /// 
         /// <b>Example:</b>
         /// <para>a7978d51f5eddf7612ab15ae46bd4b4257bf59da77c2aafc9d9d8ab41bb3****</para>
@@ -75,7 +75,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RepoId { get; set; }
 
         /// <summary>
-        /// <para>The instance ID of the container image.</para>
+        /// <para>The container image instance ID.</para>
         /// <remarks>
         /// <para>Invoke the <a href="~~DescribeImageInstances~~">DescribeImageInstances</a> operation to obtain this parameter.</para>
         /// </remarks>
@@ -98,7 +98,20 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RepoRegionId { get; set; }
 
         /// <summary>
-        /// <para>The scan scope.</para>
+        /// <para>The ID of the member accounts in the resource folder (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>Invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
+        /// <summary>
+        /// <para>The scan range.</para>
         /// </summary>
         [NameInMap("ScanRange")]
         [Validation(Required=false)]

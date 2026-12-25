@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class GetAttackPathSensitiveAssetConfigRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the sensitive asset setting for the attack path.</para>
+        /// <para>The ID of the sensitive asset configuration for the attack path.</para>
         /// 
         /// <b>Example:</b>
         /// <para>apsac-123</para>
@@ -22,7 +22,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The configuration type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>asset_instance: Asset.</description></item>
+        /// <item><description>asset_instance: asset.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -32,6 +32,19 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [NameInMap("ConfigType")]
         [Validation(Required=false)]
         public string ConfigType { get; set; }
+
+        /// <summary>
+        /// <para>The ID of the member accounts in the resource folder (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
 
     }
 

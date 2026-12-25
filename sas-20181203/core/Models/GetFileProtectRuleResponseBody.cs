@@ -10,18 +10,18 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class GetFileProtectRuleResponseBody : TeaModel {
         /// <summary>
-        /// <para>The response parameters.</para>
+        /// <para>The data details.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public GetFileProtectRuleResponseBodyData Data { get; set; }
         public class GetFileProtectRuleResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The handling method of the rule. Valid values:</para>
-            /// <ol>
-            /// <item><description>pass: allow</description></item>
-            /// <item><description>alert</description></item>
-            /// </ol>
+            /// <para>The action of the rule on the client. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description>pass: Allow.</description></item>
+            /// <item><description>alert: Alert.</description></item>
+            /// </list>
             /// 
             /// <b>Example:</b>
             /// <para>pass</para>
@@ -31,12 +31,12 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Action { get; set; }
 
             /// <summary>
-            /// <para>The severity of alerts. Valid values:</para>
+            /// <para>The alert notification level. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>0: does not generate alerts</description></item>
-            /// <item><description>1: sends notifications</description></item>
-            /// <item><description>2: suspicious</description></item>
-            /// <item><description>3: high-risk</description></item>
+            /// <item><description>0: No alert.</description></item>
+            /// <item><description>1: Notice.</description></item>
+            /// <item><description>2: Suspicious.</description></item>
+            /// <item><description>3: High-risk.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -47,21 +47,21 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? AlertLevel { get; set; }
 
             /// <summary>
-            /// <para>The operations performed on the files.</para>
+            /// <para>The list of operations performed on files.</para>
             /// </summary>
             [NameInMap("FileOps")]
             [Validation(Required=false)]
             public List<string> FileOps { get; set; }
 
             /// <summary>
-            /// <para>The paths to the monitored files.</para>
+            /// <para>The monitored file paths.</para>
             /// </summary>
             [NameInMap("FilePaths")]
             [Validation(Required=false)]
             public List<string> FilePaths { get; set; }
 
             /// <summary>
-            /// <para>The ID of the rule.</para>
+            /// <para>The rule ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>44616</para>
@@ -71,10 +71,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? Id { get; set; }
 
             /// <summary>
-            /// <para>The type of the operating system. Valid values:</para>
+            /// <para>The operating system type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>windows</b>: Windows</description></item>
-            /// <item><description><b>linux</b>: Linux</description></item>
+            /// <item><description><b>windows</b>: Windows.</description></item>
+            /// <item><description><b>linux</b>: Linux.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -85,14 +85,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Platform { get; set; }
 
             /// <summary>
-            /// <para>The paths to the monitored processes.</para>
+            /// <para>The list of monitored process paths.</para>
             /// </summary>
             [NameInMap("ProcPaths")]
             [Validation(Required=false)]
             public List<string> ProcPaths { get; set; }
 
             /// <summary>
-            /// <para>The name of the rule.</para>
+            /// <para>The rule name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>test-000</para>
@@ -103,10 +103,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 
             /// <summary>
             /// <para>The status of the rule. Valid values:</para>
-            /// <ol>
-            /// <item><description>0: disabled</description></item>
-            /// <item><description>1: enabled</description></item>
-            /// </ol>
+            /// <list type="bullet">
+            /// <item><description>0: Disabled.</description></item>
+            /// <item><description>1: Enabled.</description></item>
+            /// </list>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -116,7 +116,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? Status { get; set; }
 
             /// <summary>
-            /// <para>The switch ID of the rule.</para>
+            /// <para>The ID of the switch associated with the rule.</para>
             /// 
             /// <b>Example:</b>
             /// <para>FILE_PROTECT_RULE_SWITCH_TYPE_0000</para>
@@ -128,7 +128,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request. This unique identifier is generated by Alibaba Cloud for the request and can be used for troubleshooting.</para>
         /// 
         /// <b>Example:</b>
         /// <para>C0DF9057-67C5-574D-A2D2-0CA9AC74C4D3</para>

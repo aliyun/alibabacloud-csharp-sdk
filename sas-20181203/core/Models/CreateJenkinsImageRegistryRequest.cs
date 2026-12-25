@@ -20,10 +20,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string DomainName { get; set; }
 
         /// <summary>
-        /// <para>The additional parameters for the image repository. Parameters include:</para>
+        /// <para>The additional parameters for the image repository. Parameters:</para>
         /// <list type="bullet">
         /// <item><description><b>namespace</b>: The namespace.</description></item>
-        /// <item><description><b>authToken</b>: The authorization token.</description></item>
+        /// <item><description><b>authToken</b>: The authentication token.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -58,7 +58,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Password { get; set; }
 
         /// <summary>
-        /// <para>The validity period of the asset in days.</para>
+        /// <para>The validity period of the asset, in days.</para>
         /// 
         /// <b>Example:</b>
         /// <para>30</para>
@@ -125,7 +125,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RegistryType { get; set; }
 
         /// <summary>
-        /// <para>The version of the image repository. Default value: <b>-</b>. Valid values:</para>
+        /// <para>The version of the image repository. Default value: -. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>-</b>: Default.</description></item>
         /// <item><description><b>V1</b>: Version 1.0.</description></item>
@@ -140,6 +140,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RegistryVersion { get; set; }
 
         /// <summary>
+        /// <para>The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
         /// <b>Example:</b>
         /// <para>127608589417****</para>
         /// </summary>

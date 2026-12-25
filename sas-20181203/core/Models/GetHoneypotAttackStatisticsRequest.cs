@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class GetHoneypotAttackStatisticsRequest : TeaModel {
         /// <summary>
-        /// <para>The number of the page to return. Pages start from page <b>1</b>. Default value: <b>1</b>.</para>
+        /// <para>The page number of the returned page. Pages start from page <b>1</b>. Default value: <b>1</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>The end time in the timestamp format.</para>
+        /// <para>The end time. The value is a UNIX timestamp.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1675058931215</para>
@@ -30,10 +30,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? EndTimeStamp { get; set; }
 
         /// <summary>
-        /// <para>The language of the request and response messages. Default value: <b>zh</b>. Valid values:</para>
+        /// <para>The language of the request and response. Default value: <b>zh</b>. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>zh</b>: Chinese</description></item>
-        /// <item><description><b>en</b>: English</description></item>
+        /// <item><description><b>zh</b>: Chinese.</description></item>
+        /// <item><description><b>en</b>: English.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries to return on each page in a paged query. Default value: 20. If this parameter is left empty, 20 entries are returned by default. Do not leave the paging parameter empty.</para>
+        /// <para>The maximum number of entries to return on each page during paging. In a paged query, the default number of entries per page is 20. If the PageSize parameter is left empty, 20 entries are returned by default. We recommend that you specify a value for the PageSize parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -54,6 +54,19 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? PageSize { get; set; }
 
         /// <summary>
+        /// <para>The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
+        /// <summary>
         /// <para>The list of risk levels.</para>
         /// </summary>
         [NameInMap("RiskLevelList")]
@@ -61,7 +74,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public List<string> RiskLevelList { get; set; }
 
         /// <summary>
-        /// <para>The IP address of the attack source.</para>
+        /// <para>The source IP address of the attack.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -72,7 +85,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string SrcIp { get; set; }
 
         /// <summary>
-        /// <para>The start time in the timestamp format.</para>
+        /// <para>The start time. The value is a UNIX timestamp.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1681624877761</para>
@@ -84,8 +97,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The type of statistics information for the attack source. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>TOP_ATTACKED_AGENT</b>: The top 5 most attacked probes.</description></item>
-        /// <item><description><b>TOP_ATTACKED_IP</b>: The top 5 most attacked IP addresses.</description></item>
+        /// <item><description><b>TOP_ATTACKED_AGENT</b>: The top 5 probes by number of attacks.</description></item>
+        /// <item><description><b>TOP_ATTACKED_IP</b>: The top 5 IP addresses by number of attacks.</description></item>
         /// <item><description><b>ATTACK_EVENT_TYPE</b>: The intrusion event type.</description></item>
         /// <item><description><b>ATTACK_HONEYPOT_TYPE</b>: The type of the compromised honeypot.</description></item>
         /// </list>

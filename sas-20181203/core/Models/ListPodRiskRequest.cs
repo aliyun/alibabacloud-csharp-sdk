@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ListPodRiskRequest : TeaModel {
         /// <summary>
-        /// <para>The application name.</para>
+        /// <para>The name of the application.</para>
         /// 
         /// <b>Example:</b>
         /// <para>nginx1</para>
@@ -33,7 +33,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string ClusterId { get; set; }
 
         /// <summary>
-        /// <para>The page number of the current page when paging is used.</para>
+        /// <para>The page number of the current page in a paging query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -43,7 +43,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>The Kubernetes cluster namespace.</para>
+        /// <para>The namespace of the Kubernetes cluster.</para>
         /// 
         /// <b>Example:</b>
         /// <para>taas</para>
@@ -53,7 +53,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Namespace { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page when paging is used. Default value: 20.</para>
+        /// <para>The number of entries per page in a paging query. Default value: 20.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -63,7 +63,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The pod name.</para>
+        /// <para>The name of the pod.</para>
         /// 
         /// <b>Example:</b>
         /// <para>abcd-84898334227-p****</para>
@@ -71,6 +71,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [NameInMap("PodName")]
         [Validation(Required=false)]
         public string PodName { get; set; }
+
+        /// <summary>
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
 
     }
 

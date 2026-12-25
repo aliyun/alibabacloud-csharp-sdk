@@ -12,8 +12,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>Specifies the action for this execution. Default value: <b>exec</b>. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>exec</b>: Execute.</description></item>
-        /// <item><description><b>terminate</b>: Stop.</description></item>
+        /// <item><description><b>exec</b>: execute</description></item>
+        /// <item><description><b>terminate</b>: stop</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -37,10 +37,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [Validation(Required=false)]
         public string Lang { get; set; }
 
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
         /// <summary>
         /// <para>The ID of the baseline check policy.</para>
         /// <remarks>
-        /// <para>You can call the <a href="~~DescribeStrategy~~">DescribeStrategy</a> operation to obtain the policy ID.</para>
+        /// <para>You can call the <a href="~~DescribeStrategy~~">DescribeStrategy</a> operation to query the ID.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

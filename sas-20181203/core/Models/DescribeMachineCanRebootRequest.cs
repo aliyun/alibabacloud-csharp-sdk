@@ -10,11 +10,25 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DescribeMachineCanRebootRequest : TeaModel {
         /// <summary>
-        /// <para>The type of vulnerability that requires a restart to fix. Valid values:</para>
+        /// <para>The ID of the member accounts in the resource folder (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
+        /// <summary>
+        /// <para>The type of vulnerability that requires a restart to take effect. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>cve: Linux software vulnerability</description></item>
-        /// <item><description>sys: Windows system vulnerability.</description></item>
+        /// <item><description>cve: Linux system vulnerability</description></item>
+        /// <item><description>sys: Windows system vulnerability</description></item>
         /// </list>
+        /// <para>This parameter is required. If you do not specify this parameter, the service returns an HTTP 400 fault with the error message &quot;illegal parameter, param is type&quot;.</para>
         /// 
         /// <b>Example:</b>
         /// <para>sys</para>
@@ -24,7 +38,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Type { get; set; }
 
         /// <summary>
-        /// <para>The UUID of the server to restart.</para>
+        /// <para>The UUID of the machine to be restarted.</para>
+        /// <para>This parameter is required. If you do not specify this parameter, the service returns an HTTP 400 fault with the error message &quot;illegal parameter, param is uuid&quot;.</para>
         /// 
         /// <b>Example:</b>
         /// <para>5b268326-273e-44fc-a0e3-9482435c****</para>

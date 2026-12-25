@@ -73,11 +73,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The execution result of the scan task. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>SUCCESS</b>: The scan task is executed successfully.</description></item>
+            /// <item><description><b>SUCCESS</b>: The scan task is successful.</description></item>
             /// <item><description><b>TASK_NOT_SUPPORT_REGION</b>: The image is in a region that does not support scanning.</description></item>
             /// </list>
             /// <remarks>
-            /// <para>For the regions supported by image security scanning, refer to the table of regions supported by image security scanning after the response parameter table in this topic.</para>
+            /// <para>For more information about the regions supported by image security scanning, see the &quot;Regions supported by image security scanning&quot; table after the response parameters table in this topic.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -90,10 +90,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The status of the scan task. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>INIT</b>: Initializing</description></item>
-            /// <item><description><b>PRE_ANALYZER</b>: Pre-analyzing</description></item>
-            /// <item><description><b>SUCCESS</b>: Succeeded</description></item>
-            /// <item><description><b>FAIL</b>: Failed</description></item>
+            /// <item><description><b>INIT</b>: Initializing.</description></item>
+            /// <item><description><b>PRE_ANALYZER</b>: Pre-analyzing.</description></item>
+            /// <item><description><b>SUCCESS</b>: Successful.</description></item>
+            /// <item><description><b>FAIL</b>: Failed.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -136,7 +136,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The unique request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1EE7B150-D67E-53FD-A52D-3E8E669A****</para>

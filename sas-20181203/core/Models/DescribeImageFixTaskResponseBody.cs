@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string BuildTaskId { get; set; }
 
             /// <summary>
-            /// <para>The timestamp when the repair task started. Unit: milliseconds.</para>
+            /// <para>The start timestamp of the repair task, in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2021-10-14 20:34:07</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string FinishTime { get; set; }
 
             /// <summary>
-            /// <para>The timestamp when the repair task ended. Unit: milliseconds.</para>
+            /// <para>The end timestamp of the repair task, in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2021-10-14 20:32:05</para>
@@ -119,9 +119,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The status of the image repair task. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>1</b>: Repairing</description></item>
-            /// <item><description><b>2</b>: Repaired</description></item>
-            /// <item><description><b>3</b>: Repair failed</description></item>
+            /// <item><description><b>1</b>: Repairing.</description></item>
+            /// <item><description><b>2</b>: Succeeded.</description></item>
+            /// <item><description><b>3</b>: Failed.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -142,7 +142,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string TaskType { get; set; }
 
             /// <summary>
-            /// <para>The name of the vulnerability that was repaired.</para>
+            /// <para>The name of the repaired vulnerability.</para>
             /// 
             /// <b>Example:</b>
             /// <para>CVE-2007-5686:rpath_linux Information Disclosure</para>
@@ -171,7 +171,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? Count { get; set; }
 
             /// <summary>
-            /// <para>The page number of the results returned. Default value: <b>1</b>, which indicates that the results start from page 1.</para>
+            /// <para>The page number of the returned results. Default value: <b>1</b>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -181,7 +181,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? CurrentPage { get; set; }
 
             /// <summary>
-            /// <para>The number of entries per page in a paginated query. Default value: <b>20</b>, which indicates that up to 20 entries are returned per page.</para>
+            /// <para>The number of repair nodes returned on each page in a paged query. Default value: <b>20</b>, which indicates that 20 repair nodes are displayed on each page during paging.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -203,7 +203,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The request ID, which is a unique identifier that Alibaba Cloud generates for the request. You can use the ID to troubleshoot issues.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>8AC52BBA-85D3-5F64-9B48-D08437CAF916</para>

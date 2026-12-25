@@ -9,13 +9,16 @@ using Tea;
 namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ListUnfinishedOnceTaskRequest : TeaModel {
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
         /// <summary>
-        /// <para>The value of the target object.</para>
+        /// <para>The value of the target object. This parameter is required for all task types. If this parameter is not provided, the service returns HTTP 400 with the error code -101 (ILLEGAL_PARAM). The semantic meaning of the value depends on the task type:</para>
         /// <list type="bullet">
-        /// <item><description>If TaskType is set to IMAGE_SCAN, you must provide the image digest.</description></item>
-        /// <item><description>If TaskType is set to ASSETS_COLLECTION, you must provide the machine UUID.</description></item>
+        /// <item><description>If TaskType is IMAGE_SCAN, provide the image digest.</description></item>
+        /// <item><description>If TaskType is ASSETS_COLLECTION, provide the machine UUID.</description></item>
         /// </list>
-        /// <para>If this parameter is not provided in the preceding scenarios, the service returns an HTTP 400 error with the error code -101.</para>
         /// 
         /// <b>Example:</b>
         /// <para>4fe8e1cd-3c37-4851-b9de-124da32c****</para>
@@ -27,8 +30,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The task type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>ASSETS_COLLECTION</b>: Asset collection task.</description></item>
-        /// <item><description><b>IMAGE_SCAN</b>: Image scan task.</description></item>
+        /// <item><description><b>ASSETS_COLLECTION</b>: asset collection task</description></item>
+        /// <item><description><b>IMAGE_SCAN</b>: image scan task</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

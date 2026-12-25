@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string TagContext { get; set; }
 
             /// <summary>
-            /// <para>The type of the tag. Valid values:</para>
+            /// <para>The tag type. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>group</b>: Group.</description></item>
             /// <item><description><b>tag</b>: Tag.</description></item>
@@ -120,7 +120,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public ListAutoTagRulesResponseBodyPageInfo PageInfo { get; set; }
         public class ListAutoTagRulesResponseBodyPageInfo : TeaModel {
             /// <summary>
-            /// <para>The number of entries returned on the current page during paging.</para>
+            /// <para>The number of entries returned on the current page during paging in a paged query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -130,7 +130,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? Count { get; set; }
 
             /// <summary>
-            /// <para>The current page number during paging.</para>
+            /// <para>The page number of the current page during paging in a paged query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -140,7 +140,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? CurrentPage { get; set; }
 
             /// <summary>
-            /// <para>The maximum number of entries returned per page during paging.</para>
+            /// <para>The maximum number of entries returned per page during paging in a paged query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -162,7 +162,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request, which is used to locate and troubleshoot issues.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1383B0DB-D5D6-4B0C-9E6B-75939C8E67FE</para>

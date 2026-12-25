@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ModifyCloudVendorAccountAKResponseBody : TeaModel {
         /// <summary>
-        /// <para>The currently added authorization and authentication information.</para>
+        /// <para>The added authorization and authentication information.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? AuthId { get; set; }
 
             /// <summary>
-            /// <para>The list of information about the modules associated with the AK.</para>
+            /// <para>The list of modules associated with the AK.</para>
             /// </summary>
             [NameInMap("AuthModules")]
             [Validation(Required=false)]
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 /// <summary>
                 /// <para>The code of the module. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>HOST</b>: servers</description></item>
+                /// <item><description><b>HOST</b>: hosts</description></item>
                 /// <item><description><b>CSPM</b>: cloud product configuration check</description></item>
                 /// <item><description><b>SIEM</b>: threat analysis and response</description></item>
                 /// <item><description><b>TRIAL</b>: log audit</description></item>
@@ -98,8 +98,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 /// <list type="bullet">
                 /// <item><description><b>0</b>: in use</description></item>
                 /// <item><description><b>1</b>: usage exception</description></item>
-                /// <item><description><b>2</b>: validity verification in progress</description></item>
-                /// <item><description><b>3</b>: validity verification timed out</description></item>
+                /// <item><description><b>2</b>: validating</description></item>
+                /// <item><description><b>3</b>: validation timeout</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -110,7 +110,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public int? ModuleServiceStatus { get; set; }
 
                 /// <summary>
-                /// <para>The description of the add permission associated with the module.</para>
+                /// <para>The description of the permissions associated with the module.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Read permission of the cloud server or virtual machine</para>
@@ -147,7 +147,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The ID of the AK parameter.</para>
             /// <remarks>
-            /// <para>If AkType is set to <b>primary</b>, this value is the SecretID of the primary account in the third-party cloud. If AkType is set to <b>sub</b>, this value is the AccessKey ID of the sub-account in the third-party cloud. For <b>Azure</b>, this parameter is not differentiated and the value is the <b>appId</b> of the authentication information.</para>
+            /// <para>If AkType is set to <b>primary</b>, this value is the SecretID of the primary account for the third-party cloud. If AkType is set to <b>sub</b>, this value is the AccessKey ID of the sub-account for the third-party cloud. For <b>Azure</b>, this value is not differentiated and is the <b>appId</b> of the authentication information.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -162,8 +162,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <list type="bullet">
             /// <item><description><b>0</b>: in use</description></item>
             /// <item><description><b>1</b>: usage exception</description></item>
-            /// <item><description><b>2</b>: validity verification in progress</description></item>
-            /// <item><description><b>3</b>: validity verification timed out</description></item>
+            /// <item><description><b>2</b>: validating</description></item>
+            /// <item><description><b>3</b>: validation timeout</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -217,7 +217,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The name of the AK account.</para>
             /// <remarks>
-            /// <para>This parameter is used to identify the account to which the third-party server assets belong.</para>
+            /// <para>This parameter is used to identify the account to which the third-party host assets belong.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -230,7 +230,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request. The ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot and locate issues.</para>
+        /// <para>The ID of the request. It is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>6635CED5-4B20-5D2D-94EC-A1C8F9C****</para>

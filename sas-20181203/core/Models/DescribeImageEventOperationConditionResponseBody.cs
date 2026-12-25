@@ -78,7 +78,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                     public string ConditionName { get; set; }
 
                     /// <summary>
-                    /// <para>The match type.</para>
+                    /// <para>The match types.</para>
                     /// </summary>
                     [NameInMap("SupportedMisType")]
                     [Validation(Required=false)]
@@ -112,7 +112,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             }
 
             /// <summary>
-            /// <para>The rule scope.</para>
+            /// <para>The rule scopes.</para>
             /// </summary>
             [NameInMap("Scenarios")]
             [Validation(Required=false)]
@@ -121,7 +121,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The returned message.</para>
+        /// <para>The message returned by the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>successful</para>
@@ -141,10 +141,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the call is successful. Valid values:</para>
+        /// <para>Indicates whether the request is successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: The call is successful.</description></item>
-        /// <item><description><b>false</b>: The call fails.</description></item>
+        /// <item><description><b>true</b>: The request is successful.</description></item>
+        /// <item><description><b>false</b>: The request fails.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

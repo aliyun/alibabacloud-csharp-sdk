@@ -110,7 +110,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? InterceptionName { get; set; }
 
             /// <summary>
-            /// <para>The action type. Valid values:</para>
+            /// <para>The processing type. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>0</b>: Monitor</description></item>
             /// <item><description><b>1</b>: Block</description></item>
@@ -126,7 +126,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? InterceptionType { get; set; }
 
             /// <summary>
-            /// <para>The timestamp of the last occurrence on the current day.</para>
+            /// <para>The timestamp of the latest occurrence on the current day.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1639731078000</para>
@@ -176,7 +176,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string RealDstPodName { get; set; }
 
             /// <summary>
-            /// <para>The actual action type that is triggered. Valid values:</para>
+            /// <para>The actual processing type that is matched. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>0</b>: Monitor</description></item>
             /// <item><description><b>1</b>: Block</description></item>
@@ -334,7 +334,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public ListInterceptionHistoryResponseBodyPageInfo PageInfo { get; set; }
         public class ListInterceptionHistoryResponseBodyPageInfo : TeaModel {
             /// <summary>
-            /// <para>The number of entries returned on the current page in a paging query.</para>
+            /// <para>The number of entries returned on the current page during paging in a paged query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -344,7 +344,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? Count { get; set; }
 
             /// <summary>
-            /// <para>The page number of the current page in a paging query.</para>
+            /// <para>The page number of the current page during paging in a paged query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -354,7 +354,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? CurrentPage { get; set; }
 
             /// <summary>
-            /// <para>The maximum number of entries to return on each page in a paging query.</para>
+            /// <para>The maximum number of entries to return per page during paging in a paged query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>

@@ -9,8 +9,12 @@ using Tea;
 namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DescribeInstanceVulStatisticsRequest : TeaModel {
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
         /// <summary>
-        /// <para>The vulnerability types for serverless assets. Valid values:</para>
+        /// <para>The vulnerability types of serverless assets. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><para><b>sca</b>: middleware vulnerabilities</para>
         /// </description></item>
@@ -18,7 +22,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// </description></item>
         /// </list>
         /// <remarks>
-        /// <para>Serverless assets currently support only application vulnerability scanning.</para>
+        /// <para>Serverless assets support only application vulnerability scanning.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -29,7 +33,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Types { get; set; }
 
         /// <summary>
-        /// <para>The UUID of the asset instance to query.</para>
+        /// <para>The UUID of the asset instance that you want to query.</para>
         /// <remarks>
         /// <para>You can call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to obtain this parameter.</para>
         /// </remarks>

@@ -9,76 +9,46 @@ using Tea;
 namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DescribePropertyPortItemResponseBody : TeaModel {
-        /// <summary>
-        /// <para>The pagination information.</para>
-        /// </summary>
         [NameInMap("PageInfo")]
         [Validation(Required=false)]
         public DescribePropertyPortItemResponseBodyPageInfo PageInfo { get; set; }
         public class DescribePropertyPortItemResponseBodyPageInfo : TeaModel {
-            /// <summary>
-            /// <para>The number of entries on the current page in a paged query.</para>
-            /// </summary>
             [NameInMap("Count")]
             [Validation(Required=false)]
             public int? Count { get; set; }
 
-            /// <summary>
-            /// <para>The page number of the current page to display in a paged query.</para>
-            /// </summary>
             [NameInMap("CurrentPage")]
             [Validation(Required=false)]
             public int? CurrentPage { get; set; }
 
-            /// <summary>
-            /// <para>The maximum number of entries to display on each page in a paged query.</para>
-            /// </summary>
             [NameInMap("PageSize")]
             [Validation(Required=false)]
             public int? PageSize { get; set; }
 
-            /// <summary>
-            /// <para>The total number of entries.</para>
-            /// </summary>
             [NameInMap("TotalCount")]
             [Validation(Required=false)]
             public int? TotalCount { get; set; }
 
         }
 
-        /// <summary>
-        /// <para>The port information.</para>
-        /// </summary>
         [NameInMap("PropertyItems")]
         [Validation(Required=false)]
         public List<DescribePropertyPortItemResponseBodyPropertyItems> PropertyItems { get; set; }
         public class DescribePropertyPortItemResponseBodyPropertyItems : TeaModel {
-            /// <summary>
-            /// <para>The number of servers associated with the port.</para>
-            /// </summary>
             [NameInMap("Count")]
             [Validation(Required=false)]
             public int? Count { get; set; }
 
-            /// <summary>
-            /// <para>The listening port number.</para>
-            /// </summary>
             [NameInMap("Port")]
             [Validation(Required=false)]
             public string Port { get; set; }
 
-            /// <summary>
-            /// <para>The network protocol associated with the port.</para>
-            /// </summary>
             [NameInMap("Proto")]
             [Validation(Required=false)]
             public string Proto { get; set; }
 
         }
 
-        /// <summary>
-        /// <para>The request ID.</para>
-        /// </summary>
         [NameInMap("RequestId")]
         [Validation(Required=false)]
         public string RequestId { get; set; }

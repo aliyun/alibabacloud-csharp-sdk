@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DescribeImageRepoListResponseBody : TeaModel {
         /// <summary>
-        /// <para>The number of added image repositories.</para>
+        /// <para>The number of onboarded image repositories.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public DescribeImageRepoListResponseBodyPageInfo PageInfo { get; set; }
         public class DescribeImageRepoListResponseBodyPageInfo : TeaModel {
             /// <summary>
-            /// <para>The number of entries returned on the current page in a paging query.</para>
+            /// <para>The number of entries returned on the current page during paging in a paged query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -110,7 +110,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? Count { get; set; }
 
             /// <summary>
-            /// <para>The page number of the current page in a paging query.</para>
+            /// <para>The page number of the current page during paging in a paged query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -120,7 +120,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? CurrentPage { get; set; }
 
             /// <summary>
-            /// <para>The number of statistics entries returned on each page in a paging query.</para>
+            /// <para>The number of statistics information entries returned on each page during paging in a paged query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>

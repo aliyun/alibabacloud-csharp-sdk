@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public List<ListBaselineCheckWhiteRecordResponseBodyList> List { get; set; }
         public class ListBaselineCheckWhiteRecordResponseBodyList : TeaModel {
             /// <summary>
-            /// <para>The check item ID.</para>
+            /// <para>The ID of the check item.</para>
             /// 
             /// <b>Example:</b>
             /// <para>696</para>
@@ -57,14 +57,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string CheckTypeDisName { get; set; }
 
             /// <summary>
-            /// <para>The list of whitelisted container names in the check item.</para>
+            /// <para>The list of names of containers that are added to the whitelist for the check item.</para>
             /// </summary>
             [NameInMap("ContainerItems")]
             [Validation(Required=false)]
             public List<ListBaselineCheckWhiteRecordResponseBodyListContainerItems> ContainerItems { get; set; }
             public class ListBaselineCheckWhiteRecordResponseBodyListContainerItems : TeaModel {
                 /// <summary>
-                /// <para>The whitelisted container names for the current asset, separated by commas.</para>
+                /// <para>The names of the containers that are added to the whitelist for the current asset, separated by commas.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>&quot;anythingllm,ChuanhuChat&quot;</para>
@@ -86,10 +86,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             }
 
             /// <summary>
-            /// <para>The language type for requests and responses. Default value: <b>zh</b>. Valid values:</para>
+            /// <para>The language of the request and response. Default value: <b>zh</b>. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>zh</b>: Chinese</description></item>
-            /// <item><description><b>en</b>: English.</description></item>
+            /// <item><description><b>en</b>: English</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -100,10 +100,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Lang { get; set; }
 
             /// <summary>
-            /// <para>The reason for adding to the whitelist.</para>
+            /// <para>The reason for adding the target to the whitelist.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Temporarily ignored</para>
+            /// <para>Temporarily ignore</para>
             /// </summary>
             [NameInMap("Reason")]
             [Validation(Required=false)]
@@ -122,8 +122,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The data source. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>default</b>: host</description></item>
-            /// <item><description><b>agentless</b>: agentless.</description></item>
+            /// <item><description><b>default</b>: server</description></item>
+            /// <item><description><b>agentless</b>: agentless</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -134,7 +134,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Source { get; set; }
 
             /// <summary>
-            /// <para>The whitelisted target.</para>
+            /// <para>The target added to the whitelist.</para>
             /// 
             /// <b>Example:</b>
             /// <para>HOST_BASELINE_WHITE_LIST_21</para>
@@ -144,10 +144,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Target { get; set; }
 
             /// <summary>
-            /// <para>The type of the effective target. Valid values:</para>
+            /// <para>The type of the target to which the rule applies. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>all_instance</b>: all hosts</description></item>
-            /// <item><description><b>instance</b>: specific hosts.</description></item>
+            /// <item><description><b>all_instance</b>: all servers</description></item>
+            /// <item><description><b>instance</b>: specific servers</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -167,7 +167,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public ListBaselineCheckWhiteRecordResponseBodyPageInfo PageInfo { get; set; }
         public class ListBaselineCheckWhiteRecordResponseBodyPageInfo : TeaModel {
             /// <summary>
-            /// <para>The number of entries on the current page when using paging.</para>
+            /// <para>The number of entries returned on the current page for a paged query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -177,7 +177,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? Count { get; set; }
 
             /// <summary>
-            /// <para>The page number of the current page when using paging.</para>
+            /// <para>The page number of the current page returned for a paged query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -187,7 +187,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? CurrentPage { get; set; }
 
             /// <summary>
-            /// <para>The maximum number of entries per page when using paging.</para>
+            /// <para>The maximum number of entries returned per page for a paged query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -209,7 +209,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The request ID, which is a unique identifier generated by Alibaba Cloud for the request. You can use this ID to troubleshoot issues.</para>
+        /// <para>The ID of the request, which is generated by Alibaba Cloud and is used to troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>9F4E6157-9600-5588-86B9-38F09067****</para>

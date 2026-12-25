@@ -12,8 +12,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The version of the mitigation policies. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>1.0.0</b>: The version of the mitigation policies is 1.0.0.</description></item>
-        /// <item><description><b>2.0.0</b>: The version of the mitigation policies is 2.0.0.</description></item>
+        /// <item><description><b>1.0.0</b>: Version 1.0.0.</description></item>
+        /// <item><description><b>2.0.0</b>: Version 2.0.0.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -25,7 +25,15 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string PolicyVersion { get; set; }
 
         /// <summary>
-        /// <para>The UUID of the server on which you want to install the anti-ransomware client.</para>
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
+        /// <summary>
+        /// <para>The UUID of the server on which to install the anti-ransomware client.</para>
         /// <remarks>
         /// <remarks>
         /// <para>You can call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to obtain this value. UuidList and Uuid cannot both be empty.</para>
@@ -40,9 +48,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Uuid { get; set; }
 
         /// <summary>
-        /// <para>The list of UUIDs of the servers that you want to protect.</para>
+        /// <para>The UUIDs of the servers to be protected.</para>
         /// <remarks>
-        /// <para>Call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to obtain this parameter.</para>
+        /// <para>You can call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to obtain this parameter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

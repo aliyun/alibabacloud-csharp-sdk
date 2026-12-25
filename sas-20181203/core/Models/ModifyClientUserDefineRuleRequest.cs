@@ -35,7 +35,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Cmdline { get; set; }
 
         /// <summary>
-        /// <para>The traffic direction for common IP rules (Type 9). in indicates the inbound direction, and out indicates the outbound direction.</para>
+        /// <para>The traffic direction for common IP rules (Type 9). A value of in indicates inbound traffic, and a value of out indicates outbound traffic.</para>
         /// 
         /// <b>Example:</b>
         /// <para>out</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The ID of the custom rule.</para>
         /// <remarks>
-        /// <para>You can call the <a href="~~ListClientUserDefineRules~~">ListClientUserDefineRules</a> operation to retrieve the value of this parameter.</para>
+        /// <para>You can call the <a href="~~ListClientUserDefineRules~~">ListClientUserDefineRules</a> operation to obtain this parameter.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -101,7 +101,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The rule name.</para>
         /// <remarks>
-        /// <para>Note: If the name length exceeds the limit, the operation returns UserDefineRuleNameTooLong (HTTP 400) with the error message &quot;The name of the custom rule is too long.&quot;</para>
+        /// <para>Note: If the name length exceeds the limit, the operation returns UserDefineRuleNameTooLong (HTTP 400) and the error message The user-defined rule name is too long.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -159,7 +159,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <term><b>Obsolete</b></term>
         /// 
         /// <summary>
-        /// <para><b>[Deprecated]</b> The port number.</para>
+        /// <para>The port number. <b>[Deprecated]</b></para>
         /// 
         /// <b>Example:</b>
         /// <para>22</para>
@@ -213,17 +213,30 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RegistryKey { get; set; }
 
         /// <summary>
+        /// <para>The ID of the member accounts in the resource folder (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
+        /// <summary>
         /// <para>The rule type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>1</b>: Process hash.</description></item>
-        /// <item><description><b>2</b>: Command line.</description></item>
-        /// <item><description><b>3</b>: Process network.</description></item>
-        /// <item><description><b>4</b>: File read and write.</description></item>
-        /// <item><description><b>5</b>: Registry operation.</description></item>
-        /// <item><description><b>6</b>: Dynamic-link library loading.</description></item>
-        /// <item><description><b>7</b>: File renaming.</description></item>
+        /// <item><description><b>1</b>: process hash</description></item>
+        /// <item><description><b>2</b>: command line</description></item>
+        /// <item><description><b>3</b>: process network</description></item>
+        /// <item><description><b>4</b>: file read and write</description></item>
+        /// <item><description><b>5</b>: registry operation</description></item>
+        /// <item><description><b>6</b>: dynamic-link library loading</description></item>
+        /// <item><description><b>7</b>: file renaming</description></item>
         /// </list>
-        /// <para>This parameter is required. If you do not specify this parameter, the service returns InvalidUserDefineRuleType (HTTP 400) with the error message Invalid Type value.</para>
+        /// <para>This parameter is required. If this parameter is not provided, the service returns InvalidUserDefineRuleType (HTTP 400) and the error message Invalid Type value.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>

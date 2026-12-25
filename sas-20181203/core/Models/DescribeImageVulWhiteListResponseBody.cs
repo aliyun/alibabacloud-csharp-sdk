@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DescribeImageVulWhiteListResponseBody : TeaModel {
         /// <summary>
-        /// <para>The result code. A value of <b>200</b> indicates success. Any other value indicates failure. You can use this field to determine the cause of the failure.</para>
+        /// <para>The result code. A value of <b>200</b> indicates success. Other values indicate failure. You can use this field to determine the cause of the failure.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The HTTP status code of the request.</para>
+        /// <para>The HTTP status code of the response.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -30,14 +30,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The image vulnerability whitelist.</para>
+        /// <para>The image vulnerability whitelist information.</para>
         /// </summary>
         [NameInMap("ImageVulWhitelist")]
         [Validation(Required=false)]
         public List<DescribeImageVulWhiteListResponseBodyImageVulWhitelist> ImageVulWhitelist { get; set; }
         public class DescribeImageVulWhiteListResponseBodyImageVulWhitelist : TeaModel {
             /// <summary>
-            /// <para>The alias of the vulnerability in the vulnerability advisory.</para>
+            /// <para>The alias in the vulnerability advisory.</para>
             /// 
             /// <b>Example:</b>
             /// <para>CVE-2019-19906:in_sasl_add_string</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The reason for adding the vulnerability to the whitelist.</para>
+            /// <para>The reason for adding the entry to the whitelist.</para>
             /// 
             /// <b>Example:</b>
             /// <para>already config in another way</para>
@@ -79,8 +79,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The operation target. This parameter is in JSON format and contains the following fields:</para>
             /// <list type="bullet">
-            /// <item><description><b>type</b>: the target type. The value is fixed as repo.</description></item>
-            /// <item><description><b>target</b>: the target content. Format: namespace/image repository.</description></item>
+            /// <item><description><b>type</b>: The target type. The value is fixed as repo.</description></item>
+            /// <item><description><b>target</b>: The target content. Format: namespace/image repository.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -91,10 +91,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Target { get; set; }
 
             /// <summary>
-            /// <para>The type of the vulnerability. Valid values:</para>
+            /// <para>The vulnerability type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>cve</b>: system vulnerability</description></item>
-            /// <item><description><b>sca</b>: application vulnerability.</description></item>
+            /// <item><description><b>cve</b>: System vulnerability.</description></item>
+            /// <item><description><b>sca</b>: Application vulnerability.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -117,14 +117,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The paging information for the paged query.</para>
+        /// <para>The page information when paging in a paged query.</para>
         /// </summary>
         [NameInMap("PageInfo")]
         [Validation(Required=false)]
         public DescribeImageVulWhiteListResponseBodyPageInfo PageInfo { get; set; }
         public class DescribeImageVulWhiteListResponseBodyPageInfo : TeaModel {
             /// <summary>
-            /// <para>The number of entries on the current page.</para>
+            /// <para>The number of entries returned on the current page.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -134,7 +134,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? Count { get; set; }
 
             /// <summary>
-            /// <para>The page number of the current page in the paged query. Paging starts from page 1.</para>
+            /// <para>The page number of the current page when paging in a paged query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -144,7 +144,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? CurrentPage { get; set; }
 
             /// <summary>
-            /// <para>The maximum number of entries per page in the paged query. Paging is used to display results.</para>
+            /// <para>The maximum number of entries returned per page when paging in a paged query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -166,7 +166,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The request ID, which is a unique identifier generated by Alibaba Cloud for the request. You can use this ID to troubleshoot issues.</para>
+        /// <para>The ID of the request. The ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>911025D0-3D1E-5213-A18A-37EA0C92****</para>
@@ -190,7 +190,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public bool? Success { get; set; }
 
         /// <summary>
-        /// <para>The time consumed to process the request, in milliseconds.</para>
+        /// <para>The time taken to process the request, in milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ModifyIdcProbeRequest : TeaModel {
         /// <summary>
-        /// <para>The name of the data center.</para>
+        /// <para>The name of the IDC data center.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string IdcName { get; set; }
 
         /// <summary>
-        /// <para>The region ID of the data center.</para>
+        /// <para>The region.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Hangzhou</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? IntervalPeriod { get; set; }
 
         /// <summary>
-        /// <para>The settings of the CIDR block.</para>
+        /// <para>The CIDR block settings.</para>
         /// 
         /// <b>Example:</b>
         /// <para>192.168.XX.XX/24</para>
@@ -62,10 +62,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The unit of the scan interval. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>day</b></para>
-        /// </description></item>
-        /// <item><description><para><b>hour</b></para>
-        /// </description></item>
+        /// <item><description><b>day</b>: days.</description></item>
+        /// <item><description><b>hour</b>: hours.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -76,12 +74,18 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string PeriodUnit { get; set; }
 
         /// <summary>
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
+        /// <summary>
         /// <para>The usage status. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>0</b>: enabled.</para>
-        /// </description></item>
-        /// <item><description><para><b>1</b>: disabled.</para>
-        /// </description></item>
+        /// <item><description><b>0</b>: enabled.</description></item>
+        /// <item><description><b>1</b>: disabled.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -92,9 +96,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? Status { get; set; }
 
         /// <summary>
-        /// <para>The UUID of the server. Separate multiple UUIDs with commas (,).</para>
+        /// <para>The UUIDs of the servers. Separate multiple UUIDs with commas.</para>
         /// <remarks>
-        /// <para>You can call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to query the UUID.</para>
+        /// <para>Call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to obtain this parameter.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 

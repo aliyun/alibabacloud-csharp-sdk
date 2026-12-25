@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The pagination token for the next query. If this parameter is empty, no subsequent queries are available. If a value is returned, it is used as the token to start the next query.</para>
+        /// <para>The token for the next query. If NextToken is empty, no more results are available. If NextToken is returned, the value is the token for the next query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1426C575705AE8545E8360A6EFA3B***</para>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries to return on each page for paging in a paged query. Default value: 20. Maximum value: 2000.</para>
+        /// <para>The maximum number of entries to return on each page during paging for a paged query. Default value: 20. Maximum value: 2000.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -52,6 +52,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [NameInMap("PageSize")]
         [Validation(Required=false)]
         public int? PageSize { get; set; }
+
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
 
         /// <summary>
         /// <para>Specifies whether to use the NextToken method to retrieve the vulnerability list. If this parameter is used, TotalCount is not returned. Valid values:</para>

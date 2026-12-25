@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ListAttackPathWhitelistRequest : TeaModel {
         /// <summary>
-        /// <para>The page number Settings for the current page during paging in a paged query. Default value: <b>1</b>.</para>
+        /// <para>The Settings of the page number for the current page during paging in a paged query. Default value: <b>1</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries per page during paging in a paged query. Default value: 20.</para>
+        /// <para>The maximum number of entries displayed per page during paging in a paged query. Default value: 20.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The description of the path name. You can call <a href="~~ListAvailableAttackPath~~">ListAvailableAttackPath</a> to query path name descriptions.</para>
+        /// <para>The path name description. You can call <a href="~~ListAvailableAttackPath~~">ListAvailableAttackPath</a> to query the path name description.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ECS Instance Can Obtain Long-term Access Credential by Enabling Console Logon for RAM User</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string PathNameDesc { get; set; }
 
         /// <summary>
-        /// <para>The path type. You can call <a href="~~ListAvailableAttackPath~~">ListAvailableAttackPath</a> to query path types.</para>
+        /// <para>The path type. You can call <a href="~~ListAvailableAttackPath~~">ListAvailableAttackPath</a> to query the path type.</para>
         /// 
         /// <b>Example:</b>
         /// <para>role_escalation</para>
@@ -64,7 +64,17 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string PathType { get; set; }
 
         /// <summary>
-        /// <para>The name of the whitelist.</para>
+        /// <para>The member accounts ID in the resource folder (Alibaba Cloud account). You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
+        /// <summary>
+        /// <para>The whitelist name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test</para>

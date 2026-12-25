@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string EventName { get; set; }
 
         /// <summary>
-        /// <para>The number of whitelist rules to return on each page during paging. Default value: <b>20</b>, which indicates that 20 whitelist rules are returned on each page.</para>
+        /// <para>The number of whitelist rules to return on each page in a paging query. Default value: <b>20</b>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The asset search criterion. You can specify the IP address, public IP address, private IP address, or name of an asset for fuzzy matching.</para>
+        /// <para>The asset search criterion. You can enter the IP address, public IP address, internal IP address, or asset name for fuzzy matching.</para>
         /// 
         /// <b>Example:</b>
         /// <para>192.168.XX.XX</para>
@@ -50,6 +50,19 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [NameInMap("Remark")]
         [Validation(Required=false)]
         public string Remark { get; set; }
+
+        /// <summary>
+        /// <para>The ID of the member account in the resource directory. The ID is an Alibaba Cloud account ID.</para>
+        /// <remarks>
+        /// <para>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain the parameter value.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
 
         [NameInMap("ResourceOwnerId")]
         [Validation(Required=false)]

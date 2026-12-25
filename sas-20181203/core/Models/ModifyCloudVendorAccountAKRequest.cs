@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ModifyCloudVendorAccountAKRequest : TeaModel {
         /// <summary>
-        /// <para>The unique ID of the AK.</para>
+        /// <para>The unique ID of the AccessKey (AK).</para>
         /// <remarks>
-        /// <para>You can call the <a href="~~DescribeCloudVendorAccountAKList~~">DescribeCloudVendorAccountAKList</a> operation to obtain the value of this parameter.</para>
+        /// <para>You can call the <a href="~~DescribeCloudVendorAccountAKList~~">DescribeCloudVendorAccountAKList</a> operation to obtain this parameter.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -26,7 +26,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The list of codes for the modules associated with the AK. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>HOST</b>: servers</description></item>
+        /// <item><description><b>HOST</b>: hosts</description></item>
         /// <item><description><b>CSPM</b>: cloud product configuration check</description></item>
         /// <item><description><b>SIEM</b>: threat analysis and response</description></item>
         /// <item><description><b>TRIAL</b>: log audit<remarks>
@@ -57,11 +57,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <list type="bullet">
         /// <item><description><b>china</b>: China</description></item>
         /// <item><description><b>global</b>: global</description></item>
-        /// <item><description><b>europe</b>: HUAWEI CLOUD Europe site</description></item>
-        /// </list>
-        /// <remarks>
-        /// <para>This parameter is valid and required only when <b>Vendor</b> is set to <b>HUAWEICLOUD</b>, <b>Azure</b>, <b>AWS</b>, <b>VOLCENGINE</b>, <b>KingsoftCloud</b>, <b>UCloud</b>, <b>BaiduCloud</b>, or <b>OracleCloud</b>. For <b>KingsoftCloud</b> and <b>BaiduCloud</b>, the value is fixed to <b>china</b>. For <b>OracleCloud</b>, the value is fixed to <b>global</b>.</para>
+        /// <item><description><b>europe</b>: HUAWEI CLOUD Europe site<remarks>
+        /// <para>This parameter is valid and required only when <b>Vendor</b> is set to <b>HUAWEICLOUD</b>, <b>Azure</b>, <b>AWS</b>, <b>VOLCENGINE</b>, <b>KingsoftCloud</b>, <b>UCloud</b>, <b>BaiduCloud</b>, or <b>OracleCloud</b>. For <b>KingsoftCloud</b> and <b>BaiduCloud</b>, this parameter is fixed to <b>china</b>. For <b>OracleCloud</b>, this parameter is fixed to <b>global</b>.</para>
         /// </remarks>
+        /// </description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>global</para>
@@ -101,12 +101,20 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The list of regions used for AK information verification. This parameter is valid only when <b>Vendor</b> is set to <b>AWS</b> or <b>OracleCloud</b>.</para>
         /// <remarks>
-        /// <para>You can call the <a href="~~ListCloudVendorRegions~~">ListCloudVendorRegions</a> operation to obtain the value of this parameter.</para>
+        /// <para>You can call the <a href="~~ListCloudVendorRegions~~">ListCloudVendorRegions</a> operation to obtain this parameter.</para>
         /// </remarks>
         /// </summary>
         [NameInMap("Regions")]
         [Validation(Required=false)]
         public List<string> Regions { get; set; }
+
+        /// <summary>
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
 
         /// <summary>
         /// <para>The ID of the AK parameter. Valid values:</para>
@@ -166,7 +174,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// </list>
         /// </description></item>
         /// <item><description><list type="bullet">
-        /// <item><description><b>OracleCloud</b>: the OCID of the sub-user</description></item>
+        /// <item><description><b>OracleCloud</b>: the OCID of the sub-account</description></item>
         /// </list>
         /// </description></item>
         /// <item><description><list type="bullet">
@@ -182,13 +190,13 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// </list>
         /// </description></item>
         /// <item><description><list type="bullet">
-        /// <item><description><b>StateCloud</b>: the AccessKey ID of the sub-account</description></item>
+        /// <item><description><b>StateCloud</b>: the AccessKey ID of the sub-account<remarks>
+        /// <para>If AkType is set to <b>primary</b>, this value is the SecretID of the primary account for the third-party cloud. If AkType is set to <b>sub</b>, this value is the AccessKey ID of the sub-account for the third-party cloud. For <b>Azure</b>, this value is not differentiated and is the <b>appId</b> of the authentication information. Google Cloud is connected through a service account, and AkType defaults to <b>sub</b>. This value is obtained from the private_key_id property in the JSON-formatted service key file. If the vendor is <b>OracleCloud</b>, this value is the OCID of the sub-account.</para>
+        /// </remarks>
+        /// </description></item>
         /// </list>
         /// </description></item>
         /// </list>
-        /// <remarks>
-        /// <para>If AkType is set to <b>primary</b>, this value is the SecretID of the primary account in the third-party cloud. If AkType is set to <b>sub</b>, this value is the AccessKey ID of the sub-account in the third-party cloud. For <b>Azure</b>, this parameter is not differentiated and the value is the <b>appId</b> of the authentication information. Google Cloud is connected through a service account, and AkType defaults to sub. The value is obtained from the private_key_id property of the JSON-formatted service key file. If the vendor is <b>OracleCloud</b>, this value is the OCID of the sub-user.</para>
-        /// </remarks>
         /// 
         /// <b>Example:</b>
         /// <para>S3D6c4O***</para>
@@ -251,7 +259,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// </list>
         /// </description></item>
         /// <item><description><list type="bullet">
-        /// <item><description><b>OracleCloud</b>: the private_key of the sub-user</description></item>
+        /// <item><description><b>OracleCloud</b>: the private_key of the sub-account</description></item>
         /// </list>
         /// </description></item>
         /// <item><description><list type="bullet">
@@ -268,7 +276,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// </description></item>
         /// <item><description><list type="bullet">
         /// <item><description><b>StateCloud</b>: the SecretAccessKey of the sub-account<remarks>
-        /// <para>If AkType is set to <b>primary</b>, this value is the Secret Access Key of the primary account in the third-party cloud. If AkType is set to <b>sub</b>, this value is the Secret Access Key of the sub-account in the third-party cloud. For <b>Azure</b>, this parameter is not differentiated and the value is the <b>password</b> of the authentication information. Google Cloud is connected through a service account, and AkType defaults to sub. The value is obtained from the private_key property of the JSON-formatted service key file. For <b>OracleCloud</b>, the value is obtained from the content of the corresponding private key file.</para>
+        /// <para>If AkType is set to <b>primary</b>, this value is the Secret Access Key of the primary account for the third-party cloud. If AkType is set to <b>sub</b>, this value is the Secret Access Key of the sub-account for the third-party cloud. For <b>Azure</b>, this value is not differentiated and is the <b>password</b> of the authentication information. Google Cloud is connected through a service account, and AkType defaults to <b>sub</b>. This value is obtained from the private_key property in the JSON-formatted service key file. For <b>OracleCloud</b>, this value is obtained from the content of the corresponding private key file.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -299,7 +307,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The list of subscription IDs.</para>
         /// <remarks>
-        /// <para><b>[Deprecated]</b> This parameter is no longer valid.</para>
+        /// <para>This parameter is no longer valid.</para>
         /// </remarks>
         /// </summary>
         [NameInMap("SubscriptionIds")]
@@ -322,7 +330,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The name of the AK account.</para>
         /// <remarks>
-        /// <para>This parameter is used to identify the account to which the third-party server assets belong.</para>
+        /// <para>This parameter is used to identify the account to which the third-party host assets belong.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -335,7 +343,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The account name corresponding to the SecretId.</para>
         /// <remarks>
-        /// <para>This parameter is required when the <b>Vendor</b> to which the <b>SecretId</b> belongs is <b>UCloud</b>.</para>
+        /// <para>This parameter is required when the <b>Vendor</b> of the <b>SecretId</b> is <b>UCloud</b>.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

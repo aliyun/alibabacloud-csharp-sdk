@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public DescribePropertyScaItemResponseBodyPageInfo PageInfo { get; set; }
         public class DescribePropertyScaItemResponseBodyPageInfo : TeaModel {
             /// <summary>
-            /// <para>The number of entries returned on the current page.</para>
+            /// <para>The number of middleware Asset Fingerprints entries returned on the current page.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? Count { get; set; }
 
             /// <summary>
-            /// <para>The page number of the returned page.</para>
+            /// <para>The current page number during paging in a paged query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? CurrentPage { get; set; }
 
             /// <summary>
-            /// <para>The number of entries returned per page.</para>
+            /// <para>The number of middleware Asset Fingerprints entries returned on each page during paging in a paged query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? PageSize { get; set; }
 
             /// <summary>
-            /// <para>The total number of entries returned.</para>
+            /// <para>The total number of middleware Asset Fingerprints entries returned.</para>
             /// 
             /// <b>Example:</b>
             /// <para>27</para>
@@ -59,14 +59,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>An array that consists of the information about middleware fingerprints.</para>
+        /// <para>The middleware Asset Fingerprints entries.</para>
         /// </summary>
         [NameInMap("PropertyItems")]
         [Validation(Required=false)]
         public List<DescribePropertyScaItemResponseBodyPropertyItems> PropertyItems { get; set; }
         public class DescribePropertyScaItemResponseBodyPropertyItems : TeaModel {
             /// <summary>
-            /// <para>The type of the middleware, database, or web service. Valid values:</para>
+            /// <para>The type of the middleware, database, or web service. Valid values:  </para>
             /// <list type="bullet">
             /// <item><description><b>system_service</b>: system service</description></item>
             /// <item><description><b>software_library</b>: software library</description></item>
@@ -85,7 +85,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string BizType { get; set; }
 
             /// <summary>
-            /// <para>The number of servers on which the middleware is run.</para>
+            /// <para>The number of servers associated with the middleware.</para>
             /// 
             /// <b>Example:</b>
             /// <para>23</para>
@@ -117,7 +117,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request, which is used to locate and troubleshoot issues.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>3F4236AB-7070-538D-85EB-98EBFE6C****</para>

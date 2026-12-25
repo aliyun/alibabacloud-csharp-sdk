@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string DomainName { get; set; }
 
             /// <summary>
-            /// <para>The time when the repository was created. The time is in the yyyy-MM-dd HH:mm:ss format.</para>
+            /// <para>The creation time. The time is in the yyyy-MM-dd HH:mm:ss format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2022-10-16 18:17:16</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string GmtCreate { get; set; }
 
             /// <summary>
-            /// <para>The time when the repository was updated. The time is in the yyyy-MM-dd HH:mm:ss format.</para>
+            /// <para>The update time. The time is in the yyyy-MM-dd HH:mm:ss format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2022-11-21 10:40:01</para>
@@ -91,7 +91,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Password { get; set; }
 
             /// <summary>
-            /// <para>The retention period of the asset in days.</para>
+            /// <para>The retention period of the asset, in days.</para>
             /// 
             /// <b>Example:</b>
             /// <para>30</para>
@@ -230,7 +230,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The time taken to create the repository, in seconds.</para>
+        /// <para>The time consumed by the creation, in seconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

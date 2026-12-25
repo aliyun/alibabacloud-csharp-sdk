@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ListUninstallAegisMachinesRequest : TeaModel {
         /// <summary>
-        /// <para>The page number of the first page to display in the query results. Default value: <b>1</b>, which indicates that the query results are displayed from page 1.</para>
+        /// <para>The number of the page to return. Default value: <b>1</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>4</para>
@@ -22,7 +22,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The operating system.</para>
         /// <remarks>
-        /// <para>You can call the <a href="~~DescribeCriteria~~">DescribeCriteria</a> operation to obtain supported operating systems from the <b>Values</b> of the item whose <b>Name</b> is <b>osType</b>.</para>
+        /// <para>You can call the <a href="~~DescribeCriteria~~">DescribeCriteria</a> operation and set <b>Name</b> to <b>osType</b> to query the supported operating systems from the <b>Values</b> field.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -33,7 +33,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Os { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page in a paged query. Default value: <b>5</b>, which indicates that 5 entries are displayed per page.</para>
+        /// <para>The Settings for paging in a paged query specify the number of backup files to return on each page. Default value: <b>5</b>, which indicates that 5 backup files are displayed on each page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>5</para>
@@ -45,7 +45,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The region where the server resides.</para>
         /// <remarks>
-        /// <para>You can call the <a href="~~DescribeCriteria~~">DescribeCriteria</a> operation to obtain supported regions from the <b>Values</b> of the item whose <b>Name</b> is <b>regionId</b>.</para>
+        /// <para>You can call the <a href="~~DescribeCriteria~~">DescribeCriteria</a> operation and set <b>Name</b> to <b>regionId</b> to query the supported regions from the <b>Values</b> field.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -58,7 +58,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The region where the server resides.</para>
         /// <remarks>
-        /// <para>You can call the <a href="~~DescribeCriteria~~">DescribeCriteria</a> operation to obtain supported regions from the <b>Values</b> of the item whose <b>Name</b> is <b>regionId</b>.</para>
+        /// <para>You can call the <a href="~~DescribeCriteria~~">DescribeCriteria</a> operation and set <b>Name</b> to <b>regionId</b> to query the supported regions from the <b>Values</b> field.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -78,8 +78,12 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [Validation(Required=false)]
         public string Remark { get; set; }
 
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
         /// <summary>
-        /// <para>The IP address of the access source.</para>
+        /// <para>The source IP address.</para>
         /// 
         /// <b>Example:</b>
         /// <para>180.113.XX.XX</para>
@@ -92,10 +96,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <para>The server vendor. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>0</b>: Alibaba Cloud asset</description></item>
-        /// <item><description><b>1</b>: non-cloud asset</description></item>
+        /// <item><description><b>1</b>: non-Alibaba Cloud asset</description></item>
         /// <item><description><b>2</b>: IDC asset</description></item>
-        /// <item><description><b>3</b>, <b>4</b>, <b>5</b>, <b>7</b>: third-party cloud asset</description></item>
-        /// <item><description><b>8</b>: lightweight asset.</description></item>
+        /// <item><description><b>3</b>, <b>4</b>, <b>5</b>, and <b>7</b>: asset from another cloud provider</description></item>
+        /// <item><description><b>8</b>: lightweight asset</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

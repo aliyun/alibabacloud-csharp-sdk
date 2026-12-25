@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The policy content in JSON format. Valid keys:</para>
+        /// <para>The content of the policy. The value is in JSON format. Valid keys:</para>
         /// <list type="bullet">
         /// <item><description><b>policyMode</b>: the policy type. Default value: requireAttestor.</description></item>
         /// <item><description><b>requiredAttestors</b>: the required attestors.</description></item>
@@ -46,7 +46,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Policy { get; set; }
 
         /// <summary>
-        /// <para>The remark.</para>
+        /// <para>The remarks.</para>
         /// <remarks>
         /// <para>Note: This parameter is actually required. If it is not provided, the API returns InvalidParam (HTTP 400) with the error message The parameter Remark should not be empty.</para>
         /// </remarks>
@@ -59,6 +59,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Remark { get; set; }
 
         /// <summary>
+        /// <para>The ID of the member account in the resource folder (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
         /// <b>Example:</b>
         /// <para>127608589417****</para>
         /// </summary>
@@ -81,10 +86,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string SourceIp { get; set; }
 
         /// <summary>
-        /// <para>The policy status. Valid values:</para>
+        /// <para>The status of the policy. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>enabled</b>: Enables the policy.</description></item>
-        /// <item><description><b>disabled</b>: Disables the policy.</description></item>
+        /// <item><description><b>enabled</b>: enables the policy.</description></item>
+        /// <item><description><b>disabled</b>: disables the policy.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

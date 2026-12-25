@@ -10,17 +10,25 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class GetPropertyScheduleConfigRequest : TeaModel {
         /// <summary>
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
+        /// <summary>
         /// <para>The type of Asset Fingerprints for which the automatic collection frequency is configured. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>scheduler_port_period</b>: listening port</description></item>
-        /// <item><description><b>scheduler_process_period</b>: running process</description></item>
-        /// <item><description><b>scheduler_account_period</b>: account asset</description></item>
-        /// <item><description><b>scheduler_software_period</b>: software asset</description></item>
-        /// <item><description><b>scheduler_cron_period</b>: scheduled node</description></item>
+        /// <item><description><b>scheduler_port_period</b>: listening ports</description></item>
+        /// <item><description><b>scheduler_process_period</b>: running processes</description></item>
+        /// <item><description><b>scheduler_account_period</b>: account assets</description></item>
+        /// <item><description><b>scheduler_software_period</b>: software assets</description></item>
+        /// <item><description><b>scheduler_cron_period</b>: scheduled nodes</description></item>
         /// <item><description><b>scheduler_sca_period</b>: middleware</description></item>
-        /// <item><description><b>scheduler_autorun_period</b>: startup item</description></item>
-        /// <item><description><b>scheduler_lkm_period</b>: kernel module</description></item>
-        /// <item><description><b>scheduler_sca_proxy_period</b>: website</description></item>
+        /// <item><description><b>scheduler_autorun_period</b>: startup items</description></item>
+        /// <item><description><b>scheduler_lkm_period</b>: kernel modules</description></item>
+        /// <item><description><b>scheduler_sca_proxy_period</b>: web sites</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

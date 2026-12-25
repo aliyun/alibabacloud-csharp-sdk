@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class CreateHoneypotProbeBindRequest : TeaModel {
         /// <summary>
-        /// <para>The list of port bindings.</para>
+        /// <para>The list of bound ports.</para>
         /// </summary>
         [NameInMap("BindPortList")]
         [Validation(Required=false)]
@@ -91,9 +91,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The ID of the honeypot.</para>
+        /// <para>The honeypot ID.</para>
         /// <remarks>
-        /// <para>You can call the <a href="~~ListHoneypot~~">ListHoneypot</a> operation to obtain the value of this parameter.
+        /// <para>You can call the <a href="~~ListHoneypot~~">ListHoneypot</a> operation to obtain this value.
         /// This parameter is required. If you do not specify this parameter, the API returns InternalError(400).</para>
         /// </remarks>
         /// 
@@ -107,8 +107,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The language of the request and response. Default value: <b>zh</b>. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>zh</b>: Chinese.</description></item>
-        /// <item><description><b>en</b>: English.</description></item>
+        /// <item><description><b>zh</b>: Chinese</description></item>
+        /// <item><description><b>en</b>: English</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -119,9 +119,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The ID of the probe.</para>
+        /// <para>The probe ID.</para>
         /// <remarks>
-        /// <para>You can call the <a href="~~ListHoneypotProbe~~">ListHoneypotProbe</a> operation to obtain the value of this parameter.
+        /// <para>You can call the <a href="~~ListHoneypotProbe~~">ListHoneypotProbe</a> operation to obtain this parameter.
         /// This parameter is required. If you do not specify this parameter, the API returns InvalidParam(400).</para>
         /// </remarks>
         /// 
@@ -133,6 +133,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string ProbeId { get; set; }
 
         /// <summary>
+        /// <para>The ID of the member accounts in the resource folder (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
         /// <b>Example:</b>
         /// <para>127608589417****</para>
         /// </summary>

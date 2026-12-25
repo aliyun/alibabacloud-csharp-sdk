@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ListHoneypotNodeResponseBody : TeaModel {
         /// <summary>
-        /// <para>The result code. A value of <b>200</b> indicates that the call was successful. Any other value indicates that the call failed. You can use this field to troubleshoot the failure.</para>
+        /// <para>The result code. A value of <b>200</b> indicates success, while other values indicate failure. You can use this field to determine the cause of the failure.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <para>Specifies whether the honeypot is allowed to access the Internet. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>true</b>: Allowed.</description></item>
-            /// <item><description><b>false</b>: Not allowed.</description></item>
+            /// <item><description><b>false</b>: Prohibited.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public bool? AllowHoneypotAccessInternet { get; set; }
 
             /// <summary>
-            /// <para>The time when the node was created. The time is in the YYYY-MM-DD HH:mm:ss format.</para>
+            /// <para>The time when the node was created. The format is YYYY-MM-DD HH:mm:ss.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2022-08-04 15:52:56</para>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The type of the node. Default value: <b>false</b>. Valid values:</para>
+            /// <para>The node type. Default value: <b>false</b>. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>false</b>: Non-default.</description></item>
             /// <item><description><b>true</b>: Default.</description></item>
@@ -85,7 +85,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? HoneypotTotalCount { get; set; }
 
             /// <summary>
-            /// <para>The number of honeypots in use.</para>
+            /// <para>The number of used honeypots.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -95,7 +95,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? HoneypotUsedCount { get; set; }
 
             /// <summary>
-            /// <para>The ID of the node.</para>
+            /// <para>The node ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>7d110ca6-05ee-4149-8042-13ad1a41fd****</para>
@@ -115,7 +115,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string NodeIp { get; set; }
 
             /// <summary>
-            /// <para>The name of the node.</para>
+            /// <para>The node name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cyct_cnymu</para>
@@ -135,7 +135,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? ProbeTotalCount { get; set; }
 
             /// <summary>
-            /// <para>The number of probes in use.</para>
+            /// <para>The number of used probes.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -145,7 +145,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? ProbeUsedCount { get; set; }
 
             /// <summary>
-            /// <para>The list of allowed CIDR blocks.</para>
+            /// <para>The collection of allowed CIDR blocks.</para>
             /// </summary>
             [NameInMap("SecurityGroupProbeIpList")]
             [Validation(Required=false)]
@@ -168,8 +168,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>Specifies whether the node can be upgraded. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>false</b>: The node cannot be upgraded.</description></item>
-            /// <item><description><b>true</b>: The node can be upgraded.</description></item>
+            /// <item><description><b>false</b>: No.</description></item>
+            /// <item><description><b>true</b>: Yes.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -209,7 +209,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public ListHoneypotNodeResponseBodyPageInfo PageInfo { get; set; }
         public class ListHoneypotNodeResponseBodyPageInfo : TeaModel {
             /// <summary>
-            /// <para>The number of entries returned on the current page in a paging query.</para>
+            /// <para>The number of entries displayed on the current page for paging.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -219,7 +219,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? Count { get; set; }
 
             /// <summary>
-            /// <para>The current page number returned for a paging query.</para>
+            /// <para>The current page number displayed for paging.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -229,7 +229,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? CurrentPage { get; set; }
 
             /// <summary>
-            /// <para>The maximum number of entries to return per page in a paging query.</para>
+            /// <para>The maximum number of entries per page displayed for paging.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -251,7 +251,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request. This ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.</para>
+        /// <para>The ID of the request. It is a unique identifier generated by Alibaba Cloud for the request and can be used for troubleshooting.</para>
         /// 
         /// <b>Example:</b>
         /// <para>337BEA70-B03D-5370-8420-436F3FCD9924</para>
@@ -261,7 +261,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the API call was successful. Valid values:</para>
+        /// <para>Indicates whether the API call was successful. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>true</b>: Successful.</description></item>
         /// <item><description><b>false</b>: Failed.</description></item>

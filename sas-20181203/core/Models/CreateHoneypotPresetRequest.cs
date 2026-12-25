@@ -35,11 +35,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The custom parameters of the honeypot template. The value is a JSON string that contains the following fields:</para>
+        /// <para>The custom parameters of the honeypot template, formatted as a JSON string. The string includes the following fields:</para>
         /// <list type="bullet">
-        /// <item><description><b>portrait_option</b>: social tracing</description></item>
-        /// <item><description><b>burp</b>: Burp countermeasure</description></item>
-        /// <item><description><b>trojan_git</b>: Git countermeasure</description></item>
+        /// <item><description><b>portrait_option</b>: Social tracing</description></item>
+        /// <item><description><b>burp</b>: Burp countermeasures</description></item>
+        /// <item><description><b>trojan_git</b>: Git countermeasures</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -76,6 +76,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string PresetName { get; set; }
 
         /// <summary>
+        /// <para>The ID of the member accounts in the resource folder (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
         /// <b>Example:</b>
         /// <para>127608589417****</para>
         /// </summary>

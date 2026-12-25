@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DescribeImageRepoListRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies the number of the page to return. Default value: <b>1</b>, which indicates the first page.</para>
+        /// <para>Specifies the page number of the returned results. Default value: <b>1</b>, which indicates the first page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -64,9 +64,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string OperateType { get; set; }
 
         /// <summary>
-        /// <para>Specifies the maximum number of entries to return on each page in a paging query. Default value: 20. If this parameter is left empty, 20 entries are returned by default.</para>
+        /// <para>Specifies the maximum number of entries to return on each page during paging in a paged query. Default value: 20. If this parameter is left empty, 20 entries are returned by default.</para>
         /// <remarks>
-        /// <para>Do not leave this parameter empty.</para>
+        /// <para>Do not leave PageSize empty.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -96,11 +96,15 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [Validation(Required=false)]
         public string RepoNamespace { get; set; }
 
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
         /// <summary>
         /// <para>Specifies whether the item is selected. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>0</b>: no.</description></item>
-        /// <item><description><b>1</b>: yes.</description></item>
+        /// <item><description><b>0</b>: not selected.</description></item>
+        /// <item><description><b>1</b>: selected.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

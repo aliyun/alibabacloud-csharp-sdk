@@ -18,11 +18,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         ///   }
         /// ]
         /// </c></pre>
-        /// <para><b>- name</b>: the name of the condition. Valid values:</para>
+        /// <para><b>- name</b>: The condition name. Supported conditions:</para>
         /// <list type="bullet">
-        /// <item><description><b>ruleName</b>: the name of the rule</description></item>
+        /// <item><description><b>ruleName</b>: The rule name.</description></item>
         /// </list>
-        /// <para><b>- value</b>: the value of the condition</para>
+        /// <para><b>- value</b>: The condition value.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[{&quot;name&quot;: &quot;name&quot;, &quot;value&quot;: &quot;test-1818&quot;}]</para>
@@ -43,7 +43,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>Specifies the language of the request and response. Default value: <b>zh</b>. Valid values:</para>
+        /// <para>Specifies the language type for requests and responses. Default value: <b>zh</b>. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>zh</b>: Chinese</description></item>
         /// <item><description><b>en</b>: English</description></item>
@@ -68,10 +68,18 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The type of the rule. Valid values:</para>
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
+        /// <summary>
+        /// <para>The rule type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>0</b>: custom rule</description></item>
-        /// <item><description><b>1</b>: built-in rule</description></item>
+        /// <item><description><b>0</b>: custom</description></item>
+        /// <item><description><b>1</b>: built-in</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

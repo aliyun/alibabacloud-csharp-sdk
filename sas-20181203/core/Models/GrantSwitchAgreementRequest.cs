@@ -10,12 +10,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class GrantSwitchAgreementRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether you agree to the data migration from the Hong Kong (China) region to the Singapore data center. Valid values:</para>
+        /// <para>Specifies whether to agree to the data migration from the Hong Kong (China) region to the Singapore data center. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>true</b>: Agree.</para>
-        /// </description></item>
-        /// <item><description><para><b>false</b>: Disagree.</para>
-        /// </description></item>
+        /// <item><description><b>true</b>: Agree.</description></item>
+        /// <item><description><b>false</b>: Disagree.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -26,10 +24,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public bool? IsAgree { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the user confirms that the data migration from the Hong Kong (China) region to the Singapore data center has been completed.</para>
+        /// <para>Specifies whether the user has confirmed the data migration from the Hong Kong (China) region to the Singapore data center. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: Confirmed. The user has confirmed that the data migration from the Hong Kong (China) region to the Singapore data center has been completed, and the notification pop-up window no longer needs to be displayed.</description></item>
-        /// <item><description><b>false</b>: Not confirmed. The user has not confirmed that the data migration from the Hong Kong (China) region to the Singapore data center has been completed, and the notification pop-up window still needs to be displayed.</description></item>
+        /// <item><description><b>true</b>: Confirmed. The user has confirmed the data migration from the Hong Kong (China) region to the Singapore data center, and no notification pop-up is displayed subsequently.</description></item>
+        /// <item><description><b>false</b>: Not confirmed. The user has not confirmed the data migration from the Hong Kong (China) region to the Singapore data center, and the notification pop-up is still displayed subsequently.</description></item>
         /// </list>
         /// </summary>
         [NameInMap("IsConfirmed")]
@@ -37,12 +35,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public bool? IsConfirmed { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to schedule data migration of data from the Hong Kong (China) region to the Singapore data center within 24 hours. Valid values:</para>
+        /// <para>Specifies whether to schedule the data migration from the Hong Kong (China) region to the Singapore data center within 24 hours. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>true</b>: Schedule the switch within 24 hours.</para>
-        /// </description></item>
-        /// <item><description><para><b>false</b>: Do not schedule. For users who have cloud services in the Hong Kong (China) region, data migration will be automatically completed on March 5, 2026. For users who do not have cloud services in the Hong Kong (China) region, data migration will be automatically completed on November 17, 2025.</para>
-        /// </description></item>
+        /// <item><description><b>true</b>: Schedules the switchover within 24 hours.</description></item>
+        /// <item><description><b>false</b>: Does not schedule the switchover. For users who have cloud services in the Hong Kong (China) region, data migration is automatically completed on March 5, 2026. For users who do not have cloud services in the Hong Kong (China) region, data migration is automatically completed on November 17, 2025.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -53,9 +49,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public bool? IsImmediate { get; set; }
 
         /// <summary>
-        /// <para>The language type for the request and response messages. Default value: <b>zh</b>. Valid values:</para>
+        /// <para>The language of the request and response. Default value: <b>zh</b>. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>zh</b>: Chinese</description></item>
+        /// <item><description><b>zh</b>: Chinese.</description></item>
         /// <item><description><b>en</b>: English.</description></item>
         /// </list>
         /// 
@@ -66,10 +62,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [Validation(Required=false)]
         public string Lang { get; set; }
 
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
         /// <summary>
-        /// <para>The switch type. Valid values:</para>
+        /// <para>The switchover type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>sg_switch</b>: data migration from the Hong Kong (China) region to the Singapore data center.</description></item>
+        /// <item><description><b>sg_switch</b>: Performs data migration from the Hong Kong (China) region to the Singapore data center.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ListMultiUserInstancesRequest : TeaModel {
         /// <summary>
-        /// <para>The number of rows per page for paging. The maximum value is 100. Valid values: 10 to 100. Default value: 10.</para>
+        /// <para>The number of entries to return per page. Maximum value: 100. Valid values: 10 to 100. Default value: 10.</para>
         /// 
         /// <b>Example:</b>
         /// <para>50</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>Used for paging. Leave this parameter empty for the first request. For subsequent requests, specify the NextToken value returned in the previous response.</para>
+        /// <para>The token for paged queries. Leave this parameter empty for the first request. For subsequent requests, specify the NextToken value returned in the previous response.</para>
         /// 
         /// <b>Example:</b>
         /// <para>CAESGgoSChAKDGNvbXBsZXRlVGltZRABCgQiAggAGAAiQAoJAB4SwmEAAAAACjMDLgAAADFTNzMyZDMwMzAzMDM0NzY3YTZjNjI3NjZmNmU3MjcxNjk3NDY5MzY3MjY4****</para>
@@ -28,6 +28,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [NameInMap("NextToken")]
         [Validation(Required=false)]
         public string NextToken { get; set; }
+
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
 
     }
 

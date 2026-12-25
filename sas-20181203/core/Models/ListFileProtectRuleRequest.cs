@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries per page in a paging query.</para>
+        /// <para>Specifies the maximum number of entries to return per page in a paging query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -63,12 +63,16 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [Validation(Required=false)]
         public string Platform { get; set; }
 
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
         /// <summary>
-        /// <para>The action of the rule on the client. Valid values:</para>
+        /// <para>The action that the rule takes on the client. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>pass: allow</para>
+        /// <item><description><para>pass: Allow.</para>
         /// </description></item>
-        /// <item><description><para>alert: alert</para>
+        /// <item><description><para>alert: Alert.</para>
         /// </description></item>
         /// </list>
         /// 

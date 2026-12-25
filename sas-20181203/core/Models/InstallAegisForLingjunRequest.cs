@@ -10,7 +10,15 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class InstallAegisForLingjunRequest : TeaModel {
         /// <summary>
-        /// <para>The list of unique UUIDs for Lingjun bare metal servers.</para>
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
+        /// <summary>
+        /// <para>The list of UUIDs that uniquely identify the Lingjun bare metal instances.</para>
         /// </summary>
         [NameInMap("Uuids")]
         [Validation(Required=false)]

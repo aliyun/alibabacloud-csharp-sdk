@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DescribeImageFixCycleConfigResponseBody : TeaModel {
         /// <summary>
-        /// <para>The returned data.</para>
+        /// <para>The response data.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
@@ -43,8 +43,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The scope of scheduled image repair. This parameter is in JSON format and contains the following fields:</para>
             /// <list type="bullet">
-            /// <item><description><b>type</b>: The target type, which is fixed to repo.</description></item>
-            /// <item><description><b>target</b>: The target content, in the format of namespace/image repository.</description></item>
+            /// <item><description><b>type</b>: The target type, fixed to repo.</description></item>
+            /// <item><description><b>target</b>: The target content. Format: namespace/image repository.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

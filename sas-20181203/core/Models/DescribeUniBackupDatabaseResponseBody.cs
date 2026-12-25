@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DescribeUniBackupDatabaseResponseBody : TeaModel {
         /// <summary>
-        /// <para>The list of database details.</para>
+        /// <para>The list of databases.</para>
         /// </summary>
         [NameInMap("DatabaseList")]
         [Validation(Required=false)]
@@ -19,10 +19,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The status of the database client agent. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>UNKNOWN</b>: unknown.</description></item>
-            /// <item><description><b>INSTALLED</b>: installed.</description></item>
-            /// <item><description><b>INSTALL_FAILED</b>: installation failed.</description></item>
-            /// <item><description><b>UNINSTALL_FAILED</b>: uninstallation failed.</description></item>
+            /// <item><description><b>UNKNOWN</b>: unknown</description></item>
+            /// <item><description><b>INSTALLED</b>: installed</description></item>
+            /// <item><description><b>INSTALL_FAILED</b>: installation failed</description></item>
+            /// <item><description><b>UNINSTALL_FAILED</b>: uninstallation failed</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -33,10 +33,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string AgentStatus { get; set; }
 
             /// <summary>
-            /// <para>The method used to create the database. Valid values:</para>
+            /// <para>The product that created the database. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>HBR</b>: Cloud Backup.</description></item>
-            /// <item><description><b>AEGIS</b>: Security Center.</description></item>
+            /// <item><description><b>HBR</b>: Cloud Backup</description></item>
+            /// <item><description><b>AEGIS</b>: Security Center</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string CreatedByProduct { get; set; }
 
             /// <summary>
-            /// <para>The name of the database.</para>
+            /// <para>The database name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>apns_tt180</para>
@@ -57,11 +57,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string DatabaseName { get; set; }
 
             /// <summary>
-            /// <para>The type of the database. Valid values:</para>
+            /// <para>The database type. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>MYSQL</b></description></item>
             /// <item><description><b>MSSQL</b></description></item>
-            /// <item><description><b>Oracle</b>.</description></item>
+            /// <item><description><b>Oracle</b></description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -72,7 +72,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string DatabaseType { get; set; }
 
             /// <summary>
-            /// <para>The version of the database.</para>
+            /// <para>The database version.</para>
             /// 
             /// <b>Example:</b>
             /// <para>12.0.4100.1</para>
@@ -102,7 +102,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string InstanceName { get; set; }
 
             /// <summary>
-            /// <para>The unique identifier of the database backup client on the server.</para>
+            /// <para>The UUID of the database backup client on the server.</para>
             /// 
             /// <b>Example:</b>
             /// <para>85878b284df911ec800000163e19****</para>
@@ -122,10 +122,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? PolicyId { get; set; }
 
             /// <summary>
-            /// <para>The instance status of the ECS instance. Valid values:</para>
+            /// <para>The ECS instance status. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>Stopped</b>: stopped.</description></item>
-            /// <item><description><b>Running</b>: running.</description></item>
+            /// <item><description><b>Stopped</b>: stopped</description></item>
+            /// <item><description><b>Running</b>: running</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -145,7 +145,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public DescribeUniBackupDatabaseResponseBodyPageInfo PageInfo { get; set; }
         public class DescribeUniBackupDatabaseResponseBodyPageInfo : TeaModel {
             /// <summary>
-            /// <para>The number of databases on the current page.</para>
+            /// <para>The number of databases returned on the current page.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -155,7 +155,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? Count { get; set; }
 
             /// <summary>
-            /// <para>The page number of the current page in a paging query.</para>
+            /// <para>The current page number in a paging query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -165,7 +165,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? CurrentPage { get; set; }
 
             /// <summary>
-            /// <para>The number of databases per page in a paging query.</para>
+            /// <para>The number of databases returned per page in a paging query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -175,7 +175,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? PageSize { get; set; }
 
             /// <summary>
-            /// <para>The total number of databases.</para>
+            /// <para>The total number of databases returned.</para>
             /// 
             /// <b>Example:</b>
             /// <para>25</para>
@@ -187,7 +187,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The request ID. Alibaba Cloud generates a unique identifier for each request. You can use the request ID to troubleshoot issues.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>09969D2C-4FAD-429E-BFBF-9A60DEF8****</para>

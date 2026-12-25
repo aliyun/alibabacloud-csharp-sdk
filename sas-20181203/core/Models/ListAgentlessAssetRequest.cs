@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ListAgentlessAssetRequest : TeaModel {
         /// <summary>
-        /// <para>The page number of the current page during paging in a paged query.</para>
+        /// <para>The page number of the current page during paging for a paged query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -63,7 +63,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string InstanceName { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries to return on each page during paging in a paged query.</para>
+        /// <para>The maximum number of entries to return per page during paging for a paged query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -83,6 +83,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Platform { get; set; }
 
         /// <summary>
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
+        /// <summary>
         /// <para>The region ID.</para>
         /// 
         /// <b>Example:</b>
@@ -93,13 +101,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string ScanRegionId { get; set; }
 
         /// <summary>
-        /// <para>The object type of the detection. Valid values:</para>
+        /// <para>The object type. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><para><b>3</b>: user snapshot</para>
         /// </description></item>
         /// <item><description><para><b>4</b>: custom image</para>
         /// </description></item>
         /// </list>
+        /// <para>This parameter is required. If this parameter is not specified, the service returns InvalidTargetTypeParam (HTTP 400).</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

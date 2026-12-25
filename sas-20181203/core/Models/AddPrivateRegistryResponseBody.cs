@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public AddPrivateRegistryResponseBodyData Data { get; set; }
         public class AddPrivateRegistryResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The user ID.</para>
+            /// <para>The ID of the user.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1766185894104***</para>
@@ -107,8 +107,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The type of the image repository. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>harbor</b>: harbor environment.</description></item>
-            /// <item><description><b>quay</b>: quay environment.</description></item>
+            /// <item><description><b>harbor</b>: Harbor environment.</description></item>
+            /// <item><description><b>quay</b>: Quay environment.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -119,7 +119,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string RegistryType { get; set; }
 
             /// <summary>
-            /// <para>The version of the image repository. Default value: <b>-</b>. Valid values:</para>
+            /// <para>The version of the image repository. Default value: -. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>-</b>: Default.</description></item>
             /// <item><description><b>V1</b>: Version 1.0.</description></item>
