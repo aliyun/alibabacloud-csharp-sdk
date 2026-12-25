@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 {
     public class ListDatabaseUserPermssionsRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the database.</para>
+        /// <para>The database ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public bool? Logic { get; set; }
 
         /// <summary>
-        /// <para>The number of the page to return.</para>
+        /// <para>The page number.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries to return on each page.</para>
+        /// <para>The number of entries per page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -51,11 +51,11 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The type of the permission. Valid values:</para>
+        /// <para>The permission type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>DATABASE: permissions on databases</description></item>
-        /// <item><description>TABLE: permissions on tables</description></item>
-        /// <item><description>COLUMN: permissions on fields</description></item>
+        /// <item><description>DATABASE: database permissions.</description></item>
+        /// <item><description>TABLE: table permissions.</description></item>
+        /// <item><description>COLUMN: column permissions.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -67,9 +67,9 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string PermType { get; set; }
 
         /// <summary>
-        /// <para>The ID of the tenant.</para>
+        /// <para>The tenant ID.</para>
         /// <remarks>
-        /// <para>: To view the ID of the tenant, log on to the Data Management (DMS) console and move the pointer over the profile picture in the upper-right corner. For more information, see <a href="https://help.aliyun.com/document_detail/181330.html">Manage DMS tenants</a>.</para>
+        /// <para>You can obtain the tenant ID by moving the pointer over the profile picture in the upper-right corner of the console. For more information, see <a href="https://help.aliyun.com/document_detail/181330.html">View tenant information</a>.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 {
     public class CreateDataImportOrderResponseBody : TeaModel {
         /// <summary>
-        /// <para>The ID of the ticket.</para>
+        /// <para>The ticket creation result.</para>
         /// </summary>
         [NameInMap("CreateOrderResult")]
         [Validation(Required=false)]
         public List<long?> CreateOrderResult { get; set; }
 
         /// <summary>
-        /// <para>The error code returned if the request fails.</para>
+        /// <para>The error code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>UnknownError</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string ErrorCode { get; set; }
 
         /// <summary>
-        /// <para>The error message returned if the request fails.</para>
+        /// <para>The error message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>UnknownError</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string ErrorMessage { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0C1CB646-1DE4-4AD0-B4A4-7D47DD52E931</para>

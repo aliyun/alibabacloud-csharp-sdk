@@ -166,7 +166,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             /// </list>
             /// 
             /// <b>Example:</b>
-            /// <para>Ticket - 1\<em>\</em>\<em>\</em></para>
+            /// <para>Ticket-1****</para>
             /// </summary>
             [NameInMap("TargetName")]
             [Validation(Required=false)]

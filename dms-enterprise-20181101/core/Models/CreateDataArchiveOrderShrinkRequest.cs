@@ -14,7 +14,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>test</para>
+        /// <para>Business test</para>
         /// </summary>
         [NameInMap("Comment")]
         [Validation(Required=false)]

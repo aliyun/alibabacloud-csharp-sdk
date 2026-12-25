@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 {
     public class ListDataImportSQLPreCheckDetailRequest : TeaModel {
         /// <summary>
-        /// <para>The ticket ID. You can call the <a href="https://help.aliyun.com/document_detail/144643.html">ListOrders</a> operation to query the ticket ID.</para>
+        /// <para>The ticket ID. You can call the <a href="https://help.aliyun.com/document_detail/144643.html">ListOrders</a> operation to obtain the value of this parameter.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public long? OrderId { get; set; }
 
         /// <summary>
-        /// <para>The page number. Pages start from page 1.</para>
+        /// <para>The page number. Pages start from 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -41,15 +41,15 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public long? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The type of the SQL statement. Valid values:</para>
+        /// <para>The SQL type. Valid values for common SQL types:</para>
         /// <list type="bullet">
-        /// <item><description><b>SELECT</b></description></item>
-        /// <item><description><b>INSERT</b></description></item>
-        /// <item><description><b>DELETE</b></description></item>
-        /// <item><description><b>CREATE_TABLE</b></description></item>
+        /// <item><description><b>SELECT</b>: query</description></item>
+        /// <item><description><b>INSERT</b>: insert</description></item>
+        /// <item><description><b>DELETE</b>: delete</description></item>
+        /// <item><description><b>CREATE_TABLE</b>: create table</description></item>
         /// </list>
         /// <remarks>
-        /// <para>You can log on to the Data Management (DMS) console and choose <b>Security and Specifications</b> &gt; <b>Operation Audit</b> in the top navigation bar to view more types of SQL statements.</para>
+        /// <para>You can choose <b>Security and Specifications</b> &gt; <b>Operation Audit</b> in the top navigation bar to view more SQL types.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -60,13 +60,13 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string SqlType { get; set; }
 
         /// <summary>
-        /// <para>The state of the ticket. If you leave this parameter empty, all the states are queried by default. Valid values:</para>
+        /// <para>The ticket status. If you do not specify this parameter, all statuses are selected by default. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>INIT</b>: The ticket is being initialized.</description></item>
-        /// <item><description><b>RUNNING</b>: The ticket is in progress.</description></item>
-        /// <item><description><b>SUCCESS</b>: The ticket is complete.</description></item>
-        /// <item><description><b>TIMEOUT</b>: The ticket is skipped due to timeout.</description></item>
-        /// <item><description><b>FAIL</b>: The ticket fails.</description></item>
+        /// <item><description><b>INIT</b>: Initialized.</description></item>
+        /// <item><description><b>RUNNING</b>: Running.</description></item>
+        /// <item><description><b>SUCCESS</b>: Completed.</description></item>
+        /// <item><description><b>TIMEOUT</b>: Timed out and skipped.</description></item>
+        /// <item><description><b>FAIL</b>: Failed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string StatusCode { get; set; }
 
         /// <summary>
-        /// <para>The tenant ID. You can call the <a href="https://help.aliyun.com/document_detail/198073.html">GetUserActiveTenant</a> or <a href="https://help.aliyun.com/document_detail/198074.html">ListUserTenants</a> operation to query the tenant ID.</para>
+        /// <para>The tenant ID. You can call the <a href="https://help.aliyun.com/document_detail/198073.html">GetUserActiveTenant</a> or <a href="https://help.aliyun.com/document_detail/198074.html">ListUserTenants</a> operation to obtain the value of this parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

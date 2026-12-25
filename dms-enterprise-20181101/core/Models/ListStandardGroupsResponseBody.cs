@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             /// <para>The description of the security rule set.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>test_rule</para>
+            /// <para>Finance production environment instance rule</para>
             /// </summary>
             [NameInMap("Description")]
             [Validation(Required=false)]
@@ -95,7 +95,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             /// <para>The name of the security rule set.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>test_group</para>
+            /// <para>Finance-production</para>
             /// </summary>
             [NameInMap("GroupName")]
             [Validation(Required=false)]

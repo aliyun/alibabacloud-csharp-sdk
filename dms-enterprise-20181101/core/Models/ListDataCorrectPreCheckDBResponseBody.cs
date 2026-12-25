@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 {
     public class ListDataCorrectPreCheckDBResponseBody : TeaModel {
         /// <summary>
-        /// <para>The error code returned.</para>
+        /// <para>The error code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>UnknownError</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string ErrorCode { get; set; }
 
         /// <summary>
-        /// <para>The error message returned.</para>
+        /// <para>The error message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>UnknownError</para>
@@ -30,14 +30,14 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string ErrorMessage { get; set; }
 
         /// <summary>
-        /// <para>The information about the databases that are involved in the precheck.</para>
+        /// <para>The list of database information in the precheck phase.</para>
         /// </summary>
         [NameInMap("PreCheckDBList")]
         [Validation(Required=false)]
         public List<ListDataCorrectPreCheckDBResponseBodyPreCheckDBList> PreCheckDBList { get; set; }
         public class ListDataCorrectPreCheckDBResponseBodyPreCheckDBList : TeaModel {
             /// <summary>
-            /// <para>The ID of the database.</para>
+            /// <para>The database ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>43***</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public long? DbId { get; set; }
 
             /// <summary>
-            /// <para>The name of the database.</para>
+            /// <para>The database name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>test@localhost:3306</para>
@@ -69,7 +69,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>95A972AF-FAED-4768-9360-7C0DF5D594D0</para>

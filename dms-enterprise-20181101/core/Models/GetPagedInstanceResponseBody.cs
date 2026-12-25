@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
                 /// <para>The unique ID of the task flow.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>33753</para>
+                /// <para>33***</para>
                 /// </summary>
                 [NameInMap("DagId")]
                 [Validation(Required=false)]
@@ -108,7 +108,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
                 /// <para>The ID of the historical task flow.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>6851</para>
+                /// <para>68***</para>
                 /// </summary>
                 [NameInMap("HistoryDagId")]
                 [Validation(Required=false)]
@@ -118,7 +118,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
                 /// <para>The task flow ID.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>24271</para>
+                /// <para>24****</para>
                 /// </summary>
                 [NameInMap("Id")]
                 [Validation(Required=false)]
@@ -128,7 +128,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
                 /// <para>The context of the last execution of the task flow.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>{”nodes&quot;:[11694,11695]&quot;}</para>
+                /// <para>{”nodes&quot;:[11***,11***]&quot;}</para>
                 /// </summary>
                 [NameInMap("LastRunningContext")]
                 [Validation(Required=false)]
@@ -136,6 +136,9 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 
                 /// <summary>
                 /// <para>The details of the current task execution.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>”Archive task log: xxxx“</para>
                 /// </summary>
                 [NameInMap("Msg")]
                 [Validation(Required=false)]
@@ -177,7 +180,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
                 /// <para>The ID of the tenant.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>3406</para>
+                /// <para>34***</para>
                 /// </summary>
                 [NameInMap("TenantId")]
                 [Validation(Required=false)]
@@ -201,7 +204,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
                 /// <para>The version number.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>1</para>
+                /// <para>13***</para>
                 /// </summary>
                 [NameInMap("Version")]
                 [Validation(Required=false)]

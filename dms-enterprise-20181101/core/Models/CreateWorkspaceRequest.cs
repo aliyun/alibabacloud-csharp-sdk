@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 {
     public class CreateWorkspaceRequest : TeaModel {
         /// <summary>
-        /// <para>The client token that is used to ensure the idempotence of the request.</para>
+        /// <para>Ensures the idempotence of the request and prevents duplicate requests.</para>
         /// 
         /// <b>Example:</b>
         /// <para>token-xxx</para>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The VPC ID.</para>
+        /// <para>The ID of the VPC.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -53,6 +53,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string WorkspaceName { get; set; }
 
         /// <summary>
+        /// <para>region, cn-hangzhou</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

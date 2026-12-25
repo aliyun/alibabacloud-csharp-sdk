@@ -9,20 +9,26 @@ using Tea;
 namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 {
     public class GetMetaTableDetailInfoRequest : TeaModel {
+        /// <summary>
+        /// <para>The user ID of the API caller.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>12345</para>
+        /// </summary>
         [NameInMap("RealLoginUserUid")]
         [Validation(Required=false)]
         public string RealLoginUserUid { get; set; }
 
         /// <summary>
-        /// <para>The GUID of the table in Data Management (DMS).</para>
+        /// <para>The GUID of the table in DMS.</para>
         /// <remarks>
-        /// </remarks>
         /// <list type="bullet">
-        /// <item><description><para>You can call the <a href="https://help.aliyun.com/document_detail/141875.html">ListLogicTables</a> operation with ReturnGuid set to true to query the GUIDs of logical tables in a specific logical database.</para>
+        /// <item><description><para>For a logical database, call the <a href="https://help.aliyun.com/document_detail/141875.html">ListLogicTables</a> operation and set the ReturnGuid parameter to true.</para>
         /// </description></item>
-        /// <item><description><para>You can call the <a href="https://help.aliyun.com/document_detail/141878.html">ListTables</a> operation with ReturnGuid set to true to query the GUIDs of tables in a specific physical database.</para>
+        /// <item><description><para>For a physical database, call the <a href="https://help.aliyun.com/document_detail/141878.html">ListTables</a> operation and set the ReturnGuid parameter to true.</para>
         /// </description></item>
         /// </list>
+        /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -33,9 +39,9 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string TableGuid { get; set; }
 
         /// <summary>
-        /// <para>The ID of the tenant.</para>
+        /// <para>The tenant ID.</para>
         /// <remarks>
-        /// <para>To view the ID of the tenant, move the pointer over the profile picture in the upper-right corner of the Data Management (DMS) console. For more information, see the <a href="https://help.aliyun.com/document_detail/181330.html">View information about the current tenant</a> section of the Manage DMS tenants topic.</para>
+        /// <para>You can find the tenant ID by hovering over your profile picture in the upper-right corner of the console. For more information, see <a href="https://help.aliyun.com/document_detail/181330.html">View tenant information</a>.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

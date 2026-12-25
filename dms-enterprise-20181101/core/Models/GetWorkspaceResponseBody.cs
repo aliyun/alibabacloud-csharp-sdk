@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 {
     public class GetWorkspaceResponseBody : TeaModel {
         /// <summary>
-        /// <para>The data returned.</para>
+        /// <para>The returned data.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>The owner ID.</para>
+            /// <para>The ID of the owner.</para>
             /// 
             /// <b>Example:</b>
             /// <para>12345****</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public string OwnerId { get; set; }
 
             /// <summary>
-            /// <para>The ID of the region to which the workspace belongs.</para>
+            /// <para>The ID of the region where the workspace resides.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-hangzhou</para>
@@ -59,7 +59,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             /// <summary>
             /// <para>The ID of the tenant.</para>
             /// <remarks>
-            /// <para>To view the tenant ID, go to the Data Management (DMS) console and move the pointer over the profile picture in the upper-right corner. For more information, see the <a href="https://help.aliyun.com/document_detail/181330.html">View information about the current tenant</a> section of the &quot;Manage DMS tenants&quot; topic.</para>
+            /// <para>Move the pointer over the profile picture in the upper-right corner of the console to view the tenant ID. For more information, see <a href="https://help.aliyun.com/document_detail/181330.html">View tenant information</a>.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public long? Tid { get; set; }
 
             /// <summary>
-            /// <para>The VPC ID.</para>
+            /// <para>The ID of the virtual private cloud (VPC).</para>
             /// 
             /// <b>Example:</b>
             /// <para>vpc-xxxx</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public string VpcId { get; set; }
 
             /// <summary>
-            /// <para>The workspace ID.</para>
+            /// <para>The ID of the workspace.</para>
             /// 
             /// <b>Example:</b>
             /// <para>863020290155****</para>
@@ -102,7 +102,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         }
 
         /// <summary>
-        /// <para>The error message that is returned if the request failed.</para>
+        /// <para>The error message returned if the request fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>UnknownError</para>
@@ -112,7 +112,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The request ID. You can use the request ID to locate logs and troubleshoot issues.</para>
+        /// <para>The ID of the request. You can use the ID to locate logs and troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>FE8EE2F1-4880-46BC-A704-5CF63EAF****</para>
@@ -122,10 +122,10 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful. Valid values:</para>
+        /// <para>Indicates whether the request is successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: The request was successful.</description></item>
-        /// <item><description><b>false</b>: The request failed.</description></item>
+        /// <item><description><b>true</b>: The request is successful.</description></item>
+        /// <item><description><b>false</b>: The request fails.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

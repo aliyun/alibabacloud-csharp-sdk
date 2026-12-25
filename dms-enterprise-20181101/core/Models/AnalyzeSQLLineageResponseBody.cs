@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 {
     public class AnalyzeSQLLineageResponseBody : TeaModel {
         /// <summary>
-        /// <para>The error code returned.</para>
+        /// <para>The error code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>UnknownError</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string ErrorCode { get; set; }
 
         /// <summary>
-        /// <para>The error message returned if the request failed.</para>
+        /// <para>The error message returned if the request fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>UnknownError</para>
@@ -30,21 +30,21 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string ErrorMessage { get; set; }
 
         /// <summary>
-        /// <para>Returned data set of SQL lineage.</para>
+        /// <para>The result set of the SQL lineage relationships.</para>
         /// </summary>
         [NameInMap("LineageResult")]
         [Validation(Required=false)]
         public AnalyzeSQLLineageResponseBodyLineageResult LineageResult { get; set; }
         public class AnalyzeSQLLineageResponseBodyLineageResult : TeaModel {
             /// <summary>
-            /// <para>The details about the lineage.</para>
+            /// <para>The list of lineage relationship details.</para>
             /// </summary>
             [NameInMap("Lineages")]
             [Validation(Required=false)]
             public List<AnalyzeSQLLineageResponseBodyLineageResultLineages> Lineages { get; set; }
             public class AnalyzeSQLLineageResponseBodyLineageResultLineages : TeaModel {
                 /// <summary>
-                /// <para>The target.</para>
+                /// <para>The destination.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>dmstest.a.id</para>
@@ -54,14 +54,14 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
                 public string Dst { get; set; }
 
                 /// <summary>
-                /// <para>The type of the lineage. Valid values:</para>
+                /// <para>The type of the lineage relationship. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>FIELD_DEPEND_FIELD</b>: Fields depend on fields.</description></item>
-                /// <item><description><b>TABLE_DEPEND_TABLE</b>: Tables depend on tables.</description></item>
-                /// <item><description><b>FIELD_INFLU_TABLE</b>: Fields influence tables.</description></item>
-                /// <item><description><b>FIELD_INFLU_FIELD</b>: Fields influence fields.</description></item>
-                /// <item><description><b>FIELD_INFLU_TABLE</b>: Tables influence fields.</description></item>
-                /// <item><description><b>FIELD_JOIN_FIELD</b>: Fields are associated with fields.</description></item>
+                /// <item><description><b>FIELD_DEPEND_FIELD</b>: Field-to-field dependency.</description></item>
+                /// <item><description><b>TABLE_DEPEND_TABLE</b>: Table-to-table dependency.</description></item>
+                /// <item><description><b>FIELD_INFLU_TABLE</b>: Field-to-table impact.</description></item>
+                /// <item><description><b>FIELD_INFLU_FIELD</b>: Field-to-field impact.</description></item>
+                /// <item><description><b>TABLE_INFLU_FIELD</b>: Table-to-field impact.</description></item>
+                /// <item><description><b>FIELD_JOIN_FIELD</b>: Field-to-field join.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -72,9 +72,9 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
                 public string LineageType { get; set; }
 
                 /// <summary>
-                /// <para>The operation type of the SQL statement in which the data lineage is generated. For example, if the operation type is SELECT, the data lineage is generated from a SELECT statement.</para>
+                /// <para>The operation type, which indicates the location where the lineage is generated. For example, if the operation type is SELECT, it indicates that the lineage relationship originates from a SELECT statement.</para>
                 /// <remarks>
-                /// <para> This field is an extended field which has no practical use.</para>
+                /// <para>This field is an extended field and is not currently used.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -85,17 +85,17 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
                 public string OperType { get; set; }
 
                 /// <summary>
-                /// <para>The handling details. This parameter is returned only when LineageType is FIELD_DEPEND_FIELD.</para>
+                /// <para>The processing details. This parameter is available only for field-to-field dependencies (FIELD_DEPEND_FIELD).</para>
                 /// </summary>
                 [NameInMap("ProcessDetail")]
                 [Validation(Required=false)]
                 public AnalyzeSQLLineageResponseBodyLineageResultLineagesProcessDetail ProcessDetail { get; set; }
                 public class AnalyzeSQLLineageResponseBodyLineageResultLineagesProcessDetail : TeaModel {
                     /// <summary>
-                    /// <para>The calculating method. Valid values:</para>
+                    /// <para>The calculation method. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description><b>DIRECT</b>: No function or expression is used.</description></item>
-                    /// <item><description><b>EXPR</b>: A function or expression is used.</description></item>
+                    /// <item><description><b>DIRECT</b>: No function or expression is used for processing.</description></item>
+                    /// <item><description><b>EXPR</b>: A function or expression is used for processing.</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -106,7 +106,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
                     public string CalWay { get; set; }
 
                     /// <summary>
-                    /// <para>The SQL code snippet for field processing.</para>
+                    /// <para>The SQL snippet for field processing.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>dmstest.b.id</para>
@@ -130,14 +130,14 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             }
 
             /// <summary>
-            /// <para>The table and field metadata information.</para>
+            /// <para>The metadata information of tables and fields.</para>
             /// </summary>
             [NameInMap("ObjectMetadata")]
             [Validation(Required=false)]
             public List<AnalyzeSQLLineageResponseBodyLineageResultObjectMetadata> ObjectMetadata { get; set; }
             public class AnalyzeSQLLineageResponseBodyLineageResultObjectMetadata : TeaModel {
                 /// <summary>
-                /// <para>The fields in the metatable.</para>
+                /// <para>The list of fields.</para>
                 /// </summary>
                 [NameInMap("Fields")]
                 [Validation(Required=false)]
@@ -156,7 +156,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
                 }
 
                 /// <summary>
-                /// <para>The object name.</para>
+                /// <para>The name of the object.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>a</para>
@@ -166,10 +166,10 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
                 public string Name { get; set; }
 
                 /// <summary>
-                /// <para>The source of metadata. Valid values:</para>
+                /// <para>The source from which the metadata is obtained. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>DDL</b>: The metadata comes from parsed SQL statements or definition of databases and tables collected by DMS.</description></item>
-                /// <item><description><b>LINEAGE</b>: The metadata comes from lineage analysis results.</description></item>
+                /// <item><description><b>DDL</b>: The metadata definitions of databases and tables parsed from SQL statements or collected by DMS.</description></item>
+                /// <item><description><b>LINEAGE</b>: The results parsed from lineage analysis.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -182,9 +182,9 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
                 /// <summary>
                 /// <para>The object type. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>TABLE</b></description></item>
-                /// <item><description><b>VIEW</b></description></item>
-                /// <item><description><b>TMP_TABLE</b></description></item>
+                /// <item><description><b>TABLE</b>: Table.</description></item>
+                /// <item><description><b>VIEW</b>: View.</description></item>
+                /// <item><description><b>TMP_TABLE</b>: Temporary table.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -211,8 +211,8 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         /// <summary>
         /// <para>Indicates whether the request was successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b></description></item>
-        /// <item><description><b>false</b></description></item>
+        /// <item><description><b>true</b>: The request was successful.</description></item>
+        /// <item><description><b>false</b>: The request failed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

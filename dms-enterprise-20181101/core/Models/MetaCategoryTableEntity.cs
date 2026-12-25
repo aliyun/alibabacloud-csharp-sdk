@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 {
     public class MetaCategoryTableEntity : TeaModel {
         /// <summary>
-        /// <para>For PostgreSQL-compatible databases, specify the database name.</para>
+        /// <para>The catalog name. For PostgreSQL databases, this parameter represents the database name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>hive</para>
@@ -23,14 +23,14 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         /// <para>The category ID.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>FC-1D123DF554A45AAB</para>
+        /// <para>30000254257</para>
         /// </summary>
         [NameInMap("CategoryId")]
         [Validation(Required=false)]
         public long? CategoryId { get; set; }
 
         /// <summary>
-        /// <para>The name that is used to search for the database.</para>
+        /// <para>The database search name.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="mailto:xxx@yyy.zzz">xxx@yyy.zzz</a></para>
@@ -40,9 +40,9 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string DatabaseSearchName { get; set; }
 
         /// <summary>
-        /// <para>The database ID. You can call the <a href="https://help.aliyun.com/document_detail/141873.html">ListDatabases</a> operation to query the ID of a physical database and the <a href="https://help.aliyun.com/document_detail/141874.html">ListLogicDatabases</a> operation to query the ID of a logical database.</para>
+        /// <para>The database ID. You can call the <a href="https://help.aliyun.com/document_detail/141873.html">ListDatabases</a> operation to obtain the ID of a physical database, or call the <a href="https://help.aliyun.com/document_detail/141874.html">ListLogicDatabases</a> operation to obtain the ID of a logical database.</para>
         /// <remarks>
-        /// <para>The value of DatabaseId is that of DbId.</para>
+        /// <para>The value of DatabaseId is the same as the value of DbId.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -53,7 +53,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public int? DbId { get; set; }
 
         /// <summary>
-        /// <para>The type of the database. Valid values include but are not limited to:</para>
+        /// <para>The database type. Valid values include but are not limited to:</para>
         /// <list type="bullet">
         /// <item><description><b>MySQL</b></description></item>
         /// <item><description><b>SQLServer</b></description></item>
@@ -83,7 +83,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The ID of the instance. You can call the <a href="https://help.aliyun.com/document_detail/141936.html">ListInstances</a> or <a href="https://help.aliyun.com/document_detail/141567.html">GetInstance</a> operation to query the instance ID.</para>
+        /// <para>The instance ID. You can call the <a href="https://help.aliyun.com/document_detail/141936.html">ListInstances</a> or <a href="https://help.aliyun.com/document_detail/141567.html">GetInstance</a> operation to obtain the value of this parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>174****</para>
@@ -93,9 +93,9 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public int? InstanceId { get; set; }
 
         /// <summary>
-        /// <para>Database name (for PostgreSQL-compatible databases, specify the schema name). You can call the <a href="https://help.aliyun.com/document_detail/141876.html">SearchDatabase</a> operation to query the name of the database.</para>
+        /// <para>The database name. For PostgreSQL databases, this parameter represents the schema name. You can call the <a href="https://help.aliyun.com/document_detail/141876.html">SearchDatabase</a> operation to obtain the value of this parameter.</para>
         /// <remarks>
-        /// <para>You can also call the <a href="https://help.aliyun.com/document_detail/141873.html">ListDatabases</a> operation to query the SchemaName of a physical database or call the <a href="https://help.aliyun.com/document_detail/141874.html">ListLogicDatabases</a> operation to query the SchemaName of a logical database.</para>
+        /// <para>You can also call the <a href="https://help.aliyun.com/document_detail/141873.html">ListDatabases</a> operation to obtain the SchemaName value of a physical database, or call the <a href="https://help.aliyun.com/document_detail/141874.html">ListLogicDatabases</a> operation to obtain the SchemaName value of a logical database.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -106,7 +106,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string SchemaName { get; set; }
 
         /// <summary>
-        /// <para>The name of the table.</para>
+        /// <para>The table name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test_table</para>
@@ -116,7 +116,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string TableName { get; set; }
 
         /// <summary>
-        /// <para>The schema name of the table, which is required only for SQL Server instances.</para>
+        /// <para>The table schema name. This parameter applies only to SQL Server, where it represents the schema name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>dbo</para>

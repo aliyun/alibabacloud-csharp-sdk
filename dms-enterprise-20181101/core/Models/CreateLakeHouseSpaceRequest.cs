@@ -33,8 +33,10 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         /// <summary>
         /// <para>The type of the database. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>14</b>: AnalyticDB for MySQL</description></item>
-        /// <item><description><b>18</b>: AnalyticDB for PostgreSQL</description></item>
+        /// <item><description><para><b>14</b>: AnalyticDB for MySQL</para>
+        /// </description></item>
+        /// <item><description><para><b>18</b>: AnalyticDB for PostgreSQL</para>
+        /// </description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -48,8 +50,10 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         /// <summary>
         /// <para>The mode in which the workspace runs. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>0</b>: basic mode. This mode is unavailable.</description></item>
-        /// <item><description><b>1</b>: standard mode.</description></item>
+        /// <item><description><para><b>0</b>: basic mode. This mode is unavailable.</para>
+        /// </description></item>
+        /// <item><description><para><b>1</b>: standard mode.</para>
+        /// </description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -73,13 +77,15 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         /// <summary>
         /// <para>The configuration of the workspace. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>skipManualRunCheck</b>: No security rule check is required in the trial run phase.</description></item>
-        /// <item><description><b>skipPublishApprove</b>: No approval is required for publishing and O\&amp;M.</description></item>
+        /// <item><description><para><b>skipManualRunCheck</b>: No security rule check is required in the trial run phase.</para>
+        /// </description></item>
+        /// <item><description><para><b>skipPublishApprove</b>: No approval is required for publishing and O&amp;M.</para>
+        /// </description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{\&quot;skipManualRunCheck\&quot;:true,\&quot;skipPublishApprove\&quot;:true}</para>
+        /// <para>{&quot;skipManualRunCheck&quot;:true,&quot;skipPublishApprove&quot;:true}</para>
         /// </summary>
         [NameInMap("SpaceConfig")]
         [Validation(Required=false)]

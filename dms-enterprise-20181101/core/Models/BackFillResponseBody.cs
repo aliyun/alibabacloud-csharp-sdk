@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 {
     public class BackFillResponseBody : TeaModel {
         /// <summary>
-        /// <para>The ID of the execution record of the task flow.</para>
+        /// <para>The ID of the task flow execution record. You can obtain this parameter by calling the <a href="https://help.aliyun.com/document_detail/424689.html">ListTaskFlowInstance</a> operation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>47****</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public long? DagInstanceId { get; set; }
 
         /// <summary>
-        /// <para>The error code returned if the request failed.</para>
+        /// <para>The error code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>UnknownError</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string ErrorCode { get; set; }
 
         /// <summary>
-        /// <para>The error message returned if the request failed.</para>
+        /// <para>The error message returned if the call failed.</para>
         /// 
         /// <b>Example:</b>
         /// <para>UnknownError</para>
@@ -40,17 +40,17 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string ErrorMessage { get; set; }
 
         /// <summary>
-        /// <para>The ID of the node.</para>
+        /// <para>Same as DagInstanceId.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>43****</para>
+        /// <para>47****</para>
         /// </summary>
         [NameInMap("NodeId")]
         [Validation(Required=false)]
         public long? NodeId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>7FAD400F-7A5C-4193-8F9A-39D86C4F0231</para>

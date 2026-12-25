@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 {
     public class AnswerSqlSyntaxByMetaAgentRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the database. You can call the <a href="https://help.aliyun.com/document_detail/141873.html">ListDatabases</a> operation to obtain the ID.</para>
+        /// <para>The ID of the database. You can call the <a href="https://help.aliyun.com/document_detail/141873.html">ListDatabases</a> operation to obtain the database ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string DbId { get; set; }
 
         /// <summary>
-        /// <para>The name of the selected model. You can use only Qwen series models.</para>
+        /// <para>The name of the model to use. Only Qwen series models are supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>qwen-plus</para>
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         /// <para>The syntax question.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>怎么获取当前时间的字符串</para>
+        /// <para>How to obtain the current time as a string</para>
         /// </summary>
         [NameInMap("Query")]
         [Validation(Required=false)]

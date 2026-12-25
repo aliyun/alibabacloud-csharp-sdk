@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 {
     public class ListDataImportSQLPreCheckDetailResponseBody : TeaModel {
         /// <summary>
-        /// <para>The error code returned if the request failed.</para>
+        /// <para>The error code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>UnknownError</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string ErrorCode { get; set; }
 
         /// <summary>
-        /// <para>The error message returned if the request failed.</para>
+        /// <para>The error message returned if the call failed.</para>
         /// 
         /// <b>Example:</b>
         /// <para>UnknownError</para>
@@ -30,17 +30,17 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string ErrorMessage { get; set; }
 
         /// <summary>
-        /// <para>The precheck information of SQL statements.</para>
+        /// <para>The list of pre-check SQL details.</para>
         /// </summary>
         [NameInMap("PreCheckSQLDetailList")]
         [Validation(Required=false)]
         public List<ListDataImportSQLPreCheckDetailResponseBodyPreCheckSQLDetailList> PreCheckSQLDetailList { get; set; }
         public class ListDataImportSQLPreCheckDetailResponseBodyPreCheckSQLDetailList : TeaModel {
             /// <summary>
-            /// <para>Indicates whether the precheck of the SQL statement was skipped. Valid values:</para>
+            /// <para>Indicates whether any pre-check SQL statements were skipped. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>true</b></description></item>
-            /// <item><description><b>false</b></description></item>
+            /// <item><description><b>true</b>: Yes.</description></item>
+            /// <item><description><b>false</b>: No.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public bool? Skip { get; set; }
 
             /// <summary>
-            /// <para>The SQL ID, which indicates the sequence number of the SQL statement. The number starts with 1.</para>
+            /// <para>The SQL ID, which indicates the sequence number of the SQL statement. The value starts from 1.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public long? SqlId { get; set; }
 
             /// <summary>
-            /// <para>The type of the SQL statement, such as DELETE, UPDATE, or ALTER_TABLE.</para>
+            /// <para>The SQL type. Examples: DELETE, UPDATE, and ALTER_TABLE.</para>
             /// 
             /// <b>Example:</b>
             /// <para>INSERT</para>
@@ -71,13 +71,13 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public string SqlType { get; set; }
 
             /// <summary>
-            /// <para>The state of the ticket. Valid values:</para>
+            /// <para>The ticket status. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>INIT</b>: The ticket was being initialized.</description></item>
-            /// <item><description><b>RUNNING</b>: The ticket was in progress.</description></item>
-            /// <item><description><b>SUCCESS</b>: The ticket was complete.</description></item>
-            /// <item><description><b>TIMEOUT</b>: The ticket was skipped due to timeout.</description></item>
-            /// <item><description><b>FAIL</b>: The ticket failed.</description></item>
+            /// <item><description><b>INIT</b>: Initialized.</description></item>
+            /// <item><description><b>RUNNING</b>: Running.</description></item>
+            /// <item><description><b>SUCCESS</b>: Completed.</description></item>
+            /// <item><description><b>TIMEOUT</b>: Timed out and skipped.</description></item>
+            /// <item><description><b>FAIL</b>: Failed.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         }
 
         /// <summary>
-        /// <para>The request ID. You can use the ID to locate logs and troubleshoot issues.</para>
+        /// <para>The request ID. You can use the request ID to locate logs and troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>31853A2B-DC9D-5B39-8492-D2AC8BCF550E</para>
@@ -102,8 +102,8 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         /// <summary>
         /// <para>Indicates whether the request was successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b></description></item>
-        /// <item><description><b>false</b></description></item>
+        /// <item><description><b>true</b>: The request was successful.</description></item>
+        /// <item><description><b>false</b>: The request failed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -114,7 +114,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public bool? Success { get; set; }
 
         /// <summary>
-        /// <para>The number of SQL statements.</para>
+        /// <para>The total number of SQL statements.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

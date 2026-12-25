@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 {
     public class FixSqlByMetaAgentRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the database. You can call the <a href="https://help.aliyun.com/document_detail/141873.html">ListDatabases</a> operation to obtain the ID.</para>
+        /// <para>The database ID. You can call the <a href="https://help.aliyun.com/document_detail/141873.html">ListDatabases</a> operation to obtain the database ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string Error { get; set; }
 
         /// <summary>
-        /// <para>The name of the selected model. You can use only Qwen series models.</para>
+        /// <para>The name of the selected model. Only Qwen series models are supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>qwen-plus</para>
@@ -44,14 +44,14 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         /// <para>The remarks.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>正确字段是啥？</para>
+        /// <para>What is the correct field?</para>
         /// </summary>
         [NameInMap("Query")]
         [Validation(Required=false)]
         public string Query { get; set; }
 
         /// <summary>
-        /// <para>The SQL statement that reports the error.</para>
+        /// <para>The SQL statement that contains errors.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

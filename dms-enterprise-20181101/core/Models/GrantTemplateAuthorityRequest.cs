@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 {
     public class GrantTemplateAuthorityRequest : TeaModel {
         /// <summary>
-        /// <para>The reason why you want to grant permissions on resources to the users by using the permission template.</para>
+        /// <para>The reason for granting the permission template to the users.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Business test.</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string Comment { get; set; }
 
         /// <summary>
-        /// <para>The time when the permission expires. Specify the time in the yyyy-MM-DD HH:mm:ss format.</para>
+        /// <para>The expiration time of the permissions. Specify the time in the yyyy-MM-DD HH:mm:ss format.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public long? TemplateId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the tenant. You can call the <a href="https://help.aliyun.com/document_detail/198073.html">GetUserActiveTenant</a> or <a href="https://help.aliyun.com/document_detail/198074.html">ListUserTenants</a> operation to query the tenant ID.</para>
+        /// <para>The ID of the tenant. You can call the <a href="https://help.aliyun.com/document_detail/198073.html">GetUserActiveTenant</a> or <a href="https://help.aliyun.com/document_detail/198074.html">ListUserTenants</a> operation to obtain the value of this parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>3***</para>
@@ -52,7 +52,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public long? Tid { get; set; }
 
         /// <summary>
-        /// <para>The IDs of users to which you want to grant permissions on resources by using the permission template.</para>
+        /// <para>The IDs of the users to whom you want to grant the template permissions.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

@@ -10,20 +10,20 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 {
     public class UpdateTaskContentV2Request : TeaModel {
         /// <summary>
-        /// <para>The node configurations after modification.</para>
+        /// <para>The updated configuration content of the node.</para>
         /// <remarks>
-        /// <para> We recommend that you change the SQL type from SELECT to INSERT/CREATE.</para>
+        /// <para>If the SQL type in the configuration content is SELECT, convert it to INSERT or CREATE.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
-        /// <para>{ &quot;dbId&quot;:12****, &quot;sql&quot;:&quot;select * from test_table&quot;,   &quot;dbType&quot;:&quot;lindorm_sql&quot;  }</para>
+        /// <para>{ &quot;dbId&quot;: 521****, &quot;sql&quot;:&quot; INSERT/CREATE SQL&quot;,   &quot;dbType&quot;:&quot;mysql&quot; }</para>
         /// </summary>
         [NameInMap("NodeContent")]
         [Validation(Required=false)]
         public string NodeContent { get; set; }
 
         /// <summary>
-        /// <para>The ID of the task node. You can call the <a href="https://help.aliyun.com/document_detail/424711.html">GetTaskInstanceRelation</a> operation to query the node ID.</para>
+        /// <para>The ID of the node. You can call the <a href="https://help.aliyun.com/document_detail/424711.html">GetTaskInstanceRelation</a> API operation to obtain the value of this parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>449***</para>

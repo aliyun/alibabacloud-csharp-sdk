@@ -10,24 +10,26 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 {
     public class GetMetaTableDetailInfoResponseBody : TeaModel {
         /// <summary>
-        /// <para>The details of the table.</para>
+        /// <para>The table details.</para>
         /// </summary>
         [NameInMap("DetailInfo")]
         [Validation(Required=false)]
         public GetMetaTableDetailInfoResponseBodyDetailInfo DetailInfo { get; set; }
         public class GetMetaTableDetailInfoResponseBodyDetailInfo : TeaModel {
             /// <summary>
-            /// <para>The columns in the table.</para>
+            /// <para>The column list.</para>
             /// </summary>
             [NameInMap("ColumnList")]
             [Validation(Required=false)]
             public List<GetMetaTableDetailInfoResponseBodyDetailInfoColumnList> ColumnList { get; set; }
             public class GetMetaTableDetailInfoResponseBodyDetailInfoColumnList : TeaModel {
                 /// <summary>
-                /// <para>Indicates whether the column is an auto-increment column. Valid values:</para>
+                /// <para>Specifies whether the column auto-increments. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>true: The column is an auto-increment column.</description></item>
-                /// <item><description>false: The column is not an auto-increment column.</description></item>
+                /// <item><description><para><c>true</c>: The column auto-increments.</para>
+                /// </description></item>
+                /// <item><description><para><c>false</c>: The column does not auto-increment.</para>
+                /// </description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -38,7 +40,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
                 public bool? AutoIncrement { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the column.</para>
+                /// <para>The column ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>191234849</para>
@@ -48,7 +50,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
                 public string ColumnId { get; set; }
 
                 /// <summary>
-                /// <para>The name of the column.</para>
+                /// <para>The column name.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>id</para>
@@ -58,7 +60,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
                 public string ColumnName { get; set; }
 
                 /// <summary>
-                /// <para>The data type of the column. Examples: Bigint, Int, and Varchar.</para>
+                /// <para>The data type of the column, such as <c>Bigint</c>, <c>Int</c>, or <c>Varchar</c>.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>bigint(20) unsigned</para>
@@ -68,7 +70,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
                 public string ColumnType { get; set; }
 
                 /// <summary>
-                /// <para>The length of the field.</para>
+                /// <para>The length of the data in the column.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -78,7 +80,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
                 public long? DataLength { get; set; }
 
                 /// <summary>
-                /// <para>The precision of the field.</para>
+                /// <para>The precision of the column, which is the total number of digits in a numeric value.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -88,7 +90,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
                 public int? DataPrecision { get; set; }
 
                 /// <summary>
-                /// <para>The scale of the column.</para>
+                /// <para>The scale of the column, which is the number of digits to the right of the decimal point.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -98,7 +100,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
                 public int? DataScale { get; set; }
 
                 /// <summary>
-                /// <para>The description of the column.</para>
+                /// <para>The column description.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>test</para>
@@ -108,10 +110,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
                 public string Description { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether the column is nullable. Valid values:</para>
+                /// <para>Specifies whether the column can contain null values. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>true: The column is nullable.</description></item>
-                /// <item><description>false: The column is not nullable.</description></item>
+                /// <item><description><para><c>true</c>: The column can contain null values.</para>
+                /// </description></item>
+                /// <item><description><para><c>false</c>: The column cannot contain null values.</para>
+                /// </description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -122,7 +126,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
                 public bool? Nullable { get; set; }
 
                 /// <summary>
-                /// <para>The position of the field in the table.</para>
+                /// <para>The position of the column in the table.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -134,21 +138,21 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             }
 
             /// <summary>
-            /// <para>The list of indexes.</para>
+            /// <para>The index list.</para>
             /// </summary>
             [NameInMap("IndexList")]
             [Validation(Required=false)]
             public List<GetMetaTableDetailInfoResponseBodyDetailInfoIndexList> IndexList { get; set; }
             public class GetMetaTableDetailInfoResponseBodyDetailInfoIndexList : TeaModel {
                 /// <summary>
-                /// <para>The index column.</para>
+                /// <para>A list of index columns.</para>
                 /// </summary>
                 [NameInMap("IndexColumns")]
                 [Validation(Required=false)]
                 public List<string> IndexColumns { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the index.</para>
+                /// <para>The index ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>123</para>
@@ -158,7 +162,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
                 public string IndexId { get; set; }
 
                 /// <summary>
-                /// <para>The name of the index.</para>
+                /// <para>The index name.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>PRIMARY</para>
@@ -168,7 +172,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
                 public string IndexName { get; set; }
 
                 /// <summary>
-                /// <para>The type of the index. Examples: Primary, Unique, and Normal.</para>
+                /// <para>The type of index, such as <c>Primary</c>, <c>Unique</c>, or <c>Normal</c>.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Primary</para>
@@ -178,10 +182,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
                 public string IndexType { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether the index is unique. Valid values:</para>
+                /// <para>Specifies whether the index is unique. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>true: The index is unique.</description></item>
-                /// <item><description>false: The index is not unique.</description></item>
+                /// <item><description><para><c>true</c>: The index is unique.</para>
+                /// </description></item>
+                /// <item><description><para><c>false</c>: The index is not unique.</para>
+                /// </description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -196,7 +202,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         }
 
         /// <summary>
-        /// <para>The error code returned.</para>
+        /// <para>The error code that is returned when an error occurs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>UnknownError</para>
@@ -206,7 +212,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string ErrorCode { get; set; }
 
         /// <summary>
-        /// <para>The error message returned.</para>
+        /// <para>The error message that is returned when an error occurs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>UnknownError</para>
@@ -216,7 +222,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string ErrorMessage { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>E881CB2F-DE42-42E5-90EB-8B3173DCB9B9</para>
@@ -226,7 +232,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Specifies whether the request was successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

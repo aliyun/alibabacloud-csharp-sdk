@@ -288,44 +288,110 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 
                 }
 
+                /// <summary>
+                /// <para>Row-level permission request, including detailed information about the affected rows.</para>
+                /// </summary>
                 [NameInMap("RowInfo")]
                 [Validation(Required=false)]
                 public GetPermApplyOrderDetailResponseBodyPermApplyOrderDetailResourcesRowInfo RowInfo { get; set; }
                 public class GetPermApplyOrderDetailResponseBodyPermApplyOrderDetailResourcesRowInfo : TeaModel {
+                    /// <summary>
+                    /// <para>Field name.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>xrxs_xid</para>
+                    /// </summary>
                     [NameInMap("ColumnName")]
                     [Validation(Required=false)]
                     public string ColumnName { get; set; }
 
+                    /// <summary>
+                    /// <para>Database ID (DatabaseId). Databases are classified into physical databases and logical databases:  </para>
+                    /// <list type="bullet">
+                    /// <item><description>Physical database ID: You can invoke the <a href="https://help.aliyun.com/document_detail/141873.html">ListDatabases</a> or <a href="https://help.aliyun.com/document_detail/141876.html">SearchDatabase</a> API to obtain this value.  </description></item>
+                    /// <item><description>Logical database ID: You can invoke the <a href="https://help.aliyun.com/document_detail/141874.html">ListLogicDatabases</a> or <a href="https://help.aliyun.com/document_detail/141876.html">SearchDatabase</a> API to obtain this value.</description></item>
+                    /// </list>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>69256456</para>
+                    /// </summary>
                     [NameInMap("DbId")]
                     [Validation(Required=false)]
                     public long? DbId { get; set; }
 
+                    /// <summary>
+                    /// <para>Indicates whether the database is a logical database. Valid values:  </para>
+                    /// <list type="bullet">
+                    /// <item><description><b>true</b>: Yes  </description></item>
+                    /// <item><description><b>false</b>: No</description></item>
+                    /// </list>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>false</para>
+                    /// </summary>
                     [NameInMap("Logic")]
                     [Validation(Required=false)]
                     public bool? Logic { get; set; }
 
+                    /// <summary>
+                    /// <para>Matching mode. Valid values and their descriptions are as follows:  </para>
+                    /// <list type="bullet">
+                    /// <item><description>EQ: exact match  </description></item>
+                    /// <item><description>LIKE: fuzzy matching</description></item>
+                    /// </list>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>EQ</para>
+                    /// </summary>
                     [NameInMap("MatchMode")]
                     [Validation(Required=false)]
                     public string MatchMode { get; set; }
 
+                    /// <summary>
+                    /// <para>Row control group ID.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>123434</para>
+                    /// </summary>
                     [NameInMap("RowGroupId")]
                     [Validation(Required=false)]
                     public long? RowGroupId { get; set; }
 
+                    /// <summary>
+                    /// <para>Database name.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>testdb003</para>
+                    /// </summary>
                     [NameInMap("SchemaName")]
                     [Validation(Required=false)]
                     public string SchemaName { get; set; }
 
+                    /// <summary>
+                    /// <para>Table name.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>ods_qr_dms_vehicleorder_df</para>
+                    /// </summary>
                     [NameInMap("TableName")]
                     [Validation(Required=false)]
                     public string TableName { get; set; }
 
                 }
 
+                /// <summary>
+                /// <para>Row-level permission request; row value information.</para>
+                /// </summary>
                 [NameInMap("RowValueInfo")]
                 [Validation(Required=false)]
                 public GetPermApplyOrderDetailResponseBodyPermApplyOrderDetailResourcesRowValueInfo RowValueInfo { get; set; }
                 public class GetPermApplyOrderDetailResponseBodyPermApplyOrderDetailResourcesRowValueInfo : TeaModel {
+                    /// <summary>
+                    /// <para>Row value.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>test_value</para>
+                    /// </summary>
                     [NameInMap("RowValue")]
                     [Validation(Required=false)]
                     public string RowValue { get; set; }

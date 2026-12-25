@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 {
     public class ListDataLakeTableResponseBody : TeaModel {
         /// <summary>
-        /// <para>The error code that is returned if the request failed.</para>
+        /// <para>The error code returned when a request exception occurs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>UnknownError</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string ErrorCode { get; set; }
 
         /// <summary>
-        /// <para>The error message that is returned if the request failed.</para>
+        /// <para>The error message returned when the call fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>UnknownError</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string ErrorMessage { get; set; }
 
         /// <summary>
-        /// <para>The number of records per page.</para>
+        /// <para>The number of entries per page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The information about the token.</para>
+        /// <para>The token information.</para>
         /// 
         /// <b>Example:</b>
         /// <para>NesLoKLEdIZrKhDT7I2gS****</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The request ID. You can use the request ID to locate logs and troubleshoot issues.</para>
+        /// <para>The request ID, which is used to locate logs and troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>3D3FB827-E667-50DB-AD59-C83F8237FECB</para>
@@ -60,10 +60,10 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful. Valid values:</para>
+        /// <para>Indicates whether the call was successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: The request was successful.</description></item>
-        /// <item><description><b>false</b>: The request failed.</description></item>
+        /// <item><description><b>true</b>: The call was successful.</description></item>
+        /// <item><description><b>false</b>: The call failed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public bool? Success { get; set; }
 
         /// <summary>
-        /// <para>The details of the tables.</para>
+        /// <para>The list of table details.</para>
         /// </summary>
         [NameInMap("TableList")]
         [Validation(Required=false)]

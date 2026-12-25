@@ -13,7 +13,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         /// <para>DatabaseName.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>dmstest@rm-bp1qb97d4b****.mysql.rds.aliyuncs.com:3306[poc_dev]</para>
+        /// <para>dmstest@rm-bp1qb97d4b****.mysql.rds.aliyuncs.com:3306【poc_dev】</para>
         /// </summary>
         [NameInMap("DatabaseName")]
         [Validation(Required=false)]

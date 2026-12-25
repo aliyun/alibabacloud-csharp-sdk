@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string DataRegion { get; set; }
 
         /// <summary>
-        /// <para>The database name.</para>
+        /// <para>The name of the database.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -43,7 +43,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string DbName { get; set; }
 
         /// <summary>
-        /// <para>The information about the table.</para>
+        /// <para>The information of the table.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("TableInput")]
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string TableInputShrink { get; set; }
 
         /// <summary>
-        /// <para>The name of the updated table. If you do not need to update the table name, set the TableName and TableInput parameters to the same value.</para>
+        /// <para>The name of the table to be updated. If you do not need to update the table name, keep this parameter consistent with the Name parameter in TableInput.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100g_customer</para>
@@ -61,9 +61,9 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string TableName { get; set; }
 
         /// <summary>
-        /// <para>The ID of the tenant.</para>
+        /// <para>The tenant ID.</para>
         /// <remarks>
-        /// <para> To view the ID of the tenant, go to the DMS console and move the pointer over the profile picture in the upper-right corner. For more information, see the <a href="https://help.aliyun.com/document_detail/181330.html">View information about the current tenant</a> section of the &quot;Manage DMS tenants&quot; topic.</para>
+        /// <para>You can obtain the tenant ID by moving the pointer over the profile picture in the upper-right corner of the console. For more information, see <a href="https://help.aliyun.com/document_detail/181330.html">View tenant information</a>.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

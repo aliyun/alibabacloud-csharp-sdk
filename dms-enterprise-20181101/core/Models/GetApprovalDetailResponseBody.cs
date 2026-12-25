@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             /// <para>The description of the approval process.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>[Instance permissions] Application\<br/>Permission type: ⌈Logon⌋\<br/>Application period: 30.0 days\<br/>Background description: [Instance permissions] logon test\<br/>\<br/>[Application list]\<br/>\&lt;span style=\&quot;color:red\&quot;&gt;product\</span> rm-bp144d5ky4l4rli0417\<em>\</em>\<em>\</em>.mysql.rds.aliyuncs.com:3306 - PRODUCT\<br/></para>
+            /// <para>[Instance permissions] application<br/>Permission type: Logon<br/>Application period: 30.0 days<br/>Background: [Instance permissions] test logon<br/><br/>[Application list]<br/>&lt;span style=&quot;color:red&quot;&gt;product</span> rm-bp144d5ky4l4rli0417****.mysql.rds.aliyuncs.com:3306 - PRODUCT<br/></para>
             /// </summary>
             [NameInMap("Description")]
             [Validation(Required=false)]
@@ -140,7 +140,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             /// <para>The title of the approval process.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Permission application ticket - 384\<em>\</em>\<em>\</em></para>
+            /// <para>Permission application ticket-384****</para>
             /// </summary>
             [NameInMap("Title")]
             [Validation(Required=false)]

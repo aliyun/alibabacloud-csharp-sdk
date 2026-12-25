@@ -10,6 +10,8 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 {
     public class SearchWorkspaceRolesRequest : TeaModel {
         /// <summary>
+        /// <para>The idempotency token.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>123</para>
         /// </summary>
@@ -18,6 +20,8 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string ClientToken { get; set; }
 
         /// <summary>
+        /// <para>The total number of workspaces that meet the specified conditions. This parameter is the same as TotalCount.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>20</para>
         /// </summary>
@@ -26,6 +30,8 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
+        /// <para>The next token.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>f056501ada12c1cc</para>
         /// </summary>
@@ -34,6 +40,8 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string NextToken { get; set; }
 
         /// <summary>
+        /// <para>The search keyword. Fuzzy match is supported.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>test</para>
         /// </summary>
@@ -42,6 +50,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string SearchKey { get; set; }
 
         /// <summary>
+        /// <para>The workspace ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

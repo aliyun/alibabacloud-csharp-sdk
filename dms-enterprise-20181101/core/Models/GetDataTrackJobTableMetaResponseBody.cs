@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 {
     public class GetDataTrackJobTableMetaResponseBody : TeaModel {
         /// <summary>
-        /// <para>The error code returned if the request failed.</para>
+        /// <para>The error code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>UnknownError</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string ErrorCode { get; set; }
 
         /// <summary>
-        /// <para>The error message returned if the request failed.</para>
+        /// <para>The error message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>UnknownError</para>
@@ -54,14 +54,14 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public bool? Success { get; set; }
 
         /// <summary>
-        /// <para>The metadata of tables.</para>
+        /// <para>The list of table metadata.</para>
         /// </summary>
         [NameInMap("TableMetaList")]
         [Validation(Required=false)]
         public List<GetDataTrackJobTableMetaResponseBodyTableMetaList> TableMetaList { get; set; }
         public class GetDataTrackJobTableMetaResponseBodyTableMetaList : TeaModel {
             /// <summary>
-            /// <para>The information about columns.</para>
+            /// <para>The list of columns.</para>
             /// </summary>
             [NameInMap("Columns")]
             [Validation(Required=false)]

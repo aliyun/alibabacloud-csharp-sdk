@@ -99,6 +99,9 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 
                 /// <summary>
                 /// <para>The title of the node.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>Design phase</para>
                 /// </summary>
                 [NameInMap("NodeTitle")]
                 [Validation(Required=false)]
@@ -137,7 +140,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             /// <para>The description of the security rule set that is applied to the schema design ticket.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>mysq_test</para>
+            /// <para>MySQL default rule set</para>
             /// </summary>
             [NameInMap("RuleComment")]
             [Validation(Required=false)]

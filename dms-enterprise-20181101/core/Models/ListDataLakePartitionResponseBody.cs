@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 {
     public class ListDataLakePartitionResponseBody : TeaModel {
         /// <summary>
-        /// <para>The error code that is returned if the request failed.</para>
+        /// <para>The error code returned when a request exception occurs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>UnknownError</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string ErrorCode { get; set; }
 
         /// <summary>
-        /// <para>The error message that is returned if the request failed.</para>
+        /// <para>The error message returned when the call fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>UnknownError</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string ErrorMessage { get; set; }
 
         /// <summary>
-        /// <para>The number of records per page.</para>
+        /// <para>The number of entries per page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The information about the token.</para>
+        /// <para>The token information.</para>
         /// 
         /// <b>Example:</b>
         /// <para>NesLoKLEdIZrKhDT7I2gS****</para>
@@ -50,14 +50,14 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The queried partitions.</para>
+        /// <para>The list of partitions.</para>
         /// </summary>
         [NameInMap("PartitionList")]
         [Validation(Required=false)]
         public List<DLPartition> PartitionList { get; set; }
 
         /// <summary>
-        /// <para>The request ID. You can use the ID to query logs and troubleshoot issues.</para>
+        /// <para>The request ID. You can use the ID to locate logs and troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0C1CB646-1DE4-4AD0-B4A4-7D47DD52E931</para>
@@ -67,10 +67,10 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful. Valid values:</para>
+        /// <para>Indicates whether the query was successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: The call was successful.</description></item>
-        /// <item><description><b>false</b></description></item>
+        /// <item><description><b>true</b>: The query was successful.</description></item>
+        /// <item><description><b>false</b>: The query failed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

@@ -71,7 +71,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public string CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The ID of the user who created the permission template.</para>
+            /// <para>The ID of the creator of the permission template.</para>
             /// 
             /// <b>Example:</b>
             /// <para>12***</para>
@@ -81,7 +81,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public long? CreatorId { get; set; }
 
             /// <summary>
-            /// <para>The description of the permission template.</para>
+            /// <para>The description of the template.</para>
             /// 
             /// <b>Example:</b>
             /// <para>This template is used for business testing.</para>
@@ -94,7 +94,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             /// <para>The name of the permission template.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>TestTemplate</para>
+            /// <para>Test template.</para>
             /// </summary>
             [NameInMap("Name")]
             [Validation(Required=false)]
@@ -113,7 +113,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         }
 
         /// <summary>
-        /// <para>The error code returned if the request failed.</para>
+        /// <para>The error code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>UnknownError</para>
@@ -123,7 +123,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string ErrorCode { get; set; }
 
         /// <summary>
-        /// <para>The error message returned if the request failed.</para>
+        /// <para>The error message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>UnknownError</para>
@@ -158,6 +158,9 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 
         /// <summary>
         /// <para>The ID of the tenant.</para>
+        /// <remarks>
+        /// <para>You can obtain the tenant ID by moving the pointer over the profile picture in the upper-right corner of the console. For more information, see <a href="https://help.aliyun.com/document_detail/181330.html">View tenant information</a>.</para>
+        /// </remarks>
         /// 
         /// <b>Example:</b>
         /// <para>3***</para>

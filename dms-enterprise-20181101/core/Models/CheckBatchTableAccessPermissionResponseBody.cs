@@ -17,19 +17,20 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public List<CheckBatchTableAccessPermissionResponseBodyData> Data { get; set; }
         public class CheckBatchTableAccessPermissionResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The error message that is returned if the request failed.</para>
+            /// <para>The error message returned when the call fails.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>The productKey is empty.</para>
+            /// <para>NoPermission</para>
             /// </summary>
             [NameInMap("ErrorMessage")]
             [Validation(Required=false)]
             public string ErrorMessage { get; set; }
 
             /// <summary>
+            /// <para>Indicates whether the user has the permission. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>true</b>: Permission granted</description></item>
-            /// <item><description><b>false</b>: Permissions denied</description></item>
+            /// <item><description><b>true</b>: The user has the permission.</description></item>
+            /// <item><description><b>false</b>: The user does not have the permission.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -40,7 +41,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public string Success { get; set; }
 
             /// <summary>
-            /// <para>The name of the table.</para>
+            /// <para>The table name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>tab_add_teacher_record</para>
@@ -52,7 +53,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         }
 
         /// <summary>
-        /// <para>Error code.</para>
+        /// <para>The error code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>UnknownError</para>
@@ -62,7 +63,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string ErrorCode { get; set; }
 
         /// <summary>
-        /// <para>ID of the request.</para>
+        /// <para>Id of the request</para>
         /// 
         /// <b>Example:</b>
         /// <para>B43AD641-49C2-5299-9E06-1B37EC1B****</para>
@@ -72,10 +73,10 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful. Valid values:</para>
+        /// <para>Indicates whether the request is successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: The request was successful.</description></item>
-        /// <item><description><b>false</b>: The request failed.</description></item>
+        /// <item><description><b>true</b>: The request is successful.</description></item>
+        /// <item><description><b>false</b>: The request fails.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

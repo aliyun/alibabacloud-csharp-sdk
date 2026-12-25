@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 {
     public class AddLogicTableRouteConfigRequest : TeaModel {
         /// <summary>
-        /// <para>The routing algorithm expression. For more information about how to configure a routing algorithm expression, see <a href="https://www.alibabacloud.com/help/en/data-management-service/latest/configure-a-routing-algorithm">Configure a routing algorithm</a>.</para>
+        /// <para>The expression of the routing algorithm. You can refer to the DMS documentation to configure the routing algorithm expression. For more information, see <a href="https://help.aliyun.com/document_detail/107594.html">Routing algorithm configuration</a>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,11 +21,11 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string RouteExpr { get; set; }
 
         /// <summary>
-        /// <para>The unique key of the routing algorithm. </para>
+        /// <para>The unique key of the routing algorithm.</para>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>You can create a custom unique key for the routing algorithm. No requirements are imposed on custom unique keys.</description></item>
-        /// <item><description>The unique key of the routing algorithm in the same logical table must be unique.</description></item>
+        /// <item><description>You can define a custom route algorithm unique key without any format constraints.</description></item>
+        /// <item><description>The unique keys of routing algorithm configurations under the same logical table must be unique.</description></item>
         /// </list>
         /// </remarks>
         /// <para>This parameter is required.</para>
@@ -38,7 +38,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string RouteKey { get; set; }
 
         /// <summary>
-        /// <para>The ID of the logical table. You can call the <a href="https://www.alibabacloud.com/help/en/data-management-service/latest/listlogictables">ListLogicTables</a> operation to query the ID of the logical table.</para>
+        /// <para>The ID of the table in the logical database. You can call the <a href="https://help.aliyun.com/document_detail/141875.html">ListLogicTables</a> operation to obtain the value of this parameter.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -49,7 +49,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public long? TableId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the tenant. You can call the <a href="https://www.alibabacloud.com/help/en/data-management-service/latest/getuseractivetenant">GetUserActiveTenant</a> operation to query the tenant ID.</para>
+        /// <para>The tenant ID. You can call the <a href="https://help.aliyun.com/document_detail/198073.html">GetUserActiveTenant</a> operation to obtain the value of this parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>4***</para>

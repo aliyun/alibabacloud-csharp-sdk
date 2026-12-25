@@ -9,15 +9,23 @@ using Tea;
 namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 {
     public class SearchInventoryAssetResponseBody : TeaModel {
+        /// <summary>
+        /// <para>The paginated results of table assets.</para>
+        /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public SearchInventoryAssetResponseBodyData Data { get; set; }
         public class SearchInventoryAssetResponseBodyData : TeaModel {
+            /// <summary>
+            /// <para>The list of table assets.</para>
+            /// </summary>
             [NameInMap("Items")]
             [Validation(Required=false)]
             public List<TableKnowledgeVO> Items { get; set; }
 
             /// <summary>
+            /// <para>The total number of entries.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>50</para>
             /// </summary>
@@ -28,6 +36,8 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         }
 
         /// <summary>
+        /// <para>The error code.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>UnknownError</para>
         /// </summary>
@@ -36,6 +46,8 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string ErrorCode { get; set; }
 
         /// <summary>
+        /// <para>The error message.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>UnknownError</para>
         /// </summary>
@@ -54,6 +66,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string RequestId { get; set; }
 
         /// <summary>
+        /// <para>Indicates whether the request is successful. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description><b>true</b>: The request is successful.</description></item>
+        /// <item><description><b>false</b>: The request fails.</description></item>
+        /// </list>
+        /// 
         /// <b>Example:</b>
         /// <para>true</para>
         /// </summary>

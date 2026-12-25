@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 {
     public class ListAuthorizedUsersForInstanceResponseBody : TeaModel {
         /// <summary>
-        /// <para>The request ID. You can use the request ID to locate logs and troubleshoot issues.</para>
+        /// <para>The request ID, which is used to locate logs and troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0C1CB646-1DE4-4AD0-B4A4-7D47DD52E931</para>
@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The list of users that have permissions on the specified instance.</para>
+        /// <para>The list of users who have permissions.</para>
         /// </summary>
         [NameInMap("Users")]
         [Validation(Required=false)]
         public List<ListAuthorizedUsersForInstanceResponseBodyUsers> Users { get; set; }
         public class ListAuthorizedUsersForInstanceResponseBodyUsers : TeaModel {
             /// <summary>
-            /// <para>The UID of the user\&quot;s Alibaba Cloud account.</para>
+            /// <para>The Alibaba Cloud account UID of the user.</para>
             /// 
             /// <b>Example:</b>
             /// <para>164882191****</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public string Uid { get; set; }
 
             /// <summary>
-            /// <para>The ID of the user.</para>
+            /// <para>The user ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>51***</para>

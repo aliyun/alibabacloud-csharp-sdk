@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string CatalogName { get; set; }
 
         /// <summary>
-        /// <para>The region where the data lake resides.</para>
+        /// <para>The region of the data lake.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string DataRegion { get; set; }
 
         /// <summary>
-        /// <para>The name of the database to which the table belongs.</para>
+        /// <para>The name of the database where the table resides.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -43,7 +43,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string DbName { get; set; }
 
         /// <summary>
-        /// <para>The page number.</para>
+        /// <para>The page number of the list for paging in a paged query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -53,7 +53,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public int? Page { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page.</para>
+        /// <para>The number of rows per page for paging in a paged query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -63,7 +63,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public int? Rows { get; set; }
 
         /// <summary>
-        /// <para>The keyword that is used to search for tables.</para>
+        /// <para>The keyword used to search for table names.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test</para>
@@ -73,7 +73,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string SearchKey { get; set; }
 
         /// <summary>
-        /// <para>The tenant ID. You can call the <a href="https://help.aliyun.com/document_detail/198073.html">GetUserActiveTenant</a> operation to query the tenant ID.</para>
+        /// <para>The tenant ID. You can call the <a href="https://help.aliyun.com/document_detail/198073.html">GetUserActiveTenant</a> operation to obtain the value of this parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>3***</para>

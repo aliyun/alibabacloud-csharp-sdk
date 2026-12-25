@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 {
     public class ListAuthorizedUsersForDatabaseRequest : TeaModel {
         /// <summary>
-        /// <para>The database ID. The database can be a physical database or a logical database.</para>
+        /// <para>The database ID. Databases are classified into physical and logical databases:</para>
         /// <list type="bullet">
-        /// <item><description>To query the ID of a physical database, call the <a href="https://help.aliyun.com/document_detail/141873.html">ListDatabases</a> or <a href="https://help.aliyun.com/document_detail/141876.html">SearchDatabase</a> operation.</description></item>
-        /// <item><description>To query the ID of a logical database, call the <a href="https://help.aliyun.com/document_detail/141874.html">ListLogicDatabases</a> or <a href="https://help.aliyun.com/document_detail/141876.html">SearchDatabase</a> operation.</description></item>
+        /// <item><description>Physical database ID: Call the <a href="https://help.aliyun.com/document_detail/141873.html">ListDatabases</a> or <a href="https://help.aliyun.com/document_detail/141876.html">SearchDatabase</a> operation to obtain the value of this parameter.</description></item>
+        /// <item><description>Logical database ID: Call the <a href="https://help.aliyun.com/document_detail/141874.html">ListLogicDatabases</a> or <a href="https://help.aliyun.com/document_detail/141876.html">SearchDatabase</a> operation to obtain the value of this parameter.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         /// <summary>
         /// <para>Specifies whether the database is a logical database. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true.</b>: The database is a logical database</description></item>
+        /// <item><description><b>true</b>: The database is a logical database.</description></item>
         /// <item><description><b>false</b>: The database is a physical database.</description></item>
         /// </list>
         /// 
@@ -49,7 +49,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries to return on each page.</para>
+        /// <para>The number of entries per page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -59,7 +59,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string PageSize { get; set; }
 
         /// <summary>
-        /// <para>The keyword that is used for the search.</para>
+        /// <para>The search keyword.</para>
         /// 
         /// <b>Example:</b>
         /// <para>poc_test</para>
@@ -69,9 +69,9 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string SearchKey { get; set; }
 
         /// <summary>
-        /// <para>The ID of the tenant.</para>
+        /// <para>The tenant ID.</para>
         /// <remarks>
-        /// <para>To view the ID of the tenant, go to the Data Management (DMS) console and move the pointer over the profile picture in the upper-right corner. For more information, see the <a href="https://help.aliyun.com/document_detail/181330.html">View information about the current tenant</a> section of the &quot;Manage DMS tenants&quot; topic.</para>
+        /// <para>You can obtain the tenant ID by moving the pointer over the profile picture in the upper-right corner of the console. For more information, see <a href="https://help.aliyun.com/document_detail/181330.html">View tenant information</a>.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

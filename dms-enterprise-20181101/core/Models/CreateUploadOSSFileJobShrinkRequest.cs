@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 {
     public class CreateUploadOSSFileJobShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The name of the file.</para>
+        /// <para>The file name.</para>
         /// <remarks>
-        /// <para>The file name must end with .txt or .sql. For example, the file name can be text.txt.</para>
+        /// <para>The file name must end with .txt or .sql, such as test.txt.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -24,12 +24,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string FileName { get; set; }
 
         /// <summary>
-        /// <para>The purpose of the file upload task. Valid values:</para>
+        /// <para>The purpose of uploading the attachment. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>datacorrect</b>: The file is uploaded to change data.</description></item>
-        /// <item><description><b>order_info_attachment</b>: The file is uploaded as an attachment in a ticket.</description></item>
-        /// <item><description><b>big-file</b>: The file is uploaded to import multiple data records at a time.</description></item>
-        /// <item><description><b>sqlreview</b>: The file is uploaded for SQL review.</description></item>
+        /// <item><description><b>datacorrect</b>: data change ticket</description></item>
+        /// <item><description><b>order_info_attachment</b>: ticket attachment</description></item>
+        /// <item><description><b>big-file</b>: batch data import</description></item>
+        /// <item><description><b>sqlreview</b>: SQL review</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -41,9 +41,9 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string FileSource { get; set; }
 
         /// <summary>
-        /// <para>The ID of the tenant.</para>
+        /// <para>The tenant ID.</para>
         /// <remarks>
-        /// <para>To view the ID of the tenant, move the pointer over the profile picture in the upper-right corner of the Data Management (DMS) console. For more information, see the &quot;View information about the current tenant&quot; section of the <a href="https://help.aliyun.com/document_detail/181330.html">Manage DMS tenants</a> topic.</para>
+        /// <para>You can obtain the tenant ID by moving the pointer over the profile picture in the upper-right corner of the console. For more information, see <a href="https://help.aliyun.com/document_detail/181330.html">View tenant information</a>.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public long? Tid { get; set; }
 
         /// <summary>
-        /// <para>The information about the OSS file to be uploaded.</para>
+        /// <para>The OSS information.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("UploadTarget")]

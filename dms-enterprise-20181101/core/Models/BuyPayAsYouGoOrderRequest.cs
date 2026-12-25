@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 {
     public class BuyPayAsYouGoOrderRequest : TeaModel {
         /// <summary>
-        /// <para>The type of the resource that you want to purchase.</para>
+        /// <para>The commodity type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>VersionType</b>: DMS that supports control modes</description></item>
-        /// <item><description><b>SensitiveDataProtection</b>: DMS that supports sensitive data protection</description></item>
+        /// <item><description><b>versionType</b>: control mode</description></item>
+        /// <item><description><b>SensitiveDataProtection</b>: sensitive data protection</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -25,9 +25,9 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string CommodityType { get; set; }
 
         /// <summary>
-        /// <para>The number of database instances that you want to use DMS to manage.</para>
+        /// <para>The usage quota for the control mode or sensitive data protection.</para>
         /// <remarks>
-        /// <para>A quota can be used for only one database instance.</para>
+        /// <para>One quota can be used for only one database instance.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -39,9 +39,9 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public int? InsNum { get; set; }
 
         /// <summary>
-        /// <para>The ID of the tenant.</para>
+        /// <para>The tenant ID.</para>
         /// <remarks>
-        /// <para>To view the ID of the tenant, go to the Data Management (DMS) console and move the pointer over the profile picture in the upper-right corner. For more information, see <a href="https://help.aliyun.com/document_detail/181330.html">View information about the current tenant</a>.</para>
+        /// <para>You can obtain the tenant ID by moving the pointer over the profile picture in the upper-right corner of the console. For more information, see <a href="https://help.aliyun.com/document_detail/181330.html">View tenant information</a>.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -52,10 +52,10 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public long? Tid { get; set; }
 
         /// <summary>
-        /// <para>The control mode of DMS. Valid values:</para>
+        /// <para>The type of the control mode. This parameter is required when the commodity type is set to control mode. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>stand</b>: Stable Change</description></item>
-        /// <item><description><b>safety</b>: Security Collaboration</description></item>
+        /// <item><description><b>stand</b>: stable change</description></item>
+        /// <item><description><b>safety</b>: security collaboration</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

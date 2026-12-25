@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 {
     public class CreateUploadFileJobRequest : TeaModel {
         /// <summary>
-        /// <para>The name of the attachment file.</para>
+        /// <para>The file name.</para>
         /// <remarks>
-        /// <para> The file name must end with .txt or .sql. For example, the file name can be test.txt or test.sql.</para>
+        /// <para>The file name must end with .txt or .sql, such as test.txt or test.sql.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -24,12 +24,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string FileName { get; set; }
 
         /// <summary>
-        /// <para>The purpose of the attachment file. Valid values:</para>
+        /// <para>The purpose of the uploaded attachment. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>datacorrect</b>: The file is uploaded to change data.</description></item>
-        /// <item><description><b>order_info_attachment</b>: The file is uploaded as an attachment in a ticket.</description></item>
-        /// <item><description><b>big-file</b>: The file is uploaded to import multiple data records at a time.</description></item>
-        /// <item><description><b>sqlreview</b>: The file is uploaded for SQL review.</description></item>
+        /// <item><description><b>datacorrect</b>: Data change ticket.</description></item>
+        /// <item><description><b>order_info_attachment</b>: Ticket attachment.</description></item>
+        /// <item><description><b>big-file</b>: Batch data import.</description></item>
+        /// <item><description><b>sqlreview</b>: SQL review.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -41,9 +41,9 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string FileSource { get; set; }
 
         /// <summary>
-        /// <para>The ID of the tenant.</para>
+        /// <para>The tenant ID.</para>
         /// <remarks>
-        /// <para> You can call the <a href="https://help.aliyun.com/document_detail/198073.html">GetUserActiveTenant</a> operation to query the tenant ID.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/198073.html">GetUserActiveTenant</a> operation to obtain this parameter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -54,9 +54,9 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public long? Tid { get; set; }
 
         /// <summary>
-        /// <para>The URL of the attachment file. The URL must be an HTTP URL or an HTTPS URL.</para>
+        /// <para>The URL of the uploaded attachment. Only HTTP and HTTPS URLs are supported.</para>
         /// <remarks>
-        /// <para> You can upload the attachment file to an Object Storage Service (OSS) bucket and obtain the URL of the file in the OSS console. For more information, see <a href="https://help.aliyun.com/document_detail/195674.html">Share objects</a>.</para>
+        /// <para>You can upload an object to a bucket and obtain the shared URL of the object. For more information, see <a href="https://help.aliyun.com/document_detail/195674.html">Share objects</a>.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 

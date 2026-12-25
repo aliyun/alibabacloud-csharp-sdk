@@ -14,7 +14,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>12345</para>
+        /// <para>1860****</para>
         /// </summary>
         [NameInMap("DbId")]
         [Validation(Required=false)]
@@ -39,7 +39,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>142435</para>
+        /// <para>34****</para>
         /// </summary>
         [NameInMap("OrderId")]
         [Validation(Required=false)]
@@ -49,7 +49,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         /// <para>The time to execute the schema design ticket.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>2019-10-10 00:00:00</para>
+        /// <para>2023-10-09 15:24:11</para>
         /// </summary>
         [NameInMap("PlanTime")]
         [Validation(Required=false)]
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         /// </remarks>
         /// 
         /// <b>Example:</b>
-        /// <para>-1</para>
+        /// <para>10****</para>
         /// </summary>
         [NameInMap("Tid")]
         [Validation(Required=false)]

@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 {
     public class ListDBTaskSQLJobDetailResponseBody : TeaModel {
         /// <summary>
-        /// <para>The details of SQL tasks.</para>
+        /// <para>The list of SQL task details.</para>
         /// </summary>
         [NameInMap("DBTaskSQLJobDetailList")]
         [Validation(Required=false)]
         public List<ListDBTaskSQLJobDetailResponseBodyDBTaskSQLJobDetailList> DBTaskSQLJobDetailList { get; set; }
         public class ListDBTaskSQLJobDetailResponseBodyDBTaskSQLJobDetailList : TeaModel {
             /// <summary>
-            /// <para>The number of rows affected by the SQL task.</para>
+            /// <para>The number of rows affected by the SQL execution.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public long? AffectRows { get; set; }
 
             /// <summary>
-            /// <para>The SQL statement that was executed in the SQL task.</para>
+            /// <para>The SQL statement that is currently being executed.</para>
             /// 
             /// <b>Example:</b>
             /// <para>update a set id = 1 where id  = 1;</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public long? DbId { get; set; }
 
             /// <summary>
-            /// <para>The point in time when the SQL task ended.</para>
+            /// <para>The end time of the SQL execution.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2021-12-16 00:00:01</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public string EndTime { get; set; }
 
             /// <summary>
-            /// <para>The number of times that the SQL statement was executed.</para>
+            /// <para>The number of executions.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public long? ExecuteCount { get; set; }
 
             /// <summary>
-            /// <para>The ID of the details of the SQL task.</para>
+            /// <para>The ID of the SQL task detail.</para>
             /// 
             /// <b>Example:</b>
             /// <para>24723****</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public long? JobId { get; set; }
 
             /// <summary>
-            /// <para>The details of the operational log.</para>
+            /// <para>The log details.</para>
             /// 
             /// <b>Example:</b>
             /// <para>log_info</para>
@@ -111,10 +111,10 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public bool? Logic { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the SQL statement was skipped. Valid values:</para>
+            /// <para>Indicates whether the execution of the SQL script was skipped. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>true</b>: The SQL statement was skipped.</description></item>
-            /// <item><description><b>false</b>: The SQL statement was not skipped.</description></item>
+            /// <item><description><b>true</b>: The execution was skipped.</description></item>
+            /// <item><description><b>false</b>: The execution was not skipped.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -124,6 +124,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             [Validation(Required=false)]
             public bool? Skip { get; set; }
 
+            /// <summary>
+            /// <para>The ID of the SQL task detail.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>24723****</para>
+            /// </summary>
             [NameInMap("SqlId")]
             [Validation(Required=false)]
             public long? SqlId { get; set; }
@@ -139,7 +145,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public string SqlType { get; set; }
 
             /// <summary>
-            /// <para>The point in time when the SQL task started.</para>
+            /// <para>The start time of the SQL execution.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2021-12-16 00:00:00</para>
@@ -149,16 +155,16 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public string StartTime { get; set; }
 
             /// <summary>
-            /// <para>The status of the SQL task. Valid values:</para>
+            /// <para>The status of the SQL task detail. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>INIT</b>: The SQL task was initialized.</description></item>
-            /// <item><description><b>PENDING</b>: The SQL task waited to be run.</description></item>
-            /// <item><description><b>BE_SCHEDULED</b>: The SQL task waited to be scheduled.</description></item>
-            /// <item><description><b>FAIL</b>: The SQL task failed.</description></item>
-            /// <item><description><b>SUCCESS</b>: The SQL task was successful.</description></item>
-            /// <item><description><b>PAUSE</b>: The SQL task was paused.</description></item>
-            /// <item><description><b>DELETE</b>: The SQL task was deleted.</description></item>
-            /// <item><description><b>RUNNING</b>: The SQL task was being run.</description></item>
+            /// <item><description><b>INIT</b>: Initialized.</description></item>
+            /// <item><description><b>PENDING</b>: Pending capture.</description></item>
+            /// <item><description><b>BE_SCHEDULED</b>: Pending scheduling.</description></item>
+            /// <item><description><b>FAIL</b>: Execution failed.</description></item>
+            /// <item><description><b>SUCCESS</b>: Execution succeeded.</description></item>
+            /// <item><description><b>PAUSE</b>: Paused.</description></item>
+            /// <item><description><b>DELETE</b>: Deleted.</description></item>
+            /// <item><description><b>RUNNING</b>: Executing.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -169,7 +175,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The duration of the SQL task. Unit: milliseconds.</para>
+            /// <para>The execution duration of the SQL statement, in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>38</para>
@@ -181,7 +187,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         }
 
         /// <summary>
-        /// <para>The error code that is returned.</para>
+        /// <para>The error code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>MissingJobId</para>
@@ -191,7 +197,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string ErrorCode { get; set; }
 
         /// <summary>
-        /// <para>The error message that is returned.</para>
+        /// <para>The error message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>JobId is mandatory for this action.</para>
@@ -211,10 +217,10 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request is successful. Valid values:</para>
+        /// <para>Indicates whether the request was successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: The request is successful.</description></item>
-        /// <item><description><b>false</b>: The request fails.</description></item>
+        /// <item><description><b>true</b>: The request was successful.</description></item>
+        /// <item><description><b>false</b>: The request failed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

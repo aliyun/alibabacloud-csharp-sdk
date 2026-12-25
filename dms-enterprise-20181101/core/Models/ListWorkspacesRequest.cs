@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page.</para>
+        /// <para>The number of entries to return on each page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The region in which the bucket is located.</para>
+        /// <para>The region.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou</para>
@@ -74,9 +74,9 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public long? ServiceAccountId { get; set; }
 
         /// <summary>
-        /// <para>The virtual private cloud (VPC) ID.</para>
+        /// <para>The ID of the virtual private cloud (VPC).</para>
         /// <remarks>
-        /// <para>This parameter cannot be used as a filter.</para>
+        /// <para>This parameter cannot be used for filtering at this time.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

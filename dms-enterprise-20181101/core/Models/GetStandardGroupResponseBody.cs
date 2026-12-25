@@ -58,6 +58,9 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 
             /// <summary>
             /// <para>The description of the security rule set.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>Production environment test rule</para>
             /// </summary>
             [NameInMap("Description")]
             [Validation(Required=false)]

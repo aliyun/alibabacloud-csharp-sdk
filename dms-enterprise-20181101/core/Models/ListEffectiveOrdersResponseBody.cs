@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             /// </list>
             /// 
             /// <b>Example:</b>
-            /// <para>dms_pre_public_cn</para>
+            /// <para>Subscription</para>
             /// </summary>
             [NameInMap("CommodityCode")]
             [Validation(Required=false)]

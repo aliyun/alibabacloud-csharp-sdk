@@ -114,6 +114,9 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 
             /// <summary>
             /// <para>The source of the policy. Valid values:</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>custom</para>
             /// </summary>
             [NameInMap("PolicySource")]
             [Validation(Required=false)]

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 {
     public class CreateStandardGroupResponseBody : TeaModel {
         /// <summary>
-        /// <para>The error code returned if the request fails.</para>
+        /// <para>The error code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>403</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string ErrorCode { get; set; }
 
         /// <summary>
-        /// <para>The error message returned if the request fails.</para>
+        /// <para>The error message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>xxx</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string ErrorMessage { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>34E01EDD-6A16-4CF0-9541-C644D1BE01AA</para>
@@ -40,14 +40,14 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The information about the created security rule set.</para>
+        /// <para>The newly created security rule set.</para>
         /// </summary>
         [NameInMap("StandardGroup")]
         [Validation(Required=false)]
         public CreateStandardGroupResponseBodyStandardGroup StandardGroup { get; set; }
         public class CreateStandardGroupResponseBodyStandardGroup : TeaModel {
             /// <summary>
-            /// <para>The type of the database engine. For more information about the valid values of this parameter, see <a href="https://help.aliyun.com/document_detail/198106.html">DbType parameter</a>.</para>
+            /// <para>The database engine type of the instance. For valid values, see <a href="https://help.aliyun.com/document_detail/198106.html">DbType parameter description</a>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>mysql</para>
@@ -60,14 +60,14 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             /// <para>The description of the security rule set.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>test_rule</para>
+            /// <para>Finance production environment instance rule</para>
             /// </summary>
             [NameInMap("Description")]
             [Validation(Required=false)]
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>The security rule set ID.</para>
+            /// <para>The ID of the security rule set.</para>
             /// 
             /// <b>Example:</b>
             /// <para>41****</para>
@@ -79,9 +79,9 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             /// <summary>
             /// <para>The control mode. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>NONE_CONTROL</b>: Flexible Management</description></item>
-            /// <item><description><b>STABLE</b>: Stable Change</description></item>
-            /// <item><description><b>COMMON</b>: Security Collaboration</description></item>
+            /// <item><description><b>NONE_CONTROL</b>: Free operation.</description></item>
+            /// <item><description><b>STABLE</b>: Stable change.</description></item>
+            /// <item><description><b>COMMON</b>: Security collaboration.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -95,14 +95,14 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             /// <para>The name of the security rule set.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>test_group</para>
+            /// <para>Finance-production</para>
             /// </summary>
             [NameInMap("GroupName")]
             [Validation(Required=false)]
             public string GroupName { get; set; }
 
             /// <summary>
-            /// <para>The ID of the user who creates the security rule set.</para>
+            /// <para>The ID of the user who last modified the security rule set.</para>
             /// 
             /// <b>Example:</b>
             /// <para>51****</para>
@@ -114,10 +114,10 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful. Valid values:</para>
+        /// <para>Indicates whether the request is successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: The request was successful.</description></item>
-        /// <item><description><b>false</b>: The request failed.</description></item>
+        /// <item><description><b>true</b>: The request is successful.</description></item>
+        /// <item><description><b>false</b>: The request fails.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

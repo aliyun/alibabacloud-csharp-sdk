@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 {
     public class GetLhSpaceByNameResponseBody : TeaModel {
         /// <summary>
-        /// <para>The error code returned if the request fails.</para>
+        /// <para>The error code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>UnknownError</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string ErrorCode { get; set; }
 
         /// <summary>
-        /// <para>The error message returned if the request fails.</para>
+        /// <para>The error message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>UnknownError</para>
@@ -30,14 +30,14 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string ErrorMessage { get; set; }
 
         /// <summary>
-        /// <para>The workspace for data warehouse development.</para>
+        /// <para>The data warehouse development project workspace.</para>
         /// </summary>
         [NameInMap("LakehouseSpace")]
         [Validation(Required=false)]
         public GetLhSpaceByNameResponseBodyLakehouseSpace LakehouseSpace { get; set; }
         public class GetLhSpaceByNameResponseBodyLakehouseSpace : TeaModel {
             /// <summary>
-            /// <para>The ID of the user who creates the workspace.</para>
+            /// <para>The user ID of the project workspace creator.</para>
             /// 
             /// <b>Example:</b>
             /// <para>51***</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public string CreatorId { get; set; }
 
             /// <summary>
-            /// <para>The description of the workspace.</para>
+            /// <para>The description of the project workspace.</para>
             /// 
             /// <b>Example:</b>
             /// <para>test</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>The ID of the development database.</para>
+            /// <para>The database ID of the development database.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2435****</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public int? DevDbId { get; set; }
 
             /// <summary>
-            /// <para>The type of the database. Valid values:</para>
+            /// <para>The database type. Currently, only the following types are supported:</para>
             /// <list type="bullet">
             /// <item><description><b>14</b>: AnalyticDB for MySQL</description></item>
             /// <item><description><b>18</b>: AnalyticDB for PostgreSQL</description></item>
@@ -81,7 +81,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public string DwDbType { get; set; }
 
             /// <summary>
-            /// <para>The ID of the workspace.</para>
+            /// <para>The ID of the project workspace.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -91,10 +91,10 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public long? Id { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the workspace is deleted. Valid values:</para>
+            /// <para>Indicates whether the project workspace is deleted. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>true</b>: The workspace is deleted.</description></item>
-            /// <item><description><b>false</b>: The workspace is not deleted.</description></item>
+            /// <item><description><b>true</b>: The project workspace is deleted.</description></item>
+            /// <item><description><b>false</b>: The project workspace is not deleted.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -105,9 +105,9 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public bool? IsDeleted { get; set; }
 
             /// <summary>
-            /// <para>The mode in which the workspace runs. Valid values:</para>
+            /// <para>The mode of the project workspace. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>0</b>: basic mode</description></item>
+            /// <item><description><b>0</b>: simple mode</description></item>
             /// <item><description><b>1</b>: standard mode</description></item>
             /// </list>
             /// 
@@ -119,7 +119,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public int? Mode { get; set; }
 
             /// <summary>
-            /// <para>The ID of the production database.</para>
+            /// <para>The database ID of the production database.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2442****</para>
@@ -129,21 +129,21 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public int? ProdDbId { get; set; }
 
             /// <summary>
-            /// <para>The configuration of the workspace. Valid values:</para>
+            /// <para>The project workspace configuration. The following configuration items are supported:</para>
             /// <list type="bullet">
-            /// <item><description><b>skipManualRunCheck</b>: No security rule check is required in the trial run phase.</description></item>
-            /// <item><description><b>skipPublishApprove</b>: No approval is required for publishing and O\&amp;M.</description></item>
+            /// <item><description><b>skipManualRunCheck</b>: Skips security rule checks for trial runs.</description></item>
+            /// <item><description><b>skipPublishApprove</b>: Skips approval for publishing and O&amp;M operations.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
-            /// <para>{\&quot;skipManualRunCheck\&quot;:true,\&quot;skipPublishApprove\&quot;:true}</para>
+            /// <para>{&quot;skipManualRunCheck&quot;:true,&quot;skipPublishApprove&quot;:true}</para>
             /// </summary>
             [NameInMap("SpaceConfig")]
             [Validation(Required=false)]
             public string SpaceConfig { get; set; }
 
             /// <summary>
-            /// <para>The name of the workspace.</para>
+            /// <para>The name of the project workspace.</para>
             /// 
             /// <b>Example:</b>
             /// <para>test_space</para>
@@ -153,7 +153,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public string SpaceName { get; set; }
 
             /// <summary>
-            /// <para>The ID of the tenant to which the workspace belongs.</para>
+            /// <para>The tenant ID of the project workspace.</para>
             /// 
             /// <b>Example:</b>
             /// <para>3***</para>
@@ -165,7 +165,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>FE8CA4A8-AB2D-55B7-BD30-01A4609F40D8</para>

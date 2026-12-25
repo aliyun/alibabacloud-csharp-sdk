@@ -10,21 +10,21 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 {
     public class DLStorageDescriptor : TeaModel {
         /// <summary>
-        /// <para>The list of bucket column names, which determines the distribution of stored data based on hashes.</para>
+        /// <para>The list of bucket column names that determines the hash distribution of the data.</para>
         /// </summary>
         [NameInMap("BucketCols")]
         [Validation(Required=false)]
         public List<string> BucketCols { get; set; }
 
         /// <summary>
-        /// <para>The description of the data columns.</para>
+        /// <para>The descriptions of the data columns in the table.</para>
         /// </summary>
         [NameInMap("Columns")]
         [Validation(Required=false)]
         public List<DLColumn> Columns { get; set; }
 
         /// <summary>
-        /// <para>The name of the input format class that is used to read data.</para>
+        /// <para>The name of the input format class used to read data.</para>
         /// 
         /// <b>Example:</b>
         /// <para>org.apache.hadoop.mapred.SequenceFileInputFormat</para>
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string InputFormat { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the stored data is compressed.</para>
+        /// <para>The compression flag that indicates whether the data is stored in a compressed format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public bool? IsCompressed { get; set; }
 
         /// <summary>
-        /// <para>The location where the data is stored.</para>
+        /// <para>The specific location of the data storage.</para>
         /// 
         /// <b>Example:</b>
         /// <para>oss://xxx</para>
@@ -64,14 +64,14 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public int? NumBuckets { get; set; }
 
         /// <summary>
-        /// <para>The description of the original column.</para>
+        /// <para>The description of the original columns.</para>
         /// </summary>
         [NameInMap("OriginalColumns")]
         [Validation(Required=false)]
         public List<DLColumn> OriginalColumns { get; set; }
 
         /// <summary>
-        /// <para>The name of the output format class that is used to write data.</para>
+        /// <para>The name of the output format class used to write data.</para>
         /// 
         /// <b>Example:</b>
         /// <para>org.apache.hadoop.hive.ql.io.HiveSequenceFileOutputFormat</para>
@@ -81,31 +81,31 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string OutputFormat { get; set; }
 
         /// <summary>
-        /// <para>Other parameter mappings of data storage.</para>
+        /// <para>The additional parameter mappings for the data storage.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>key/value</para>
+        /// <para>{&quot;serialization.format&quot;:&quot;1&quot;}</para>
         /// </summary>
         [NameInMap("Parameters")]
         [Validation(Required=false)]
         public Dictionary<string, object> Parameters { get; set; }
 
         /// <summary>
-        /// <para>The information about how to perform data serialization and deserialization.</para>
+        /// <para>The serialization information instance that describes how data is serialized and deserialized.</para>
         /// </summary>
         [NameInMap("SerdeInfo")]
         [Validation(Required=false)]
         public DLSerdeInfo SerdeInfo { get; set; }
 
         /// <summary>
-        /// <para>The information about the skewed column.</para>
+        /// <para>The skewed column information.</para>
         /// </summary>
         [NameInMap("SkewedInfo")]
         [Validation(Required=false)]
         public DLSkewedInfo SkewedInfo { get; set; }
 
         /// <summary>
-        /// <para>The description of the column based on which you want to sort query results.</para>
+        /// <para>The descriptions of the sort columns.</para>
         /// </summary>
         [NameInMap("SortCols")]
         [Validation(Required=false)]

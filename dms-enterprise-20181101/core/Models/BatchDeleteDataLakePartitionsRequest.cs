@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string DataRegion { get; set; }
 
         /// <summary>
-        /// <para>The database name.</para>
+        /// <para>The name of the database.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -43,7 +43,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string DbName { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to ignore the exception if the partition that you want to delete does not exist.</para>
+        /// <para>Specifies whether to ignore the exception if the partition to be deleted does not exist.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -53,7 +53,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public bool? IfExists { get; set; }
 
         /// <summary>
-        /// <para>The values in a partition key column.</para>
+        /// <para>The list of partition values.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("PartitionValuesList")]
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public List<List<string>> PartitionValuesList { get; set; }
 
         /// <summary>
-        /// <para>The table name.</para>
+        /// <para>The name of the table.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -72,9 +72,9 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string TableName { get; set; }
 
         /// <summary>
-        /// <para>The ID of the tenant.</para>
+        /// <para>The tenant ID.</para>
         /// <remarks>
-        /// <para>To view the ID of the tenant, go to the Data Management (DMS) console and move the pointer over the profile picture in the upper-right corner. For more information, see the <a href="https://help.aliyun.com/document_detail/181330.html">View information about the current tenant</a> section of the &quot;Manage DMS tenants&quot; topic.</para>
+        /// <para>You can obtain the tenant ID by moving the pointer over the profile picture in the upper-right corner of the console. For more information, see <a href="https://help.aliyun.com/document_detail/181330.html">View tenant information</a>.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

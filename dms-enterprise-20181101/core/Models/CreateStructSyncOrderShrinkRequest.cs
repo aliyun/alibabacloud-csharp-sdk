@@ -52,7 +52,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         /// </remarks>
         /// 
         /// <b>Example:</b>
-        /// <para>1</para>
+        /// <para>3***</para>
         /// </summary>
         [NameInMap("Tid")]
         [Validation(Required=false)]

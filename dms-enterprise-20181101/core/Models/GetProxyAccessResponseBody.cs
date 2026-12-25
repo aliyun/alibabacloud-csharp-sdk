@@ -84,7 +84,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             /// </list>
             /// 
             /// <b>Example:</b>
-            /// <para>Authorization by the Alibaba Cloud account (29490401597700\<em>\</em>\<em>\</em>)</para>
+            /// <para>Owner authorization (29490401597700****)</para>
             /// </summary>
             [NameInMap("OriginInfo")]
             [Validation(Required=false)]

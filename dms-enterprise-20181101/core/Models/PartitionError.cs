@@ -10,6 +10,8 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 {
     public class PartitionError : TeaModel {
         /// <summary>
+        /// <para>Error Details.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>auth failed</para>
         /// </summary>
@@ -17,6 +19,9 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         [Validation(Required=false)]
         public string ErrorDetail { get; set; }
 
+        /// <summary>
+        /// <para>Partition values.</para>
+        /// </summary>
         [NameInMap("Values")]
         [Validation(Required=false)]
         public List<string> Values { get; set; }

@@ -556,6 +556,9 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 
                     /// <summary>
                     /// <para>The usernames of the database owners.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>Jane</para>
                     /// </summary>
                     [NameInMap("OwnerNames")]
                     [Validation(Required=false)]
@@ -1057,7 +1060,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
                     /// <para>The filter condition.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>id&lt;1000 or gmt_create&lt;\&quot;2023-05-14 16:00:57\&quot;</para>
+                    /// <para>id&lt;1000 or gmt_create&lt;&quot;2023-05-14 16:00:57&quot;</para>
                     /// </summary>
                     [NameInMap("TableWhere")]
                     [Validation(Required=false)]
@@ -1138,7 +1141,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             /// <para>The status description of the ticket.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>a ticket task is being executed.</para>
+            /// <para>Executing ticket task.</para>
             /// </summary>
             [NameInMap("StatusDesc")]
             [Validation(Required=false)]
@@ -1158,7 +1161,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             /// <para>The description of the approval process.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>approved</para>
+            /// <para>Approved</para>
             /// </summary>
             [NameInMap("WorkflowStatusDesc")]
             [Validation(Required=false)]

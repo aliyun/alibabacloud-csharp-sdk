@@ -9,15 +9,23 @@ using Tea;
 namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 {
     public class ListInventoryJobsResponseBody : TeaModel {
+        /// <summary>
+        /// <para>The paginated results of the inventory task list.</para>
+        /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public ListInventoryJobsResponseBodyData Data { get; set; }
         public class ListInventoryJobsResponseBodyData : TeaModel {
+            /// <summary>
+            /// <para>The inventory task list.</para>
+            /// </summary>
             [NameInMap("Items")]
             [Validation(Required=false)]
             public List<KnowledgeJobInfoVO> Items { get; set; }
 
             /// <summary>
+            /// <para>The total number of entries.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>10</para>
             /// </summary>
@@ -28,6 +36,8 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         }
 
         /// <summary>
+        /// <para>The error code.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>UnknownError</para>
         /// </summary>
@@ -36,6 +46,8 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string ErrorCode { get; set; }
 
         /// <summary>
+        /// <para>The error message.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>UnknownError</para>
         /// </summary>
@@ -54,6 +66,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string RequestId { get; set; }
 
         /// <summary>
+        /// <para>Indicates whether the request is successful. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description><b>true</b>: The request is successful.</description></item>
+        /// <item><description><b>false</b>: The request fails.</description></item>
+        /// </list>
+        /// 
         /// <b>Example:</b>
         /// <para>true</para>
         /// </summary>

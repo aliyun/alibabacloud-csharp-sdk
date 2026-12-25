@@ -10,6 +10,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 {
     public class ConfirmInventoryKnowledgeRequest : TeaModel {
         /// <summary>
+        /// <para>The ID of the knowledge entity.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -20,6 +21,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public long? EntityId { get; set; }
 
         /// <summary>
+        /// <para>The ID of the inventory task.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -30,6 +32,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public long? JobId { get; set; }
 
         /// <summary>
+        /// <para>The knowledge type. Valid values: TABLE, COLUMN, DB, DMS_SQL, DMS_SEG, INCLUDE_SQL, ASSET_DOMAIN_TREE, META_LINEAGE, META_TERM, and DATA_STANDARD.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

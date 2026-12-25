@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>business_test</para>
+        /// <para>Business test.</para>
         /// </summary>
         [NameInMap("Comment")]
         [Validation(Required=false)]
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>test</para>
+            /// <para>Test</para>
             /// </summary>
             [NameInMap("Classify")]
             [Validation(Required=false)]
@@ -112,7 +112,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             /// <para>The reason for skipping verification. This parameter is required if you set IgnoreAffectRows to true.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Test only, does not affect the business, and does not require verification.</para>
+            /// <para>For testing only. It does not affect the business and does not need to be verified.</para>
             /// </summary>
             [NameInMap("IgnoreAffectRowsReason")]
             [Validation(Required=false)]
@@ -168,7 +168,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
                 /// <para>The information to be embedded as a watermark into data.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>test</para>
+                /// <para>Test</para>
                 /// </summary>
                 [NameInMap("DataWatermark")]
                 [Validation(Required=false)]
@@ -178,7 +178,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
                 /// <para>The information to be embedded as a watermark into files.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>test</para>
+                /// <para>Test</para>
                 /// </summary>
                 [NameInMap("FileWatermark")]
                 [Validation(Required=false)]

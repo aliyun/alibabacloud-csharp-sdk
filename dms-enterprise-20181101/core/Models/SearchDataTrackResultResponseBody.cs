@@ -133,7 +133,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
                 /// <para>The SQL statements used to roll back the data change.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>-- Timestamp:2023-04-23 10:25:47 #1\r\nUPDATE <c>dc_test</c>.<c>tb_chunk_dml</c> SET <c>id</c>=1 , <c>gmt_create</c>=\&quot;2021-09-30T00:00:00\&quot; , <c>content</c>=\&quot;2023-03-30 14:51:50\&quot; , <c>c1</c>=\&quot;2023-04-17 13:42:03\&quot; , <c>c_id</c>=1 , <c>c13425</c>=\&quot;b\\\&quot;\&quot; , <c>c432532535</c>= null , <c>c1432</c>= null , <c>c143243253</c>= null , <c>c1432535</c>= null , <c>c43125325</c>= null , <c>c3425325</c>= null WHERE  (<c>id</c>=1)&quot;</para>
+                /// <para>-- Timestamp:2023-04-23 10:25:47 #1\r\nUPDATE <c>dc_test</c>.<c>tb_chunk_dml</c> SET <c>id</c>=1 , <c>gmt_create</c>=&quot;2021-09-30T00:00:00&quot; , <c>content</c>=&quot;2023-03-30 14:51:50&quot; , <c>c1</c>=&quot;2023-04-17 13:42:03&quot; , <c>c_id</c>=1 , <c>c13425</c>=&quot;b\&quot;&quot; , <c>c432532535</c>= null , <c>c1432</c>= null , <c>c143243253</c>= null , <c>c1432535</c>= null , <c>c43125325</c>= null , <c>c3425325</c>= null WHERE  (<c>id</c>=1)&quot;</para>
                 /// </summary>
                 [NameInMap("RollSQL")]
                 [Validation(Required=false)]

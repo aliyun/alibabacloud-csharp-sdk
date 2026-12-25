@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 {
     public class AddAuthorityTemplateItemsRequest : TeaModel {
         /// <summary>
-        /// <para>The resources that you want to add to the permission template.</para>
+        /// <para>The list of resources to be added to the permission template.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("Items")]
@@ -18,13 +18,15 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public List<AddAuthorityTemplateItemsRequestItems> Items { get; set; }
         public class AddAuthorityTemplateItemsRequestItems : TeaModel {
             /// <summary>
-            /// <para>The database ID. Databases are divided into physical databases and logical databases.</para>
+            /// <para>The ID of the database. Databases are classified into physical databases and logical databases:</para>
             /// <list type="bullet">
-            /// <item><description>To query the ID of a physical database, call the <a href="https://help.aliyun.com/document_detail/141873.html">ListDatabases</a> or <a href="https://help.aliyun.com/document_detail/141876.html">SearchDatabase</a> operation.</description></item>
-            /// <item><description>To query the ID of a logical database, call the <a href="https://help.aliyun.com/document_detail/141874.html">ListLogicDatabases</a> or <a href="https://help.aliyun.com/document_detail/141876.html">SearchDatabase</a> operation.</description></item>
+            /// <item><description><para>Physical database ID: You can call the <a href="https://help.aliyun.com/document_detail/141873.html">ListDatabases</a> or <a href="https://help.aliyun.com/document_detail/141876.html">SearchDatabase</a> operation to obtain the value of this parameter.</para>
+            /// </description></item>
+            /// <item><description><para>Logical database ID: You can call the <a href="https://help.aliyun.com/document_detail/141874.html">ListLogicDatabases</a> or <a href="https://help.aliyun.com/document_detail/141876.html">SearchDatabase</a> operation to obtain the value of this parameter.</para>
+            /// </description></item>
             /// </list>
             /// <remarks>
-            /// <para>This parameter is required if the ResourceType parameter is set to META_DB, LOGIC_DB, META_TABLE, or LOGIC_TABLE.</para>
+            /// <para>This parameter is required when the ResourceType parameter is set to META_DB, LOGIC_DB, META_TABLE, or LOGIC_TABLE.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -35,9 +37,9 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public int? DbId { get; set; }
 
             /// <summary>
-            /// <para>The instance ID. You can call the <a href="https://help.aliyun.com/document_detail/141936.html">ListInstances</a> or <a href="https://help.aliyun.com/document_detail/141567.html">GetInstance</a> operation to query the instance ID.</para>
+            /// <para>The instance ID. You can invoke the <a href="https://help.aliyun.com/document_detail/141936.html">ListInstances</a> or <a href="https://help.aliyun.com/document_detail/141567.html">GetInstance</a> operation to obtain the value of this parameter.</para>
             /// <remarks>
-            /// <para>This parameter is required if the ResourceType parameter is set to INSTANCE.</para>
+            /// <para>This parameter is required when the ResourceType parameter is set to INSTANCE.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -48,20 +50,25 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public int? InstanceId { get; set; }
 
             /// <summary>
-            /// <para>The permission types.</para>
+            /// <para>The list of permission types.</para>
             /// </summary>
             [NameInMap("PermissionTypes")]
             [Validation(Required=false)]
             public List<string> PermissionTypes { get; set; }
 
             /// <summary>
-            /// <para>The type of the resource from which you want to remove tags. Valid values:</para>
+            /// <para>The type of the resource. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>INSTANCE</b>: instance</description></item>
-            /// <item><description><b>LOGIC_DB</b>: logical database</description></item>
-            /// <item><description><b>META_DB</b>: physical database</description></item>
-            /// <item><description><b>LOGIC_TABLE</b>: logical table</description></item>
-            /// <item><description><b>LOGIC_TABLE</b>: physical table</description></item>
+            /// <item><description><para><b>INSTANCE</b>: instance.</para>
+            /// </description></item>
+            /// <item><description><para><b>LOGIC_DB</b>: logical database.</para>
+            /// </description></item>
+            /// <item><description><para><b>META_DB</b>: physical database.</para>
+            /// </description></item>
+            /// <item><description><para><b>LOGIC_TABLE</b>: logical table.</para>
+            /// </description></item>
+            /// <item><description><para><b>LOGIC_TABLE</b>: physical table.</para>
+            /// </description></item>
             /// </list>
             /// <para>This parameter is required.</para>
             /// 
@@ -73,9 +80,9 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public string ResourceType { get; set; }
 
             /// <summary>
-            /// <para>The table name. You can call the <a href="https://help.aliyun.com/document_detail/141878.html">ListTables</a> operation to query the name of the table.</para>
+            /// <para>The name of the table. You can call the <a href="https://help.aliyun.com/document_detail/141878.html">ListTables</a> operation to obtain the value of this parameter.</para>
             /// <remarks>
-            /// <para>This parameter is required if the ResourceType parameter is set to META_TABLE or LOGIC_TABLE.</para>
+            /// <para>This parameter is required when the ResourceType parameter is set to META_TABLE or LOGIC_TABLE.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -101,7 +108,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         /// <summary>
         /// <para>The ID of the tenant.</para>
         /// <remarks>
-        /// <para>To view the tenant ID, go to the Data Management (DMS) console and move the pointer over the profile picture in the upper-right corner. For more information, see the <a href="https://help.aliyun.com/document_detail/181330.html">View information about the current tenant</a> section of the &quot;Manage DMS tenants&quot; topic.</para>
+        /// <para>To view the tenant ID, move the pointer over the profile picture in the upper-right corner of the console. For more information, see <a href="https://help.aliyun.com/document_detail/181330.html">View tenant information</a>.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 {
     public class ListTablesRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the physical database. You can call the <a href="https://help.aliyun.com/document_detail/141873.html">ListDatabases</a> or <a href="https://help.aliyun.com/document_detail/141876.html">SearchDatabase</a> operation to obtain the ID of the physical database.</para>
+        /// <para>The ID of the physical database. You can obtain this ID by calling <a href="https://help.aliyun.com/document_detail/141873.html">ListDatabases</a> or <a href="https://help.aliyun.com/document_detail/141876.html">SearchDatabase</a>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries to return on each page.</para>
+        /// <para>The number of entries per page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -40,15 +40,23 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         [Validation(Required=false)]
         public int? PageSize { get; set; }
 
+        /// <summary>
+        /// <para>The ID of the user that calls the API.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>1234</para>
+        /// </summary>
         [NameInMap("RealLoginUserUid")]
         [Validation(Required=false)]
         public string RealLoginUserUid { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to return the GUID of a table. Valid values:</para>
+        /// <para>Specifies whether to return the globally unique identifier (GUID) of the table. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: returns the GUID of a table.</description></item>
-        /// <item><description><b>false</b>: does not return the GUID of a table.</description></item>
+        /// <item><description><para><b>true</b>: Returns the GUID of the table.</para>
+        /// </description></item>
+        /// <item><description><para><b>false</b>: Does not return the GUID of the table.</para>
+        /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -59,7 +67,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public bool? ReturnGuid { get; set; }
 
         /// <summary>
-        /// <para>The name used to search for tables. Fuzzy search is supported.</para>
+        /// <para>The keyword for a fuzzy search on table names.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test</para>
@@ -69,7 +77,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string SearchName { get; set; }
 
         /// <summary>
-        /// <para>The ID of the tenant. You can call the <a href="https://help.aliyun.com/document_detail/198073.html">GetUserActiveTenant</a> or <a href="https://help.aliyun.com/document_detail/198074.html">ListUserTenants</a> operation to query the tenant ID.</para>
+        /// <para>The tenant ID. You can obtain this ID by calling <a href="https://help.aliyun.com/document_detail/198073.html">GetUserActiveTenant</a> or <a href="https://help.aliyun.com/document_detail/198074.html">ListUserTenants</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>3***</para>

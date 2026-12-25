@@ -10,17 +10,14 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 {
     public class RegisterInstanceRequest : TeaModel {
         /// <summary>
-        /// <para>The name of the database link for cross-database queries.</para>
+        /// <para>The name of the datalink for cross-database query.</para>
         /// <remarks>
-        /// </remarks>
         /// <list type="bullet">
-        /// <item><description><para>This parameter is required if UseDsql is set to 1.</para>
-        /// </description></item>
-        /// <item><description><para>The name can contain only lowercase letters and underscores (_).</para>
-        /// </description></item>
-        /// <item><description><para>The name must be unique within a tenant.</para>
-        /// </description></item>
+        /// <item><description>This parameter is required if UseDsql is set to 1.</description></item>
+        /// <item><description>The datalink name can only contain lowercase letters and underscores (_).</description></item>
+        /// <item><description>The datalink name must be globally unique within the tenant.</description></item>
         /// </list>
+        /// </remarks>
         /// 
         /// <b>Example:</b>
         /// <para>dblink_test</para>
@@ -30,18 +27,18 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string DataLinkName { get; set; }
 
         /// <summary>
-        /// <para>The password that is used to log on to the database.</para>
+        /// <para>The password used to access the database.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <hr>
+        /// <para>Example_passw0rd</para>
         /// </summary>
         [NameInMap("DatabasePassword")]
         [Validation(Required=false)]
         public string DatabasePassword { get; set; }
 
         /// <summary>
-        /// <para>The account that is used to log on to the database.</para>
+        /// <para>The username used to access the database.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -52,7 +49,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string DatabaseUser { get; set; }
 
         /// <summary>
-        /// <para>The ID of the user who assumes the DBA role of the database instance. You can call the <a href="https://help.aliyun.com/document_detail/141938.html">ListUsers</a> or <a href="https://help.aliyun.com/document_detail/141567.html">GetInstance</a> operation to query the user ID.</para>
+        /// <para>The UID of the user who assumes the DBA role for the instance. You can call the <a href="https://help.aliyun.com/document_detail/141938.html">ListUsers</a> or <a href="https://help.aliyun.com/document_detail/141567.html">GetInstance</a> operation to obtain the value of this parameter.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -63,7 +60,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public long? DbaUid { get; set; }
 
         /// <summary>
-        /// <para>The ID of the user who assumes the DBA role of the database instance. If the user ID is a non-numeric value such as a role or an account, you can use this parameter to replace DbaUid.</para>
+        /// <para>The string used to replace the DbaUid field. You can enter a non-numeric DBA UID, such as a role account.</para>
         /// 
         /// <b>Example:</b>
         /// <para>22275482072787****</para>
@@ -73,14 +70,14 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string DbaUidByString { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable the lock-free schema change feature for the database instance. Valid values:</para>
+        /// <para>Specifies whether schema evolution is prioritized. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>0</b>: disables the lock-free schema change feature.</description></item>
-        /// <item><description><b>1</b>: uses the online DDL of MySQL first.</description></item>
-        /// <item><description><b>2</b>: uses the lock-free schema change feature of DMS first.</description></item>
+        /// <item><description><b>0</b>: not used</description></item>
+        /// <item><description><b>1</b>: native lock-free takes priority, falling back to execute in DMS if failed</description></item>
+        /// <item><description><b>2</b>: execute via DMS lock-free</description></item>
         /// </list>
         /// <remarks>
-        /// <para>Supported database types: ApsaraDB RDS for MySQL, PolarDB for MySQL, ApsaraDB MyBase for MySQL, and third-party MySQL databases.</para>
+        /// <para>Supported database types: ApsaraDB RDS for MySQL, PolarDB for MySQL engine, ApsaraDB MyBase for MySQL, and MySQL databases from other sources.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -91,9 +88,9 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public int? DdlOnline { get; set; }
 
         /// <summary>
-        /// <para>The ID of the ECS instance on which the database instance is deployed.</para>
+        /// <para>The ECS instance ID.</para>
         /// <remarks>
-        /// <para>This parameter is required if the InstanceSource parameter is set to ECS_OWN.</para>
+        /// <para>This parameter is required if InstanceSource is set to ECS_OWN.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -104,9 +101,9 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string EcsInstanceId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the region in which the database instance resides.</para>
+        /// <para>The region where the instance resides.</para>
         /// <remarks>
-        /// <para>This parameter is required if the InstanceSource parameter is set to RDS, ECS_OWN, or VPC_IDC.</para>
+        /// <para>This parameter is required if InstanceSource is set to RDS, ECS_OWN, or VPC_IDC.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -117,9 +114,10 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string EcsRegion { get; set; }
 
         /// <summary>
+        /// <para>Specifies whether to enable sensitive data protection. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>Y:</b> enables the sensitive data protection feature</description></item>
-        /// <item><description><b>NULL or other:</b> disables the sensitive data protection feature</description></item>
+        /// <item><description><b>Y</b>: enables sensitive data protection</description></item>
+        /// <item><description><b>NULL or other values</b>: disables sensitive data protection</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -130,16 +128,16 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string EnableSellSitd { get; set; }
 
         /// <summary>
-        /// <para>The type of the environment in which the database instance is deployed. Valid values:</para>
+        /// <para>The environment type. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>product: production environment</description></item>
         /// <item><description>dev: development environment</description></item>
-        /// <item><description>pre: pre-release environment</description></item>
+        /// <item><description>pre: staging environment</description></item>
         /// <item><description>test: test environment</description></item>
-        /// <item><description>sit: system integration testing (SIT) environment</description></item>
-        /// <item><description>uat: user acceptance testing (UAT) environment</description></item>
+        /// <item><description>sit: SIT environment</description></item>
+        /// <item><description>uat: UAT environment</description></item>
         /// <item><description>pet: stress testing environment</description></item>
-        /// <item><description>stag: staging environment</description></item>
+        /// <item><description>stag: STAG environment</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -151,7 +149,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string EnvType { get; set; }
 
         /// <summary>
-        /// <para>The timeout period for exporting data from the database instance. Unit: seconds.</para>
+        /// <para>The export timeout period. Unit: seconds.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -162,7 +160,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public int? ExportTimeout { get; set; }
 
         /// <summary>
-        /// <para>The host address that is used to connect to the database instance.</para>
+        /// <para>The host address of the destination database.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -173,11 +171,11 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string Host { get; set; }
 
         /// <summary>
-        /// <para>The alias of the database instance. Specify an alias that can help you identify the database instance in DMS.</para>
+        /// <para>The alias of the instance. This alias helps you quickly identify and locate the instance.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Test instance</para>
+        /// <para>test_instance</para>
         /// </summary>
         [NameInMap("InstanceAlias")]
         [Validation(Required=false)]
@@ -186,10 +184,10 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         /// <summary>
         /// <para>The source of the database instance. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>PUBLIC_OWN:</b> a self-managed database instance that is deployed on the Internet</description></item>
-        /// <item><description><b>RDS:</b> an ApsaraDB RDS instance</description></item>
-        /// <item><description><b>ECS_OWN:</b> a self-managed database that is deployed on an Elastic Compute Service (ECS) instance</description></item>
-        /// <item><description><b>VPC_IDC:</b> a self-managed database instance that is deployed in a data center connected over a virtual private cloud (VPC)</description></item>
+        /// <item><description><b>PUBLIC_OWN</b>: self-managed instance connected over the Internet</description></item>
+        /// <item><description><b>RDS</b>: ApsaraDB RDS instance</description></item>
+        /// <item><description><b>ECS_OWN</b>: self-managed instance hosted on an ECS instance</description></item>
+        /// <item><description><b>VPC_IDC</b>: self-managed instance in a VPC-connected IDC</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -201,7 +199,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string InstanceSource { get; set; }
 
         /// <summary>
-        /// <para>The type of the database. For more information about the valid values of this parameter, see <a href="https://help.aliyun.com/document_detail/198106.html">DbType parameter</a>.</para>
+        /// <para>The database type. For valid values, see <a href="https://help.aliyun.com/document_detail/198106.html">DbType parameter description</a>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -212,10 +210,10 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string InstanceType { get; set; }
 
         /// <summary>
-        /// <para>The network type of the database instance. Valid values:</para>
+        /// <para>The network type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>CLASSIC:</b> classic network</description></item>
-        /// <item><description><b>VPC:</b> VPC</description></item>
+        /// <item><description><b>CLASSIC</b>: classic network</description></item>
+        /// <item><description><b>VPC</b>: VPC</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -227,7 +225,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string NetworkType { get; set; }
 
         /// <summary>
-        /// <para>The port that is used to connect to the database instance.</para>
+        /// <para>The access port of the destination database.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -238,7 +236,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public int? Port { get; set; }
 
         /// <summary>
-        /// <para>The timeout period for querying data in the database instance. Unit: seconds.</para>
+        /// <para>The query timeout period. Unit: seconds.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -248,39 +246,45 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         [Validation(Required=false)]
         public int? QueryTimeout { get; set; }
 
+        /// <summary>
+        /// <para>The name of the resource group to which the instance belongs.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>group1</para>
+        /// </summary>
         [NameInMap("ResourceGroup")]
         [Validation(Required=false)]
         public string ResourceGroup { get; set; }
 
         /// <summary>
-        /// <para>The name of the security rule set (GroupName) for the database instance. You can call the <a href="https://help.aliyun.com/document_detail/417891.html">ListStandardGroups</a> or <a href="https://help.aliyun.com/document_detail/141567.html">GetInstance</a> operation to query the name of the security rule set.</para>
+        /// <para>The security rule set (GroupName) of the instance. You can call the <a href="https://help.aliyun.com/document_detail/417891.html">ListStandardGroups</a> or <a href="https://help.aliyun.com/document_detail/141567.html">GetInstance</a> operation to obtain the value of this parameter.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Test</para>
+        /// <para>test_rule</para>
         /// </summary>
         [NameInMap("SafeRule")]
         [Validation(Required=false)]
         public string SafeRule { get; set; }
 
         /// <summary>
-        /// <para>The system ID (SID) of the database.</para>
+        /// <para>The SID of the database.</para>
         /// <remarks>
-        /// <para>This parameter is required if the InstanceType parameter is set to ORACLE.</para>
+        /// <para>This parameter is required if InstanceType is set to ORACLE.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
-        /// <para>XXX</para>
+        /// <para>test_sid</para>
         /// </summary>
         [NameInMap("Sid")]
         [Validation(Required=false)]
         public string Sid { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to skip the connectivity test. Valid values:</para>
+        /// <para>Specifies whether the instance ignores the connectivity test. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true:</b> skips the connectivity test</description></item>
-        /// <item><description><b>false:</b> does not skip the connectivity test</description></item>
+        /// <item><description><b>true</b>: ignored</description></item>
+        /// <item><description><b>false</b>: not ignored</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -291,7 +295,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public bool? SkipTest { get; set; }
 
         /// <summary>
-        /// <para>The ID of the classification template. You can call the <a href="https://help.aliyun.com/document_detail/460613.html">ListClassificationTemplates</a> operation to query the template ID.</para>
+        /// <para>The ID of the classification template. You can call the <a href="https://help.aliyun.com/document_detail/460613.html">ListClassificationTemplates</a> operation to obtain the value of this parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>31***</para>
@@ -301,7 +305,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public long? TemplateId { get; set; }
 
         /// <summary>
-        /// <para>The type of the classification template. You can call the <a href="https://help.aliyun.com/document_detail/460613.html">ListClassificationTemplates</a> operation to query the template type.</para>
+        /// <para>The classification template type. You can call the <a href="https://help.aliyun.com/document_detail/460613.html">ListClassificationTemplates</a> operation to obtain the value of this parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>INNER</para>
@@ -311,7 +315,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string TemplateType { get; set; }
 
         /// <summary>
-        /// <para>The ID of the tenant. You can call the <a href="https://help.aliyun.com/document_detail/198073.html">GetUserActiveTenant</a> operation to query the tenant ID.</para>
+        /// <para>The tenant ID. You can call the <a href="https://help.aliyun.com/document_detail/198073.html">GetUserActiveTenant</a> operation to obtain the value of this parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>3***</para>
@@ -321,13 +325,13 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public long? Tid { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable the cross-database query feature for the database instance. Valid values:</para>
+        /// <para>Specifies whether to enable cross-instance query. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>0</b>: disables the cross-database query feature.</description></item>
-        /// <item><description><b>1</b>: enables the cross-database query feature.</description></item>
+        /// <item><description><b>0</b>: disabled</description></item>
+        /// <item><description><b>1</b>: enabled</description></item>
         /// </list>
         /// <remarks>
-        /// <para>Supported database types: MySQL, SQL Server, PostgreSQL, PolarDB for PostgreSQL (compatible with Oracle), and ApsaraDB for Redis.</para>
+        /// <para>Supported database types: MySQL, SQL Server, PostgreSQL, PolarDB for PostgreSQL (Compatible with Oracle), and Redis.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -338,9 +342,9 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public int? UseDsql { get; set; }
 
         /// <summary>
-        /// <para>The ID of the VPC to which the database instance belongs.</para>
+        /// <para>The VPC ID.</para>
         /// <remarks>
-        /// <para>This parameter is required if the InstanceSource parameter is set to VPC_IDC.</para>
+        /// <para>This parameter is required if InstanceSource is set to VPC_IDC.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

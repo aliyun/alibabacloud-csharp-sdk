@@ -10,17 +10,17 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 {
     public class AnswerSqlSyntaxByMetaAgentResponseBody : TeaModel {
         /// <summary>
-        /// <para>The data returned.</para>
+        /// <para>The data returned in the response.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public AnswerSqlSyntaxByMetaAgentResponseBodyData Data { get; set; }
         public class AnswerSqlSyntaxByMetaAgentResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The answer to the question.</para>
+            /// <para>The content of the answer.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>mysql数据库类型下...</para>
+            /// <para>For the MySQL database type..</para>
             /// </summary>
             [NameInMap("Content")]
             [Validation(Required=false)]
@@ -39,7 +39,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         }
 
         /// <summary>
-        /// <para>The error code that is returned if the request failed.</para>
+        /// <para>The error code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>UnknownError</para>
@@ -49,7 +49,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string ErrorCode { get; set; }
 
         /// <summary>
-        /// <para>The error message that is returned if the request failed.</para>
+        /// <para>The error message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>UnknownError</para>
@@ -69,10 +69,10 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful. Valid values:</para>
+        /// <para>Indicates whether the request is successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: The request was successful.</description></item>
-        /// <item><description><b>false</b>: The request failed.</description></item>
+        /// <item><description><b>true</b>: The request is successful.</description></item>
+        /// <item><description><b>false</b>: The request fails.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

@@ -10,13 +10,13 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 {
     public class GetStructSyncJobAnalyzeResultRequest : TeaModel {
         /// <summary>
-        /// <para>The type of the comparison. Valid values:</para>
+        /// <para>The comparison type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>CREATE_TABLE</b>: compares the created tables.</description></item>
-        /// <item><description><b>ALTER_TABLE</b>: compares the modified tables.</description></item>
-        /// <item><description><b>EQUAL_TABLE</b>: compares the identical tables.</description></item>
-        /// <item><description><b>PASS_TABLE</b>: compares the tables that are skipped during schema synchronization.</description></item>
-        /// <item><description><b>NOT_COMPARE</b>: does not compare tables.</description></item>
+        /// <item><description><b>CREATE_TABLE</b>: Create a table.</description></item>
+        /// <item><description><b>ALTER_TABLE</b>: Modify a table.</description></item>
+        /// <item><description><b>EQUAL_TABLE</b>: Identical tables.</description></item>
+        /// <item><description><b>PASS_TABLE</b>: Skipped tables.</description></item>
+        /// <item><description><b>NOT_COMPARE</b>: Tables to be analyzed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string CompareType { get; set; }
 
         /// <summary>
-        /// <para>The ID of the ticket.</para>
+        /// <para>The ticket ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -38,7 +38,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public long? OrderId { get; set; }
 
         /// <summary>
-        /// <para>The number of the page to return.</para>
+        /// <para>The page number.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -48,7 +48,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public long? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries to return on each page.</para>
+        /// <para>The number of entries per page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -58,9 +58,9 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public long? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The ID of the tenant.</para>
+        /// <para>The tenant ID.</para>
         /// <remarks>
-        /// <para>To view the tenant ID, move the pointer over the profile picture in the upper-right corner of the Data Management (DMS) console. For more information, see <a href="https://help.aliyun.com/document_detail/181330.html">Manage DMS tenants</a>.</para>
+        /// <para>You can obtain the tenant ID by moving the pointer over the profile picture in the upper-right corner of the console. For more information, see <a href="https://help.aliyun.com/document_detail/181330.html">View tenant information</a>.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

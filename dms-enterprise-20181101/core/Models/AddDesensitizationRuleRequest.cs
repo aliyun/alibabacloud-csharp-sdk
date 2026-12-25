@@ -10,32 +10,14 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 {
     public class AddDesensitizationRuleRequest : TeaModel {
         /// <summary>
-        /// <para>The parameters of the algorithm.</para>
+        /// <para>The algorithm parameters.</para>
         /// </summary>
         [NameInMap("FunctionParams")]
         [Validation(Required=false)]
         public List<Dictionary<string, string>> FunctionParams { get; set; }
 
         /// <summary>
-        /// <para>The type of the masking algorithm.</para>
-        /// <para>Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description>FIX_POS : masks characters in the specified position.</description></item>
-        /// <item><description>DATE_ROUNDING: rounds the date.</description></item>
-        /// <item><description>PLAINTEXT: does not mask data.</description></item>
-        /// <item><description>SHA1: masks characters by using the secure hash algorithm 1 (SHA-1)</description></item>
-        /// <item><description>HMAC: masks characters by using the hash-based message authentication code (HMAC).</description></item>
-        /// <item><description>STRING_TRANSFORM: shift characters.</description></item>
-        /// <item><description>NUMBER_ROUNDING: rounds numbers.</description></item>
-        /// <item><description>AES: masks characters by using the advanced encryption standard (AES) algorithm.</description></item>
-        /// <item><description>SHA256: masks characters by using SHA-256 algorithm.</description></item>
-        /// <item><description>DES: masks characters by using the data encryption standard (DES) algorithm.</description></item>
-        /// <item><description>MAP_REPLACE: masks the mapped data.</description></item>
-        /// <item><description>FIX_CHAR: masks fixed characters.</description></item>
-        /// <item><description>DEFAULT: masks all characters.</description></item>
-        /// <item><description>RANDOM_REPLACE: randomly replaces characters.</description></item>
-        /// <item><description>MD5: masks characters by using the MD5 algorithm.</description></item>
-        /// </list>
+        /// <para>The type of the data masking algorithm.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -49,7 +31,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         /// <para>The description of the rule.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>hash algorithm</para>
+        /// <para>Hash algorithm</para>
         /// </summary>
         [NameInMap("RuleDescription")]
         [Validation(Required=false)]
@@ -60,58 +42,14 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>desensitization algorithm test</para>
+        /// <para>Data masking algorithm test</para>
         /// </summary>
         [NameInMap("RuleName")]
         [Validation(Required=false)]
         public string RuleName { get; set; }
 
         /// <summary>
-        /// <para>The masking algorithm.</para>
-        /// <para>Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description><para>PLAINTEXT</para>
-        /// <!-- -->
-        /// 
-        /// <!-- -->
-        /// 
-        /// <!-- -->
-        /// </description></item>
-        /// <item><description><para>TRANSFORM</para>
-        /// <!-- -->
-        /// 
-        /// <!-- -->
-        /// 
-        /// <!-- -->
-        /// </description></item>
-        /// <item><description><para>ENCRYPT</para>
-        /// <!-- -->
-        /// 
-        /// <!-- -->
-        /// 
-        /// <!-- -->
-        /// </description></item>
-        /// <item><description><para>REPLACE</para>
-        /// <!-- -->
-        /// 
-        /// <!-- -->
-        /// 
-        /// <!-- -->
-        /// </description></item>
-        /// <item><description><para>HASH</para>
-        /// <!-- -->
-        /// 
-        /// <!-- -->
-        /// 
-        /// <!-- -->
-        /// </description></item>
-        /// <item><description><para>MASK</para>
-        /// <!-- -->
-        /// 
-        /// <!-- -->
-        /// 
-        /// <!-- --></description></item>
-        /// </list>
+        /// <para>The data masking algorithm.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -124,7 +62,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         /// <summary>
         /// <para>The tenant ID.</para>
         /// <remarks>
-        /// <para> To view the ID of the tenant, move the pointer over the profile picture in the upper-right corner of the Data Management (DMS) console. For more information, see the <a href="https://help.aliyun.com/document_detail/181330.html">View information about the current tenant</a> section of the &quot;Manage DMS tenants&quot; topic.</para>
+        /// <para>Move the pointer over the profile picture in the upper-right corner of the console to view the tenant ID. For more information, see <a href="https://help.aliyun.com/document_detail/181330.html">View tenant information</a>.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

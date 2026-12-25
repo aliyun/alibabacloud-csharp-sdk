@@ -20,26 +20,26 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string DatabaseName { get; set; }
 
         /// <summary>
-        /// <para>The type of the database instance. For more information about the valid values of this parameter, see <a href="https://help.aliyun.com/document_detail/198106.html">DbType parameter</a>.</para>
+        /// <para>The database type. For valid values, see <a href="https://help.aliyun.com/document_detail/198106.html">DbType parameter description</a>.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>MYSQL</para>
+        /// <para>MySQL</para>
         /// </summary>
         [NameInMap("DbType")]
         [Validation(Required=false)]
         public string DbType { get; set; }
 
         /// <summary>
-        /// <para>The type of the environment in which the database instance is deployed. Valid values:</para>
+        /// <para>The environment type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>product</b>: production environment.</description></item>
-        /// <item><description><b>dev</b>: development environment.</description></item>
-        /// <item><description><b>pre</b>: pre-release environment.</description></item>
-        /// <item><description><b>test</b>: test environment.</description></item>
-        /// <item><description><b>sit</b>: system integration testing (SIT) environment.</description></item>
-        /// <item><description><b>uat</b>: user acceptance testing (UAT) environment.</description></item>
-        /// <item><description><b>pet</b>: stress testing environment.</description></item>
-        /// <item><description><b>stag</b>: staging environment.</description></item>
+        /// <item><description><b>product</b>: production environment</description></item>
+        /// <item><description><b>dev</b>: development environment</description></item>
+        /// <item><description><b>pre</b>: staging environment</description></item>
+        /// <item><description><b>test</b>: test environment</description></item>
+        /// <item><description><b>sit</b>: SIT environment</description></item>
+        /// <item><description><b>uat</b>: UAT environment</description></item>
+        /// <item><description><b>pet</b>: stress testing environment</description></item>
+        /// <item><description><b>stag</b>: STAG environment</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -52,8 +52,8 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         /// <summary>
         /// <para>Specifies whether the database is a logical database. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true.</b>: The database is a logical database</description></item>
-        /// <item><description><b>false</b>: The database is a physical database.</description></item>
+        /// <item><description><b>true</b>: logical database</description></item>
+        /// <item><description><b>false</b>: physical database</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -64,11 +64,11 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public bool? Logic { get; set; }
 
         /// <summary>
-        /// <para>The type of the owner. Valid values:</para>
+        /// <para>The owner type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>INSTANCE: an owner of an instance.</description></item>
-        /// <item><description>DATABASE: an owner of a physical database.</description></item>
-        /// <item><description>TABLE: an owner of a physical table.</description></item>
+        /// <item><description>INSTANCE: instance owner</description></item>
+        /// <item><description>DATABASE: physical database owner</description></item>
+        /// <item><description>TABLE: physical table owner</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries to return on each page.</para>
+        /// <para>The number of entries per page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -100,9 +100,9 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The ID of the tenant.</para>
+        /// <para>The tenant ID.</para>
         /// <remarks>
-        /// <para>To view the ID of the tenant, go to the Data Management (DMS) console and move the pointer over the profile picture in the upper-right corner. For more information, see the <a href="https://help.aliyun.com/document_detail/181330.html">View information about the current tenant</a> section of the &quot;Manage DMS tenants&quot; topic.</para>
+        /// <para>You can obtain the tenant ID by moving the pointer over the profile picture in the upper-right corner of the console. For more information, see <a href="https://help.aliyun.com/document_detail/181330.html">View tenant information</a>.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -113,7 +113,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public long? Tid { get; set; }
 
         /// <summary>
-        /// <para>The ID of the user.</para>
+        /// <para>The user ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

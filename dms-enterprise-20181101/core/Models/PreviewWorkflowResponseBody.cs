@@ -62,6 +62,9 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public class PreviewWorkflowResponseBodyWorkflowDetail : TeaModel {
             /// <summary>
             /// <para>The remarks of the approval template.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>System-defined approval line: the data owner approves first, and then the DBA approves.</para>
             /// </summary>
             [NameInMap("Comment")]
             [Validation(Required=false)]
@@ -69,6 +72,9 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 
             /// <summary>
             /// <para>The name of the approval template.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>Owner and DBA</para>
             /// </summary>
             [NameInMap("WfCateName")]
             [Validation(Required=false)]

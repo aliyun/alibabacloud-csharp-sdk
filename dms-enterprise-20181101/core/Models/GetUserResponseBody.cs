@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string ErrorCode { get; set; }
 
         /// <summary>
-        /// <para>The error message returned if the request failed.</para>
+        /// <para>The error message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Unknown server error</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string ErrorMessage { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>804BB128-CAFA-5DD0-BA1E-43DDE488****</para>
@@ -40,9 +40,9 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful. Valid values:</para>
+        /// <para>Specifies whether the request is successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: The request was successful.</description></item>
+        /// <item><description><b>true</b>: The request is successful.</description></item>
         /// <item><description><b>false</b>: The request fails.</description></item>
         /// </list>
         /// 
@@ -54,14 +54,14 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public bool? Success { get; set; }
 
         /// <summary>
-        /// <para>The information about the user.</para>
+        /// <para>The user information.</para>
         /// </summary>
         [NameInMap("User")]
         [Validation(Required=false)]
         public GetUserResponseBodyUser User { get; set; }
         public class GetUserResponseBodyUser : TeaModel {
             /// <summary>
-            /// <para>The number of queries that are performed on the current day.</para>
+            /// <para>The number of queries on the current day.</para>
             /// 
             /// <b>Example:</b>
             /// <para>3</para>
@@ -71,7 +71,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public long? CurExecuteCount { get; set; }
 
             /// <summary>
-            /// <para>The number of rows that are queried on the current day.</para>
+            /// <para>The number of queried rows on the current day.</para>
             /// 
             /// <b>Example:</b>
             /// <para>28</para>
@@ -81,15 +81,13 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public long? CurResultCount { get; set; }
 
             /// <summary>
-            /// <para>The DingTalk chatbot URL that is used to receive notifications.</para>
+            /// <para>The DingTalk chatbot used to receive message notifications.</para>
             /// <remarks>
-            /// </remarks>
             /// <list type="bullet">
-            /// <item><description><para>The system returns this parameter if the user has set a DingTalk chatbot URL in the console. To set a DingTalk chatbot URL in the console, move the pointer over the profile picture in the upper-right corner and click the Edit icon next to <b>Notice</b>.</para>
-            /// </description></item>
-            /// <item><description><para>The system does not return this parameter if the user has not set a DingTalk chatbot URL.</para>
-            /// </description></item>
+            /// <item><description>If you have configured a DingTalk chatbot in the <b>Notification</b> settings by clicking the profile picture in the upper-right corner of the console, this parameter is returned.</description></item>
+            /// <item><description>If you have not configured a DingTalk chatbot, this parameter is not returned.</description></item>
             /// </list>
+            /// </remarks>
             /// 
             /// <b>Example:</b>
             /// <para><a href="https://XXX.dingtalk.com/robot/send?access_token=">https://XXX.dingtalk.com/robot/send?access_token=</a>***</para>
@@ -99,15 +97,13 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public string DingRobot { get; set; }
 
             /// <summary>
-            /// <para>The email address that is used to receive notifications.</para>
+            /// <para>The email address used to receive message notifications.</para>
             /// <remarks>
-            /// </remarks>
             /// <list type="bullet">
-            /// <item><description><para>The system returns this parameter if the user has set an email address in the console. To set an email address in the console, move the pointer over the profile picture in the upper-right corner and click the Edit icon next to <b>Notice</b>.</para>
-            /// </description></item>
-            /// <item><description><para>The system does not return this parameter if the user has not set an email address.</para>
-            /// </description></item>
+            /// <item><description>If you have configured an email address in the <b>Notification</b> settings by clicking the profile picture in the upper-right corner of the console, this parameter is returned.</description></item>
+            /// <item><description>If you have not configured an email address, this parameter is not returned.</description></item>
             /// </list>
+            /// </remarks>
             /// 
             /// <b>Example:</b>
             /// <para>Uesr_email</para>
@@ -117,7 +113,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public string Email { get; set; }
 
             /// <summary>
-            /// <para>The last point in time when the user logged on to the console.</para>
+            /// <para>The time when the user last logged on to the console.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2021-11-08 11:26:21</para>
@@ -127,7 +123,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public string LastLoginTime { get; set; }
 
             /// <summary>
-            /// <para>The maximum number of queries that can be performed on the current day.</para>
+            /// <para>The maximum number of queries on the current day.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2000</para>
@@ -137,7 +133,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public long? MaxExecuteCount { get; set; }
 
             /// <summary>
-            /// <para>The maximum number of rows that can be queried on the current day.</para>
+            /// <para>The maximum number of queried rows on the current day.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10000</para>
@@ -147,15 +143,13 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public long? MaxResultCount { get; set; }
 
             /// <summary>
-            /// <para>The mobile number of the user.</para>
+            /// <para>The mobile phone number of the user.</para>
             /// <remarks>
-            /// </remarks>
             /// <list type="bullet">
-            /// <item><description><para>The system returns this parameter if the user has set a mobile phone number in the console. To set a mobile phone number in the console, move the pointer over the profile picture in the upper-right corner and click the Edit icon next to <b>Notice</b>.</para>
-            /// </description></item>
-            /// <item><description><para>The system does not return this parameter if the user has not set a mobile phone number.</para>
-            /// </description></item>
+            /// <item><description>If you have configured a mobile phone number in the <b>Notification</b> settings by clicking the profile picture in the upper-right corner of the console, this parameter is returned.</description></item>
+            /// <item><description>If you have not configured a mobile phone number, this parameter is not returned.</description></item>
             /// </list>
+            /// </remarks>
             /// 
             /// <b>Example:</b>
             /// <para>1389223****</para>
@@ -175,13 +169,13 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public string NickName { get; set; }
 
             /// <summary>
-            /// <para>The notification method. The system returns one or more values. Valid values:</para>
+            /// <para>The notification methods. Multiple values may be returned. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>SMS</b>: text message</description></item>
-            /// <item><description><b>EMAIL</b>: email.</description></item>
-            /// <item><description><b>DINGDING</b>: DingTalk.</description></item>
-            /// <item><description><b>DINGROBOT</b>: DingTalk chatbot.</description></item>
-            /// <item><description><b>WEBHOOK</b>: webhook.</description></item>
+            /// <item><description><b>EMAIL</b>: email</description></item>
+            /// <item><description><b>DINGDING</b>: DingTalk</description></item>
+            /// <item><description><b>DINGROBOT</b>: DingTalk chatbot</description></item>
+            /// <item><description><b>WEBHOOK</b>: webhook</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -192,9 +186,9 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public string NotificationMode { get; set; }
 
             /// <summary>
-            /// <para>The UID of the Alibaba Cloud account of the user.</para>
+            /// <para>The UID of the Alibaba Cloud account.</para>
             /// <remarks>
-            /// <para>An Alibaba Cloud account can contain one or more RAM users.</para>
+            /// <para>A single Alibaba Cloud account UID can contain multiple RAM user UIDs.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -225,10 +219,10 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             }
 
             /// <summary>
-            /// <para>The signature method that is used to secure connections when a webhook URL is used. Valid values:</para>
+            /// <para>The signature method for the webhook. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>NONE</b>: no signature.</description></item>
-            /// <item><description><b>HMAC_SHA1</b>: HMAC_SHA1.</description></item>
+            /// <item><description><b>NONE</b>: no signature</description></item>
+            /// <item><description><b>HMAC_SHA1</b>: HMAC_SHA1</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -239,11 +233,11 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public string SignatureMethod { get; set; }
 
             /// <summary>
-            /// <para>The status of the user. Valid values:</para>
+            /// <para>The user state. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>NORMAL</b>: The user is normal.</description></item>
-            /// <item><description><b>DISABLE</b>: The user is disabled.</description></item>
-            /// <item><description><b>DELETE</b>: The user is deleted.</description></item>
+            /// <item><description><b>NORMAL</b>: normal</description></item>
+            /// <item><description><b>DISABLE</b>: disabled</description></item>
+            /// <item><description><b>DELETE</b>: deleted</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -254,7 +248,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public string State { get; set; }
 
             /// <summary>
-            /// <para>The UID of the user.</para>
+            /// <para>The UID of the target user.</para>
             /// 
             /// <b>Example:</b>
             /// <para>22275482072787****</para>
@@ -264,7 +258,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public string Uid { get; set; }
 
             /// <summary>
-            /// <para>The ID of the user.</para>
+            /// <para>The user ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>51****</para>
@@ -274,15 +268,13 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public string UserId { get; set; }
 
             /// <summary>
-            /// <para>The webhook URL that is used to receive notifications.</para>
+            /// <para>The webhook used to receive message notifications.</para>
             /// <remarks>
-            /// </remarks>
             /// <list type="bullet">
-            /// <item><description><para>If the user has set a webhook URL, DMS sends notifications to the specified URL.</para>
-            /// </description></item>
-            /// <item><description><para>The system does not return this parameter if the user has not set a webhook URL.</para>
-            /// </description></item>
+            /// <item><description>If you have configured a webhook, the system sends message notifications to the specified URL when notifications are generated in DMS.</description></item>
+            /// <item><description>If you have not configured a webhook, this parameter is not returned.</description></item>
             /// </list>
+            /// </remarks>
             /// 
             /// <b>Example:</b>
             /// <para><a href="http://dms-XXX.aliyun.com:8">http://dms-XXX.aliyun.com:8</a>***</para>

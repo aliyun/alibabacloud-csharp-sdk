@@ -9,12 +9,18 @@ using Tea;
 namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 {
     public class CreateMetaCategoryRequest : TeaModel {
+        /// <summary>
+        /// <para>The description.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>test</para>
+        /// </summary>
         [NameInMap("Description")]
         [Validation(Required=false)]
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The name of the category.</para>
+        /// <para>The category name.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -24,12 +30,18 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         [Validation(Required=false)]
         public string Name { get; set; }
 
+        /// <summary>
+        /// <para>The user IDs of the owners. Separate multiple user IDs with commas (,). You can call the <a href="https://help.aliyun.com/document_detail/147098.html">GetUser</a> or <a href="https://help.aliyun.com/document_detail/141938.html">ListUsers</a> operation to obtain the value of UserId.</para>
+        /// <remarks>
+        /// <para>The parameter name for the user ID is UserId.</para>
+        /// </remarks>
+        /// </summary>
         [NameInMap("OwnerIds")]
         [Validation(Required=false)]
         public List<long?> OwnerIds { get; set; }
 
         /// <summary>
-        /// <para>The ID of the parent category. The new category is created under this parent category. If this value is left empty, the new category is of the first level.</para>
+        /// <para>The ID of the parent category. A new category is created under this parent category. If this parameter is left empty, a first-level category is created.</para>
         /// 
         /// <b>Example:</b>
         /// <para>30000322682</para>
@@ -38,12 +50,18 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         [Validation(Required=false)]
         public long? ParentCategoryId { get; set; }
 
+        /// <summary>
+        /// <para>The remarks.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>21212</para>
+        /// </summary>
         [NameInMap("Remark")]
         [Validation(Required=false)]
         public string Remark { get; set; }
 
         /// <summary>
-        /// <para>The ID of the tenant. You can call the <a href="https://help.aliyun.com/document_detail/198073.html">GetUserActiveTenant</a> or <a href="https://help.aliyun.com/document_detail/198074.html">ListUserTenants</a> operation to obtain the tenant ID.</para>
+        /// <para>The tenant ID. You can call the <a href="https://help.aliyun.com/document_detail/198073.html">GetUserActiveTenant</a> or <a href="https://help.aliyun.com/document_detail/198074.html">ListUserTenants</a> operation to obtain the value of this parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>3***</para>

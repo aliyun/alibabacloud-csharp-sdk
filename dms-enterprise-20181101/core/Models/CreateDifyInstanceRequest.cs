@@ -105,11 +105,27 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 
         /// <summary>
         /// <b>Example:</b>
+        /// <para>Host</para>
+        /// </summary>
+        [NameInMap("DbManageType")]
+        [Validation(Required=false)]
+        public string DbManageType { get; set; }
+
+        /// <summary>
+        /// <b>Example:</b>
         /// <para>2764278</para>
         /// </summary>
         [NameInMap("DbResourceId")]
         [Validation(Required=false)]
         public int? DbResourceId { get; set; }
+
+        /// <summary>
+        /// <b>Example:</b>
+        /// <para>8CU</para>
+        /// </summary>
+        [NameInMap("DbResourceQuota")]
+        [Validation(Required=false)]
+        public string DbResourceQuota { get; set; }
 
         /// <summary>
         /// <b>Example:</b>

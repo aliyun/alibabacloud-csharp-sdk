@@ -14,7 +14,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>test</para>
+        /// <para>Business test</para>
         /// </summary>
         [NameInMap("Comment")]
         [Validation(Required=false)]
@@ -160,10 +160,10 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
                 public string TableName { get; set; }
 
                 /// <summary>
-                /// <para>The filter condition that is specified by the WHERE clause of the archiving configuration. If a time variable is used in the filter condition, the filter condition is specified in the following format: field name &lt;=\&quot;${variable name}\&quot;. The variable name in the filter condition must be the same as the time variable name that is specified in the Variables parameter.</para>
+                /// <para>The filter condition that is specified by the WHERE clause of the archiving configuration. If a time variable is used in the filter condition, the filter condition is specified in the following format: field name &lt;=&quot;${variable name}&quot;. The variable name in the filter condition must be the same as the time variable name that is specified in the Variables parameter.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>gmt_modified&lt;\&quot;${time}\&quot;</para>
+                /// <para>gmt_modified&lt;&quot;${time}&quot;</para>
                 /// </summary>
                 [NameInMap("TableWhere")]
                 [Validation(Required=false)]

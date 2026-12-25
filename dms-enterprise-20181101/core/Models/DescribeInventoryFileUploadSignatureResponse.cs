@@ -8,7 +8,7 @@ using Tea;
 
 namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 {
-    public class ChatWithDesensitizeSSEResponse : TeaModel {
+    public class DescribeInventoryFileUploadSignatureResponse : TeaModel {
         [NameInMap("headers")]
         [Validation(Required=false)]
         public Dictionary<string, string> Headers { get; set; }
@@ -19,7 +19,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 
         [NameInMap("body")]
         [Validation(Required=false)]
-        public ChatWithDesensitizeSSEResponseBody Body { get; set; }
+        public DescribeInventoryFileUploadSignatureResponseBody Body { get; set; }
 
     }
 

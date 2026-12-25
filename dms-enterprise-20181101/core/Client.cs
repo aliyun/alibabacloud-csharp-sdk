@@ -18,7 +18,31 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            this._productId = "dms-enterprise";
+            AlibabaCloud.GatewayPop.Client gatewayClient = new AlibabaCloud.GatewayPop.Client();
+            this._spi = gatewayClient;
             this._endpointRule = "central";
+            this._endpointMap = new Dictionary<string, string>
+            {
+                {"cn-beijing", "dms-enterprise.cn-beijing.aliyuncs.com"},
+                {"cn-qingdao", "dms-enterprise.cn-qingdao.aliyuncs.com"},
+                {"cn-shanghai", "dms-enterprise.cn-shanghai.aliyuncs.com"},
+                {"cn-hongkong", "dms-enterprise.cn-hongkong.aliyuncs.com"},
+                {"cn-zhangjiakou", "dms-enterprise.cn-zhangjiakou.aliyuncs.com"},
+                {"cn-shenzhen", "dms-enterprise.cn-shenzhen.aliyuncs.com"},
+                {"ap-northeast-2", "dms-enterprise.ap-northeast-2.aliyuncs.com"},
+                {"ap-northeast-1", "dms-enterprise.ap-northeast-1.aliyuncs.com"},
+                {"cn-chengdu", "dms-enterprise.cn-chengdu.aliyuncs.com"},
+                {"ap-southeast-1", "dms-enterprise.ap-southeast-1.aliyuncs.com"},
+                {"ap-southeast-3", "dms-enterprise.ap-southeast-3.aliyuncs.com"},
+                {"cn-huhehaote", "dms-enterprise.cn-huhehaote.aliyuncs.com"},
+                {"ap-southeast-5", "dms-enterprise.ap-southeast-5.aliyuncs.com"},
+                {"cn-hangzhou", "dms-enterprise.cn-hangzhou.aliyuncs.com"},
+                {"us-east-1", "dms-enterprise.us-east-1.aliyuncs.com"},
+                {"us-west-1", "dms-enterprise.us-west-1.aliyuncs.com"},
+                {"eu-central-1", "dms-enterprise.eu-central-1.aliyuncs.com"},
+                {"na-south-1", "dms-enterprise.na-south-1.aliyuncs.com"},
+            };
             CheckConfig(config);
             this._endpoint = GetEndpoint("dms-enterprise", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
         }
@@ -39,7 +63,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds instances, databases, and tables to the specified permission template.</para>
+        /// <para>Adds instances, databases, and tables to a specified permission template.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -95,7 +119,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds instances, databases, and tables to the specified permission template.</para>
+        /// <para>Adds instances, databases, and tables to a specified permission template.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -151,7 +175,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds instances, databases, and tables to the specified permission template.</para>
+        /// <para>Adds instances, databases, and tables to a specified permission template.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -169,7 +193,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds instances, databases, and tables to the specified permission template.</para>
+        /// <para>Adds instances, databases, and tables to a specified permission template.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -187,7 +211,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds a masking rule.</para>
+        /// <para>Adds a data masking rule.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -257,7 +281,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds a masking rule.</para>
+        /// <para>Adds a data masking rule.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -327,7 +351,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds a masking rule.</para>
+        /// <para>Adds a data masking rule.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -345,7 +369,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds a masking rule.</para>
+        /// <para>Adds a data masking rule.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -363,12 +387,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds a database instance to Data Management (DMS) and enable security hosting for the instance.</para>
+        /// <para>Registers a database instance in Data Management Service (DMS) and enables security hosting for the instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You must be a database administrator (DBA) or a DMS administrator. For more information, see <a href="https://help.aliyun.com/document_detail/324212.html">View system roles</a>.</para>
+        /// <para>Your system role must be DBA or administrator. To view your system role, see <a href="https://help.aliyun.com/document_detail/324212.html">View my system role</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -453,6 +477,10 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
             {
                 query["InstanceType"] = request.InstanceType;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LoginType))
+            {
+                query["LoginType"] = request.LoginType;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NetworkType))
             {
                 query["NetworkType"] = request.NetworkType;
@@ -526,12 +554,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds a database instance to Data Management (DMS) and enable security hosting for the instance.</para>
+        /// <para>Registers a database instance in Data Management Service (DMS) and enables security hosting for the instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You must be a database administrator (DBA) or a DMS administrator. For more information, see <a href="https://help.aliyun.com/document_detail/324212.html">View system roles</a>.</para>
+        /// <para>Your system role must be DBA or administrator. To view your system role, see <a href="https://help.aliyun.com/document_detail/324212.html">View my system role</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -616,6 +644,10 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
             {
                 query["InstanceType"] = request.InstanceType;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LoginType))
+            {
+                query["LoginType"] = request.LoginType;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NetworkType))
             {
                 query["NetworkType"] = request.NetworkType;
@@ -689,12 +721,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds a database instance to Data Management (DMS) and enable security hosting for the instance.</para>
+        /// <para>Registers a database instance in Data Management Service (DMS) and enables security hosting for the instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You must be a database administrator (DBA) or a DMS administrator. For more information, see <a href="https://help.aliyun.com/document_detail/324212.html">View system roles</a>.</para>
+        /// <para>Your system role must be DBA or administrator. To view your system role, see <a href="https://help.aliyun.com/document_detail/324212.html">View my system role</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -712,12 +744,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds a database instance to Data Management (DMS) and enable security hosting for the instance.</para>
+        /// <para>Registers a database instance in Data Management Service (DMS) and enables security hosting for the instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You must be a database administrator (DBA) or a DMS administrator. For more information, see <a href="https://help.aliyun.com/document_detail/324212.html">View system roles</a>.</para>
+        /// <para>Your system role must be DBA or administrator. To view your system role, see <a href="https://help.aliyun.com/document_detail/324212.html">View my system role</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -735,17 +767,16 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds a workspace administrator, a workspace member, or a task flow developer in Data Management (DMS).</para>
+        /// <para>Invokes the AddLhMembers operation to add storage management administrators, workspace members, or node flow developers to a Data Management Service (DMS) data warehouse development project workspace.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You must call this operation as a DMS administrator, a database administrator (DBA), or a workspace administrator.
-        /// Usage notes:</para>
+        /// <para>Before you begin: Your user role must be administrator, DBA, or storage management administrator.<br>Additional information:</para>
         /// <list type="bullet">
-        /// <item><description>Before you call this operation to add a user as a task flow developer, make sure that you have added the user as a workspace member.</description></item>
-        /// <item><description>You cannot call this operation to transfer the ownership of a task flow. To transfer the ownership of a task flow, call the <a href="https://help.aliyun.com/document_detail/424761.html">ChangLhDagOwner</a> operation.</description></item>
-        /// <item><description>For more information about workspace roles and permissions, see <a href="https://help.aliyun.com/document_detail/410893.html">Manage permissions on a workspace</a>.</description></item>
+        /// <item><description>Before adding a node flow developer, first add the user as a workspace member. </description></item>
+        /// <item><description>This operation does not support transferring node flow owners. Invoke the <a href="https://help.aliyun.com/document_detail/424761.html">ChangLhDagOwner</a> operation to transfer the node flow owner of a project workspace.</description></item>
+        /// <item><description>For more information about role assignments in a data warehouse development project workspace, see <a href="https://help.aliyun.com/document_detail/410893.html">Project workspace permission system</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -806,17 +837,16 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds a workspace administrator, a workspace member, or a task flow developer in Data Management (DMS).</para>
+        /// <para>Invokes the AddLhMembers operation to add storage management administrators, workspace members, or node flow developers to a Data Management Service (DMS) data warehouse development project workspace.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You must call this operation as a DMS administrator, a database administrator (DBA), or a workspace administrator.
-        /// Usage notes:</para>
+        /// <para>Before you begin: Your user role must be administrator, DBA, or storage management administrator.<br>Additional information:</para>
         /// <list type="bullet">
-        /// <item><description>Before you call this operation to add a user as a task flow developer, make sure that you have added the user as a workspace member.</description></item>
-        /// <item><description>You cannot call this operation to transfer the ownership of a task flow. To transfer the ownership of a task flow, call the <a href="https://help.aliyun.com/document_detail/424761.html">ChangLhDagOwner</a> operation.</description></item>
-        /// <item><description>For more information about workspace roles and permissions, see <a href="https://help.aliyun.com/document_detail/410893.html">Manage permissions on a workspace</a>.</description></item>
+        /// <item><description>Before adding a node flow developer, first add the user as a workspace member. </description></item>
+        /// <item><description>This operation does not support transferring node flow owners. Invoke the <a href="https://help.aliyun.com/document_detail/424761.html">ChangLhDagOwner</a> operation to transfer the node flow owner of a project workspace.</description></item>
+        /// <item><description>For more information about role assignments in a data warehouse development project workspace, see <a href="https://help.aliyun.com/document_detail/410893.html">Project workspace permission system</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -877,17 +907,16 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds a workspace administrator, a workspace member, or a task flow developer in Data Management (DMS).</para>
+        /// <para>Invokes the AddLhMembers operation to add storage management administrators, workspace members, or node flow developers to a Data Management Service (DMS) data warehouse development project workspace.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You must call this operation as a DMS administrator, a database administrator (DBA), or a workspace administrator.
-        /// Usage notes:</para>
+        /// <para>Before you begin: Your user role must be administrator, DBA, or storage management administrator.<br>Additional information:</para>
         /// <list type="bullet">
-        /// <item><description>Before you call this operation to add a user as a task flow developer, make sure that you have added the user as a workspace member.</description></item>
-        /// <item><description>You cannot call this operation to transfer the ownership of a task flow. To transfer the ownership of a task flow, call the <a href="https://help.aliyun.com/document_detail/424761.html">ChangLhDagOwner</a> operation.</description></item>
-        /// <item><description>For more information about workspace roles and permissions, see <a href="https://help.aliyun.com/document_detail/410893.html">Manage permissions on a workspace</a>.</description></item>
+        /// <item><description>Before adding a node flow developer, first add the user as a workspace member. </description></item>
+        /// <item><description>This operation does not support transferring node flow owners. Invoke the <a href="https://help.aliyun.com/document_detail/424761.html">ChangLhDagOwner</a> operation to transfer the node flow owner of a project workspace.</description></item>
+        /// <item><description>For more information about role assignments in a data warehouse development project workspace, see <a href="https://help.aliyun.com/document_detail/410893.html">Project workspace permission system</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -906,17 +935,16 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds a workspace administrator, a workspace member, or a task flow developer in Data Management (DMS).</para>
+        /// <para>Invokes the AddLhMembers operation to add storage management administrators, workspace members, or node flow developers to a Data Management Service (DMS) data warehouse development project workspace.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You must call this operation as a DMS administrator, a database administrator (DBA), or a workspace administrator.
-        /// Usage notes:</para>
+        /// <para>Before you begin: Your user role must be administrator, DBA, or storage management administrator.<br>Additional information:</para>
         /// <list type="bullet">
-        /// <item><description>Before you call this operation to add a user as a task flow developer, make sure that you have added the user as a workspace member.</description></item>
-        /// <item><description>You cannot call this operation to transfer the ownership of a task flow. To transfer the ownership of a task flow, call the <a href="https://help.aliyun.com/document_detail/424761.html">ChangLhDagOwner</a> operation.</description></item>
-        /// <item><description>For more information about workspace roles and permissions, see <a href="https://help.aliyun.com/document_detail/410893.html">Manage permissions on a workspace</a>.</description></item>
+        /// <item><description>Before adding a node flow developer, first add the user as a workspace member. </description></item>
+        /// <item><description>This operation does not support transferring node flow owners. Invoke the <a href="https://help.aliyun.com/document_detail/424761.html">ChangLhDagOwner</a> operation to transfer the node flow owner of a project workspace.</description></item>
+        /// <item><description>For more information about role assignments in a data warehouse development project workspace, see <a href="https://help.aliyun.com/document_detail/410893.html">Project workspace permission system</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -935,7 +963,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds a routing algorithm to a logical table.</para>
+        /// <para>Adds a routing algorithm configuration to a logical table.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -989,7 +1017,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds a routing algorithm to a logical table.</para>
+        /// <para>Adds a routing algorithm configuration to a logical table.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1043,7 +1071,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds a routing algorithm to a logical table.</para>
+        /// <para>Adds a routing algorithm configuration to a logical table.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1061,7 +1089,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds a routing algorithm to a logical table.</para>
+        /// <para>Adds a routing algorithm configuration to a logical table.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1079,7 +1107,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Add a table to an asset category.</para>
+        /// <para>Adds a table to an asset category.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1137,7 +1165,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Add a table to an asset category.</para>
+        /// <para>Adds a table to an asset category.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1195,7 +1223,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Add a table to an asset category.</para>
+        /// <para>Adds a table to an asset category.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1213,7 +1241,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Add a table to an asset category.</para>
+        /// <para>Adds a table to an asset category.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1231,15 +1259,16 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates directed edges for the existing task nodes of a task flow.</para>
+        /// <para>Creates directed edges for existing nodes in a task flow.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>When you add directed edges for a task node, take note of the following limits:</para>
+        /// <h3>Before you begin</h3>
+        /// <para>The edges to be added must meet the following requirements. Otherwise, the edges cannot be added:</para>
         /// <ol>
-        /// <item><description>The endpoints of the specified edge exist in the Directed Acyclic Graph (DAG) of the task flow specified by DagId.</description></item>
-        /// <item><description>After a backward edge is added, the DAG does not contain loops.</description></item>
+        /// <item><description>The specified edge endpoints exist in the task flow DAG specified by DagId. </description></item>
+        /// <item><description>After the directed edges are added, the DAG does not contain cycles.</description></item>
         /// </ol>
         /// </description>
         /// 
@@ -1296,15 +1325,16 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates directed edges for the existing task nodes of a task flow.</para>
+        /// <para>Creates directed edges for existing nodes in a task flow.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>When you add directed edges for a task node, take note of the following limits:</para>
+        /// <h3>Before you begin</h3>
+        /// <para>The edges to be added must meet the following requirements. Otherwise, the edges cannot be added:</para>
         /// <ol>
-        /// <item><description>The endpoints of the specified edge exist in the Directed Acyclic Graph (DAG) of the task flow specified by DagId.</description></item>
-        /// <item><description>After a backward edge is added, the DAG does not contain loops.</description></item>
+        /// <item><description>The specified edge endpoints exist in the task flow DAG specified by DagId. </description></item>
+        /// <item><description>After the directed edges are added, the DAG does not contain cycles.</description></item>
         /// </ol>
         /// </description>
         /// 
@@ -1361,15 +1391,16 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates directed edges for the existing task nodes of a task flow.</para>
+        /// <para>Creates directed edges for existing nodes in a task flow.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>When you add directed edges for a task node, take note of the following limits:</para>
+        /// <h3>Before you begin</h3>
+        /// <para>The edges to be added must meet the following requirements. Otherwise, the edges cannot be added:</para>
         /// <ol>
-        /// <item><description>The endpoints of the specified edge exist in the Directed Acyclic Graph (DAG) of the task flow specified by DagId.</description></item>
-        /// <item><description>After a backward edge is added, the DAG does not contain loops.</description></item>
+        /// <item><description>The specified edge endpoints exist in the task flow DAG specified by DagId. </description></item>
+        /// <item><description>After the directed edges are added, the DAG does not contain cycles.</description></item>
         /// </ol>
         /// </description>
         /// 
@@ -1388,15 +1419,16 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates directed edges for the existing task nodes of a task flow.</para>
+        /// <para>Creates directed edges for existing nodes in a task flow.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>When you add directed edges for a task node, take note of the following limits:</para>
+        /// <h3>Before you begin</h3>
+        /// <para>The edges to be added must meet the following requirements. Otherwise, the edges cannot be added:</para>
         /// <ol>
-        /// <item><description>The endpoints of the specified edge exist in the Directed Acyclic Graph (DAG) of the task flow specified by DagId.</description></item>
-        /// <item><description>After a backward edge is added, the DAG does not contain loops.</description></item>
+        /// <item><description>The specified edge endpoints exist in the task flow DAG specified by DagId. </description></item>
+        /// <item><description>After the directed edges are added, the DAG does not contain cycles.</description></item>
         /// </ol>
         /// </description>
         /// 
@@ -1415,8 +1447,17 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>工作空间添加用户</para>
+        /// <para>Adds a user to a workspace.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Before you begin</h2>
+        /// <list type="bullet">
+        /// <item><description>A virtual private cloud (VPC) is created.</description></item>
+        /// <item><description>You have logged on to the Data Management (DMS) console by using an Alibaba Cloud account or a privileged Resource Access Management (RAM) user, and granted DMS the permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// AddWorkspaceUserRequest
@@ -1469,8 +1510,17 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>工作空间添加用户</para>
+        /// <para>Adds a user to a workspace.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Before you begin</h2>
+        /// <list type="bullet">
+        /// <item><description>A virtual private cloud (VPC) is created.</description></item>
+        /// <item><description>You have logged on to the Data Management (DMS) console by using an Alibaba Cloud account or a privileged Resource Access Management (RAM) user, and granted DMS the permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// AddWorkspaceUserRequest
@@ -1523,8 +1573,17 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>工作空间添加用户</para>
+        /// <para>Adds a user to a workspace.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Before you begin</h2>
+        /// <list type="bullet">
+        /// <item><description>A virtual private cloud (VPC) is created.</description></item>
+        /// <item><description>You have logged on to the Data Management (DMS) console by using an Alibaba Cloud account or a privileged Resource Access Management (RAM) user, and granted DMS the permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// AddWorkspaceUserRequest
@@ -1541,8 +1600,17 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>工作空间添加用户</para>
+        /// <para>Adds a user to a workspace.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Before you begin</h2>
+        /// <list type="bullet">
+        /// <item><description>A virtual private cloud (VPC) is created.</description></item>
+        /// <item><description>You have logged on to the Data Management (DMS) console by using an Alibaba Cloud account or a privileged Resource Access Management (RAM) user, and granted DMS the permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// AddWorkspaceUserRequest
@@ -1559,15 +1627,15 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Analyzes the lineage (dependencies and influence) between tables and between fields in SQL statements.</para>
+        /// <para>Analyzes the lineage relationships, including dependencies and impacts, between tables and fields in SQL statements.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The following conditions must be met before you call this API operation.</para>
+        /// <para>You must meet the following requirements before you can call this API operation:</para>
         /// <list type="bullet">
-        /// <item><description>The database instance is of one of the following types: ApsaraDB RDS for MySQL, PolarDB for MySQL, AnalyticDB for MySQL, ApsaraDB RDS for PostgreSQL, PolarDB for PostgreSQL, AnalyticDB for PostgreSQL, Oracle, and openGauss.</description></item>
-        /// <item><description>A database instance is managed in Security Collaboration mode. For more information about control modes, see <a href="https://help.aliyun.com/document_detail/151629.html">Control modes</a>.</description></item>
+        /// <item><description>The database is ApsaraDB RDS for MySQL, PolarDB for MySQL, AnalyticDB for MySQL, ApsaraDB RDS for PostgreSQL, PolarDB for PostgreSQL, AnalyticDB for PostgreSQL, Oracle, or OpenGauss.</description></item>
+        /// <item><description>The control mode of the instance is Security Collaboration. For more information about control modes, see <a href="https://help.aliyun.com/document_detail/151629.html">Control modes</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1618,15 +1686,15 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Analyzes the lineage (dependencies and influence) between tables and between fields in SQL statements.</para>
+        /// <para>Analyzes the lineage relationships, including dependencies and impacts, between tables and fields in SQL statements.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The following conditions must be met before you call this API operation.</para>
+        /// <para>You must meet the following requirements before you can call this API operation:</para>
         /// <list type="bullet">
-        /// <item><description>The database instance is of one of the following types: ApsaraDB RDS for MySQL, PolarDB for MySQL, AnalyticDB for MySQL, ApsaraDB RDS for PostgreSQL, PolarDB for PostgreSQL, AnalyticDB for PostgreSQL, Oracle, and openGauss.</description></item>
-        /// <item><description>A database instance is managed in Security Collaboration mode. For more information about control modes, see <a href="https://help.aliyun.com/document_detail/151629.html">Control modes</a>.</description></item>
+        /// <item><description>The database is ApsaraDB RDS for MySQL, PolarDB for MySQL, AnalyticDB for MySQL, ApsaraDB RDS for PostgreSQL, PolarDB for PostgreSQL, AnalyticDB for PostgreSQL, Oracle, or OpenGauss.</description></item>
+        /// <item><description>The control mode of the instance is Security Collaboration. For more information about control modes, see <a href="https://help.aliyun.com/document_detail/151629.html">Control modes</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1677,15 +1745,15 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Analyzes the lineage (dependencies and influence) between tables and between fields in SQL statements.</para>
+        /// <para>Analyzes the lineage relationships, including dependencies and impacts, between tables and fields in SQL statements.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The following conditions must be met before you call this API operation.</para>
+        /// <para>You must meet the following requirements before you can call this API operation:</para>
         /// <list type="bullet">
-        /// <item><description>The database instance is of one of the following types: ApsaraDB RDS for MySQL, PolarDB for MySQL, AnalyticDB for MySQL, ApsaraDB RDS for PostgreSQL, PolarDB for PostgreSQL, AnalyticDB for PostgreSQL, Oracle, and openGauss.</description></item>
-        /// <item><description>A database instance is managed in Security Collaboration mode. For more information about control modes, see <a href="https://help.aliyun.com/document_detail/151629.html">Control modes</a>.</description></item>
+        /// <item><description>The database is ApsaraDB RDS for MySQL, PolarDB for MySQL, AnalyticDB for MySQL, ApsaraDB RDS for PostgreSQL, PolarDB for PostgreSQL, AnalyticDB for PostgreSQL, Oracle, or OpenGauss.</description></item>
+        /// <item><description>The control mode of the instance is Security Collaboration. For more information about control modes, see <a href="https://help.aliyun.com/document_detail/151629.html">Control modes</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1704,15 +1772,15 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Analyzes the lineage (dependencies and influence) between tables and between fields in SQL statements.</para>
+        /// <para>Analyzes the lineage relationships, including dependencies and impacts, between tables and fields in SQL statements.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The following conditions must be met before you call this API operation.</para>
+        /// <para>You must meet the following requirements before you can call this API operation:</para>
         /// <list type="bullet">
-        /// <item><description>The database instance is of one of the following types: ApsaraDB RDS for MySQL, PolarDB for MySQL, AnalyticDB for MySQL, ApsaraDB RDS for PostgreSQL, PolarDB for PostgreSQL, AnalyticDB for PostgreSQL, Oracle, and openGauss.</description></item>
-        /// <item><description>A database instance is managed in Security Collaboration mode. For more information about control modes, see <a href="https://help.aliyun.com/document_detail/151629.html">Control modes</a>.</description></item>
+        /// <item><description>The database is ApsaraDB RDS for MySQL, PolarDB for MySQL, AnalyticDB for MySQL, ApsaraDB RDS for PostgreSQL, PolarDB for PostgreSQL, AnalyticDB for PostgreSQL, Oracle, or OpenGauss.</description></item>
+        /// <item><description>The control mode of the instance is Security Collaboration. For more information about control modes, see <a href="https://help.aliyun.com/document_detail/151629.html">Control modes</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1731,12 +1799,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Answers the syntax questions of the corresponding engine according to the specified database ID.</para>
+        /// <para>Answers syntax questions for the corresponding database engine based on a specified database ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to answer the syntax questions of the corresponding engine according to the specified database ID.</para>
+        /// <para>Answers syntax questions for the corresponding database engine based on a specified database ID.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1786,12 +1854,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Answers the syntax questions of the corresponding engine according to the specified database ID.</para>
+        /// <para>Answers syntax questions for the corresponding database engine based on a specified database ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to answer the syntax questions of the corresponding engine according to the specified database ID.</para>
+        /// <para>Answers syntax questions for the corresponding database engine based on a specified database ID.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1841,12 +1909,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Answers the syntax questions of the corresponding engine according to the specified database ID.</para>
+        /// <para>Answers syntax questions for the corresponding database engine based on a specified database ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to answer the syntax questions of the corresponding engine according to the specified database ID.</para>
+        /// <para>Answers syntax questions for the corresponding database engine based on a specified database ID.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1864,12 +1932,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Answers the syntax questions of the corresponding engine according to the specified database ID.</para>
+        /// <para>Answers syntax questions for the corresponding database engine based on a specified database ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to answer the syntax questions of the corresponding engine according to the specified database ID.</para>
+        /// <para>Answers syntax questions for the corresponding database engine based on a specified database ID.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1887,7 +1955,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Reviews a ticket.</para>
+        /// <para>Approves a ticket.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1965,7 +2033,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Reviews a ticket.</para>
+        /// <para>Approves a ticket.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2043,7 +2111,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Reviews a ticket.</para>
+        /// <para>Approves a ticket.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2061,7 +2129,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Reviews a ticket.</para>
+        /// <para>Approves a ticket.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2079,12 +2147,520 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Backfills data for a task flow.</para>
+        /// <para>Streams MetaAgent asset Q&amp;A results over Server-Sent Events (SSE).</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>During a data backfill, task flows are run in sequence based on their dates. You can specify whether task flows are run in chronological or reverse chronological order. After the data backfill is complete, you can specify a date or date range, and a node range to run task flows.</para>
+        /// <para>Streams asset Q&amp;A results over Server-Sent Events (SSE). If DbId is specified, the Q&amp;A is performed within the specified database by using the asset_answer_agent. If DbId is not specified, tenant-level cross-database global Q&amp;A is performed by using the tenant_answer_agent.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// AssetAnswerSSERequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// AssetAnswerSSEResponse
+        /// </returns>
+        public AssetAnswerSSEResponse AssetAnswerSSEWithOptions(AssetAnswerSSERequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DbId))
+            {
+                query["DbId"] = request.DbId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Model))
+            {
+                query["Model"] = request.Model;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Query))
+            {
+                query["Query"] = request.Query;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.QueryId))
+            {
+                query["QueryId"] = request.QueryId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SessionId))
+            {
+                query["SessionId"] = request.SessionId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "AssetAnswerSSE",
+                Version = "2018-11-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<AssetAnswerSSEResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Streams MetaAgent asset Q&amp;A results over Server-Sent Events (SSE).</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Streams asset Q&amp;A results over Server-Sent Events (SSE). If DbId is specified, the Q&amp;A is performed within the specified database by using the asset_answer_agent. If DbId is not specified, tenant-level cross-database global Q&amp;A is performed by using the tenant_answer_agent.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// AssetAnswerSSERequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// AssetAnswerSSEResponse
+        /// </returns>
+        public async Task<AssetAnswerSSEResponse> AssetAnswerSSEWithOptionsAsync(AssetAnswerSSERequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DbId))
+            {
+                query["DbId"] = request.DbId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Model))
+            {
+                query["Model"] = request.Model;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Query))
+            {
+                query["Query"] = request.Query;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.QueryId))
+            {
+                query["QueryId"] = request.QueryId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SessionId))
+            {
+                query["SessionId"] = request.SessionId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "AssetAnswerSSE",
+                Version = "2018-11-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<AssetAnswerSSEResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Streams MetaAgent asset Q&amp;A results over Server-Sent Events (SSE).</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Streams asset Q&amp;A results over Server-Sent Events (SSE). If DbId is specified, the Q&amp;A is performed within the specified database by using the asset_answer_agent. If DbId is not specified, tenant-level cross-database global Q&amp;A is performed by using the tenant_answer_agent.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// AssetAnswerSSERequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// AssetAnswerSSEResponse
+        /// </returns>
+        public AssetAnswerSSEResponse AssetAnswerSSE(AssetAnswerSSERequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return AssetAnswerSSEWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Streams MetaAgent asset Q&amp;A results over Server-Sent Events (SSE).</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Streams asset Q&amp;A results over Server-Sent Events (SSE). If DbId is specified, the Q&amp;A is performed within the specified database by using the asset_answer_agent. If DbId is not specified, tenant-level cross-database global Q&amp;A is performed by using the tenant_answer_agent.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// AssetAnswerSSERequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// AssetAnswerSSEResponse
+        /// </returns>
+        public async Task<AssetAnswerSSEResponse> AssetAnswerSSEAsync(AssetAnswerSSERequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await AssetAnswerSSEWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Submits an asynchronous task to export all inventory table assets.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Submits an asynchronous export task with the same filter conditions as SearchInventoryAsset or ExportInventoryAsset. The API immediately returns an exportTaskId with the status set to RUNNING. After the system generates an XLSX file and uploads it to OSS in the background, poll the task status by calling GetInventoryExportTaskStatus. When the status is SUCCESS, a presigned downloadUrl is returned. The Size and Offset parameters are not required. A maximum of 50,000 records can be exported in a single request.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// AsyncExportInventoryAssetRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// AsyncExportInventoryAssetResponse
+        /// </returns>
+        public AsyncExportInventoryAssetResponse AsyncExportInventoryAssetWithOptions(AsyncExportInventoryAssetRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.JobId))
+            {
+                query["JobId"] = request.JobId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Query))
+            {
+                query["Query"] = request.Query;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SortBy))
+            {
+                query["SortBy"] = request.SortBy;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SortOrder))
+            {
+                query["SortOrder"] = request.SortOrder;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "AsyncExportInventoryAsset",
+                Version = "2018-11-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<AsyncExportInventoryAssetResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Submits an asynchronous task to export all inventory table assets.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Submits an asynchronous export task with the same filter conditions as SearchInventoryAsset or ExportInventoryAsset. The API immediately returns an exportTaskId with the status set to RUNNING. After the system generates an XLSX file and uploads it to OSS in the background, poll the task status by calling GetInventoryExportTaskStatus. When the status is SUCCESS, a presigned downloadUrl is returned. The Size and Offset parameters are not required. A maximum of 50,000 records can be exported in a single request.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// AsyncExportInventoryAssetRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// AsyncExportInventoryAssetResponse
+        /// </returns>
+        public async Task<AsyncExportInventoryAssetResponse> AsyncExportInventoryAssetWithOptionsAsync(AsyncExportInventoryAssetRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.JobId))
+            {
+                query["JobId"] = request.JobId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Query))
+            {
+                query["Query"] = request.Query;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SortBy))
+            {
+                query["SortBy"] = request.SortBy;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SortOrder))
+            {
+                query["SortOrder"] = request.SortOrder;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "AsyncExportInventoryAsset",
+                Version = "2018-11-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<AsyncExportInventoryAssetResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Submits an asynchronous task to export all inventory table assets.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Submits an asynchronous export task with the same filter conditions as SearchInventoryAsset or ExportInventoryAsset. The API immediately returns an exportTaskId with the status set to RUNNING. After the system generates an XLSX file and uploads it to OSS in the background, poll the task status by calling GetInventoryExportTaskStatus. When the status is SUCCESS, a presigned downloadUrl is returned. The Size and Offset parameters are not required. A maximum of 50,000 records can be exported in a single request.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// AsyncExportInventoryAssetRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// AsyncExportInventoryAssetResponse
+        /// </returns>
+        public AsyncExportInventoryAssetResponse AsyncExportInventoryAsset(AsyncExportInventoryAssetRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return AsyncExportInventoryAssetWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Submits an asynchronous task to export all inventory table assets.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Submits an asynchronous export task with the same filter conditions as SearchInventoryAsset or ExportInventoryAsset. The API immediately returns an exportTaskId with the status set to RUNNING. After the system generates an XLSX file and uploads it to OSS in the background, poll the task status by calling GetInventoryExportTaskStatus. When the status is SUCCESS, a presigned downloadUrl is returned. The Size and Offset parameters are not required. A maximum of 50,000 records can be exported in a single request.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// AsyncExportInventoryAssetRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// AsyncExportInventoryAssetResponse
+        /// </returns>
+        public async Task<AsyncExportInventoryAssetResponse> AsyncExportInventoryAssetAsync(AsyncExportInventoryAssetRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await AsyncExportInventoryAssetWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Asynchronously commits the full export task for inventory knowledge.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Submits an asynchronous export task with the same filter conditions as SearchInventoryKnowledge or ExportInventoryKnowledge. The API immediately returns an exportTaskId with the status set to RUNNING. After the system generates an XLSX file and uploads it to OSS in the background, you can poll the task status by calling GetInventoryExportTaskStatus. When the status is SUCCESS, a pre-signed downloadUrl is returned. The Size and Offset parameters are not required. A maximum of 50,000 records can be exported in a single task.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// AsyncExportInventoryKnowledgeRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// AsyncExportInventoryKnowledgeResponse
+        /// </returns>
+        public AsyncExportInventoryKnowledgeResponse AsyncExportInventoryKnowledgeWithOptions(AsyncExportInventoryKnowledgeRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.JobId))
+            {
+                query["JobId"] = request.JobId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Query))
+            {
+                query["Query"] = request.Query;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ShowType))
+            {
+                query["ShowType"] = request.ShowType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SortBy))
+            {
+                query["SortBy"] = request.SortBy;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SortOrder))
+            {
+                query["SortOrder"] = request.SortOrder;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "AsyncExportInventoryKnowledge",
+                Version = "2018-11-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<AsyncExportInventoryKnowledgeResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Asynchronously commits the full export task for inventory knowledge.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Submits an asynchronous export task with the same filter conditions as SearchInventoryKnowledge or ExportInventoryKnowledge. The API immediately returns an exportTaskId with the status set to RUNNING. After the system generates an XLSX file and uploads it to OSS in the background, you can poll the task status by calling GetInventoryExportTaskStatus. When the status is SUCCESS, a pre-signed downloadUrl is returned. The Size and Offset parameters are not required. A maximum of 50,000 records can be exported in a single task.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// AsyncExportInventoryKnowledgeRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// AsyncExportInventoryKnowledgeResponse
+        /// </returns>
+        public async Task<AsyncExportInventoryKnowledgeResponse> AsyncExportInventoryKnowledgeWithOptionsAsync(AsyncExportInventoryKnowledgeRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.JobId))
+            {
+                query["JobId"] = request.JobId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Query))
+            {
+                query["Query"] = request.Query;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ShowType))
+            {
+                query["ShowType"] = request.ShowType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SortBy))
+            {
+                query["SortBy"] = request.SortBy;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SortOrder))
+            {
+                query["SortOrder"] = request.SortOrder;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "AsyncExportInventoryKnowledge",
+                Version = "2018-11-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<AsyncExportInventoryKnowledgeResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Asynchronously commits the full export task for inventory knowledge.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Submits an asynchronous export task with the same filter conditions as SearchInventoryKnowledge or ExportInventoryKnowledge. The API immediately returns an exportTaskId with the status set to RUNNING. After the system generates an XLSX file and uploads it to OSS in the background, you can poll the task status by calling GetInventoryExportTaskStatus. When the status is SUCCESS, a pre-signed downloadUrl is returned. The Size and Offset parameters are not required. A maximum of 50,000 records can be exported in a single task.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// AsyncExportInventoryKnowledgeRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// AsyncExportInventoryKnowledgeResponse
+        /// </returns>
+        public AsyncExportInventoryKnowledgeResponse AsyncExportInventoryKnowledge(AsyncExportInventoryKnowledgeRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return AsyncExportInventoryKnowledgeWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Asynchronously commits the full export task for inventory knowledge.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Submits an asynchronous export task with the same filter conditions as SearchInventoryKnowledge or ExportInventoryKnowledge. The API immediately returns an exportTaskId with the status set to RUNNING. After the system generates an XLSX file and uploads it to OSS in the background, you can poll the task status by calling GetInventoryExportTaskStatus. When the status is SUCCESS, a pre-signed downloadUrl is returned. The Size and Offset parameters are not required. A maximum of 50,000 records can be exported in a single task.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// AsyncExportInventoryKnowledgeRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// AsyncExportInventoryKnowledgeResponse
+        /// </returns>
+        public async Task<AsyncExportInventoryKnowledgeResponse> AsyncExportInventoryKnowledgeAsync(AsyncExportInventoryKnowledgeRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await AsyncExportInventoryKnowledgeWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Calls the BackFill operation to backfill data for a task flow.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>During data backfill, the task flow performs sequential execution by date. You can specify ascending or descending order by date to execute. After the data backfill is complete, you can specify a date or date range and a node range to run the task flow.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -2176,12 +2752,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Backfills data for a task flow.</para>
+        /// <para>Calls the BackFill operation to backfill data for a task flow.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>During a data backfill, task flows are run in sequence based on their dates. You can specify whether task flows are run in chronological or reverse chronological order. After the data backfill is complete, you can specify a date or date range, and a node range to run task flows.</para>
+        /// <para>During data backfill, the task flow performs sequential execution by date. You can specify ascending or descending order by date to execute. After the data backfill is complete, you can specify a date or date range and a node range to run the task flow.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -2273,12 +2849,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Backfills data for a task flow.</para>
+        /// <para>Calls the BackFill operation to backfill data for a task flow.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>During a data backfill, task flows are run in sequence based on their dates. You can specify whether task flows are run in chronological or reverse chronological order. After the data backfill is complete, you can specify a date or date range, and a node range to run task flows.</para>
+        /// <para>During data backfill, the task flow performs sequential execution by date. You can specify ascending or descending order by date to execute. After the data backfill is complete, you can specify a date or date range and a node range to run the task flow.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2296,12 +2872,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Backfills data for a task flow.</para>
+        /// <para>Calls the BackFill operation to backfill data for a task flow.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>During a data backfill, task flows are run in sequence based on their dates. You can specify whether task flows are run in chronological or reverse chronological order. After the data backfill is complete, you can specify a date or date range, and a node range to run task flows.</para>
+        /// <para>During data backfill, the task flow performs sequential execution by date. You can specify ascending or descending order by date to execute. After the data backfill is complete, you can specify a date or date range and a node range to run the task flow.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2319,7 +2895,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates multiple partitions for a table in a data lakehouse at a time.</para>
+        /// <para>Creates multiple partitions for a data lakehouse table.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -2401,7 +2977,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates multiple partitions for a table in a data lakehouse at a time.</para>
+        /// <para>Creates multiple partitions for a data lakehouse table.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -2483,7 +3059,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates multiple partitions for a table in a data lakehouse at a time.</para>
+        /// <para>Creates multiple partitions for a data lakehouse table.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2501,7 +3077,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates multiple partitions for a table in a data lakehouse at a time.</para>
+        /// <para>Creates multiple partitions for a data lakehouse table.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2519,7 +3095,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes multiple partitions of a table in a data lakehouse at a time.</para>
+        /// <para>Deletes partitions of a lakehouse table in batches.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2589,7 +3165,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes multiple partitions of a table in a data lakehouse at a time.</para>
+        /// <para>Deletes partitions of a lakehouse table in batches.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2659,7 +3235,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes multiple partitions of a table in a data lakehouse at a time.</para>
+        /// <para>Deletes partitions of a lakehouse table in batches.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2677,7 +3253,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes multiple partitions of a table in a data lakehouse at a time.</para>
+        /// <para>Deletes partitions of a lakehouse table in batches.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2695,7 +3271,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates multiple partitions of a table in a data lakehouse at a time.</para>
+        /// <para>Updates the partition information of a lakehouse table in batches.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -2769,7 +3345,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates multiple partitions of a table in a data lakehouse at a time.</para>
+        /// <para>Updates the partition information of a lakehouse table in batches.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -2843,7 +3419,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates multiple partitions of a table in a data lakehouse at a time.</para>
+        /// <para>Updates the partition information of a lakehouse table in batches.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2861,7 +3437,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates multiple partitions of a table in a data lakehouse at a time.</para>
+        /// <para>Updates the partition information of a lakehouse table in batches.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2879,7 +3455,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Purchases a pay-as-you-go Data Management (DMS) resource.</para>
+        /// <para>Purchases a pay-as-you-go Data Management (DMS) product.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2933,7 +3509,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Purchases a pay-as-you-go Data Management (DMS) resource.</para>
+        /// <para>Purchases a pay-as-you-go Data Management (DMS) product.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2987,7 +3563,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Purchases a pay-as-you-go Data Management (DMS) resource.</para>
+        /// <para>Purchases a pay-as-you-go Data Management (DMS) product.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3005,7 +3581,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Purchases a pay-as-you-go Data Management (DMS) resource.</para>
+        /// <para>Purchases a pay-as-you-go Data Management (DMS) product.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3023,8 +3599,13 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adjusts the sensitivity level of fields.</para>
+        /// <para>Modifies the sensitivity level of a column.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para><em>[Deprecated]</em>* ChangeColumnSecLevel is deprecated. Call the <a href="https://help.aliyun.com/document_detail/2536099.html">ChangeColumnSecurityLevel</a> operation to modify the sensitivity level of a column.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// ChangeColumnSecLevelRequest
@@ -3089,8 +3670,13 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adjusts the sensitivity level of fields.</para>
+        /// <para>Modifies the sensitivity level of a column.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para><em>[Deprecated]</em>* ChangeColumnSecLevel is deprecated. Call the <a href="https://help.aliyun.com/document_detail/2536099.html">ChangeColumnSecurityLevel</a> operation to modify the sensitivity level of a column.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// ChangeColumnSecLevelRequest
@@ -3155,8 +3741,13 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adjusts the sensitivity level of fields.</para>
+        /// <para>Modifies the sensitivity level of a column.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para><em>[Deprecated]</em>* ChangeColumnSecLevel is deprecated. Call the <a href="https://help.aliyun.com/document_detail/2536099.html">ChangeColumnSecurityLevel</a> operation to modify the sensitivity level of a column.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// ChangeColumnSecLevelRequest
@@ -3173,8 +3764,13 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adjusts the sensitivity level of fields.</para>
+        /// <para>Modifies the sensitivity level of a column.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para><em>[Deprecated]</em>* ChangeColumnSecLevel is deprecated. Call the <a href="https://help.aliyun.com/document_detail/2536099.html">ChangeColumnSecurityLevel</a> operation to modify the sensitivity level of a column.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// ChangeColumnSecLevelRequest
@@ -3359,15 +3955,15 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Transfers the ownership of a task flow in a workspace of Data Management (DMS).</para>
+        /// <para>Transfers the owner of a task flow in a DMS data warehouse development workspace.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Usage notes:</para>
+        /// <para>Additional information:</para>
         /// <list type="bullet">
-        /// <item><description>If you call this operation to transfer the ownership of a published task flow, the ownership transfer does not take effect.</description></item>
-        /// <item><description>You can call the <a href="https://help.aliyun.com/document_detail/424712.html">ReDeployLhDagVersion</a> operation to redeploy a published version of a task flow.</description></item>
+        /// <item><description>After the task flow owner is transferred, the owner of the published task flow remains unchanged.</description></item>
+        /// <item><description>You can call the <a href="https://help.aliyun.com/document_detail/424712.html">ReDeployLhDagVersion</a> operation to redeploy a historical version of the task flow.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3418,15 +4014,15 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Transfers the ownership of a task flow in a workspace of Data Management (DMS).</para>
+        /// <para>Transfers the owner of a task flow in a DMS data warehouse development workspace.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Usage notes:</para>
+        /// <para>Additional information:</para>
         /// <list type="bullet">
-        /// <item><description>If you call this operation to transfer the ownership of a published task flow, the ownership transfer does not take effect.</description></item>
-        /// <item><description>You can call the <a href="https://help.aliyun.com/document_detail/424712.html">ReDeployLhDagVersion</a> operation to redeploy a published version of a task flow.</description></item>
+        /// <item><description>After the task flow owner is transferred, the owner of the published task flow remains unchanged.</description></item>
+        /// <item><description>You can call the <a href="https://help.aliyun.com/document_detail/424712.html">ReDeployLhDagVersion</a> operation to redeploy a historical version of the task flow.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3477,15 +4073,15 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Transfers the ownership of a task flow in a workspace of Data Management (DMS).</para>
+        /// <para>Transfers the owner of a task flow in a DMS data warehouse development workspace.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Usage notes:</para>
+        /// <para>Additional information:</para>
         /// <list type="bullet">
-        /// <item><description>If you call this operation to transfer the ownership of a published task flow, the ownership transfer does not take effect.</description></item>
-        /// <item><description>You can call the <a href="https://help.aliyun.com/document_detail/424712.html">ReDeployLhDagVersion</a> operation to redeploy a published version of a task flow.</description></item>
+        /// <item><description>After the task flow owner is transferred, the owner of the published task flow remains unchanged.</description></item>
+        /// <item><description>You can call the <a href="https://help.aliyun.com/document_detail/424712.html">ReDeployLhDagVersion</a> operation to redeploy a historical version of the task flow.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3504,15 +4100,15 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Transfers the ownership of a task flow in a workspace of Data Management (DMS).</para>
+        /// <para>Transfers the owner of a task flow in a DMS data warehouse development workspace.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Usage notes:</para>
+        /// <para>Additional information:</para>
         /// <list type="bullet">
-        /// <item><description>If you call this operation to transfer the ownership of a published task flow, the ownership transfer does not take effect.</description></item>
-        /// <item><description>You can call the <a href="https://help.aliyun.com/document_detail/424712.html">ReDeployLhDagVersion</a> operation to redeploy a published version of a task flow.</description></item>
+        /// <item><description>After the task flow owner is transferred, the owner of the published task flow remains unchanged.</description></item>
+        /// <item><description>You can call the <a href="https://help.aliyun.com/document_detail/424712.html">ReDeployLhDagVersion</a> operation to redeploy a historical version of the task flow.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3531,797 +4127,8 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Chat API with DMS Data Masking capabilities.</para>
+        /// <para>Checks the permissions of data tables in batches.</para>
         /// </summary>
-        /// 
-        /// <term><b>Description:</b></term>
-        /// <description>
-        /// <para>Chat API with DMS Data Masking capabilities.</para>
-        /// </description>
-        /// 
-        /// <param name="tmpReq">
-        /// ChatWithDesensitizeRequest
-        /// </param>
-        /// <param name="runtime">
-        /// runtime options for this request RuntimeOptions
-        /// </param>
-        /// 
-        /// <returns>
-        /// ChatWithDesensitizeResponse
-        /// </returns>
-        public ChatWithDesensitizeResponse ChatWithDesensitizeWithOptions(ChatWithDesensitizeRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
-        {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
-            ChatWithDesensitizeShrinkRequest request = new ChatWithDesensitizeShrinkRequest();
-            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Messages))
-            {
-                request.MessagesShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Messages, "Messages", "json");
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.ModalitiesList))
-            {
-                request.ModalitiesListShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.ModalitiesList, "ModalitiesList", "json");
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.SearchOptions))
-            {
-                request.SearchOptionsShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.SearchOptions, "SearchOptions", "json");
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Stop))
-            {
-                request.StopShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Stop, "Stop", "json");
-            }
-            Dictionary<string, object> query = new Dictionary<string, object>(){};
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AudioJson))
-            {
-                query["AudioJson"] = request.AudioJson;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DesensitizationRule))
-            {
-                query["DesensitizationRule"] = request.DesensitizationRule;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EnableCodeInterpreter))
-            {
-                query["EnableCodeInterpreter"] = request.EnableCodeInterpreter;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EnableSearch))
-            {
-                query["EnableSearch"] = request.EnableSearch;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EnableThinking))
-            {
-                query["EnableThinking"] = request.EnableThinking;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceId))
-            {
-                query["InstanceId"] = request.InstanceId;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Logprobs))
-            {
-                query["Logprobs"] = request.Logprobs;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxTokens))
-            {
-                query["MaxTokens"] = request.MaxTokens;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ModalitiesListShrink))
-            {
-                query["ModalitiesList"] = request.ModalitiesListShrink;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Model))
-            {
-                query["Model"] = request.Model;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NeedDesensitization))
-            {
-                query["NeedDesensitization"] = request.NeedDesensitization;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PresencePenalty))
-            {
-                query["PresencePenalty"] = request.PresencePenalty;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResponseFormat))
-            {
-                query["ResponseFormat"] = request.ResponseFormat;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SearchOptionsShrink))
-            {
-                query["SearchOptions"] = request.SearchOptionsShrink;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Seed))
-            {
-                query["Seed"] = request.Seed;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StopShrink))
-            {
-                query["Stop"] = request.StopShrink;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Temperature))
-            {
-                query["Temperature"] = request.Temperature;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ThinkingBudget))
-            {
-                query["ThinkingBudget"] = request.ThinkingBudget;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TopK))
-            {
-                query["TopK"] = request.TopK;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TopLogprobs))
-            {
-                query["TopLogprobs"] = request.TopLogprobs;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TopP))
-            {
-                query["TopP"] = request.TopP;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.VlHighResolutionImages))
-            {
-                query["VlHighResolutionImages"] = request.VlHighResolutionImages;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.XDashScopeDataInspection))
-            {
-                query["XDashScopeDataInspection"] = request.XDashScopeDataInspection;
-            }
-            Dictionary<string, object> body = new Dictionary<string, object>(){};
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MessagesShrink))
-            {
-                body["Messages"] = request.MessagesShrink;
-            }
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
-            {
-                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
-                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
-            };
-            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
-            {
-                Action = "ChatWithDesensitize",
-                Version = "2018-11-01",
-                Protocol = "HTTPS",
-                Pathname = "/",
-                Method = "POST",
-                AuthType = "AK",
-                Style = "RPC",
-                ReqBodyType = "formData",
-                BodyType = "json",
-            };
-            return TeaModel.ToObject<ChatWithDesensitizeResponse>(CallApi(params_, req, runtime));
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>Chat API with DMS Data Masking capabilities.</para>
-        /// </summary>
-        /// 
-        /// <term><b>Description:</b></term>
-        /// <description>
-        /// <para>Chat API with DMS Data Masking capabilities.</para>
-        /// </description>
-        /// 
-        /// <param name="tmpReq">
-        /// ChatWithDesensitizeRequest
-        /// </param>
-        /// <param name="runtime">
-        /// runtime options for this request RuntimeOptions
-        /// </param>
-        /// 
-        /// <returns>
-        /// ChatWithDesensitizeResponse
-        /// </returns>
-        public async Task<ChatWithDesensitizeResponse> ChatWithDesensitizeWithOptionsAsync(ChatWithDesensitizeRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
-        {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
-            ChatWithDesensitizeShrinkRequest request = new ChatWithDesensitizeShrinkRequest();
-            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Messages))
-            {
-                request.MessagesShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Messages, "Messages", "json");
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.ModalitiesList))
-            {
-                request.ModalitiesListShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.ModalitiesList, "ModalitiesList", "json");
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.SearchOptions))
-            {
-                request.SearchOptionsShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.SearchOptions, "SearchOptions", "json");
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Stop))
-            {
-                request.StopShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Stop, "Stop", "json");
-            }
-            Dictionary<string, object> query = new Dictionary<string, object>(){};
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AudioJson))
-            {
-                query["AudioJson"] = request.AudioJson;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DesensitizationRule))
-            {
-                query["DesensitizationRule"] = request.DesensitizationRule;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EnableCodeInterpreter))
-            {
-                query["EnableCodeInterpreter"] = request.EnableCodeInterpreter;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EnableSearch))
-            {
-                query["EnableSearch"] = request.EnableSearch;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EnableThinking))
-            {
-                query["EnableThinking"] = request.EnableThinking;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceId))
-            {
-                query["InstanceId"] = request.InstanceId;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Logprobs))
-            {
-                query["Logprobs"] = request.Logprobs;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxTokens))
-            {
-                query["MaxTokens"] = request.MaxTokens;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ModalitiesListShrink))
-            {
-                query["ModalitiesList"] = request.ModalitiesListShrink;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Model))
-            {
-                query["Model"] = request.Model;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NeedDesensitization))
-            {
-                query["NeedDesensitization"] = request.NeedDesensitization;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PresencePenalty))
-            {
-                query["PresencePenalty"] = request.PresencePenalty;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResponseFormat))
-            {
-                query["ResponseFormat"] = request.ResponseFormat;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SearchOptionsShrink))
-            {
-                query["SearchOptions"] = request.SearchOptionsShrink;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Seed))
-            {
-                query["Seed"] = request.Seed;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StopShrink))
-            {
-                query["Stop"] = request.StopShrink;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Temperature))
-            {
-                query["Temperature"] = request.Temperature;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ThinkingBudget))
-            {
-                query["ThinkingBudget"] = request.ThinkingBudget;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TopK))
-            {
-                query["TopK"] = request.TopK;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TopLogprobs))
-            {
-                query["TopLogprobs"] = request.TopLogprobs;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TopP))
-            {
-                query["TopP"] = request.TopP;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.VlHighResolutionImages))
-            {
-                query["VlHighResolutionImages"] = request.VlHighResolutionImages;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.XDashScopeDataInspection))
-            {
-                query["XDashScopeDataInspection"] = request.XDashScopeDataInspection;
-            }
-            Dictionary<string, object> body = new Dictionary<string, object>(){};
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MessagesShrink))
-            {
-                body["Messages"] = request.MessagesShrink;
-            }
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
-            {
-                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
-                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
-            };
-            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
-            {
-                Action = "ChatWithDesensitize",
-                Version = "2018-11-01",
-                Protocol = "HTTPS",
-                Pathname = "/",
-                Method = "POST",
-                AuthType = "AK",
-                Style = "RPC",
-                ReqBodyType = "formData",
-                BodyType = "json",
-            };
-            return TeaModel.ToObject<ChatWithDesensitizeResponse>(await CallApiAsync(params_, req, runtime));
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>Chat API with DMS Data Masking capabilities.</para>
-        /// </summary>
-        /// 
-        /// <term><b>Description:</b></term>
-        /// <description>
-        /// <para>Chat API with DMS Data Masking capabilities.</para>
-        /// </description>
-        /// 
-        /// <param name="request">
-        /// ChatWithDesensitizeRequest
-        /// </param>
-        /// 
-        /// <returns>
-        /// ChatWithDesensitizeResponse
-        /// </returns>
-        public ChatWithDesensitizeResponse ChatWithDesensitize(ChatWithDesensitizeRequest request)
-        {
-            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return ChatWithDesensitizeWithOptions(request, runtime);
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>Chat API with DMS Data Masking capabilities.</para>
-        /// </summary>
-        /// 
-        /// <term><b>Description:</b></term>
-        /// <description>
-        /// <para>Chat API with DMS Data Masking capabilities.</para>
-        /// </description>
-        /// 
-        /// <param name="request">
-        /// ChatWithDesensitizeRequest
-        /// </param>
-        /// 
-        /// <returns>
-        /// ChatWithDesensitizeResponse
-        /// </returns>
-        public async Task<ChatWithDesensitizeResponse> ChatWithDesensitizeAsync(ChatWithDesensitizeRequest request)
-        {
-            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return await ChatWithDesensitizeWithOptionsAsync(request, runtime);
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>Chat SSE API with DMS Data Masking capability.</para>
-        /// </summary>
-        /// 
-        /// <term><b>Description:</b></term>
-        /// <description>
-        /// <para>Chat SSE API with DMS Data Masking capability.</para>
-        /// </description>
-        /// 
-        /// <param name="tmpReq">
-        /// ChatWithDesensitizeSSERequest
-        /// </param>
-        /// <param name="runtime">
-        /// runtime options for this request RuntimeOptions
-        /// </param>
-        /// 
-        /// <returns>
-        /// ChatWithDesensitizeSSEResponse
-        /// </returns>
-        public ChatWithDesensitizeSSEResponse ChatWithDesensitizeSSEWithOptions(ChatWithDesensitizeSSERequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
-        {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
-            ChatWithDesensitizeSSEShrinkRequest request = new ChatWithDesensitizeSSEShrinkRequest();
-            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Messages))
-            {
-                request.MessagesShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Messages, "Messages", "json");
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.ModalitiesList))
-            {
-                request.ModalitiesListShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.ModalitiesList, "ModalitiesList", "json");
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.SearchOptions))
-            {
-                request.SearchOptionsShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.SearchOptions, "SearchOptions", "json");
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Stop))
-            {
-                request.StopShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Stop, "Stop", "json");
-            }
-            Dictionary<string, object> query = new Dictionary<string, object>(){};
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AudioJson))
-            {
-                query["AudioJson"] = request.AudioJson;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DesensitizationRule))
-            {
-                query["DesensitizationRule"] = request.DesensitizationRule;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Dimensions))
-            {
-                query["Dimensions"] = request.Dimensions;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EnableCodeInterpreter))
-            {
-                query["EnableCodeInterpreter"] = request.EnableCodeInterpreter;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EnableSearch))
-            {
-                query["EnableSearch"] = request.EnableSearch;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EnableThinking))
-            {
-                query["EnableThinking"] = request.EnableThinking;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IncludeUsage))
-            {
-                query["IncludeUsage"] = request.IncludeUsage;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Input))
-            {
-                query["Input"] = request.Input;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceId))
-            {
-                query["InstanceId"] = request.InstanceId;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Logprobs))
-            {
-                query["Logprobs"] = request.Logprobs;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxTokens))
-            {
-                query["MaxTokens"] = request.MaxTokens;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ModalitiesListShrink))
-            {
-                query["ModalitiesList"] = request.ModalitiesListShrink;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Model))
-            {
-                query["Model"] = request.Model;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NeedDesensitization))
-            {
-                query["NeedDesensitization"] = request.NeedDesensitization;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Parameters))
-            {
-                query["Parameters"] = request.Parameters;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PresencePenalty))
-            {
-                query["PresencePenalty"] = request.PresencePenalty;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResponseFormat))
-            {
-                query["ResponseFormat"] = request.ResponseFormat;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SearchOptionsShrink))
-            {
-                query["SearchOptions"] = request.SearchOptionsShrink;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Seed))
-            {
-                query["Seed"] = request.Seed;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StopShrink))
-            {
-                query["Stop"] = request.StopShrink;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Stream))
-            {
-                query["Stream"] = request.Stream;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Temperature))
-            {
-                query["Temperature"] = request.Temperature;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ThinkingBudget))
-            {
-                query["ThinkingBudget"] = request.ThinkingBudget;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ToolChoice))
-            {
-                query["ToolChoice"] = request.ToolChoice;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Tools))
-            {
-                query["Tools"] = request.Tools;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TopK))
-            {
-                query["TopK"] = request.TopK;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TopLogprobs))
-            {
-                query["TopLogprobs"] = request.TopLogprobs;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TopP))
-            {
-                query["TopP"] = request.TopP;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.VlHighResolutionImages))
-            {
-                query["VlHighResolutionImages"] = request.VlHighResolutionImages;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.XDashScopeDataInspection))
-            {
-                query["XDashScopeDataInspection"] = request.XDashScopeDataInspection;
-            }
-            Dictionary<string, object> body = new Dictionary<string, object>(){};
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MessagesShrink))
-            {
-                body["Messages"] = request.MessagesShrink;
-            }
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
-            {
-                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
-                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
-            };
-            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
-            {
-                Action = "ChatWithDesensitizeSSE",
-                Version = "2018-11-01",
-                Protocol = "HTTPS",
-                Pathname = "/",
-                Method = "POST",
-                AuthType = "AK",
-                Style = "RPC",
-                ReqBodyType = "formData",
-                BodyType = "json",
-            };
-            return TeaModel.ToObject<ChatWithDesensitizeSSEResponse>(CallApi(params_, req, runtime));
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>Chat SSE API with DMS Data Masking capability.</para>
-        /// </summary>
-        /// 
-        /// <term><b>Description:</b></term>
-        /// <description>
-        /// <para>Chat SSE API with DMS Data Masking capability.</para>
-        /// </description>
-        /// 
-        /// <param name="tmpReq">
-        /// ChatWithDesensitizeSSERequest
-        /// </param>
-        /// <param name="runtime">
-        /// runtime options for this request RuntimeOptions
-        /// </param>
-        /// 
-        /// <returns>
-        /// ChatWithDesensitizeSSEResponse
-        /// </returns>
-        public async Task<ChatWithDesensitizeSSEResponse> ChatWithDesensitizeSSEWithOptionsAsync(ChatWithDesensitizeSSERequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
-        {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
-            ChatWithDesensitizeSSEShrinkRequest request = new ChatWithDesensitizeSSEShrinkRequest();
-            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Messages))
-            {
-                request.MessagesShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Messages, "Messages", "json");
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.ModalitiesList))
-            {
-                request.ModalitiesListShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.ModalitiesList, "ModalitiesList", "json");
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.SearchOptions))
-            {
-                request.SearchOptionsShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.SearchOptions, "SearchOptions", "json");
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Stop))
-            {
-                request.StopShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Stop, "Stop", "json");
-            }
-            Dictionary<string, object> query = new Dictionary<string, object>(){};
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AudioJson))
-            {
-                query["AudioJson"] = request.AudioJson;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DesensitizationRule))
-            {
-                query["DesensitizationRule"] = request.DesensitizationRule;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Dimensions))
-            {
-                query["Dimensions"] = request.Dimensions;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EnableCodeInterpreter))
-            {
-                query["EnableCodeInterpreter"] = request.EnableCodeInterpreter;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EnableSearch))
-            {
-                query["EnableSearch"] = request.EnableSearch;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EnableThinking))
-            {
-                query["EnableThinking"] = request.EnableThinking;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IncludeUsage))
-            {
-                query["IncludeUsage"] = request.IncludeUsage;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Input))
-            {
-                query["Input"] = request.Input;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceId))
-            {
-                query["InstanceId"] = request.InstanceId;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Logprobs))
-            {
-                query["Logprobs"] = request.Logprobs;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxTokens))
-            {
-                query["MaxTokens"] = request.MaxTokens;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ModalitiesListShrink))
-            {
-                query["ModalitiesList"] = request.ModalitiesListShrink;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Model))
-            {
-                query["Model"] = request.Model;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NeedDesensitization))
-            {
-                query["NeedDesensitization"] = request.NeedDesensitization;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Parameters))
-            {
-                query["Parameters"] = request.Parameters;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PresencePenalty))
-            {
-                query["PresencePenalty"] = request.PresencePenalty;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResponseFormat))
-            {
-                query["ResponseFormat"] = request.ResponseFormat;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SearchOptionsShrink))
-            {
-                query["SearchOptions"] = request.SearchOptionsShrink;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Seed))
-            {
-                query["Seed"] = request.Seed;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StopShrink))
-            {
-                query["Stop"] = request.StopShrink;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Stream))
-            {
-                query["Stream"] = request.Stream;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Temperature))
-            {
-                query["Temperature"] = request.Temperature;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ThinkingBudget))
-            {
-                query["ThinkingBudget"] = request.ThinkingBudget;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ToolChoice))
-            {
-                query["ToolChoice"] = request.ToolChoice;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Tools))
-            {
-                query["Tools"] = request.Tools;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TopK))
-            {
-                query["TopK"] = request.TopK;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TopLogprobs))
-            {
-                query["TopLogprobs"] = request.TopLogprobs;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TopP))
-            {
-                query["TopP"] = request.TopP;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.VlHighResolutionImages))
-            {
-                query["VlHighResolutionImages"] = request.VlHighResolutionImages;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.XDashScopeDataInspection))
-            {
-                query["XDashScopeDataInspection"] = request.XDashScopeDataInspection;
-            }
-            Dictionary<string, object> body = new Dictionary<string, object>(){};
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MessagesShrink))
-            {
-                body["Messages"] = request.MessagesShrink;
-            }
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
-            {
-                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
-                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
-            };
-            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
-            {
-                Action = "ChatWithDesensitizeSSE",
-                Version = "2018-11-01",
-                Protocol = "HTTPS",
-                Pathname = "/",
-                Method = "POST",
-                AuthType = "AK",
-                Style = "RPC",
-                ReqBodyType = "formData",
-                BodyType = "json",
-            };
-            return TeaModel.ToObject<ChatWithDesensitizeSSEResponse>(await CallApiAsync(params_, req, runtime));
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>Chat SSE API with DMS Data Masking capability.</para>
-        /// </summary>
-        /// 
-        /// <term><b>Description:</b></term>
-        /// <description>
-        /// <para>Chat SSE API with DMS Data Masking capability.</para>
-        /// </description>
-        /// 
-        /// <param name="request">
-        /// ChatWithDesensitizeSSERequest
-        /// </param>
-        /// 
-        /// <returns>
-        /// ChatWithDesensitizeSSEResponse
-        /// </returns>
-        public ChatWithDesensitizeSSEResponse ChatWithDesensitizeSSE(ChatWithDesensitizeSSERequest request)
-        {
-            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return ChatWithDesensitizeSSEWithOptions(request, runtime);
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>Chat SSE API with DMS Data Masking capability.</para>
-        /// </summary>
-        /// 
-        /// <term><b>Description:</b></term>
-        /// <description>
-        /// <para>Chat SSE API with DMS Data Masking capability.</para>
-        /// </description>
-        /// 
-        /// <param name="request">
-        /// ChatWithDesensitizeSSERequest
-        /// </param>
-        /// 
-        /// <returns>
-        /// ChatWithDesensitizeSSEResponse
-        /// </returns>
-        public async Task<ChatWithDesensitizeSSEResponse> ChatWithDesensitizeSSEAsync(ChatWithDesensitizeSSERequest request)
-        {
-            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return await ChatWithDesensitizeSSEWithOptionsAsync(request, runtime);
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>Batch verify table permissions.</para>
-        /// </summary>
-        /// 
-        /// <term><b>Description:</b></term>
-        /// <description>
-        /// <para>Verify the permissions on multiple tables at a time.</para>
-        /// </description>
         /// 
         /// <param name="tmpReq">
         /// CheckBatchTableAccessPermissionRequest
@@ -4384,13 +4191,8 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Batch verify table permissions.</para>
+        /// <para>Checks the permissions of data tables in batches.</para>
         /// </summary>
-        /// 
-        /// <term><b>Description:</b></term>
-        /// <description>
-        /// <para>Verify the permissions on multiple tables at a time.</para>
-        /// </description>
         /// 
         /// <param name="tmpReq">
         /// CheckBatchTableAccessPermissionRequest
@@ -4453,13 +4255,8 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Batch verify table permissions.</para>
+        /// <para>Checks the permissions of data tables in batches.</para>
         /// </summary>
-        /// 
-        /// <term><b>Description:</b></term>
-        /// <description>
-        /// <para>Verify the permissions on multiple tables at a time.</para>
-        /// </description>
         /// 
         /// <param name="request">
         /// CheckBatchTableAccessPermissionRequest
@@ -4476,13 +4273,8 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Batch verify table permissions.</para>
+        /// <para>Checks the permissions of data tables in batches.</para>
         /// </summary>
-        /// 
-        /// <term><b>Description:</b></term>
-        /// <description>
-        /// <para>Verify the permissions on multiple tables at a time.</para>
-        /// </description>
         /// 
         /// <param name="request">
         /// CheckBatchTableAccessPermissionRequest
@@ -4499,12 +4291,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询资产盘点任务的执行状态与进度信息</para>
+        /// <para>Queries the execution status and progress information of an asset inventory task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>查询资产盘点任务的执行状态与进度信息，包含子任务列表、进度百分比、知识统计等</para>
+        /// <para>Queries the execution status and progress information of an asset inventory task, including the subtask list, progress percentage, and knowledge statistics.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4546,12 +4338,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询资产盘点任务的执行状态与进度信息</para>
+        /// <para>Queries the execution status and progress information of an asset inventory task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>查询资产盘点任务的执行状态与进度信息，包含子任务列表、进度百分比、知识统计等</para>
+        /// <para>Queries the execution status and progress information of an asset inventory task, including the subtask list, progress percentage, and knowledge statistics.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4593,12 +4385,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询资产盘点任务的执行状态与进度信息</para>
+        /// <para>Queries the execution status and progress information of an asset inventory task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>查询资产盘点任务的执行状态与进度信息，包含子任务列表、进度百分比、知识统计等</para>
+        /// <para>Queries the execution status and progress information of an asset inventory task, including the subtask list, progress percentage, and knowledge statistics.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4616,12 +4408,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询资产盘点任务的执行状态与进度信息</para>
+        /// <para>Queries the execution status and progress information of an asset inventory task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>查询资产盘点任务的执行状态与进度信息，包含子任务列表、进度百分比、知识统计等</para>
+        /// <para>Queries the execution status and progress information of an asset inventory task, including the subtask list, progress percentage, and knowledge statistics.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4635,6 +4427,290 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await CheckInventoryJobWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Clears all tables mounted under a specified level-1 business category.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Clears all tables mounted under a specified business category while keeping the category structure unchanged. The category level is not limited (L1 to L4 are all supported). The operation recursively covers all descendant categories with the specified category as the root. It only unmounts the tables from the categories and does not delete any categories. If DryRun is set to true, the operation only returns the statistics of affected items without actually clearing them.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ClearCategoryMountedTablesRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ClearCategoryMountedTablesResponse
+        /// </returns>
+        public ClearCategoryMountedTablesResponse ClearCategoryMountedTablesWithOptions(ClearCategoryMountedTablesRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CategoryId))
+            {
+                query["CategoryId"] = request.CategoryId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DryRun))
+            {
+                query["DryRun"] = request.DryRun;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ClearCategoryMountedTables",
+                Version = "2018-11-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ClearCategoryMountedTablesResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Clears all tables mounted under a specified level-1 business category.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Clears all tables mounted under a specified business category while keeping the category structure unchanged. The category level is not limited (L1 to L4 are all supported). The operation recursively covers all descendant categories with the specified category as the root. It only unmounts the tables from the categories and does not delete any categories. If DryRun is set to true, the operation only returns the statistics of affected items without actually clearing them.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ClearCategoryMountedTablesRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ClearCategoryMountedTablesResponse
+        /// </returns>
+        public async Task<ClearCategoryMountedTablesResponse> ClearCategoryMountedTablesWithOptionsAsync(ClearCategoryMountedTablesRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CategoryId))
+            {
+                query["CategoryId"] = request.CategoryId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DryRun))
+            {
+                query["DryRun"] = request.DryRun;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ClearCategoryMountedTables",
+                Version = "2018-11-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ClearCategoryMountedTablesResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Clears all tables mounted under a specified level-1 business category.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Clears all tables mounted under a specified business category while keeping the category structure unchanged. The category level is not limited (L1 to L4 are all supported). The operation recursively covers all descendant categories with the specified category as the root. It only unmounts the tables from the categories and does not delete any categories. If DryRun is set to true, the operation only returns the statistics of affected items without actually clearing them.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ClearCategoryMountedTablesRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ClearCategoryMountedTablesResponse
+        /// </returns>
+        public ClearCategoryMountedTablesResponse ClearCategoryMountedTables(ClearCategoryMountedTablesRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return ClearCategoryMountedTablesWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Clears all tables mounted under a specified level-1 business category.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Clears all tables mounted under a specified business category while keeping the category structure unchanged. The category level is not limited (L1 to L4 are all supported). The operation recursively covers all descendant categories with the specified category as the root. It only unmounts the tables from the categories and does not delete any categories. If DryRun is set to true, the operation only returns the statistics of affected items without actually clearing them.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ClearCategoryMountedTablesRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ClearCategoryMountedTablesResponse
+        /// </returns>
+        public async Task<ClearCategoryMountedTablesResponse> ClearCategoryMountedTablesAsync(ClearCategoryMountedTablesRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await ClearCategoryMountedTablesWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Clones a security rule set.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CloneStandardGroupRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CloneStandardGroupResponse
+        /// </returns>
+        public CloneStandardGroupResponse CloneStandardGroupWithOptions(CloneStandardGroupRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Description))
+            {
+                query["Description"] = request.Description;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.GroupName))
+            {
+                query["GroupName"] = request.GroupName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SourceGroupId))
+            {
+                query["SourceGroupId"] = request.SourceGroupId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CloneStandardGroup",
+                Version = "2018-11-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CloneStandardGroupResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Clones a security rule set.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CloneStandardGroupRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CloneStandardGroupResponse
+        /// </returns>
+        public async Task<CloneStandardGroupResponse> CloneStandardGroupWithOptionsAsync(CloneStandardGroupRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Description))
+            {
+                query["Description"] = request.Description;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.GroupName))
+            {
+                query["GroupName"] = request.GroupName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SourceGroupId))
+            {
+                query["SourceGroupId"] = request.SourceGroupId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CloneStandardGroup",
+                Version = "2018-11-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CloneStandardGroupResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Clones a security rule set.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CloneStandardGroupRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CloneStandardGroupResponse
+        /// </returns>
+        public CloneStandardGroupResponse CloneStandardGroup(CloneStandardGroupRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return CloneStandardGroupWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Clones a security rule set.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CloneStandardGroupRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CloneStandardGroupResponse
+        /// </returns>
+        public async Task<CloneStandardGroupResponse> CloneStandardGroupAsync(CloneStandardGroupRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await CloneStandardGroupWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -4775,12 +4851,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>确认盘点任务中的单条知识，将其标记为已认证</para>
+        /// <para>Confirms a single knowledge entry in an inventory task and marks it as certified.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>确认盘点任务中的单条知识，将其标记为已认证状态（解锁级别）</para>
+        /// <para>Confirms a single knowledge entry in an inventory task and marks it as certified (unlocked level).</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4830,12 +4906,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>确认盘点任务中的单条知识，将其标记为已认证</para>
+        /// <para>Confirms a single knowledge entry in an inventory task and marks it as certified.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>确认盘点任务中的单条知识，将其标记为已认证状态（解锁级别）</para>
+        /// <para>Confirms a single knowledge entry in an inventory task and marks it as certified (unlocked level).</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4885,12 +4961,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>确认盘点任务中的单条知识，将其标记为已认证</para>
+        /// <para>Confirms a single knowledge entry in an inventory task and marks it as certified.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>确认盘点任务中的单条知识，将其标记为已认证状态（解锁级别）</para>
+        /// <para>Confirms a single knowledge entry in an inventory task and marks it as certified (unlocked level).</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4908,12 +4984,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>确认盘点任务中的单条知识，将其标记为已认证</para>
+        /// <para>Confirms a single knowledge entry in an inventory task and marks it as certified.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>确认盘点任务中的单条知识，将其标记为已认证状态（解锁级别）</para>
+        /// <para>Confirms a single knowledge entry in an inventory task and marks it as certified (unlocked level).</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5803,13 +5879,13 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a ticket for clearing historical data.</para>
+        /// <para>Create a Historical Data Cleanup ticket.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For more information about the historical data cleaning, see <a href="https://help.aliyun.com/document_detail/162507.html">Clear historical data</a>.
-        /// This operation can be used only for MySQL databases.</para>
+        /// <para>This API currently supports only MySQL instances under Security Collaboration control mode.
+        /// For more information about this feature, see <a href="https://help.aliyun.com/document_detail/162507.html">Historical Data Cleanup</a>.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -5877,13 +5953,13 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a ticket for clearing historical data.</para>
+        /// <para>Create a Historical Data Cleanup ticket.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For more information about the historical data cleaning, see <a href="https://help.aliyun.com/document_detail/162507.html">Clear historical data</a>.
-        /// This operation can be used only for MySQL databases.</para>
+        /// <para>This API currently supports only MySQL instances under Security Collaboration control mode.
+        /// For more information about this feature, see <a href="https://help.aliyun.com/document_detail/162507.html">Historical Data Cleanup</a>.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -5951,13 +6027,13 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a ticket for clearing historical data.</para>
+        /// <para>Create a Historical Data Cleanup ticket.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For more information about the historical data cleaning, see <a href="https://help.aliyun.com/document_detail/162507.html">Clear historical data</a>.
-        /// This operation can be used only for MySQL databases.</para>
+        /// <para>This API currently supports only MySQL instances under Security Collaboration control mode.
+        /// For more information about this feature, see <a href="https://help.aliyun.com/document_detail/162507.html">Historical Data Cleanup</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5975,13 +6051,13 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a ticket for clearing historical data.</para>
+        /// <para>Create a Historical Data Cleanup ticket.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For more information about the historical data cleaning, see <a href="https://help.aliyun.com/document_detail/162507.html">Clear historical data</a>.
-        /// This operation can be used only for MySQL databases.</para>
+        /// <para>This API currently supports only MySQL instances under Security Collaboration control mode.
+        /// For more information about this feature, see <a href="https://help.aliyun.com/document_detail/162507.html">Historical Data Cleanup</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6001,6 +6077,11 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
         /// <summary>
         /// <para>Creates a ticket to export an SQL result set.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Only database instances in the Security Collaboration management mode can call this API.</para>
+        /// </description>
         /// 
         /// <param name="tmpReq">
         /// CreateDataExportOrderRequest
@@ -6078,6 +6159,11 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
         /// <para>Creates a ticket to export an SQL result set.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Only database instances in the Security Collaboration management mode can call this API.</para>
+        /// </description>
+        /// 
         /// <param name="tmpReq">
         /// CreateDataExportOrderRequest
         /// </param>
@@ -6154,6 +6240,11 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
         /// <para>Creates a ticket to export an SQL result set.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Only database instances in the Security Collaboration management mode can call this API.</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// CreateDataExportOrderRequest
         /// </param>
@@ -6172,6 +6263,11 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
         /// <para>Creates a ticket to export an SQL result set.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Only database instances in the Security Collaboration management mode can call this API.</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// CreateDataExportOrderRequest
         /// </param>
@@ -6187,12 +6283,13 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a ticket for importing data to Data Management (DMS).</para>
+        /// <para>Creates a data import ticket.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For more information about the Large Data Import feature, see <a href="https://help.aliyun.com/document_detail/161439.html">Import data</a>.</para>
+        /// <para>Only database instances whose control mode is set to Security Collaboration can call this API operation.
+        /// For more information about this feature, see <a href="https://help.aliyun.com/document_detail/161439.html">Data import</a>.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -6264,12 +6361,13 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a ticket for importing data to Data Management (DMS).</para>
+        /// <para>Creates a data import ticket.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For more information about the Large Data Import feature, see <a href="https://help.aliyun.com/document_detail/161439.html">Import data</a>.</para>
+        /// <para>Only database instances whose control mode is set to Security Collaboration can call this API operation.
+        /// For more information about this feature, see <a href="https://help.aliyun.com/document_detail/161439.html">Data import</a>.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -6341,12 +6439,13 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a ticket for importing data to Data Management (DMS).</para>
+        /// <para>Creates a data import ticket.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For more information about the Large Data Import feature, see <a href="https://help.aliyun.com/document_detail/161439.html">Import data</a>.</para>
+        /// <para>Only database instances whose control mode is set to Security Collaboration can call this API operation.
+        /// For more information about this feature, see <a href="https://help.aliyun.com/document_detail/161439.html">Data import</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6364,12 +6463,13 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a ticket for importing data to Data Management (DMS).</para>
+        /// <para>Creates a data import ticket.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For more information about the Large Data Import feature, see <a href="https://help.aliyun.com/document_detail/161439.html">Import data</a>.</para>
+        /// <para>Only database instances whose control mode is set to Security Collaboration can call this API operation.
+        /// For more information about this feature, see <a href="https://help.aliyun.com/document_detail/161439.html">Data import</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6387,7 +6487,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a database in a data lakehouse.</para>
+        /// <para>Creates a data lakehouse database.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -6463,7 +6563,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a database in a data lakehouse.</para>
+        /// <para>Creates a data lakehouse database.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -6539,7 +6639,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a database in a data lakehouse.</para>
+        /// <para>Creates a data lakehouse database.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6557,7 +6657,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a database in a data lakehouse.</para>
+        /// <para>Creates a data lakehouse database.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6575,7 +6675,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a custom function in a data lakehouse.</para>
+        /// <para>Creates a custom function for the data lakehouse.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -6645,7 +6745,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a custom function in a data lakehouse.</para>
+        /// <para>Creates a custom function for the data lakehouse.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -6715,7 +6815,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a custom function in a data lakehouse.</para>
+        /// <para>Creates a custom function for the data lakehouse.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6733,7 +6833,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a custom function in a data lakehouse.</para>
+        /// <para>Creates a custom function for the data lakehouse.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6751,7 +6851,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a partition for a table in a data lakehouse.</para>
+        /// <para>Creates a partition for a data lakehouse table.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -6833,7 +6933,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a partition for a table in a data lakehouse.</para>
+        /// <para>Creates a partition for a data lakehouse table.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -6915,7 +7015,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a partition for a table in a data lakehouse.</para>
+        /// <para>Creates a partition for a data lakehouse table.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6933,7 +7033,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a partition for a table in a data lakehouse.</para>
+        /// <para>Creates a partition for a data lakehouse table.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6951,7 +7051,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a table in a data lakehouse.</para>
+        /// <para>Creates a lakehouse table.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -7021,7 +7121,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a table in a data lakehouse.</para>
+        /// <para>Creates a lakehouse table.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -7091,7 +7191,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a table in a data lakehouse.</para>
+        /// <para>Creates a lakehouse table.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7109,7 +7209,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a table in a data lakehouse.</para>
+        /// <para>Creates a lakehouse table.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7314,6 +7414,11 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
         /// <para>Creates a database export ticket.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Only database instances in the Security Collaboration management mode can call this API.</para>
+        /// </description>
+        /// 
         /// <param name="tmpReq">
         /// CreateDatabaseExportOrderRequest
         /// </param>
@@ -7385,6 +7490,11 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
         /// <summary>
         /// <para>Creates a database export ticket.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Only database instances in the Security Collaboration management mode can call this API.</para>
+        /// </description>
         /// 
         /// <param name="tmpReq">
         /// CreateDatabaseExportOrderRequest
@@ -7458,6 +7568,11 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
         /// <para>Creates a database export ticket.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Only database instances in the Security Collaboration management mode can call this API.</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// CreateDatabaseExportOrderRequest
         /// </param>
@@ -7475,6 +7590,11 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
         /// <summary>
         /// <para>Creates a database export ticket.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Only database instances in the Security Collaboration management mode can call this API.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// CreateDatabaseExportOrderRequest
@@ -7570,9 +7690,17 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
             {
                 query["DbInstancePassword"] = request.DbInstancePassword;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DbManageType))
+            {
+                query["DbManageType"] = request.DbManageType;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DbResourceId))
             {
                 query["DbResourceId"] = request.DbResourceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DbResourceQuota))
+            {
+                query["DbResourceQuota"] = request.DbResourceQuota;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DbStorageSize))
             {
@@ -7870,9 +7998,17 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
             {
                 query["DbInstancePassword"] = request.DbInstancePassword;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DbManageType))
+            {
+                query["DbManageType"] = request.DbManageType;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DbResourceId))
             {
                 query["DbResourceId"] = request.DbResourceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DbResourceQuota))
+            {
+                query["DbResourceQuota"] = request.DbResourceQuota;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DbStorageSize))
             {
@@ -8155,13 +8291,163 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a lock-free change ticket.</para>
+        /// <para>Creates a forecast agent instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For more information about the lock-free change feature, see <a href="https://help.aliyun.com/document_detail/207847.html">Overview</a>.
-        /// This operation can be used only for instances that are managed in Stable Change or Security Collaboration mode. For more information, see <a href="https://help.aliyun.com/document_detail/96145.html">Change data without the need to lock tables</a> and <a href="https://help.aliyun.com/document_detail/98373.html">Change schemas without locking tables</a>.</para>
+        /// <para>Creates an asset inventory task. You can select instances, databases, or tables as the dimension for knowledge inventory. The task ID is returned.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CreateForecastAgentRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateForecastAgentResponse
+        /// </returns>
+        public CreateForecastAgentResponse CreateForecastAgentWithOptions(CreateForecastAgentRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DataRegion))
+            {
+                query["DataRegion"] = request.DataRegion;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DryRun))
+            {
+                query["DryRun"] = request.DryRun;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CreateForecastAgent",
+                Version = "2018-11-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CreateForecastAgentResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates a forecast agent instance.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Creates an asset inventory task. You can select instances, databases, or tables as the dimension for knowledge inventory. The task ID is returned.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CreateForecastAgentRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateForecastAgentResponse
+        /// </returns>
+        public async Task<CreateForecastAgentResponse> CreateForecastAgentWithOptionsAsync(CreateForecastAgentRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DataRegion))
+            {
+                query["DataRegion"] = request.DataRegion;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DryRun))
+            {
+                query["DryRun"] = request.DryRun;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CreateForecastAgent",
+                Version = "2018-11-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CreateForecastAgentResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates a forecast agent instance.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Creates an asset inventory task. You can select instances, databases, or tables as the dimension for knowledge inventory. The task ID is returned.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CreateForecastAgentRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateForecastAgentResponse
+        /// </returns>
+        public CreateForecastAgentResponse CreateForecastAgent(CreateForecastAgentRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return CreateForecastAgentWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates a forecast agent instance.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Creates an asset inventory task. You can select instances, databases, or tables as the dimension for knowledge inventory. The task ID is returned.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CreateForecastAgentRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateForecastAgentResponse
+        /// </returns>
+        public async Task<CreateForecastAgentResponse> CreateForecastAgentAsync(CreateForecastAgentRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await CreateForecastAgentWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Create a lockless change ticket.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>This API supports only instances whose control mode is Security Collaboration. For more information, see <a href="https://help.aliyun.com/document_detail/96145.html">Lockless Data Change</a> and <a href="https://help.aliyun.com/document_detail/98373.html">Lockless Schema Evolution</a>.</description></item>
+        /// <item><description>After successfully invoking CreateFreeLockCorrectOrder, you must also invoke the <a href="https://help.aliyun.com/document_detail/465869.html">SubmitOrderApproval</a> API to submit the ticket for approval, the <a href="https://help.aliyun.com/document_detail/465870.html">ApproveOrder</a> API to approve the ticket, and the <a href="https://help.aliyun.com/document_detail/466296.html">ExecuteDataCorrect</a> API to execute the data change.</description></item>
+        /// </list>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -8233,13 +8519,15 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a lock-free change ticket.</para>
+        /// <para>Create a lockless change ticket.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For more information about the lock-free change feature, see <a href="https://help.aliyun.com/document_detail/207847.html">Overview</a>.
-        /// This operation can be used only for instances that are managed in Stable Change or Security Collaboration mode. For more information, see <a href="https://help.aliyun.com/document_detail/96145.html">Change data without the need to lock tables</a> and <a href="https://help.aliyun.com/document_detail/98373.html">Change schemas without locking tables</a>.</para>
+        /// <list type="bullet">
+        /// <item><description>This API supports only instances whose control mode is Security Collaboration. For more information, see <a href="https://help.aliyun.com/document_detail/96145.html">Lockless Data Change</a> and <a href="https://help.aliyun.com/document_detail/98373.html">Lockless Schema Evolution</a>.</description></item>
+        /// <item><description>After successfully invoking CreateFreeLockCorrectOrder, you must also invoke the <a href="https://help.aliyun.com/document_detail/465869.html">SubmitOrderApproval</a> API to submit the ticket for approval, the <a href="https://help.aliyun.com/document_detail/465870.html">ApproveOrder</a> API to approve the ticket, and the <a href="https://help.aliyun.com/document_detail/466296.html">ExecuteDataCorrect</a> API to execute the data change.</description></item>
+        /// </list>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -8311,13 +8599,15 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a lock-free change ticket.</para>
+        /// <para>Create a lockless change ticket.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For more information about the lock-free change feature, see <a href="https://help.aliyun.com/document_detail/207847.html">Overview</a>.
-        /// This operation can be used only for instances that are managed in Stable Change or Security Collaboration mode. For more information, see <a href="https://help.aliyun.com/document_detail/96145.html">Change data without the need to lock tables</a> and <a href="https://help.aliyun.com/document_detail/98373.html">Change schemas without locking tables</a>.</para>
+        /// <list type="bullet">
+        /// <item><description>This API supports only instances whose control mode is Security Collaboration. For more information, see <a href="https://help.aliyun.com/document_detail/96145.html">Lockless Data Change</a> and <a href="https://help.aliyun.com/document_detail/98373.html">Lockless Schema Evolution</a>.</description></item>
+        /// <item><description>After successfully invoking CreateFreeLockCorrectOrder, you must also invoke the <a href="https://help.aliyun.com/document_detail/465869.html">SubmitOrderApproval</a> API to submit the ticket for approval, the <a href="https://help.aliyun.com/document_detail/465870.html">ApproveOrder</a> API to approve the ticket, and the <a href="https://help.aliyun.com/document_detail/466296.html">ExecuteDataCorrect</a> API to execute the data change.</description></item>
+        /// </list>
         /// </description>
         /// 
         /// <param name="request">
@@ -8335,13 +8625,15 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a lock-free change ticket.</para>
+        /// <para>Create a lockless change ticket.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For more information about the lock-free change feature, see <a href="https://help.aliyun.com/document_detail/207847.html">Overview</a>.
-        /// This operation can be used only for instances that are managed in Stable Change or Security Collaboration mode. For more information, see <a href="https://help.aliyun.com/document_detail/96145.html">Change data without the need to lock tables</a> and <a href="https://help.aliyun.com/document_detail/98373.html">Change schemas without locking tables</a>.</para>
+        /// <list type="bullet">
+        /// <item><description>This API supports only instances whose control mode is Security Collaboration. For more information, see <a href="https://help.aliyun.com/document_detail/96145.html">Lockless Data Change</a> and <a href="https://help.aliyun.com/document_detail/98373.html">Lockless Schema Evolution</a>.</description></item>
+        /// <item><description>After successfully invoking CreateFreeLockCorrectOrder, you must also invoke the <a href="https://help.aliyun.com/document_detail/465869.html">SubmitOrderApproval</a> API to submit the ticket for approval, the <a href="https://help.aliyun.com/document_detail/465870.html">ApproveOrder</a> API to approve the ticket, and the <a href="https://help.aliyun.com/document_detail/466296.html">ExecuteDataCorrect</a> API to execute the data change.</description></item>
+        /// </list>
         /// </description>
         /// 
         /// <param name="request">
@@ -8359,12 +8651,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>创建资产盘点任务，对指定实例/数据库/表进行知识盘点</para>
+        /// <para>Creates an asset inventory task to perform a knowledge inventory on specified instances, databases, or tables.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>创建资产盘点任务，支持选择实例、数据库、表维度进行知识盘点，返回任务ID</para>
+        /// <para>Creates an asset inventory task. You can perform a knowledge inventory at the instance, database, or table level. The task ID is returned.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8406,12 +8698,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>创建资产盘点任务，对指定实例/数据库/表进行知识盘点</para>
+        /// <para>Creates an asset inventory task to perform a knowledge inventory on specified instances, databases, or tables.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>创建资产盘点任务，支持选择实例、数据库、表维度进行知识盘点，返回任务ID</para>
+        /// <para>Creates an asset inventory task. You can perform a knowledge inventory at the instance, database, or table level. The task ID is returned.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8453,12 +8745,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>创建资产盘点任务，对指定实例/数据库/表进行知识盘点</para>
+        /// <para>Creates an asset inventory task to perform a knowledge inventory on specified instances, databases, or tables.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>创建资产盘点任务，支持选择实例、数据库、表维度进行知识盘点，返回任务ID</para>
+        /// <para>Creates an asset inventory task. You can perform a knowledge inventory at the instance, database, or table level. The task ID is returned.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8476,12 +8768,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>创建资产盘点任务，对指定实例/数据库/表进行知识盘点</para>
+        /// <para>Creates an asset inventory task to perform a knowledge inventory on specified instances, databases, or tables.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>创建资产盘点任务，支持选择实例、数据库、表维度进行知识盘点，返回任务ID</para>
+        /// <para>Creates an asset inventory task. You can perform a knowledge inventory at the instance, database, or table level. The task ID is returned.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8504,8 +8796,8 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  The workspace name must be unique within a tenant. If a workspace with the same name already exists within the tenant, the call may fail.</para>
         /// <list type="bullet">
+        /// <item><description>The workspace name must be unique within a tenant. If a workspace with the same name already exists within the tenant, the call may fail.</description></item>
         /// <item><description>You can call the <a href="https://help.aliyun.com/document_detail/424379.html">GetLhSpaceByName</a> operation to query whether a workspace with a specific name already exists as a DMS administrator or database administrator (DBA).</description></item>
         /// </list>
         /// </description>
@@ -8582,8 +8874,8 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  The workspace name must be unique within a tenant. If a workspace with the same name already exists within the tenant, the call may fail.</para>
         /// <list type="bullet">
+        /// <item><description>The workspace name must be unique within a tenant. If a workspace with the same name already exists within the tenant, the call may fail.</description></item>
         /// <item><description>You can call the <a href="https://help.aliyun.com/document_detail/424379.html">GetLhSpaceByName</a> operation to query whether a workspace with a specific name already exists as a DMS administrator or database administrator (DBA).</description></item>
         /// </list>
         /// </description>
@@ -8660,8 +8952,8 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  The workspace name must be unique within a tenant. If a workspace with the same name already exists within the tenant, the call may fail.</para>
         /// <list type="bullet">
+        /// <item><description>The workspace name must be unique within a tenant. If a workspace with the same name already exists within the tenant, the call may fail.</description></item>
         /// <item><description>You can call the <a href="https://help.aliyun.com/document_detail/424379.html">GetLhSpaceByName</a> operation to query whether a workspace with a specific name already exists as a DMS administrator or database administrator (DBA).</description></item>
         /// </list>
         /// </description>
@@ -8686,8 +8978,8 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  The workspace name must be unique within a tenant. If a workspace with the same name already exists within the tenant, the call may fail.</para>
         /// <list type="bullet">
+        /// <item><description>The workspace name must be unique within a tenant. If a workspace with the same name already exists within the tenant, the call may fail.</description></item>
         /// <item><description>You can call the <a href="https://help.aliyun.com/document_detail/424379.html">GetLhSpaceByName</a> operation to query whether a workspace with a specific name already exists as a DMS administrator or database administrator (DBA).</description></item>
         /// </list>
         /// </description>
@@ -8707,7 +8999,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a logical database in Data Management (DMS).</para>
+        /// <para>Create a DMS logical database.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -8763,7 +9055,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a logical database in Data Management (DMS).</para>
+        /// <para>Create a DMS logical database.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -8819,7 +9111,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a logical database in Data Management (DMS).</para>
+        /// <para>Create a DMS logical database.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8837,7 +9129,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a logical database in Data Management (DMS).</para>
+        /// <para>Create a DMS logical database.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8855,7 +9147,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Create Asset Category</para>
+        /// <para>Creates an asset category.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -8923,7 +9215,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Create Asset Category</para>
+        /// <para>Creates an asset category.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -8991,7 +9283,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Create Asset Category</para>
+        /// <para>Creates an asset category.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9009,7 +9301,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Create Asset Category</para>
+        /// <para>Creates an asset category.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9032,12 +9324,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>To facilitate ticket creation, you can call the following dedicated operations to create some types of tickets:</para>
+        /// <para>To simplify the process of creating tickets, call the dedicated API operations to create the following types of tickets:</para>
         /// <list type="bullet">
-        /// <item><description><a href="https://help.aliyun.com/document_detail/208388.html">CreateDataCorrectOrder</a>: creates a regular data change ticket.</description></item>
-        /// <item><description><a href="https://help.aliyun.com/document_detail/208385.html">CreateDataCronClearOrder</a>: creates a ticket to clear historical data.</description></item>
-        /// <item><description><a href="https://help.aliyun.com/document_detail/208387.html">CreateDataImportOrder</a>: creates a data import ticket.</description></item>
-        /// <item><description><a href="https://help.aliyun.com/document_detail/208386.html">CreateFreeLockCorrectOrder</a>: creates a lock-free change ticket.</description></item>
+        /// <item><description>Common data change ticket: Call the <a href="https://help.aliyun.com/document_detail/208388.html">CreateDataCorrectOrder</a> operation.</description></item>
+        /// <item><description>Historical data cleanup ticket: Call the <a href="https://help.aliyun.com/document_detail/208385.html">CreateDataCronClearOrder</a> operation.</description></item>
+        /// <item><description>Data import ticket: Call the <a href="https://help.aliyun.com/document_detail/208387.html">CreateDataImportOrder</a> operation.</description></item>
+        /// <item><description>Lock-free change ticket: Call the <a href="https://help.aliyun.com/document_detail/208386.html">CreateFreeLockCorrectOrder</a> operation.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -9068,6 +9360,10 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Comment))
             {
                 query["Comment"] = request.Comment;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ParentId))
+            {
+                query["ParentId"] = request.ParentId;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PluginType))
             {
@@ -9117,12 +9413,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>To facilitate ticket creation, you can call the following dedicated operations to create some types of tickets:</para>
+        /// <para>To simplify the process of creating tickets, call the dedicated API operations to create the following types of tickets:</para>
         /// <list type="bullet">
-        /// <item><description><a href="https://help.aliyun.com/document_detail/208388.html">CreateDataCorrectOrder</a>: creates a regular data change ticket.</description></item>
-        /// <item><description><a href="https://help.aliyun.com/document_detail/208385.html">CreateDataCronClearOrder</a>: creates a ticket to clear historical data.</description></item>
-        /// <item><description><a href="https://help.aliyun.com/document_detail/208387.html">CreateDataImportOrder</a>: creates a data import ticket.</description></item>
-        /// <item><description><a href="https://help.aliyun.com/document_detail/208386.html">CreateFreeLockCorrectOrder</a>: creates a lock-free change ticket.</description></item>
+        /// <item><description>Common data change ticket: Call the <a href="https://help.aliyun.com/document_detail/208388.html">CreateDataCorrectOrder</a> operation.</description></item>
+        /// <item><description>Historical data cleanup ticket: Call the <a href="https://help.aliyun.com/document_detail/208385.html">CreateDataCronClearOrder</a> operation.</description></item>
+        /// <item><description>Data import ticket: Call the <a href="https://help.aliyun.com/document_detail/208387.html">CreateDataImportOrder</a> operation.</description></item>
+        /// <item><description>Lock-free change ticket: Call the <a href="https://help.aliyun.com/document_detail/208386.html">CreateFreeLockCorrectOrder</a> operation.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -9153,6 +9449,10 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Comment))
             {
                 query["Comment"] = request.Comment;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ParentId))
+            {
+                query["ParentId"] = request.ParentId;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PluginType))
             {
@@ -9202,12 +9502,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>To facilitate ticket creation, you can call the following dedicated operations to create some types of tickets:</para>
+        /// <para>To simplify the process of creating tickets, call the dedicated API operations to create the following types of tickets:</para>
         /// <list type="bullet">
-        /// <item><description><a href="https://help.aliyun.com/document_detail/208388.html">CreateDataCorrectOrder</a>: creates a regular data change ticket.</description></item>
-        /// <item><description><a href="https://help.aliyun.com/document_detail/208385.html">CreateDataCronClearOrder</a>: creates a ticket to clear historical data.</description></item>
-        /// <item><description><a href="https://help.aliyun.com/document_detail/208387.html">CreateDataImportOrder</a>: creates a data import ticket.</description></item>
-        /// <item><description><a href="https://help.aliyun.com/document_detail/208386.html">CreateFreeLockCorrectOrder</a>: creates a lock-free change ticket.</description></item>
+        /// <item><description>Common data change ticket: Call the <a href="https://help.aliyun.com/document_detail/208388.html">CreateDataCorrectOrder</a> operation.</description></item>
+        /// <item><description>Historical data cleanup ticket: Call the <a href="https://help.aliyun.com/document_detail/208385.html">CreateDataCronClearOrder</a> operation.</description></item>
+        /// <item><description>Data import ticket: Call the <a href="https://help.aliyun.com/document_detail/208387.html">CreateDataImportOrder</a> operation.</description></item>
+        /// <item><description>Lock-free change ticket: Call the <a href="https://help.aliyun.com/document_detail/208386.html">CreateFreeLockCorrectOrder</a> operation.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -9231,12 +9531,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>To facilitate ticket creation, you can call the following dedicated operations to create some types of tickets:</para>
+        /// <para>To simplify the process of creating tickets, call the dedicated API operations to create the following types of tickets:</para>
         /// <list type="bullet">
-        /// <item><description><a href="https://help.aliyun.com/document_detail/208388.html">CreateDataCorrectOrder</a>: creates a regular data change ticket.</description></item>
-        /// <item><description><a href="https://help.aliyun.com/document_detail/208385.html">CreateDataCronClearOrder</a>: creates a ticket to clear historical data.</description></item>
-        /// <item><description><a href="https://help.aliyun.com/document_detail/208387.html">CreateDataImportOrder</a>: creates a data import ticket.</description></item>
-        /// <item><description><a href="https://help.aliyun.com/document_detail/208386.html">CreateFreeLockCorrectOrder</a>: creates a lock-free change ticket.</description></item>
+        /// <item><description>Common data change ticket: Call the <a href="https://help.aliyun.com/document_detail/208388.html">CreateDataCorrectOrder</a> operation.</description></item>
+        /// <item><description>Historical data cleanup ticket: Call the <a href="https://help.aliyun.com/document_detail/208385.html">CreateDataCronClearOrder</a> operation.</description></item>
+        /// <item><description>Data import ticket: Call the <a href="https://help.aliyun.com/document_detail/208387.html">CreateDataImportOrder</a> operation.</description></item>
+        /// <item><description>Lock-free change ticket: Call the <a href="https://help.aliyun.com/document_detail/208386.html">CreateFreeLockCorrectOrder</a> operation.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -9447,15 +9747,15 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables the secure access proxy feature for a database instance.</para>
+        /// <para>Invokes the CreateProxy operation to enable the data security access feature for an instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>The database instance runs the MySQL or MariaDB database engine. For example, the database instance can be an ApsaraDB RDS for MySQL instance, a PolarDB for MySQL cluster, a Distributed Relational Database Service (DRDS) cluster, or an AnalyticDB for MySQL cluster. The database instance can also be a self-managed MySQL or MariaDB database, or a MySQL or MariaDB database in a third-party cloud.</description></item>
-        /// <item><description>The database instance resides in the China (Hangzhou) or China (Beijing) region.</description></item>
-        /// <item><description>You are a Data Management (DMS) administrator, a database administrator (DBA), or the owner of the database instance.</description></item>
+        /// <item><description>The database type of the instance is MySQL or MariaDB. Supported databases include ApsaraDB RDS for MySQL, PolarDB for MySQL, PolarDB-X, AnalyticDB for MySQL, self-managed MySQL and MariaDB databases, and MySQL and MariaDB databases on third-party clouds.</description></item>
+        /// <item><description>The database instance is deployed in the China (Hangzhou) or China (Beijing) region.</description></item>
+        /// <item><description>Your user role is Administrator, DBA, or the owner of the target instance.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -9510,15 +9810,15 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables the secure access proxy feature for a database instance.</para>
+        /// <para>Invokes the CreateProxy operation to enable the data security access feature for an instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>The database instance runs the MySQL or MariaDB database engine. For example, the database instance can be an ApsaraDB RDS for MySQL instance, a PolarDB for MySQL cluster, a Distributed Relational Database Service (DRDS) cluster, or an AnalyticDB for MySQL cluster. The database instance can also be a self-managed MySQL or MariaDB database, or a MySQL or MariaDB database in a third-party cloud.</description></item>
-        /// <item><description>The database instance resides in the China (Hangzhou) or China (Beijing) region.</description></item>
-        /// <item><description>You are a Data Management (DMS) administrator, a database administrator (DBA), or the owner of the database instance.</description></item>
+        /// <item><description>The database type of the instance is MySQL or MariaDB. Supported databases include ApsaraDB RDS for MySQL, PolarDB for MySQL, PolarDB-X, AnalyticDB for MySQL, self-managed MySQL and MariaDB databases, and MySQL and MariaDB databases on third-party clouds.</description></item>
+        /// <item><description>The database instance is deployed in the China (Hangzhou) or China (Beijing) region.</description></item>
+        /// <item><description>Your user role is Administrator, DBA, or the owner of the target instance.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -9573,15 +9873,15 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables the secure access proxy feature for a database instance.</para>
+        /// <para>Invokes the CreateProxy operation to enable the data security access feature for an instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>The database instance runs the MySQL or MariaDB database engine. For example, the database instance can be an ApsaraDB RDS for MySQL instance, a PolarDB for MySQL cluster, a Distributed Relational Database Service (DRDS) cluster, or an AnalyticDB for MySQL cluster. The database instance can also be a self-managed MySQL or MariaDB database, or a MySQL or MariaDB database in a third-party cloud.</description></item>
-        /// <item><description>The database instance resides in the China (Hangzhou) or China (Beijing) region.</description></item>
-        /// <item><description>You are a Data Management (DMS) administrator, a database administrator (DBA), or the owner of the database instance.</description></item>
+        /// <item><description>The database type of the instance is MySQL or MariaDB. Supported databases include ApsaraDB RDS for MySQL, PolarDB for MySQL, PolarDB-X, AnalyticDB for MySQL, self-managed MySQL and MariaDB databases, and MySQL and MariaDB databases on third-party clouds.</description></item>
+        /// <item><description>The database instance is deployed in the China (Hangzhou) or China (Beijing) region.</description></item>
+        /// <item><description>Your user role is Administrator, DBA, or the owner of the target instance.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -9600,15 +9900,15 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables the secure access proxy feature for a database instance.</para>
+        /// <para>Invokes the CreateProxy operation to enable the data security access feature for an instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>The database instance runs the MySQL or MariaDB database engine. For example, the database instance can be an ApsaraDB RDS for MySQL instance, a PolarDB for MySQL cluster, a Distributed Relational Database Service (DRDS) cluster, or an AnalyticDB for MySQL cluster. The database instance can also be a self-managed MySQL or MariaDB database, or a MySQL or MariaDB database in a third-party cloud.</description></item>
-        /// <item><description>The database instance resides in the China (Hangzhou) or China (Beijing) region.</description></item>
-        /// <item><description>You are a Data Management (DMS) administrator, a database administrator (DBA), or the owner of the database instance.</description></item>
+        /// <item><description>The database type of the instance is MySQL or MariaDB. Supported databases include ApsaraDB RDS for MySQL, PolarDB for MySQL, PolarDB-X, AnalyticDB for MySQL, self-managed MySQL and MariaDB databases, and MySQL and MariaDB databases on third-party clouds.</description></item>
+        /// <item><description>The database instance is deployed in the China (Hangzhou) or China (Beijing) region.</description></item>
+        /// <item><description>Your user role is Administrator, DBA, or the owner of the target instance.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -9814,6 +10114,11 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
         /// <para>Executes a schema design ticket.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Only database instances in the Security Collaboration management mode can call this API.</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// CreatePublishGroupTaskRequest
         /// </param>
@@ -9875,6 +10180,11 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
         /// <summary>
         /// <para>Executes a schema design ticket.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Only database instances in the Security Collaboration management mode can call this API.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// CreatePublishGroupTaskRequest
@@ -9938,6 +10248,11 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
         /// <para>Executes a schema design ticket.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Only database instances in the Security Collaboration management mode can call this API.</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// CreatePublishGroupTaskRequest
         /// </param>
@@ -9955,6 +10270,11 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
         /// <summary>
         /// <para>Executes a schema design ticket.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Only database instances in the Security Collaboration management mode can call this API.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// CreatePublishGroupTaskRequest
@@ -10442,6 +10762,11 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
         /// <para>Creates a schema synchronization ticket.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Only database instances in the Security Collaboration management mode can call this API.</para>
+        /// </description>
+        /// 
         /// <param name="tmpReq">
         /// CreateStructSyncOrderRequest
         /// </param>
@@ -10509,6 +10834,11 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
         /// <summary>
         /// <para>Creates a schema synchronization ticket.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Only database instances in the Security Collaboration management mode can call this API.</para>
+        /// </description>
         /// 
         /// <param name="tmpReq">
         /// CreateStructSyncOrderRequest
@@ -10578,6 +10908,11 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
         /// <para>Creates a schema synchronization ticket.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Only database instances in the Security Collaboration management mode can call this API.</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// CreateStructSyncOrderRequest
         /// </param>
@@ -10595,6 +10930,11 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
         /// <summary>
         /// <para>Creates a schema synchronization ticket.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Only database instances in the Security Collaboration management mode can call this API.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// CreateStructSyncOrderRequest
@@ -10931,7 +11271,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a task to upload an attachment file.</para>
+        /// <para>Creates a file upload task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10985,7 +11325,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a task to upload an attachment file.</para>
+        /// <para>Creates a file upload task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11039,7 +11379,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a task to upload an attachment file.</para>
+        /// <para>Creates a file upload task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11057,7 +11397,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a task to upload an attachment file.</para>
+        /// <para>Creates a file upload task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11075,7 +11415,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a task to upload an Object Storage Service (OSS) file and obtain the key of the task.</para>
+        /// <para>Creates an Object Storage Service (OSS) file upload task.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -11135,7 +11475,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a task to upload an Object Storage Service (OSS) file and obtain the key of the task.</para>
+        /// <para>Creates an Object Storage Service (OSS) file upload task.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -11195,7 +11535,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a task to upload an Object Storage Service (OSS) file and obtain the key of the task.</para>
+        /// <para>Creates an Object Storage Service (OSS) file upload task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11213,7 +11553,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a task to upload an Object Storage Service (OSS) file and obtain the key of the task.</para>
+        /// <para>Creates an Object Storage Service (OSS) file upload task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11231,15 +11571,287 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Creates an approval node.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CreateWorkFlowNodeRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateWorkFlowNodeResponse
+        /// </returns>
+        public CreateWorkFlowNodeResponse CreateWorkFlowNodeWithOptions(CreateWorkFlowNodeRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Comment))
+            {
+                query["Comment"] = request.Comment;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NodeName))
+            {
+                query["NodeName"] = request.NodeName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UserIdList))
+            {
+                query["UserIdList"] = request.UserIdList;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CreateWorkFlowNode",
+                Version = "2018-11-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CreateWorkFlowNodeResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates an approval node.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CreateWorkFlowNodeRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateWorkFlowNodeResponse
+        /// </returns>
+        public async Task<CreateWorkFlowNodeResponse> CreateWorkFlowNodeWithOptionsAsync(CreateWorkFlowNodeRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Comment))
+            {
+                query["Comment"] = request.Comment;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NodeName))
+            {
+                query["NodeName"] = request.NodeName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UserIdList))
+            {
+                query["UserIdList"] = request.UserIdList;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CreateWorkFlowNode",
+                Version = "2018-11-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CreateWorkFlowNodeResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates an approval node.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CreateWorkFlowNodeRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateWorkFlowNodeResponse
+        /// </returns>
+        public CreateWorkFlowNodeResponse CreateWorkFlowNode(CreateWorkFlowNodeRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return CreateWorkFlowNodeWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates an approval node.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CreateWorkFlowNodeRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateWorkFlowNodeResponse
+        /// </returns>
+        public async Task<CreateWorkFlowNodeResponse> CreateWorkFlowNodeAsync(CreateWorkFlowNodeRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await CreateWorkFlowNodeWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates an approval template.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CreateWorkFlowTemplateRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateWorkFlowTemplateResponse
+        /// </returns>
+        public CreateWorkFlowTemplateResponse CreateWorkFlowTemplateWithOptions(CreateWorkFlowTemplateRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Comment))
+            {
+                query["Comment"] = request.Comment;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NodeIdList))
+            {
+                query["NodeIdList"] = request.NodeIdList;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TemplateName))
+            {
+                query["TemplateName"] = request.TemplateName;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CreateWorkFlowTemplate",
+                Version = "2018-11-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CreateWorkFlowTemplateResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates an approval template.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CreateWorkFlowTemplateRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateWorkFlowTemplateResponse
+        /// </returns>
+        public async Task<CreateWorkFlowTemplateResponse> CreateWorkFlowTemplateWithOptionsAsync(CreateWorkFlowTemplateRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Comment))
+            {
+                query["Comment"] = request.Comment;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NodeIdList))
+            {
+                query["NodeIdList"] = request.NodeIdList;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TemplateName))
+            {
+                query["TemplateName"] = request.TemplateName;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CreateWorkFlowTemplate",
+                Version = "2018-11-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CreateWorkFlowTemplateResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates an approval template.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CreateWorkFlowTemplateRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateWorkFlowTemplateResponse
+        /// </returns>
+        public CreateWorkFlowTemplateResponse CreateWorkFlowTemplate(CreateWorkFlowTemplateRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return CreateWorkFlowTemplateWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates an approval template.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CreateWorkFlowTemplateRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateWorkFlowTemplateResponse
+        /// </returns>
+        public async Task<CreateWorkFlowTemplateResponse> CreateWorkFlowTemplateAsync(CreateWorkFlowTemplateRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await CreateWorkFlowTemplateWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Creates a workspace.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2><a href="#"></a>Prerequisites</h2>
+        /// <h2>Before you begin</h2>
         /// <list type="bullet">
-        /// <item><description>A virtual private cloud (VPC) is created.</description></item>
-        /// <item><description>Log on to the DMS console by using an Alibaba Cloud account or a RAM user that has high permissions, and grant DMS the permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).</description></item>
+        /// <item><description>A VPC is created.</description></item>
+        /// <item><description>Logon to the DMS console by using an Alibaba Cloud account or a Resource Access Management (RAM) user with the required permissions, and grant DMS the permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).</description></item>
         /// </list>
         /// </description>
         /// 
@@ -11305,10 +11917,10 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2><a href="#"></a>Prerequisites</h2>
+        /// <h2>Before you begin</h2>
         /// <list type="bullet">
-        /// <item><description>A virtual private cloud (VPC) is created.</description></item>
-        /// <item><description>Log on to the DMS console by using an Alibaba Cloud account or a RAM user that has high permissions, and grant DMS the permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).</description></item>
+        /// <item><description>A VPC is created.</description></item>
+        /// <item><description>Logon to the DMS console by using an Alibaba Cloud account or a Resource Access Management (RAM) user with the required permissions, and grant DMS the permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).</description></item>
         /// </list>
         /// </description>
         /// 
@@ -11374,10 +11986,10 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2><a href="#"></a>Prerequisites</h2>
+        /// <h2>Before you begin</h2>
         /// <list type="bullet">
-        /// <item><description>A virtual private cloud (VPC) is created.</description></item>
-        /// <item><description>Log on to the DMS console by using an Alibaba Cloud account or a RAM user that has high permissions, and grant DMS the permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).</description></item>
+        /// <item><description>A VPC is created.</description></item>
+        /// <item><description>Logon to the DMS console by using an Alibaba Cloud account or a Resource Access Management (RAM) user with the required permissions, and grant DMS the permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).</description></item>
         /// </list>
         /// </description>
         /// 
@@ -11401,10 +12013,10 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2><a href="#"></a>Prerequisites</h2>
+        /// <h2>Before you begin</h2>
         /// <list type="bullet">
-        /// <item><description>A virtual private cloud (VPC) is created.</description></item>
-        /// <item><description>Log on to the DMS console by using an Alibaba Cloud account or a RAM user that has high permissions, and grant DMS the permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).</description></item>
+        /// <item><description>A VPC is created.</description></item>
+        /// <item><description>Logon to the DMS console by using an Alibaba Cloud account or a Resource Access Management (RAM) user with the required permissions, and grant DMS the permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).</description></item>
         /// </list>
         /// </description>
         /// 
@@ -11815,7 +12427,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a database from a data lakehouse.</para>
+        /// <para>Deletes a lakehouse database.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11873,7 +12485,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a database from a data lakehouse.</para>
+        /// <para>Deletes a lakehouse database.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11931,7 +12543,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a database from a data lakehouse.</para>
+        /// <para>Deletes a lakehouse database.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11949,7 +12561,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a database from a data lakehouse.</para>
+        /// <para>Deletes a lakehouse database.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11967,7 +12579,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a user-defined function in a data lakehouse.</para>
+        /// <para>Deletes a custom function in the data lakehouse.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12029,7 +12641,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a user-defined function in a data lakehouse.</para>
+        /// <para>Deletes a custom function in the data lakehouse.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12091,7 +12703,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a user-defined function in a data lakehouse.</para>
+        /// <para>Deletes a custom function in the data lakehouse.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12109,7 +12721,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a user-defined function in a data lakehouse.</para>
+        /// <para>Deletes a custom function in the data lakehouse.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12127,7 +12739,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a partition from a table in a data lakehouse.</para>
+        /// <para>Deletes a partition of a data lakehouse table.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -12203,7 +12815,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a partition from a table in a data lakehouse.</para>
+        /// <para>Deletes a partition of a data lakehouse table.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -12279,7 +12891,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a partition from a table in a data lakehouse.</para>
+        /// <para>Deletes a partition of a data lakehouse table.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12297,7 +12909,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a partition from a table in a data lakehouse.</para>
+        /// <para>Deletes a partition of a data lakehouse table.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12315,7 +12927,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a table from a data lakehouse.</para>
+        /// <para>Deletes a lakehouse table.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12377,7 +12989,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a table from a data lakehouse.</para>
+        /// <para>Deletes a lakehouse table.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12439,7 +13051,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a table from a data lakehouse.</para>
+        /// <para>Deletes a lakehouse table.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12457,7 +13069,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a table from a data lakehouse.</para>
+        /// <para>Deletes a lakehouse table.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12639,7 +13251,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a workspace.</para>
+        /// <para>Calls the DeleteLakeHouseSpace operation to delete a project space in data warehouse development.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12685,7 +13297,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a workspace.</para>
+        /// <para>Calls the DeleteLakeHouseSpace operation to delete a project space in data warehouse development.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12731,7 +13343,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a workspace.</para>
+        /// <para>Calls the DeleteLakeHouseSpace operation to delete a project space in data warehouse development.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12749,7 +13361,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a workspace.</para>
+        /// <para>Calls the DeleteLakeHouseSpace operation to delete a project space in data warehouse development.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12767,13 +13379,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Removes a workspace member or a task flow developer in Data Management (DMS).</para>
+        /// <para>Deletes members or task flow developers from a DMS data warehouse development project workspace.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You must call this operation as a DMS administrator, a database administrator (DBA), or a workspace administrator.
-        /// You cannot call this operation to transfer the ownership of a task flow. To transfer the ownership of a task flow, call the <a href="https://help.aliyun.com/document_detail/424761.html">ChangLhDagOwner</a> operation.</para>
+        /// <para>Before you begin: Your user role must be administrator, DBA, or project administrator.<br>Note: This operation does not support transferring task flow owners. To transfer a project workspace task flow owner, call the <a href="https://help.aliyun.com/document_detail/424761.html">ChangLhDagOwner</a> operation.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -12833,13 +13444,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Removes a workspace member or a task flow developer in Data Management (DMS).</para>
+        /// <para>Deletes members or task flow developers from a DMS data warehouse development project workspace.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You must call this operation as a DMS administrator, a database administrator (DBA), or a workspace administrator.
-        /// You cannot call this operation to transfer the ownership of a task flow. To transfer the ownership of a task flow, call the <a href="https://help.aliyun.com/document_detail/424761.html">ChangLhDagOwner</a> operation.</para>
+        /// <para>Before you begin: Your user role must be administrator, DBA, or project administrator.<br>Note: This operation does not support transferring task flow owners. To transfer a project workspace task flow owner, call the <a href="https://help.aliyun.com/document_detail/424761.html">ChangLhDagOwner</a> operation.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -12899,13 +13509,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Removes a workspace member or a task flow developer in Data Management (DMS).</para>
+        /// <para>Deletes members or task flow developers from a DMS data warehouse development project workspace.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You must call this operation as a DMS administrator, a database administrator (DBA), or a workspace administrator.
-        /// You cannot call this operation to transfer the ownership of a task flow. To transfer the ownership of a task flow, call the <a href="https://help.aliyun.com/document_detail/424761.html">ChangLhDagOwner</a> operation.</para>
+        /// <para>Before you begin: Your user role must be administrator, DBA, or project administrator.<br>Note: This operation does not support transferring task flow owners. To transfer a project workspace task flow owner, call the <a href="https://help.aliyun.com/document_detail/424761.html">ChangLhDagOwner</a> operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12923,13 +13532,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Removes a workspace member or a task flow developer in Data Management (DMS).</para>
+        /// <para>Deletes members or task flow developers from a DMS data warehouse development project workspace.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You must call this operation as a DMS administrator, a database administrator (DBA), or a workspace administrator.
-        /// You cannot call this operation to transfer the ownership of a task flow. To transfer the ownership of a task flow, call the <a href="https://help.aliyun.com/document_detail/424761.html">ChangLhDagOwner</a> operation.</para>
+        /// <para>Before you begin: Your user role must be administrator, DBA, or project administrator.<br>Note: This operation does not support transferring task flow owners. To transfer a project workspace task flow owner, call the <a href="https://help.aliyun.com/document_detail/424761.html">ChangLhDagOwner</a> operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14339,15 +14947,18 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an Alibaba Cloud account that is no longer used.</para>
+        /// <para>Deletes a user (Alibaba Cloud account) registered in Data Management (DMS).</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The effect of deleting a user by calling this operation is the same as that of deleting a user by choosing System Management &gt; User Management in the DMS Enterprise console. The administrator of DMS Enterprise can call this operation to delete a user that is no longer used from DMS Enterprise. After the user is deleted, the data source permission, data owner configuration, and database administrator (DBA) configuration of the corresponding Alibaba Cloud account or Resource Access Management (RAM) user are revoked and become invalid.</para>
-        /// <remarks>
-        /// <para> This operation only removes the association of the Alibaba Cloud account or RAM user with DMS Enterprise of the enterprise, rather than actually deleting the Alibaba Cloud account or RAM user. After the user is deleted, the Alibaba Cloud account or RAM user cannot log on to DMS Enterprise, unless the user is added to DMS Enterprise again.</para>
+        /// <list type="bullet">
+        /// <item><description>Only administrators can call this API operation to delete a user (Alibaba Cloud account) from DMS. For more information about deleting users, see <a href="https://help.aliyun.com/document_detail/60376.html">Manage DMS users</a>.</description></item>
+        /// <item><description>After a user is deleted, the data source permissions and data owner configurations of the user are revoked, and the user cannot log on to DMS unless the Alibaba Cloud account ID is added to DMS again.<remarks>
+        /// <para>The delete operation only dissociates the Alibaba Cloud account from the user in DMS. It does not delete the Alibaba Cloud account.</para>
         /// </remarks>
+        /// </description></item>
+        /// </list>
         /// </description>
         /// 
         /// <param name="request">
@@ -14393,15 +15004,18 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an Alibaba Cloud account that is no longer used.</para>
+        /// <para>Deletes a user (Alibaba Cloud account) registered in Data Management (DMS).</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The effect of deleting a user by calling this operation is the same as that of deleting a user by choosing System Management &gt; User Management in the DMS Enterprise console. The administrator of DMS Enterprise can call this operation to delete a user that is no longer used from DMS Enterprise. After the user is deleted, the data source permission, data owner configuration, and database administrator (DBA) configuration of the corresponding Alibaba Cloud account or Resource Access Management (RAM) user are revoked and become invalid.</para>
-        /// <remarks>
-        /// <para> This operation only removes the association of the Alibaba Cloud account or RAM user with DMS Enterprise of the enterprise, rather than actually deleting the Alibaba Cloud account or RAM user. After the user is deleted, the Alibaba Cloud account or RAM user cannot log on to DMS Enterprise, unless the user is added to DMS Enterprise again.</para>
+        /// <list type="bullet">
+        /// <item><description>Only administrators can call this API operation to delete a user (Alibaba Cloud account) from DMS. For more information about deleting users, see <a href="https://help.aliyun.com/document_detail/60376.html">Manage DMS users</a>.</description></item>
+        /// <item><description>After a user is deleted, the data source permissions and data owner configurations of the user are revoked, and the user cannot log on to DMS unless the Alibaba Cloud account ID is added to DMS again.<remarks>
+        /// <para>The delete operation only dissociates the Alibaba Cloud account from the user in DMS. It does not delete the Alibaba Cloud account.</para>
         /// </remarks>
+        /// </description></item>
+        /// </list>
         /// </description>
         /// 
         /// <param name="request">
@@ -14447,15 +15061,18 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an Alibaba Cloud account that is no longer used.</para>
+        /// <para>Deletes a user (Alibaba Cloud account) registered in Data Management (DMS).</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The effect of deleting a user by calling this operation is the same as that of deleting a user by choosing System Management &gt; User Management in the DMS Enterprise console. The administrator of DMS Enterprise can call this operation to delete a user that is no longer used from DMS Enterprise. After the user is deleted, the data source permission, data owner configuration, and database administrator (DBA) configuration of the corresponding Alibaba Cloud account or Resource Access Management (RAM) user are revoked and become invalid.</para>
-        /// <remarks>
-        /// <para> This operation only removes the association of the Alibaba Cloud account or RAM user with DMS Enterprise of the enterprise, rather than actually deleting the Alibaba Cloud account or RAM user. After the user is deleted, the Alibaba Cloud account or RAM user cannot log on to DMS Enterprise, unless the user is added to DMS Enterprise again.</para>
+        /// <list type="bullet">
+        /// <item><description>Only administrators can call this API operation to delete a user (Alibaba Cloud account) from DMS. For more information about deleting users, see <a href="https://help.aliyun.com/document_detail/60376.html">Manage DMS users</a>.</description></item>
+        /// <item><description>After a user is deleted, the data source permissions and data owner configurations of the user are revoked, and the user cannot log on to DMS unless the Alibaba Cloud account ID is added to DMS again.<remarks>
+        /// <para>The delete operation only dissociates the Alibaba Cloud account from the user in DMS. It does not delete the Alibaba Cloud account.</para>
         /// </remarks>
+        /// </description></item>
+        /// </list>
         /// </description>
         /// 
         /// <param name="request">
@@ -14473,15 +15090,18 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an Alibaba Cloud account that is no longer used.</para>
+        /// <para>Deletes a user (Alibaba Cloud account) registered in Data Management (DMS).</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The effect of deleting a user by calling this operation is the same as that of deleting a user by choosing System Management &gt; User Management in the DMS Enterprise console. The administrator of DMS Enterprise can call this operation to delete a user that is no longer used from DMS Enterprise. After the user is deleted, the data source permission, data owner configuration, and database administrator (DBA) configuration of the corresponding Alibaba Cloud account or Resource Access Management (RAM) user are revoked and become invalid.</para>
-        /// <remarks>
-        /// <para> This operation only removes the association of the Alibaba Cloud account or RAM user with DMS Enterprise of the enterprise, rather than actually deleting the Alibaba Cloud account or RAM user. After the user is deleted, the Alibaba Cloud account or RAM user cannot log on to DMS Enterprise, unless the user is added to DMS Enterprise again.</para>
+        /// <list type="bullet">
+        /// <item><description>Only administrators can call this API operation to delete a user (Alibaba Cloud account) from DMS. For more information about deleting users, see <a href="https://help.aliyun.com/document_detail/60376.html">Manage DMS users</a>.</description></item>
+        /// <item><description>After a user is deleted, the data source permissions and data owner configurations of the user are revoked, and the user cannot log on to DMS unless the Alibaba Cloud account ID is added to DMS again.<remarks>
+        /// <para>The delete operation only dissociates the Alibaba Cloud account from the user in DMS. It does not delete the Alibaba Cloud account.</para>
         /// </remarks>
+        /// </description></item>
+        /// </list>
         /// </description>
         /// 
         /// <param name="request">
@@ -14619,7 +15239,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about the Dify instance and related resources, including the Dify instance status, associated VPC, and computing resource specifications.</para>
+        /// <para>用于创建DIFY实例及相关资源，支持自定义配置。</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -14687,7 +15307,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about the Dify instance and related resources, including the Dify instance status, associated VPC, and computing resource specifications.</para>
+        /// <para>用于创建DIFY实例及相关资源，支持自定义配置。</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -14755,7 +15375,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about the Dify instance and related resources, including the Dify instance status, associated VPC, and computing resource specifications.</para>
+        /// <para>用于创建DIFY实例及相关资源，支持自定义配置。</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -14787,7 +15407,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about the Dify instance and related resources, including the Dify instance status, associated VPC, and computing resource specifications.</para>
+        /// <para>用于创建DIFY实例及相关资源，支持自定义配置。</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -15379,6 +15999,294 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Retrieves the details of a forecast agent instance.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Only database instances whose control mode is Security Collaboration can call this API.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DescribeForecastAgentRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeForecastAgentResponse
+        /// </returns>
+        public DescribeForecastAgentResponse DescribeForecastAgentWithOptions(DescribeForecastAgentRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DataRegion))
+            {
+                query["DataRegion"] = request.DataRegion;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceUuid))
+            {
+                query["InstanceUuid"] = request.InstanceUuid;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DescribeForecastAgent",
+                Version = "2018-11-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DescribeForecastAgentResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the details of a forecast agent instance.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Only database instances whose control mode is Security Collaboration can call this API.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DescribeForecastAgentRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeForecastAgentResponse
+        /// </returns>
+        public async Task<DescribeForecastAgentResponse> DescribeForecastAgentWithOptionsAsync(DescribeForecastAgentRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DataRegion))
+            {
+                query["DataRegion"] = request.DataRegion;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceUuid))
+            {
+                query["InstanceUuid"] = request.InstanceUuid;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DescribeForecastAgent",
+                Version = "2018-11-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DescribeForecastAgentResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the details of a forecast agent instance.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Only database instances whose control mode is Security Collaboration can call this API.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DescribeForecastAgentRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeForecastAgentResponse
+        /// </returns>
+        public DescribeForecastAgentResponse DescribeForecastAgent(DescribeForecastAgentRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return DescribeForecastAgentWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the details of a forecast agent instance.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Only database instances whose control mode is Security Collaboration can call this API.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DescribeForecastAgentRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeForecastAgentResponse
+        /// </returns>
+        public async Task<DescribeForecastAgentResponse> DescribeForecastAgentAsync(DescribeForecastAgentRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await DescribeForecastAgentWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves OSS direct upload credentials for asset inventory files.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Generates an OSS PostObject V4 direct upload signature for asset inventory document uploads. The client uses the returned uploadHost, uploadDir, policy, ossCredential, ossDate, ossSignature, and ossSecurityToken to upload files directly. After a successful upload, pass the OSS key as the InputFiles parameter of CreateInventoryJob.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DescribeInventoryFileUploadSignatureRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeInventoryFileUploadSignatureResponse
+        /// </returns>
+        public DescribeInventoryFileUploadSignatureResponse DescribeInventoryFileUploadSignatureWithOptions(DescribeInventoryFileUploadSignatureRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.JobToken))
+            {
+                query["JobToken"] = request.JobToken;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DescribeInventoryFileUploadSignature",
+                Version = "2018-11-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DescribeInventoryFileUploadSignatureResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves OSS direct upload credentials for asset inventory files.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Generates an OSS PostObject V4 direct upload signature for asset inventory document uploads. The client uses the returned uploadHost, uploadDir, policy, ossCredential, ossDate, ossSignature, and ossSecurityToken to upload files directly. After a successful upload, pass the OSS key as the InputFiles parameter of CreateInventoryJob.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DescribeInventoryFileUploadSignatureRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeInventoryFileUploadSignatureResponse
+        /// </returns>
+        public async Task<DescribeInventoryFileUploadSignatureResponse> DescribeInventoryFileUploadSignatureWithOptionsAsync(DescribeInventoryFileUploadSignatureRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.JobToken))
+            {
+                query["JobToken"] = request.JobToken;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DescribeInventoryFileUploadSignature",
+                Version = "2018-11-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DescribeInventoryFileUploadSignatureResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves OSS direct upload credentials for asset inventory files.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Generates an OSS PostObject V4 direct upload signature for asset inventory document uploads. The client uses the returned uploadHost, uploadDir, policy, ossCredential, ossDate, ossSignature, and ossSecurityToken to upload files directly. After a successful upload, pass the OSS key as the InputFiles parameter of CreateInventoryJob.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DescribeInventoryFileUploadSignatureRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeInventoryFileUploadSignatureResponse
+        /// </returns>
+        public DescribeInventoryFileUploadSignatureResponse DescribeInventoryFileUploadSignature(DescribeInventoryFileUploadSignatureRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return DescribeInventoryFileUploadSignatureWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves OSS direct upload credentials for asset inventory files.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Generates an OSS PostObject V4 direct upload signature for asset inventory document uploads. The client uses the returned uploadHost, uploadDir, policy, ossCredential, ossDate, ossSignature, and ossSecurityToken to upload files directly. After a successful upload, pass the OSS key as the InputFiles parameter of CreateInventoryJob.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DescribeInventoryFileUploadSignatureRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeInventoryFileUploadSignatureResponse
+        /// </returns>
+        public async Task<DescribeInventoryFileUploadSignatureResponse> DescribeInventoryFileUploadSignatureAsync(DescribeInventoryFileUploadSignatureRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await DescribeInventoryFileUploadSignatureWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Disables a user that is temporarily not used in Data Management (DMS).</para>
         /// </summary>
         /// 
@@ -15542,6 +16450,11 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
         /// <para>Downloads the parsing result of a data tracking task.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Only database instances in the Security Collaboration management mode can call this API.</para>
+        /// </description>
+        /// 
         /// <param name="tmpReq">
         /// DownloadDataTrackResultRequest
         /// </param>
@@ -15633,6 +16546,11 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
         /// <summary>
         /// <para>Downloads the parsing result of a data tracking task.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Only database instances in the Security Collaboration management mode can call this API.</para>
+        /// </description>
         /// 
         /// <param name="tmpReq">
         /// DownloadDataTrackResultRequest
@@ -15726,6 +16644,11 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
         /// <para>Downloads the parsing result of a data tracking task.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Only database instances in the Security Collaboration management mode can call this API.</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// DownloadDataTrackResultRequest
         /// </param>
@@ -15744,6 +16667,11 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
         /// <para>Downloads the parsing result of a data tracking task.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Only database instances in the Security Collaboration management mode can call this API.</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// DownloadDataTrackResultRequest
         /// </param>
@@ -15759,7 +16687,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Edits the information about a logical database.</para>
+        /// <para>Updates the information of a logical database.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -15819,7 +16747,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Edits the information about a logical database.</para>
+        /// <para>Updates the information of a logical database.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -15879,7 +16807,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Edits the information about a logical database.</para>
+        /// <para>Updates the information of a logical database.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15897,7 +16825,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Edits the information about a logical database.</para>
+        /// <para>Updates the information of a logical database.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15915,7 +16843,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Edits the metadata business knowledge for specified GUIDs.</para>
+        /// <para>Edits the business knowledge of the metadata specified by the GUID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -15978,7 +16906,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Edits the metadata business knowledge for specified GUIDs.</para>
+        /// <para>Edits the business knowledge of the metadata specified by the GUID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -16041,7 +16969,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Edits the metadata business knowledge for specified GUIDs.</para>
+        /// <para>Edits the business knowledge of the metadata specified by the GUID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -16064,7 +16992,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Edits the metadata business knowledge for specified GUIDs.</para>
+        /// <para>Edits the business knowledge of the metadata specified by the GUID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -16083,6 +17011,186 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await EditMetaKnowledgeAssetWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Edits the business knowledge of a table (AI-enhanced description and summary), which affects the accuracy of semantic table search.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Edits the business knowledge of a table (AI-enhanced description and summary), which affects the accuracy of semantic table search.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// EditTableAssetInfoRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// EditTableAssetInfoResponse
+        /// </returns>
+        public EditTableAssetInfoResponse EditTableAssetInfoWithOptions(EditTableAssetInfoRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AssetDescription))
+            {
+                query["AssetDescription"] = request.AssetDescription;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DbId))
+            {
+                query["DbId"] = request.DbId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Summary))
+            {
+                query["Summary"] = request.Summary;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TableName))
+            {
+                query["TableName"] = request.TableName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Tid))
+            {
+                query["Tid"] = request.Tid;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Title))
+            {
+                query["Title"] = request.Title;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "EditTableAssetInfo",
+                Version = "2018-11-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<EditTableAssetInfoResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Edits the business knowledge of a table (AI-enhanced description and summary), which affects the accuracy of semantic table search.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Edits the business knowledge of a table (AI-enhanced description and summary), which affects the accuracy of semantic table search.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// EditTableAssetInfoRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// EditTableAssetInfoResponse
+        /// </returns>
+        public async Task<EditTableAssetInfoResponse> EditTableAssetInfoWithOptionsAsync(EditTableAssetInfoRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AssetDescription))
+            {
+                query["AssetDescription"] = request.AssetDescription;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DbId))
+            {
+                query["DbId"] = request.DbId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Summary))
+            {
+                query["Summary"] = request.Summary;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TableName))
+            {
+                query["TableName"] = request.TableName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Tid))
+            {
+                query["Tid"] = request.Tid;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Title))
+            {
+                query["Title"] = request.Title;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "EditTableAssetInfo",
+                Version = "2018-11-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<EditTableAssetInfoResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Edits the business knowledge of a table (AI-enhanced description and summary), which affects the accuracy of semantic table search.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Edits the business knowledge of a table (AI-enhanced description and summary), which affects the accuracy of semantic table search.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// EditTableAssetInfoRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// EditTableAssetInfoResponse
+        /// </returns>
+        public EditTableAssetInfoResponse EditTableAssetInfo(EditTableAssetInfoRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return EditTableAssetInfoWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Edits the business knowledge of a table (AI-enhanced description and summary), which affects the accuracy of semantic table search.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Edits the business knowledge of a table (AI-enhanced description and summary), which affects the accuracy of semantic table search.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// EditTableAssetInfoRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// EditTableAssetInfoResponse
+        /// </returns>
+        public async Task<EditTableAssetInfoResponse> EditTableAssetInfoAsync(EditTableAssetInfoRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await EditTableAssetInfoWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -16247,8 +17355,13 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a ticket for data change.</para>
+        /// <para>Execute a data change ticket.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Only database instances in Security Collaboration control mode support this API.</para>
+        /// </description>
         /// 
         /// <param name="tmpReq">
         /// ExecuteDataCorrectRequest
@@ -16307,8 +17420,13 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a ticket for data change.</para>
+        /// <para>Execute a data change ticket.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Only database instances in Security Collaboration control mode support this API.</para>
+        /// </description>
         /// 
         /// <param name="tmpReq">
         /// ExecuteDataCorrectRequest
@@ -16367,8 +17485,13 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a ticket for data change.</para>
+        /// <para>Execute a data change ticket.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Only database instances in Security Collaboration control mode support this API.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// ExecuteDataCorrectRequest
@@ -16385,8 +17508,13 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a ticket for data change.</para>
+        /// <para>Execute a data change ticket.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Only database instances in Security Collaboration control mode support this API.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// ExecuteDataCorrectRequest
@@ -16405,6 +17533,11 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
         /// <summary>
         /// <para>Executes a data export ticket.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Only database instances whose control mode is set to Security Collaboration can call this API.</para>
+        /// </description>
         /// 
         /// <param name="tmpReq">
         /// ExecuteDataExportRequest
@@ -16466,6 +17599,11 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
         /// <para>Executes a data export ticket.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Only database instances whose control mode is set to Security Collaboration can call this API.</para>
+        /// </description>
+        /// 
         /// <param name="tmpReq">
         /// ExecuteDataExportRequest
         /// </param>
@@ -16526,6 +17664,11 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
         /// <para>Executes a data export ticket.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Only database instances whose control mode is set to Security Collaboration can call this API.</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// ExecuteDataExportRequest
         /// </param>
@@ -16544,6 +17687,11 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
         /// <para>Executes a data export ticket.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Only database instances whose control mode is set to Security Collaboration can call this API.</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// ExecuteDataExportRequest
         /// </param>
@@ -16559,12 +17707,15 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Executes SQL statements.</para>
+        /// <para>Executes an SQL script.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation only for instances that are managed in Security Collaboration mode.</para>
+        /// <list type="bullet">
+        /// <item><description>Currently, only instances with security hosting enabled can call this API operation. For more information about how to enable security hosting, see <a href="https://help.aliyun.com/document_detail/2637012.html">Security hosting</a>.</description></item>
+        /// <item><description>This API operation does not support NoSQL databases.</description></item>
+        /// </list>
         /// </description>
         /// 
         /// <param name="request">
@@ -16622,12 +17773,15 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Executes SQL statements.</para>
+        /// <para>Executes an SQL script.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation only for instances that are managed in Security Collaboration mode.</para>
+        /// <list type="bullet">
+        /// <item><description>Currently, only instances with security hosting enabled can call this API operation. For more information about how to enable security hosting, see <a href="https://help.aliyun.com/document_detail/2637012.html">Security hosting</a>.</description></item>
+        /// <item><description>This API operation does not support NoSQL databases.</description></item>
+        /// </list>
         /// </description>
         /// 
         /// <param name="request">
@@ -16685,12 +17839,15 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Executes SQL statements.</para>
+        /// <para>Executes an SQL script.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation only for instances that are managed in Security Collaboration mode.</para>
+        /// <list type="bullet">
+        /// <item><description>Currently, only instances with security hosting enabled can call this API operation. For more information about how to enable security hosting, see <a href="https://help.aliyun.com/document_detail/2637012.html">Security hosting</a>.</description></item>
+        /// <item><description>This API operation does not support NoSQL databases.</description></item>
+        /// </list>
         /// </description>
         /// 
         /// <param name="request">
@@ -16708,12 +17865,15 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Executes SQL statements.</para>
+        /// <para>Executes an SQL script.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation only for instances that are managed in Security Collaboration mode.</para>
+        /// <list type="bullet">
+        /// <item><description>Currently, only instances with security hosting enabled can call this API operation. For more information about how to enable security hosting, see <a href="https://help.aliyun.com/document_detail/2637012.html">Security hosting</a>.</description></item>
+        /// <item><description>This API operation does not support NoSQL databases.</description></item>
+        /// </list>
         /// </description>
         /// 
         /// <param name="request">
@@ -16891,12 +18051,348 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Uses the specified SQL statement, error message, and database ID to analyze and fix the SQL error.</para>
+        /// <para>Exports the full list of table assets in an inventory task to an XLSX file.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to analyze and fix SQL errors based on the specified SQL statement, error message, and database ID.</para>
+        /// <para>Exports all inventoried table assets based on the same filter conditions as SearchInventoryAsset. The server generates an XLSX file, uploads it to Object Storage Service (OSS), and returns a pre-signed download URL valid for one hour. Pagination parameters such as Size and Offset are not required. A maximum of 50,000 records can be exported in a single request.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ExportInventoryAssetRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ExportInventoryAssetResponse
+        /// </returns>
+        public ExportInventoryAssetResponse ExportInventoryAssetWithOptions(ExportInventoryAssetRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.JobId))
+            {
+                query["JobId"] = request.JobId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Query))
+            {
+                query["Query"] = request.Query;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SortBy))
+            {
+                query["SortBy"] = request.SortBy;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SortOrder))
+            {
+                query["SortOrder"] = request.SortOrder;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ExportInventoryAsset",
+                Version = "2018-11-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ExportInventoryAssetResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Exports the full list of table assets in an inventory task to an XLSX file.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Exports all inventoried table assets based on the same filter conditions as SearchInventoryAsset. The server generates an XLSX file, uploads it to Object Storage Service (OSS), and returns a pre-signed download URL valid for one hour. Pagination parameters such as Size and Offset are not required. A maximum of 50,000 records can be exported in a single request.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ExportInventoryAssetRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ExportInventoryAssetResponse
+        /// </returns>
+        public async Task<ExportInventoryAssetResponse> ExportInventoryAssetWithOptionsAsync(ExportInventoryAssetRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.JobId))
+            {
+                query["JobId"] = request.JobId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Query))
+            {
+                query["Query"] = request.Query;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SortBy))
+            {
+                query["SortBy"] = request.SortBy;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SortOrder))
+            {
+                query["SortOrder"] = request.SortOrder;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ExportInventoryAsset",
+                Version = "2018-11-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ExportInventoryAssetResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Exports the full list of table assets in an inventory task to an XLSX file.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Exports all inventoried table assets based on the same filter conditions as SearchInventoryAsset. The server generates an XLSX file, uploads it to Object Storage Service (OSS), and returns a pre-signed download URL valid for one hour. Pagination parameters such as Size and Offset are not required. A maximum of 50,000 records can be exported in a single request.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ExportInventoryAssetRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ExportInventoryAssetResponse
+        /// </returns>
+        public ExportInventoryAssetResponse ExportInventoryAsset(ExportInventoryAssetRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return ExportInventoryAssetWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Exports the full list of table assets in an inventory task to an XLSX file.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Exports all inventoried table assets based on the same filter conditions as SearchInventoryAsset. The server generates an XLSX file, uploads it to Object Storage Service (OSS), and returns a pre-signed download URL valid for one hour. Pagination parameters such as Size and Offset are not required. A maximum of 50,000 records can be exported in a single request.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ExportInventoryAssetRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ExportInventoryAssetResponse
+        /// </returns>
+        public async Task<ExportInventoryAssetResponse> ExportInventoryAssetAsync(ExportInventoryAssetRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await ExportInventoryAssetWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Exports the full list of knowledge generated by an inventory task to an XLSX file.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Exports all inventory knowledge based on the same filter conditions as SearchInventoryKnowledge. The server generates an XLSX file, uploads it to OSS, and returns a pre-signed download URL valid for 1 hour. Pagination parameters such as Size and Offset are not required. A maximum of 50,000 records can be exported in a single request.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ExportInventoryKnowledgeRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ExportInventoryKnowledgeResponse
+        /// </returns>
+        public ExportInventoryKnowledgeResponse ExportInventoryKnowledgeWithOptions(ExportInventoryKnowledgeRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.JobId))
+            {
+                query["JobId"] = request.JobId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Query))
+            {
+                query["Query"] = request.Query;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ShowType))
+            {
+                query["ShowType"] = request.ShowType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SortBy))
+            {
+                query["SortBy"] = request.SortBy;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SortOrder))
+            {
+                query["SortOrder"] = request.SortOrder;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ExportInventoryKnowledge",
+                Version = "2018-11-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ExportInventoryKnowledgeResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Exports the full list of knowledge generated by an inventory task to an XLSX file.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Exports all inventory knowledge based on the same filter conditions as SearchInventoryKnowledge. The server generates an XLSX file, uploads it to OSS, and returns a pre-signed download URL valid for 1 hour. Pagination parameters such as Size and Offset are not required. A maximum of 50,000 records can be exported in a single request.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ExportInventoryKnowledgeRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ExportInventoryKnowledgeResponse
+        /// </returns>
+        public async Task<ExportInventoryKnowledgeResponse> ExportInventoryKnowledgeWithOptionsAsync(ExportInventoryKnowledgeRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.JobId))
+            {
+                query["JobId"] = request.JobId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Query))
+            {
+                query["Query"] = request.Query;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ShowType))
+            {
+                query["ShowType"] = request.ShowType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SortBy))
+            {
+                query["SortBy"] = request.SortBy;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SortOrder))
+            {
+                query["SortOrder"] = request.SortOrder;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ExportInventoryKnowledge",
+                Version = "2018-11-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ExportInventoryKnowledgeResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Exports the full list of knowledge generated by an inventory task to an XLSX file.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Exports all inventory knowledge based on the same filter conditions as SearchInventoryKnowledge. The server generates an XLSX file, uploads it to OSS, and returns a pre-signed download URL valid for 1 hour. Pagination parameters such as Size and Offset are not required. A maximum of 50,000 records can be exported in a single request.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ExportInventoryKnowledgeRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ExportInventoryKnowledgeResponse
+        /// </returns>
+        public ExportInventoryKnowledgeResponse ExportInventoryKnowledge(ExportInventoryKnowledgeRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return ExportInventoryKnowledgeWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Exports the full list of knowledge generated by an inventory task to an XLSX file.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Exports all inventory knowledge based on the same filter conditions as SearchInventoryKnowledge. The server generates an XLSX file, uploads it to OSS, and returns a pre-signed download URL valid for 1 hour. Pagination parameters such as Size and Offset are not required. A maximum of 50,000 records can be exported in a single request.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ExportInventoryKnowledgeRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ExportInventoryKnowledgeResponse
+        /// </returns>
+        public async Task<ExportInventoryKnowledgeResponse> ExportInventoryKnowledgeAsync(ExportInventoryKnowledgeRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await ExportInventoryKnowledgeWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Analyzes the cause of an SQL error and fixes the error based on the SQL statement, error message, and database ID provided by the user.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Analyzes the cause of an SQL error and fixes the error based on the SQL statement, error message, and database ID provided by the user.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -16954,12 +18450,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Uses the specified SQL statement, error message, and database ID to analyze and fix the SQL error.</para>
+        /// <para>Analyzes the cause of an SQL error and fixes the error based on the SQL statement, error message, and database ID provided by the user.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to analyze and fix SQL errors based on the specified SQL statement, error message, and database ID.</para>
+        /// <para>Analyzes the cause of an SQL error and fixes the error based on the SQL statement, error message, and database ID provided by the user.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -17017,12 +18513,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Uses the specified SQL statement, error message, and database ID to analyze and fix the SQL error.</para>
+        /// <para>Analyzes the cause of an SQL error and fixes the error based on the SQL statement, error message, and database ID provided by the user.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to analyze and fix SQL errors based on the specified SQL statement, error message, and database ID.</para>
+        /// <para>Analyzes the cause of an SQL error and fixes the error based on the SQL statement, error message, and database ID provided by the user.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -17040,12 +18536,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Uses the specified SQL statement, error message, and database ID to analyze and fix the SQL error.</para>
+        /// <para>Analyzes the cause of an SQL error and fixes the error based on the SQL statement, error message, and database ID provided by the user.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to analyze and fix SQL errors based on the specified SQL statement, error message, and database ID.</para>
+        /// <para>Analyzes the cause of an SQL error and fixes the error based on the SQL statement, error message, and database ID provided by the user.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -17063,7 +18559,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Database knowledge base data supplementation interface</para>
+        /// <para>数据库知识库补数据接口</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17105,7 +18601,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Database knowledge base data supplementation interface</para>
+        /// <para>数据库知识库补数据接口</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17147,7 +18643,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Database knowledge base data supplementation interface</para>
+        /// <para>数据库知识库补数据接口</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17165,7 +18661,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Database knowledge base data supplementation interface</para>
+        /// <para>数据库知识库补数据接口</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17183,20 +18679,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Automatically retrieves relevant database and business information and generates the executable SQL statement based on the natural language description provided.</para>
+        /// <para>This API converts a natural language description into an executable SQL statement by retrieving relevant database and business information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>请求说明</h2>
-        /// <list type="bullet">
-        /// <item><description>该API用于将用户的自然语言问题转换为可执行的SQL查询语句。</description></item>
-        /// <item><description>用户需要提供数据库ID (<c>dbId</c>) 和实例ID (<c>instanceId</c>)，以及想要查询的问题描述 (<c>question</c>)。</description></item>
-        /// <item><description>可选参数包括业务知识 (<c>knowledge</c>)、数据库方言 (<c>dialect</c>)、历史消息 (<c>history</c>)、算法级别 (<c>level</c>) 和指定模型名称 (<c>model</c>)。</description></item>
-        /// <item><description><c>dialect</c> 默认值为 &quot;SQL&quot;，表示生成标准SQL语句；<c>level</c> 默认值为 &quot;base&quot;，代表基础级别的处理。</description></item>
-        /// <item><description>如果请求中包含多个表且这些表不属于同一个数据库，则返回的 <c>dbId</c> 将为0，表明这是一个跨库查询。</description></item>
-        /// <item><description>返回结果中除了生成的SQL语句外，还包括了求解时用到的表、引用的知识点、展示用的SQL等信息，方便进一步理解和使用。</description></item>
-        /// </list>
+        /// <para>In addition to the generated SQL statement, the result provides other useful information, such as the tables used, related concepts, and similar SQL.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -17266,20 +18754,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Automatically retrieves relevant database and business information and generates the executable SQL statement based on the natural language description provided.</para>
+        /// <para>This API converts a natural language description into an executable SQL statement by retrieving relevant database and business information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>请求说明</h2>
-        /// <list type="bullet">
-        /// <item><description>该API用于将用户的自然语言问题转换为可执行的SQL查询语句。</description></item>
-        /// <item><description>用户需要提供数据库ID (<c>dbId</c>) 和实例ID (<c>instanceId</c>)，以及想要查询的问题描述 (<c>question</c>)。</description></item>
-        /// <item><description>可选参数包括业务知识 (<c>knowledge</c>)、数据库方言 (<c>dialect</c>)、历史消息 (<c>history</c>)、算法级别 (<c>level</c>) 和指定模型名称 (<c>model</c>)。</description></item>
-        /// <item><description><c>dialect</c> 默认值为 &quot;SQL&quot;，表示生成标准SQL语句；<c>level</c> 默认值为 &quot;base&quot;，代表基础级别的处理。</description></item>
-        /// <item><description>如果请求中包含多个表且这些表不属于同一个数据库，则返回的 <c>dbId</c> 将为0，表明这是一个跨库查询。</description></item>
-        /// <item><description>返回结果中除了生成的SQL语句外，还包括了求解时用到的表、引用的知识点、展示用的SQL等信息，方便进一步理解和使用。</description></item>
-        /// </list>
+        /// <para>In addition to the generated SQL statement, the result provides other useful information, such as the tables used, related concepts, and similar SQL.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -17349,20 +18829,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Automatically retrieves relevant database and business information and generates the executable SQL statement based on the natural language description provided.</para>
+        /// <para>This API converts a natural language description into an executable SQL statement by retrieving relevant database and business information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>请求说明</h2>
-        /// <list type="bullet">
-        /// <item><description>该API用于将用户的自然语言问题转换为可执行的SQL查询语句。</description></item>
-        /// <item><description>用户需要提供数据库ID (<c>dbId</c>) 和实例ID (<c>instanceId</c>)，以及想要查询的问题描述 (<c>question</c>)。</description></item>
-        /// <item><description>可选参数包括业务知识 (<c>knowledge</c>)、数据库方言 (<c>dialect</c>)、历史消息 (<c>history</c>)、算法级别 (<c>level</c>) 和指定模型名称 (<c>model</c>)。</description></item>
-        /// <item><description><c>dialect</c> 默认值为 &quot;SQL&quot;，表示生成标准SQL语句；<c>level</c> 默认值为 &quot;base&quot;，代表基础级别的处理。</description></item>
-        /// <item><description>如果请求中包含多个表且这些表不属于同一个数据库，则返回的 <c>dbId</c> 将为0，表明这是一个跨库查询。</description></item>
-        /// <item><description>返回结果中除了生成的SQL语句外，还包括了求解时用到的表、引用的知识点、展示用的SQL等信息，方便进一步理解和使用。</description></item>
-        /// </list>
+        /// <para>In addition to the generated SQL statement, the result provides other useful information, such as the tables used, related concepts, and similar SQL.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -17380,20 +18852,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Automatically retrieves relevant database and business information and generates the executable SQL statement based on the natural language description provided.</para>
+        /// <para>This API converts a natural language description into an executable SQL statement by retrieving relevant database and business information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>请求说明</h2>
-        /// <list type="bullet">
-        /// <item><description>该API用于将用户的自然语言问题转换为可执行的SQL查询语句。</description></item>
-        /// <item><description>用户需要提供数据库ID (<c>dbId</c>) 和实例ID (<c>instanceId</c>)，以及想要查询的问题描述 (<c>question</c>)。</description></item>
-        /// <item><description>可选参数包括业务知识 (<c>knowledge</c>)、数据库方言 (<c>dialect</c>)、历史消息 (<c>history</c>)、算法级别 (<c>level</c>) 和指定模型名称 (<c>model</c>)。</description></item>
-        /// <item><description><c>dialect</c> 默认值为 &quot;SQL&quot;，表示生成标准SQL语句；<c>level</c> 默认值为 &quot;base&quot;，代表基础级别的处理。</description></item>
-        /// <item><description>如果请求中包含多个表且这些表不属于同一个数据库，则返回的 <c>dbId</c> 将为0，表明这是一个跨库查询。</description></item>
-        /// <item><description>返回结果中除了生成的SQL语句外，还包括了求解时用到的表、引用的知识点、展示用的SQL等信息，方便进一步理解和使用。</description></item>
-        /// </list>
+        /// <para>In addition to the generated SQL statement, the result provides other useful information, such as the tables used, related concepts, and similar SQL.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -17411,8 +18875,17 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>获取大模型工单审批建议</para>
+        /// <para>Retrieves ticket approval suggestions generated by a large language model.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>You can call this operation to retrieve approval suggestions generated by a large language model only after a ticket is created.
+        /// The OrderId parameter is required.</para>
+        /// <remarks>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/144643.html">ListOrders</a> operation to obtain the OrderId parameter of tickets pending approval and determine whether the ticket has been created.</para>
+        /// </remarks>
+        /// </description>
         /// 
         /// <param name="request">
         /// GetAIOrderApprovalCommentSSERequest
@@ -17457,8 +18930,17 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>获取大模型工单审批建议</para>
+        /// <para>Retrieves ticket approval suggestions generated by a large language model.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>You can call this operation to retrieve approval suggestions generated by a large language model only after a ticket is created.
+        /// The OrderId parameter is required.</para>
+        /// <remarks>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/144643.html">ListOrders</a> operation to obtain the OrderId parameter of tickets pending approval and determine whether the ticket has been created.</para>
+        /// </remarks>
+        /// </description>
         /// 
         /// <param name="request">
         /// GetAIOrderApprovalCommentSSERequest
@@ -17503,8 +18985,17 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>获取大模型工单审批建议</para>
+        /// <para>Retrieves ticket approval suggestions generated by a large language model.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>You can call this operation to retrieve approval suggestions generated by a large language model only after a ticket is created.
+        /// The OrderId parameter is required.</para>
+        /// <remarks>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/144643.html">ListOrders</a> operation to obtain the OrderId parameter of tickets pending approval and determine whether the ticket has been created.</para>
+        /// </remarks>
+        /// </description>
         /// 
         /// <param name="request">
         /// GetAIOrderApprovalCommentSSERequest
@@ -17521,8 +19012,17 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>获取大模型工单审批建议</para>
+        /// <para>Retrieves ticket approval suggestions generated by a large language model.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>You can call this operation to retrieve approval suggestions generated by a large language model only after a ticket is created.
+        /// The OrderId parameter is required.</para>
+        /// <remarks>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/144643.html">ListOrders</a> operation to obtain the OrderId parameter of tickets pending approval and determine whether the ticket has been created.</para>
+        /// </remarks>
+        /// </description>
         /// 
         /// <param name="request">
         /// GetAIOrderApprovalCommentSSERequest
@@ -17803,12 +19303,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about a permission template.</para>
+        /// <para>Retrieves the details of a permission template.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You must be a Data Management (DMS) administrator or a database administrator (DBA). For more information about how to view system roles, see <a href="https://help.aliyun.com/document_detail/324212.html">View system roles</a>.</para>
+        /// <para>Your system role in Data Management (DMS) is Administrator or DBA. For more information about how to view your system role, see <a href="https://help.aliyun.com/document_detail/324212.html">View my system roles</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -17854,12 +19354,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about a permission template.</para>
+        /// <para>Retrieves the details of a permission template.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You must be a Data Management (DMS) administrator or a database administrator (DBA). For more information about how to view system roles, see <a href="https://help.aliyun.com/document_detail/324212.html">View system roles</a>.</para>
+        /// <para>Your system role in Data Management (DMS) is Administrator or DBA. For more information about how to view your system role, see <a href="https://help.aliyun.com/document_detail/324212.html">View my system roles</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -17905,12 +19405,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about a permission template.</para>
+        /// <para>Retrieves the details of a permission template.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You must be a Data Management (DMS) administrator or a database administrator (DBA). For more information about how to view system roles, see <a href="https://help.aliyun.com/document_detail/324212.html">View system roles</a>.</para>
+        /// <para>Your system role in Data Management (DMS) is Administrator or DBA. For more information about how to view your system role, see <a href="https://help.aliyun.com/document_detail/324212.html">View my system roles</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -17928,12 +19428,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about a permission template.</para>
+        /// <para>Retrieves the details of a permission template.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You must be a Data Management (DMS) administrator or a database administrator (DBA). For more information about how to view system roles, see <a href="https://help.aliyun.com/document_detail/324212.html">View system roles</a>.</para>
+        /// <para>Your system role in Data Management (DMS) is Administrator or DBA. For more information about how to view your system role, see <a href="https://help.aliyun.com/document_detail/324212.html">View my system roles</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -18755,7 +20255,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the download URL of the backup file for the specified ticket.</para>
+        /// <para>Retrieves the download URL for the backup file of a data change ticket.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -18811,7 +20311,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the download URL of the backup file for the specified ticket.</para>
+        /// <para>Retrieves the download URL for the backup file of a data change ticket.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -18867,7 +20367,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the download URL of the backup file for the specified ticket.</para>
+        /// <para>Retrieves the download URL for the backup file of a data change ticket.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18885,7 +20385,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the download URL of the backup file for the specified ticket.</para>
+        /// <para>Retrieves the download URL for the backup file of a data change ticket.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19307,7 +20807,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about a data change, lock-free data change, or data import task.</para>
+        /// <para>Retrieves the details of a ticket task for regular data changes, lock-free changes, or data imports.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19353,7 +20853,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about a data change, lock-free data change, or data import task.</para>
+        /// <para>Retrieves the details of a ticket task for regular data changes, lock-free changes, or data imports.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19399,7 +20899,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about a data change, lock-free data change, or data import task.</para>
+        /// <para>Retrieves the details of a ticket task for regular data changes, lock-free changes, or data imports.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19417,7 +20917,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about a data change, lock-free data change, or data import task.</para>
+        /// <para>Retrieves the details of a ticket task for regular data changes, lock-free changes, or data imports.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20103,12 +21603,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the SQL statements used for data import in a ticket.</para>
+        /// <para>Retrieves the SQL statements for data import.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation only if the data is imported in security mode in your data import ticket.</para>
+        /// <para>This API operation is supported only for data import tickets whose import pattern is safe mode. It does not support data import in the express pattern.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -20158,12 +21658,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the SQL statements used for data import in a ticket.</para>
+        /// <para>Retrieves the SQL statements for data import.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation only if the data is imported in security mode in your data import ticket.</para>
+        /// <para>This API operation is supported only for data import tickets whose import pattern is safe mode. It does not support data import in the express pattern.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -20213,12 +21713,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the SQL statements used for data import in a ticket.</para>
+        /// <para>Retrieves the SQL statements for data import.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation only if the data is imported in security mode in your data import ticket.</para>
+        /// <para>This API operation is supported only for data import tickets whose import pattern is safe mode. It does not support data import in the express pattern.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -20236,12 +21736,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the SQL statements used for data import in a ticket.</para>
+        /// <para>Retrieves the SQL statements for data import.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation only if the data is imported in security mode in your data import ticket.</para>
+        /// <para>This API operation is supported only for data import tickets whose import pattern is safe mode. It does not support data import in the express pattern.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -20259,7 +21759,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the data catalog of the data lake.</para>
+        /// <para>Retrieves the data catalog of a data lake.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20313,7 +21813,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the data catalog of the data lake.</para>
+        /// <para>Retrieves the data catalog of a data lake.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20367,7 +21867,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the data catalog of the data lake.</para>
+        /// <para>Retrieves the data catalog of a data lake.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20385,7 +21885,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the data catalog of the data lake.</para>
+        /// <para>Retrieves the data catalog of a data lake.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20403,7 +21903,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about the database in the data lake.</para>
+        /// <para>Retrieves database information from a data lake.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20461,7 +21961,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about the database in the data lake.</para>
+        /// <para>Retrieves database information from a data lake.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20519,7 +22019,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about the database in the data lake.</para>
+        /// <para>Retrieves database information from a data lake.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20537,7 +22037,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about the database in the data lake.</para>
+        /// <para>Retrieves database information from a data lake.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20555,7 +22055,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the details about a user-defined function in a data lakehouse.</para>
+        /// <para>Call this API to retrieve the details of a data lake user-defined function.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20617,7 +22117,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the details about a user-defined function in a data lakehouse.</para>
+        /// <para>Call this API to retrieve the details of a data lake user-defined function.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20679,7 +22179,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the details about a user-defined function in a data lakehouse.</para>
+        /// <para>Call this API to retrieve the details of a data lake user-defined function.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20697,7 +22197,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the details about a user-defined function in a data lakehouse.</para>
+        /// <para>Call this API to retrieve the details of a data lake user-defined function.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20715,7 +22215,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about a partition of a table in a data lakehouse.</para>
+        /// <para>Call this API to retrieve details of a lake house table partition.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -20787,7 +22287,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about a partition of a table in a data lakehouse.</para>
+        /// <para>Call this API to retrieve details of a lake house table partition.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -20859,7 +22359,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about a partition of a table in a data lakehouse.</para>
+        /// <para>Call this API to retrieve details of a lake house table partition.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20877,7 +22377,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about a partition of a table in a data lakehouse.</para>
+        /// <para>Call this API to retrieve details of a lake house table partition.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20895,7 +22395,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invokes this API to obtain table info in the data lake.</para>
+        /// <para>Retrieves table information from a data lake.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20957,7 +22457,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invokes this API to obtain table info in the data lake.</para>
+        /// <para>Retrieves table information from a data lake.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21019,7 +22519,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invokes this API to obtain table info in the data lake.</para>
+        /// <para>Retrieves table information from a data lake.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21037,7 +22537,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invokes this API to obtain table info in the data lake.</para>
+        /// <para>Retrieves table information from a data lake.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21055,7 +22555,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the progress of a data tracking task.</para>
+        /// <para>Retrieves the progress of a data tracking task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21101,7 +22601,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the progress of a data tracking task.</para>
+        /// <para>Retrieves the progress of a data tracking task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21147,7 +22647,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the progress of a data tracking task.</para>
+        /// <para>Retrieves the progress of a data tracking task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21165,7 +22665,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the progress of a data tracking task.</para>
+        /// <para>Retrieves the progress of a data tracking task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21183,7 +22683,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the metadata of tables involved in a data tracking task.</para>
+        /// <para>Retrieves the metadata of a data tracking table.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21229,7 +22729,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the metadata of tables involved in a data tracking task.</para>
+        /// <para>Retrieves the metadata of a data tracking table.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21275,7 +22775,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the metadata of tables involved in a data tracking task.</para>
+        /// <para>Retrieves the metadata of a data tracking table.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21293,7 +22793,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the metadata of tables involved in a data tracking task.</para>
+        /// <para>Retrieves the metadata of a data tracking table.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21439,7 +22939,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries details of a specific database.</para>
+        /// <para>Retrieves the details of a specific database.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21501,7 +23001,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries details of a specific database.</para>
+        /// <para>Retrieves the details of a specific database.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21563,7 +23063,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries details of a specific database.</para>
+        /// <para>Retrieves the details of a specific database.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21581,7 +23081,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries details of a specific database.</para>
+        /// <para>Retrieves the details of a specific database.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21859,7 +23359,147 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a database instance.</para>
+        /// <para>Retrieves the list of forecast agents.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Note: Deleting an instance removes it from the DMS instance list only. This operation does not delete or deactivate your instance.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetForecastAgentInstanceRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetForecastAgentInstanceResponse
+        /// </returns>
+        public GetForecastAgentInstanceResponse GetForecastAgentInstanceWithOptions(GetForecastAgentInstanceRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DataRegion))
+            {
+                query["DataRegion"] = request.DataRegion;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetForecastAgentInstance",
+                Version = "2018-11-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetForecastAgentInstanceResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the list of forecast agents.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Note: Deleting an instance removes it from the DMS instance list only. This operation does not delete or deactivate your instance.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetForecastAgentInstanceRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetForecastAgentInstanceResponse
+        /// </returns>
+        public async Task<GetForecastAgentInstanceResponse> GetForecastAgentInstanceWithOptionsAsync(GetForecastAgentInstanceRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DataRegion))
+            {
+                query["DataRegion"] = request.DataRegion;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetForecastAgentInstance",
+                Version = "2018-11-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetForecastAgentInstanceResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the list of forecast agents.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Note: Deleting an instance removes it from the DMS instance list only. This operation does not delete or deactivate your instance.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetForecastAgentInstanceRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetForecastAgentInstanceResponse
+        /// </returns>
+        public GetForecastAgentInstanceResponse GetForecastAgentInstance(GetForecastAgentInstanceRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return GetForecastAgentInstanceWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the list of forecast agents.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Note: Deleting an instance removes it from the DMS instance list only. This operation does not delete or deactivate your instance.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetForecastAgentInstanceRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetForecastAgentInstanceResponse
+        /// </returns>
+        public async Task<GetForecastAgentInstanceResponse> GetForecastAgentInstanceAsync(GetForecastAgentInstanceRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await GetForecastAgentInstanceWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the details of an instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21917,7 +23557,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a database instance.</para>
+        /// <para>Retrieves the details of an instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21975,7 +23615,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a database instance.</para>
+        /// <para>Retrieves the details of an instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21993,7 +23633,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a database instance.</para>
+        /// <para>Retrieves the details of an instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -22159,12 +23799,152 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about a workspace based on the workspace name in Data Management (DMS).</para>
+        /// <para>Queries the status of an asynchronous export task for inventory results.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You are a DMS administrator or a database administrator (DBA).</para>
+        /// <para>Polls the task status based on the exportTaskId returned by AsyncExportInventoryKnowledge or AsyncExportInventoryAsset. Returns an OSS pre-signed downloadUrl when the status is SUCCESS (signed upon each query), returns an errorMessage when the status is FAILED, and returns no downloadUrl when the status is RUNNING.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetInventoryExportTaskStatusRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetInventoryExportTaskStatusResponse
+        /// </returns>
+        public GetInventoryExportTaskStatusResponse GetInventoryExportTaskStatusWithOptions(GetInventoryExportTaskStatusRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExportTaskId))
+            {
+                query["ExportTaskId"] = request.ExportTaskId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetInventoryExportTaskStatus",
+                Version = "2018-11-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetInventoryExportTaskStatusResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the status of an asynchronous export task for inventory results.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Polls the task status based on the exportTaskId returned by AsyncExportInventoryKnowledge or AsyncExportInventoryAsset. Returns an OSS pre-signed downloadUrl when the status is SUCCESS (signed upon each query), returns an errorMessage when the status is FAILED, and returns no downloadUrl when the status is RUNNING.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetInventoryExportTaskStatusRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetInventoryExportTaskStatusResponse
+        /// </returns>
+        public async Task<GetInventoryExportTaskStatusResponse> GetInventoryExportTaskStatusWithOptionsAsync(GetInventoryExportTaskStatusRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExportTaskId))
+            {
+                query["ExportTaskId"] = request.ExportTaskId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetInventoryExportTaskStatus",
+                Version = "2018-11-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetInventoryExportTaskStatusResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the status of an asynchronous export task for inventory results.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Polls the task status based on the exportTaskId returned by AsyncExportInventoryKnowledge or AsyncExportInventoryAsset. Returns an OSS pre-signed downloadUrl when the status is SUCCESS (signed upon each query), returns an errorMessage when the status is FAILED, and returns no downloadUrl when the status is RUNNING.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetInventoryExportTaskStatusRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetInventoryExportTaskStatusResponse
+        /// </returns>
+        public GetInventoryExportTaskStatusResponse GetInventoryExportTaskStatus(GetInventoryExportTaskStatusRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return GetInventoryExportTaskStatusWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the status of an asynchronous export task for inventory results.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Polls the task status based on the exportTaskId returned by AsyncExportInventoryKnowledge or AsyncExportInventoryAsset. Returns an OSS pre-signed downloadUrl when the status is SUCCESS (signed upon each query), returns an errorMessage when the status is FAILED, and returns no downloadUrl when the status is RUNNING.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetInventoryExportTaskStatusRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetInventoryExportTaskStatusResponse
+        /// </returns>
+        public async Task<GetInventoryExportTaskStatusResponse> GetInventoryExportTaskStatusAsync(GetInventoryExportTaskStatusRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await GetInventoryExportTaskStatusWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the information about a DMS data warehouse development project workspace by workspace name.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>The user role must be administrator or DBA.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -22210,12 +23990,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about a workspace based on the workspace name in Data Management (DMS).</para>
+        /// <para>Queries the information about a DMS data warehouse development project workspace by workspace name.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You are a DMS administrator or a database administrator (DBA).</para>
+        /// <para>The user role must be administrator or DBA.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -22261,12 +24041,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about a workspace based on the workspace name in Data Management (DMS).</para>
+        /// <para>Queries the information about a DMS data warehouse development project workspace by workspace name.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You are a DMS administrator or a database administrator (DBA).</para>
+        /// <para>The user role must be administrator or DBA.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -22284,12 +24064,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about a workspace based on the workspace name in Data Management (DMS).</para>
+        /// <para>Queries the information about a DMS data warehouse development project workspace by workspace name.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You are a DMS administrator or a database administrator (DBA).</para>
+        /// <para>The user role must be administrator or DBA.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -22431,6 +24211,130 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await GetLogicDatabaseWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries whether the current Alibaba Cloud account has purchased a MetaAgent trial package.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries whether the current authenticated Alibaba Cloud account has generated trial package purchase records (version=trial), including expired and discontinued records. This does not indicate that the current entitlements are valid. This operation does not accept the UID parameter and does not read internal trial records.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetMetaAgentTrialPurchaseStatusRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetMetaAgentTrialPurchaseStatusResponse
+        /// </returns>
+        public GetMetaAgentTrialPurchaseStatusResponse GetMetaAgentTrialPurchaseStatusWithOptions(GetMetaAgentTrialPurchaseStatusRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetMetaAgentTrialPurchaseStatus",
+                Version = "2018-11-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetMetaAgentTrialPurchaseStatusResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries whether the current Alibaba Cloud account has purchased a MetaAgent trial package.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries whether the current authenticated Alibaba Cloud account has generated trial package purchase records (version=trial), including expired and discontinued records. This does not indicate that the current entitlements are valid. This operation does not accept the UID parameter and does not read internal trial records.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetMetaAgentTrialPurchaseStatusRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetMetaAgentTrialPurchaseStatusResponse
+        /// </returns>
+        public async Task<GetMetaAgentTrialPurchaseStatusResponse> GetMetaAgentTrialPurchaseStatusWithOptionsAsync(GetMetaAgentTrialPurchaseStatusRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetMetaAgentTrialPurchaseStatus",
+                Version = "2018-11-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetMetaAgentTrialPurchaseStatusResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries whether the current Alibaba Cloud account has purchased a MetaAgent trial package.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries whether the current authenticated Alibaba Cloud account has generated trial package purchase records (version=trial), including expired and discontinued records. This does not indicate that the current entitlements are valid. This operation does not accept the UID parameter and does not read internal trial records.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetMetaAgentTrialPurchaseStatusRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetMetaAgentTrialPurchaseStatusResponse
+        /// </returns>
+        public GetMetaAgentTrialPurchaseStatusResponse GetMetaAgentTrialPurchaseStatus(GetMetaAgentTrialPurchaseStatusRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return GetMetaAgentTrialPurchaseStatusWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries whether the current Alibaba Cloud account has purchased a MetaAgent trial package.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries whether the current authenticated Alibaba Cloud account has generated trial package purchase records (version=trial), including expired and discontinued records. This does not indicate that the current entitlements are valid. This operation does not accept the UID parameter and does not read internal trial records.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetMetaAgentTrialPurchaseStatusRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetMetaAgentTrialPurchaseStatusResponse
+        /// </returns>
+        public async Task<GetMetaAgentTrialPurchaseStatusResponse> GetMetaAgentTrialPurchaseStatusAsync(GetMetaAgentTrialPurchaseStatusRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await GetMetaAgentTrialPurchaseStatusWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -22583,12 +24487,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of columns and indexes in a table.</para>
+        /// <para>Call the GetMetaTableDetailInfo operation to get details about a table, such as its fields and indexes.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation only for database instances whose control mode is Security Collaboration.</para>
+        /// <para>Only database instances in the Security Collaboration control mode can call this API.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -22638,12 +24542,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of columns and indexes in a table.</para>
+        /// <para>Call the GetMetaTableDetailInfo operation to get details about a table, such as its fields and indexes.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation only for database instances whose control mode is Security Collaboration.</para>
+        /// <para>Only database instances in the Security Collaboration control mode can call this API.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -22693,12 +24597,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of columns and indexes in a table.</para>
+        /// <para>Call the GetMetaTableDetailInfo operation to get details about a table, such as its fields and indexes.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation only for database instances whose control mode is Security Collaboration.</para>
+        /// <para>Only database instances in the Security Collaboration control mode can call this API.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -22716,12 +24620,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of columns and indexes in a table.</para>
+        /// <para>Call the GetMetaTableDetailInfo operation to get details about a table, such as its fields and indexes.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation only for database instances whose control mode is Security Collaboration.</para>
+        /// <para>Only database instances in the Security Collaboration control mode can call this API.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -23066,6 +24970,11 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
         /// <para>Queries the download URL of the attachment of a ticket.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>You can call this operation to obtain the download URL of an attachment only if the attachment was uploaded when the order was created. &gt; You can call the <a href="https://help.aliyun.com/document_detail/465868.html">GetOrderBaseInfo</a> operation and check whether the AttachmentKey parameter is returned to determine whether an attachment was uploaded when the order was created.</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// GetOrderAttachmentFileRequest
         /// </param>
@@ -23111,6 +25020,11 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
         /// <summary>
         /// <para>Queries the download URL of the attachment of a ticket.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>You can call this operation to obtain the download URL of an attachment only if the attachment was uploaded when the order was created. &gt; You can call the <a href="https://help.aliyun.com/document_detail/465868.html">GetOrderBaseInfo</a> operation and check whether the AttachmentKey parameter is returned to determine whether an attachment was uploaded when the order was created.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// GetOrderAttachmentFileRequest
@@ -23158,6 +25072,11 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
         /// <para>Queries the download URL of the attachment of a ticket.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>You can call this operation to obtain the download URL of an attachment only if the attachment was uploaded when the order was created. &gt; You can call the <a href="https://help.aliyun.com/document_detail/465868.html">GetOrderBaseInfo</a> operation and check whether the AttachmentKey parameter is returned to determine whether an attachment was uploaded when the order was created.</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// GetOrderAttachmentFileRequest
         /// </param>
@@ -23175,6 +25094,11 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
         /// <summary>
         /// <para>Queries the download URL of the attachment of a ticket.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>You can call this operation to obtain the download URL of an attachment only if the attachment was uploaded when the order was created. &gt; You can call the <a href="https://help.aliyun.com/document_detail/465868.html">GetOrderBaseInfo</a> operation and check whether the AttachmentKey parameter is returned to determine whether an attachment was uploaded when the order was created.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// GetOrderAttachmentFileRequest
@@ -23559,12 +25483,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a ticket that applies for permissions.</para>
+        /// <para>Invoke GetPermApplyOrderDetail to obtain the ticket details of a permission request.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to query the information about tickets that apply for permissions on databases, tables, and sensitive columns.</para>
+        /// <para>This API is applicable for obtaining permissions for: <b>database-permission</b>, <b>table-permission</b>, and <b>sensitive column-permission</b>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -23610,12 +25534,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a ticket that applies for permissions.</para>
+        /// <para>Invoke GetPermApplyOrderDetail to obtain the ticket details of a permission request.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to query the information about tickets that apply for permissions on databases, tables, and sensitive columns.</para>
+        /// <para>This API is applicable for obtaining permissions for: <b>database-permission</b>, <b>table-permission</b>, and <b>sensitive column-permission</b>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -23661,12 +25585,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a ticket that applies for permissions.</para>
+        /// <para>Invoke GetPermApplyOrderDetail to obtain the ticket details of a permission request.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to query the information about tickets that apply for permissions on databases, tables, and sensitive columns.</para>
+        /// <para>This API is applicable for obtaining permissions for: <b>database-permission</b>, <b>table-permission</b>, and <b>sensitive column-permission</b>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -23684,12 +25608,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a ticket that applies for permissions.</para>
+        /// <para>Invoke GetPermApplyOrderDetail to obtain the ticket details of a permission request.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to query the information about tickets that apply for permissions on databases, tables, and sensitive columns.</para>
+        /// <para>This API is applicable for obtaining permissions for: <b>database-permission</b>, <b>table-permission</b>, and <b>sensitive column-permission</b>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -24787,7 +26711,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the analysis result of a schema synchronization task.</para>
+        /// <para>Retrieves the analysis results of a schema synchronization task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -24845,7 +26769,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the analysis result of a schema synchronization task.</para>
+        /// <para>Retrieves the analysis results of a schema synchronization task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -24903,7 +26827,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the analysis result of a schema synchronization task.</para>
+        /// <para>Retrieves the analysis results of a schema synchronization task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -24921,7 +26845,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the analysis result of a schema synchronization task.</para>
+        /// <para>Retrieves the analysis results of a schema synchronization task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -25195,12 +27119,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询表的字段知识列表，包含字段元信息、业务描述、安全信息等</para>
+        /// <para>Queries the field knowledge list of a table, including field metadata, business descriptions, and security information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>查询表的字段知识列表，返回每个字段的元信息（类型、可空、自增等）、业务描述、术语、数据标准、安全等级与索引信息</para>
+        /// <para>Queries the field knowledge list of a table and returns the metadata (such as type, nullability, and auto-increment), business description, terms, data standards, security level, and index information for each field.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -25246,12 +27170,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询表的字段知识列表，包含字段元信息、业务描述、安全信息等</para>
+        /// <para>Queries the field knowledge list of a table, including field metadata, business descriptions, and security information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>查询表的字段知识列表，返回每个字段的元信息（类型、可空、自增等）、业务描述、术语、数据标准、安全等级与索引信息</para>
+        /// <para>Queries the field knowledge list of a table and returns the metadata (such as type, nullability, and auto-increment), business description, terms, data standards, security level, and index information for each field.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -25297,12 +27221,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询表的字段知识列表，包含字段元信息、业务描述、安全信息等</para>
+        /// <para>Queries the field knowledge list of a table, including field metadata, business descriptions, and security information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>查询表的字段知识列表，返回每个字段的元信息（类型、可空、自增等）、业务描述、术语、数据标准、安全等级与索引信息</para>
+        /// <para>Queries the field knowledge list of a table and returns the metadata (such as type, nullability, and auto-increment), business description, terms, data standards, security level, and index information for each field.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -25320,12 +27244,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询表的字段知识列表，包含字段元信息、业务描述、安全信息等</para>
+        /// <para>Queries the field knowledge list of a table, including field metadata, business descriptions, and security information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>查询表的字段知识列表，返回每个字段的元信息（类型、可空、自增等）、业务描述、术语、数据标准、安全等级与索引信息</para>
+        /// <para>Queries the field knowledge list of a table and returns the metadata (such as type, nullability, and auto-increment), business description, terms, data standards, security level, and index information for each field.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -25599,7 +27523,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about the project and change base database of a schema design ticket, such as the state of the ticket, the ID of the user who created the ticket, and the name and ID of the change base database.</para>
+        /// <para>Retrieves the project information of a specified schema design ticket and the information about the baseline database for changes in the ticket, including the status of the schema design ticket, the ID of the ticket creator, and the name and ID of the baseline database.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -25645,7 +27569,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about the project and change base database of a schema design ticket, such as the state of the ticket, the ID of the user who created the ticket, and the name and ID of the change base database.</para>
+        /// <para>Retrieves the project information of a specified schema design ticket and the information about the baseline database for changes in the ticket, including the status of the schema design ticket, the ID of the ticket creator, and the name and ID of the baseline database.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -25691,7 +27615,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about the project and change base database of a schema design ticket, such as the state of the ticket, the ID of the user who created the ticket, and the name and ID of the change base database.</para>
+        /// <para>Retrieves the project information of a specified schema design ticket and the information about the baseline database for changes in the ticket, including the status of the schema design ticket, the ID of the ticket creator, and the name and ID of the baseline database.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -25709,7 +27633,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about the project and change base database of a schema design ticket, such as the state of the ticket, the ID of the user who created the ticket, and the name and ID of the change base database.</para>
+        /// <para>Retrieves the project information of a specified schema design ticket and the information about the baseline database for changes in the ticket, including the status of the schema design ticket, the ID of the ticket creator, and the name and ID of the baseline database.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -25727,12 +27651,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询表的业务知识/使用说明（业务描述、摘要、关联资产）</para>
+        /// <para>Queries the business knowledge and usage instructions of a table, including the business description, summary, and associated assets.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>查询表的业务知识/使用说明，返回 AI 增强业务描述、表业务摘要、关联资产列表，用于辅助语义找表与表用法说明</para>
+        /// <para>Queries the business knowledge and usage instructions of a table. Returns AI-enhanced business descriptions, table business summaries, and a list of associated assets to assist with semantic table search and table usage instructions.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -25778,12 +27702,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询表的业务知识/使用说明（业务描述、摘要、关联资产）</para>
+        /// <para>Queries the business knowledge and usage instructions of a table, including the business description, summary, and associated assets.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>查询表的业务知识/使用说明，返回 AI 增强业务描述、表业务摘要、关联资产列表，用于辅助语义找表与表用法说明</para>
+        /// <para>Queries the business knowledge and usage instructions of a table. Returns AI-enhanced business descriptions, table business summaries, and a list of associated assets to assist with semantic table search and table usage instructions.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -25829,12 +27753,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询表的业务知识/使用说明（业务描述、摘要、关联资产）</para>
+        /// <para>Queries the business knowledge and usage instructions of a table, including the business description, summary, and associated assets.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>查询表的业务知识/使用说明，返回 AI 增强业务描述、表业务摘要、关联资产列表，用于辅助语义找表与表用法说明</para>
+        /// <para>Queries the business knowledge and usage instructions of a table. Returns AI-enhanced business descriptions, table business summaries, and a list of associated assets to assist with semantic table search and table usage instructions.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -25852,12 +27776,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询表的业务知识/使用说明（业务描述、摘要、关联资产）</para>
+        /// <para>Queries the business knowledge and usage instructions of a table, including the business description, summary, and associated assets.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>查询表的业务知识/使用说明，返回 AI 增强业务描述、表业务摘要、关联资产列表，用于辅助语义找表与表用法说明</para>
+        /// <para>Queries the business knowledge and usage instructions of a table. Returns AI-enhanced business descriptions, table business summaries, and a list of associated assets to assist with semantic table search and table usage instructions.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -25875,12 +27799,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询表的资产知识详情，包含表元信息、业务描述、字段列表等</para>
+        /// <para>Queries the asset knowledge details of a table, including table metadata, business descriptions, and field lists.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>查询表的资产知识详情，返回表的基本元信息、AI 增强的业务描述、汇总信息以及字段知识列表</para>
+        /// <para>Queries the asset knowledge details of a table and returns the basic metadata, AI-enhanced business descriptions, summary information, and field knowledge list of the table.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -25926,12 +27850,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询表的资产知识详情，包含表元信息、业务描述、字段列表等</para>
+        /// <para>Queries the asset knowledge details of a table, including table metadata, business descriptions, and field lists.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>查询表的资产知识详情，返回表的基本元信息、AI 增强的业务描述、汇总信息以及字段知识列表</para>
+        /// <para>Queries the asset knowledge details of a table and returns the basic metadata, AI-enhanced business descriptions, summary information, and field knowledge list of the table.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -25977,12 +27901,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询表的资产知识详情，包含表元信息、业务描述、字段列表等</para>
+        /// <para>Queries the asset knowledge details of a table, including table metadata, business descriptions, and field lists.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>查询表的资产知识详情，返回表的基本元信息、AI 增强的业务描述、汇总信息以及字段知识列表</para>
+        /// <para>Queries the asset knowledge details of a table and returns the basic metadata, AI-enhanced business descriptions, summary information, and field knowledge list of the table.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -26000,12 +27924,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询表的资产知识详情，包含表元信息、业务描述、字段列表等</para>
+        /// <para>Queries the asset knowledge details of a table, including table metadata, business descriptions, and field lists.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>查询表的资产知识详情，返回表的基本元信息、AI 增强的业务描述、汇总信息以及字段知识列表</para>
+        /// <para>Queries the asset knowledge details of a table and returns the basic metadata, AI-enhanced business descriptions, summary information, and field knowledge list of the table.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -26023,12 +27947,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Gets metadata knowledge for a specified GUID.</para>
+        /// <para>Retrieves metadata knowledge for a specified GUID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API can be called only for database instances that are enabled for security hosting.</para>
+        /// <para>You can call this API only for database instances that have security hosting enabled.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -26078,12 +28002,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Gets metadata knowledge for a specified GUID.</para>
+        /// <para>Retrieves metadata knowledge for a specified GUID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API can be called only for database instances that are enabled for security hosting.</para>
+        /// <para>You can call this API only for database instances that have security hosting enabled.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -26133,12 +28057,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Gets metadata knowledge for a specified GUID.</para>
+        /// <para>Retrieves metadata knowledge for a specified GUID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API can be called only for database instances that are enabled for security hosting.</para>
+        /// <para>You can call this API only for database instances that have security hosting enabled.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -26156,12 +28080,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Gets metadata knowledge for a specified GUID.</para>
+        /// <para>Retrieves metadata knowledge for a specified GUID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API can be called only for database instances that are enabled for security hosting.</para>
+        /// <para>You can call this API only for database instances that have security hosting enabled.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -26827,7 +28751,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about a user.</para>
+        /// <para>Retrieves the information of a specific user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -26877,7 +28801,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about a user.</para>
+        /// <para>Retrieves the information of a specific user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -26927,7 +28851,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about a user.</para>
+        /// <para>Retrieves the information of a specific user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -26945,7 +28869,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about a user.</para>
+        /// <para>Retrieves the information of a specific user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -27083,7 +29007,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the information of a file upload task.</para>
+        /// <para>Retrieves the task information for an uploaded attachment.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -27129,7 +29053,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the information of a file upload task.</para>
+        /// <para>Retrieves the task information for an uploaded attachment.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -27175,7 +29099,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the information of a file upload task.</para>
+        /// <para>Retrieves the task information for an uploaded attachment.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -27193,7 +29117,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the information of a file upload task.</para>
+        /// <para>Retrieves the task information for an uploaded attachment.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -27211,7 +29135,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a workspace.</para>
+        /// <para>Retrieves the details of a workspace.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -27253,7 +29177,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a workspace.</para>
+        /// <para>Retrieves the details of a workspace.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -27295,7 +29219,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a workspace.</para>
+        /// <para>Retrieves the details of a workspace.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -27313,7 +29237,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a workspace.</para>
+        /// <para>Retrieves the details of a workspace.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -27331,12 +29255,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Grants permissions on resources to users by using a permission template.</para>
+        /// <para>Grants the resource permissions in a permission template to users.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You must be a database administrator (DBA) or a Data Management (DMS) administrator. For more information about how to view system roles, see <a href="https://help.aliyun.com/document_detail/324212.html">View system roles</a>.</para>
+        /// <para>Your system role in Data Management (DMS) is Administrator or DBA. For more information about how to view your system role, see <a href="https://help.aliyun.com/document_detail/324212.html">View my system roles</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -27394,12 +29318,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Grants permissions on resources to users by using a permission template.</para>
+        /// <para>Grants the resource permissions in a permission template to users.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You must be a database administrator (DBA) or a Data Management (DMS) administrator. For more information about how to view system roles, see <a href="https://help.aliyun.com/document_detail/324212.html">View system roles</a>.</para>
+        /// <para>Your system role in Data Management (DMS) is Administrator or DBA. For more information about how to view your system role, see <a href="https://help.aliyun.com/document_detail/324212.html">View my system roles</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -27457,12 +29381,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Grants permissions on resources to users by using a permission template.</para>
+        /// <para>Grants the resource permissions in a permission template to users.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You must be a database administrator (DBA) or a Data Management (DMS) administrator. For more information about how to view system roles, see <a href="https://help.aliyun.com/document_detail/324212.html">View system roles</a>.</para>
+        /// <para>Your system role in Data Management (DMS) is Administrator or DBA. For more information about how to view your system role, see <a href="https://help.aliyun.com/document_detail/324212.html">View my system roles</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -27480,12 +29404,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Grants permissions on resources to users by using a permission template.</para>
+        /// <para>Grants the resource permissions in a permission template to users.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You must be a database administrator (DBA) or a Data Management (DMS) administrator. For more information about how to view system roles, see <a href="https://help.aliyun.com/document_detail/324212.html">View system roles</a>.</para>
+        /// <para>Your system role in Data Management (DMS) is Administrator or DBA. For more information about how to view your system role, see <a href="https://help.aliyun.com/document_detail/324212.html">View my system roles</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -28119,6 +30043,154 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Lists the asset category tree (up to 4 levels) to confirm the target folder ID before mounting.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Lists the asset category tree (up to 4 levels) to confirm the target folder ID before mounting.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListAssetCategoriesRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListAssetCategoriesResponse
+        /// </returns>
+        public ListAssetCategoriesResponse ListAssetCategoriesWithOptions(ListAssetCategoriesRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ParentCategoryId))
+            {
+                query["ParentCategoryId"] = request.ParentCategoryId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Tid))
+            {
+                query["Tid"] = request.Tid;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListAssetCategories",
+                Version = "2018-11-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListAssetCategoriesResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Lists the asset category tree (up to 4 levels) to confirm the target folder ID before mounting.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Lists the asset category tree (up to 4 levels) to confirm the target folder ID before mounting.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListAssetCategoriesRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListAssetCategoriesResponse
+        /// </returns>
+        public async Task<ListAssetCategoriesResponse> ListAssetCategoriesWithOptionsAsync(ListAssetCategoriesRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ParentCategoryId))
+            {
+                query["ParentCategoryId"] = request.ParentCategoryId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Tid))
+            {
+                query["Tid"] = request.Tid;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListAssetCategories",
+                Version = "2018-11-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListAssetCategoriesResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Lists the asset category tree (up to 4 levels) to confirm the target folder ID before mounting.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Lists the asset category tree (up to 4 levels) to confirm the target folder ID before mounting.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListAssetCategoriesRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListAssetCategoriesResponse
+        /// </returns>
+        public ListAssetCategoriesResponse ListAssetCategories(ListAssetCategoriesRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return ListAssetCategoriesWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Lists the asset category tree (up to 4 levels) to confirm the target folder ID before mounting.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Lists the asset category tree (up to 4 levels) to confirm the target folder ID before mounting.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListAssetCategoriesRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListAssetCategoriesResponse
+        /// </returns>
+        public async Task<ListAssetCategoriesResponse> ListAssetCategoriesAsync(ListAssetCategoriesRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await ListAssetCategoriesWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Queries the information about permission templates, including the template creator, template name, and total number of templates.</para>
         /// </summary>
         /// 
@@ -28439,7 +30511,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the instances on which the specified user has permissions.</para>
+        /// <para>Queries the list of instances accessible to a specified user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -28505,7 +30577,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the instances on which the specified user has permissions.</para>
+        /// <para>Queries the list of instances accessible to a specified user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -28571,7 +30643,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the instances on which the specified user has permissions.</para>
+        /// <para>Queries the list of instances accessible to a specified user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -28589,7 +30661,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the instances on which the specified user has permissions.</para>
+        /// <para>Queries the list of instances accessible to a specified user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -28607,7 +30679,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of users that have permissions on the specified database.</para>
+        /// <para>Queries the list of users who have permissions on a specified database.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -28669,7 +30741,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of users that have permissions on the specified database.</para>
+        /// <para>Queries the list of users who have permissions on a specified database.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -28731,7 +30803,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of users that have permissions on the specified database.</para>
+        /// <para>Queries the list of users who have permissions on a specified database.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -28749,7 +30821,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of users that have permissions on the specified database.</para>
+        /// <para>Queries the list of users who have permissions on a specified database.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -28767,7 +30839,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of users that have permissions on the specified instance.</para>
+        /// <para>Retrieves the list of users who have permissions on a specified instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -28825,7 +30897,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of users that have permissions on the specified instance.</para>
+        /// <para>Retrieves the list of users who have permissions on a specified instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -28883,7 +30955,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of users that have permissions on the specified instance.</para>
+        /// <para>Retrieves the list of users who have permissions on a specified instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -28901,7 +30973,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of users that have permissions on the specified instance.</para>
+        /// <para>Retrieves the list of users who have permissions on a specified instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -28915,6 +30987,178 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await ListAuthorizedUsersForInstanceWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Lists the mounted table assets and the current directory mount path under a specified category.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Lists the mounted table assets and the current directory mount path under a specified category.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListCategoryMountedTablesRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListCategoryMountedTablesResponse
+        /// </returns>
+        public ListCategoryMountedTablesResponse ListCategoryMountedTablesWithOptions(ListCategoryMountedTablesRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CategoryId))
+            {
+                query["CategoryId"] = request.CategoryId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DbId))
+            {
+                query["DbId"] = request.DbId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Offset))
+            {
+                query["Offset"] = request.Offset;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Size))
+            {
+                query["Size"] = request.Size;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Tid))
+            {
+                query["Tid"] = request.Tid;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListCategoryMountedTables",
+                Version = "2018-11-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListCategoryMountedTablesResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Lists the mounted table assets and the current directory mount path under a specified category.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Lists the mounted table assets and the current directory mount path under a specified category.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListCategoryMountedTablesRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListCategoryMountedTablesResponse
+        /// </returns>
+        public async Task<ListCategoryMountedTablesResponse> ListCategoryMountedTablesWithOptionsAsync(ListCategoryMountedTablesRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CategoryId))
+            {
+                query["CategoryId"] = request.CategoryId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DbId))
+            {
+                query["DbId"] = request.DbId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Offset))
+            {
+                query["Offset"] = request.Offset;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Size))
+            {
+                query["Size"] = request.Size;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Tid))
+            {
+                query["Tid"] = request.Tid;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListCategoryMountedTables",
+                Version = "2018-11-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListCategoryMountedTablesResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Lists the mounted table assets and the current directory mount path under a specified category.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Lists the mounted table assets and the current directory mount path under a specified category.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListCategoryMountedTablesRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListCategoryMountedTablesResponse
+        /// </returns>
+        public ListCategoryMountedTablesResponse ListCategoryMountedTables(ListCategoryMountedTablesRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return ListCategoryMountedTablesWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Lists the mounted table assets and the current directory mount path under a specified category.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Lists the mounted table assets and the current directory mount path under a specified category.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListCategoryMountedTablesRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListCategoryMountedTablesResponse
+        /// </returns>
+        public async Task<ListCategoryMountedTablesResponse> ListCategoryMountedTablesAsync(ListCategoryMountedTablesRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await ListCategoryMountedTablesWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -29483,7 +31727,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of an SQL task.</para>
+        /// <para>Retrieves a list of SQL task details.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -29537,7 +31781,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of an SQL task.</para>
+        /// <para>Retrieves a list of SQL task details.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -29591,7 +31835,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of an SQL task.</para>
+        /// <para>Retrieves a list of SQL task details.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -29609,7 +31853,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of an SQL task.</para>
+        /// <para>Retrieves a list of SQL task details.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -29755,12 +31999,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the databases that are involved in the precheck of a data change ticket.</para>
+        /// <para>Queries the list of databases in the precheck phase of a data change ticket.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For more information about the Normal Data Modify feature, see <a href="https://help.aliyun.com/document_detail/58419.html">Change regular data</a>.</para>
+        /// <para>For more information about this feature, see <a href="https://help.aliyun.com/document_detail/58419.html">Regular data change</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -29814,12 +32058,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the databases that are involved in the precheck of a data change ticket.</para>
+        /// <para>Queries the list of databases in the precheck phase of a data change ticket.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For more information about the Normal Data Modify feature, see <a href="https://help.aliyun.com/document_detail/58419.html">Change regular data</a>.</para>
+        /// <para>For more information about this feature, see <a href="https://help.aliyun.com/document_detail/58419.html">Regular data change</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -29873,12 +32117,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the databases that are involved in the precheck of a data change ticket.</para>
+        /// <para>Queries the list of databases in the precheck phase of a data change ticket.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For more information about the Normal Data Modify feature, see <a href="https://help.aliyun.com/document_detail/58419.html">Change regular data</a>.</para>
+        /// <para>For more information about this feature, see <a href="https://help.aliyun.com/document_detail/58419.html">Regular data change</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -29896,12 +32140,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the databases that are involved in the precheck of a data change ticket.</para>
+        /// <para>Queries the list of databases in the precheck phase of a data change ticket.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For more information about the Normal Data Modify feature, see <a href="https://help.aliyun.com/document_detail/58419.html">Change regular data</a>.</para>
+        /// <para>For more information about this feature, see <a href="https://help.aliyun.com/document_detail/58419.html">Regular data change</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -29919,12 +32163,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about SQL statements that are involved in the precheck of a data change ticket.</para>
+        /// <para>Retrieves the list of SQL statements in the precheck phase of a data change ticket.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For more information about the Normal Data Modify feature, see <a href="https://help.aliyun.com/document_detail/58419.html">Change regular data</a>.</para>
+        /// <para>For more information about this feature, see <a href="https://help.aliyun.com/document_detail/58419.html">Regular data change</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -29982,12 +32226,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about SQL statements that are involved in the precheck of a data change ticket.</para>
+        /// <para>Retrieves the list of SQL statements in the precheck phase of a data change ticket.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For more information about the Normal Data Modify feature, see <a href="https://help.aliyun.com/document_detail/58419.html">Change regular data</a>.</para>
+        /// <para>For more information about this feature, see <a href="https://help.aliyun.com/document_detail/58419.html">Regular data change</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -30045,12 +32289,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about SQL statements that are involved in the precheck of a data change ticket.</para>
+        /// <para>Retrieves the list of SQL statements in the precheck phase of a data change ticket.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For more information about the Normal Data Modify feature, see <a href="https://help.aliyun.com/document_detail/58419.html">Change regular data</a>.</para>
+        /// <para>For more information about this feature, see <a href="https://help.aliyun.com/document_detail/58419.html">Regular data change</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -30068,12 +32312,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about SQL statements that are involved in the precheck of a data change ticket.</para>
+        /// <para>Retrieves the list of SQL statements in the precheck phase of a data change ticket.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For more information about the Normal Data Modify feature, see <a href="https://help.aliyun.com/document_detail/58419.html">Change regular data</a>.</para>
+        /// <para>For more information about this feature, see <a href="https://help.aliyun.com/document_detail/58419.html">Regular data change</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -30091,12 +32335,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the precheck information of SQL statements used for data import in a ticket.</para>
+        /// <para>Retrieves the details of pre-check SQL statements for data import.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation only if the data is imported in security mode in your data import ticket.</para>
+        /// <para>This API operation is supported only for data import tickets in safe mode. Data import in express pattern is not supported.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -30158,12 +32402,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the precheck information of SQL statements used for data import in a ticket.</para>
+        /// <para>Retrieves the details of pre-check SQL statements for data import.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation only if the data is imported in security mode in your data import ticket.</para>
+        /// <para>This API operation is supported only for data import tickets in safe mode. Data import in express pattern is not supported.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -30225,12 +32469,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the precheck information of SQL statements used for data import in a ticket.</para>
+        /// <para>Retrieves the details of pre-check SQL statements for data import.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation only if the data is imported in security mode in your data import ticket.</para>
+        /// <para>This API operation is supported only for data import tickets in safe mode. Data import in express pattern is not supported.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -30248,12 +32492,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the precheck information of SQL statements used for data import in a ticket.</para>
+        /// <para>Retrieves the details of pre-check SQL statements for data import.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation only if the data is imported in security mode in your data import ticket.</para>
+        /// <para>This API operation is supported only for data import tickets in safe mode. Data import in express pattern is not supported.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -30271,12 +32515,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the types of SQL statements used for data import in a ticket.</para>
+        /// <para>Retrieves the SQL types for data import.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation only if the data is imported in security mode in your data import ticket.</para>
+        /// <para>This API operation is supported only for data import tickets whose import pattern is safe mode. It does not support data import in express pattern.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -30322,12 +32566,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the types of SQL statements used for data import in a ticket.</para>
+        /// <para>Retrieves the SQL types for data import.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation only if the data is imported in security mode in your data import ticket.</para>
+        /// <para>This API operation is supported only for data import tickets whose import pattern is safe mode. It does not support data import in express pattern.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -30373,12 +32617,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the types of SQL statements used for data import in a ticket.</para>
+        /// <para>Retrieves the SQL types for data import.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation only if the data is imported in security mode in your data import ticket.</para>
+        /// <para>This API operation is supported only for data import tickets whose import pattern is safe mode. It does not support data import in express pattern.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -30396,12 +32640,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the types of SQL statements used for data import in a ticket.</para>
+        /// <para>Retrieves the SQL types for data import.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation only if the data is imported in security mode in your data import ticket.</para>
+        /// <para>This API operation is supported only for data import tickets whose import pattern is safe mode. It does not support data import in express pattern.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -30563,7 +32807,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of databases in the data lake.</para>
+        /// <para>Retrieves the list of databases in a data lake.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -30629,7 +32873,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of databases in the data lake.</para>
+        /// <para>Retrieves the list of databases in a data lake.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -30695,7 +32939,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of databases in the data lake.</para>
+        /// <para>Retrieves the list of databases in a data lake.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -30713,7 +32957,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of databases in the data lake.</para>
+        /// <para>Retrieves the list of databases in a data lake.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -30731,7 +32975,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of functions in a data lake.</para>
+        /// <para>Queries data lake functions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -30801,7 +33045,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of functions in a data lake.</para>
+        /// <para>Queries data lake functions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -30871,7 +33115,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of functions in a data lake.</para>
+        /// <para>Queries data lake functions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -30889,7 +33133,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of functions in a data lake.</para>
+        /// <para>Queries data lake functions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -31083,7 +33327,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of partitions of a table in a data lake.</para>
+        /// <para>Retrieves the list of partitions for a data lake table.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -31165,7 +33409,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of partitions of a table in a data lake.</para>
+        /// <para>Retrieves the list of partitions for a data lake table.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -31247,7 +33491,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of partitions of a table in a data lake.</para>
+        /// <para>Retrieves the list of partitions for a data lake table.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -31265,7 +33509,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of partitions of a table in a data lake.</para>
+        /// <para>Retrieves the list of partitions for a data lake table.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -31283,7 +33527,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of partitions of a table in a data lake based on filter conditions.</para>
+        /// <para>Retrieves a list of partitions for a data lake table based on filter conditions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -31359,7 +33603,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of partitions of a table in a data lake based on filter conditions.</para>
+        /// <para>Retrieves a list of partitions for a data lake table based on filter conditions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -31435,7 +33679,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of partitions of a table in a data lake based on filter conditions.</para>
+        /// <para>Retrieves a list of partitions for a data lake table based on filter conditions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -31453,7 +33697,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of partitions of a table in a data lake based on filter conditions.</para>
+        /// <para>Retrieves a list of partitions for a data lake table based on filter conditions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -31471,7 +33715,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of partition names of a table in a data lake.</para>
+        /// <para>Retrieves a list of partition names for a data lake table.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -31541,7 +33785,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of partition names of a table in a data lake.</para>
+        /// <para>Retrieves a list of partition names for a data lake table.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -31611,7 +33855,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of partition names of a table in a data lake.</para>
+        /// <para>Retrieves a list of partition names for a data lake table.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -31629,7 +33873,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of partition names of a table in a data lake.</para>
+        /// <para>Retrieves a list of partition names for a data lake table.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -31647,7 +33891,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of tables in a data lake.</para>
+        /// <para>Retrieves a list of data lake tables.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -31721,7 +33965,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of tables in a data lake.</para>
+        /// <para>Retrieves a list of data lake tables.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -31795,7 +34039,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of tables in a data lake.</para>
+        /// <para>Retrieves a list of data lake tables.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -31813,7 +34057,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of tables in a data lake.</para>
+        /// <para>Retrieves a list of data lake tables.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -32015,7 +34259,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries basic information about tables in the data lake.</para>
+        /// <para>Retrieves the basic information of tables in a data lake.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -32085,7 +34329,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries basic information about tables in the data lake.</para>
+        /// <para>Retrieves the basic information of tables in a data lake.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -32155,7 +34399,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries basic information about tables in the data lake.</para>
+        /// <para>Retrieves the basic information of tables in a data lake.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -32173,7 +34417,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries basic information about tables in the data lake.</para>
+        /// <para>Retrieves the basic information of tables in a data lake.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -32191,7 +34435,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the permissions of users on a database.</para>
+        /// <para>Queries the details of user permissions for a specified database.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -32257,7 +34501,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the permissions of users on a database.</para>
+        /// <para>Queries the details of user permissions for a specified database.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -32323,7 +34567,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the permissions of users on a database.</para>
+        /// <para>Queries the details of user permissions for a specified database.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -32341,7 +34585,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the permissions of users on a database.</para>
+        /// <para>Queries the details of user permissions for a specified database.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -32359,7 +34603,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the databases in a database instance.</para>
+        /// <para>Queries the details of the databases in an instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -32417,7 +34661,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the databases in a database instance.</para>
+        /// <para>Queries the details of the databases in an instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -32475,7 +34719,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the databases in a database instance.</para>
+        /// <para>Queries the details of the databases in an instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -32493,7 +34737,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the databases in a database instance.</para>
+        /// <para>Queries the details of the databases in an instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -33127,8 +35371,13 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the indexes of a table.</para>
+        /// <para>Retrieves the index information of a table.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Only database instances in the Secure Collaboration control mode can call this API.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// ListIndexesRequest
@@ -33177,8 +35426,13 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the indexes of a table.</para>
+        /// <para>Retrieves the index information of a table.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Only database instances in the Secure Collaboration control mode can call this API.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// ListIndexesRequest
@@ -33227,8 +35481,13 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the indexes of a table.</para>
+        /// <para>Retrieves the index information of a table.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Only database instances in the Secure Collaboration control mode can call this API.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// ListIndexesRequest
@@ -33245,8 +35504,13 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the indexes of a table.</para>
+        /// <para>Retrieves the index information of a table.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Only database instances in the Secure Collaboration control mode can call this API.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// ListIndexesRequest
@@ -33431,7 +35695,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the permissions of a user on an instance.</para>
+        /// <para>Queries the user permissions for an instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -33489,7 +35753,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the permissions of a user on an instance.</para>
+        /// <para>Queries the user permissions for an instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -33547,7 +35811,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the permissions of a user on an instance.</para>
+        /// <para>Queries the user permissions for an instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -33565,7 +35829,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the permissions of a user on an instance.</para>
+        /// <para>Queries the user permissions for an instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -33583,7 +35847,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about database instances.</para>
+        /// <para>Retrieves a list of instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -33640,6 +35904,10 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
             {
                 query["SearchKey"] = request.SearchKey;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SellTrust))
+            {
+                query["SellTrust"] = request.SellTrust;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Tid))
             {
                 query["Tid"] = request.Tid;
@@ -33665,7 +35933,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about database instances.</para>
+        /// <para>Retrieves a list of instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -33722,6 +35990,10 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
             {
                 query["SearchKey"] = request.SearchKey;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SellTrust))
+            {
+                query["SellTrust"] = request.SellTrust;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Tid))
             {
                 query["Tid"] = request.Tid;
@@ -33747,7 +36019,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about database instances.</para>
+        /// <para>Retrieves a list of instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -33765,7 +36037,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about database instances.</para>
+        /// <para>Retrieves a list of instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -33783,12 +36055,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>分页查询资产盘点任务历史列表</para>
+        /// <para>Performs a paging query on the historical list of asset inventory tasks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>对应控制台 /knowledge/job/inventory/list，分页查询当前租户下的资产盘点任务历史，支持按任务 ID、创建人关键词及状态筛选</para>
+        /// <para>Corresponds to the /knowledge/job/inventory/list page in the console. Performs a paging query on the history of asset inventory tasks for the current tenant and supports filtering by task ID, creator keyword, and status.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -33850,12 +36122,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>分页查询资产盘点任务历史列表</para>
+        /// <para>Performs a paging query on the historical list of asset inventory tasks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>对应控制台 /knowledge/job/inventory/list，分页查询当前租户下的资产盘点任务历史，支持按任务 ID、创建人关键词及状态筛选</para>
+        /// <para>Corresponds to the /knowledge/job/inventory/list page in the console. Performs a paging query on the history of asset inventory tasks for the current tenant and supports filtering by task ID, creator keyword, and status.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -33917,12 +36189,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>分页查询资产盘点任务历史列表</para>
+        /// <para>Performs a paging query on the historical list of asset inventory tasks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>对应控制台 /knowledge/job/inventory/list，分页查询当前租户下的资产盘点任务历史，支持按任务 ID、创建人关键词及状态筛选</para>
+        /// <para>Corresponds to the /knowledge/job/inventory/list page in the console. Performs a paging query on the history of asset inventory tasks for the current tenant and supports filtering by task ID, creator keyword, and status.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -33940,12 +36212,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>分页查询资产盘点任务历史列表</para>
+        /// <para>Performs a paging query on the historical list of asset inventory tasks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>对应控制台 /knowledge/job/inventory/list，分页查询当前租户下的资产盘点任务历史，支持按任务 ID、创建人关键词及状态筛选</para>
+        /// <para>Corresponds to the /knowledge/job/inventory/list page in the console. Performs a paging query on the history of asset inventory tasks for the current tenant and supports filtering by task ID, creator keyword, and status.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -33963,14 +36235,14 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about task flows in the business scenarios of a workspace in Data Management (DMS).</para>
+        /// <para>Queries the task flow list corresponding to business scenarios in a DMS data warehouse development project workspace.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  Before you call this operation, make sure that you have the access permissions on the workspace. If you do not have the access permissions on the workspace, you can contact a DMS administrator, database administrator (DBA), or workspace administrator to add you as a member of the workspace. The <a href="https://help.aliyun.com/document_detail/424759.html">AddLhMembers</a> operation can be called to add a workspace member.</para>
         /// <list type="bullet">
-        /// <item><description>If you are a DMS administrator or a workspace administrator, you can query the business scenarios and task flows related to a user in a workspace based on the user ID.</description></item>
+        /// <item><description>Before you begin: You must have access permissions on the target project workspace. If you do not have access permissions on the project workspace, a DMS administrator, DBA, or storage management administrator can invoke <a href="https://help.aliyun.com/document_detail/424759.html">AddLhMembers</a> to add you as a member of the target project workspace.</description></item>
+        /// <item><description>Additional information: If your user role is DMS administrator or storage management administrator, you can specify a user ID to query the common scenarios and node flow list associated with that user in a project workspace.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -34021,14 +36293,14 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about task flows in the business scenarios of a workspace in Data Management (DMS).</para>
+        /// <para>Queries the task flow list corresponding to business scenarios in a DMS data warehouse development project workspace.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  Before you call this operation, make sure that you have the access permissions on the workspace. If you do not have the access permissions on the workspace, you can contact a DMS administrator, database administrator (DBA), or workspace administrator to add you as a member of the workspace. The <a href="https://help.aliyun.com/document_detail/424759.html">AddLhMembers</a> operation can be called to add a workspace member.</para>
         /// <list type="bullet">
-        /// <item><description>If you are a DMS administrator or a workspace administrator, you can query the business scenarios and task flows related to a user in a workspace based on the user ID.</description></item>
+        /// <item><description>Before you begin: You must have access permissions on the target project workspace. If you do not have access permissions on the project workspace, a DMS administrator, DBA, or storage management administrator can invoke <a href="https://help.aliyun.com/document_detail/424759.html">AddLhMembers</a> to add you as a member of the target project workspace.</description></item>
+        /// <item><description>Additional information: If your user role is DMS administrator or storage management administrator, you can specify a user ID to query the common scenarios and node flow list associated with that user in a project workspace.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -34079,14 +36351,14 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about task flows in the business scenarios of a workspace in Data Management (DMS).</para>
+        /// <para>Queries the task flow list corresponding to business scenarios in a DMS data warehouse development project workspace.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  Before you call this operation, make sure that you have the access permissions on the workspace. If you do not have the access permissions on the workspace, you can contact a DMS administrator, database administrator (DBA), or workspace administrator to add you as a member of the workspace. The <a href="https://help.aliyun.com/document_detail/424759.html">AddLhMembers</a> operation can be called to add a workspace member.</para>
         /// <list type="bullet">
-        /// <item><description>If you are a DMS administrator or a workspace administrator, you can query the business scenarios and task flows related to a user in a workspace based on the user ID.</description></item>
+        /// <item><description>Before you begin: You must have access permissions on the target project workspace. If you do not have access permissions on the project workspace, a DMS administrator, DBA, or storage management administrator can invoke <a href="https://help.aliyun.com/document_detail/424759.html">AddLhMembers</a> to add you as a member of the target project workspace.</description></item>
+        /// <item><description>Additional information: If your user role is DMS administrator or storage management administrator, you can specify a user ID to query the common scenarios and node flow list associated with that user in a project workspace.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -34105,14 +36377,14 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about task flows in the business scenarios of a workspace in Data Management (DMS).</para>
+        /// <para>Queries the task flow list corresponding to business scenarios in a DMS data warehouse development project workspace.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  Before you call this operation, make sure that you have the access permissions on the workspace. If you do not have the access permissions on the workspace, you can contact a DMS administrator, database administrator (DBA), or workspace administrator to add you as a member of the workspace. The <a href="https://help.aliyun.com/document_detail/424759.html">AddLhMembers</a> operation can be called to add a workspace member.</para>
         /// <list type="bullet">
-        /// <item><description>If you are a DMS administrator or a workspace administrator, you can query the business scenarios and task flows related to a user in a workspace based on the user ID.</description></item>
+        /// <item><description>Before you begin: You must have access permissions on the target project workspace. If you do not have access permissions on the project workspace, a DMS administrator, DBA, or storage management administrator can invoke <a href="https://help.aliyun.com/document_detail/424759.html">AddLhMembers</a> to add you as a member of the target project workspace.</description></item>
+        /// <item><description>Additional information: If your user role is DMS administrator or storage management administrator, you can specify a user ID to query the common scenarios and node flow list associated with that user in a project workspace.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -34699,7 +36971,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries tickets.</para>
+        /// <para>Queries a list of tickets.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -34777,7 +37049,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries tickets.</para>
+        /// <para>Queries a list of tickets.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -34855,7 +37127,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries tickets.</para>
+        /// <para>Queries a list of tickets.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -34873,7 +37145,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries tickets.</para>
+        /// <para>Queries a list of tickets.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -35451,8 +37723,13 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the audit logs of SQL statements that are executed in Data Management (DMS).</para>
+        /// <para>Queries the list of audit logs for SQL operations performed in Data Management (DMS).</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>To query the execution history of the SQL window, call the <a href="https://www.alibabacloud.com/help/en/dms/developer-reference/api-dms-2025-04-14-getsqlconsoleoperationlog">GetSqlConsoleOperationLog</a> operation.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// ListSQLExecAuditLogRequest
@@ -35525,8 +37802,13 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the audit logs of SQL statements that are executed in Data Management (DMS).</para>
+        /// <para>Queries the list of audit logs for SQL operations performed in Data Management (DMS).</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>To query the execution history of the SQL window, call the <a href="https://www.alibabacloud.com/help/en/dms/developer-reference/api-dms-2025-04-14-getsqlconsoleoperationlog">GetSqlConsoleOperationLog</a> operation.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// ListSQLExecAuditLogRequest
@@ -35599,8 +37881,13 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the audit logs of SQL statements that are executed in Data Management (DMS).</para>
+        /// <para>Queries the list of audit logs for SQL operations performed in Data Management (DMS).</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>To query the execution history of the SQL window, call the <a href="https://www.alibabacloud.com/help/en/dms/developer-reference/api-dms-2025-04-14-getsqlconsoleoperationlog">GetSqlConsoleOperationLog</a> operation.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// ListSQLExecAuditLogRequest
@@ -35617,8 +37904,13 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the audit logs of SQL statements that are executed in Data Management (DMS).</para>
+        /// <para>Queries the list of audit logs for SQL operations performed in Data Management (DMS).</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>To query the execution history of the SQL window, call the <a href="https://www.alibabacloud.com/help/en/dms/developer-reference/api-dms-2025-04-14-getsqlconsoleoperationlog">GetSqlConsoleOperationLog</a> operation.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// ListSQLExecAuditLogRequest
@@ -35635,7 +37927,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of the SQL statements that are involved in an SQL review ticket.</para>
+        /// <para>Retrieves the SQL details of an SQL review ticket.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -35696,7 +37988,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of the SQL statements that are involved in an SQL review ticket.</para>
+        /// <para>Retrieves the SQL details of an SQL review ticket.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -35757,7 +38049,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of the SQL statements that are involved in an SQL review ticket.</para>
+        /// <para>Retrieves the SQL details of an SQL review ticket.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -35780,7 +38072,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of the SQL statements that are involved in an SQL review ticket.</para>
+        /// <para>Retrieves the SQL details of an SQL review ticket.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -36094,6 +38386,11 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
         /// <para>Queries sensitive fields in a table of a database.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>This API is deprecated and no longer maintained. We recommend that you call the <a href="https://help.aliyun.com/document_detail/2539519.html">ListSensitiveColumnInfo</a> operation to obtain information about the desensitization algorithms of sensitive columns.</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// ListSensitiveColumnsRequest
         /// </param>
@@ -36167,6 +38464,11 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
         /// <summary>
         /// <para>Queries sensitive fields in a table of a database.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>This API is deprecated and no longer maintained. We recommend that you call the <a href="https://help.aliyun.com/document_detail/2539519.html">ListSensitiveColumnInfo</a> operation to obtain information about the desensitization algorithms of sensitive columns.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// ListSensitiveColumnsRequest
@@ -36242,6 +38544,11 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
         /// <para>Queries sensitive fields in a table of a database.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>This API is deprecated and no longer maintained. We recommend that you call the <a href="https://help.aliyun.com/document_detail/2539519.html">ListSensitiveColumnInfo</a> operation to obtain information about the desensitization algorithms of sensitive columns.</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// ListSensitiveColumnsRequest
         /// </param>
@@ -36259,6 +38566,11 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
         /// <summary>
         /// <para>Queries sensitive fields in a table of a database.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>This API is deprecated and no longer maintained. We recommend that you call the <a href="https://help.aliyun.com/document_detail/2539519.html">ListSensitiveColumnInfo</a> operation to obtain information about the desensitization algorithms of sensitive columns.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// ListSensitiveColumnsRequest
@@ -36859,7 +39171,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details about fields in a table.</para>
+        /// <para>Retrieves table column information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -36913,7 +39225,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details about fields in a table.</para>
+        /// <para>Retrieves table column information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -36967,7 +39279,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details about fields in a table.</para>
+        /// <para>Retrieves table column information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -36985,7 +39297,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details about fields in a table.</para>
+        /// <para>Retrieves table column information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -37003,12 +39315,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the tables in a database.</para>
+        /// <para>Lists the details of all tables in a database.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation only for database instances whose control mode is Security Collaboration.</para>
+        /// <para>This API can only be used for database instances where the control mode is set to secure collaboration.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -37074,12 +39386,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the tables in a database.</para>
+        /// <para>Lists the details of all tables in a database.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation only for database instances whose control mode is Security Collaboration.</para>
+        /// <para>This API can only be used for database instances where the control mode is set to secure collaboration.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -37145,12 +39457,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the tables in a database.</para>
+        /// <para>Lists the details of all tables in a database.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation only for database instances whose control mode is Security Collaboration.</para>
+        /// <para>This API can only be used for database instances where the control mode is set to secure collaboration.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -37168,12 +39480,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the tables in a database.</para>
+        /// <para>Lists the details of all tables in a database.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation only for database instances whose control mode is Security Collaboration.</para>
+        /// <para>This API can only be used for database instances where the control mode is set to secure collaboration.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -37335,7 +39647,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询绑定特定标签的资产列表</para>
+        /// <para>Retrieves the database and table information added to the data center of a DataAgent workspace.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -37401,7 +39713,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询绑定特定标签的资产列表</para>
+        /// <para>Retrieves the database and table information added to the data center of a DataAgent workspace.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -37467,7 +39779,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询绑定特定标签的资产列表</para>
+        /// <para>Retrieves the database and table information added to the data center of a DataAgent workspace.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -37485,7 +39797,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询绑定特定标签的资产列表</para>
+        /// <para>Retrieves the database and table information added to the data center of a DataAgent workspace.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -38235,7 +40547,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the time variables for a task flow.</para>
+        /// <para>Lists the time variables for a task flow.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -38281,7 +40593,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the time variables for a task flow.</para>
+        /// <para>Lists the time variables for a task flow.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -38327,7 +40639,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the time variables for a task flow.</para>
+        /// <para>Lists the time variables for a task flow.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -38345,7 +40657,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the time variables for a task flow.</para>
+        /// <para>Lists the time variables for a task flow.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -38663,7 +40975,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains</para>
+        /// <para>Queries the list of resources owned by a user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -38737,7 +41049,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains</para>
+        /// <para>Queries the list of resources owned by a user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -38811,7 +41123,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains</para>
+        /// <para>Queries the list of resources owned by a user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -38829,7 +41141,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains</para>
+        /// <para>Queries the list of resources owned by a user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -39322,6 +41634,11 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
         /// <para>Queries approval nodes.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Only users with the system role of administrator or DBA can call this API.</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// ListWorkFlowNodesRequest
         /// </param>
@@ -39367,6 +41684,11 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
         /// <summary>
         /// <para>Queries approval nodes.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Only users with the system role of administrator or DBA can call this API.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// ListWorkFlowNodesRequest
@@ -39414,6 +41736,11 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
         /// <para>Queries approval nodes.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Only users with the system role of administrator or DBA can call this API.</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// ListWorkFlowNodesRequest
         /// </param>
@@ -39431,6 +41758,11 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
         /// <summary>
         /// <para>Queries approval nodes.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Only users with the system role of administrator or DBA can call this API.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// ListWorkFlowNodesRequest
@@ -39575,8 +41907,17 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>列出工作空间内的用户</para>
+        /// <para>Lists the users in a workspace.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Before you begin</h2>
+        /// <list type="bullet">
+        /// <item><description>A VPC is created.</description></item>
+        /// <item><description>Logon to the DMS console by using an Alibaba Cloud account or a privileged Resource Access Management (RAM) user, and grant DMS the permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// ListWorkspaceUsersRequest
@@ -39629,8 +41970,17 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>列出工作空间内的用户</para>
+        /// <para>Lists the users in a workspace.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Before you begin</h2>
+        /// <list type="bullet">
+        /// <item><description>A VPC is created.</description></item>
+        /// <item><description>Logon to the DMS console by using an Alibaba Cloud account or a privileged Resource Access Management (RAM) user, and grant DMS the permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// ListWorkspaceUsersRequest
@@ -39683,8 +42033,17 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>列出工作空间内的用户</para>
+        /// <para>Lists the users in a workspace.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Before you begin</h2>
+        /// <list type="bullet">
+        /// <item><description>A VPC is created.</description></item>
+        /// <item><description>Logon to the DMS console by using an Alibaba Cloud account or a privileged Resource Access Management (RAM) user, and grant DMS the permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// ListWorkspaceUsersRequest
@@ -39701,8 +42060,17 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>列出工作空间内的用户</para>
+        /// <para>Lists the users in a workspace.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Before you begin</h2>
+        /// <list type="bullet">
+        /// <item><description>A VPC is created.</description></item>
+        /// <item><description>Logon to the DMS console by using an Alibaba Cloud account or a privileged Resource Access Management (RAM) user, and grant DMS the permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// ListWorkspaceUsersRequest
@@ -39719,7 +42087,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of workspaces of the tenant.</para>
+        /// <para>Retrieves a list of workspaces under a tenant.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -39793,7 +42161,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of workspaces of the tenant.</para>
+        /// <para>Retrieves a list of workspaces under a tenant.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -39867,7 +42235,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of workspaces of the tenant.</para>
+        /// <para>Retrieves a list of workspaces under a tenant.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -39885,7 +42253,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of workspaces of the tenant.</para>
+        /// <para>Retrieves a list of workspaces under a tenant.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -39903,7 +42271,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Sets the status of a task flow to &quot;Successful&quot;.</para>
+        /// <para>Sets the status of a specified task flow to successful by calling the MakeTaskFlowInstanceSuccess operation.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -39953,7 +42321,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Sets the status of a task flow to &quot;Successful&quot;.</para>
+        /// <para>Sets the status of a specified task flow to successful by calling the MakeTaskFlowInstanceSuccess operation.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -40003,7 +42371,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Sets the status of a task flow to &quot;Successful&quot;.</para>
+        /// <para>Sets the status of a specified task flow to successful by calling the MakeTaskFlowInstanceSuccess operation.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -40021,7 +42389,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Sets the status of a task flow to &quot;Successful&quot;.</para>
+        /// <para>Sets the status of a specified task flow to successful by calling the MakeTaskFlowInstanceSuccess operation.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -40039,8 +42407,13 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the SQL script that is submitted by using a data change ticket.</para>
+        /// <para>Modify the SQL script submitted in a data change ticket.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>This API can be invoked only for database instances whose control mode is Security Collaboration.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// ModifyDataCorrectExecSQLRequest
@@ -40093,8 +42466,13 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the SQL script that is submitted by using a data change ticket.</para>
+        /// <para>Modify the SQL script submitted in a data change ticket.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>This API can be invoked only for database instances whose control mode is Security Collaboration.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// ModifyDataCorrectExecSQLRequest
@@ -40147,8 +42525,13 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the SQL script that is submitted by using a data change ticket.</para>
+        /// <para>Modify the SQL script submitted in a data change ticket.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>This API can be invoked only for database instances whose control mode is Security Collaboration.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// ModifyDataCorrectExecSQLRequest
@@ -40165,8 +42548,13 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the SQL script that is submitted by using a data change ticket.</para>
+        /// <para>Modify the SQL script submitted in a data change ticket.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>This API can be invoked only for database instances whose control mode is Security Collaboration.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// ModifyDataCorrectExecSQLRequest
@@ -40367,7 +42755,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the basic and advanced information about a database instance in Data Management (DMS). The basic information includes the hosting mode of the instance, the instance account username and password, and features that are enabled for the instance. The advanced information includes the environment type, the instance name in DMS, and the timeout period for querying and exporting data.</para>
+        /// <para>Modifies the basic information of an instance, such as the management mode, database credentials, and feature packages, as well as advanced information such as the environment type, instance name in DMS, and timeout periods for querying and exporting data.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -40525,7 +42913,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the basic and advanced information about a database instance in Data Management (DMS). The basic information includes the hosting mode of the instance, the instance account username and password, and features that are enabled for the instance. The advanced information includes the environment type, the instance name in DMS, and the timeout period for querying and exporting data.</para>
+        /// <para>Modifies the basic information of an instance, such as the management mode, database credentials, and feature packages, as well as advanced information such as the environment type, instance name in DMS, and timeout periods for querying and exporting data.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -40683,7 +43071,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the basic and advanced information about a database instance in Data Management (DMS). The basic information includes the hosting mode of the instance, the instance account username and password, and features that are enabled for the instance. The advanced information includes the environment type, the instance name in DMS, and the timeout period for querying and exporting data.</para>
+        /// <para>Modifies the basic information of an instance, such as the management mode, database credentials, and feature packages, as well as advanced information such as the environment type, instance name in DMS, and timeout periods for querying and exporting data.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -40701,7 +43089,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the basic and advanced information about a database instance in Data Management (DMS). The basic information includes the hosting mode of the instance, the instance account username and password, and features that are enabled for the instance. The advanced information includes the environment type, the instance name in DMS, and the timeout period for querying and exporting data.</para>
+        /// <para>Modifies the basic information of an instance, such as the management mode, database credentials, and feature packages, as well as advanced information such as the environment type, instance name in DMS, and timeout periods for querying and exporting data.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -40719,7 +43107,195 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Migrates a task flow to a specified business scenario.</para>
+        /// <para>Mounts a table to a specified business category to correct incorrect category mounting. If Replace is set to true, the table is unmounted from other existing categories first.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Manually mounts a table to a specified business category to correct incorrect category mounting. This operation uses single-mount semantics, which means mounting the table to a new category automatically unmounts it from the old category. The table can only be mounted to a leaf category. If neither CategoryId nor CategoryPath is specified, the operation functions solely as an unmount operation.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// MountTableToCategoryRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// MountTableToCategoryResponse
+        /// </returns>
+        public MountTableToCategoryResponse MountTableToCategoryWithOptions(MountTableToCategoryRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CategoryId))
+            {
+                query["CategoryId"] = request.CategoryId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CategoryPath))
+            {
+                query["CategoryPath"] = request.CategoryPath;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CreateMissingCategory))
+            {
+                query["CreateMissingCategory"] = request.CreateMissingCategory;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DbId))
+            {
+                query["DbId"] = request.DbId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ParentCategoryId))
+            {
+                query["ParentCategoryId"] = request.ParentCategoryId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TableName))
+            {
+                query["TableName"] = request.TableName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Tid))
+            {
+                query["Tid"] = request.Tid;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "MountTableToCategory",
+                Version = "2018-11-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<MountTableToCategoryResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Mounts a table to a specified business category to correct incorrect category mounting. If Replace is set to true, the table is unmounted from other existing categories first.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Manually mounts a table to a specified business category to correct incorrect category mounting. This operation uses single-mount semantics, which means mounting the table to a new category automatically unmounts it from the old category. The table can only be mounted to a leaf category. If neither CategoryId nor CategoryPath is specified, the operation functions solely as an unmount operation.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// MountTableToCategoryRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// MountTableToCategoryResponse
+        /// </returns>
+        public async Task<MountTableToCategoryResponse> MountTableToCategoryWithOptionsAsync(MountTableToCategoryRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CategoryId))
+            {
+                query["CategoryId"] = request.CategoryId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CategoryPath))
+            {
+                query["CategoryPath"] = request.CategoryPath;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CreateMissingCategory))
+            {
+                query["CreateMissingCategory"] = request.CreateMissingCategory;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DbId))
+            {
+                query["DbId"] = request.DbId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ParentCategoryId))
+            {
+                query["ParentCategoryId"] = request.ParentCategoryId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TableName))
+            {
+                query["TableName"] = request.TableName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Tid))
+            {
+                query["Tid"] = request.Tid;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "MountTableToCategory",
+                Version = "2018-11-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<MountTableToCategoryResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Mounts a table to a specified business category to correct incorrect category mounting. If Replace is set to true, the table is unmounted from other existing categories first.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Manually mounts a table to a specified business category to correct incorrect category mounting. This operation uses single-mount semantics, which means mounting the table to a new category automatically unmounts it from the old category. The table can only be mounted to a leaf category. If neither CategoryId nor CategoryPath is specified, the operation functions solely as an unmount operation.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// MountTableToCategoryRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// MountTableToCategoryResponse
+        /// </returns>
+        public MountTableToCategoryResponse MountTableToCategory(MountTableToCategoryRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return MountTableToCategoryWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Mounts a table to a specified business category to correct incorrect category mounting. If Replace is set to true, the table is unmounted from other existing categories first.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Manually mounts a table to a specified business category to correct incorrect category mounting. This operation uses single-mount semantics, which means mounting the table to a new category automatically unmounts it from the old category. The table can only be mounted to a leaf category. If neither CategoryId nor CategoryPath is specified, the operation functions solely as an unmount operation.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// MountTableToCategoryRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// MountTableToCategoryResponse
+        /// </returns>
+        public async Task<MountTableToCategoryResponse> MountTableToCategoryAsync(MountTableToCategoryRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await MountTableToCategoryWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Moves a task flow to a specified business scenario.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -40769,7 +43345,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Migrates a task flow to a specified business scenario.</para>
+        /// <para>Moves a task flow to a specified business scenario.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -40819,7 +43395,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Migrates a task flow to a specified business scenario.</para>
+        /// <para>Moves a task flow to a specified business scenario.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -40837,7 +43413,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Migrates a task flow to a specified business scenario.</para>
+        /// <para>Moves a task flow to a specified business scenario.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -41311,7 +43887,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Terminates a SQL result set export task.</para>
+        /// <para>Stops an SQL result set export task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -41361,7 +43937,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Terminates a SQL result set export task.</para>
+        /// <para>Stops an SQL result set export task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -41411,7 +43987,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Terminates a SQL result set export task.</para>
+        /// <para>Stops an SQL result set export task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -41429,7 +44005,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Terminates a SQL result set export task.</para>
+        /// <para>Stops an SQL result set export task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -41575,7 +44151,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Publishes and deploys a task flow.</para>
+        /// <para>Publishes and deploys a specified task flow.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -41625,7 +44201,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Publishes and deploys a task flow.</para>
+        /// <para>Publishes and deploys a specified task flow.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -41675,7 +44251,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Publishes and deploys a task flow.</para>
+        /// <para>Publishes and deploys a specified task flow.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -41693,7 +44269,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Publishes and deploys a task flow.</para>
+        /// <para>Publishes and deploys a specified task flow.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -41711,7 +44287,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the download and parsing progress of data tracking logs.</para>
+        /// <para>Queries the download progress of data tracking log parsing results.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -41761,7 +44337,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the download and parsing progress of data tracking logs.</para>
+        /// <para>Queries the download progress of data tracking log parsing results.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -41811,7 +44387,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the download and parsing progress of data tracking logs.</para>
+        /// <para>Queries the download progress of data tracking log parsing results.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -41829,7 +44405,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the download and parsing progress of data tracking logs.</para>
+        /// <para>Queries the download progress of data tracking log parsing results.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -41983,7 +44559,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Reruns a task flow instance.</para>
+        /// <para>Re-runs a task flow instance by calling the ReRunTaskFlowInstance operation.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -42037,7 +44613,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Reruns a task flow instance.</para>
+        /// <para>Re-runs a task flow instance by calling the ReRunTaskFlowInstance operation.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -42091,7 +44667,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Reruns a task flow instance.</para>
+        /// <para>Re-runs a task flow instance by calling the ReRunTaskFlowInstance operation.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -42109,7 +44685,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Reruns a task flow instance.</para>
+        /// <para>Re-runs a task flow instance by calling the ReRunTaskFlowInstance operation.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -42327,7 +44903,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Unsubscribes from a pay-as-you-go Data Management (DMS) resource.</para>
+        /// <para>Unsubscribes from a purchased DMS pay-as-you-go service.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -42377,7 +44953,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Unsubscribes from a pay-as-you-go Data Management (DMS) resource.</para>
+        /// <para>Unsubscribes from a purchased DMS pay-as-you-go service.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -42427,7 +45003,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Unsubscribes from a pay-as-you-go Data Management (DMS) resource.</para>
+        /// <para>Unsubscribes from a purchased DMS pay-as-you-go service.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -42445,7 +45021,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Unsubscribes from a pay-as-you-go Data Management (DMS) resource.</para>
+        /// <para>Unsubscribes from a purchased DMS pay-as-you-go service.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -42463,12 +45039,13 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Registers a database instance in Data Management (DMS).</para>
+        /// <para>Registers a new database instance in DMS.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Prerequisites: You are a DMS administrator or a database administrator (DBA). You can call the <a href="https://help.aliyun.com/document_detail/141938.html">ListUsers</a> or <a href="https://help.aliyun.com/document_detail/147098.html">GetUser</a> operation to query your user role from the RoleIdList parameter that is returned.</para>
+        /// <para>Before you begin:
+        /// Your user role must be Administrator or DBA. You can call the <a href="https://help.aliyun.com/document_detail/141938.html">ListUsers</a> or <a href="https://help.aliyun.com/document_detail/147098.html">GetUser</a> operation to obtain the RoleIdList of the user role.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -42614,12 +45191,13 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Registers a database instance in Data Management (DMS).</para>
+        /// <para>Registers a new database instance in DMS.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Prerequisites: You are a DMS administrator or a database administrator (DBA). You can call the <a href="https://help.aliyun.com/document_detail/141938.html">ListUsers</a> or <a href="https://help.aliyun.com/document_detail/147098.html">GetUser</a> operation to query your user role from the RoleIdList parameter that is returned.</para>
+        /// <para>Before you begin:
+        /// Your user role must be Administrator or DBA. You can call the <a href="https://help.aliyun.com/document_detail/141938.html">ListUsers</a> or <a href="https://help.aliyun.com/document_detail/147098.html">GetUser</a> operation to obtain the RoleIdList of the user role.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -42765,12 +45343,13 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Registers a database instance in Data Management (DMS).</para>
+        /// <para>Registers a new database instance in DMS.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Prerequisites: You are a DMS administrator or a database administrator (DBA). You can call the <a href="https://help.aliyun.com/document_detail/141938.html">ListUsers</a> or <a href="https://help.aliyun.com/document_detail/147098.html">GetUser</a> operation to query your user role from the RoleIdList parameter that is returned.</para>
+        /// <para>Before you begin:
+        /// Your user role must be Administrator or DBA. You can call the <a href="https://help.aliyun.com/document_detail/141938.html">ListUsers</a> or <a href="https://help.aliyun.com/document_detail/147098.html">GetUser</a> operation to obtain the RoleIdList of the user role.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -42788,12 +45367,13 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Registers a database instance in Data Management (DMS).</para>
+        /// <para>Registers a new database instance in DMS.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Prerequisites: You are a DMS administrator or a database administrator (DBA). You can call the <a href="https://help.aliyun.com/document_detail/141938.html">ListUsers</a> or <a href="https://help.aliyun.com/document_detail/147098.html">GetUser</a> operation to query your user role from the RoleIdList parameter that is returned.</para>
+        /// <para>Before you begin:
+        /// Your user role must be Administrator or DBA. You can call the <a href="https://help.aliyun.com/document_detail/141938.html">ListUsers</a> or <a href="https://help.aliyun.com/document_detail/147098.html">GetUser</a> operation to obtain the RoleIdList of the user role.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -43271,8 +45851,17 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>工作空间添加用户</para>
+        /// <para>Removes a user from a workspace.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Prerequisites</h2>
+        /// <list type="bullet">
+        /// <item><description>A VPC has been created.</description></item>
+        /// <item><description>Log on to the DMS console using an Alibaba Cloud account (root account) or a RAM user with the required permissions, and grant DMS permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// RemoveWorkspaceUserRequest
@@ -43317,8 +45906,17 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>工作空间添加用户</para>
+        /// <para>Removes a user from a workspace.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Prerequisites</h2>
+        /// <list type="bullet">
+        /// <item><description>A VPC has been created.</description></item>
+        /// <item><description>Log on to the DMS console using an Alibaba Cloud account (root account) or a RAM user with the required permissions, and grant DMS permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// RemoveWorkspaceUserRequest
@@ -43363,8 +45961,17 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>工作空间添加用户</para>
+        /// <para>Removes a user from a workspace.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Prerequisites</h2>
+        /// <list type="bullet">
+        /// <item><description>A VPC has been created.</description></item>
+        /// <item><description>Log on to the DMS console using an Alibaba Cloud account (root account) or a RAM user with the required permissions, and grant DMS permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// RemoveWorkspaceUserRequest
@@ -43381,8 +45988,17 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>工作空间添加用户</para>
+        /// <para>Removes a user from a workspace.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Prerequisites</h2>
+        /// <list type="bullet">
+        /// <item><description>A VPC has been created.</description></item>
+        /// <item><description>Log on to the DMS console using an Alibaba Cloud account (root account) or a RAM user with the required permissions, and grant DMS permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// RemoveWorkspaceUserRequest
@@ -43399,8 +46015,13 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Reruns a failed SQL task for data change.</para>
+        /// <para>Retry a data change SQL job that has already failed to execute.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>This API can be invoked only for database instances whose control mode is Security Collaboration.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// RestartDataCorrectSQLJobRequest
@@ -43457,8 +46078,13 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Reruns a failed SQL task for data change.</para>
+        /// <para>Retry a data change SQL job that has already failed to execute.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>This API can be invoked only for database instances whose control mode is Security Collaboration.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// RestartDataCorrectSQLJobRequest
@@ -43515,8 +46141,13 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Reruns a failed SQL task for data change.</para>
+        /// <para>Retry a data change SQL job that has already failed to execute.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>This API can be invoked only for database instances whose control mode is Security Collaboration.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// RestartDataCorrectSQLJobRequest
@@ -43533,8 +46164,13 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Reruns a failed SQL task for data change.</para>
+        /// <para>Retry a data change SQL job that has already failed to execute.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>This API can be invoked only for database instances whose control mode is Security Collaboration.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// RestartDataCorrectSQLJobRequest
@@ -43551,7 +46187,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Restarts a SQL result set export task.</para>
+        /// <para>Restarts an SQL result set export task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -43601,7 +46237,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Restarts a SQL result set export task.</para>
+        /// <para>Restarts an SQL result set export task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -43651,7 +46287,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Restarts a SQL result set export task.</para>
+        /// <para>Restarts an SQL result set export task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -43669,7 +46305,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Restarts a SQL result set export task.</para>
+        /// <para>Restarts an SQL result set export task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -43687,12 +46323,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Resumes a suspended task flow instance.</para>
+        /// <para>Resumes a paused task flow instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation only for task flows that are suspended.</para>
+        /// <para>This operation is applicable only to task flow instances that are paused.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -43746,12 +46382,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Resumes a suspended task flow instance.</para>
+        /// <para>Resumes a paused task flow instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation only for task flows that are suspended.</para>
+        /// <para>This operation is applicable only to task flow instances that are paused.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -43805,12 +46441,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Resumes a suspended task flow instance.</para>
+        /// <para>Resumes a paused task flow instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation only for task flows that are suspended.</para>
+        /// <para>This operation is applicable only to task flow instances that are paused.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -43828,12 +46464,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Resumes a suspended task flow instance.</para>
+        /// <para>Resumes a paused task flow instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation only for task flows that are suspended.</para>
+        /// <para>This operation is applicable only to task flow instances that are paused.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -43851,8 +46487,13 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Reruns the precheck for a data change ticket.</para>
+        /// <para>Re-execute the precheck step of a data change ticket.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>This API can be invoked only for database instances whose control mode is Security Collaboration.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// RetryDataCorrectPreCheckRequest
@@ -43901,8 +46542,13 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Reruns the precheck for a data change ticket.</para>
+        /// <para>Re-execute the precheck step of a data change ticket.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>This API can be invoked only for database instances whose control mode is Security Collaboration.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// RetryDataCorrectPreCheckRequest
@@ -43951,8 +46597,13 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Reruns the precheck for a data change ticket.</para>
+        /// <para>Re-execute the precheck step of a data change ticket.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>This API can be invoked only for database instances whose control mode is Security Collaboration.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// RetryDataCorrectPreCheckRequest
@@ -43969,8 +46620,13 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Reruns the precheck for a data change ticket.</para>
+        /// <para>Re-execute the precheck step of a data change ticket.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>This API can be invoked only for database instances whose control mode is Security Collaboration.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// RetryDataCorrectPreCheckRequest
@@ -44531,7 +47187,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of the databases.</para>
+        /// <para>Queries the details of search databases.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -44605,7 +47261,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of the databases.</para>
+        /// <para>Queries the details of search databases.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -44679,7 +47335,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of the databases.</para>
+        /// <para>Queries the details of search databases.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -44697,7 +47353,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of the databases.</para>
+        /// <para>Queries the details of search databases.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -44715,12 +47371,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>分页查询盘点任务下的表资产列表</para>
+        /// <para>Queries the list of table assets under an inventory task by using paging.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>对应控制台 /knowledge/job/inventory/asset，分页查询指定盘点任务产出的表级资产信息，支持关键词筛选与排序</para>
+        /// <para>Corresponds to the /knowledge/job/inventory/asset page in the console. Performs a paging query on the table-level asset information generated by a specified inventory task, and supports keyword filtering and sorting.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -44782,12 +47438,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>分页查询盘点任务下的表资产列表</para>
+        /// <para>Queries the list of table assets under an inventory task by using paging.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>对应控制台 /knowledge/job/inventory/asset，分页查询指定盘点任务产出的表级资产信息，支持关键词筛选与排序</para>
+        /// <para>Corresponds to the /knowledge/job/inventory/asset page in the console. Performs a paging query on the table-level asset information generated by a specified inventory task, and supports keyword filtering and sorting.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -44849,12 +47505,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>分页查询盘点任务下的表资产列表</para>
+        /// <para>Queries the list of table assets under an inventory task by using paging.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>对应控制台 /knowledge/job/inventory/asset，分页查询指定盘点任务产出的表级资产信息，支持关键词筛选与排序</para>
+        /// <para>Corresponds to the /knowledge/job/inventory/asset page in the console. Performs a paging query on the table-level asset information generated by a specified inventory task, and supports keyword filtering and sorting.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -44872,12 +47528,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>分页查询盘点任务下的表资产列表</para>
+        /// <para>Queries the list of table assets under an inventory task by using paging.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>对应控制台 /knowledge/job/inventory/asset，分页查询指定盘点任务产出的表级资产信息，支持关键词筛选与排序</para>
+        /// <para>Corresponds to the /knowledge/job/inventory/asset page in the console. Performs a paging query on the table-level asset information generated by a specified inventory task, and supports keyword filtering and sorting.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -44895,12 +47551,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>分页查询盘点任务产出的知识列表，支持按关键词、知识类型等条件筛选</para>
+        /// <para>Queries the knowledge list generated by an inventory task by using paging, and supports filtering by conditions such as keywords and knowledge types.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>分页查询盘点任务产出的知识列表，支持按关键词、知识类型、排序方式等条件筛选</para>
+        /// <para>Queries the knowledge list generated by an inventory task by using paging, and supports filtering by conditions such as keywords, knowledge types, and sorting methods.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -44966,12 +47622,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>分页查询盘点任务产出的知识列表，支持按关键词、知识类型等条件筛选</para>
+        /// <para>Queries the knowledge list generated by an inventory task by using paging, and supports filtering by conditions such as keywords and knowledge types.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>分页查询盘点任务产出的知识列表，支持按关键词、知识类型、排序方式等条件筛选</para>
+        /// <para>Queries the knowledge list generated by an inventory task by using paging, and supports filtering by conditions such as keywords, knowledge types, and sorting methods.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -45037,12 +47693,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>分页查询盘点任务产出的知识列表，支持按关键词、知识类型等条件筛选</para>
+        /// <para>Queries the knowledge list generated by an inventory task by using paging, and supports filtering by conditions such as keywords and knowledge types.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>分页查询盘点任务产出的知识列表，支持按关键词、知识类型、排序方式等条件筛选</para>
+        /// <para>Queries the knowledge list generated by an inventory task by using paging, and supports filtering by conditions such as keywords, knowledge types, and sorting methods.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -45060,12 +47716,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>分页查询盘点任务产出的知识列表，支持按关键词、知识类型等条件筛选</para>
+        /// <para>Queries the knowledge list generated by an inventory task by using paging, and supports filtering by conditions such as keywords and knowledge types.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>分页查询盘点任务产出的知识列表，支持按关键词、知识类型、排序方式等条件筛选</para>
+        /// <para>Queries the knowledge list generated by an inventory task by using paging, and supports filtering by conditions such as keywords, knowledge types, and sorting methods.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -45287,12 +47943,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>分页查询某张表相关的资产知识列表（含表/字段/SQL/片段等）</para>
+        /// <para>Performs a paging query on the asset knowledge list related to a specific table, including tables, fields, SQL statements, and snippets.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>分页查询某张表相关的资产知识列表，支持按知识类型、关键词等条件筛选，返回 KnowledgeBaseVO 分页结果</para>
+        /// <para>Performs a paging query on the asset knowledge list related to a specific table. Supports filtering by conditions such as knowledge type and keywords, and returns KnowledgeBaseVO paging results.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -45354,12 +48010,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>分页查询某张表相关的资产知识列表（含表/字段/SQL/片段等）</para>
+        /// <para>Performs a paging query on the asset knowledge list related to a specific table, including tables, fields, SQL statements, and snippets.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>分页查询某张表相关的资产知识列表，支持按知识类型、关键词等条件筛选，返回 KnowledgeBaseVO 分页结果</para>
+        /// <para>Performs a paging query on the asset knowledge list related to a specific table. Supports filtering by conditions such as knowledge type and keywords, and returns KnowledgeBaseVO paging results.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -45421,12 +48077,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>分页查询某张表相关的资产知识列表（含表/字段/SQL/片段等）</para>
+        /// <para>Performs a paging query on the asset knowledge list related to a specific table, including tables, fields, SQL statements, and snippets.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>分页查询某张表相关的资产知识列表，支持按知识类型、关键词等条件筛选，返回 KnowledgeBaseVO 分页结果</para>
+        /// <para>Performs a paging query on the asset knowledge list related to a specific table. Supports filtering by conditions such as knowledge type and keywords, and returns KnowledgeBaseVO paging results.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -45444,12 +48100,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>分页查询某张表相关的资产知识列表（含表/字段/SQL/片段等）</para>
+        /// <para>Performs a paging query on the asset knowledge list related to a specific table, including tables, fields, SQL statements, and snippets.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>分页查询某张表相关的资产知识列表，支持按知识类型、关键词等条件筛选，返回 KnowledgeBaseVO 分页结果</para>
+        /// <para>Performs a paging query on the asset knowledge list related to a specific table. Supports filtering by conditions such as knowledge type and keywords, and returns KnowledgeBaseVO paging results.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -45467,12 +48123,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>根据用户提供的问题，智能搜索获取表知识</para>
+        /// <para>Retrieves table knowledge through intelligent search based on user-provided questions.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>根据用户提供的问题，智能搜索获取表知识</para>
+        /// <para>Retrieves table knowledge through intelligent search based on user-provided questions.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -45522,12 +48178,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>根据用户提供的问题，智能搜索获取表知识</para>
+        /// <para>Retrieves table knowledge through intelligent search based on user-provided questions.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>根据用户提供的问题，智能搜索获取表知识</para>
+        /// <para>Retrieves table knowledge through intelligent search based on user-provided questions.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -45577,12 +48233,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>根据用户提供的问题，智能搜索获取表知识</para>
+        /// <para>Retrieves table knowledge through intelligent search based on user-provided questions.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>根据用户提供的问题，智能搜索获取表知识</para>
+        /// <para>Retrieves table knowledge through intelligent search based on user-provided questions.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -45600,12 +48256,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>根据用户提供的问题，智能搜索获取表知识</para>
+        /// <para>Retrieves table knowledge through intelligent search based on user-provided questions.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>根据用户提供的问题，智能搜索获取表知识</para>
+        /// <para>Retrieves table knowledge through intelligent search based on user-provided questions.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -45623,8 +48279,189 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>搜索工作空间内的角色</para>
+        /// <para>Searches for tables globally at the tenant level by using natural language and returns a list of table knowledge.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Searches for related tables across databases within a tenant by using natural language without the need to specify a database ID, and returns a list of structured TableKnowledgeVO objects.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// SearchTenantTableKnowledgeRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// SearchTenantTableKnowledgeResponse
+        /// </returns>
+        public SearchTenantTableKnowledgeResponse SearchTenantTableKnowledgeWithOptions(SearchTenantTableKnowledgeRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DbId))
+            {
+                query["DbId"] = request.DbId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Limit))
+            {
+                query["Limit"] = request.Limit;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Model))
+            {
+                query["Model"] = request.Model;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Query))
+            {
+                query["Query"] = request.Query;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SessionId))
+            {
+                query["SessionId"] = request.SessionId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "SearchTenantTableKnowledge",
+                Version = "2018-11-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<SearchTenantTableKnowledgeResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Searches for tables globally at the tenant level by using natural language and returns a list of table knowledge.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Searches for related tables across databases within a tenant by using natural language without the need to specify a database ID, and returns a list of structured TableKnowledgeVO objects.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// SearchTenantTableKnowledgeRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// SearchTenantTableKnowledgeResponse
+        /// </returns>
+        public async Task<SearchTenantTableKnowledgeResponse> SearchTenantTableKnowledgeWithOptionsAsync(SearchTenantTableKnowledgeRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DbId))
+            {
+                query["DbId"] = request.DbId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Limit))
+            {
+                query["Limit"] = request.Limit;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Model))
+            {
+                query["Model"] = request.Model;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Query))
+            {
+                query["Query"] = request.Query;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SessionId))
+            {
+                query["SessionId"] = request.SessionId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "SearchTenantTableKnowledge",
+                Version = "2018-11-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<SearchTenantTableKnowledgeResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Searches for tables globally at the tenant level by using natural language and returns a list of table knowledge.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Searches for related tables across databases within a tenant by using natural language without the need to specify a database ID, and returns a list of structured TableKnowledgeVO objects.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// SearchTenantTableKnowledgeRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// SearchTenantTableKnowledgeResponse
+        /// </returns>
+        public SearchTenantTableKnowledgeResponse SearchTenantTableKnowledge(SearchTenantTableKnowledgeRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return SearchTenantTableKnowledgeWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Searches for tables globally at the tenant level by using natural language and returns a list of table knowledge.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Searches for related tables across databases within a tenant by using natural language without the need to specify a database ID, and returns a list of structured TableKnowledgeVO objects.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// SearchTenantTableKnowledgeRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// SearchTenantTableKnowledgeResponse
+        /// </returns>
+        public async Task<SearchTenantTableKnowledgeResponse> SearchTenantTableKnowledgeAsync(SearchTenantTableKnowledgeRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await SearchTenantTableKnowledgeWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries roles in a workspace.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Before you begin</h2>
+        /// <list type="bullet">
+        /// <item><description>A VPC is created.</description></item>
+        /// <item><description>Logon to the DMS console by using an Alibaba Cloud account or a privileged Resource Access Management (RAM) user, and grant DMS the permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// SearchWorkspaceRolesRequest
@@ -45683,8 +48520,17 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>搜索工作空间内的角色</para>
+        /// <para>Queries roles in a workspace.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Before you begin</h2>
+        /// <list type="bullet">
+        /// <item><description>A VPC is created.</description></item>
+        /// <item><description>Logon to the DMS console by using an Alibaba Cloud account or a privileged Resource Access Management (RAM) user, and grant DMS the permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// SearchWorkspaceRolesRequest
@@ -45743,8 +48589,17 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>搜索工作空间内的角色</para>
+        /// <para>Queries roles in a workspace.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Before you begin</h2>
+        /// <list type="bullet">
+        /// <item><description>A VPC is created.</description></item>
+        /// <item><description>Logon to the DMS console by using an Alibaba Cloud account or a privileged Resource Access Management (RAM) user, and grant DMS the permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// SearchWorkspaceRolesRequest
@@ -45761,8 +48616,17 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>搜索工作空间内的角色</para>
+        /// <para>Queries roles in a workspace.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Before you begin</h2>
+        /// <list type="bullet">
+        /// <item><description>A VPC is created.</description></item>
+        /// <item><description>Logon to the DMS console by using an Alibaba Cloud account or a privileged Resource Access Management (RAM) user, and grant DMS the permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// SearchWorkspaceRolesRequest
@@ -45779,7 +48643,155 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures the owner of an instance, a database, or a table.</para>
+        /// <para>Sets the authentication information for an instance.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Note: Deleting an instance removes it from the DMS instance list. This operation does not delete or take the instance offline.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// SetForecastAgentInstanceRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// SetForecastAgentInstanceResponse
+        /// </returns>
+        public SetForecastAgentInstanceResponse SetForecastAgentInstanceWithOptions(SetForecastAgentInstanceRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DataRegion))
+            {
+                query["DataRegion"] = request.DataRegion;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceUuid))
+            {
+                query["InstanceUuid"] = request.InstanceUuid;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "SetForecastAgentInstance",
+                Version = "2018-11-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<SetForecastAgentInstanceResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Sets the authentication information for an instance.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Note: Deleting an instance removes it from the DMS instance list. This operation does not delete or take the instance offline.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// SetForecastAgentInstanceRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// SetForecastAgentInstanceResponse
+        /// </returns>
+        public async Task<SetForecastAgentInstanceResponse> SetForecastAgentInstanceWithOptionsAsync(SetForecastAgentInstanceRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DataRegion))
+            {
+                query["DataRegion"] = request.DataRegion;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceUuid))
+            {
+                query["InstanceUuid"] = request.InstanceUuid;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "SetForecastAgentInstance",
+                Version = "2018-11-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<SetForecastAgentInstanceResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Sets the authentication information for an instance.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Note: Deleting an instance removes it from the DMS instance list. This operation does not delete or take the instance offline.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// SetForecastAgentInstanceRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// SetForecastAgentInstanceResponse
+        /// </returns>
+        public SetForecastAgentInstanceResponse SetForecastAgentInstance(SetForecastAgentInstanceRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return SetForecastAgentInstanceWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Sets the authentication information for an instance.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Note: Deleting an instance removes it from the DMS instance list. This operation does not delete or take the instance offline.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// SetForecastAgentInstanceRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// SetForecastAgentInstanceResponse
+        /// </returns>
+        public async Task<SetForecastAgentInstanceResponse> SetForecastAgentInstanceAsync(SetForecastAgentInstanceRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await SetForecastAgentInstanceWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Sets the owner of an instance, database, or table.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -45833,7 +48845,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures the owner of an instance, a database, or a table.</para>
+        /// <para>Sets the owner of an instance, database, or table.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -45887,7 +48899,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures the owner of an instance, a database, or a table.</para>
+        /// <para>Sets the owner of an instance, database, or table.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -45905,7 +48917,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures the owner of an instance, a database, or a table.</para>
+        /// <para>Sets the owner of an instance, database, or table.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -45923,7 +48935,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures whether the operation buttons, such as Agree, Revoke, and Sign, are displayed in the ticket approval section of the DMS console.</para>
+        /// <para>Configures whether to display buttons such as Approve, Cancel, and Add Approver in the DMS ticket approval area.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -45997,7 +49009,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures whether the operation buttons, such as Agree, Revoke, and Sign, are displayed in the ticket approval section of the DMS console.</para>
+        /// <para>Configures whether to display buttons such as Approve, Cancel, and Add Approver in the DMS ticket approval area.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -46071,7 +49083,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures whether the operation buttons, such as Agree, Revoke, and Sign, are displayed in the ticket approval section of the DMS console.</para>
+        /// <para>Configures whether to display buttons such as Approve, Cancel, and Add Approver in the DMS ticket approval area.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -46089,7 +49101,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures whether the operation buttons, such as Agree, Revoke, and Sign, are displayed in the ticket approval section of the DMS console.</para>
+        /// <para>Configures whether to display buttons such as Approve, Cancel, and Add Approver in the DMS ticket approval area.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -46107,8 +49119,13 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>This operation is suitable for special scenarios and is not recommended. To register an instance with DMS, we recommend that you call the AddInstance operation first.</para>
+        /// <para>Registers an instance in simplified mode. This API operation applies to specific scenarios and is not recommended. To register an instance in DMS, call the AddInstance operation.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Your system role must be DBA or administrator. For more information about how to view your system role, see <a href="https://help.aliyun.com/document_detail/324212.html">View my system roles</a>.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// SimplyAddInstanceRequest
@@ -46173,8 +49190,13 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>This operation is suitable for special scenarios and is not recommended. To register an instance with DMS, we recommend that you call the AddInstance operation first.</para>
+        /// <para>Registers an instance in simplified mode. This API operation applies to specific scenarios and is not recommended. To register an instance in DMS, call the AddInstance operation.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Your system role must be DBA or administrator. For more information about how to view your system role, see <a href="https://help.aliyun.com/document_detail/324212.html">View my system roles</a>.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// SimplyAddInstanceRequest
@@ -46239,8 +49261,13 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>This operation is suitable for special scenarios and is not recommended. To register an instance with DMS, we recommend that you call the AddInstance operation first.</para>
+        /// <para>Registers an instance in simplified mode. This API operation applies to specific scenarios and is not recommended. To register an instance in DMS, call the AddInstance operation.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Your system role must be DBA or administrator. For more information about how to view your system role, see <a href="https://help.aliyun.com/document_detail/324212.html">View my system roles</a>.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// SimplyAddInstanceRequest
@@ -46257,8 +49284,13 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>This operation is suitable for special scenarios and is not recommended. To register an instance with DMS, we recommend that you call the AddInstance operation first.</para>
+        /// <para>Registers an instance in simplified mode. This API operation applies to specific scenarios and is not recommended. To register an instance in DMS, call the AddInstance operation.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Your system role must be DBA or administrator. For more information about how to view your system role, see <a href="https://help.aliyun.com/document_detail/324212.html">View my system roles</a>.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// SimplyAddInstanceRequest
@@ -46275,7 +49307,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Skips the verification on the number of rows in the precheck for data change.</para>
+        /// <para>Skip the row count validation in the data change precheck.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -46329,7 +49361,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Skips the verification on the number of rows in the precheck for data change.</para>
+        /// <para>Skip the row count validation in the data change precheck.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -46383,7 +49415,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Skips the verification on the number of rows in the precheck for data change.</para>
+        /// <para>Skip the row count validation in the data change precheck.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -46401,7 +49433,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Skips the verification on the number of rows in the precheck for data change.</para>
+        /// <para>Skip the row count validation in the data change precheck.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -46419,7 +49451,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Stops a task flow instance.</para>
+        /// <para>Stops a running task flow instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -46469,7 +49501,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Stops a task flow instance.</para>
+        /// <para>Stops a running task flow instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -46519,7 +49551,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Stops a task flow instance.</para>
+        /// <para>Stops a running task flow instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -46537,7 +49569,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Stops a task flow instance.</para>
+        /// <para>Stops a running task flow instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -46691,7 +49723,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a schema synchronization ticket for approval.</para>
+        /// <para>Submits a schema synchronization ticket to the approval workflow.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -46737,7 +49769,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a schema synchronization ticket for approval.</para>
+        /// <para>Submits a schema synchronization ticket to the approval workflow.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -46783,7 +49815,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a schema synchronization ticket for approval.</para>
+        /// <para>Submits a schema synchronization ticket to the approval workflow.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -46801,7 +49833,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a schema synchronization ticket for approval.</para>
+        /// <para>Submits a schema synchronization ticket to the approval workflow.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -46955,7 +49987,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Suspends a task flow instance.</para>
+        /// <para>Suspends a running task flow instance by calling the SuspendTaskFlowInstance operation.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -47005,7 +50037,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Suspends a task flow instance.</para>
+        /// <para>Suspends a running task flow instance by calling the SuspendTaskFlowInstance operation.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -47055,7 +50087,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Suspends a task flow instance.</para>
+        /// <para>Suspends a running task flow instance by calling the SuspendTaskFlowInstance operation.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -47073,7 +50105,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Suspends a task flow instance.</para>
+        /// <para>Suspends a running task flow instance by calling the SuspendTaskFlowInstance operation.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -47093,6 +50125,11 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
         /// <summary>
         /// <para>Synchronizes the metadata of a database.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Only database instances in the Security Collaboration management mode can call this API.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// SyncDatabaseMetaRequest
@@ -47144,6 +50181,11 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
         /// <para>Synchronizes the metadata of a database.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Only database instances in the Security Collaboration management mode can call this API.</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// SyncDatabaseMetaRequest
         /// </param>
@@ -47194,6 +50236,11 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
         /// <para>Synchronizes the metadata of a database.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Only database instances in the Security Collaboration management mode can call this API.</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// SyncDatabaseMetaRequest
         /// </param>
@@ -47211,6 +50258,11 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
         /// <summary>
         /// <para>Synchronizes the metadata of a database.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Only database instances in the Security Collaboration management mode can call this API.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// SyncDatabaseMetaRequest
@@ -47383,16 +50435,400 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Tests the task flow of task orchestration.</para>
+        /// <para>Binds a tag to a table asset. In DataAgent workspace scenarios, adds a table to the data center by using a workspace tag and propagates the tag upward to the parent database.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3><a href="#"></a>Usage notes</h3>
-        /// <para>An edge can be created only when the following conditions are met:</para>
+        /// <para>Calls this operation to bind a tag to a specified table asset. A DataAgent workspace uses a predefined TagName to identify the workspace and adds tables from DMS-managed data sources to the data center of the workspace.
+        /// The type of the asset to be added is table (META_TABLE). In DataAgent scenarios, set both CreateTagIfNotExists and TagSpread to true. This enables automatic creation of the label if it does not exist, and uploads the table label to the parent database.
+        /// After the table is added, you can call <a href="https://api.aliyun.com/document/dms-enterprise/2018-11-01/ListTagMetaAsset">ListTagMetaAsset</a> to query the database and table information under the same tag. To query the database list, set MetaType to META_DATABASE. To query the table list under a specific database, set MetaType to META_TABLE and set MetaParentId to the corresponding DMS database ID (dbId). To remove a table from the data center, call UnTagMetaAsset to unbind the tag from the table.</para>
+        /// </description>
+        /// 
+        /// <param name="tmpReq">
+        /// TagMetaAssetRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// TagMetaAssetResponse
+        /// </returns>
+        public TagMetaAssetResponse TagMetaAssetWithOptions(TagMetaAssetRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            TagMetaAssetShrinkRequest request = new TagMetaAssetShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.MetaItems))
+            {
+                request.MetaItemsShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.MetaItems, "MetaItems", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CreateTagIfNotExists))
+            {
+                query["CreateTagIfNotExists"] = request.CreateTagIfNotExists;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MetaItemsShrink))
+            {
+                query["MetaItems"] = request.MetaItemsShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MetaType))
+            {
+                query["MetaType"] = request.MetaType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TagName))
+            {
+                query["TagName"] = request.TagName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TagSpread))
+            {
+                query["TagSpread"] = request.TagSpread;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Tid))
+            {
+                query["Tid"] = request.Tid;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "TagMetaAsset",
+                Version = "2018-11-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<TagMetaAssetResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Binds a tag to a table asset. In DataAgent workspace scenarios, adds a table to the data center by using a workspace tag and propagates the tag upward to the parent database.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Calls this operation to bind a tag to a specified table asset. A DataAgent workspace uses a predefined TagName to identify the workspace and adds tables from DMS-managed data sources to the data center of the workspace.
+        /// The type of the asset to be added is table (META_TABLE). In DataAgent scenarios, set both CreateTagIfNotExists and TagSpread to true. This enables automatic creation of the label if it does not exist, and uploads the table label to the parent database.
+        /// After the table is added, you can call <a href="https://api.aliyun.com/document/dms-enterprise/2018-11-01/ListTagMetaAsset">ListTagMetaAsset</a> to query the database and table information under the same tag. To query the database list, set MetaType to META_DATABASE. To query the table list under a specific database, set MetaType to META_TABLE and set MetaParentId to the corresponding DMS database ID (dbId). To remove a table from the data center, call UnTagMetaAsset to unbind the tag from the table.</para>
+        /// </description>
+        /// 
+        /// <param name="tmpReq">
+        /// TagMetaAssetRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// TagMetaAssetResponse
+        /// </returns>
+        public async Task<TagMetaAssetResponse> TagMetaAssetWithOptionsAsync(TagMetaAssetRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            TagMetaAssetShrinkRequest request = new TagMetaAssetShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.MetaItems))
+            {
+                request.MetaItemsShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.MetaItems, "MetaItems", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CreateTagIfNotExists))
+            {
+                query["CreateTagIfNotExists"] = request.CreateTagIfNotExists;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MetaItemsShrink))
+            {
+                query["MetaItems"] = request.MetaItemsShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MetaType))
+            {
+                query["MetaType"] = request.MetaType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TagName))
+            {
+                query["TagName"] = request.TagName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TagSpread))
+            {
+                query["TagSpread"] = request.TagSpread;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Tid))
+            {
+                query["Tid"] = request.Tid;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "TagMetaAsset",
+                Version = "2018-11-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<TagMetaAssetResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Binds a tag to a table asset. In DataAgent workspace scenarios, adds a table to the data center by using a workspace tag and propagates the tag upward to the parent database.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Calls this operation to bind a tag to a specified table asset. A DataAgent workspace uses a predefined TagName to identify the workspace and adds tables from DMS-managed data sources to the data center of the workspace.
+        /// The type of the asset to be added is table (META_TABLE). In DataAgent scenarios, set both CreateTagIfNotExists and TagSpread to true. This enables automatic creation of the label if it does not exist, and uploads the table label to the parent database.
+        /// After the table is added, you can call <a href="https://api.aliyun.com/document/dms-enterprise/2018-11-01/ListTagMetaAsset">ListTagMetaAsset</a> to query the database and table information under the same tag. To query the database list, set MetaType to META_DATABASE. To query the table list under a specific database, set MetaType to META_TABLE and set MetaParentId to the corresponding DMS database ID (dbId). To remove a table from the data center, call UnTagMetaAsset to unbind the tag from the table.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// TagMetaAssetRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// TagMetaAssetResponse
+        /// </returns>
+        public TagMetaAssetResponse TagMetaAsset(TagMetaAssetRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return TagMetaAssetWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Binds a tag to a table asset. In DataAgent workspace scenarios, adds a table to the data center by using a workspace tag and propagates the tag upward to the parent database.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Calls this operation to bind a tag to a specified table asset. A DataAgent workspace uses a predefined TagName to identify the workspace and adds tables from DMS-managed data sources to the data center of the workspace.
+        /// The type of the asset to be added is table (META_TABLE). In DataAgent scenarios, set both CreateTagIfNotExists and TagSpread to true. This enables automatic creation of the label if it does not exist, and uploads the table label to the parent database.
+        /// After the table is added, you can call <a href="https://api.aliyun.com/document/dms-enterprise/2018-11-01/ListTagMetaAsset">ListTagMetaAsset</a> to query the database and table information under the same tag. To query the database list, set MetaType to META_DATABASE. To query the table list under a specific database, set MetaType to META_TABLE and set MetaParentId to the corresponding DMS database ID (dbId). To remove a table from the data center, call UnTagMetaAsset to unbind the tag from the table.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// TagMetaAssetRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// TagMetaAssetResponse
+        /// </returns>
+        public async Task<TagMetaAssetResponse> TagMetaAssetAsync(TagMetaAssetRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await TagMetaAssetWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Tests the connection to an instance.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// TestInstanceConnectionRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// TestInstanceConnectionResponse
+        /// </returns>
+        public TestInstanceConnectionResponse TestInstanceConnectionWithOptions(TestInstanceConnectionRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Account))
+            {
+                query["Account"] = request.Account;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DbType))
+            {
+                query["DbType"] = request.DbType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Host))
+            {
+                query["Host"] = request.Host;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Id))
+            {
+                query["Id"] = request.Id;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceResourceId))
+            {
+                query["InstanceResourceId"] = request.InstanceResourceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceSource))
+            {
+                query["InstanceSource"] = request.InstanceSource;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Password))
+            {
+                query["Password"] = request.Password;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Port))
+            {
+                query["Port"] = request.Port;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Region))
+            {
+                query["Region"] = request.Region;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "TestInstanceConnection",
+                Version = "2018-11-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<TestInstanceConnectionResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Tests the connection to an instance.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// TestInstanceConnectionRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// TestInstanceConnectionResponse
+        /// </returns>
+        public async Task<TestInstanceConnectionResponse> TestInstanceConnectionWithOptionsAsync(TestInstanceConnectionRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Account))
+            {
+                query["Account"] = request.Account;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DbType))
+            {
+                query["DbType"] = request.DbType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Host))
+            {
+                query["Host"] = request.Host;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Id))
+            {
+                query["Id"] = request.Id;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceResourceId))
+            {
+                query["InstanceResourceId"] = request.InstanceResourceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceSource))
+            {
+                query["InstanceSource"] = request.InstanceSource;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Password))
+            {
+                query["Password"] = request.Password;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Port))
+            {
+                query["Port"] = request.Port;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Region))
+            {
+                query["Region"] = request.Region;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "TestInstanceConnection",
+                Version = "2018-11-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<TestInstanceConnectionResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Tests the connection to an instance.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// TestInstanceConnectionRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// TestInstanceConnectionResponse
+        /// </returns>
+        public TestInstanceConnectionResponse TestInstanceConnection(TestInstanceConnectionRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return TestInstanceConnectionWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Tests the connection to an instance.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// TestInstanceConnectionRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// TestInstanceConnectionResponse
+        /// </returns>
+        public async Task<TestInstanceConnectionResponse> TestInstanceConnectionAsync(TestInstanceConnectionRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await TestInstanceConnectionWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Performs a dry run of a task flow in a task orchestration.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h3>Before you begin</h3>
+        /// <para>The newly added edges must meet the following requirements. Otherwise, the edges cannot be added:</para>
         /// <ol>
-        /// <item><description>The start and end nodes of the edge exist in the directed acyclic graph (DAG) of the task flow specified by DagId.</description></item>
-        /// <item><description>After the edge is created, the DAG does not contain loops.</description></item>
+        /// <item><description>The specified edge endpoints exist in the task flow DAG specified by DagId. </description></item>
+        /// <item><description>After the directed edges are added, no cycles exist in the DAG.</description></item>
         /// </ol>
         /// </description>
         /// 
@@ -47435,16 +50871,16 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Tests the task flow of task orchestration.</para>
+        /// <para>Performs a dry run of a task flow in a task orchestration.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3><a href="#"></a>Usage notes</h3>
-        /// <para>An edge can be created only when the following conditions are met:</para>
+        /// <h3>Before you begin</h3>
+        /// <para>The newly added edges must meet the following requirements. Otherwise, the edges cannot be added:</para>
         /// <ol>
-        /// <item><description>The start and end nodes of the edge exist in the directed acyclic graph (DAG) of the task flow specified by DagId.</description></item>
-        /// <item><description>After the edge is created, the DAG does not contain loops.</description></item>
+        /// <item><description>The specified edge endpoints exist in the task flow DAG specified by DagId. </description></item>
+        /// <item><description>After the directed edges are added, no cycles exist in the DAG.</description></item>
         /// </ol>
         /// </description>
         /// 
@@ -47487,16 +50923,16 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Tests the task flow of task orchestration.</para>
+        /// <para>Performs a dry run of a task flow in a task orchestration.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3><a href="#"></a>Usage notes</h3>
-        /// <para>An edge can be created only when the following conditions are met:</para>
+        /// <h3>Before you begin</h3>
+        /// <para>The newly added edges must meet the following requirements. Otherwise, the edges cannot be added:</para>
         /// <ol>
-        /// <item><description>The start and end nodes of the edge exist in the directed acyclic graph (DAG) of the task flow specified by DagId.</description></item>
-        /// <item><description>After the edge is created, the DAG does not contain loops.</description></item>
+        /// <item><description>The specified edge endpoints exist in the task flow DAG specified by DagId. </description></item>
+        /// <item><description>After the directed edges are added, no cycles exist in the DAG.</description></item>
         /// </ol>
         /// </description>
         /// 
@@ -47515,16 +50951,16 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Tests the task flow of task orchestration.</para>
+        /// <para>Performs a dry run of a task flow in a task orchestration.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3><a href="#"></a>Usage notes</h3>
-        /// <para>An edge can be created only when the following conditions are met:</para>
+        /// <h3>Before you begin</h3>
+        /// <para>The newly added edges must meet the following requirements. Otherwise, the edges cannot be added:</para>
         /// <ol>
-        /// <item><description>The start and end nodes of the edge exist in the directed acyclic graph (DAG) of the task flow specified by DagId.</description></item>
-        /// <item><description>After the edge is created, the DAG does not contain loops.</description></item>
+        /// <item><description>The specified edge endpoints exist in the task flow DAG specified by DagId. </description></item>
+        /// <item><description>After the directed edges are added, no cycles exist in the DAG.</description></item>
         /// </ol>
         /// </description>
         /// 
@@ -47543,7 +50979,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the name, description, or content of a policy.</para>
+        /// <para>Updates the name, description, and content of a specified access policy.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -47601,7 +51037,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the name, description, or content of a policy.</para>
+        /// <para>Updates the name, description, and content of a specified access policy.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -47659,7 +51095,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the name, description, or content of a policy.</para>
+        /// <para>Updates the name, description, and content of a specified access policy.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -47677,7 +51113,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the name, description, or content of a policy.</para>
+        /// <para>Updates the name, description, and content of a specified access policy.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -47859,7 +51295,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the information about a database in a data lakehouse.</para>
+        /// <para>Updates the information of a lakehouse database.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -47935,7 +51371,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the information about a database in a data lakehouse.</para>
+        /// <para>Updates the information of a lakehouse database.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -48011,7 +51447,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the information about a database in a data lakehouse.</para>
+        /// <para>Updates the information of a lakehouse database.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -48029,7 +51465,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the information about a database in a data lakehouse.</para>
+        /// <para>Updates the information of a lakehouse database.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -48047,7 +51483,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a user-defined function in a data lakehouse.</para>
+        /// <para>Updates a custom function in the data lakehouse.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -48121,7 +51557,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a user-defined function in a data lakehouse.</para>
+        /// <para>Updates a custom function in the data lakehouse.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -48195,7 +51631,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a user-defined function in a data lakehouse.</para>
+        /// <para>Updates a custom function in the data lakehouse.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -48213,7 +51649,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a user-defined function in a data lakehouse.</para>
+        /// <para>Updates a custom function in the data lakehouse.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -48231,7 +51667,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the partition information of a table in a data lakehouse.</para>
+        /// <para>Updates the partition information of a lakehouse table.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -48305,7 +51741,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the partition information of a table in a data lakehouse.</para>
+        /// <para>Updates the partition information of a lakehouse table.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -48379,7 +51815,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the partition information of a table in a data lakehouse.</para>
+        /// <para>Updates the partition information of a lakehouse table.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -48397,7 +51833,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the partition information of a table in a data lakehouse.</para>
+        /// <para>Updates the partition information of a lakehouse table.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -48415,7 +51851,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the information about a table in a data lakehouse.</para>
+        /// <para>Updates the information of a lakehouse table.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -48489,7 +51925,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the information about a table in a data lakehouse.</para>
+        /// <para>Updates the information of a lakehouse table.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -48563,7 +51999,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the information about a table in a data lakehouse.</para>
+        /// <para>Updates the information of a lakehouse table.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -48581,7 +52017,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the information about a table in a data lakehouse.</para>
+        /// <para>Updates the information of a lakehouse table.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -49103,12 +52539,232 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the timeout reminder for the service level agreement (SLA) rules of a task flow.</para>
+        /// <para>Invokes UpdateOnlineDDLParams to modify the full copy policy, single copy size, and cutover-related runtime parameters for a single lock-free structure change task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>SLA rules take effect after task flows are deployed and published.</para>
+        /// <para>Before calling this operation, ensure that the current DMS user has the administrator or DBA role and is granted the dms:UpdateOnlineDDLParams permission. Use the POST method.
+        /// Call ListDBTaskSQLJobDetail to obtain the JobDetailId of the target SQL statement before calling this operation to adjust parameters. You can call GetOnlineDDLProgress to view the task progress and current parameters.
+        /// Only lock-free structure change tasks that are initializing, executing, or restarting are supported. Parameters cannot be adjusted after the task enters the cutover phase, is paused, or is completed. Native DDL tasks of PolarDB-X are not supported.
+        /// A successful call indicates that the parameter modification request has been processed, but it does not mean that the new values are immediately applied to the batch being executed. The parameters take effect in subsequent relevant phases. Avoid frequent concurrent modifications to the same task.
+        /// Except for Tid and JobDetailId, you must specify at least one runtime parameter. Unspecified parameters retain their original values. You cannot clear parameters by passing empty values. When modifying the cutover window, you must specify both the start time and end time. You can pass 00:00:00 and 23:59:59 to restore the all-day window.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// UpdateOnlineDDLParamsRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateOnlineDDLParamsResponse
+        /// </returns>
+        public UpdateOnlineDDLParamsResponse UpdateOnlineDDLParamsWithOptions(UpdateOnlineDDLParamsRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CleanStrategy))
+            {
+                query["CleanStrategy"] = request.CleanStrategy;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CopyChunkMode))
+            {
+                query["CopyChunkMode"] = request.CopyChunkMode;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CopyChunkSize))
+            {
+                query["CopyChunkSize"] = request.CopyChunkSize;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CutoverFailRetryTimes))
+            {
+                query["CutoverFailRetryTimes"] = request.CutoverFailRetryTimes;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CutoverLockTimeSeconds))
+            {
+                query["CutoverLockTimeSeconds"] = request.CutoverLockTimeSeconds;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CutoverWindowEndTime))
+            {
+                query["CutoverWindowEndTime"] = request.CutoverWindowEndTime;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CutoverWindowStartTime))
+            {
+                query["CutoverWindowStartTime"] = request.CutoverWindowStartTime;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.JobDetailId))
+            {
+                query["JobDetailId"] = request.JobDetailId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Tid))
+            {
+                query["Tid"] = request.Tid;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "UpdateOnlineDDLParams",
+                Version = "2018-11-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<UpdateOnlineDDLParamsResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Invokes UpdateOnlineDDLParams to modify the full copy policy, single copy size, and cutover-related runtime parameters for a single lock-free structure change task.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Before calling this operation, ensure that the current DMS user has the administrator or DBA role and is granted the dms:UpdateOnlineDDLParams permission. Use the POST method.
+        /// Call ListDBTaskSQLJobDetail to obtain the JobDetailId of the target SQL statement before calling this operation to adjust parameters. You can call GetOnlineDDLProgress to view the task progress and current parameters.
+        /// Only lock-free structure change tasks that are initializing, executing, or restarting are supported. Parameters cannot be adjusted after the task enters the cutover phase, is paused, or is completed. Native DDL tasks of PolarDB-X are not supported.
+        /// A successful call indicates that the parameter modification request has been processed, but it does not mean that the new values are immediately applied to the batch being executed. The parameters take effect in subsequent relevant phases. Avoid frequent concurrent modifications to the same task.
+        /// Except for Tid and JobDetailId, you must specify at least one runtime parameter. Unspecified parameters retain their original values. You cannot clear parameters by passing empty values. When modifying the cutover window, you must specify both the start time and end time. You can pass 00:00:00 and 23:59:59 to restore the all-day window.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// UpdateOnlineDDLParamsRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateOnlineDDLParamsResponse
+        /// </returns>
+        public async Task<UpdateOnlineDDLParamsResponse> UpdateOnlineDDLParamsWithOptionsAsync(UpdateOnlineDDLParamsRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CleanStrategy))
+            {
+                query["CleanStrategy"] = request.CleanStrategy;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CopyChunkMode))
+            {
+                query["CopyChunkMode"] = request.CopyChunkMode;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CopyChunkSize))
+            {
+                query["CopyChunkSize"] = request.CopyChunkSize;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CutoverFailRetryTimes))
+            {
+                query["CutoverFailRetryTimes"] = request.CutoverFailRetryTimes;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CutoverLockTimeSeconds))
+            {
+                query["CutoverLockTimeSeconds"] = request.CutoverLockTimeSeconds;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CutoverWindowEndTime))
+            {
+                query["CutoverWindowEndTime"] = request.CutoverWindowEndTime;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CutoverWindowStartTime))
+            {
+                query["CutoverWindowStartTime"] = request.CutoverWindowStartTime;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.JobDetailId))
+            {
+                query["JobDetailId"] = request.JobDetailId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Tid))
+            {
+                query["Tid"] = request.Tid;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "UpdateOnlineDDLParams",
+                Version = "2018-11-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<UpdateOnlineDDLParamsResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Invokes UpdateOnlineDDLParams to modify the full copy policy, single copy size, and cutover-related runtime parameters for a single lock-free structure change task.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Before calling this operation, ensure that the current DMS user has the administrator or DBA role and is granted the dms:UpdateOnlineDDLParams permission. Use the POST method.
+        /// Call ListDBTaskSQLJobDetail to obtain the JobDetailId of the target SQL statement before calling this operation to adjust parameters. You can call GetOnlineDDLProgress to view the task progress and current parameters.
+        /// Only lock-free structure change tasks that are initializing, executing, or restarting are supported. Parameters cannot be adjusted after the task enters the cutover phase, is paused, or is completed. Native DDL tasks of PolarDB-X are not supported.
+        /// A successful call indicates that the parameter modification request has been processed, but it does not mean that the new values are immediately applied to the batch being executed. The parameters take effect in subsequent relevant phases. Avoid frequent concurrent modifications to the same task.
+        /// Except for Tid and JobDetailId, you must specify at least one runtime parameter. Unspecified parameters retain their original values. You cannot clear parameters by passing empty values. When modifying the cutover window, you must specify both the start time and end time. You can pass 00:00:00 and 23:59:59 to restore the all-day window.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// UpdateOnlineDDLParamsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateOnlineDDLParamsResponse
+        /// </returns>
+        public UpdateOnlineDDLParamsResponse UpdateOnlineDDLParams(UpdateOnlineDDLParamsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return UpdateOnlineDDLParamsWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Invokes UpdateOnlineDDLParams to modify the full copy policy, single copy size, and cutover-related runtime parameters for a single lock-free structure change task.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Before calling this operation, ensure that the current DMS user has the administrator or DBA role and is granted the dms:UpdateOnlineDDLParams permission. Use the POST method.
+        /// Call ListDBTaskSQLJobDetail to obtain the JobDetailId of the target SQL statement before calling this operation to adjust parameters. You can call GetOnlineDDLProgress to view the task progress and current parameters.
+        /// Only lock-free structure change tasks that are initializing, executing, or restarting are supported. Parameters cannot be adjusted after the task enters the cutover phase, is paused, or is completed. Native DDL tasks of PolarDB-X are not supported.
+        /// A successful call indicates that the parameter modification request has been processed, but it does not mean that the new values are immediately applied to the batch being executed. The parameters take effect in subsequent relevant phases. Avoid frequent concurrent modifications to the same task.
+        /// Except for Tid and JobDetailId, you must specify at least one runtime parameter. Unspecified parameters retain their original values. You cannot clear parameters by passing empty values. When modifying the cutover window, you must specify both the start time and end time. You can pass 00:00:00 and 23:59:59 to restore the all-day window.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// UpdateOnlineDDLParamsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateOnlineDDLParamsResponse
+        /// </returns>
+        public async Task<UpdateOnlineDDLParamsResponse> UpdateOnlineDDLParamsAsync(UpdateOnlineDDLParamsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await UpdateOnlineDDLParamsWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates the SLA timeout alert for a task flow.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>SLA rules take effect when the task flow is deployed and published.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -49164,12 +52820,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the timeout reminder for the service level agreement (SLA) rules of a task flow.</para>
+        /// <para>Updates the SLA timeout alert for a task flow.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>SLA rules take effect after task flows are deployed and published.</para>
+        /// <para>SLA rules take effect when the task flow is deployed and published.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -49225,12 +52881,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the timeout reminder for the service level agreement (SLA) rules of a task flow.</para>
+        /// <para>Updates the SLA timeout alert for a task flow.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>SLA rules take effect after task flows are deployed and published.</para>
+        /// <para>SLA rules take effect when the task flow is deployed and published.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -49248,12 +52904,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the timeout reminder for the service level agreement (SLA) rules of a task flow.</para>
+        /// <para>Updates the SLA timeout alert for a task flow.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>SLA rules take effect after task flows are deployed and published.</para>
+        /// <para>SLA rules take effect when the task flow is deployed and published.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -49271,7 +52927,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the name and description of the business scenario for a specified task flow.</para>
+        /// <para>Calls the UpdateScenario operation to update the name and description of a task flow business scenario.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -49325,7 +52981,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the name and description of the business scenario for a specified task flow.</para>
+        /// <para>Calls the UpdateScenario operation to update the name and description of a task flow business scenario.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -49379,7 +53035,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the name and description of the business scenario for a specified task flow.</para>
+        /// <para>Calls the UpdateScenario operation to update the name and description of a task flow business scenario.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -49397,7 +53053,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the name and description of the business scenario for a specified task flow.</para>
+        /// <para>Calls the UpdateScenario operation to update the name and description of a task flow business scenario.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -49415,7 +53071,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the name and description of a specific security rule set.</para>
+        /// <para>Modifies the name and description of a specified security rule set.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -49469,7 +53125,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the name and description of a specific security rule set.</para>
+        /// <para>Modifies the name and description of a specified security rule set.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -49523,7 +53179,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the name and description of a specific security rule set.</para>
+        /// <para>Modifies the name and description of a specified security rule set.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -49541,7 +53197,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the name and description of a specific security rule set.</para>
+        /// <para>Modifies the name and description of a specified security rule set.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -49559,12 +53215,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the advanced configuration of a task node.</para>
+        /// <para>Updates the advanced configuration of a node by calling the UpdateTaskConfig operation.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to configure a failed task or rerun a task.</para>
+        /// <para>You can also call this operation to configure failed nodes and rerun nodes.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -49614,12 +53270,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the advanced configuration of a task node.</para>
+        /// <para>Updates the advanced configuration of a node by calling the UpdateTaskConfig operation.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to configure a failed task or rerun a task.</para>
+        /// <para>You can also call this operation to configure failed nodes and rerun nodes.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -49669,12 +53325,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the advanced configuration of a task node.</para>
+        /// <para>Updates the advanced configuration of a node by calling the UpdateTaskConfig operation.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to configure a failed task or rerun a task.</para>
+        /// <para>You can also call this operation to configure failed nodes and rerun nodes.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -49692,12 +53348,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the advanced configuration of a task node.</para>
+        /// <para>Updates the advanced configuration of a node by calling the UpdateTaskConfig operation.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to configure a failed task or rerun a task.</para>
+        /// <para>You can also call this operation to configure failed nodes and rerun nodes.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -49715,12 +53371,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates tasks in a task flow.</para>
+        /// <para>Updates a node in a task flow by calling the UpdateTaskContent operation.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to modify node configurations.</para>
+        /// <para>This operation can be used to update node content.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -49770,12 +53426,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates tasks in a task flow.</para>
+        /// <para>Updates a node in a task flow by calling the UpdateTaskContent operation.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to modify node configurations.</para>
+        /// <para>This operation can be used to update node content.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -49825,12 +53481,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates tasks in a task flow.</para>
+        /// <para>Updates a node in a task flow by calling the UpdateTaskContent operation.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to modify node configurations.</para>
+        /// <para>This operation can be used to update node content.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -49848,12 +53504,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates tasks in a task flow.</para>
+        /// <para>Updates a node in a task flow by calling the UpdateTaskContent operation.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to modify node configurations.</para>
+        /// <para>This operation can be used to update node content.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -49871,12 +53527,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the node content in large SQL files.</para>
+        /// <para>Updates the node content by accepting large SQL files.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to modify node configurations.</para>
+        /// <para>This API operation modifies the configuration content of a node.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -49924,12 +53580,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the node content in large SQL files.</para>
+        /// <para>Updates the node content by accepting large SQL files.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to modify node configurations.</para>
+        /// <para>This API operation modifies the configuration content of a node.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -49977,12 +53633,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the node content in large SQL files.</para>
+        /// <para>Updates the node content by accepting large SQL files.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to modify node configurations.</para>
+        /// <para>This API operation modifies the configuration content of a node.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -50000,12 +53656,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the node content in large SQL files.</para>
+        /// <para>Updates the node content by accepting large SQL files.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to modify node configurations.</para>
+        /// <para>This API operation modifies the configuration content of a node.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -50023,7 +53679,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the constants for a specified task flow.</para>
+        /// <para>Calls the UpdateTaskFlowConstants operation to update the constant list of a task flow.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -50079,7 +53735,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the constants for a specified task flow.</para>
+        /// <para>Calls the UpdateTaskFlowConstants operation to update the constant list of a task flow.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -50135,7 +53791,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the constants for a specified task flow.</para>
+        /// <para>Calls the UpdateTaskFlowConstants operation to update the constant list of a task flow.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -50153,7 +53809,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the constants for a specified task flow.</para>
+        /// <para>Calls the UpdateTaskFlowConstants operation to update the constant list of a task flow.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -50171,7 +53827,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the IDs of the users that are involved in a task flow.</para>
+        /// <para>Updates the list of collaborators for a task flow by calling the UpdateTaskFlowCooperators operation.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -50227,7 +53883,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the IDs of the users that are involved in a task flow.</para>
+        /// <para>Updates the list of collaborators for a task flow by calling the UpdateTaskFlowCooperators operation.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -50283,7 +53939,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the IDs of the users that are involved in a task flow.</para>
+        /// <para>Updates the list of collaborators for a task flow by calling the UpdateTaskFlowCooperators operation.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -50301,7 +53957,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the IDs of the users that are involved in a task flow.</para>
+        /// <para>Updates the list of collaborators for a task flow by calling the UpdateTaskFlowCooperators operation.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -50319,17 +53975,17 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the start node and end node of multiple edges at a time for a task flow.</para>
+        /// <para>Batch updates the start node and end node of specified edges in a specified task flow.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3></h3>
-        /// <para>The edges can be updated only when the following conditions are met:</para>
+        /// <h3>Before you begin</h3>
+        /// <para>The edges to be updated must meet the following requirements. Otherwise, the update fails:</para>
         /// <ol>
-        /// <item><description>The specified edge exists in the directed acyclic graph (DAG) of the task flow specified by DagId.</description></item>
-        /// <item><description>The specified edge nodes exist in the DAG of the task flow specified by DagId.</description></item>
-        /// <item><description>After the update, rings do not exist in the DAG.</description></item>
+        /// <item><description>The specified edge exists in the task flow DAG specified by DagId. </description></item>
+        /// <item><description>The specified edge endpoints exist in the task flow DAG specified by DagId. </description></item>
+        /// <item><description>No cycle exists in the DAG after the update.</description></item>
         /// </ol>
         /// </description>
         /// 
@@ -50386,17 +54042,17 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the start node and end node of multiple edges at a time for a task flow.</para>
+        /// <para>Batch updates the start node and end node of specified edges in a specified task flow.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3></h3>
-        /// <para>The edges can be updated only when the following conditions are met:</para>
+        /// <h3>Before you begin</h3>
+        /// <para>The edges to be updated must meet the following requirements. Otherwise, the update fails:</para>
         /// <ol>
-        /// <item><description>The specified edge exists in the directed acyclic graph (DAG) of the task flow specified by DagId.</description></item>
-        /// <item><description>The specified edge nodes exist in the DAG of the task flow specified by DagId.</description></item>
-        /// <item><description>After the update, rings do not exist in the DAG.</description></item>
+        /// <item><description>The specified edge exists in the task flow DAG specified by DagId. </description></item>
+        /// <item><description>The specified edge endpoints exist in the task flow DAG specified by DagId. </description></item>
+        /// <item><description>No cycle exists in the DAG after the update.</description></item>
         /// </ol>
         /// </description>
         /// 
@@ -50453,17 +54109,17 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the start node and end node of multiple edges at a time for a task flow.</para>
+        /// <para>Batch updates the start node and end node of specified edges in a specified task flow.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3></h3>
-        /// <para>The edges can be updated only when the following conditions are met:</para>
+        /// <h3>Before you begin</h3>
+        /// <para>The edges to be updated must meet the following requirements. Otherwise, the update fails:</para>
         /// <ol>
-        /// <item><description>The specified edge exists in the directed acyclic graph (DAG) of the task flow specified by DagId.</description></item>
-        /// <item><description>The specified edge nodes exist in the DAG of the task flow specified by DagId.</description></item>
-        /// <item><description>After the update, rings do not exist in the DAG.</description></item>
+        /// <item><description>The specified edge exists in the task flow DAG specified by DagId. </description></item>
+        /// <item><description>The specified edge endpoints exist in the task flow DAG specified by DagId. </description></item>
+        /// <item><description>No cycle exists in the DAG after the update.</description></item>
         /// </ol>
         /// </description>
         /// 
@@ -50482,17 +54138,17 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the start node and end node of multiple edges at a time for a task flow.</para>
+        /// <para>Batch updates the start node and end node of specified edges in a specified task flow.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3></h3>
-        /// <para>The edges can be updated only when the following conditions are met:</para>
+        /// <h3>Before you begin</h3>
+        /// <para>The edges to be updated must meet the following requirements. Otherwise, the update fails:</para>
         /// <ol>
-        /// <item><description>The specified edge exists in the directed acyclic graph (DAG) of the task flow specified by DagId.</description></item>
-        /// <item><description>The specified edge nodes exist in the DAG of the task flow specified by DagId.</description></item>
-        /// <item><description>After the update, rings do not exist in the DAG.</description></item>
+        /// <item><description>The specified edge exists in the task flow DAG specified by DagId. </description></item>
+        /// <item><description>The specified edge endpoints exist in the task flow DAG specified by DagId. </description></item>
+        /// <item><description>No cycle exists in the DAG after the update.</description></item>
         /// </ol>
         /// </description>
         /// 
@@ -50511,7 +54167,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the name and description of a task flow.</para>
+        /// <para>Calls the UpdateTaskFlowNameAndDesc operation to update the name and description of a task flow.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -50565,7 +54221,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the name and description of a task flow.</para>
+        /// <para>Calls the UpdateTaskFlowNameAndDesc operation to update the name and description of a task flow.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -50619,7 +54275,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the name and description of a task flow.</para>
+        /// <para>Calls the UpdateTaskFlowNameAndDesc operation to update the name and description of a task flow.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -50637,7 +54293,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the name and description of a task flow.</para>
+        /// <para>Calls the UpdateTaskFlowNameAndDesc operation to update the name and description of a task flow.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -50655,7 +54311,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the notification settings for a task flow.</para>
+        /// <para>Calls the UpdateTaskFlowNotification operation to update the notification settings of a task flow.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -50713,7 +54369,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the notification settings for a task flow.</para>
+        /// <para>Calls the UpdateTaskFlowNotification operation to update the notification settings of a task flow.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -50771,7 +54427,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the notification settings for a task flow.</para>
+        /// <para>Calls the UpdateTaskFlowNotification operation to update the notification settings of a task flow.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -50789,7 +54445,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the notification settings for a task flow.</para>
+        /// <para>Calls the UpdateTaskFlowNotification operation to update the notification settings of a task flow.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -50807,12 +54463,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Changes the owner of a task flow.</para>
+        /// <para>Updates the owner of a task flow by calling the UpdateTaskFlowOwner operation.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Note: The new owner of the task flow must belong to the same tenant as the previous owner.</para>
+        /// <para>Transfer restriction: The new task flow owner must be under the same tenant.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -50862,12 +54518,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Changes the owner of a task flow.</para>
+        /// <para>Updates the owner of a task flow by calling the UpdateTaskFlowOwner operation.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Note: The new owner of the task flow must belong to the same tenant as the previous owner.</para>
+        /// <para>Transfer restriction: The new task flow owner must be under the same tenant.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -50917,12 +54573,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Changes the owner of a task flow.</para>
+        /// <para>Updates the owner of a task flow by calling the UpdateTaskFlowOwner operation.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Note: The new owner of the task flow must belong to the same tenant as the previous owner.</para>
+        /// <para>Transfer restriction: The new task flow owner must be under the same tenant.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -50940,12 +54596,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Changes the owner of a task flow.</para>
+        /// <para>Updates the owner of a task flow by calling the UpdateTaskFlowOwner operation.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Note: The new owner of the task flow must belong to the same tenant as the previous owner.</para>
+        /// <para>Transfer restriction: The new task flow owner must be under the same tenant.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -50963,12 +54619,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Fully updates the edges of a task flow.</para>
+        /// <para>Performs a full update of task flow edges by calling the UpdateTaskFlowRelations operation.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to perform a full update. For incremental updates, see AddTaskFlowEdges, UpdateTaskFlowEdges, and DeleteTaskFlowEdgesByMultiCondition.</para>
+        /// <para>This is a full update operation. To make incremental changes, refer to <a href="https://help.aliyun.com/document_detail/466023.html">AddTaskFlowEdges</a>, <a href="https://help.aliyun.com/document_detail/466026.html">UpdateTaskFlowEdges</a>, and <a href="https://help.aliyun.com/document_detail/466021.html">DeleteTaskFlowEdgesByCondition</a>.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -51024,12 +54680,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Fully updates the edges of a task flow.</para>
+        /// <para>Performs a full update of task flow edges by calling the UpdateTaskFlowRelations operation.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to perform a full update. For incremental updates, see AddTaskFlowEdges, UpdateTaskFlowEdges, and DeleteTaskFlowEdgesByMultiCondition.</para>
+        /// <para>This is a full update operation. To make incremental changes, refer to <a href="https://help.aliyun.com/document_detail/466023.html">AddTaskFlowEdges</a>, <a href="https://help.aliyun.com/document_detail/466026.html">UpdateTaskFlowEdges</a>, and <a href="https://help.aliyun.com/document_detail/466021.html">DeleteTaskFlowEdgesByCondition</a>.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -51085,12 +54741,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Fully updates the edges of a task flow.</para>
+        /// <para>Performs a full update of task flow edges by calling the UpdateTaskFlowRelations operation.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to perform a full update. For incremental updates, see AddTaskFlowEdges, UpdateTaskFlowEdges, and DeleteTaskFlowEdgesByMultiCondition.</para>
+        /// <para>This is a full update operation. To make incremental changes, refer to <a href="https://help.aliyun.com/document_detail/466023.html">AddTaskFlowEdges</a>, <a href="https://help.aliyun.com/document_detail/466026.html">UpdateTaskFlowEdges</a>, and <a href="https://help.aliyun.com/document_detail/466021.html">DeleteTaskFlowEdgesByCondition</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -51108,12 +54764,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Fully updates the edges of a task flow.</para>
+        /// <para>Performs a full update of task flow edges by calling the UpdateTaskFlowRelations operation.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to perform a full update. For incremental updates, see AddTaskFlowEdges, UpdateTaskFlowEdges, and DeleteTaskFlowEdgesByMultiCondition.</para>
+        /// <para>This is a full update operation. To make incremental changes, refer to <a href="https://help.aliyun.com/document_detail/466023.html">AddTaskFlowEdges</a>, <a href="https://help.aliyun.com/document_detail/466026.html">UpdateTaskFlowEdges</a>, and <a href="https://help.aliyun.com/document_detail/466021.html">DeleteTaskFlowEdgesByCondition</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -51131,13 +54787,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the scheduling properties for a task flow.</para>
+        /// <para>Updates the scheduling configuration of a task flow by calling the UpdateTaskFlowSchedule operation.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to update the scheduling properties for a task flow in the editing state. You can configure a <b>timed scheduling</b> task flow or an <b>event scheduling</b> task flow. When you configure a <b>timed scheduling</b> task flow, you can choose from one-time scheduling or periodic scheduling. When you configure an <b>event scheduling</b> task flow, you can subscribe to task flows or task flow nodes.****\
-        /// After you update the scheduling properties, you need to publish and deploy the task flow again. The new task flow instance will run based on the updated scheduling properties.</para>
+        /// <para>This operation updates the scheduling settings of a task flow in edit mode. You can configure <b>timed scheduling</b>, <b>periodic scheduling</b>, and <b>event scheduling</b>. <b>Timed scheduling</b> supports one-time or periodic scheduling. <b>Event scheduling</b> supports subscriptions to task flows and task flow nodes.<br>After the configuration is updated, republish and deploy the task flow. New task flow instances are then scheduled based on the updated scheduling settings.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -51215,13 +54870,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the scheduling properties for a task flow.</para>
+        /// <para>Updates the scheduling configuration of a task flow by calling the UpdateTaskFlowSchedule operation.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to update the scheduling properties for a task flow in the editing state. You can configure a <b>timed scheduling</b> task flow or an <b>event scheduling</b> task flow. When you configure a <b>timed scheduling</b> task flow, you can choose from one-time scheduling or periodic scheduling. When you configure an <b>event scheduling</b> task flow, you can subscribe to task flows or task flow nodes.****\
-        /// After you update the scheduling properties, you need to publish and deploy the task flow again. The new task flow instance will run based on the updated scheduling properties.</para>
+        /// <para>This operation updates the scheduling settings of a task flow in edit mode. You can configure <b>timed scheduling</b>, <b>periodic scheduling</b>, and <b>event scheduling</b>. <b>Timed scheduling</b> supports one-time or periodic scheduling. <b>Event scheduling</b> supports subscriptions to task flows and task flow nodes.<br>After the configuration is updated, republish and deploy the task flow. New task flow instances are then scheduled based on the updated scheduling settings.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -51299,13 +54953,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the scheduling properties for a task flow.</para>
+        /// <para>Updates the scheduling configuration of a task flow by calling the UpdateTaskFlowSchedule operation.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to update the scheduling properties for a task flow in the editing state. You can configure a <b>timed scheduling</b> task flow or an <b>event scheduling</b> task flow. When you configure a <b>timed scheduling</b> task flow, you can choose from one-time scheduling or periodic scheduling. When you configure an <b>event scheduling</b> task flow, you can subscribe to task flows or task flow nodes.****\
-        /// After you update the scheduling properties, you need to publish and deploy the task flow again. The new task flow instance will run based on the updated scheduling properties.</para>
+        /// <para>This operation updates the scheduling settings of a task flow in edit mode. You can configure <b>timed scheduling</b>, <b>periodic scheduling</b>, and <b>event scheduling</b>. <b>Timed scheduling</b> supports one-time or periodic scheduling. <b>Event scheduling</b> supports subscriptions to task flows and task flow nodes.<br>After the configuration is updated, republish and deploy the task flow. New task flow instances are then scheduled based on the updated scheduling settings.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -51323,13 +54976,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the scheduling properties for a task flow.</para>
+        /// <para>Updates the scheduling configuration of a task flow by calling the UpdateTaskFlowSchedule operation.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to update the scheduling properties for a task flow in the editing state. You can configure a <b>timed scheduling</b> task flow or an <b>event scheduling</b> task flow. When you configure a <b>timed scheduling</b> task flow, you can choose from one-time scheduling or periodic scheduling. When you configure an <b>event scheduling</b> task flow, you can subscribe to task flows or task flow nodes.****\
-        /// After you update the scheduling properties, you need to publish and deploy the task flow again. The new task flow instance will run based on the updated scheduling properties.</para>
+        /// <para>This operation updates the scheduling settings of a task flow in edit mode. You can configure <b>timed scheduling</b>, <b>periodic scheduling</b>, and <b>event scheduling</b>. <b>Timed scheduling</b> supports one-time or periodic scheduling. <b>Event scheduling</b> supports subscriptions to task flows and task flow nodes.<br>After the configuration is updated, republish and deploy the task flow. New task flow instances are then scheduled based on the updated scheduling settings.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -51347,7 +54999,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the time variables for a task flow.</para>
+        /// <para>Calls the UpdateTaskFlowTimeVariables operation to update the time variables of a task flow.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -51397,7 +55049,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the time variables for a task flow.</para>
+        /// <para>Calls the UpdateTaskFlowTimeVariables operation to update the time variables of a task flow.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -51447,7 +55099,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the time variables for a task flow.</para>
+        /// <para>Calls the UpdateTaskFlowTimeVariables operation to update the time variables of a task flow.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -51465,7 +55117,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the time variables for a task flow.</para>
+        /// <para>Calls the UpdateTaskFlowTimeVariables operation to update the time variables of a task flow.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -51483,7 +55135,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the name of a specified task.</para>
+        /// <para>Updates the name of a node by calling the UpdateTaskName operation.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -51533,7 +55185,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the name of a specified task.</para>
+        /// <para>Updates the name of a node by calling the UpdateTaskName operation.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -51583,7 +55235,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the name of a specified task.</para>
+        /// <para>Updates the name of a node by calling the UpdateTaskName operation.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -51601,7 +55253,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the name of a specified task.</para>
+        /// <para>Updates the name of a node by calling the UpdateTaskName operation.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -51619,12 +55271,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the output variables for a task node.</para>
+        /// <para>Calls the UpdateTaskOutput operation to update the output variables of a node.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Only nodes of single-instance SQL assignment, script code, and ECS remote command have output variables.</para>
+        /// <para>Only single-instance SQL assignment, script code, and ECS remote command nodes have output variables.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -51674,12 +55326,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the output variables for a task node.</para>
+        /// <para>Calls the UpdateTaskOutput operation to update the output variables of a node.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Only nodes of single-instance SQL assignment, script code, and ECS remote command have output variables.</para>
+        /// <para>Only single-instance SQL assignment, script code, and ECS remote command nodes have output variables.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -51729,12 +55381,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the output variables for a task node.</para>
+        /// <para>Calls the UpdateTaskOutput operation to update the output variables of a node.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Only nodes of single-instance SQL assignment, script code, and ECS remote command have output variables.</para>
+        /// <para>Only single-instance SQL assignment, script code, and ECS remote command nodes have output variables.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -51752,12 +55404,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the output variables for a task node.</para>
+        /// <para>Calls the UpdateTaskOutput operation to update the output variables of a node.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Only nodes of single-instance SQL assignment, script code, and ECS remote command have output variables.</para>
+        /// <para>Only single-instance SQL assignment, script code, and ECS remote command nodes have output variables.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -51775,7 +55427,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates time variables for a task.</para>
+        /// <para>Updates the time variables of a node.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -51825,7 +55477,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates time variables for a task.</para>
+        /// <para>Updates the time variables of a node.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -51875,7 +55527,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates time variables for a task.</para>
+        /// <para>Updates the time variables of a node.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -51893,7 +55545,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates time variables for a task.</para>
+        /// <para>Updates the time variables of a node.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -52087,7 +55739,295 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the information about a workspace.</para>
+        /// <para>Updates the list of approval nodes.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// UpdateWorkFlowNodeRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateWorkFlowNodeResponse
+        /// </returns>
+        public UpdateWorkFlowNodeResponse UpdateWorkFlowNodeWithOptions(UpdateWorkFlowNodeRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Comment))
+            {
+                query["Comment"] = request.Comment;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NodeId))
+            {
+                query["NodeId"] = request.NodeId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NodeName))
+            {
+                query["NodeName"] = request.NodeName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UserIdList))
+            {
+                query["UserIdList"] = request.UserIdList;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "UpdateWorkFlowNode",
+                Version = "2018-11-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<UpdateWorkFlowNodeResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates the list of approval nodes.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// UpdateWorkFlowNodeRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateWorkFlowNodeResponse
+        /// </returns>
+        public async Task<UpdateWorkFlowNodeResponse> UpdateWorkFlowNodeWithOptionsAsync(UpdateWorkFlowNodeRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Comment))
+            {
+                query["Comment"] = request.Comment;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NodeId))
+            {
+                query["NodeId"] = request.NodeId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NodeName))
+            {
+                query["NodeName"] = request.NodeName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UserIdList))
+            {
+                query["UserIdList"] = request.UserIdList;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "UpdateWorkFlowNode",
+                Version = "2018-11-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<UpdateWorkFlowNodeResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates the list of approval nodes.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// UpdateWorkFlowNodeRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateWorkFlowNodeResponse
+        /// </returns>
+        public UpdateWorkFlowNodeResponse UpdateWorkFlowNode(UpdateWorkFlowNodeRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return UpdateWorkFlowNodeWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates the list of approval nodes.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// UpdateWorkFlowNodeRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateWorkFlowNodeResponse
+        /// </returns>
+        public async Task<UpdateWorkFlowNodeResponse> UpdateWorkFlowNodeAsync(UpdateWorkFlowNodeRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await UpdateWorkFlowNodeWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates an approval template.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// UpdateWorkFlowTemplateRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateWorkFlowTemplateResponse
+        /// </returns>
+        public UpdateWorkFlowTemplateResponse UpdateWorkFlowTemplateWithOptions(UpdateWorkFlowTemplateRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Comment))
+            {
+                query["Comment"] = request.Comment;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NodeIdList))
+            {
+                query["NodeIdList"] = request.NodeIdList;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TemplateId))
+            {
+                query["TemplateId"] = request.TemplateId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TemplateName))
+            {
+                query["TemplateName"] = request.TemplateName;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "UpdateWorkFlowTemplate",
+                Version = "2018-11-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<UpdateWorkFlowTemplateResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates an approval template.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// UpdateWorkFlowTemplateRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateWorkFlowTemplateResponse
+        /// </returns>
+        public async Task<UpdateWorkFlowTemplateResponse> UpdateWorkFlowTemplateWithOptionsAsync(UpdateWorkFlowTemplateRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Comment))
+            {
+                query["Comment"] = request.Comment;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NodeIdList))
+            {
+                query["NodeIdList"] = request.NodeIdList;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TemplateId))
+            {
+                query["TemplateId"] = request.TemplateId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TemplateName))
+            {
+                query["TemplateName"] = request.TemplateName;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "UpdateWorkFlowTemplate",
+                Version = "2018-11-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<UpdateWorkFlowTemplateResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates an approval template.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// UpdateWorkFlowTemplateRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateWorkFlowTemplateResponse
+        /// </returns>
+        public UpdateWorkFlowTemplateResponse UpdateWorkFlowTemplate(UpdateWorkFlowTemplateRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return UpdateWorkFlowTemplateWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates an approval template.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// UpdateWorkFlowTemplateRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateWorkFlowTemplateResponse
+        /// </returns>
+        public async Task<UpdateWorkFlowTemplateResponse> UpdateWorkFlowTemplateAsync(UpdateWorkFlowTemplateRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await UpdateWorkFlowTemplateWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates the information of a workspace.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -52143,7 +56083,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the information about a workspace.</para>
+        /// <para>Updates the information of a workspace.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -52199,7 +56139,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the information about a workspace.</para>
+        /// <para>Updates the information of a workspace.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -52217,7 +56157,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the information about a workspace.</para>
+        /// <para>Updates the information of a workspace.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -52235,8 +56175,17 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>修改工作空间的用户权限等信息</para>
+        /// <para>Updates user permissions and other information for a workspace.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Before you begin</h2>
+        /// <list type="bullet">
+        /// <item><description>A VPC is created.</description></item>
+        /// <item><description>Logon to the DMS console by using an Alibaba Cloud account or a privileged Resource Access Management (RAM) user, and grant DMS the permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// UpdateWorkspaceUserRequest
@@ -52285,8 +56234,17 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>修改工作空间的用户权限等信息</para>
+        /// <para>Updates user permissions and other information for a workspace.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Before you begin</h2>
+        /// <list type="bullet">
+        /// <item><description>A VPC is created.</description></item>
+        /// <item><description>Logon to the DMS console by using an Alibaba Cloud account or a privileged Resource Access Management (RAM) user, and grant DMS the permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// UpdateWorkspaceUserRequest
@@ -52335,8 +56293,17 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>修改工作空间的用户权限等信息</para>
+        /// <para>Updates user permissions and other information for a workspace.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Before you begin</h2>
+        /// <list type="bullet">
+        /// <item><description>A VPC is created.</description></item>
+        /// <item><description>Logon to the DMS console by using an Alibaba Cloud account or a privileged Resource Access Management (RAM) user, and grant DMS the permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// UpdateWorkspaceUserRequest
@@ -52353,8 +56320,17 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>修改工作空间的用户权限等信息</para>
+        /// <para>Updates user permissions and other information for a workspace.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Before you begin</h2>
+        /// <list type="bullet">
+        /// <item><description>A VPC is created.</description></item>
+        /// <item><description>Logon to the DMS console by using an Alibaba Cloud account or a privileged Resource Access Management (RAM) user, and grant DMS the permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// UpdateWorkspaceUserRequest

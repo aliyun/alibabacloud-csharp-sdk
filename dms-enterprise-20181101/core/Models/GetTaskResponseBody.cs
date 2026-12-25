@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             /// <para>The position of the node on the Directed Acyclic Graph (DAG).</para>
             /// 
             /// <b>Example:</b>
-            /// <para>{&quot;{\&quot;x\&quot;:0,\&quot;y\&quot;:0,\&quot;layoutType\&quot;:\&quot;Horizontal\&quot;}&quot;,  &quot;id&quot;: 51***}</para>
+            /// <para>{&quot;{&quot;x&quot;:0,&quot;y&quot;:0,&quot;layoutType&quot;:&quot;Horizontal&quot;}&quot;,  &quot;id&quot;: 51***}</para>
             /// </summary>
             [NameInMap("GraphParam")]
             [Validation(Required=false)]
@@ -91,7 +91,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             /// <para>The configuration for the node.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>{\&quot;dbList\&quot;:[{\&quot;instanceId\&quot;:177****}&quot;   }</para>
+            /// <para>{&quot;dbList&quot;:[{&quot;instanceId&quot;:177****}&quot;   }</para>
             /// </summary>
             [NameInMap("NodeContent")]
             [Validation(Required=false)]
@@ -131,7 +131,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             /// <para>The time variables configured for the node.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>{\&quot;variables\&quot;:[{\&quot;name\&quot;:\&quot;Today\&quot;,\&quot;pattern\&quot;:\&quot;yyyy-MM-dd|+1d\&quot;}]}</para>
+            /// <para>{&quot;variables&quot;:[{&quot;name&quot;:&quot;Today&quot;,&quot;pattern&quot;:&quot;yyyy-MM-dd|+1d&quot;}]}</para>
             /// </summary>
             [NameInMap("TimeVariables")]
             [Validation(Required=false)]

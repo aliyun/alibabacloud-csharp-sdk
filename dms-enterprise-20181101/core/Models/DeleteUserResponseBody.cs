@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 {
     public class DeleteUserResponseBody : TeaModel {
         /// <summary>
-        /// <para>The error code.</para>
+        /// <para>The error code returned if the request fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>403</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string ErrorCode { get; set; }
 
         /// <summary>
-        /// <para>The error message.</para>
+        /// <para>The error message returned if the call fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>The specified user not exists.</para>
@@ -30,10 +30,10 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string ErrorMessage { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The ID of the request. You can use the request ID to locate logs and troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>34E01EDD-6A16-4CF0-9541-C644D1BE01AA</para>
+        /// <para>EF402235-C6CB-52B7-953A-33C100078D15</para>
         /// </summary>
         [NameInMap("RequestId")]
         [Validation(Required=false)]
@@ -42,8 +42,10 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         /// <summary>
         /// <para>Indicates whether the request was successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: The request was successful.</description></item>
-        /// <item><description><b>false</b>: The request failed.</description></item>
+        /// <item><description><para><b>true</b>: The deletion succeeded.</para>
+        /// </description></item>
+        /// <item><description><para><b>false</b>: The deletion failed.</para>
+        /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

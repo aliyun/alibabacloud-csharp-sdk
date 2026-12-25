@@ -23,7 +23,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         /// <para>The error message returned if the request fails.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Invalid parameters: space name,mode,prod db id,db type,config.</para>
+        /// <para>Invalid parameters: space name、mode、prod db id、db type、config.</para>
         /// </summary>
         [NameInMap("ErrorMessage")]
         [Validation(Required=false)]
@@ -52,8 +52,10 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         /// <summary>
         /// <para>Indicates whether the request is successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: The request is successful.</description></item>
-        /// <item><description><b>false</b>: The request fails.</description></item>
+        /// <item><description><para><b>true</b>: The request is successful.</para>
+        /// </description></item>
+        /// <item><description><para><b>false</b>: The request fails.</para>
+        /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

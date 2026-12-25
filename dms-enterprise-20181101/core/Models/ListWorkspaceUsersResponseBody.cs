@@ -9,6 +9,9 @@ using Tea;
 namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 {
     public class ListWorkspaceUsersResponseBody : TeaModel {
+        /// <summary>
+        /// <para>Indicates whether the call is successful.</para>
+        /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public List<ListWorkspaceUsersResponseBodyData> Data { get; set; }
@@ -24,6 +27,8 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public long? DmsUserId { get; set; }
 
             /// <summary>
+            /// <para>The logon name of the user.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>li</para>
             /// </summary>
@@ -32,6 +37,8 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public string LoginName { get; set; }
 
             /// <summary>
+            /// <para>The nickname of the user.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>dynamic_320514_20250429102514</para>
             /// </summary>
@@ -42,6 +49,8 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         }
 
         /// <summary>
+        /// <para>The maximum number of entries to return per request. You can use this parameter with NextToken to implement pagination.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>20</para>
         /// </summary>
@@ -50,6 +59,8 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
+        /// <para>The next token. This parameter is currently not used.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>NesLoKLEdIZrKhDT7I2gS****</para>
         /// </summary>
@@ -68,6 +79,8 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string RequestId { get; set; }
 
         /// <summary>
+        /// <para>Indicates whether the request is successful.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>true</para>
         /// </summary>
@@ -76,6 +89,8 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public bool? Success { get; set; }
 
         /// <summary>
+        /// <para>The total number of records.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>1</para>
         /// </summary>

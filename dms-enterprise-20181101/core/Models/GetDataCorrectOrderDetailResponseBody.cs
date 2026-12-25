@@ -372,7 +372,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
                 /// <para>The executed SQL statements.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>update t1 set name = \&quot;xxx\&quot; where id &lt;= 100</para>
+                /// <para>update t1 set name = &quot;xxx&quot; where id &lt;= 100</para>
                 /// </summary>
                 [NameInMap("ExeSQL")]
                 [Validation(Required=false)]

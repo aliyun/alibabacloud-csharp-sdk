@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 {
     public class BackFillRequest : TeaModel {
         /// <summary>
-        /// <para>The running sequence of task flows for data backfill. Valid values:</para>
+        /// <para>The execution order of the data backfill task flow. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>0</b>: reverse chronological order.</description></item>
-        /// <item><description><b>1</b>: chronological order. This is the default value.</description></item>
+        /// <item><description><b>0</b>: descending order. Runs from the latest date to the earliest date.</description></item>
+        /// <item><description><b>1</b>: default value. Ascending order. Runs from the earliest date to the latest date.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public bool? Asc { get; set; }
 
         /// <summary>
-        /// <para>The date for the data to be backfilled. This parameter is required if you specify a date for data backfill.</para>
+        /// <para>The business time for data backfill. This parameter is required when you backfill data for a specified date.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2022-01-14</para>
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string BackFillDate { get; set; }
 
         /// <summary>
-        /// <para>The start date of the date range for the data to be backfilled. This parameter is required if you specify a date range for data backfill.</para>
+        /// <para>The start business time for data backfill. This parameter is required when you backfill data for a specified date range.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2022-01-14</para>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string BackFillDateBegin { get; set; }
 
         /// <summary>
-        /// <para>The end date of the date range for the data to be backfilled. This parameter is required if you specify a date range for data backfill.</para>
+        /// <para>The end business time for data backfill. This parameter is required when you backfill data for a specified date range.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2022-09-29</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string BackFillDateEnd { get; set; }
 
         /// <summary>
-        /// <para>The ID of the task flow. You can call the <a href="https://help.aliyun.com/document_detail/424565.html">ListTaskFlow</a> or <a href="https://help.aliyun.com/document_detail/426672.html">ListLhTaskFlowAndScenario</a> operation to query the task flow ID.</para>
+        /// <para>The ID of the task flow. You can obtain this parameter by calling the <a href="https://help.aliyun.com/document_detail/424565.html">ListTaskFlow</a> or <a href="https://help.aliyun.com/document_detail/426672.html">ListLhTaskFlowAndScenario</a> operation.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -65,7 +65,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public long? DagId { get; set; }
 
         /// <summary>
-        /// <para>Filter condition, which specifies the list of node IDs in the task flow that do not need to supplement data.</para>
+        /// <para>The filter condition. Specifies the list of node IDs in the task flow that do not require data backfill.</para>
         /// </summary>
         [NameInMap("FilterNodeIds")]
         [Validation(Required=false)]
@@ -73,6 +73,9 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 
         /// <summary>
         /// <para>The ID of the historical task flow.</para>
+        /// <remarks>
+        /// <para>If you do not specify this parameter, the system automatically retrieves the ID of the most recently published task flow version. If no task flow has been published, the system cannot retrieve the task flow version ID, and the call fails.</para>
+        /// </remarks>
         /// 
         /// <b>Example:</b>
         /// <para>16***</para>
@@ -82,7 +85,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public long? HistoryDagId { get; set; }
 
         /// <summary>
-        /// <para>The interval at which data backfill is performed. Unit: hours. Minimum value: 1. Default value: 24.</para>
+        /// <para>The data timestamp interval for data backfill. Unit: hours. Minimum value: 1. Default value: 24.</para>
         /// 
         /// <b>Example:</b>
         /// <para>24</para>
@@ -92,7 +95,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public int? Interval { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to run descendant nodes. Default value: true.</para>
+        /// <para>Specifies whether to run downstream nodes. Default value: true.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -102,16 +105,19 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public bool? IsTriggerSubTree { get; set; }
 
         /// <summary>
-        /// <para>The number of nodes for which you want to backfill data.</para>
+        /// <para>The list of start node IDs for data backfill.</para>
+        /// <remarks>
+        /// <para>If this parameter is not specified, the entire task flow is run.</para>
+        /// </remarks>
         /// </summary>
         [NameInMap("StartNodeIds")]
         [Validation(Required=false)]
         public List<long?> StartNodeIds { get; set; }
 
         /// <summary>
-        /// <para>The ID of the tenant.</para>
+        /// <para>The tenant ID.</para>
         /// <remarks>
-        /// <para> To view the ID of the tenant, go to the Data Management (DMS) console and move the pointer over the profile picture in the upper-right corner. For more information, see <a href="https://help.aliyun.com/document_detail/181330.html">View information about the current tenant</a>.</para>
+        /// <para>You can find the tenant ID by hovering over the profile picture in the upper-right corner of the console. For more information, see <a href="https://help.aliyun.com/document_detail/181330.html">View tenant information</a>.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

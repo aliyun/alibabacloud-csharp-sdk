@@ -10,6 +10,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 {
     public class SearchTableKnowledgeRequest : TeaModel {
         /// <summary>
+        /// <para>The database ID. You can call the <a href="https://help.aliyun.com/document_detail/141873.html">ListDatabases</a> operation to obtain the database ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -20,6 +21,8 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string DbId { get; set; }
 
         /// <summary>
+        /// <para>The name of the selected model. Only Qwen series models are supported.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>qwen-plus</para>
         /// </summary>
@@ -28,8 +31,10 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string Model { get; set; }
 
         /// <summary>
+        /// <para>The user query information.</para>
+        /// 
         /// <b>Example:</b>
-        /// <para>查看当前的灰度情况</para>
+        /// <para>Check the current canary release status</para>
         /// </summary>
         [NameInMap("Query")]
         [Validation(Required=false)]

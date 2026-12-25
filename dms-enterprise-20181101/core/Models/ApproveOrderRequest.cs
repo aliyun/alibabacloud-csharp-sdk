@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 {
     public class ApproveOrderRequest : TeaModel {
         /// <summary>
-        /// <para>If ApprovalType is set to ADD_APPROVAL_NODE, you need to specify this parameter. The ID of the user that is added as the new approval node. This node must be a user-defined approval node. You can call the ListUserDefineWorkFlowNodes operation to obtain the value of this parameter.</para>
+        /// <para>The ID of the approval node to be added. The node must be a custom approval node. This parameter is required when the ApprovalType parameter is set to ADD_APPROVAL_NODE.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -20,10 +20,10 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public long? ApprovalNodeId { get; set; }
 
         /// <summary>
-        /// <para>The position of the new approval node. You must specify this parameter if ApprovalType is set to ADD_APPROVAL_NODE. Valid values:</para>
+        /// <para>The position where the approval node is added. This parameter is required when the ApprovalType parameter is set to ADD_APPROVAL_NODE. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>PRE_ADD_APPROVAL_NODE</b>: before the current approval node.</description></item>
-        /// <item><description><b>POST_ADD_APPROVAL_NODE</b>: after the current approval node.</description></item>
+        /// <item><description><b>PRE_ADD_APPROVAL_NODE</b>: add the approval node before the current node</description></item>
+        /// <item><description><b>POST_ADD_APPROVAL_NODE</b>: add the approval node after the current node</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -34,25 +34,25 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string ApprovalNodePos { get; set; }
 
         /// <summary>
-        /// <para>The action that you want to perform on the ticket. Valid values:</para>
+        /// <para>The approval action. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>AGREE</b></description></item>
-        /// <item><description><b>CANCEL</b></description></item>
-        /// <item><description><b>REJECT</b></description></item>
-        /// <item><description><b>TRANSFER</b></description></item>
-        /// <item><description><b>ADD_APPROVAL_NODE</b></description></item>
+        /// <item><description><b>AGREE</b>: agree</description></item>
+        /// <item><description><b>CANCEL</b>: cancel</description></item>
+        /// <item><description><b>REJECT</b>: reject</description></item>
+        /// <item><description><b>TRANSFER</b>: transfer</description></item>
+        /// <item><description><b>ADD_APPROVAL_NODE</b>: add an approval node</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>agree</para>
+        /// <para>AGREE</para>
         /// </summary>
         [NameInMap("ApprovalType")]
         [Validation(Required=false)]
         public string ApprovalType { get; set; }
 
         /// <summary>
-        /// <para>The description of the ticket.</para>
+        /// <para>The comment.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test</para>
@@ -62,7 +62,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string Comment { get; set; }
 
         /// <summary>
-        /// <para>The ID of the user to which the ticket is transferred. If ApprovalType is set to TRANSFER, you need to specify this parameter.</para>
+        /// <para>The ID of the user to whom the ticket is transferred. This parameter is required when the ApprovalType parameter is set to TRANSFER.</para>
         /// 
         /// <b>Example:</b>
         /// <para>12***</para>
@@ -73,9 +73,9 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 
         /// <summary>
         /// <remarks>
-        /// <para> You can specify this parameter if ApprovalType is set to TRANSFER. You need to only specify one of NewApproverList and NewApprover.</para>
+        /// <para>Specify this parameter or the NewApprover parameter when the ApprovalType parameter is set to TRANSFER.</para>
         /// </remarks>
-        /// <para>The IDs of the users to whom the ticket is transferred. Separate multiple IDs with commas (,).</para>
+        /// <para>The list of IDs of the users to whom the ticket is transferred. Separate multiple user IDs with commas (,).</para>
         /// 
         /// <b>Example:</b>
         /// <para>154***,155***,156***</para>
@@ -85,7 +85,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string NewApproverList { get; set; }
 
         /// <summary>
-        /// <para>The ID of the user that transfers the ticket to another user. The default value is the ID of the current user. If the current user is an administrator or a database administrator (DBA), the user can change the value of this parameter to the ID of another user.</para>
+        /// <para>The ID of the user who transfers the ticket. Default value: the ID of the current user. If the current user is an administrator or a database administrator (DBA), you can specify the ID of another relevant user.</para>
         /// 
         /// <b>Example:</b>
         /// <para>23***</para>
@@ -95,7 +95,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public long? OldApprover { get; set; }
 
         /// <summary>
-        /// <para>The UID of the Alibaba Cloud account that actually calls the API.</para>
+        /// <para>The Alibaba Cloud account UID of the user who actually calls the API operation. &lt;props=&quot;china&quot;&gt;For more information, see <a href="https://help.aliyun.com/document_detail/2835451.html">Specify the API caller</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>21400447956867****</para>
@@ -105,17 +105,17 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string RealLoginUserUid { get; set; }
 
         /// <summary>
-        /// <para>The ID of the tenant. You can call the <a href="https://help.aliyun.com/document_detail/198073.html">GetUserActiveTenant</a> operation to obtain the tenant ID.</para>
+        /// <para>The tenant ID. You can call the <a href="https://help.aliyun.com/document_detail/198073.html">GetUserActiveTenant</a> operation to obtain the value of this parameter.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>-1</para>
+        /// <para>3***</para>
         /// </summary>
         [NameInMap("Tid")]
         [Validation(Required=false)]
         public long? Tid { get; set; }
 
         /// <summary>
-        /// <para>The ID of the approval process. You can call the <a href="https://help.aliyun.com/document_detail/144642.html">GetOrderBaseInfo</a> operation to obtain the ID of the approval process.</para>
+        /// <para>The workflow instance ID. You can call the <a href="https://help.aliyun.com/document_detail/144642.html">GetOrderBaseInfo</a> operation to obtain the value of this parameter.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

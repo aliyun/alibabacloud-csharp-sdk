@@ -23,7 +23,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         /// <para>The error message returned if the request failed.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>UnknownError</para>
+        /// <para>The task flow does not exist or you do not have the required permissions.</para>
         /// </summary>
         [NameInMap("ErrorMessage")]
         [Validation(Required=false)]

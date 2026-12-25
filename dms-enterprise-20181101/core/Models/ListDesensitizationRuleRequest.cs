@@ -53,7 +53,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         /// <para>The name of the masking rule.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>default desensitization rule test</para>
+        /// <para>Data masking rule test</para>
         /// </summary>
         [NameInMap("RuleName")]
         [Validation(Required=false)]

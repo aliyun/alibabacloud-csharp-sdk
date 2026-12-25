@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 {
     public class GetDatabaseRequest : TeaModel {
         /// <summary>
-        /// <para>The endpoint that is used to connect to the database.</para>
+        /// <para>The database endpoint.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string Host { get; set; }
 
         /// <summary>
-        /// <para>The port that is used to connect to the database.</para>
+        /// <para>The database connection port.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -31,6 +31,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         [Validation(Required=false)]
         public int? Port { get; set; }
 
+        /// <summary>
+        /// <para>The Alibaba Cloud account UID of the user who calls the API operation.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>21400447956867****</para>
+        /// </summary>
         [NameInMap("RealLoginUserUid")]
         [Validation(Required=false)]
         public string RealLoginUserUid { get; set; }
@@ -47,10 +53,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string SchemaName { get; set; }
 
         /// <summary>
-        /// <para>The system identifier (SID) of the database.</para>
-        /// <remarks>
-        /// <para> The SID uniquely identifies an Oracle database. After a database is created, a SID is generated for the database.</para>
-        /// </remarks>
+        /// <para>The SID of the database. The SID is a unique identifier for an Oracle database. When a database is created, the system automatically assigns an initial ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test_sid</para>
@@ -60,7 +63,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string Sid { get; set; }
 
         /// <summary>
-        /// <para>The ID of the tenant. You can call the <a href="https://help.aliyun.com/document_detail/198073.html">GetUserActiveTenant</a> operation to query the ID of the tenant.</para>
+        /// <para>The tenant ID. You can call the <a href="https://help.aliyun.com/document_detail/198073.html">GetUserActiveTenant</a> operation to obtain this parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>-1</para>

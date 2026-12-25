@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -50,14 +50,14 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public bool? Success { get; set; }
 
         /// <summary>
-        /// <para>The details of the file upload task.</para>
+        /// <para>The details of the attachment upload task.</para>
         /// </summary>
         [NameInMap("UploadFileJobDetail")]
         [Validation(Required=false)]
         public GetUserUploadFileJobResponseBodyUploadFileJobDetail UploadFileJobDetail { get; set; }
         public class GetUserUploadFileJobResponseBodyUploadFileJobDetail : TeaModel {
             /// <summary>
-            /// <para>The key of the file that is returned after the file is uploaded. You can use this key when you upload the file as an attachment in a ticket.</para>
+            /// <para>The attachment key returned after the attachment is successfully uploaded. You can use this key when creating a ticket.</para>
             /// 
             /// <b>Example:</b>
             /// <para>upload_3c7edea3-e4c3-4403-857d-737043036f69_test.sql</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public string AttachmentKey { get; set; }
 
             /// <summary>
-            /// <para>The name of the file.</para>
+            /// <para>The file name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>test.sql</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public string FileName { get; set; }
 
             /// <summary>
-            /// <para>The size of the file. Unit: byte.</para>
+            /// <para>The file size. Unit: bytes.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2968269</para>
@@ -87,12 +87,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public long? FileSize { get; set; }
 
             /// <summary>
-            /// <para>The purpose of the uploaded file. Valid values:</para>
+            /// <para>The purpose of the file upload. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>datacorrect</b>: The file is uploaded to change data.</description></item>
-            /// <item><description><b>order_info_attachment</b>: The file is uploaded as an attachment in a ticket.</description></item>
-            /// <item><description><b>big-file</b>: The file is uploaded to import multiple data records at a time.</description></item>
-            /// <item><description><b>sqlreview</b>: The file is uploaded for SQL review.</description></item>
+            /// <item><description><b>datacorrect</b>: Data change ticket.</description></item>
+            /// <item><description><b>order_info_attachment</b>: Ticket attachment.</description></item>
+            /// <item><description><b>big-file</b>: Batch data import.</description></item>
+            /// <item><description><b>sqlreview</b>: SQL review.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -103,7 +103,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public string FileSource { get; set; }
 
             /// <summary>
-            /// <para>The key of the file upload task.</para>
+            /// <para>The JobKey of the attachment upload task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>65254a4c1614235217749100e</para>
@@ -113,14 +113,14 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public string JobKey { get; set; }
 
             /// <summary>
-            /// <para>The status of the file upload task. Valid values:</para>
+            /// <para>The status of the attachment upload task. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>INIT</b>: The file upload task was initialized.</description></item>
-            /// <item><description><b>PENDING</b>: The file upload task waited to be run.</description></item>
-            /// <item><description><b>BE_SCHEDULED</b>: The file upload task waited to be scheduled.</description></item>
-            /// <item><description><b>FAIL</b>: The file upload task failed.</description></item>
-            /// <item><description><b>SUCCESS</b>: The file upload task was successful.</description></item>
-            /// <item><description><b>RUNNING</b>: The file upload task was being run.</description></item>
+            /// <item><description><b>INIT</b>: Initialized.</description></item>
+            /// <item><description><b>PENDING</b>: Waiting for task fetching.</description></item>
+            /// <item><description><b>BE_SCHEDULED</b>: Waiting to be scheduled.</description></item>
+            /// <item><description><b>FAIL</b>: Execution failed.</description></item>
+            /// <item><description><b>SUCCESS</b>: Execution succeeded.</description></item>
+            /// <item><description><b>RUNNING</b>: Running.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -131,7 +131,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public string JobStatus { get; set; }
 
             /// <summary>
-            /// <para>The information about the status of the file upload task.</para>
+            /// <para>The description of the task status.</para>
             /// 
             /// <b>Example:</b>
             /// <para>success</para>
@@ -141,9 +141,9 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public string JobStatusDesc { get; set; }
 
             /// <summary>
-            /// <para>The information about the Object Storage Service (OSS) bucket from which the file is uploaded.</para>
+            /// <para>The OSS information of the uploaded attachment.</para>
             /// <remarks>
-            /// <para>This parameter is returned if the value of <b>UploadType</b> is <b>OSS</b>.</para>
+            /// <para>This parameter is displayed when the <b>UploadType</b> parameter is set to <b>OSS</b>.</para>
             /// </remarks>
             /// </summary>
             [NameInMap("UploadOSSParam")]
@@ -151,7 +151,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public GetUserUploadFileJobResponseBodyUploadFileJobDetailUploadOSSParam UploadOSSParam { get; set; }
             public class GetUserUploadFileJobResponseBodyUploadFileJobDetailUploadOSSParam : TeaModel {
                 /// <summary>
-                /// <para>The name of the OSS bucket.</para>
+                /// <para>The unique identifier of the OSS bucket.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>test_bucket</para>
@@ -161,7 +161,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
                 public string BucketName { get; set; }
 
                 /// <summary>
-                /// <para>The endpoint of the OSS bucket.</para>
+                /// <para>The endpoint of OSS.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para><a href="http://oss-cn-hangzhou.aliyuncs.com">http://oss-cn-hangzhou.aliyuncs.com</a></para>
@@ -183,7 +183,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             }
 
             /// <summary>
-            /// <para>The method used to upload the file. Valid values:</para>
+            /// <para>The type of the attachment upload task. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>URL</b></description></item>
             /// <item><description><b>OSS</b></description></item>
@@ -197,9 +197,9 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public string UploadType { get; set; }
 
             /// <summary>
-            /// <para>The URL of the file.</para>
+            /// <para>The URL of the uploaded attachment.</para>
             /// <remarks>
-            /// <para>This parameter is returned if the value of <b>UploadType</b> is <b>URL</b>.</para>
+            /// <para>This parameter is displayed when the <b>UploadType</b> parameter is set to <b>URL</b>.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -210,7 +210,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public string UploadURL { get; set; }
 
             /// <summary>
-            /// <para>The size of the uploaded file. Unit: byte.</para>
+            /// <para>The uploaded size. Unit: bytes.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2968269</para>

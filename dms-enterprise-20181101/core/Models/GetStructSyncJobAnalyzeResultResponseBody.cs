@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string ErrorMessage { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1810E635-A2D7-428B-BAA9-85DAEB9B1A77</para>
@@ -40,14 +40,14 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The analysis result of the schema synchronization task.</para>
+        /// <para>The analysis results of the schema synchronization task.</para>
         /// </summary>
         [NameInMap("StructSyncJobAnalyzeResult")]
         [Validation(Required=false)]
         public GetStructSyncJobAnalyzeResultResponseBodyStructSyncJobAnalyzeResult StructSyncJobAnalyzeResult { get; set; }
         public class GetStructSyncJobAnalyzeResultResponseBodyStructSyncJobAnalyzeResult : TeaModel {
             /// <summary>
-            /// <para>The details of the analysis results.</para>
+            /// <para>The list of analysis result details.</para>
             /// </summary>
             [NameInMap("ResultList")]
             [Validation(Required=false)]
@@ -83,20 +83,20 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             }
 
             /// <summary>
-            /// <para>The statistics on the analysis results.</para>
+            /// <para>The list of summary results.</para>
             /// </summary>
             [NameInMap("SummaryList")]
             [Validation(Required=false)]
             public List<GetStructSyncJobAnalyzeResultResponseBodyStructSyncJobAnalyzeResultSummaryList> SummaryList { get; set; }
             public class GetStructSyncJobAnalyzeResultResponseBodyStructSyncJobAnalyzeResultSummaryList : TeaModel {
                 /// <summary>
-                /// <para>The type of the comparison. Valid values:</para>
+                /// <para>The comparison type. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>CREATE_TABLE</b>: compares the created tables.</description></item>
-                /// <item><description><b>ALTER_TABLE</b>: compares the modified tables.</description></item>
-                /// <item><description><b>EQUAL_TABLE</b>: compares the identical tables.</description></item>
-                /// <item><description><b>PASS_TABLE</b>: compares the tables that are skipped during schema synchronization.</description></item>
-                /// <item><description><b>NOT_COMPARE</b>: does not compare tables.</description></item>
+                /// <item><description><b>CREATE_TABLE</b>: Create a table.</description></item>
+                /// <item><description><b>ALTER_TABLE</b>: Modify a table.</description></item>
+                /// <item><description><b>EQUAL_TABLE</b>: Identical tables.</description></item>
+                /// <item><description><b>PASS_TABLE</b>: Skipped tables.</description></item>
+                /// <item><description><b>NOT_COMPARE</b>: Tables to be analyzed.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 {
     public class GetDataTrackJobDegreeResponseBody : TeaModel {
         /// <summary>
-        /// <para>The error code returned if the request failed.</para>
+        /// <para>The error code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>UnknownError</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string ErrorCode { get; set; }
 
         /// <summary>
-        /// <para>The error message returned if the request failed.</para>
+        /// <para>The error message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>UnknownError</para>
@@ -30,14 +30,14 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string ErrorMessage { get; set; }
 
         /// <summary>
-        /// <para>The progress details of the data tracking task.</para>
+        /// <para>The task progress details.</para>
         /// </summary>
         [NameInMap("JobDegree")]
         [Validation(Required=false)]
         public GetDataTrackJobDegreeResponseBodyJobDegree JobDegree { get; set; }
         public class GetDataTrackJobDegreeResponseBodyJobDegree : TeaModel {
             /// <summary>
-            /// <para>The progress of binary log download. Valid values: 0 to 1. A value of 1 indicates that binary log download is complete.</para>
+            /// <para>The progress of downloading log files. The progress value ranges from 0 to 1. A value of 1 indicates that the log files have been downloaded.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public double? DownloadCompletionDegree { get; set; }
 
             /// <summary>
-            /// <para>The progress of binary log parsing. Valid values: 0 to 1. A value of 1 indicates that binary log parsing is complete.</para>
+            /// <para>The progress of parsing log files. The progress value ranges from 0 to 1. A value of 1 indicates that the log files have been parsed.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -60,14 +60,14 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             /// <para>The status of the data tracking task. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>INIT</b>: The task is being initialized.</description></item>
-            /// <item><description><b>LISTING</b>: The binary logs are being obtained.</description></item>
-            /// <item><description><b>LIST_SUCCESS</b>: The binary logs are successfully obtained.</description></item>
-            /// <item><description><b>DOWNLOADING</b>: The binary logs are being downloaded.</description></item>
-            /// <item><description><b>DOWNLOAD_FAIL</b>: The binary logs failed to be downloaded.</description></item>
-            /// <item><description><b>DOWNLOAD_SUCCESS</b>: The binary logs are successfully downloaded.</description></item>
-            /// <item><description><b>FILTERING</b>: The binary logs are being parsed.</description></item>
-            /// <item><description><b>FILTER_FAIL</b>: The binary logs failed to be parsed.</description></item>
-            /// <item><description><b>FILTER_SUCCESS</b>: The binary logs are successfully parsed.</description></item>
+            /// <item><description><b>LISTING</b>: The task is retrieving the binary log list.</description></item>
+            /// <item><description><b>LIST_SUCCESS</b>: The binary log list has been retrieved.</description></item>
+            /// <item><description><b>DOWNLOADING</b>: The task is downloading binary logs.</description></item>
+            /// <item><description><b>DOWNLOAD_FAIL</b>: The binary log download failed.</description></item>
+            /// <item><description><b>DOWNLOAD_SUCCESS</b>: The binary log download is complete.</description></item>
+            /// <item><description><b>FILTERING</b>: The task is parsing binary logs.</description></item>
+            /// <item><description><b>FILTER_FAIL</b>: The binary log parsing failed.</description></item>
+            /// <item><description><b>FILTER_SUCCESS</b>: The binary log parsing is complete.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -78,7 +78,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public string JobStatus { get; set; }
 
             /// <summary>
-            /// <para>The progress of binary log obtaining. Valid values: 0 to 1. A value of 1 indicates that binary log obtaining is complete.</para>
+            /// <para>The progress of log retrieval. The progress value ranges from 0 to 1. A value of 1 indicates that log processing is complete.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -88,7 +88,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public double? ListCompletionDegree { get; set; }
 
             /// <summary>
-            /// <para>The description of the task status.</para>
+            /// <para>The status description.</para>
             /// 
             /// <b>Example:</b>
             /// <para>searching success</para>
@@ -110,10 +110,10 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful. Valid values:</para>
+        /// <para>Indicates whether the request succeeded. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b></description></item>
-        /// <item><description><b>false</b></description></item>
+        /// <item><description><b>true</b>: The request succeeded.</description></item>
+        /// <item><description><b>false</b>: The request failed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

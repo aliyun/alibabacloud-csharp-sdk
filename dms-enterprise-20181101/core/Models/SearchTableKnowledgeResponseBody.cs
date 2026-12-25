@@ -9,19 +9,26 @@ using Tea;
 namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 {
     public class SearchTableKnowledgeResponseBody : TeaModel {
+        /// <summary>
+        /// <para>The returned data information.</para>
+        /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public SearchTableKnowledgeResponseBodyData Data { get; set; }
         public class SearchTableKnowledgeResponseBodyData : TeaModel {
             /// <summary>
+            /// <para>The answer content.</para>
+            /// 
             /// <b>Example:</b>
-            /// <para>SQL修复结果...</para>
+            /// <para>SQL repair result..</para>
             /// </summary>
             [NameInMap("Content")]
             [Validation(Required=false)]
             public string Content { get; set; }
 
             /// <summary>
+            /// <para>The session ID.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>f63a6eed-0e3c-4564-8533-b1295db8d6ff</para>
             /// </summary>
@@ -32,6 +39,8 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         }
 
         /// <summary>
+        /// <para>The error code.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>UnknownError</para>
         /// </summary>
@@ -40,6 +49,8 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string ErrorCode { get; set; }
 
         /// <summary>
+        /// <para>The error message.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>UnknownError</para>
         /// </summary>
@@ -58,6 +69,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string RequestId { get; set; }
 
         /// <summary>
+        /// <para>Indicates whether the request is successful. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description><b>true</b>: The request is successful.</description></item>
+        /// <item><description><b>false</b>: The request fails.</description></item>
+        /// </list>
+        /// 
         /// <b>Example:</b>
         /// <para>true</para>
         /// </summary>

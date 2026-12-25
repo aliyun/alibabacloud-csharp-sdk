@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 {
     public class DLDatabase : TeaModel {
         /// <summary>
-        /// <para>The name of the catalog.</para>
+        /// <para>The data catalog name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>hive</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public long? DbId { get; set; }
 
         /// <summary>
-        /// <para>The description of the database.</para>
+        /// <para>The database description.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Default database for catalog hive</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The storage path of the database.</para>
+        /// <para>The database storage path.</para>
         /// 
         /// <b>Example:</b>
         /// <para>oss://xxx</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string Location { get; set; }
 
         /// <summary>
-        /// <para>The name of the database.</para>
+        /// <para>The database name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>default</para>
@@ -60,10 +60,10 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The parameters related to the database.</para>
+        /// <para>The database-related parameters.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>key/value</para>
+        /// <para>{&quot;EXTERNAL&quot;:&quot;TRUE&quot;}</para>
         /// </summary>
         [NameInMap("Parameters")]
         [Validation(Required=false)]

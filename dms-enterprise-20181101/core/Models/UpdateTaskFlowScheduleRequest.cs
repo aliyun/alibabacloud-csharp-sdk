@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 {
     public class UpdateTaskFlowScheduleRequest : TeaModel {
         /// <summary>
-        /// <para>The start of the time range for scheduling.</para>
+        /// <para>The start time of timed scheduling. The task flow is not scheduled before this point in time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>CronBeginDate_test</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string CronBeginDate { get; set; }
 
         /// <summary>
-        /// <para>The end of the time range for scheduling.</para>
+        /// <para>The end time of timed scheduling. The task flow is not scheduled after this point in time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>CronEndDate_test</para>
@@ -40,13 +40,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string CronStr { get; set; }
 
         /// <summary>
-        /// <para>The type of the scheduling cycle. Valid values:</para>
+        /// <para>The scheduling cycle type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>MINUTE</b>: scheduling by minute</description></item>
-        /// <item><description><b>HOUR</b>: scheduling by hour</description></item>
-        /// <item><description><b>DAY</b>: scheduling by day</description></item>
-        /// <item><description><b>WEEK</b>: scheduling by week</description></item>
-        /// <item><description><b>MONTH</b>: scheduling by month</description></item>
+        /// <item><description><b>HOUR</b>: hourly scheduling</description></item>
+        /// <item><description><b>DAY</b>: daily scheduling</description></item>
+        /// <item><description><b>WEEK</b>: weekly scheduling</description></item>
+        /// <item><description><b>MONTH</b>: monthly scheduling</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -57,7 +56,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string CronType { get; set; }
 
         /// <summary>
-        /// <para>The ID of the task flow.</para>
+        /// <para>The task flow ID, which is the unique identifier of the task flow.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -68,7 +67,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public long? DagId { get; set; }
 
         /// <summary>
-        /// <para>The event scheduling configuration. The value of this parameter is a JSON string.</para>
+        /// <para>The event scheduling configuration in JSON string format.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -79,24 +78,24 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string ScheduleParam { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable scheduling. Valid values:</para>
+        /// <para>Specifies whether to enable scheduling.</para>
         /// <list type="bullet">
-        /// <item><description><b>Enable</b></description></item>
-        /// <item><description><b>Disable</b></description></item>
+        /// <item><description><b>true</b></description></item>
+        /// <item><description><b>false</b></description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Disable</para>
+        /// <para>false</para>
         /// </summary>
         [NameInMap("ScheduleSwitch")]
         [Validation(Required=false)]
         public bool? ScheduleSwitch { get; set; }
 
         /// <summary>
-        /// <para>The ID of the tenant.</para>
+        /// <para>The tenant ID.</para>
         /// <remarks>
-        /// <para>: To view the ID of the tenant, go to the Data Management (DMS) console and move the pointer over the profile picture in the upper-right corner. For more information, see <a href="https://help.aliyun.com/document_detail/181330.html">View information about the current tenant</a>.</para>
+        /// <para>Move the pointer over the profile picture in the upper-right corner of the console to view the tenant ID. For more information, see <a href="https://help.aliyun.com/document_detail/181330.html">View tenant information</a>.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -107,7 +106,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public long? Tid { get; set; }
 
         /// <summary>
-        /// <para>The time zone. The default time zone is UTC+8 (Asia/Shanghai).</para>
+        /// <para>The time zone setting. Default value: Asia/Shanghai (UTC+8).</para>
         /// 
         /// <b>Example:</b>
         /// <para>Asia/Shanghai</para>
@@ -117,10 +116,10 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string TimeZoneId { get; set; }
 
         /// <summary>
-        /// <para>The mode in which the task flow is triggered. Valid values:</para>
+        /// <para>The trigger type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>Cron</b>: The task flow is triggered based on timed scheduling.</description></item>
-        /// <item><description><b>Event</b>: The task flow is triggered by events.</description></item>
+        /// <item><description><b>Cron</b>: timed scheduling</description></item>
+        /// <item><description><b>Event</b>: event-triggered</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

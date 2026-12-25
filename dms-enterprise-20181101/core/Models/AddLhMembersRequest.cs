@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 {
     public class AddLhMembersRequest : TeaModel {
         /// <summary>
-        /// <para>The information about the users to be added.</para>
+        /// <para>The list of target user information.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("Members")]
@@ -18,12 +18,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public List<AddLhMembersRequestMembers> Members { get; set; }
         public class AddLhMembersRequestMembers : TeaModel {
             /// <summary>
-            /// <para>The role. Valid values:</para>
-            /// <list type="bullet">
-            /// <item><description><b>ADMIN</b>: workspace administrator. You can add a workspace administrator only as a DMS administrator or a DBA.</description></item>
-            /// <item><description><b>MEMBER</b>: workspace member.</description></item>
-            /// <item><description><b>DEVELOPER</b>: task flow developer. Only a workspace member can be added as a task flow developer.</description></item>
-            /// </list>
+            /// <para>The list of permission roles.</para>
             /// <para>This parameter is required.</para>
             /// </summary>
             [NameInMap("Roles")]
@@ -31,7 +26,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public List<string> Roles { get; set; }
 
             /// <summary>
-            /// <para>The ID of the user to be added. You can call the <a href="https://help.aliyun.com/document_detail/141938.html">ListUsers</a> or <a href="https://help.aliyun.com/document_detail/147098.html">GetUser</a> operation to obtain the user ID.</para>
+            /// <para>The user ID of the user to be added. You can call the <a href="https://help.aliyun.com/document_detail/141938.html">ListUsers</a> or <a href="https://help.aliyun.com/document_detail/147098.html">GetUser</a> operation to obtain this value.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -44,10 +39,10 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         }
 
         /// <summary>
-        /// <para>The ID of the object.</para>
+        /// <para>The object ID:</para>
         /// <list type="bullet">
-        /// <item><description>If the object is a workspace, you can call the <a href="https://help.aliyun.com/document_detail/424379.html">GetLhSpaceByName</a> operation to obtain the workspace ID.</description></item>
-        /// <item><description>If the object is a task flow, you can call the <a href="https://help.aliyun.com/document_detail/426672.html">ListLhTaskFlowAndScenario</a> operation to obtain the task flow ID.</description></item>
+        /// <item><description>Project workspace ID (Id). You can call the <a href="https://help.aliyun.com/document_detail/424379.html">GetLhSpaceByName</a> operation to obtain this value.</description></item>
+        /// <item><description>Task flow ID (Id). You can call the <a href="https://help.aliyun.com/document_detail/426672.html">ListLhTaskFlowAndScenario</a> operation to obtain this value.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -59,9 +54,9 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public long? ObjectId { get; set; }
 
         /// <summary>
-        /// <para>The type of the object. Valid values:</para>
+        /// <para>The object type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>0</b>: workspace</description></item>
+        /// <item><description><b>0</b>: project workspace</description></item>
         /// <item><description><b>1</b>: task flow</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
@@ -74,7 +69,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public int? ObjectType { get; set; }
 
         /// <summary>
-        /// <para>The ID of the tenant. You can call the <a href="https://help.aliyun.com/document_detail/198073.html">GetUserActiveTenant</a> or <a href="https://help.aliyun.com/document_detail/198074.html">ListUserTenants</a> operation to obtain the tenant ID.</para>
+        /// <para>The tenant ID. You can call the <a href="https://help.aliyun.com/document_detail/198073.html">GetUserActiveTenant</a> or <a href="https://help.aliyun.com/document_detail/198074.html">ListUserTenants</a> operation to obtain this value.</para>
         /// 
         /// <b>Example:</b>
         /// <para>3000</para>

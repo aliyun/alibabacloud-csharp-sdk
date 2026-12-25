@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string CatalogName { get; set; }
 
         /// <summary>
-        /// <para>The region where the data lake resides.</para>
+        /// <para>The region of the data lake.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -35,7 +35,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string DataRegion { get; set; }
 
         /// <summary>
-        /// <para>The database name.</para>
+        /// <para>The name of the database.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -46,7 +46,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string DbName { get; set; }
 
         /// <summary>
-        /// <para>The number of records per page. Valid values: 1 to 100.</para>
+        /// <para>The number of entries per page. Maximum value: 100.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -56,10 +56,10 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination token that is used in the next request to retrieve a new page of results. Valid values:</para>
+        /// <para>The token used to retrieve the next page of results. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>If <b>NextToken</b> is empty, there is no next page.</description></item>
-        /// <item><description>If a value of <b>NextToken</b> is returned, it indicates the token that is used for the next query.</description></item>
+        /// <item><description>If <b>NextToken</b> is empty, no more results are available.</description></item>
+        /// <item><description>If <b>NextToken</b> is returned, the value is the token used to start the next query.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The regular expression that is used to match the names of metadata tables.</para>
+        /// <para>The name of the metadata table. Regular expression matching is supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>.*</para>
@@ -82,11 +82,16 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         /// <summary>
         /// <para>The type of the data table. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>MANAGED_TABLE</description></item>
-        /// <item><description>EXTERNAL_TABLE</description></item>
-        /// <item><description>VIRTUAL_VIEW</description></item>
-        /// <item><description>INDEX_TABLE</description></item>
-        /// <item><description>MATERIALIZED_VIEW</description></item>
+        /// <item><description><para>MANAGED_TABLE: internal table.</para>
+        /// </description></item>
+        /// <item><description><para>EXTERNAL_TABLE: external table.</para>
+        /// </description></item>
+        /// <item><description><para>VIRTUAL_VIEW: virtual view.</para>
+        /// </description></item>
+        /// <item><description><para>INDEX_TABLE: index table.</para>
+        /// </description></item>
+        /// <item><description><para>MATERIALIZED_VIEW: materialized view.</para>
+        /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -97,9 +102,9 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string TableType { get; set; }
 
         /// <summary>
-        /// <para>The ID of the tenant.</para>
+        /// <para>The tenant ID.</para>
         /// <remarks>
-        /// <para>To view the ID of the tenant, go to the DMS console and move the pointer over the profile picture in the upper-right corner. For more information, see <a href="https://help.aliyun.com/document_detail/181330.html">View information about the current tenant</a> section of the &quot;Manage DMS tenants&quot; topic.</para>
+        /// <para>You can obtain the tenant ID by moving the pointer over the profile picture in the upper-right corner of the console. For more information, see <a href="https://help.aliyun.com/document_detail/181330.html">View tenant information</a>.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

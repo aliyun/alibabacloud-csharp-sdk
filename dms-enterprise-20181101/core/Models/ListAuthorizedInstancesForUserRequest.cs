@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 {
     public class ListAuthorizedInstancesForUserRequest : TeaModel {
         /// <summary>
-        /// <para>The type of databases. Valid values:</para>
+        /// <para>The database type. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>MySQL</b></description></item>
         /// <item><description><b>SQLServer</b></description></item>
@@ -30,16 +30,16 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string DbType { get; set; }
 
         /// <summary>
-        /// <para>The type of the environment in which the database instance is deployed. Valid values:</para>
+        /// <para>The environment type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>product</b>: production environment.</description></item>
-        /// <item><description><b>dev</b>: development environment.</description></item>
-        /// <item><description><b>pre</b>: pre-release environment.</description></item>
-        /// <item><description><b>test</b>: test environment.</description></item>
-        /// <item><description><b>sit</b>: system integration testing (SIT) environment.</description></item>
-        /// <item><description><b>uat</b>: user acceptance testing (UAT) environment.</description></item>
-        /// <item><description><b>pet</b>: stress testing environment.</description></item>
-        /// <item><description><b>stag</b>: staging environment.</description></item>
+        /// <item><description><b>product</b>: Production environment.</description></item>
+        /// <item><description><b>dev</b>: Development environment.</description></item>
+        /// <item><description><b>pre</b>: Staging environment.</description></item>
+        /// <item><description><b>test</b>: Test environment.</description></item>
+        /// <item><description><b>sit</b>: SIT environment.</description></item>
+        /// <item><description><b>uat</b>: UAT environment.</description></item>
+        /// <item><description><b>pet</b>: Stress testing environment.</description></item>
+        /// <item><description><b>stag</b>: STAG environment.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries to return on each page.</para>
+        /// <para>The number of entries per page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -80,9 +80,9 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string SearchKey { get; set; }
 
         /// <summary>
-        /// <para>The ID of the tenant.</para>
+        /// <para>The tenant ID.</para>
         /// <remarks>
-        /// <para>To view the ID of the tenant, go to the DMS console and move the pointer over the profile picture in the upper-right corner. For more information, see the <a href="https://help.aliyun.com/document_detail/181330.html">View information about the current tenant</a> section of the &quot;Manage DMS tenants&quot; topic.</para>
+        /// <para>You can obtain the tenant ID by moving the pointer over the profile picture in the upper-right corner of the console. For more information, see <a href="https://help.aliyun.com/document_detail/181330.html">View tenant information</a>.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -93,9 +93,9 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public long? Tid { get; set; }
 
         /// <summary>
-        /// <para>The ID of the user. You can call the <a href="https://help.aliyun.com/document_detail/465816.html">GetUser</a> operation to query the user ID.</para>
+        /// <para>The user ID. You can call the <a href="https://help.aliyun.com/document_detail/465816.html">GetUser</a> operation to obtain the value of this parameter.</para>
         /// <remarks>
-        /// <para>If IdentityType is set to USER, this parameter is required.</para>
+        /// <para>Required when the IdentityType parameter is set to USER.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 

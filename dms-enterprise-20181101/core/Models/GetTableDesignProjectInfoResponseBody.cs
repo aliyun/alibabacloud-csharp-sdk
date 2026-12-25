@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 {
     public class GetTableDesignProjectInfoResponseBody : TeaModel {
         /// <summary>
-        /// <para>The error code returned if the request failed.</para>
+        /// <para>The error code returned if an exception occurred during the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>UnknownError</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string ErrorCode { get; set; }
 
         /// <summary>
-        /// <para>The error message returned if the request failed.</para>
+        /// <para>The error message returned if the call failed.</para>
         /// 
         /// <b>Example:</b>
         /// <para>UnknownError</para>
@@ -30,31 +30,31 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string ErrorMessage { get; set; }
 
         /// <summary>
-        /// <para>The information about the schema design project.</para>
+        /// <para>The schema design project information.</para>
         /// </summary>
         [NameInMap("ProjectInfo")]
         [Validation(Required=false)]
         public GetTableDesignProjectInfoResponseBodyProjectInfo ProjectInfo { get; set; }
         public class GetTableDesignProjectInfoResponseBodyProjectInfo : TeaModel {
             /// <summary>
-            /// <para>The information about the change base database of the schema design ticket.</para>
+            /// <para>The information about the baseline database for changes in the schema design.</para>
             /// </summary>
             [NameInMap("BaseDatabase")]
             [Validation(Required=false)]
             public GetTableDesignProjectInfoResponseBodyProjectInfoBaseDatabase BaseDatabase { get; set; }
             public class GetTableDesignProjectInfoResponseBodyProjectInfoBaseDatabase : TeaModel {
                 /// <summary>
-                /// <para>The alias of the database instance.</para>
+                /// <para>The alias of the instance.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>poc_test</para>
+                /// <para>Core transaction database</para>
                 /// </summary>
                 [NameInMap("Alias")]
                 [Validation(Required=false)]
                 public string Alias { get; set; }
 
                 /// <summary>
-                /// <para>The database ID.</para>
+                /// <para>The ID of the database.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>11****</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
                 public int? DbId { get; set; }
 
                 /// <summary>
-                /// <para>The type of the database. For more information about the valid values of this parameter, see <a href="https://help.aliyun.com/document_detail/198106.html">DbType parameter</a>.</para>
+                /// <para>The type of the database. For more information about the valid values, see <a href="https://help.aliyun.com/document_detail/198106.html">DbType parameter description</a>.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>POLARDB</para>
@@ -74,16 +74,16 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
                 public string DbType { get; set; }
 
                 /// <summary>
-                /// <para>The type of the environment in which the database instance is deployed. Valid values:</para>
+                /// <para>The environment type. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>product</b>: production environment.</description></item>
-                /// <item><description><b>dev</b>: development environment.</description></item>
-                /// <item><description><b>pre</b>: pre-release environment.</description></item>
-                /// <item><description><b>test</b>: test environment.</description></item>
-                /// <item><description><b>sit</b>: system integration testing (SIT) environment.</description></item>
-                /// <item><description><b>uat</b>: user acceptance testing (UAT) environment.</description></item>
-                /// <item><description><b>pet</b>: stress testing environment.</description></item>
-                /// <item><description><b>stag</b>: staging environment.</description></item>
+                /// <item><description><b>product</b>: Production environment.</description></item>
+                /// <item><description><b>dev</b>: Development environment.</description></item>
+                /// <item><description><b>pre</b>: Staging environment.</description></item>
+                /// <item><description><b>test</b>: Testing environment.</description></item>
+                /// <item><description><b>sit</b>: SIT environment.</description></item>
+                /// <item><description><b>uat</b>: UAT environment.</description></item>
+                /// <item><description><b>pet</b>: Stress testing environment.</description></item>
+                /// <item><description><b>stag</b>: STAG environment.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -96,8 +96,8 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
                 /// <summary>
                 /// <para>Indicates whether the database is a logical database. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>true</b></description></item>
-                /// <item><description><b>false</b></description></item>
+                /// <item><description><b>true</b>: Yes.</description></item>
+                /// <item><description><b>false</b>: No.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -108,7 +108,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
                 public bool? Logic { get; set; }
 
                 /// <summary>
-                /// <para>The database name.</para>
+                /// <para>The name of the database.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>bk_atc020</para>
@@ -118,7 +118,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
                 public string SchemaName { get; set; }
 
                 /// <summary>
-                /// <para>The name that is used to search for the database.</para>
+                /// <para>The search name of the database.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para><a href="mailto:schema_name@127.0.XX.XX">schema_name@127.0.XX.XX</a></para>
@@ -130,7 +130,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             }
 
             /// <summary>
-            /// <para>The ID of the user who created the ticket.</para>
+            /// <para>The user ID of the ticket creator.</para>
             /// 
             /// <b>Example:</b>
             /// <para>71****</para>
@@ -143,7 +143,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             /// <para>The description of the schema design project.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>test</para>
+            /// <para>Test</para>
             /// </summary>
             [NameInMap("Description")]
             [Validation(Required=false)]
@@ -190,11 +190,11 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public long? ProjectId { get; set; }
 
             /// <summary>
-            /// <para>The state of the schema design project. Valid values:</para>
+            /// <para>The status of the schema design project. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>DESIGN</b>: The schema is being designed.</description></item>
-            /// <item><description><b>PUBLISHED</b>: The schema is published.</description></item>
-            /// <item><description><b>CLOSE</b>: The ticket is closed.</description></item>
+            /// <item><description><b>DESIGN</b>: Designing.</description></item>
+            /// <item><description><b>PUBLISHED</b>: Published.</description></item>
+            /// <item><description><b>CLOSE</b>: Closed.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -208,7 +208,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             /// <para>The name of the schema design project.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>test</para>
+            /// <para>User growth campaign</para>
             /// </summary>
             [NameInMap("Title")]
             [Validation(Required=false)]
@@ -217,7 +217,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         }
 
         /// <summary>
-        /// <para>The request ID. You can use the request ID to query logs and troubleshoot issues.</para>
+        /// <para>The request ID, which is used to locate logs and troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>48778434-5796-571A-8455-A59146588401</para>
@@ -229,8 +229,8 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         /// <summary>
         /// <para>Indicates whether the request was successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b></description></item>
-        /// <item><description><b>false</b></description></item>
+        /// <item><description><b>true</b>: The request was successful.</description></item>
+        /// <item><description><b>false</b>: The request failed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

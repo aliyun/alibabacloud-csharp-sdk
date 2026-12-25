@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string DataRegion { get; set; }
 
         /// <summary>
-        /// <para>The database name.</para>
+        /// <para>The name of the database.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -43,7 +43,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string DbName { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to ignore the exception if the name of the created partition is the same as the name of an existing partition.</para>
+        /// <para>Specifies whether to ignore the exception when the name of the new partition is the same as an existing partition name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -53,10 +53,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public bool? IfNotExists { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to return information about the created partition. If the value is true, the Partition parameter is returned. Valid values:</para>
+        /// <para>Specifies whether to return the information about the new partition. If this parameter is set to true, the Partition parameter is returned in the response. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: returns information about the created partition.</description></item>
-        /// <item><description>false: does not return information about the created partition.</description></item>
+        /// <item><description><para>true: returns the information about the new partition.</para>
+        /// </description></item>
+        /// <item><description><para>false: does not return the information about the new partition.</para>
+        /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -67,7 +69,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public bool? NeedResult { get; set; }
 
         /// <summary>
-        /// <para>The information about the created partition.</para>
+        /// <para>The information about the new partition.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("PartitionInput")]
@@ -75,7 +77,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public DLPartitionInput PartitionInput { get; set; }
 
         /// <summary>
-        /// <para>The name of the table</para>
+        /// <para>The name of the table.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -86,9 +88,9 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string TableName { get; set; }
 
         /// <summary>
-        /// <para>The ID of the tenant.</para>
+        /// <para>The tenant ID.</para>
         /// <remarks>
-        /// <para>To view the tenant ID, go to the Data Management (DMS) console and move the pointer over the profile picture in the upper-right corner. For more information, see the <a href="https://help.aliyun.com/document_detail/181330.html">View information about the current tenant</a> section of the &quot;Manage DMS tenants&quot; topic.</para>
+        /// <para>To view the tenant ID, move the pointer over the profile picture in the upper-right corner of the console. For more information, see <a href="https://help.aliyun.com/document_detail/181330.html">View tenant information</a>.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

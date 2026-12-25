@@ -55,7 +55,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>SQL review for xxx</para>
+            /// <para>xxx business SQL review</para>
             /// </summary>
             [NameInMap("ProjectName")]
             [Validation(Required=false)]

@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             /// <para>The answer.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>SQL优化结果...</para>
+            /// <para>SQL optimization result...</para>
             /// </summary>
             [NameInMap("Content")]
             [Validation(Required=false)]

@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             /// <para>The business background information of the database export ticket.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>test</para>
+            /// <para>Test</para>
             /// </summary>
             [NameInMap("Comment")]
             [Validation(Required=false)]
@@ -209,7 +209,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             /// <para>The status description of the workflow.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>ticket approval</para>
+            /// <para>Ticket approval in progress.</para>
             /// </summary>
             [NameInMap("WorkflowStatusDesc")]
             [Validation(Required=false)]

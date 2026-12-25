@@ -99,6 +99,9 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 
                 /// <summary>
                 /// <para>If the permission source is a permission policy, the value of this parameter includes the policy name and the operations that are allowed for the user.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>The access policy passed the check. Policy name: INSTANCE_OWNER. Allowed operations: instance:InstanceQuery</para>
                 /// </summary>
                 [NameInMap("Message")]
                 [Validation(Required=false)]

@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         /// <para>The remarks.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>是否为慢SQL</para>
+        /// <para>Whether it is a slow SQL query</para>
         /// </summary>
         [NameInMap("Query")]
         [Validation(Required=false)]

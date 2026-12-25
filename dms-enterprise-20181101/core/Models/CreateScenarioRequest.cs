@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Business scenario - test</para>
+        /// <para>Business scenario-test</para>
         /// </summary>
         [NameInMap("ScenarioName")]
         [Validation(Required=false)]

@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 {
     public class GetDatabaseResponseBody : TeaModel {
         /// <summary>
-        /// <para>The details of the database.</para>
+        /// <para>The database details.</para>
         /// </summary>
         [NameInMap("Database")]
         [Validation(Required=false)]
         public GetDatabaseResponseBodyDatabase Database { get; set; }
         public class GetDatabaseResponseBodyDatabase : TeaModel {
             /// <summary>
-            /// <para>The name of the catalog to which the database belongs.</para>
+            /// <para>The catalog name of the database.</para>
             /// 
             /// <b>Example:</b>
             /// <para>def</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public string CatalogName { get; set; }
 
             /// <summary>
-            /// <para>The ID of the database.</para>
+            /// <para>The database ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>984****</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public string DatabaseId { get; set; }
 
             /// <summary>
-            /// <para>The type of the database. For more information about the valid values of this parameter, see <a href="https://help.aliyun.com/document_detail/198106.html">DbType parameter</a>.</para>
+            /// <para>The database type. For more information about the valid values, see <a href="https://help.aliyun.com/document_detail/198106.html">DbType parameter description</a>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>mysql</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public string DbType { get; set; }
 
             /// <summary>
-            /// <para>The ID of the database administrator (DBA).</para>
+            /// <para>The user ID of the DBA of the target database.</para>
             /// 
             /// <b>Example:</b>
             /// <para>27****</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public string DbaId { get; set; }
 
             /// <summary>
-            /// <para>The nickname of the DBA.</para>
+            /// <para>The nickname of the DBA of the target database.</para>
             /// 
             /// <b>Example:</b>
             /// <para>dba_name</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public string DbaName { get; set; }
 
             /// <summary>
-            /// <para>The encoding format of the database.</para>
+            /// <para>The encoding of the database.</para>
             /// 
             /// <b>Example:</b>
             /// <para>utf8mb4</para>
@@ -77,16 +77,16 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public string Encoding { get; set; }
 
             /// <summary>
-            /// <para>The type of the environment to which the database belongs. Valid values:</para>
+            /// <para>The environment type of the database. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>product</b>: production environment</description></item>
-            /// <item><description><b>dev</b>: development environment</description></item>
-            /// <item><description><b>pre</b>: staging environment</description></item>
-            /// <item><description><b>test</b>: test environment</description></item>
-            /// <item><description><b>sit</b>: SIT environment</description></item>
-            /// <item><description><b>uat</b>: user acceptance testing (UAT) environment</description></item>
-            /// <item><description><b>pet</b>: stress testing environment</description></item>
-            /// <item><description><b>stag</b>: STAG environment</description></item>
+            /// <item><description><b>product</b>: Production environment.</description></item>
+            /// <item><description><b>dev</b>: Development environment.</description></item>
+            /// <item><description><b>pre</b>: Staging environment.</description></item>
+            /// <item><description><b>test</b>: Testing environment.</description></item>
+            /// <item><description><b>sit</b>: SIT environment.</description></item>
+            /// <item><description><b>uat</b>: UAT environment.</description></item>
+            /// <item><description><b>pet</b>: Stress testing environment.</description></item>
+            /// <item><description><b>stag</b>: STAG environment.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public string EnvType { get; set; }
 
             /// <summary>
-            /// <para>The endpoint that is used to connect to the database.</para>
+            /// <para>The database endpoint.</para>
             /// 
             /// <b>Example:</b>
             /// <para>192.168.XX.XX</para>
@@ -117,7 +117,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public string InstanceAlias { get; set; }
 
             /// <summary>
-            /// <para>The ID of the instance.</para>
+            /// <para>The instance ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>149****</para>
@@ -147,7 +147,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             }
 
             /// <summary>
-            /// <para>The port that is used to connect to the database.</para>
+            /// <para>The database connection port.</para>
             /// 
             /// <b>Example:</b>
             /// <para>3306</para>
@@ -167,7 +167,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public string SchemaName { get; set; }
 
             /// <summary>
-            /// <para>The keyword that is used to search for the database.</para>
+            /// <para>The search name of the database.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="mailto:mysql@192.168.XX.XX">mysql@192.168.XX.XX</a>:3306</para>
@@ -177,10 +177,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public string SearchName { get; set; }
 
             /// <summary>
-            /// <para>The SID of the database.</para>
-            /// <remarks>
-            /// <para> The value of the parameter is returned only for Oracle databases.</para>
-            /// </remarks>
+            /// <para>The SID of the database. This parameter is displayed only for Oracle databases.</para>
             /// 
             /// <b>Example:</b>
             /// <para>test_sid</para>
@@ -190,12 +187,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public string Sid { get; set; }
 
             /// <summary>
-            /// <para>The status of the database. Valid values:</para>
+            /// <para>The state of the database. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>NORMAL</b>: The database is running as expected.</description></item>
-            /// <item><description><b>DISABLE</b>: The database is disabled.</description></item>
-            /// <item><description><b>OFFLINE</b>: The database is unpublished.</description></item>
-            /// <item><description><b>NOT_EXIST</b>: The database does not exist.</description></item>
+            /// <item><description><b>NORMAL</b>: Normal.</description></item>
+            /// <item><description><b>DISABLE</b>: Disabled.</description></item>
+            /// <item><description><b>OFFLINE</b>: Offline.</description></item>
+            /// <item><description><b>NOT_EXIST</b>: Does not exist.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -228,7 +225,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string ErrorMessage { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>3CDB8601-AD74-4A47-8114-08E08CD6****</para>
@@ -238,10 +235,10 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request is successful. Valid values:</para>
+        /// <para>Indicates whether the request was successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: The request is successful.</description></item>
-        /// <item><description><b>false</b>: The request fails.</description></item>
+        /// <item><description><b>true</b>: The request was successful.</description></item>
+        /// <item><description><b>false</b>: The request failed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

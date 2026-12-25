@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 {
     public class GetInstanceResponseBody : TeaModel {
         /// <summary>
-        /// <para>The error code that is returned.</para>
+        /// <para>The error code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>UnknownError</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string ErrorCode { get; set; }
 
         /// <summary>
-        /// <para>The error message that is returned.</para>
+        /// <para>The error message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>UnknownError</para>
@@ -30,14 +30,14 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string ErrorMessage { get; set; }
 
         /// <summary>
-        /// <para>The details of the database instance.</para>
+        /// <para>The instance details.</para>
         /// </summary>
         [NameInMap("Instance")]
         [Validation(Required=false)]
         public GetInstanceResponseBodyInstance Instance { get; set; }
         public class GetInstanceResponseBodyInstance : TeaModel {
             /// <summary>
-            /// <para>The name of the database link for the database instance.</para>
+            /// <para>The data link name of the instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>test</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public string DataLinkName { get; set; }
 
             /// <summary>
-            /// <para>The password that is used to log on to the database.</para>
+            /// <para>The password of the database user.</para>
             /// 
             /// <b>Example:</b>
             /// <hr>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public string DatabasePassword { get; set; }
 
             /// <summary>
-            /// <para>The account that is used to log on to the database instance.</para>
+            /// <para>The username used to log on to the instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>dbuser</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public string DatabaseUser { get; set; }
 
             /// <summary>
-            /// <para>The ID of the database administrator (DBA) for the database instance.</para>
+            /// <para>The ID of the DBA for the instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>29****</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public string DbaId { get; set; }
 
             /// <summary>
-            /// <para>The nickname of the DBA for the database instance.</para>
+            /// <para>The nickname of the DBA for the instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>dbaname</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public string DbaNickName { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the lock-free schema change feature is enabled for the database instance.</para>
+            /// <para>The online DDL configuration of the instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public int? DdlOnline { get; set; }
 
             /// <summary>
-            /// <para>The ID of the Elastic Compute Service (ECS) instance on which the database instance is deployed.</para>
+            /// <para>The ECS instance ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>i-bp124ldpklqz59y3****</para>
@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public string EcsInstanceId { get; set; }
 
             /// <summary>
-            /// <para>The ID of the region in which the database instance resides.</para>
+            /// <para>The region to which the instance belongs.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-beijing</para>
@@ -117,16 +117,16 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public string EcsRegion { get; set; }
 
             /// <summary>
-            /// <para>The type of the environment to which the database instance belongs. Valid values:</para>
+            /// <para>The environment type of the instance. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>product</b>: production environment</description></item>
-            /// <item><description><b>dev</b>: development environment</description></item>
-            /// <item><description><b>pre</b>: staging environment</description></item>
-            /// <item><description><b>test</b>: test environment</description></item>
-            /// <item><description><b>sit</b>: system integration testing (SIT) environment</description></item>
-            /// <item><description><b>uat</b>: user acceptance testing (UAT) environment</description></item>
-            /// <item><description><b>pet</b>: stress testing environment</description></item>
-            /// <item><description><b>stag</b>: STAG environment</description></item>
+            /// <item><description><b>product</b>: Production environment.</description></item>
+            /// <item><description><b>dev</b>: Development environment.</description></item>
+            /// <item><description><b>pre</b>: Staging environment.</description></item>
+            /// <item><description><b>test</b>: Testing environment.</description></item>
+            /// <item><description><b>sit</b>: SIT environment.</description></item>
+            /// <item><description><b>uat</b>: UAT environment.</description></item>
+            /// <item><description><b>pet</b>: Stress testing environment.</description></item>
+            /// <item><description><b>stag</b>: STAG environment.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -137,7 +137,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public string EnvType { get; set; }
 
             /// <summary>
-            /// <para>The timeout period for exporting data from the database instance.</para>
+            /// <para>The export timeout period of the instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>86400</para>
@@ -147,7 +147,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public int? ExportTimeout { get; set; }
 
             /// <summary>
-            /// <para>The host address that is used to connect to the database instance.</para>
+            /// <para>The endpoint of the instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>192.168.XXX.XXX</para>
@@ -157,17 +157,17 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public string Host { get; set; }
 
             /// <summary>
-            /// <para>The alias of the database instance.</para>
+            /// <para>The alias of the instance.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>test</para>
+            /// <para>Test</para>
             /// </summary>
             [NameInMap("InstanceAlias")]
             [Validation(Required=false)]
             public string InstanceAlias { get; set; }
 
             /// <summary>
-            /// <para>The ID of the database instance.</para>
+            /// <para>The instance ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>188****</para>
@@ -177,7 +177,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public string InstanceId { get; set; }
 
             /// <summary>
-            /// <para>The source of the database instance.</para>
+            /// <para>The source of the instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ECS_OWN</para>
@@ -187,7 +187,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public string InstanceSource { get; set; }
 
             /// <summary>
-            /// <para>The type of the database instance.</para>
+            /// <para>The database type of the instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>postgresql</para>
@@ -217,7 +217,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             }
 
             /// <summary>
-            /// <para>The port number that is used to connect to the database instance.</para>
+            /// <para>The connection port of the instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>5432</para>
@@ -227,7 +227,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public int? Port { get; set; }
 
             /// <summary>
-            /// <para>The timeout period for querying data in the database instance.</para>
+            /// <para>The query timeout period of the instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>7200</para>
@@ -237,7 +237,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public int? QueryTimeout { get; set; }
 
             /// <summary>
-            /// <para>The ID of the security rule set for the database instance.</para>
+            /// <para>The ID of the security rule for the instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>3****</para>
@@ -247,11 +247,11 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public string SafeRuleId { get; set; }
 
             /// <summary>
-            /// <para>Whether sensitive data protection is enabled.  Valid values:</para>
+            /// <para>Specifies whether sensitive data protection is enabled. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>true</b>: Enable.</para>
+            /// <item><description><para><b>true</b>: Enabled.</para>
             /// </description></item>
-            /// <item><description><para><b>false</b>: Close.</para>
+            /// <item><description><para><b>false</b>: Disabled.</para>
             /// </description></item>
             /// </list>
             /// 
@@ -262,12 +262,24 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             [Validation(Required=false)]
             public string SellSitd { get; set; }
 
+            /// <summary>
+            /// <para>Specifies whether security hosting is enabled. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description><para><b>true</b>: Enabled.</para>
+            /// </description></item>
+            /// <item><description><para><b>false</b>: Disabled.</para>
+            /// </description></item>
+            /// </list>
+            /// 
+            /// <b>Example:</b>
+            /// <para>true</para>
+            /// </summary>
             [NameInMap("SellTrust")]
             [Validation(Required=false)]
             public string SellTrust { get; set; }
 
             /// <summary>
-            /// <para>The SID of the database instance.</para>
+            /// <para>The SID of the instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>test</para>
@@ -277,7 +289,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public string Sid { get; set; }
 
             /// <summary>
-            /// <para>The control mode of the database instance.</para>
+            /// <para>The control mode information for the instance.</para>
             /// </summary>
             [NameInMap("StandardGroup")]
             [Validation(Required=false)]
@@ -286,9 +298,9 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
                 /// <summary>
                 /// <para>The type of the control mode. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>COMMON</b>: Security Collaboration</description></item>
-                /// <item><description><b>NONE_CONTROL</b>: Flexible Management</description></item>
-                /// <item><description><b>STABLE</b>: Stable Change</description></item>
+                /// <item><description><b>COMMON</b>: Security collaboration mode.</description></item>
+                /// <item><description><b>NONE_CONTROL</b>: Free operation mode.</description></item>
+                /// <item><description><b>STABLE</b>: Stable change mode.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -299,10 +311,10 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
                 public string GroupMode { get; set; }
 
                 /// <summary>
-                /// <para>The name of the security rule set corresponding to the control mode.</para>
+                /// <para>The name of the security rule corresponding to the control mode.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>test group name</para>
+                /// <para>Free operation</para>
                 /// </summary>
                 [NameInMap("GroupName")]
                 [Validation(Required=false)]
@@ -311,10 +323,10 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             }
 
             /// <summary>
-            /// <para>The status of the database instance. Valid values:</para>
+            /// <para>The instance status. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>NORMAL</b>: normal</description></item>
-            /// <item><description><b>DISABLE</b>: disabled</description></item>
+            /// <item><description><b>NORMAL</b>: Normal.</description></item>
+            /// <item><description><b>DISABLE</b>: Disabled.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -325,10 +337,10 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public string State { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the cross-database query feature is enabled for the database instance. Valid values:</para>
+            /// <para>Specifies whether cross-database query is enabled for the instance. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>0</b>: disabled</description></item>
-            /// <item><description><b>1</b>: enabled</description></item>
+            /// <item><description><b>0</b>: Disabled.</description></item>
+            /// <item><description><b>1</b>: Enabled.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -339,7 +351,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public int? UseDsql { get; set; }
 
             /// <summary>
-            /// <para>The ID of the virtual private cloud (VPC) to which the database instance belongs.</para>
+            /// <para>The ID of the VPC to which the instance belongs.</para>
             /// 
             /// <b>Example:</b>
             /// <para>vpc-o6wrloqsdqc9io3mg****</para>
@@ -351,7 +363,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>F6C80B69-3203-56AC-8021-18BA72A6F4E1</para>
@@ -361,9 +373,9 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful. Valid values:</para>
+        /// <para>Indicates whether the request is successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: The request was successful.</description></item>
+        /// <item><description><b>true</b>: The request is successful.</description></item>
         /// <item><description><b>false</b>: The request failed.</description></item>
         /// </list>
         /// 

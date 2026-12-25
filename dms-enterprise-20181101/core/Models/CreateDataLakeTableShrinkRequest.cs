@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string CatalogName { get; set; }
 
         /// <summary>
-        /// <para>The region where the data lake resides.</para>
+        /// <para>The region of the data lake.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string DataRegion { get; set; }
 
         /// <summary>
-        /// <para>The database name.</para>
+        /// <para>The name of the database.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -43,7 +43,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string DbName { get; set; }
 
         /// <summary>
-        /// <para>The information about the table.</para>
+        /// <para>The table information.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("TableInput")]
@@ -51,9 +51,9 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string TableInputShrink { get; set; }
 
         /// <summary>
-        /// <para>The ID of the tenant.</para>
+        /// <para>The tenant ID.</para>
         /// <remarks>
-        /// <para>You can move the pointer over the profile picture in the upper-right corner of the DMS console to obtain the tenant ID.</para>
+        /// <para>You can obtain the tenant ID by moving the pointer over the profile picture in the upper-right corner of the DMS console.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

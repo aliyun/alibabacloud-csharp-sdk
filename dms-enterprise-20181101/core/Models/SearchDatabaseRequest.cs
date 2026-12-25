@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 {
     public class SearchDatabaseRequest : TeaModel {
         /// <summary>
-        /// <para>The type of the database. For more information about the valid values of this parameter, see <a href="https://help.aliyun.com/document_detail/198106.html">DbType parameter</a>.</para>
+        /// <para>The type of the database. For valid values, see <a href="https://help.aliyun.com/document_detail/198106.html">DbType parameter description</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>MYSQL</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string DbType { get; set; }
 
         /// <summary>
-        /// <para>The environment type of the database. For more information, see <a href="https://help.aliyun.com/document_detail/163309.html">Change the environment type of an instance</a>.</para>
+        /// <para>The environment type of the database. For more information, see <a href="https://help.aliyun.com/document_detail/163309.html">Instance environments</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string EnvType { get; set; }
 
         /// <summary>
-        /// <para>The number of the page to return.</para>
+        /// <para>The page number.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries to return on each page.</para>
+        /// <para>The number of entries per page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -49,12 +49,18 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         [Validation(Required=false)]
         public int? PageSize { get; set; }
 
+        /// <summary>
+        /// <para>The Alibaba Cloud account UID of the user who actually calls the API operation.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>21400447956867****</para>
+        /// </summary>
         [NameInMap("RealLoginUserUid")]
         [Validation(Required=false)]
         public string RealLoginUserUid { get; set; }
 
         /// <summary>
-        /// <para>The keyword that is used to search for databases.</para>
+        /// <para>The keyword used to search for database names.</para>
         /// 
         /// <b>Example:</b>
         /// <para>testdb</para>
@@ -64,12 +70,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string SearchKey { get; set; }
 
         /// <summary>
-        /// <para>The query range based on permissions. Valid values:</para>
+        /// <para>The permission scope. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>HAS_PERMSSION</b>: searches for databases on which the current user has permissions.</description></item>
-        /// <item><description><b>OWNER</b>: searches for databases owned by the current user.</description></item>
-        /// <item><description><b>MY_FOCUS</b>: searches for databases that the current user follows.</description></item>
-        /// <item><description><b>UNKNOWN</b>: searches for all databases.</description></item>
+        /// <item><description><b>HAS_PERMSSION</b>: Databases on which you have permissions.</description></item>
+        /// <item><description><b>OWNER</b>: Databases that you own.</description></item>
+        /// <item><description><b>MY_FOCUS</b>: Databases that you follow.</description></item>
+        /// <item><description><b>UNKNOWN</b>: No limit.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -80,11 +86,11 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string SearchRange { get; set; }
 
         /// <summary>
-        /// <para>The category of the database. Valid values:</para>
+        /// <para>The search target. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>DB</b>: single database or logical database.</description></item>
-        /// <item><description><b>SINGLE_DB</b>: single database.</description></item>
-        /// <item><description><b>LOGIC_DB</b>: logical database.</description></item>
+        /// <item><description><b>DB</b>: No limit. Physical and logical databases are not distinguished.</description></item>
+        /// <item><description><b>SINGLE_DB</b>: Physical databases.</description></item>
+        /// <item><description><b>LOGIC_DB</b>: Logical databases.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -95,7 +101,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string SearchTarget { get; set; }
 
         /// <summary>
-        /// <para>The ID of the tenant. You can call the <a href="https://help.aliyun.com/document_detail/198073.html">GetUserActiveTenant</a> operation to query the tenant ID.</para>
+        /// <para>The tenant ID. You can call the <a href="https://help.aliyun.com/document_detail/198073.html">GetUserActiveTenant</a> operation to obtain the value of this parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>3***</para>

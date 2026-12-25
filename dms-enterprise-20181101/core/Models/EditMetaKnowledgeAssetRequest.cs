@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 {
     public class EditMetaKnowledgeAssetRequest : TeaModel {
         /// <summary>
-        /// <para>Business knowledge content edited by users.</para>
+        /// <para>The business knowledge content edited by the user.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string AssetDescription { get; set; }
 
         /// <summary>
-        /// <para>The name of the field. This parameter is used when the edited content is a field.</para>
+        /// <para>The column name. This parameter is used when the content to be edited is a column.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test_column</para>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string ColumnName { get; set; }
 
         /// <summary>
-        /// <para>The ID of the physical database. You can call the <a href="https://help.aliyun.com/document_detail/141876.html">SearchDatabase</a> operation to obtain the ID.</para>
+        /// <para>The physical database ID. You can call the <a href="https://help.aliyun.com/document_detail/141876.html">SearchDatabase</a> operation to obtain this value.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public int? DbId { get; set; }
 
         /// <summary>
-        /// <para>The name of the table.</para>
+        /// <para>The table name.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -53,7 +53,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string TableName { get; set; }
 
         /// <summary>
-        /// <para>The schema name of the table, which is required only for SQL Server instances.</para>
+        /// <para>The table schema name. This parameter is passed as the schema name only for SQL Server.</para>
         /// 
         /// <b>Example:</b>
         /// <para>dbo</para>

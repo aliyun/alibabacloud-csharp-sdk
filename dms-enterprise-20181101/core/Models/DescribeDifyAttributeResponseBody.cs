@@ -71,6 +71,14 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 
             /// <summary>
             /// <b>Example:</b>
+            /// <para>vsw-abcdefg123</para>
+            /// </summary>
+            [NameInMap("BackupVSwitchId")]
+            [Validation(Required=false)]
+            public string BackupVSwitchId { get; set; }
+
+            /// <summary>
+            /// <b>Example:</b>
             /// <para>ABCD</para>
             /// </summary>
             [NameInMap("BillingInstanceId")]
@@ -84,6 +92,38 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             [NameInMap("ChargeType")]
             [Validation(Required=false)]
             public string ChargeType { get; set; }
+
+            /// <summary>
+            /// <b>Example:</b>
+            /// <para>Host</para>
+            /// </summary>
+            [NameInMap("DbManageType")]
+            [Validation(Required=false)]
+            public string DbManageType { get; set; }
+
+            /// <summary>
+            /// <b>Example:</b>
+            /// <para>3212</para>
+            /// </summary>
+            [NameInMap("DbResourceId")]
+            [Validation(Required=false)]
+            public int? DbResourceId { get; set; }
+
+            /// <summary>
+            /// <b>Example:</b>
+            /// <para>dbAlias</para>
+            /// </summary>
+            [NameInMap("DbResourceName")]
+            [Validation(Required=false)]
+            public string DbResourceName { get; set; }
+
+            /// <summary>
+            /// <b>Example:</b>
+            /// <para>PostgreSQL</para>
+            /// </summary>
+            [NameInMap("DbResourceSpec")]
+            [Validation(Required=false)]
+            public string DbResourceSpec { get; set; }
 
             /// <summary>
             /// <b>Example:</b>
@@ -103,11 +143,51 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 
             /// <summary>
             /// <b>Example:</b>
+            /// <para>Community</para>
+            /// </summary>
+            [NameInMap("Edition")]
+            [Validation(Required=false)]
+            public string Edition { get; set; }
+
+            /// <summary>
+            /// <b>Example:</b>
             /// <para>20251201</para>
             /// </summary>
             [NameInMap("ExpireTime")]
             [Validation(Required=false)]
             public long? ExpireTime { get; set; }
+
+            /// <summary>
+            /// <b>Example:</b>
+            /// <para>3213</para>
+            /// </summary>
+            [NameInMap("KvStoreResourceId")]
+            [Validation(Required=false)]
+            public int? KvStoreResourceId { get; set; }
+
+            /// <summary>
+            /// <b>Example:</b>
+            /// <para>kvAlias</para>
+            /// </summary>
+            [NameInMap("KvStoreResourceName")]
+            [Validation(Required=false)]
+            public string KvStoreResourceName { get; set; }
+
+            /// <summary>
+            /// <b>Example:</b>
+            /// <para>REDIS</para>
+            /// </summary>
+            [NameInMap("KvStoreResourceSpec")]
+            [Validation(Required=false)]
+            public string KvStoreResourceSpec { get; set; }
+
+            /// <summary>
+            /// <b>Example:</b>
+            /// <para>1.13.x</para>
+            /// </summary>
+            [NameInMap("MajorVersion")]
+            [Validation(Required=false)]
+            public string MajorVersion { get; set; }
 
             /// <summary>
             /// <b>Example:</b>
@@ -127,7 +207,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 
             /// <summary>
             /// <b>Example:</b>
-            /// <para>4CU</para>
+            /// <para>12CU</para>
             /// </summary>
             [NameInMap("ResourceQuota")]
             [Validation(Required=false)]
@@ -135,7 +215,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 
             /// <summary>
             /// <b>Example:</b>
-            /// <para>sg-bp1ik7t5d5f24b****</para>
+            /// <para>sg-abcdefg123</para>
             /// </summary>
             [NameInMap("SecurityGroupId")]
             [Validation(Required=false)]
@@ -159,7 +239,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 
             /// <summary>
             /// <b>Example:</b>
-            /// <para>vsw-bp1tzpv5jfsuoqy****</para>
+            /// <para>vsw-abcdefg123</para>
             /// </summary>
             [NameInMap("VSwitchId")]
             [Validation(Required=false)]
@@ -167,7 +247,31 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 
             /// <summary>
             /// <b>Example:</b>
-            /// <para>vpc-bp1n16nsg8z1kn6****</para>
+            /// <para>3214</para>
+            /// </summary>
+            [NameInMap("VectordbResourceId")]
+            [Validation(Required=false)]
+            public int? VectordbResourceId { get; set; }
+
+            /// <summary>
+            /// <b>Example:</b>
+            /// <para>vectorAlias</para>
+            /// </summary>
+            [NameInMap("VectordbResourceName")]
+            [Validation(Required=false)]
+            public string VectordbResourceName { get; set; }
+
+            /// <summary>
+            /// <b>Example:</b>
+            /// <para>ADB-PG</para>
+            /// </summary>
+            [NameInMap("VectordbResourceSpec")]
+            [Validation(Required=false)]
+            public string VectordbResourceSpec { get; set; }
+
+            /// <summary>
+            /// <b>Example:</b>
+            /// <para>vpc-abcdefg123</para>
             /// </summary>
             [NameInMap("VpcId")]
             [Validation(Required=false)]
@@ -175,7 +279,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 
             /// <summary>
             /// <b>Example:</b>
-            /// <para>339170706****</para>
+            /// <para>123456789</para>
             /// </summary>
             [NameInMap("WorkspaceId")]
             [Validation(Required=false)]
@@ -183,7 +287,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 
             /// <summary>
             /// <b>Example:</b>
-            /// <para>cn-hangzhou-j</para>
+            /// <para>cn-beijing-h</para>
             /// </summary>
             [NameInMap("ZoneId")]
             [Validation(Required=false)]

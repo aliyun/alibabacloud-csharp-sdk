@@ -36,6 +36,9 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 
         /// <summary>
         /// <para>The keyword that is used to search for permission templates.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>Test template</para>
         /// </summary>
         [NameInMap("SearchKey")]
         [Validation(Required=false)]

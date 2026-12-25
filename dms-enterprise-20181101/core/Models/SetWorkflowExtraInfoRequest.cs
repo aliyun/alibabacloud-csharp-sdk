@@ -10,10 +10,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 {
     public class SetWorkflowExtraInfoRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether the Sign button is displayed in the ticket approval section of the DMS console for a third-party approval workflow. Valid values:</para>
+        /// <para>Specifies whether to display the Add Approver button in the DMS ticket approval area when a third-party approval flow is used to approve tickets. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b> (default): The Sign button is displayed.</description></item>
-        /// <item><description><b>false</b>: The Sign button is not displayed.</description></item>
+        /// <item><description><para><b>true</b> (default): The Add Approver button is displayed in the DMS console.</para>
+        /// </description></item>
+        /// <item><description><para><b>false</b>: The Add Approver button is not displayed in the DMS ticket approval area.</para>
+        /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -24,10 +26,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public bool? RenderAddApprovalNode { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the Agree button is displayed in the ticket approval section of the DMS console for a third-party approval workflow. Valid values:</para>
+        /// <para>Specifies whether to display the Approve button in the DMS ticket approval area when a third-party approval flow is used to approve tickets. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b> (default): The Agree button is displayed.</description></item>
-        /// <item><description><b>false</b>: The Agree button is not displayed.</description></item>
+        /// <item><description><para><b>true</b> (default): The Approve button is displayed in the DMS console.</para>
+        /// </description></item>
+        /// <item><description><para><b>false</b>: The Approve button is not displayed in the DMS ticket approval area.</para>
+        /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -38,10 +42,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public bool? RenderAgree { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the Revoke button is displayed in the ticket approval section of the DMS console for a third-party approval workflow. Valid values:</para>
+        /// <para>Specifies whether to display the Cancel button in the DMS ticket approval area when a third-party approval flow is used to approve tickets. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b> (default): The Revoke button is displayed.</description></item>
-        /// <item><description><b>false</b>: The Revoke button is not displayed.</description></item>
+        /// <item><description><para><b>true</b> (default): The Cancel button is displayed in the DMS ticket approval area.</para>
+        /// </description></item>
+        /// <item><description><para><b>false</b>: The Cancel button is not displayed in the DMS ticket approval area.</para>
+        /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -52,10 +58,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public bool? RenderCancel { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the Reject button is displayed in the ticket approval section of the DMS console for a third-party approval workflow. Valid values:</para>
+        /// <para>Specifies whether to display the Reject button in the DMS ticket approval area when a third-party approval flow is used to approve tickets. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b> (default): The Reject button is displayed.</description></item>
-        /// <item><description><b>false</b>: The Reject button is not displayed.</description></item>
+        /// <item><description><para><b>true</b> (default): The Reject button is displayed in the DMS console.</para>
+        /// </description></item>
+        /// <item><description><para><b>false</b>: The Reject button is not displayed in the DMS ticket approval area.</para>
+        /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -66,10 +74,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public bool? RenderReject { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the Forward button is displayed in the ticket approval section of the DMS console for a third-party approval workflow. Valid values:</para>
+        /// <para>Specifies whether to display the Transfer button in the DMS ticket approval area when a third-party approval flow is used to approve tickets. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b> (default): The Forward button is displayed.</description></item>
-        /// <item><description><b>false</b>: The Forward button is not displayed.</description></item>
+        /// <item><description><para><b>true</b> (default): The Transfer button is displayed in the DMS console.</para>
+        /// </description></item>
+        /// <item><description><para><b>false</b>: The Transfer button is not displayed in the DMS ticket approval area.</para>
+        /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -80,7 +90,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public bool? RenderTransfer { get; set; }
 
         /// <summary>
-        /// <para>The remarks of approval workflow for third parties.</para>
+        /// <para>The comment on the third-party approval flow.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test</para>
@@ -90,7 +100,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string ThirdpartyWorkflowComment { get; set; }
 
         /// <summary>
-        /// <para>The link of approval workflow for third parties.</para>
+        /// <para>The URL of the third-party approval flow.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="https://xxx">https://xxx</a></para>
@@ -100,9 +110,9 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string ThirdpartyWorkflowUrl { get; set; }
 
         /// <summary>
-        /// <para>The ID of the tenant.</para>
+        /// <para>The tenant ID.</para>
         /// <remarks>
-        /// <para> To view the ID of the tenant, go to the DMS console and move the pointer over the profile picture in the upper-right corner. For more information, see the <a href="https://help.aliyun.com/document_detail/181330.html">View information about the current tenant</a> section of the &quot;Manage DMS tenants&quot; topic.</para>
+        /// <para>You can obtain the tenant ID by moving the pointer over the profile picture in the upper-right corner of the DMS console. For more information, see <a href="https://help.aliyun.com/document_detail/181330.html">View tenant information</a>.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -113,7 +123,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public long? Tid { get; set; }
 
         /// <summary>
-        /// <para>The ID of the approval workflow. You can call the <a href="https://help.aliyun.com/document_detail/144642.html">GetOrderBaseInfo</a> operation to query the ID of the approval workflow.</para>
+        /// <para>The ID of the approval flow. You can call the <a href="https://help.aliyun.com/document_detail/144642.html">GetOrderBaseInfo</a> operation to obtain the value of this parameter.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

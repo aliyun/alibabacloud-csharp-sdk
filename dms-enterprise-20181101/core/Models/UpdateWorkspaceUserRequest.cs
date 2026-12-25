@@ -10,6 +10,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 {
     public class UpdateWorkspaceUserRequest : TeaModel {
         /// <summary>
+        /// <para>The DMS user ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -20,6 +21,10 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string DmsUserId { get; set; }
 
         /// <summary>
+        /// <para>The IDs of multiple workspace roles, separated by commas. If this parameter is specified, it takes precedence.</para>
+        /// <remarks>
+        /// <para>Notice: roleId and roleIds cannot both be empty.</notice></para>
+        /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -30,6 +35,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string RoleIds { get; set; }
 
         /// <summary>
+        /// <para>The workspace ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

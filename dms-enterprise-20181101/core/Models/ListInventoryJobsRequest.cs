@@ -10,6 +10,8 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 {
     public class ListInventoryJobsRequest : TeaModel {
         /// <summary>
+        /// <para>The pagination offset. Default value: 0.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>0</para>
         /// </summary>
@@ -18,6 +20,8 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public int? Offset { get; set; }
 
         /// <summary>
+        /// <para>The search keyword. Supports fuzzy match by task ID (numeric or with the task_ prefix) or creator name.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>task_1001</para>
         /// </summary>
@@ -26,6 +30,8 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string Query { get; set; }
 
         /// <summary>
+        /// <para>The number of entries to return per page. Default value: 20. Maximum value: 100.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>20</para>
         /// </summary>
@@ -34,6 +40,8 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public int? Size { get; set; }
 
         /// <summary>
+        /// <para>The field used for sorting.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>confidence</para>
         /// </summary>
@@ -42,6 +50,13 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string SortBy { get; set; }
 
         /// <summary>
+        /// <para>The sort order. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>asc: ascending order</description></item>
+        /// <item><description>desc: descending order
+        /// Default value: desc.</description></item>
+        /// </list>
+        /// 
         /// <b>Example:</b>
         /// <para>desc</para>
         /// </summary>
@@ -50,6 +65,8 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string SortOrder { get; set; }
 
         /// <summary>
+        /// <para>The task status filter.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>1</para>
         /// </summary>

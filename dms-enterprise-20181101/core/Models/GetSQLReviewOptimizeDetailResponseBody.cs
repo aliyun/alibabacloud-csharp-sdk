@@ -98,7 +98,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
                     /// <para>The comment that is specified when you create the SQL review rule. For more information, see <a href="https://help.aliyun.com/document_detail/194114.html">SQL review optimization</a>.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>xxx business rule: the query must have a where condition.</para>
+                    /// <para>XXX business rules: Queries must include where conditions.</para>
                     /// </summary>
                     [NameInMap("Comments")]
                     [Validation(Required=false)]

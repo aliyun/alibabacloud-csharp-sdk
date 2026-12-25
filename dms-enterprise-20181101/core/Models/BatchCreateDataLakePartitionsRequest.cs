@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 {
     public class BatchCreateDataLakePartitionsRequest : TeaModel {
         /// <summary>
-        /// <para>The catalog name.</para>
+        /// <para>The name of the data catalog.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string DataRegion { get; set; }
 
         /// <summary>
-        /// <para>The name of the database that you want to query.</para>
+        /// <para>The name of the database.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -43,10 +43,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string DbName { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to ignore this exception if the name of the new partition is the same as that of an existing partition. Valid values:</para>
+        /// <para>Specifies whether to ignore the exception if the name of a partition to be added duplicates an existing partition name. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: Ignore the exception.</description></item>
-        /// <item><description>false: Do not ignore the exception.</description></item>
+        /// <item><description><para>true: The exception is ignored.</para>
+        /// </description></item>
+        /// <item><description><para>false: The exception is not ignored.</para>
+        /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -57,7 +59,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public bool? IfNotExists { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to return partition information. If the value is true, Partitions is returned.</para>
+        /// <para>Specifies whether to return partition information. If this parameter is set to true, the Partitions field is returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -67,7 +69,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public bool? NeedResult { get; set; }
 
         /// <summary>
-        /// <para>The information about the new partitions.</para>
+        /// <para>The information about the partitions to be added.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("PartitionInputs")]
@@ -86,9 +88,9 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string TableName { get; set; }
 
         /// <summary>
-        /// <para>The ID of the tenant.</para>
+        /// <para>The tenant ID.</para>
         /// <remarks>
-        /// <para>To view the tenant ID, go to the Data Management (DMS) console and move the pointer over the profile picture in the upper-right corner. For more information, see the <a href="https://help.aliyun.com/document_detail/181330.html">View information about the current tenant</a> section of the &quot;Manage DMS tenants&quot; topic.</para>
+        /// <para>Move the pointer over the profile picture in the upper-right corner of the console to view the tenant ID. For more information, see <a href="https://help.aliyun.com/document_detail/181330.html">View tenant information</a>.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

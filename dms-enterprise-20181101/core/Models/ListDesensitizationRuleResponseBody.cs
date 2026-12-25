@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             /// <para>The name of the user who last modified the masking rule.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>test user</para>
+            /// <para>Test user</para>
             /// </summary>
             [NameInMap("LastModifierName")]
             [Validation(Required=false)]
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             /// <para>The description of the rule.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>hash desensitization algorithm</para>
+            /// <para>Hash desensitization algorithm</para>
             /// </summary>
             [NameInMap("RuleDesc")]
             [Validation(Required=false)]
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             /// <para>The name of the masking rule.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>default desensitization rule test</para>
+            /// <para>Data masking rule test</para>
             /// </summary>
             [NameInMap("RuleName")]
             [Validation(Required=false)]

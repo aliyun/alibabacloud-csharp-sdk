@@ -11,7 +11,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
     public class DescribeDifyAttributeRequest : TeaModel {
         /// <summary>
         /// <b>Example:</b>
-        /// <para>92748163-af62-4ca4-ad85-1****</para>
+        /// <para>abc1-def2-ghi3-jkl4</para>
         /// </summary>
         [NameInMap("AppUuid")]
         [Validation(Required=false)]
@@ -19,7 +19,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 
         /// <summary>
         /// <b>Example:</b>
-        /// <para>ETnLKlblzczshOTUbOCzxxxx</para>
+        /// <para>abc</para>
         /// </summary>
         [NameInMap("ClientToken")]
         [Validation(Required=false)]
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 
         /// <summary>
         /// <b>Example:</b>
-        /// <para>cn-hangzhou</para>
+        /// <para>cn-beijing</para>
         /// </summary>
         [NameInMap("DataRegion")]
         [Validation(Required=false)]
@@ -35,7 +35,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 
         /// <summary>
         /// <b>Example:</b>
-        /// <para>339170706****</para>
+        /// <para>12345678</para>
         /// </summary>
         [NameInMap("WorkspaceId")]
         [Validation(Required=false)]

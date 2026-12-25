@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 {
     public class ListSQLReviewOriginSQLResponseBody : TeaModel {
         /// <summary>
-        /// <para>The error code that is returned.</para>
+        /// <para>The error code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>UnknownError</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string ErrorCode { get; set; }
 
         /// <summary>
-        /// <para>The error message that is returned if the request failed.</para>
+        /// <para>The error message returned if the API call fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>UnknownError</para>
@@ -30,21 +30,21 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string ErrorMessage { get; set; }
 
         /// <summary>
-        /// <para>The information about the parsed SQL statements.</para>
+        /// <para>The list of parsed SQL statements.</para>
         /// </summary>
         [NameInMap("OriginSQLList")]
         [Validation(Required=false)]
         public List<ListSQLReviewOriginSQLResponseBodyOriginSQLList> OriginSQLList { get; set; }
         public class ListSQLReviewOriginSQLResponseBodyOriginSQLList : TeaModel {
             /// <summary>
-            /// <para>The review status of the SQL statement. Valid values:</para>
+            /// <para>The check result. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>new</b>: The SQL statement was waiting to be reviewed.</description></item>
-            /// <item><description><b>unknown</b>: The SQL statement cannot be parsed.</description></item>
-            /// <item><description><b>check_not_pass</b>: The SQL statement failed to pass the review.</description></item>
-            /// <item><description><b>check_pass</b>: The SQL statement passed the review.</description></item>
-            /// <item><description><b>force_pass</b>: The SQL statement passed the manual review.</description></item>
-            /// <item><description><b>force_not_pass</b>: The SQL statement failed to pass the manual review.</description></item>
+            /// <item><description><b>new</b>: waiting for analysis</description></item>
+            /// <item><description><b>unknown</b>: parsing exception</description></item>
+            /// <item><description><b>check_not_pass</b>: check failed</description></item>
+            /// <item><description><b>check_pass</b>: check passed</description></item>
+            /// <item><description><b>force_pass</b>: manually approved</description></item>
+            /// <item><description><b>force_not_pass</b>: manually rejected</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -55,7 +55,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public string CheckStatus { get; set; }
 
             /// <summary>
-            /// <para>The time when the SQL statement was reviewed.</para>
+            /// <para>The time when the SQL statement was checked.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2021-06-09 21:07:00</para>
@@ -65,10 +65,10 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public string CheckedTime { get; set; }
 
             /// <summary>
-            /// <para>The file ID.</para>
+            /// <para>The ID of the file.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>123321</para>
+            /// <para>858***</para>
             /// </summary>
             [NameInMap("FileId")]
             [Validation(Required=false)]
@@ -85,28 +85,32 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public string FileName { get; set; }
 
             /// <summary>
-            /// <para>The statistics on the optimization suggestions for SQL statements. The value is a JSON string. Valid values:</para>
+            /// <para>The statistics on SQL review optimization suggestions (JSON character string). Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>MUST_IMPROVE</b>: The SQL statements must be optimized.</description></item>
-            /// <item><description><b>POTENTIAL_ISSUE</b>: The SQL statements contain potential issues.</description></item>
-            /// <item><description><b>SUGGEST_IMPROVE</b>: We recommend that you optimize the SQL statements.</description></item>
-            /// <item><description><b>USEDMSTOOLKIT</b>: We recommend that you change schemas without locking tables.</description></item>
-            /// <item><description><b>USEDMSDML_UNLOCK</b>: We recommend that you change data without locking tables.</description></item>
-            /// <item><description><b>TABLEINDEXSUGGEST</b>: We recommend that you optimize indexes for the SQL statements.</description></item>
+            /// <item><description><b>MUST_IMPROVE</b>: must be improved</description></item>
+            /// <item><description><b>POTENTIAL_ISSUE</b>: potential issue</description></item>
+            /// <item><description><b>SUGGEST_IMPROVE</b>: suggested improvement</description></item>
+            /// <item><description><b>USEDMSTOOLKIT</b>: use lock-free structure change</description></item>
+            /// <item><description><b>USEDMSDML_UNLOCK</b>: use lock-free data change</description></item>
+            /// <item><description><b>TABLEINDEXSUGGEST</b>: index recommendation</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
-            /// <para>{&quot;POTENTIAL_ISSUE&quot;:1,&quot;SUGGEST_IMPROVE&quot;:1}</para>
+            /// <para>{&quot;SUGGEST_IMPROVE&quot;:2,&quot;POTENTIAL_ISSUE&quot;:1}</para>
             /// </summary>
             [NameInMap("ReviewSummary")]
             [Validation(Required=false)]
             public string ReviewSummary { get; set; }
 
             /// <summary>
-            /// <para>The SQL statement in the file.</para>
+            /// <para>The SQL content in the file.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>select id from table_name</para>
+            /// <para>CREATE TABLE <c>test_sql_review_table</c> (
+            ///   <c>id</c> bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+            ///   <c>gmt_create</c> datetime NOT NULL,
+            ///   <c>name</c> varchar(256) DEFAULT NULL
+            /// ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;</para>
             /// </summary>
             [NameInMap("SQLContent")]
             [Validation(Required=false)]
@@ -133,30 +137,30 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public string SQLName { get; set; }
 
             /// <summary>
-            /// <para>The key that is used to query the information about optimization suggestions. You can call the <a href="https://help.aliyun.com/document_detail/465919.html">GetSQLReviewOptimizeDetail</a> operation to query the details based on this key.</para>
+            /// <para>The key used to query the information about SQL review optimization suggestions. You can call the <a href="https://help.aliyun.com/document_detail/465919.html">GetSQLReviewOptimizeDetail</a> operation based on this key to obtain the details.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>a57e54ec5433475ea3082d882fdb89c5</para>
+            /// <para>6e9a4bc6867a4174a96b23c8b48b****</para>
             /// </summary>
             [NameInMap("SQLReviewQueryKey")]
             [Validation(Required=false)]
             public string SQLReviewQueryKey { get; set; }
 
             /// <summary>
-            /// <para>The MD5 hash value that is obtained after the SQL statement is calculated by using a hash algorithm.</para>
+            /// <para>The value obtained by applying the MD5 hash algorithm to the SQL content.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>95adb6e77a0884d9e50232cb8c5c969d</para>
+            /// <para>c7992dc1b681c6733894aded7834f423</para>
             /// </summary>
             [NameInMap("SqlHash")]
             [Validation(Required=false)]
             public string SqlHash { get; set; }
 
             /// <summary>
-            /// <para>The description of the review status.</para>
+            /// <para>The description of the check result.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>passed the test</para>
+            /// <para>Check passed</para>
             /// </summary>
             [NameInMap("StatusDesc")]
             [Validation(Required=false)]
@@ -165,20 +169,20 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The request ID, which is used to locate logs and troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>0C1CB646-1DE4-4AD0-B4A4-7D47DD52E931</para>
+        /// <para>0A00863F-6366-5583-9B96-891DC8D8F88A</para>
         /// </summary>
         [NameInMap("RequestId")]
         [Validation(Required=false)]
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful. Valid values: Valid values:</para>
+        /// <para>Indicates whether the request is successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true</description></item>
-        /// <item><description>false</description></item>
+        /// <item><description>true: The request is successful.</description></item>
+        /// <item><description>false: The request fails.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -189,10 +193,10 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public bool? Success { get; set; }
 
         /// <summary>
-        /// <para>The number of SQL statements in the file.</para>
+        /// <para>The number of SQL statements contained in the file.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>10</para>
+        /// <para>1</para>
         /// </summary>
         [NameInMap("TotalCount")]
         [Validation(Required=false)]

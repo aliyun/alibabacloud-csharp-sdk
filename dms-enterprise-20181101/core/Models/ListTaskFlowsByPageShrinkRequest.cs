@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         /// <para>The keyword that is used to search for task flow names.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Test node</para>
+        /// <para>test node</para>
         /// </summary>
         [NameInMap("SearchKey")]
         [Validation(Required=false)]

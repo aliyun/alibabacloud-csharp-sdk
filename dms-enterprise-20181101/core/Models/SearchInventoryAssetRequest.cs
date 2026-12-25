@@ -10,6 +10,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 {
     public class SearchInventoryAssetRequest : TeaModel {
         /// <summary>
+        /// <para>The ID of the inventory task.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -20,6 +21,8 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public long? JobId { get; set; }
 
         /// <summary>
+        /// <para>The pagination offset. Default value: 0.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>0</para>
         /// </summary>
@@ -28,6 +31,8 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public int? Offset { get; set; }
 
         /// <summary>
+        /// <para>The search keyword used for fuzzy matching of asset information such as table names.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>order</para>
         /// </summary>
@@ -36,6 +41,8 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string Query { get; set; }
 
         /// <summary>
+        /// <para>The number of entries to return on each page. Default value: 20. Maximum value: 100.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>20</para>
         /// </summary>
@@ -44,6 +51,8 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public int? Size { get; set; }
 
         /// <summary>
+        /// <para>The field by which to sort the results. Valid values: confidence and entityId. Default value: confidence.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>confidence</para>
         /// </summary>
@@ -52,6 +61,8 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string SortBy { get; set; }
 
         /// <summary>
+        /// <para>The sort order. Valid values: asc for ascending order and desc for descending order. Default value: desc.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>desc</para>
         /// </summary>

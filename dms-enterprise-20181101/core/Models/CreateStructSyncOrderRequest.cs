@@ -65,7 +65,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>4324532</para>
+                /// <para>432****</para>
                 /// </summary>
                 [NameInMap("DbId")]
                 [Validation(Required=false)]
@@ -150,7 +150,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>432432</para>
+                /// <para>432***</para>
                 /// </summary>
                 [NameInMap("DbId")]
                 [Validation(Required=false)]
@@ -212,7 +212,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         /// </remarks>
         /// 
         /// <b>Example:</b>
-        /// <para>1</para>
+        /// <para>3***</para>
         /// </summary>
         [NameInMap("Tid")]
         [Validation(Required=false)]

@@ -10,14 +10,11 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 {
     public class CheckBatchTableAccessPermissionShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The database ID. You can call the <a href="https://help.aliyun.com/document_detail/141873.html">ListDatabases</a> operation to query the ID of a physical database and the <a href="https://help.aliyun.com/document_detail/141874.html">ListLogicDatabases</a> operation to query the ID of a logical database.</para>
-        /// <remarks>
-        /// <para> The value of DatabaseId is that of DbId.</para>
-        /// </remarks>
+        /// <para>The database ID. You can call the <a href="https://help.aliyun.com/document_detail/141873.html">ListDatabases</a> operation to obtain the physical database ID, or call the <a href="https://help.aliyun.com/document_detail/141874.html">ListLogicDatabases</a> operation to obtain the logical database ID. &gt; The value of DatabaseId is the same as the value of DbId.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>43153</para>
+        /// <para>43XXX</para>
         /// </summary>
         [NameInMap("DbId")]
         [Validation(Required=false)]
@@ -38,15 +35,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public bool? Logic { get; set; }
 
         /// <summary>
-        /// <para>The type of the permission to be verified.</para>
-        /// <para>Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description>QUERY</description></item>
-        /// <item><description>EXPORT</description></item>
-        /// <item><description>CORRECT</description></item>
-        /// <item><description>LOGIN</description></item>
-        /// <item><description>PERF</description></item>
-        /// </list>
+        /// <para>The type of permission to be checked.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -57,7 +46,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string PermissionType { get; set; }
 
         /// <summary>
-        /// <para>The name of the table.</para>
+        /// <para>The table names.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("TableNameList")]
@@ -65,10 +54,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string TableNameListShrink { get; set; }
 
         /// <summary>
-        /// <para>The ID of the tenant.</para>
-        /// <remarks>
-        /// <para> View Tenant ID by hovering over your profile icon in the DMS console. For more information, see the <a href="https://help.aliyun.com/document_detail/181330.html">View information about the current tenant</a> section of the &quot;Manage DMS tenants&quot; topic.</para>
-        /// </remarks>
+        /// <para>The tenant ID. &gt; You can obtain the tenant ID by moving the pointer over the profile picture in the upper-right corner of the console. For more information, see <a href="https://help.aliyun.com/document_detail/181330.html">View tenant information</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>3***</para>

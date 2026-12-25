@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public long? CreatorId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the database in which the table is stored.</para>
+        /// <para>The ID of the database to which the table belongs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>19</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public long? DbId { get; set; }
 
         /// <summary>
-        /// <para>The name of the database in which the table is stored.</para>
+        /// <para>The name of the database to which the table belongs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100g_customer</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string DbName { get; set; }
 
         /// <summary>
-        /// <para>The comment of the table.</para>
+        /// <para>The description of the table.</para>
         /// 
         /// <b>Example:</b>
         /// <para>&quot;table&quot;</para>
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string Location { get; set; }
 
         /// <summary>
-        /// <para>The time when the table was modified.</para>
+        /// <para>The ID of the user who modified the table.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1410769</para>
@@ -120,7 +120,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string Owner { get; set; }
 
         /// <summary>
-        /// <para>The type of the table owner. Valid values: USER, ROLE, and GROUP.</para>
+        /// <para>The type of the owner. Valid values: USER, ROLE, and GROUP.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ROLE</para>
@@ -130,24 +130,24 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string OwnerType { get; set; }
 
         /// <summary>
-        /// <para>Additional parameters for the table.</para>
+        /// <para>The additional parameters of the table.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>&quot;EXTERNAL&quot;: &quot;TRUE&quot;</para>
+        /// <para>{&quot;EXTERNAL&quot;:&quot;TRUE&quot;}</para>
         /// </summary>
         [NameInMap("Parameters")]
         [Validation(Required=false)]
         public Dictionary<string, object> Parameters { get; set; }
 
         /// <summary>
-        /// <para>The column attributes of the table.</para>
+        /// <para>The list of column properties of the table.</para>
         /// </summary>
         [NameInMap("PartitionKeys")]
         [Validation(Required=false)]
         public List<DLColumn> PartitionKeys { get; set; }
 
         /// <summary>
-        /// <para>The retention period of the table. Unit: days.</para>
+        /// <para>The retention period of the table in days.</para>
         /// 
         /// <b>Example:</b>
         /// <para>30000</para>
@@ -157,7 +157,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public int? Retention { get; set; }
 
         /// <summary>
-        /// <para>The type of the table. Valid values: MANAGED_TABLE, EXTERNAL_TABLE, VIRTUAL_VIEW, INDEX_TABLE, and MATERIALIZED_VIEW.</para>
+        /// <para>The type of the table, such as MANAGED_TABLE, EXTERNAL_TABLE, VIRTUAL_VIEW, INDEX_TABLE, or MATERIALIZED_VIEW.</para>
         /// 
         /// <b>Example:</b>
         /// <para>EXTERNAL_TABLE</para>
@@ -167,7 +167,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string TableType { get; set; }
 
         /// <summary>
-        /// <para>The expanded text of the view if the table type is view.</para>
+        /// <para>The expanded text of the view if the table is a view.</para>
         /// 
         /// <b>Example:</b>
         /// <para>&quot;&quot;</para>
@@ -177,7 +177,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string ViewExpandedText { get; set; }
 
         /// <summary>
-        /// <para>The original text of the view if the table type is view.</para>
+        /// <para>The original text of the view if the table is a view.</para>
         /// 
         /// <b>Example:</b>
         /// <para>&quot;&quot;</para>

@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string Location { get; set; }
 
         /// <summary>
-        /// <para>The ID of the user who last modified the table.</para>
+        /// <para>The user who last modified the table.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1410769</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public long? ModifierId { get; set; }
 
         /// <summary>
-        /// <para>The table name.</para>
+        /// <para>The name of the table.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100g_customer</para>
@@ -100,14 +100,19 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string OwnerType { get; set; }
 
         /// <summary>
-        /// <para>The key-value pairs.</para>
+        /// <para>The key-value pair parameters.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{
+        ///       &quot;EXTERNAL&quot;: &quot;TRUE&quot;,
+        ///       &quot;delta.minReaderVersion&quot;: &quot;1&quot;}</para>
         /// </summary>
         [NameInMap("Parameters")]
         [Validation(Required=false)]
         public Dictionary<string, string> Parameters { get; set; }
 
         /// <summary>
-        /// <para>The column attributes of the table.</para>
+        /// <para>The list of column properties of the table.</para>
         /// </summary>
         [NameInMap("PartitionKeys")]
         [Validation(Required=false)]
@@ -124,14 +129,14 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public int? Retention { get; set; }
 
         /// <summary>
-        /// <para>The description of data storage, including the storage characteristics and format of the table.</para>
+        /// <para>The storage descriptor, which contains the storage characteristics and format details of the table.</para>
         /// </summary>
         [NameInMap("StorageDescriptor")]
         [Validation(Required=false)]
         public DLStorageDescriptor StorageDescriptor { get; set; }
 
         /// <summary>
-        /// <para>The type of the metadata table. Valid values: MANAGED_TABLE, EXTERNAL_TABLE, VIRTUAL_VIEW, INDEX_TABLE, and MATERIALIZED_VIEW.</para>
+        /// <para>The type of the metadata table, such as MANAGED_TABLE, EXTERNAL_TABLE, VIRTUAL_VIEW, INDEX_TABLE, or MATERIALIZED_VIEW.</para>
         /// 
         /// <b>Example:</b>
         /// <para>EXTERNAL_TABLE</para>
@@ -141,7 +146,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string TableType { get; set; }
 
         /// <summary>
-        /// <para>The expanded text of the view if the table type is view.</para>
+        /// <para>The expanded text of the view if the table is a view.</para>
         /// 
         /// <b>Example:</b>
         /// <para>&quot;&quot;</para>
@@ -151,7 +156,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string ViewExpandedText { get; set; }
 
         /// <summary>
-        /// <para>The original text of the view if the table type is view.</para>
+        /// <para>The original text of the view if the table is a view.</para>
         /// 
         /// <b>Example:</b>
         /// <para>&quot;&quot;</para>

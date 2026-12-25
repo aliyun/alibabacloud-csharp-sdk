@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 {
     public class GetDataCorrectTaskDetailResponseBody : TeaModel {
         /// <summary>
-        /// <para>The details of the data change task.</para>
+        /// <para>The execution details of the change task.</para>
         /// </summary>
         [NameInMap("DataCorrectTaskDetail")]
         [Validation(Required=false)]
         public GetDataCorrectTaskDetailResponseBodyDataCorrectTaskDetail DataCorrectTaskDetail { get; set; }
         public class GetDataCorrectTaskDetailResponseBodyDataCorrectTaskDetail : TeaModel {
             /// <summary>
-            /// <para>The number of rows affected by the SQL statement.</para>
+            /// <para>The number of affected rows.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -47,16 +47,16 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public long? DBTaskGroupId { get; set; }
 
             /// <summary>
-            /// <para>The state of the SQL task. Valid values:</para>
+            /// <para>The status of the SQL task. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>INIT</b>: The SQL task was initialized.</description></item>
-            /// <item><description><b>PENDING</b>: The SQL task waited to be run.</description></item>
-            /// <item><description><b>BE_SCHEDULED</b>: The SQL task waited to be scheduled.</description></item>
-            /// <item><description><b>FAIL</b>: The SQL task failed.</description></item>
-            /// <item><description><b>SUCCESS</b>: The SQL task was successful.</description></item>
-            /// <item><description><b>PAUSE</b>: The SQL task was paused.</description></item>
-            /// <item><description><b>DELETE</b>: The SQL task was deleted.</description></item>
-            /// <item><description><b>RUNNING</b>: The SQL task was being run.</description></item>
+            /// <item><description><b>INIT</b>: The task is initialized.</description></item>
+            /// <item><description><b>PENDING</b>: The task is waiting to be fetched.</description></item>
+            /// <item><description><b>BE_SCHEDULED</b>: The task is waiting to be scheduled.</description></item>
+            /// <item><description><b>FAIL</b>: The task failed.</description></item>
+            /// <item><description><b>SUCCESS</b>: The task succeeded.</description></item>
+            /// <item><description><b>PAUSE</b>: The task is paused.</description></item>
+            /// <item><description><b>DELETE</b>: The task is deleted.</description></item>
+            /// <item><description><b>RUNNING</b>: The task is running.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -69,7 +69,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         }
 
         /// <summary>
-        /// <para>The error code returned if the request failed.</para>
+        /// <para>The error code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>UnknownError</para>
@@ -79,7 +79,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string ErrorCode { get; set; }
 
         /// <summary>
-        /// <para>The error message returned if the request failed.</para>
+        /// <para>The error message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>UnknownError</para>
@@ -89,7 +89,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string ErrorMessage { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>B5FD0BC8-2D90-4478-B8EC-A0E92E0B1773</para>

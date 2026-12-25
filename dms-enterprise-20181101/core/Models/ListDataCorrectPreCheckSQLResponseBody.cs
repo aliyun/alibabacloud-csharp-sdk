@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 {
     public class ListDataCorrectPreCheckSQLResponseBody : TeaModel {
         /// <summary>
-        /// <para>The error code returned.</para>
+        /// <para>The error code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>UnknownError</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string ErrorCode { get; set; }
 
         /// <summary>
-        /// <para>The error message returned.</para>
+        /// <para>The error message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>UnknownError</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string ErrorMessage { get; set; }
 
         /// <summary>
-        /// <para>The precheck information about SQL statements.</para>
+        /// <para>The list of SQL statements in the precheck phase.</para>
         /// </summary>
         [NameInMap("PreCheckSQLList")]
         [Validation(Required=false)]
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public long? DbId { get; set; }
 
             /// <summary>
-            /// <para>The key that is used to query the details of optimization suggestions. You can call the <a href="https://help.aliyun.com/document_detail/265977.html">GetSQLReviewOptimizeDetail</a> operation to query the details of optimization suggestions based on the key.</para>
+            /// <para>The query key for the details of SQL review and optimization suggestions. You can call the <a href="https://help.aliyun.com/document_detail/265977.html">GetSQLReviewOptimizeDetail</a> operation based on this key to query the details of the SQL review and optimization suggestions.</para>
             /// 
             /// <b>Example:</b>
             /// <para>b9e771fc6ec247dea6d06a32c777****</para>
@@ -77,13 +77,13 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public string SQLReviewQueryKey { get; set; }
 
             /// <summary>
-            /// <para>The review status of the SQL statement. Valid values:</para>
+            /// <para>The SQL review status. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>WAITING</b>: The SQL statement is pending for review.</description></item>
-            /// <item><description><b>RUNNING</b>: The SQL statement is being reviewed.</description></item>
-            /// <item><description><b>IGNORE</b>: The SQL statement review is skipped.</description></item>
-            /// <item><description><b>PASS</b>: The SQL statement passed the review.</description></item>
-            /// <item><description><b>BLOCK</b>: The SQL statement failed the review.</description></item>
+            /// <item><description><b>WAITING</b>: Waiting for review.</description></item>
+            /// <item><description><b>RUNNING</b>: Reviewing.</description></item>
+            /// <item><description><b>IGNORE</b>: Review ignored.</description></item>
+            /// <item><description><b>PASS</b>: Review passed.</description></item>
+            /// <item><description><b>BLOCK</b>: Review failed.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -104,7 +104,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public string SqlType { get; set; }
 
             /// <summary>
-            /// <para>The name of the table whose data is changed.</para>
+            /// <para>The names of the tables involved in the data change.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Text_TableNames</para>
@@ -116,7 +116,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>31853A2B-DC9D-5B39-8492-D2AC8BCF550E</para>
@@ -126,10 +126,10 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request is successful. Valid values:</para>
+        /// <para>Indicates whether the request was successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: The request is successful.</description></item>
-        /// <item><description><b>false</b>: The request fails.</description></item>
+        /// <item><description><b>true</b>: The request was successful.</description></item>
+        /// <item><description><b>false</b>: The request failed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

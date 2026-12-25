@@ -31,6 +31,22 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 
             /// <summary>
             /// <b>Example:</b>
+            /// <para>Host</para>
+            /// </summary>
+            [NameInMap("DbManageType")]
+            [Validation(Required=false)]
+            public string DbManageType { get; set; }
+
+            /// <summary>
+            /// <b>Example:</b>
+            /// <para>8CU</para>
+            /// </summary>
+            [NameInMap("DbResourceQuota")]
+            [Validation(Required=false)]
+            public string DbResourceQuota { get; set; }
+
+            /// <summary>
+            /// <b>Example:</b>
             /// <para>abc1-def2-ghi3-jkl4</para>
             /// </summary>
             [NameInMap("DifyInstanceId")]

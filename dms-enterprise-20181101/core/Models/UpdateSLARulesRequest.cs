@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 {
     public class UpdateSLARulesRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the task flow. You can call the <a href="https://help.aliyun.com/document_detail/424565.html">ListTaskFlow</a> or <a href="https://help.aliyun.com/document_detail/426672.html">ListLhTaskFlowAndScenario</a> operation to query the task flow ID.</para>
+        /// <para>The ID of the task flow. You can call the <a href="https://help.aliyun.com/document_detail/424565.html">ListTaskFlow</a> or <a href="https://help.aliyun.com/document_detail/426672.html">ListLhTaskFlowAndScenario</a> operation to obtain this parameter.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -60,10 +60,10 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public long? NodeId { get; set; }
 
             /// <summary>
-            /// <para>The rule type. Valid values:</para>
+            /// <para>The rule type. Valid values:  </para>
             /// <list type="bullet">
-            /// <item><description><b>0</b>: SLA rules for task flows</description></item>
-            /// <item><description><b>1</b>: SLA rules for nodes</description></item>
+            /// <item><description><b>0</b>: task flow SLA rule.  </description></item>
+            /// <item><description><b>1</b>: task node SLA rule.</description></item>
             /// </list>
             /// <para>This parameter is required.</para>
             /// 
@@ -77,9 +77,9 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         }
 
         /// <summary>
-        /// <para>The ID of the tenant.</para>
+        /// <para>The tenant ID.</para>
         /// <remarks>
-        /// <para>:To view the ID of the tenant, go to the Data Management (DMS) console and move the pointer over the profile picture in the upper-right corner. For more information, see <a href="https://help.aliyun.com/document_detail/181330.html">View information about the current tenant</a>.</para>
+        /// <para>You can view the tenant ID by hovering over the profile icon in the upper-right corner of the console. For more information, see <a href="https://help.aliyun.com/document_detail/181330.html">View tenant information</a>.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

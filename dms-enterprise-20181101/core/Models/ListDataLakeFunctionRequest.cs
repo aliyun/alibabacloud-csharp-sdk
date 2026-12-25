@@ -45,7 +45,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string DbName { get; set; }
 
         /// <summary>
-        /// <para>The regular expression that is used to filter the returned function names.</para>
+        /// <para>A regular expression used to filter function names.</para>
         /// 
         /// <b>Example:</b>
         /// <para>.*</para>
@@ -55,7 +55,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string FunctionNamePattern { get; set; }
 
         /// <summary>
-        /// <para>The number of records per page. Valid values: 1 to 100.</para>
+        /// <para>The number of entries to return on each page. The maximum value is 100.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -65,10 +65,12 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination token that is used in the next request to retrieve a new page of results. Valid values:</para>
+        /// <para>The token that is used to retrieve the next page of results. If the response to a previous request is truncated, you can use this token to retrieve the next page of results.</para>
         /// <list type="bullet">
-        /// <item><description>If <b>NextToken</b> is empty, there is no next page.</description></item>
-        /// <item><description>If a value of <b>NextToken</b> is returned, it indicates the token that is used for the next query.</description></item>
+        /// <item><description><para>If <b>NextToken</b> is empty, there is no next query.</para>
+        /// </description></item>
+        /// <item><description><para>If a value is returned for <b>NextToken</b>, that value is the token for the next query.</para>
+        /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -79,9 +81,9 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The ID of the tenant.</para>
+        /// <para>The tenant ID.</para>
         /// <remarks>
-        /// <para>To view the ID of the tenant, go to the DMS console and move the pointer over the profile picture in the upper-right corner. For more information, see the <a href="https://help.aliyun.com/document_detail/181330.html">View information about the current tenant</a> section of the &quot;Manage DMS tenants&quot; topic.</para>
+        /// <para>To view the tenant ID, hover over the profile picture in the upper-right corner of the Data Management (DMS) console. For more information, see <a href="https://help.aliyun.com/document_detail/181330.html">View tenant information</a>.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

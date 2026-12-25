@@ -33,7 +33,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>427688B8-ADFB-4C4E-9D45-EF5C1FD6E23D</para>
+        /// <para>28A1B16E-8CC7-51C3-A298-B8FC79AEB0A0</para>
         /// </summary>
         [NameInMap("RequestId")]
         [Validation(Required=false)]
@@ -53,7 +53,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         /// <para>The ID of the job.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>413452</para>
+        /// <para>522***</para>
         /// </summary>
         [NameInMap("TaskId")]
         [Validation(Required=false)]

@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             /// <para>Release remarks.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Release remarks</para>
+            /// <para>Publish remarks</para>
             /// </summary>
             [NameInMap("Comment")]
             [Validation(Required=false)]

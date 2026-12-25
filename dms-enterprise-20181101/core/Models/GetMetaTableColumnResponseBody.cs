@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             /// <para>The description of the column.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Whether discounts are provided</para>
+            /// <para>Are there any promotions?</para>
             /// </summary>
             [NameInMap("Description")]
             [Validation(Required=false)]

@@ -10,21 +10,21 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
 {
     public class ListSQLReviewOriginSQLRequest : TeaModel {
         /// <summary>
-        /// <para>The parameters that are used to filter SQL statements involved in the ticket.</para>
+        /// <para>The ticket parameters (filter conditions).</para>
         /// </summary>
         [NameInMap("OrderActionDetail")]
         [Validation(Required=false)]
         public ListSQLReviewOriginSQLRequestOrderActionDetail OrderActionDetail { get; set; }
         public class ListSQLReviewOriginSQLRequestOrderActionDetail : TeaModel {
             /// <summary>
-            /// <para>The review status of the SQL statement. Valid values:</para>
+            /// <para>The check result. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>new</b>: The SQL statement was waiting to be reviewed.</description></item>
-            /// <item><description><b>unknown</b>: The SQL statement cannot be parsed.</description></item>
-            /// <item><description><b>check_not_pass</b>: The SQL statement failed to pass the review.</description></item>
-            /// <item><description><b>check_pass</b>: The SQL statement passed the review.</description></item>
-            /// <item><description><b>force_pass</b>: The SQL statement passed the manual review.</description></item>
-            /// <item><description><b>force_not_pass</b>: The SQL statement failed to pass the manual review.</description></item>
+            /// <item><description><b>new</b>: waiting for analysis</description></item>
+            /// <item><description><b>unknown</b>: parsing exception</description></item>
+            /// <item><description><b>check_not_pass</b>: check failed</description></item>
+            /// <item><description><b>check_pass</b>: check passed</description></item>
+            /// <item><description><b>force_pass</b>: manually approved</description></item>
+            /// <item><description><b>force_not_pass</b>: manually rejected</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -35,24 +35,24 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             public string CheckStatusResult { get; set; }
 
             /// <summary>
-            /// <para>The ID of the file that contains the SQL statements to be reviewed.</para>
+            /// <para>The ID of the reviewed file.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>123345</para>
+            /// <para>85****</para>
             /// </summary>
             [NameInMap("FileId")]
             [Validation(Required=false)]
             public long? FileId { get; set; }
 
             /// <summary>
-            /// <para>The pagination information.</para>
+            /// <para>The pagination parameters.</para>
             /// </summary>
             [NameInMap("Page")]
             [Validation(Required=false)]
             public ListSQLReviewOriginSQLRequestOrderActionDetailPage Page { get; set; }
             public class ListSQLReviewOriginSQLRequestOrderActionDetailPage : TeaModel {
                 /// <summary>
-                /// <para>The page number.</para>
+                /// <para>The number of the page to return.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -62,7 +62,7 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
                 public int? PageNumber { get; set; }
 
                 /// <summary>
-                /// <para>The number of entries per page.</para>
+                /// <para>The number of entries to return on each page.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>20</para>
@@ -74,14 +74,14 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
             }
 
             /// <summary>
-            /// <para>The optimization suggestion for the SQL statement. Valid values:</para>
+            /// <para>The SQL review optimization suggestions. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>MUST_IMPROVE</b>: The SQL statement must be optimized.</description></item>
-            /// <item><description><b>POTENTIAL_ISSUE</b>: The SQL statement contains potential issues.</description></item>
-            /// <item><description><b>SUGGEST_IMPROVE</b>: We recommend that you optimize the SQL statement.</description></item>
-            /// <item><description><b>USE_DMS_TOOLKIT</b>: We recommend that you change schemas without locking tables.</description></item>
-            /// <item><description><b>USE_DMS_DML_UNLOCK</b>: We recommend that you change data without locking tables.</description></item>
-            /// <item><description><b>TABLE_INDEX_SUGGEST</b>: We recommend that you optimize indexes for the SQL statement.</description></item>
+            /// <item><description><b>MUST_IMPROVE</b>: must be improved</description></item>
+            /// <item><description><b>POTENTIAL_ISSUE</b>: potential issue</description></item>
+            /// <item><description><b>SUGGEST_IMPROVE</b>: suggested improvement</description></item>
+            /// <item><description><b>USE_DMS_TOOLKIT</b>: use lock-free structure change</description></item>
+            /// <item><description><b>USE_DMS_DML_UNLOCK</b>: use lock-free data change</description></item>
+            /// <item><description><b>TABLE_INDEX_SUGGEST</b>: index recommendation</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -94,21 +94,21 @@ namespace AlibabaCloud.SDK.Dms_enterprise20181101.Models
         }
 
         /// <summary>
-        /// <para>The ID of the SQL review ticket. You can call the <a href="https://help.aliyun.com/document_detail/257777.html">CreateSQLReviewOrder</a> operation to query the ticket ID.</para>
+        /// <para>The ID of the SQL review ticket. You can call the <a href="https://help.aliyun.com/document_detail/257777.html">CreateSQLReviewOrder</a> operation to obtain this parameter.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>123321</para>
+        /// <para>903****</para>
         /// </summary>
         [NameInMap("OrderId")]
         [Validation(Required=false)]
         public long? OrderId { get; set; }
 
         /// <summary>
-        /// <para>The tenant ID. You can call the <a href="https://help.aliyun.com/document_detail/198073.html">GetUserActiveTenant</a> or <a href="https://help.aliyun.com/document_detail/198074.html">ListUserTenants</a> operation to query the tenant ID.</para>
+        /// <para>The tenant ID. You can call the <a href="https://help.aliyun.com/document_detail/198073.html">GetUserActiveTenant</a> or <a href="https://help.aliyun.com/document_detail/198074.html">ListUserTenants</a> operation to obtain this parameter.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>1</para>
+        /// <para>233***</para>
         /// </summary>
         [NameInMap("Tid")]
         [Validation(Required=false)]
