@@ -1,0 +1,214 @@
+// This file is auto-generated, don't edit it. Thanks.
+
+using System;
+using System.Collections.Generic;
+using System.IO;
+
+using Tea;
+
+namespace AlibabaCloud.SDK.Cms20240330.Models
+{
+    public class ListAlertRuleTemplatesResponseBody : TeaModel {
+        /// <summary>
+        /// <para>The list of alert rule templates.</para>
+        /// </summary>
+        [NameInMap("data")]
+        [Validation(Required=false)]
+        public List<ListAlertRuleTemplatesResponseBodyData> Data { get; set; }
+        public class ListAlertRuleTemplatesResponseBodyData : TeaModel {
+            /// <summary>
+            /// <para>The unique ID of the alert rule template.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>a1b2c3d4-e5f6-7890-1234-567890abcdef</para>
+            /// </summary>
+            [NameInMap("alertRuleTemplateId")]
+            [Validation(Required=false)]
+            public string AlertRuleTemplateId { get; set; }
+
+            /// <summary>
+            /// <para>The Chinese annotations in key-value pair format.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>{&quot;_cms_rule_template_group&quot;:&quot;操作审计&quot;}</para>
+            /// </summary>
+            [NameInMap("annotationsCn")]
+            [Validation(Required=false)]
+            public Dictionary<string, string> AnnotationsCn { get; set; }
+
+            /// <summary>
+            /// <para>The English annotations in key-value pair format.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>{&quot;_cms_rule_template_group&quot;:&quot;actiontrail&quot;}</para>
+            /// </summary>
+            [NameInMap("annotationsEn")]
+            [Validation(Required=false)]
+            public Dictionary<string, string> AnnotationsEn { get; set; }
+
+            /// <summary>
+            /// <para>The business source (monitoring type), which identifies the business source of the rule.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>log_audit</para>
+            /// </summary>
+            [NameInMap("bizSource")]
+            [Validation(Required=false)]
+            public string BizSource { get; set; }
+
+            /// <summary>
+            /// <para>The condition configuration of the alert rule. The fields contained in this configuration object depend on the condition type (the type field). Different condition types apply to different fields.</para>
+            /// </summary>
+            [NameInMap("condition")]
+            [Validation(Required=false)]
+            public AlertRuleCondition Condition { get; set; }
+
+            /// <summary>
+            /// <para>The datasource config of the alert rule. The fields contained in this configuration object depend on the data source type (the type field). Different data source types apply to different fields.</para>
+            /// </summary>
+            [NameInMap("datasource")]
+            [Validation(Required=false)]
+            public AlertRuleDataSource Datasource { get; set; }
+
+            /// <summary>
+            /// <para>The Chinese description.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>CPU使用率超过80%时触发告警</para>
+            /// </summary>
+            [NameInMap("descriptionCn")]
+            [Validation(Required=false)]
+            public string DescriptionCn { get; set; }
+
+            /// <summary>
+            /// <para>The English description.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>Trigger alert when CPU usage exceeds 80%</para>
+            /// </summary>
+            [NameInMap("descriptionEn")]
+            [Validation(Required=false)]
+            public string DescriptionEn { get; set; }
+
+            /// <summary>
+            /// <para>The Chinese display name.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>高CPU使用率告警</para>
+            /// </summary>
+            [NameInMap("displayNameCn")]
+            [Validation(Required=false)]
+            public string DisplayNameCn { get; set; }
+
+            /// <summary>
+            /// <para>The English display name.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>High CPU Usage Alert</para>
+            /// </summary>
+            [NameInMap("displayNameEn")]
+            [Validation(Required=false)]
+            public string DisplayNameEn { get; set; }
+
+            /// <summary>
+            /// <para>The alert check interval, in seconds.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>60</para>
+            /// </summary>
+            [NameInMap("interval")]
+            [Validation(Required=false)]
+            public long? Interval { get; set; }
+
+            /// <summary>
+            /// <para>The labels of the alert rule, which are active for filtered query of rules or alert events generated by the rule.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>{&quot;_cms_log_audit_rule_type&quot;:&quot;actiontrail&quot;,&quot;_cms_log_audit_rule_template_id&quot;:&quot;console_login_fail&quot;,&quot;_cms_log_audit_rule_threat_type&quot;:&quot;brute_force&quot;}</para>
+            /// </summary>
+            [NameInMap("labels")]
+            [Validation(Required=false)]
+            public Dictionary<string, string> Labels { get; set; }
+
+            /// <summary>
+            /// <para>The alert level.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>INFO</para>
+            /// </summary>
+            [NameInMap("level")]
+            [Validation(Required=false)]
+            public string Level { get; set; }
+
+            /// <summary>
+            /// <para>The alert message in Chinese.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>服务器 [i-xxxxxx] 的 CPU 使用率达到 85%</para>
+            /// </summary>
+            [NameInMap("messageCn")]
+            [Validation(Required=false)]
+            public string MessageCn { get; set; }
+
+            /// <summary>
+            /// <para>The alert message in English.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>Server [i-xxxxxx] CPU usage reached 85%</para>
+            /// </summary>
+            [NameInMap("messageEn")]
+            [Validation(Required=false)]
+            public string MessageEn { get; set; }
+
+            /// <summary>
+            /// <para>The query configuration of the alert rule. The fields contained in this configuration object depend on the query type (the type field). Different data query types apply to different fields.</para>
+            /// </summary>
+            [NameInMap("query")]
+            [Validation(Required=false)]
+            public AlertRuleQuery Query { get; set; }
+
+        }
+
+        /// <summary>
+        /// <para>The maximum number of results to return.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>10</para>
+        /// </summary>
+        [NameInMap("maxResults")]
+        [Validation(Required=false)]
+        public int? MaxResults { get; set; }
+
+        /// <summary>
+        /// <para>The pagination token used to query the next page. The string before the first hyphen is the page number of the next page. When you query the next page, use this page number as the value of the nextToken request parameter.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>2-42d8-4f3c-8a17-5b2d4061f9ce</para>
+        /// </summary>
+        [NameInMap("nextToken")]
+        [Validation(Required=false)]
+        public string NextToken { get; set; }
+
+        /// <summary>
+        /// <para>The request ID.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>264C3E89-XXXX-XXXX-XXXX-CE9C2196C7DC</para>
+        /// </summary>
+        [NameInMap("requestId")]
+        [Validation(Required=false)]
+        public string RequestId { get; set; }
+
+        /// <summary>
+        /// <para>The total number of entries.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>417</para>
+        /// </summary>
+        [NameInMap("totalCount")]
+        [Validation(Required=false)]
+        public int? TotalCount { get; set; }
+
+    }
+
+}

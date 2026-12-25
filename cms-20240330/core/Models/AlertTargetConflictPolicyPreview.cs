@@ -10,10 +10,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class AlertTargetConflictPolicyPreview : TeaModel {
         /// <summary>
-        /// <para>The expected action. Valid values: CREATE_OBS, UPDATE_OBS, KEEP_OBS, and REQUIRES_REVIEW. The value is null when the action cannot be determined. An approved branch with an unmodifiable type is KEEP_OBS, accompanied by a TYPE_IMMUTABLE_KEEP_OBS warning.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>UPDATE_OBS</para>
+        /// <para>CREATE_OBS、UPDATE_OBS、KEEP_OBS、REQUIRES_REVIEW；未能确定动作时为 null。类型不可修改的已批准分支为 KEEP_OBS，并附 TYPE_IMMUTABLE_KEEP_OBS 警告。</para>
         /// 
         /// <b>if can be null:</b>
         /// <c>true</c>
@@ -23,7 +20,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string Action { get; set; }
 
         /// <summary>
-        /// <para>The desired policy candidate references. This is an array of actual strings that completely retains the equivalent candidate references of the desired configuration, bound to the same object in the current version. The value can be null when it cannot be determined. It is not stringified or replaced with actual retained references.</para>
+        /// <para>真实字符串数组，完整保留期望配置的等价候选引用，绑定当前版本同一对象；未能确定时允许 null，不字符串化、不以实际保留引用替代。</para>
         /// 
         /// <b>if can be null:</b>
         /// <c>true</c>
@@ -33,10 +30,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public List<string> DesiredCandidateRefs { get; set; }
 
         /// <summary>
-        /// <para>The desired configuration source that can be determined, such as CMS, ARMS, or OBS. This is used to distinguish from the actual result where content equivalence prevents writing or type constraints retain OBS. The value is null when it is not determined.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>OBS</para>
+        /// <para>可确定的期望配置来源 CMS、ARMS、OBS；用于与内容等价不写、类型约束保留 OBS 的实际结果区分，未确定时为 null。</para>
         /// 
         /// <b>if can be null:</b>
         /// <c>true</c>
@@ -46,10 +40,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string DesiredSource { get; set; }
 
         /// <summary>
-        /// <para>The fallback policy. The value is KEEP_LATEST when the fallback is used. The value is null when no fallback is used. Default values are not added to mask pending states.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>KEEP_LATEST</para>
+        /// <para>使用回退时为 KEEP_LATEST；未回退为 null，不补默认值掩盖未决。</para>
         /// 
         /// <b>if can be null:</b>
         /// <c>true</c>
@@ -59,50 +50,35 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string FallbackPolicy { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the fallback for a missing preferred source is used. This is a Boolean value. The value is true only when the complete input confirms that the preferred source is missing. If the preferred source exists but is contradictory, fails to parse, or is unwritable, it is not treated as a missing fallback.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>false</para>
+        /// <para>布尔值，仅完整输入确认首选来源缺失才为 true；首选存在但矛盾、解析失败或不可写不能当作缺失回退。</para>
         /// </summary>
         [NameInMap("fallbackUsed")]
         [Validation(Required=false)]
         public bool? FallbackUsed { get; set; }
 
         /// <summary>
-        /// <para>The opaque target identity key in the current result, which is associated with the object from the original List or Get operation. It is not a bare identifier, physical row ID, or authorization credential.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>opaque-example-contact-key</para>
+        /// <para>当前结果中的不透明目标身份键，与原 List/Get 的对象关联；不是裸标识、物理行 ID 或授权凭据。</para>
         /// </summary>
         [NameInMap("objectKey")]
         [Validation(Required=false)]
         public string ObjectKey { get; set; }
 
         /// <summary>
-        /// <para>The object type, such as CONTACT, CONTACT_GROUP, ALERT_ROBOT, or WEBHOOK. Schedules are not included. The same identifier with different types or custom types are treated as independent identities.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>CONTACT</para>
+        /// <para>CONTACT、CONTACT_GROUP、ALERT_ROBOT、WEBHOOK；不包含排班，同标识不同类型或 custom 为独立身份。</para>
         /// </summary>
         [NameInMap("objectType")]
         [Validation(Required=false)]
         public string ObjectType { get; set; }
 
         /// <summary>
-        /// <para>The observation time in ISO 8601 format, including the time zone. This is the last complete evaluation time for this identity. Switching policies does not update this time.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>2026-11-17T17:00:02+08:00</para>
+        /// <para>ISO 8601 格式，包含时区；本身份最后完整评估时间，切换策略不更新该时间。</para>
         /// </summary>
         [NameInMap("observedAt")]
         [Validation(Required=false)]
         public string ObservedAt { get; set; }
 
         /// <summary>
-        /// <para>The preferred policy source, which corresponds to CMS, ARMS, or OBS. The value is null when KEEP_LATEST has no single preference or cannot be determined. The CMS source enumeration is not changed to CMS1.0.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>CMS</para>
+        /// <para>首选策略对应 CMS、ARMS 或 OBS；KEEP_LATEST 无单一首选或无法确定时为 null，不把 CMS 源枚举改为 CMS1.0。</para>
         /// 
         /// <b>if can be null:</b>
         /// <c>true</c>
@@ -112,10 +88,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string PreferredSource { get; set; }
 
         /// <summary>
-        /// <para>The configuration quality warning. This is the security warning code, such as CONFIG_QUALITY or TYPE_IMMUTABLE_KEEP_OBS. The value is null when there is no warning. A determinable retention policy does not imply that quality issues are resolved.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>The OBS candidate lacks a name, which may affect O&amp;M identification after retention</para>
+        /// <para>安全警告码，例如 CONFIG_QUALITY、TYPE_IMMUTABLE_KEEP_OBS；无警告为 null。策略可确定保留不代表质量已解决。</para>
         /// 
         /// <b>if can be null:</b>
         /// <c>true</c>
@@ -125,17 +98,14 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string QualityWarning { get; set; }
 
         /// <summary>
-        /// <para>The preview reason. This is the security decision code saved by the backend, such as PREFERRED_SOURCE_PRESENT, PREFERRED_SOURCE_ABSENT, CONTENT_EQUAL, DIRECT_ROBOT_PREFERRED, SAME_SOURCE_DIFFERENCE, SAME_SOURCE_TIME_AMBIGUOUS, or RESULT_REDETECTION_REQUIRED. The replication policy algorithm is not executed on the page.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>The Webhook URLs of the CMS and OBS candidates are inconsistent. CMS is retained according to the policy</para>
+        /// <para>后端保存的安全决策码，例如 PREFERRED_SOURCE_PRESENT、PREFERRED_SOURCE_ABSENT、CONTENT_EQUAL、DIRECT_ROBOT_PREFERRED、SAME_SOURCE_DIFFERENCE、SAME_SOURCE_TIME_AMBIGUOUS、RESULT_REDETECTION_REQUIRED。不在页面复制策略算法。</para>
         /// </summary>
         [NameInMap("reason")]
         [Validation(Required=false)]
         public string Reason { get; set; }
 
         /// <summary>
-        /// <para>The expected retained candidate references. This is an array of actual strings that retains all equivalent origins. The references must belong to the same object candidate set in the current result. The value can be null when it cannot be determined. An empty array does not indicate successful deletion and is not converted to a JSON string.</para>
+        /// <para>真实字符串数组，保留所有等价原点，引用必须属于当前结果同一对象候选集。无法确定时允许 null；空数组不表示删除成功，不转为 JSON 字符串。</para>
         /// 
         /// <b>if can be null:</b>
         /// <c>true</c>
@@ -145,10 +115,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public List<string> RetainedCandidateRefs { get; set; }
 
         /// <summary>
-        /// <para>The expected actual retained configuration source, such as CMS, ARMS, or OBS. KEEP_OBS points to the OBS that is actually kept without being written. This indicates the configuration source rather than the physical authoritative table. The value is null when it cannot be determined.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>CMS</para>
+        /// <para>CMS、ARMS、OBS；KEEP_OBS 指向实际保持不写的 OBS。表示配置来源而非物理权威表，无法确定时为 null。</para>
         /// 
         /// <b>if can be null:</b>
         /// <c>true</c>
@@ -158,10 +125,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string RetainedSource { get; set; }
 
         /// <summary>
-        /// <para>The preview state. Valid values: AVAILABLE: The decision can be accurately expressed. UNAVAILABLE: The basis is missing or the candidate is pending, and the first one is not arbitrarily selected. NOT_ENABLED: The capability is not enabled. AVAILABLE does not imply that the entire account is migrated or that VERIFY has passed.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>AVAILABLE</para>
+        /// <para>AVAILABLE：该条决策可准确表达；UNAVAILABLE：依据缺失或候选未决，不任选第一条；NOT_ENABLED：能力未启用。AVAILABLE 不代表整户迁移或 VERIFY 通过。</para>
         /// </summary>
         [NameInMap("state")]
         [Validation(Required=false)]

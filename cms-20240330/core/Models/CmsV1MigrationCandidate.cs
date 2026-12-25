@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class CmsV1MigrationCandidate : TeaModel {
         /// <summary>
-        /// <para>The name of the source application group.</para>
+        /// <para>源应用分组名称。</para>
         /// 
         /// <b>Example:</b>
         /// <para>order-service</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string GroupName { get; set; }
 
         /// <summary>
-        /// <para>The current migration or takeover status of the source group. Valid values: NOT_MIGRATED: Not migrated. PROCESSING: In progress. MIGRATED: Migrated. If a historical task lacks proof of source read-only status, NEEDS_REVIEW is returned through rejectionReason.</para>
+        /// <para>来源分组当前迁移或接管状态。NOT_MIGRATED 表示未迁移，PROCESSING 表示处理中，MIGRATED 表示已完成迁移。历史任务缺少源只读证明时，可通过 rejectionReason 返回 NEEDS_REVIEW。</para>
         /// 
         /// <b>Example:</b>
         /// <para>PROCESSING</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string MigrationStatus { get; set; }
 
         /// <summary>
-        /// <para>The ID of the target observation group.</para>
+        /// <para>目标观测分组 ID。</para>
         /// 
         /// <b>Example:</b>
         /// <para>og-0123456789abcdef</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string ObserveGroupId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the source CloudMonitor 1.0 application group.</para>
+        /// <para>源云监控 1.0 应用分组 ID。</para>
         /// 
         /// <b>Example:</b>
         /// <para>247675311</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string OriginGroupId { get; set; }
 
         /// <summary>
-        /// <para>The reason why the group cannot be selected.</para>
+        /// <para>不可选择的原因。</para>
         /// 
         /// <b>Example:</b>
         /// <para>NEEDS_REVIEW</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string RejectionReason { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the group can be selected for migration.</para>
+        /// <para>是否允许选择迁移。</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public bool? Selectable { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the source 1.0 group is persistently read-only.</para>
+        /// <para>源 1.0 分组是否已持久只读。</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public bool? SourceReadOnly { get; set; }
 
         /// <summary>
-        /// <para>The type of the source application group. Valid values: custom: Custom group. tag: Tag-based group. regMgr: Resource group-based group.</para>
+        /// <para>来源应用分组类型。custom 为自定义分组，tag 为标签分组，regMgr 为资源组分组。</para>
         /// 
         /// <b>Example:</b>
         /// <para>custom</para>
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string SourceType { get; set; }
 
         /// <summary>
-        /// <para>The name of the target observation group.</para>
+        /// <para>目标观测分组名称。</para>
         /// 
         /// <b>Example:</b>
         /// <para>order-service</para>

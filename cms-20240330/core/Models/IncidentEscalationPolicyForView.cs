@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the policy is enabled.</para>
+        /// <para>Specifies whether it is enabled.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public bool? Enable { get; set; }
 
         /// <summary>
-        /// <para>The list of escalation stages.</para>
+        /// <para>The list of upgrade stages.</para>
         /// </summary>
         [NameInMap("escalationStageList")]
         [Validation(Required=false)]
@@ -58,11 +58,11 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The owner type.</para>
+        /// <para>The owner type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>USER</b>: User. This is the default value.</para>
+        /// <item><description><para><b>USER</b>: user type. This is the default value.</para>
         /// </description></item>
-        /// <item><description><para><b>APP</b>: Application.</para>
+        /// <item><description><para><b>APP</b>: app type.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -94,7 +94,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string Source { get; set; }
 
         /// <summary>
-        /// <para>The source type of the synchronization policy.</para>
+        /// <para>The synchronization policy, which indicates the source type.</para>
         /// 
         /// <b>Example:</b>
         /// <para>&quot;ARMS&quot;</para>
@@ -134,7 +134,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string Uuid { get; set; }
 
         /// <summary>
-        /// <para>The workspace.</para>
+        /// <para>The workspace to which it belongs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>&quot;ws-xyz789&quot;</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class EventResourceForIncidentView : TeaModel {
         /// <summary>
-        /// <para>The domain of the resource type.</para>
+        /// <para>The resource type domain.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rum</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string EntityType { get; set; }
 
         /// <summary>
-        /// <para>The string that describes the properties of the resource.</para>
+        /// <para>The property description string of the resource.</para>
         /// 
         /// <b>Example:</b>
         /// <para>&quot;{&quot;name&quot;:&quot;web-server-01&quot;,&quot;ip&quot;:&quot;10.0.0.1&quot;}&quot;</para>
@@ -53,7 +53,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         /// <para>The tags.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>[{&quot;value&quot;:&quot;测试&quot;,&quot;key&quot;:&quot;环境&quot;}]</para>
+        /// <para>[{&quot;value&quot;:&quot;Test&quot;,&quot;key&quot;:&quot;Environment&quot;}]</para>
         /// </summary>
         [NameInMap("tags")]
         [Validation(Required=false)]

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class ObserveGroupRelatedEntityType : TeaModel {
         /// <summary>
-        /// <para>The Chinese name of the entity.</para>
+        /// <para>实体中文名称。</para>
         /// 
         /// <b>Example:</b>
         /// <para>RocketMQ Topic</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string CnName { get; set; }
 
         /// <summary>
-        /// <para>The association direction, which is currently fixed as outgoing, indicating that associated entities are searched along the direct outgoing edges of the primary entity.</para>
+        /// <para>关联方向，当前固定为 outgoing，表示沿主实体的直接出边查找关联实体。</para>
         /// 
         /// <b>Example:</b>
         /// <para>outgoing</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string Direction { get; set; }
 
         /// <summary>
-        /// <para>The entity domain.</para>
+        /// <para>实体域。</para>
         /// 
         /// <b>Example:</b>
         /// <para>acs</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string Domain { get; set; }
 
         /// <summary>
-        /// <para>The English name of the entity.</para>
+        /// <para>实体英文名称。</para>
         /// 
         /// <b>Example:</b>
         /// <para>RocketMQ Topic</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string EnName { get; set; }
 
         /// <summary>
-        /// <para>The CommonSchema group to which the entity belongs.</para>
+        /// <para>实体所属 CommonSchema group。</para>
         /// 
         /// <b>Example:</b>
         /// <para>acs-rocketmq</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string EntityGroup { get; set; }
 
         /// <summary>
-        /// <para>The direct outgoing edge relationship, such as use, run_on, calls, or contains.</para>
+        /// <para>直接出边关系，use / run_on / calls / contains。</para>
         /// 
         /// <b>Example:</b>
         /// <para>contains</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string Relation { get; set; }
 
         /// <summary>
-        /// <para>The associated entity type.</para>
+        /// <para>关联实体类型。</para>
         /// 
         /// <b>Example:</b>
         /// <para>acs.rocketmq.topic</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string Type { get; set; }
 
         /// <summary>
-        /// <para>The effective CommonSchema version.</para>
+        /// <para>生效 CommonSchema 版本。</para>
         /// 
         /// <b>Example:</b>
         /// <para>0.1.14</para>

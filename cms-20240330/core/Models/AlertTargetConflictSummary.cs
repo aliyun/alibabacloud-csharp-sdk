@@ -10,65 +10,56 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class AlertTargetConflictSummary : TeaModel {
         /// <summary>
-        /// <para>The complete candidate array saved during detection. Business identifiers and names from new detections are returned as-is without masking. Multiple items from the same source are allowed, and source-to-single-value mapping overrides are not used.</para>
+        /// <para>检测时保存的完整候选数组；新检测的业务标识与名称原样返回，不脱敏；同一来源允许多项，不用来源到单值的映射覆盖。</para>
         /// </summary>
         [NameInMap("candidates")]
         [Validation(Required=false)]
         public List<AlertTargetConflictCandidate> Candidates { get; set; }
 
         /// <summary>
-        /// <para>The non-mutually exclusive tags, including inter-source, source-to-target, and same-source candidate differences.</para>
+        /// <para>非互斥标签：来源间、来源与目标、同源候选差异。</para>
         /// </summary>
         [NameInMap("conflictKinds")]
         [Validation(Required=false)]
         public List<string> ConflictKinds { get; set; }
 
         /// <summary>
-        /// <para>The CMS, ARMS, and OBS source tags involved in the conflict.</para>
+        /// <para>参与冲突的 CMS、ARMS、OBS 来源标签。</para>
         /// </summary>
         [NameInMap("conflictSources")]
         [Validation(Required=false)]
         public List<string> ConflictSources { get; set; }
 
         /// <summary>
-        /// <para>The difference field names or paths saved during detection. The original text of dynamic keys from new detections is retained without masking.</para>
+        /// <para>检测时保存的差异字段名或路径；新检测保留动态键原文，不脱敏。</para>
         /// </summary>
         [NameInMap("differenceFields")]
         [Validation(Required=false)]
         public List<string> DifferenceFields { get; set; }
 
         /// <summary>
-        /// <para>The stable and opaque target identity key, which is not a raw identifier, content hash, or authorization credential.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>opaque-example-contact-key</para>
+        /// <para>稳定不透明目标身份键；不是裸标识、内容 hash 或授权凭据。</para>
         /// </summary>
         [NameInMap("objectKey")]
         [Validation(Required=false)]
         public string ObjectKey { get; set; }
 
         /// <summary>
-        /// <para>The object type, such as CONTACT, CONTACT_GROUP, ALERT_ROBOT, or WEBHOOK. Schedules are not included.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>CONTACT</para>
+        /// <para>CONTACT、CONTACT_GROUP、ALERT_ROBOT 或 WEBHOOK；不包含排班。</para>
         /// </summary>
         [NameInMap("objectType")]
         [Validation(Required=false)]
         public string ObjectType { get; set; }
 
         /// <summary>
-        /// <para>The observation time in ISO 8601 format with time zone, indicating the last complete evaluation time for this identity.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>2026-11-17T17:00:02+08:00</para>
+        /// <para>ISO 8601 格式，包含时区；本身份最后完整评估的观察时间。</para>
         /// </summary>
         [NameInMap("observedAt")]
         [Validation(Required=false)]
         public string ObservedAt { get; set; }
 
         /// <summary>
-        /// <para>The prediction saved along with the detection. When disabled, the state is NOT_ENABLED.</para>
+        /// <para>与检测一并保存的预判；未启用时 State 为 NOT_ENABLED。</para>
         /// </summary>
         [NameInMap("prediction")]
         [Validation(Required=false)]

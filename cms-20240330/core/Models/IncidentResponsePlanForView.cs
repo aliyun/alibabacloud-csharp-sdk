@@ -33,14 +33,14 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         /// <para>The description of the response plan.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>&quot;针对支付服务不可用的紧急响应流程&quot;</para>
+        /// <para>&quot;Emergency response process for payment service unavailability.&quot;</para>
         /// </summary>
         [NameInMap("description")]
         [Validation(Required=false)]
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the response plan is enabled.</para>
+        /// <para>Specifies whether the response plan is enabled.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -50,14 +50,14 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public bool? Enabled { get; set; }
 
         /// <summary>
-        /// <para>A list of the IDs of associated escalation policies.</para>
+        /// <para>The list of associated escalation policy IDs.</para>
         /// </summary>
         [NameInMap("escalationId")]
         [Validation(Required=false)]
         public List<string> EscalationId { get; set; }
 
         /// <summary>
-        /// <para>The response pattern.</para>
+        /// <para>The response mode.</para>
         /// 
         /// <b>Example:</b>
         /// <para>&quot;Manual&quot;</para>
@@ -77,14 +77,14 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The push notification settings.</para>
+        /// <para>The push settings.</para>
         /// </summary>
         [NameInMap("pushingSetting")]
         [Validation(Required=false)]
         public PushingSetting PushingSetting { get; set; }
 
         /// <summary>
-        /// <para>The settings for repeated notifications.</para>
+        /// <para>The recurring notification settings.</para>
         /// </summary>
         [NameInMap("repeatNotifySetting")]
         [Validation(Required=false)]
@@ -111,7 +111,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string SyncFromType { get; set; }
 
         /// <summary>
-        /// <para>The type of the response plan.</para>
+        /// <para>The response plan type.</para>
         /// 
         /// <b>Example:</b>
         /// <para>&quot;Standard&quot;</para>

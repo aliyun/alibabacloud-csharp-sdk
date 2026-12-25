@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class AutoPassPolicy : TeaModel {
         /// <summary>
-        /// <para>The selected command prefix. The array must contain exactly one prefix. You must specify either this parameter or fullCommand.</para>
+        /// <para>选中的命令前缀，数组必须且只能包含一个前缀；与 fullCommand 二选一。</para>
         /// 
         /// <b>Example:</b>
         /// <para>[&quot;starops sls&quot;]</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public List<string> CommandPrefix { get; set; }
 
         /// <summary>
-        /// <para>The full command for exact matching. The command must not be empty. You must specify either this parameter or commandPrefix.</para>
+        /// <para>精确匹配的完整命令，必须为非空命令；与 commandPrefix 二选一。</para>
         /// 
         /// <b>Example:</b>
         /// <para>starops tool list</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string FullCommand { get; set; }
 
         /// <summary>
-        /// <para>The version required for a valid rule. The current version is v1.0.0.</para>
+        /// <para>有效规则必须提供版本，当前为 v1.0.0。</para>
         /// 
         /// <b>Example:</b>
         /// <para>v1.0.0</para>

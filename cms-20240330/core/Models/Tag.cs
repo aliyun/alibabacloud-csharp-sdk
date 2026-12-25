@@ -13,7 +13,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         /// <para>The tag key.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>env</para>
+        /// <para>test-key</para>
         /// </summary>
         [NameInMap("key")]
         [Validation(Required=false)]
@@ -23,7 +23,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         /// <para>The tag value.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>test</para>
+        /// <para>test-value</para>
         /// </summary>
         [NameInMap("value")]
         [Validation(Required=false)]

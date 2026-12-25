@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class CmsV1MigrationAdmission : TeaModel {
         /// <summary>
-        /// <para>The real-time new migration eligibility evaluated for the current target primary account, which does not replace RAM, account ownership, or workspace validations.</para>
+        /// <para>对当前目标主账号实时判断的新迁移资格；不替代 RAM、账号归属与 Workspace 校验。</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public bool? NewMigrationAllowed { get; set; }
 
         /// <summary>
-        /// <para>The summary of the normalized policy, which excludes the UID list and is not an authorization credential.</para>
+        /// <para>规范化策略的摘要，不包含 UID 名单，也不是授权凭据。</para>
         /// 
         /// <b>Example:</b>
         /// <para>03ac8b5b92cb9c2675119d64c31d2520c069647aa9b88979df1bb115472c02b4</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string PolicyRevision { get; set; }
 
         /// <summary>
-        /// <para>The reason why the new migration is denied. CMSV1_MIGRATION_NOT_ADMITTED indicates that the migration is not admitted, and CMSV1_MIGRATION_POLICY_UNAVAILABLE indicates that the policy is unavailable. Historical tasks remain queryable.</para>
+        /// <para>CMSV1_MIGRATION_NOT_ADMITTED 表示未放行；CMSV1_MIGRATION_POLICY_UNAVAILABLE 表示策略不可用。历史仍可查询。</para>
         /// 
         /// <b>Example:</b>
         /// <para>CMSV1_MIGRATION_NOT_ADMITTED</para>

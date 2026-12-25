@@ -10,12 +10,10 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class IndexJsonKey : TeaModel {
         /// <summary>
-        /// <para>Specifies whether the field contains Chinese characters.</para>
+        /// <para>Specifies whether Chinese characters are included.</para>
         /// <list type="bullet">
-        /// <item><description><para><c>true</c>: The field contains Chinese characters.</para>
-        /// </description></item>
-        /// <item><description><para><c>false</c>: The field does not contain Chinese characters.</para>
-        /// </description></item>
+        /// <item><description>true: Chinese characters are included.</description></item>
+        /// <item><description>false: Chinese characters are not included.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

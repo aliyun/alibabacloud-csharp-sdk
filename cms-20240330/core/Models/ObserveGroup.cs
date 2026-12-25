@@ -66,6 +66,13 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string GroupId { get; set; }
 
         /// <summary>
+        /// <para>og 为旧版观测分组（默认）；wog 为仅在所属 workspace Entity Store 内生效的观测分组。创建后不可变。</para>
+        /// </summary>
+        [NameInMap("groupKind")]
+        [Validation(Required=false)]
+        public string GroupKind { get; set; }
+
+        /// <summary>
         /// <para>观测分组名称（同 workspace 下唯一）。</para>
         /// </summary>
         [NameInMap("groupName")]

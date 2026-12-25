@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class ObserveGroupDiscoverRulesPreview : TeaModel {
         /// <summary>
-        /// <para>The global association catalog version used for this preview.</para>
+        /// <para>本次预览使用的全局关联目录版本。</para>
         /// 
         /// <b>Example:</b>
         /// <para>03ac8b5b92cb9c2675119d64c31d2520c069647aa9b88979df1bb115472c02b4</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string CatalogRevision { get; set; }
 
         /// <summary>
-        /// <para>The number of entities returned on this page.</para>
+        /// <para>本页返回实体数量。</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -30,14 +30,14 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public int? Count { get; set; }
 
         /// <summary>
-        /// <para>The primary entities, associated sub-entities, and total count by entity type.</para>
+        /// <para>按实体类型统计的主实体、关联子实体及总数。</para>
         /// </summary>
         [NameInMap("entitySummaries")]
         [Validation(Required=false)]
         public List<ObserveGroupEntitySummary> EntitySummaries { get; set; }
 
         /// <summary>
-        /// <para>The total count after filtering by entity role, type, and keyword.</para>
+        /// <para>经实体角色、类型与关键词过滤后的总数。</para>
         /// 
         /// <b>Example:</b>
         /// <para>12</para>
@@ -47,14 +47,14 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public int? FilteredCount { get; set; }
 
         /// <summary>
-        /// <para>The list of matched entities on this page.</para>
+        /// <para>本页匹配实体列表。</para>
         /// </summary>
         [NameInMap("instances")]
         [Validation(Required=false)]
         public List<ObserveGroupInstance> Instances { get; set; }
 
         /// <summary>
-        /// <para>The deduplicated count of primary entities.</para>
+        /// <para>去重后的主实体数量。</para>
         /// 
         /// <b>Example:</b>
         /// <para>3</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public long? MainCount { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entities returned on this page.</para>
+        /// <para>本页最多返回实体数量。</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The next page token, which is empty if there is no next page.</para>
+        /// <para>下一页令牌，空表示无下一页。</para>
         /// 
         /// <b>Example:</b>
         /// <para>eyJvZmZzZXQiOjEwLCJyZXF1ZXN0SGFzaCI6IjAzYWM4YjViOTJjYjljMjY3NTExOWQ2NGMzMWQyNTIwYzA2OTY0N2FhOWI4ODk3OWRmMWJiMTE1NDcyYzAyYjQifQ==</para>
@@ -84,7 +84,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The deduplicated count of associated sub-entities.</para>
+        /// <para>去重后的关联子实体数量。</para>
         /// 
         /// <b>Example:</b>
         /// <para>9</para>
@@ -94,14 +94,14 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public long? RelatedCount { get; set; }
 
         /// <summary>
-        /// <para>The primary entities, associated sub-entities, and total count by rule.</para>
+        /// <para>按规则分别统计的主实体、关联子实体及总数。</para>
         /// </summary>
         [NameInMap("ruleCounts")]
         [Validation(Required=false)]
         public List<ObserveGroupRuleCount> RuleCounts { get; set; }
 
         /// <summary>
-        /// <para>The deduplicated total count of entities.</para>
+        /// <para>去重后的实体总数。</para>
         /// 
         /// <b>Example:</b>
         /// <para>12</para>

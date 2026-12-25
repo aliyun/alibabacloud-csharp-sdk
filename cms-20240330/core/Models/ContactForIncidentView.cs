@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class ContactForIncidentView : TeaModel {
         /// <summary>
-        /// <para>The contact ID.</para>
+        /// <para>The ID of the contact.</para>
         /// 
         /// <b>Example:</b>
         /// <para>&quot;contact-123456&quot;</para>
@@ -20,10 +20,10 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string ContactId { get; set; }
 
         /// <summary>
-        /// <para>The contact name.</para>
+        /// <para>The name of the contact.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>&quot;张三&quot;</para>
+        /// <para>&quot;Zhang San&quot;</para>
         /// </summary>
         [NameInMap("name")]
         [Validation(Required=false)]

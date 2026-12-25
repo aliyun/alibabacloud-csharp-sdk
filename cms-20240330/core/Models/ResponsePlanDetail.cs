@@ -11,9 +11,6 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
     public class ResponsePlanDetail : TeaModel {
         /// <summary>
         /// <para>The number of seconds for automatic recovery. If no new trigger occurs within this duration, the event is automatically recovered.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>300</para>
         /// </summary>
         [NameInMap("autoRecoverSeconds")]
         [Validation(Required=false)]
@@ -67,9 +64,6 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public class ResponsePlanDetailRepeatNotifySetting : TeaModel {
             /// <summary>
             /// <para>The target event status at which repeated notifications stop.</para>
-            /// 
-            /// <b>Example:</b>
-            /// <para>RECOVERED</para>
             /// </summary>
             [NameInMap("endIncidentState")]
             [Validation(Required=false)]
@@ -77,9 +71,6 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 
             /// <summary>
             /// <para>The interval for repeated notifications, in seconds.</para>
-            /// 
-            /// <b>Example:</b>
-            /// <para>300</para>
             /// </summary>
             [NameInMap("repeatInterval")]
             [Validation(Required=false)]

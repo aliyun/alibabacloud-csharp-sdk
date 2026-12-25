@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class RepeatNotifySetting : TeaModel {
         /// <summary>
-        /// <para>The state that ends the management event.</para>
+        /// <para>The end incident state.</para>
         /// 
         /// <b>Example:</b>
         /// <para>&quot;Resolved&quot;</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string EndIncidentState { get; set; }
 
         /// <summary>
-        /// <para>The interval between repeated notifications.</para>
+        /// <para>The interval for recurring notifications.</para>
         /// 
         /// <b>Example:</b>
         /// <para>5</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class NotifyChannel : TeaModel {
         /// <summary>
-        /// <para>The type of the notification channel.</para>
+        /// <para>The notification channel type.</para>
         /// 
         /// <b>Example:</b>
         /// <para>&quot;DingTalk&quot;</para>

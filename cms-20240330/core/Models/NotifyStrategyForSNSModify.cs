@@ -9,140 +9,81 @@ using Tea;
 namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class NotifyStrategyForSNSModify : TeaModel {
-        /// <summary>
-        /// <para>The notification channel templates.</para>
-        /// </summary>
         [NameInMap("customTemplateEntries")]
         [Validation(Required=false)]
         public List<NotifyStrategyForSNSModifyCustomTemplateEntries> CustomTemplateEntries { get; set; }
         public class NotifyStrategyForSNSModifyCustomTemplateEntries : TeaModel {
-            /// <summary>
-            /// <para><b>[Deprecated]</b> This parameter is deprecated and does not take effect. The actual purpose of the template is determined by the type of the template object referenced by templateUuid.</para>
-            /// 
-            /// <b>Example:</b>
-            /// <para>DING</para>
-            /// </summary>
             [NameInMap("targetType")]
             [Validation(Required=false)]
             public string TargetType { get; set; }
 
-            /// <summary>
-            /// <para>The UUID of the template.</para>
-            /// 
-            /// <b>Example:</b>
-            /// <para>adef12efca3f-8728-1928-eeaac12ef9ad92</para>
-            /// </summary>
             [NameInMap("templateUuid")]
             [Validation(Required=false)]
             public string TemplateUuid { get; set; }
 
         }
 
-        /// <summary>
-        /// <para>The description.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>test</para>
-        /// </summary>
         [NameInMap("description")]
         [Validation(Required=false)]
         public string Description { get; set; }
 
-        /// <summary>
-        /// <para>Specifies whether to enable incident management.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>true</para>
-        /// </summary>
         [NameInMap("enableIncidentManagement")]
         [Validation(Required=false)]
         public bool? EnableIncidentManagement { get; set; }
 
         /// <summary>
-        /// <para>The grouping settings.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("groupingSetting")]
         [Validation(Required=false)]
         public NotifyStrategyForSNSModifyGroupingSetting GroupingSetting { get; set; }
         public class NotifyStrategyForSNSModifyGroupingSetting : TeaModel {
-            /// <summary>
-            /// <para>The grouping keys.</para>
-            /// </summary>
             [NameInMap("groupingKeys")]
             [Validation(Required=false)]
             public List<string> GroupingKeys { get; set; }
 
-            /// <summary>
-            /// <para>The check period in minutes.</para>
-            /// 
-            /// <b>Example:</b>
-            /// <para>1</para>
-            /// </summary>
             [NameInMap("periodMin")]
             [Validation(Required=false)]
             public int? PeriodMin { get; set; }
 
-            /// <summary>
-            /// <para>The silence duration in seconds.</para>
-            /// 
-            /// <b>Example:</b>
-            /// <para>300</para>
-            /// </summary>
             [NameInMap("silenceSec")]
             [Validation(Required=false)]
             public int? SilenceSec { get; set; }
 
-            /// <summary>
-            /// <para>The number of times the condition is triggered.</para>
-            /// 
-            /// <b>Example:</b>
-            /// <para>10</para>
-            /// </summary>
             [NameInMap("times")]
             [Validation(Required=false)]
             public int? Times { get; set; }
 
         }
 
-        /// <summary>
-        /// <para>Specifies whether to send a notification when the alert is restored.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>true</para>
-        /// </summary>
         [NameInMap("ignoreRestoredNotification")]
         [Validation(Required=false)]
         public bool? IgnoreRestoredNotification { get; set; }
 
         /// <summary>
-        /// <para>The notification channel routing settings.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("routes")]
         [Validation(Required=false)]
         public List<NotifyStrategyForSNSModifyRoutes> Routes { get; set; }
         public class NotifyStrategyForSNSModifyRoutes : TeaModel {
-            /// <summary>
-            /// <para>The notification channels.</para>
-            /// </summary>
             [NameInMap("channels")]
             [Validation(Required=false)]
             public List<NotifyStrategyForSNSModifyRoutesChannels> Channels { get; set; }
             public class NotifyStrategyForSNSModifyRoutesChannels : TeaModel {
                 /// <summary>
-                /// <para>The channel type.</para>
+                /// <para>通知渠道类型，必须为以下大写枚举值之一：DING（钉钉机器人）、WEIXIN（企业微信机器人）、FEISHU（飞书机器人）、SLACK、TEAMS、WEBHOOK（自定义 Webhook）、CONTACT（联系人，需配合 enabledSubChannels 指定子渠道）、GROUP（联系人组）、DUTY（值班表）、DING_COOL_APP（钉钉酷应用）。注意：不支持 EMAIL/SMS 等小写值，邮件/短信/电话通知请使用 channelType=CONTACT 并在 enabledSubChannels 中指定 EMAIL/SMS/VOICE。</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>DING</para>
+                /// <para>WEBHOOK</para>
                 /// </summary>
                 [NameInMap("channelType")]
                 [Validation(Required=false)]
                 public string ChannelType { get; set; }
 
                 /// <summary>
-                /// <para>The enabled notification types.</para>
+                /// <para>仅当 channelType 为 CONTACT/GROUP/DUTY 时必填。可选值：EMAIL（邮件）、SMS（短信）、VOICE（电话）、DING（钉钉工作通知）、WEIXIN（企微消息）、FEISHU（飞书消息）、WEBHOOK。例如要邮件+短信通知联系人，设 channelType=CONTACT, enabledSubChannels=[&quot;EMAIL&quot;,&quot;SMS&quot;]。其他 channelType（如 WEBHOOK/DING）无需设置此字段。</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>[&quot;EMAIL&quot;,&quot;SMS&quot;]</para>
@@ -152,7 +93,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                 public List<string> EnabledSubChannels { get; set; }
 
                 /// <summary>
-                /// <para>The channel receivers.</para>
+                /// <para>接收方标识列表。WEBHOOK 类型填 webhook uuid；DING/WEIXIN/FEISHU 填机器人 uuid；CONTACT 填联系人 ID；GROUP 填联系人组 ID；DUTY 填排班 uuid。至少一个元素。</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -164,25 +105,19 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 
             }
 
-            /// <summary>
-            /// <para>The digital employee name.</para>
-            /// 
-            /// <b>Example:</b>
-            /// <para>apsara-ops</para>
-            /// </summary>
             [NameInMap("digitalEmployeeName")]
             [Validation(Required=false)]
             public string DigitalEmployeeName { get; set; }
 
             /// <summary>
-            /// <para>The effective time range.</para>
+            /// <para>通知生效时间段设置，定义在哪些天的哪个时间范围内发送通知</para>
             /// </summary>
             [NameInMap("effectTimeRange")]
             [Validation(Required=false)]
             public NotifyStrategyForSNSModifyRoutesEffectTimeRange EffectTimeRange { get; set; }
             public class NotifyStrategyForSNSModifyRoutesEffectTimeRange : TeaModel {
                 /// <summary>
-                /// <para>The effective days of the week (Monday through Sunday).</para>
+                /// <para>一周中哪几天生效，数组元素取值范围 0-6（0=周日，1=周一，2=周二...6=周六）。注意：不支持 7，最大值为 6。全周生效示例：[0,1,2,3,4,5,6]；仅工作日：[1,2,3,4,5]</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>[0,1,2,3,4,5,6]</para>
@@ -192,27 +127,27 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                 public List<int?> DayInWeek { get; set; }
 
                 /// <summary>
-                /// <para>The end time in minutes.</para>
+                /// <para>当天结束时间，从00:00起的分钟数，范围 0-1439（23*60+59=1439 表示 23:59）</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>1</para>
+                /// <para>1439</para>
                 /// </summary>
                 [NameInMap("endTimeInMinute")]
                 [Validation(Required=false)]
                 public int? EndTimeInMinute { get; set; }
 
                 /// <summary>
-                /// <para>The start time in minutes.</para>
+                /// <para>当天开始时间，从00:00起的分钟数，范围 0-1439（0 表示 00:00）</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>59</para>
+                /// <para>0</para>
                 /// </summary>
                 [NameInMap("startTimeInMinute")]
                 [Validation(Required=false)]
                 public int? StartTimeInMinute { get; set; }
 
                 /// <summary>
-                /// <para>The time zone.</para>
+                /// <para>IANA 时区标识，如 Asia/Shanghai、America/Los_Angeles</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Asia/Shanghai</para>
@@ -223,84 +158,42 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 
             }
 
-            /// <summary>
-            /// <para>Specifies whether to enable Root Cause Analysis (RCA).</para>
-            /// </summary>
             [NameInMap("enableRca")]
             [Validation(Required=false)]
             public bool? EnableRca { get; set; }
 
-            /// <summary>
-            /// <para>The route-level filter. This is at a different level from the top-level subscription.filterSetting.</para>
-            /// </summary>
             [NameInMap("filterSetting")]
             [Validation(Required=false)]
             public NotifyStrategyForSNSModifyRoutesFilterSetting FilterSetting { get; set; }
             public class NotifyStrategyForSNSModifyRoutesFilterSetting : TeaModel {
-                /// <summary>
-                /// <para>The subscription conditions.</para>
-                /// </summary>
                 [NameInMap("conditions")]
                 [Validation(Required=false)]
                 public List<NotifyStrategyForSNSModifyRoutesFilterSettingConditions> Conditions { get; set; }
                 public class NotifyStrategyForSNSModifyRoutesFilterSettingConditions : TeaModel {
-                    /// <summary>
-                    /// <para>The JSON path of the field, such as labels._cms_rule_name.</para>
-                    /// 
-                    /// <b>Example:</b>
-                    /// <para>subject</para>
-                    /// </summary>
                     [NameInMap("field")]
                     [Validation(Required=false)]
                     public string Field { get; set; }
 
-                    /// <summary>
-                    /// <para>The comparison operator.</para>
-                    /// 
-                    /// <b>Example:</b>
-                    /// <para>EQ</para>
-                    /// </summary>
                     [NameInMap("op")]
                     [Validation(Required=false)]
                     public string Op { get; set; }
 
-                    /// <summary>
-                    /// <para>The value.</para>
-                    /// 
-                    /// <b>Example:</b>
-                    /// <para>Pod OOM</para>
-                    /// </summary>
                     [NameInMap("value")]
                     [Validation(Required=false)]
                     public string Value { get; set; }
 
                 }
 
-                /// <summary>
-                /// <para>If expression is not empty, it takes precedence and relation is ignored. If expression is empty or not specified, the relation (AND or OR) is used to perform a simple AND/OR operation on all conditions. Condition numbers correspond to the indexes of the conditions array (starting from 1). Each condition evaluates whether a single event field matches by using field (the event field path, which supports dot-separated nesting such as resource.tags.pod), op (the operator, such as CONTAIN, EQ, or IN), and value (the match value).</para>
-                /// 
-                /// <b>Example:</b>
-                /// <para>(1 AND 2 )OR 3</para>
-                /// </summary>
                 [NameInMap("expression")]
                 [Validation(Required=false)]
                 public string Expression { get; set; }
 
-                /// <summary>
-                /// <para>The relationship between conditions. If an expression is configured, the expression takes higher precedence.</para>
-                /// 
-                /// <b>Example:</b>
-                /// <para>AND</para>
-                /// </summary>
                 [NameInMap("relation")]
                 [Validation(Required=false)]
                 public string Relation { get; set; }
 
             }
 
-            /// <summary>
-            /// <para><b>[Deprecated]</b> This parameter is deprecated and does not take effect. Route matching only checks filterSetting and effectTimeRange.</para>
-            /// </summary>
             [NameInMap("severities")]
             [Validation(Required=false)]
             public List<string> Severities { get; set; }

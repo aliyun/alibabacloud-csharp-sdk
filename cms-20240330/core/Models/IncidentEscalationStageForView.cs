@@ -11,9 +11,6 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
     public class IncidentEscalationStageForView : TeaModel {
         /// <summary>
         /// <para>The number of loop notifications.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>3</para>
         /// </summary>
         [NameInMap("cycleNotifyCount")]
         [Validation(Required=false)]
@@ -21,9 +18,6 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 
         /// <summary>
         /// <para>The loop notification interval.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>5</para>
         /// </summary>
         [NameInMap("cycleNotifyInterval")]
         [Validation(Required=false)]
@@ -39,9 +33,6 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         /// <summary>
         /// <para>The stage index.</para>
         /// <para>This parameter is required.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>1</para>
         /// </summary>
         [NameInMap("index")]
         [Validation(Required=false)]
@@ -56,9 +47,6 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 
         /// <summary>
         /// <para>The target event state.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>&quot;Open&quot;</para>
         /// </summary>
         [NameInMap("targetIncidentState")]
         [Validation(Required=false)]
@@ -66,9 +54,6 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 
         /// <summary>
         /// <para>The trigger delay time.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>30</para>
         /// </summary>
         [NameInMap("triggerDelay")]
         [Validation(Required=false)]

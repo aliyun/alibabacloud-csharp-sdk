@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class CustomExtractionStrategy : TeaModel {
         /// <summary>
-        /// <para>Description</para>
+        /// <para>The description.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>Extraction prompt</para>
+        /// <para>The extraction prompt.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string ExtractionPrompt { get; set; }
 
         /// <summary>
-        /// <para>Policy Name</para>
+        /// <para>The policy name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test1</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string StrategyName { get; set; }
 
         /// <summary>
-        /// <para>Policy type. Supports &quot;Episodic&quot;, &quot;Summary&quot;, and &quot;Fact&quot;.</para>
+        /// <para>The policy type. Valid values: Episodic, Summary, and Fact.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Fact</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string StrategyType { get; set; }
 
         /// <summary>
-        /// <para>Update prompt</para>
+        /// <para>The update prompt.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test</para>

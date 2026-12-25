@@ -11,9 +11,6 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
     public class IncidentEventForView : TeaModel {
         /// <summary>
         /// <para>The UNIX timestamp of the automatic recovery.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>1743876600000</para>
         /// </summary>
         [NameInMap("autoRecoverTime")]
         [Validation(Required=false)]
@@ -28,9 +25,6 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 
         /// <summary>
         /// <para>The number of times the event was triggered.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>3</para>
         /// </summary>
         [NameInMap("count")]
         [Validation(Required=false)]
@@ -38,9 +32,6 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 
         /// <summary>
         /// <para>The dimension information of the event.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>{ &quot;env&quot;: &quot;prod&quot;, &quot;module&quot;: &quot;payment&quot; }</para>
         /// </summary>
         [NameInMap("dimension")]
         [Validation(Required=false)]
@@ -55,9 +46,6 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 
         /// <summary>
         /// <para>The criteria for grouping.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>{ &quot;resourceId&quot;: &quot;i-bp123456&quot;, &quot;severity&quot;: &quot;Critical&quot; }</para>
         /// </summary>
         [NameInMap("groupBy")]
         [Validation(Required=false)]
@@ -65,9 +53,6 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 
         /// <summary>
         /// <para>The unique ID of the event.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>&quot;x1y2z3a4-b5c6-d7e8-f9g0-h1i2j3k4l5m6&quot;</para>
         /// </summary>
         [NameInMap("incidentEventUuid")]
         [Validation(Required=false)]
@@ -75,9 +60,6 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 
         /// <summary>
         /// <para>The unique ID of the incident to which the event belongs.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>&quot;a1b2c3d4-e5f6-7890-1234-567890abcdef&quot;</para>
         /// </summary>
         [NameInMap("incidentUuid")]
         [Validation(Required=false)]
@@ -85,9 +67,6 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 
         /// <summary>
         /// <para>The key-value pairs of custom tags.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>{ &quot;project&quot;: &quot;payment-gateway&quot;, &quot;owner&quot;: &quot;ops-team&quot; }</para>
         /// </summary>
         [NameInMap("labels")]
         [Validation(Required=false)]
@@ -95,9 +74,6 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 
         /// <summary>
         /// <para>The UNIX timestamp of the last occurrence.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>1743876000000</para>
         /// </summary>
         [NameInMap("lastTime")]
         [Validation(Required=false)]
@@ -105,9 +81,6 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 
         /// <summary>
         /// <para>The UNIX timestamp of the recovery.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>1743876600000</para>
         /// </summary>
         [NameInMap("recoverTime")]
         [Validation(Required=false)]
@@ -122,9 +95,6 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 
         /// <summary>
         /// <para>The severity level of the event.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>&quot;Critical&quot;</para>
         /// </summary>
         [NameInMap("severity")]
         [Validation(Required=false)]
@@ -132,9 +102,6 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 
         /// <summary>
         /// <para>The statistics on the number of events for each severity level.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>{ &quot;Critical&quot;: 2, &quot;High&quot;: 1 }</para>
         /// </summary>
         [NameInMap("severityCountMap")]
         [Validation(Required=false)]
@@ -142,9 +109,6 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 
         /// <summary>
         /// <para>The current status code of the event.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>1</para>
         /// </summary>
         [NameInMap("state")]
         [Validation(Required=false)]
@@ -152,9 +116,6 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 
         /// <summary>
         /// <para>The text index field.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>&quot;ECS 实例 CPU 使用率过高&quot;</para>
         /// </summary>
         [NameInMap("textIndex")]
         [Validation(Required=false)]
@@ -162,9 +123,6 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 
         /// <summary>
         /// <para>The UNIX timestamp when the event occurred.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>1743876000000</para>
         /// </summary>
         [NameInMap("time")]
         [Validation(Required=false)]
@@ -172,9 +130,6 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 
         /// <summary>
         /// <para>The title of the event.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>&quot;ECS 实例 i-bp123456 CPU 使用率超过 90%&quot;</para>
         /// </summary>
         [NameInMap("title")]
         [Validation(Required=false)]
@@ -182,9 +137,6 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 
         /// <summary>
         /// <para>The ID of the user who created or triggered the event.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>&quot;user-abc123&quot;</para>
         /// </summary>
         [NameInMap("userId")]
         [Validation(Required=false)]
@@ -192,9 +144,6 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 
         /// <summary>
         /// <para>The name of the workspace.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>&quot;ws-xyz789&quot;</para>
         /// </summary>
         [NameInMap("workspace")]
         [Validation(Required=false)]

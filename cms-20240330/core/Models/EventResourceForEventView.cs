@@ -18,9 +18,6 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public class EventResourceForEventViewEntity : TeaModel {
             /// <summary>
             /// <para>The product domain to which the resource belongs.</para>
-            /// 
-            /// <b>Example:</b>
-            /// <para>&quot;ECS&quot;</para>
             /// </summary>
             [NameInMap("domain")]
             [Validation(Required=false)]
@@ -28,9 +25,6 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 
             /// <summary>
             /// <para>The instance ID.</para>
-            /// 
-            /// <b>Example:</b>
-            /// <para>&quot;i-bp123456&quot;</para>
             /// </summary>
             [NameInMap("entityId")]
             [Validation(Required=false)]
@@ -38,9 +32,6 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 
             /// <summary>
             /// <para>The specific type of the resource.</para>
-            /// 
-            /// <b>Example:</b>
-            /// <para>&quot;Instance&quot;</para>
             /// </summary>
             [NameInMap("entityType")]
             [Validation(Required=false)]
@@ -48,9 +39,6 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 
             /// <summary>
             /// <para>Extra properties of the resource.</para>
-            /// 
-            /// <b>Example:</b>
-            /// <para>{ &quot;name&quot;: &quot;web-server-01&quot;, &quot;ip&quot;: &quot;10.0.0.1&quot; }</para>
             /// </summary>
             [NameInMap("prop")]
             [Validation(Required=false)]
@@ -60,9 +48,6 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 
         /// <summary>
         /// <para>The tags.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>{ &quot;env&quot;: &quot;prod&quot;, &quot;project&quot;: &quot;payment-gateway&quot; }</para>
         /// </summary>
         [NameInMap("tags")]
         [Validation(Required=false)]

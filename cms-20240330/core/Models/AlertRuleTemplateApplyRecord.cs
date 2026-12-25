@@ -10,18 +10,14 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class AlertRuleTemplateApplyRecord : TeaModel {
         /// <summary>
-        /// <para>The effective configuration for the rule application.</para>
-        /// 
         /// <b>Example:</b>
-        /// <para>{&quot;workspace&quot;:&quot;ws-1&quot;,&quot;displayName&quot;:&quot;CPU alert&quot;}</para>
+        /// <para>{&quot;workspace&quot;:&quot;ws-1&quot;,&quot;displayName&quot;:&quot;CPU 告警&quot;}</para>
         /// </summary>
         [NameInMap("applyConfig")]
         [Validation(Required=false)]
         public string ApplyConfig { get; set; }
 
         /// <summary>
-        /// <para>The time when the record was created.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>1680861352600</para>
         /// </summary>
@@ -30,8 +26,6 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public long? GmtCreate { get; set; }
 
         /// <summary>
-        /// <para>The time when the record was updated.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>1680861352600</para>
         /// </summary>
@@ -40,8 +34,6 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public long? GmtModified { get; set; }
 
         /// <summary>
-        /// <para>The record ID.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>1</para>
         /// </summary>
@@ -50,8 +42,6 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public long? Id { get; set; }
 
         /// <summary>
-        /// <para>The region ID.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou</para>
         /// </summary>
@@ -60,8 +50,6 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The rule ID.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>12345</para>
         /// </summary>
@@ -70,8 +58,6 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string RuleId { get; set; }
 
         /// <summary>
-        /// <para>The status.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>SUCCESS</para>
         /// </summary>
@@ -80,8 +66,6 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>The UUID of the alert rule template.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>template-prometheus-ack-node-cpu-usage-exceeds-85</para>
         /// </summary>
@@ -90,8 +74,6 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string TemplateUuid { get; set; }
 
         /// <summary>
-        /// <para>The user ID.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>1654218965343050</para>
         /// </summary>

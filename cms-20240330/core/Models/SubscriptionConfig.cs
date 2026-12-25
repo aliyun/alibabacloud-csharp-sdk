@@ -22,9 +22,6 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         /// <item><description>true: Subscribe.</description></item>
         /// <item><description>false/null: Do not subscribe.</description></item>
         /// </list>
-        /// 
-        /// <b>Example:</b>
-        /// <para>false</para>
         /// </summary>
         [NameInMap("subscribeLegacyEvent")]
         [Validation(Required=false)]

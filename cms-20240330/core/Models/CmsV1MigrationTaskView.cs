@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class CmsV1MigrationTaskView : TeaModel {
         /// <summary>
-        /// <para>The migration batch ID.</para>
+        /// <para>迁移批次 ID。</para>
         /// 
         /// <b>Example:</b>
         /// <para>00112233-4455-4677-8899-aabbccddeeff</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string BatchId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether to provide a recovery prompt for existing frozen tasks. This field does not grant authorization. Each recovery re-verifies the original bindings. Tasks with the SUCCESS status are not retried.</para>
+        /// <para>仅为已有冻结任务提供恢复提示，不代表授权；每次恢复仍重新核验原绑定。SUCCESS 不重试。</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public bool? CanRecover { get; set; }
 
         /// <summary>
-        /// <para>The task failure description.</para>
+        /// <para>任务失败说明。</para>
         /// 
         /// <b>Example:</b>
         /// <para>UNSUPPORTED_RESOURCE: source members cannot be translated without loss</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string ErrorMessage { get; set; }
 
         /// <summary>
-        /// <para>The source application group name.</para>
+        /// <para>源应用分组名称。</para>
         /// 
         /// <b>Example:</b>
         /// <para>order-service</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string GroupName { get; set; }
 
         /// <summary>
-        /// <para>The target observation group ID.</para>
+        /// <para>目标观测分组 ID。</para>
         /// 
         /// <b>Example:</b>
         /// <para>og-0123456789abcdef</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string ObserveGroupId { get; set; }
 
         /// <summary>
-        /// <para>The source CloudMonitor 1.0 application group ID.</para>
+        /// <para>源云监控 1.0 应用分组 ID。</para>
         /// 
         /// <b>Example:</b>
         /// <para>247675311</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string OriginGroupId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the source 1.0 group is persistently set to read-only.</para>
+        /// <para>源 1.0 分组是否已持久只读。</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public bool? SourceReadOnly { get; set; }
 
         /// <summary>
-        /// <para>The migration task status. Valid values: PENDING, RUNNING, SUCCESS, SKIPPED, and FAILED.</para>
+        /// <para>迁移任务状态，PENDING / RUNNING / SUCCESS / SKIPPED / FAILED。</para>
         /// 
         /// <b>Example:</b>
         /// <para>FAILED</para>
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>The takeover stage. Valid values: PENDING, SOURCE_LOCKED, TARGET_CREATED, READ_ONLY, and NEEDS_REVIEW.</para>
+        /// <para>接管阶段，PENDING / SOURCE_LOCKED / TARGET_CREATED / READ_ONLY / NEEDS_REVIEW。</para>
         /// 
         /// <b>Example:</b>
         /// <para>SOURCE_LOCKED</para>
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string TakeoverStage { get; set; }
 
         /// <summary>
-        /// <para>The target observation group name.</para>
+        /// <para>目标观测分组名称。</para>
         /// 
         /// <b>Example:</b>
         /// <para>order-service</para>
@@ -110,7 +110,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string TargetGroupName { get; set; }
 
         /// <summary>
-        /// <para>The migration task ID.</para>
+        /// <para>迁移任务 ID。</para>
         /// 
         /// <b>Example:</b>
         /// <para>3</para>

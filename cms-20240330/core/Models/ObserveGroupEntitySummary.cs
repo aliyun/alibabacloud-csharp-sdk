@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class ObserveGroupEntitySummary : TeaModel {
         /// <summary>
-        /// <para>The entity category.</para>
+        /// <para>实体分类。</para>
         /// 
         /// <b>Example:</b>
         /// <para>acs</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string EntityCategory { get; set; }
 
         /// <summary>
-        /// <para>The total count of entities of this type.</para>
+        /// <para>该类型实体总数。</para>
         /// 
         /// <b>Example:</b>
         /// <para>9</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public int? EntityCount { get; set; }
 
         /// <summary>
-        /// <para>The entity domain.</para>
+        /// <para>实体域。</para>
         /// 
         /// <b>Example:</b>
         /// <para>acs</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string EntityDomain { get; set; }
 
         /// <summary>
-        /// <para>The entity type.</para>
+        /// <para>实体类型。</para>
         /// 
         /// <b>Example:</b>
         /// <para>acs.rocketmq.topic</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string EntityType { get; set; }
 
         /// <summary>
-        /// <para>The count of primary entities of this type.</para>
+        /// <para>该类型主实体数量。</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public long? MainCount { get; set; }
 
         /// <summary>
-        /// <para>The count of associated child entities of this type.</para>
+        /// <para>该类型关联子实体数量。</para>
         /// 
         /// <b>Example:</b>
         /// <para>9</para>

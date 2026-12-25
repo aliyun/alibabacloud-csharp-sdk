@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class ObserveGroupRuleCount : TeaModel {
         /// <summary>
-        /// <para>The number of deduplicated primary entities.</para>
+        /// <para>去重后的主实体数量。</para>
         /// 
         /// <b>Example:</b>
         /// <para>3</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public long? MainCount { get; set; }
 
         /// <summary>
-        /// <para>The number of deduplicated associated child entities.</para>
+        /// <para>去重后的关联子实体数量。</para>
         /// 
         /// <b>Example:</b>
         /// <para>9</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public long? RelatedCount { get; set; }
 
         /// <summary>
-        /// <para>The stable ID of the managed rule.</para>
+        /// <para>纳管规则稳定 ID。</para>
         /// 
         /// <b>Example:</b>
         /// <para>rule-rocketmq-prod</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string RuleId { get; set; }
 
         /// <summary>
-        /// <para>The total number of deduplicated entities.</para>
+        /// <para>去重后的实体总数。</para>
         /// 
         /// <b>Example:</b>
         /// <para>12</para>

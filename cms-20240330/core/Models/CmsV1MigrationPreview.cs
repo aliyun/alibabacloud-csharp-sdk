@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class CmsV1MigrationPreview : TeaModel {
         /// <summary>
-        /// <para>The itemized check results for name and resource support.</para>
+        /// <para>名称和资源支持等分项检查结果。</para>
         /// </summary>
         [NameInMap("checks")]
         [Validation(Required=false)]
         public List<CmsV1MigrationCheck> Checks { get; set; }
 
         /// <summary>
-        /// <para>The name of the source application group.</para>
+        /// <para>源应用分组名称。</para>
         /// 
         /// <b>Example:</b>
         /// <para>order-service</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string GroupName { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the dry run is passed.</para>
+        /// <para>是否通过预检。</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public bool? Migratable { get; set; }
 
         /// <summary>
-        /// <para>The ID of the target observation group.</para>
+        /// <para>目标观测分组 ID。</para>
         /// 
         /// <b>Example:</b>
         /// <para>og-0123456789abcdef</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string ObserveGroupId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the source CloudMonitor 1.0 application group.</para>
+        /// <para>源云监控 1.0 应用分组 ID。</para>
         /// 
         /// <b>Example:</b>
         /// <para>247675311</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string OriginGroupId { get; set; }
 
         /// <summary>
-        /// <para>The reason for the dry run failure.</para>
+        /// <para>预检失败原因。</para>
         /// 
         /// <b>Example:</b>
         /// <para>NAME_INVALID</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string Reason { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the source 1.0 group is persistently read-only.</para>
+        /// <para>源 1.0 分组是否已持久只读。</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public bool? SourceReadOnly { get; set; }
 
         /// <summary>
-        /// <para>The type of the source application group. custom indicates a custom group, tag indicates a tag-based group, and regMgr indicates a resource group-based group.</para>
+        /// <para>来源应用分组类型。custom 为自定义分组，tag 为标签分组，regMgr 为资源组分组。</para>
         /// 
         /// <b>Example:</b>
         /// <para>custom</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string SourceType { get; set; }
 
         /// <summary>
-        /// <para>The name of the target observation group.</para>
+        /// <para>目标观测分组名称。</para>
         /// 
         /// <b>Example:</b>
         /// <para>order-service</para>

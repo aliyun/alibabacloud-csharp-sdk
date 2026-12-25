@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public List<string> AlertActionIds { get; set; }
 
         /// <summary>
-        /// <para>The list of restore action IDs.</para>
+        /// <para>The list of recovery action IDs.</para>
         /// </summary>
         [NameInMap("restoreActionIds")]
         [Validation(Required=false)]

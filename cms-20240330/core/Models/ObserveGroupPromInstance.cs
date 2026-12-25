@@ -10,44 +10,28 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class ObserveGroupPromInstance : TeaModel {
         /// <summary>
-        /// <para>The ID of the Prometheus instance, such as rw-xxxxxxxxxx.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>prom-12345</para>
+        /// <para>Prometheus 实例 ID，如 rw-xxxxxxxxxx。</para>
         /// </summary>
         [NameInMap("id")]
         [Validation(Required=false)]
         public string Id { get; set; }
 
         /// <summary>
-        /// <para>The source of the instance. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description>system: The system automatically identifies the instance based on the workspace or UModel.</description></item>
-        /// <item><description>custom: The user manually selects the instance in the console.</description></item>
-        /// </list>
-        /// 
-        /// <b>Example:</b>
-        /// <para>Prometheus</para>
+        /// <para>实例来源：system 表示系统根据 workspace/UModel 自动识别，custom 表示用户在控制台手动选择。</para>
         /// </summary>
         [NameInMap("kind")]
         [Validation(Required=false)]
         public string Kind { get; set; }
 
         /// <summary>
-        /// <para>The region where the Prometheus instance resides. If left empty, the backend automatically populates it with the region of the workspace to which the observation group belongs.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>cn-hangzhou</para>
+        /// <para>Prometheus 实例所在地域。为空时后端按观测分组所属 workspace 地域补齐。</para>
         /// </summary>
         [NameInMap("region")]
         [Validation(Required=false)]
         public string Region { get; set; }
 
         /// <summary>
-        /// <para>The time when the record is written or selected, in the yyyy-MM-dd HH:mm:ss format.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>2024-01-15 10:30:00</para>
+        /// <para>记录写入或选择时间，格式 yyyy-MM-dd HH:mm:ss。</para>
         /// </summary>
         [NameInMap("time")]
         [Validation(Required=false)]
