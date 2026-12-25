@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
             public List<GetIntlCommissionDetailFileListResponseBodyDataFileList> FileList { get; set; }
             public class GetIntlCommissionDetailFileListResponseBodyDataFileList : TeaModel {
                 /// <summary>
-                /// <para>The push status of the file to OSS. Valid values: Initialized, Processing, Succeeded, Failed.</para>
+                /// <para>The push status of the OSS file. Valid values: Initialized, Processing, Succeeded, and Failed.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>PROCESSING</para>

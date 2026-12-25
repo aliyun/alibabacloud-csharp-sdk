@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
 {
     public class IntelligenceProcessRecordsRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the lead group.</para>
+        /// <para>The intelligence group ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>12331</para>

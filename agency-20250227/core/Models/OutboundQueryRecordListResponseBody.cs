@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
 {
     public class OutboundQueryRecordListResponseBody : TeaModel {
         /// <summary>
-        /// <para>The detailed information about access denial returned when the RAM user does not have the required permissions in the POP API response.</para>
+        /// <para>The detailed information about access denial returned in the POP API response when the RAM user lacks permissions.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{}</para>
@@ -30,14 +30,14 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The paginated result of outbound call records.</para>
+        /// <para>The paginated results of outbound call records.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public OutboundQueryRecordListResponseBodyData Data { get; set; }
         public class OutboundQueryRecordListResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The detailed information about access denial returned when the RAM user does not have the required permissions in the POP API response.</para>
+            /// <para>The detailed information about access denial returned in the POP API response when the RAM user lacks permissions.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{}</para>
@@ -63,26 +63,6 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
             [Validation(Required=false)]
             public List<OutboundQueryRecordListResponseBodyDataData> Data { get; set; }
             public class OutboundQueryRecordListResponseBodyDataData : TeaModel {
-                /// <summary>
-                /// <para>The content of the ASR transcript.</para>
-                /// 
-                /// <b>Example:</b>
-                /// <para>The customer expressed a purchase intention recently..</para>
-                /// </summary>
-                [NameInMap("AsrText")]
-                [Validation(Required=false)]
-                public string AsrText { get; set; }
-
-                /// <summary>
-                /// <para>The display content of the ASR transcript. It is a JSON array string concatenated sentence by sentence according to the speaker, such as [&quot;Partner: xxx&quot;, &quot;Customer: yyy&quot;].</para>
-                /// 
-                /// <b>Example:</b>
-                /// <para>[&quot;Partner: Hello, is this Example Technology Co., Ltd.?&quot;, &quot;Customer: Yes, please go ahead.&quot;]</para>
-                /// </summary>
-                [NameInMap("AsrTextShow")]
-                [Validation(Required=false)]
-                public string AsrTextShow { get; set; }
-
                 /// <summary>
                 /// <para>The duration of the call, in seconds.</para>
                 /// 
@@ -153,7 +133,7 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
                 public string CallerName { get; set; }
 
                 /// <summary>
-                /// <para>The name of the contact. The name is masked by retaining the first character and replacing the remaining characters with asterisks (*).</para>
+                /// <para>The name of the contact. The name is desensitized by retaining the first character and replacing the remaining characters with asterisks (*).</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Z*</para>
@@ -163,7 +143,7 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
                 public string ContactName { get; set; }
 
                 /// <summary>
-                /// <para>The contact phone number. The phone number is masked by retaining only the last four digits.</para>
+                /// <para>The contact phone number. The number is desensitized by retaining only the last four digits.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>****8000</para>
@@ -183,7 +163,7 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
                 public string CtiId { get; set; }
 
                 /// <summary>
-                /// <para>The name of the customer account. The name is masked by retaining only the last four characters.</para>
+                /// <para>The name of the customer account. The name is desensitized by retaining only the last four characters.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>**** Co., Ltd</para>
@@ -203,7 +183,7 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
                 public string CustomerName { get; set; }
 
                 /// <summary>
-                /// <para>The UID of the customer. The UID is masked by retaining only the last four digits.</para>
+                /// <para>The UID of the customer. The UID is desensitized by retaining only the last four digits.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>****7890</para>
@@ -223,20 +203,6 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
                 public string GmtCreate { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether an ASR transcript is available.</para>
-                /// </summary>
-                [NameInMap("HasAsrText")]
-                [Validation(Required=false)]
-                public bool? HasAsrText { get; set; }
-
-                /// <summary>
-                /// <para>Indicates whether a recording is available.</para>
-                /// </summary>
-                [NameInMap("HasRecording")]
-                [Validation(Required=false)]
-                public bool? HasRecording { get; set; }
-
-                /// <summary>
                 /// <para>The name of the lead.</para>
                 /// 
                 /// <b>Example:</b>
@@ -246,30 +212,10 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
                 [Validation(Required=false)]
                 public string LeadName { get; set; }
 
-                /// <summary>
-                /// <para>The signed URL for recording playback. The URL is valid for 2 hours.</para>
-                /// 
-                /// <b>Example:</b>
-                /// <para><a href="https://oss.example.com/record/cti-20261118-0001.wav?sign=xxx">https://oss.example.com/record/cti-20261118-0001.wav?sign=xxx</a></para>
-                /// </summary>
-                [NameInMap("RecordingUrl")]
-                [Validation(Required=false)]
-                public string RecordingUrl { get; set; }
-
-                /// <summary>
-                /// <para>The summary of the call.</para>
-                /// 
-                /// <b>Example:</b>
-                /// <para>The customer has an intention to purchase cloud servers and agreed to further communicate next week</para>
-                /// </summary>
-                [NameInMap("Summary")]
-                [Validation(Required=false)]
-                public string Summary { get; set; }
-
             }
 
             /// <summary>
-            /// <para>The HTTP status code used in the response of the POP API.</para>
+            /// <para>The HTTP status code used in the POP API response.</para>
             /// 
             /// <b>Example:</b>
             /// <para>200</para>
@@ -380,7 +326,7 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
         }
 
         /// <summary>
-        /// <para>The HTTP status code used in the response of the POP API.</para>
+        /// <para>The HTTP status code used in the POP API response.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>

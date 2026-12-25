@@ -23,7 +23,7 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
         /// <para>The name of the contact.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>John Smith</para>
+        /// <para>John Doe</para>
         /// </summary>
         [NameInMap("ContactName")]
         [Validation(Required=false)]
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
         public string NoteContent { get; set; }
 
         /// <summary>
-        /// <para>The ID of the note. This parameter is required.</para>
+        /// <para>The ID of the note.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1629862</para>

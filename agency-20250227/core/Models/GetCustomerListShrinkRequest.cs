@@ -59,7 +59,7 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
         /// <list type="bullet">
         /// <item><description>1: Domestic channel.</description></item>
         /// <item><description>2: Partner customer.</description></item>
-        /// <item><description>3: Customer associated after public pool open report.</description></item>
+        /// <item><description>3: Customer associated after public pool open reporting.</description></item>
         /// <item><description>4: International customer.</description></item>
         /// <item><description>5: Domestic direct sales.</description></item>
         /// <item><description>6: Telesales.</description></item>
@@ -75,7 +75,7 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
         public string CustomerClassification { get; set; }
 
         /// <summary>
-        /// <para>The account ID of the customer.</para>
+        /// <para>The account ID, which is the customer UID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>123456</para>
@@ -99,7 +99,7 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
         public int? CustomerRebateType { get; set; }
 
         /// <summary>
-        /// <para>The global consumption tags. Multiple values are supported. Pass the Chinese tags. Valid values: 头部客户, 重点客户, 腰部客户, and 其他客户.</para>
+        /// <para>The global consumption tags. Multiple values are supported. Pass the Chinese tags: 头部客户, 重点客户, 腰部客户, or 其他客户.</para>
         /// </summary>
         [NameInMap("GlobalConsumptionTag")]
         [Validation(Required=false)]
@@ -120,17 +120,17 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
         public int? IsNewCustomer { get; set; }
 
         /// <summary>
-        /// <para>The MaaS consumption tags. Multiple values are supported. Pass the Chinese tags. Valid values: MaaS重点 and MaaS其他.</para>
+        /// <para>The MaaS consumption tags. Multiple values are supported. Pass the Chinese tags: MaaS重点 or MaaS其他.</para>
         /// </summary>
         [NameInMap("MaasConsumptionTag")]
         [Validation(Required=false)]
         public string MaasConsumptionTagShrink { get; set; }
 
         /// <summary>
-        /// <para>The library to which you associate the MaaS customer. Valid values:</para>
+        /// <para>The library to which the MaaS association belongs. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>1: Dynamic library. Occupies a capacity slot for job personnel. If the consumption reaches the standard within 30 days after you associate the customer, the customer is transferred to the locked library and the capacity slot is released.</description></item>
-        /// <item><description>2: Locked library. Has no capacity limit. If the consumption fails to reach the standard for 60 consecutive days, the customer is automatically dissociated.</description></item>
+        /// <item><description>2: Locked library. Has no capacity limit. If the consumption fails to reach the standard for 60 consecutive days, the association is automatically dissociated.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -218,7 +218,7 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
         public long? PlanReleaseDateStart { get; set; }
 
         /// <summary>
-        /// <para>The planned release reason. Valid values:</para>
+        /// <para>The reason for the planned release. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>2: No consumption for 60 days.</description></item>
         /// <item><description>3: No consumption in the last 12 months.</description></item>
@@ -238,7 +238,7 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
         public int? PlanReleaseReason { get; set; }
 
         /// <summary>
-        /// <para>The real-name authentication name.</para>
+        /// <para>The real name used for identity verification.</para>
         /// 
         /// <b>Example:</b>
         /// <para>John Doe</para>
@@ -254,7 +254,7 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
         /// <item><description>2: Public pool without consumption.</description></item>
         /// <item><description>3: Opportunity report.</description></item>
         /// <item><description>4: Public pool with consumption.
-        /// For MaaS associations, the valid values are:</description></item>
+        /// For MaaS associations, valid values are:</description></item>
         /// <item><description>1: Purely new.</description></item>
         /// <item><description>2: Existing account customer.</description></item>
         /// </list>

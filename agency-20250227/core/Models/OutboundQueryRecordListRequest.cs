@@ -89,7 +89,7 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
         public string LeadName { get; set; }
 
         /// <summary>
-        /// <para>The page number. Pages start from 1.</para>
+        /// <para>The page number, starting from 1.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
         public int? PageNum { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page. Minimum value: 1. Maximum value: 100. Default value: 50.</para>
+        /// <para>The number of entries per page. Valid values: 1 to 100. Default value: 50.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -121,7 +121,7 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
         public string PhoneLast4 { get; set; }
 
         /// <summary>
-        /// <para>The field used for sorting. Valid value: callStartTime.</para>
+        /// <para>The field by which to sort. Valid value: callStartTime.</para>
         /// 
         /// <b>Example:</b>
         /// <para>callStartTime</para>
@@ -131,7 +131,11 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
         public string SortField { get; set; }
 
         /// <summary>
-        /// <para>The sort order. Valid values: asc, desc.</para>
+        /// <para>The sort order. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>asc: Ascending order.</description></item>
+        /// <item><description>desc: Descending order.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>desc</para>
@@ -141,7 +145,7 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
         public string SortOrder { get; set; }
 
         /// <summary>
-        /// <para>The UID of the partner whose records you want to view. This parameter takes effect only when called by a primary account and must be consistent with the partner to which the caller belongs. Otherwise, the query is performed based on the caller identity.</para>
+        /// <para>The UID of the partner to view. This parameter takes effect only when called by a primary account and must match the partner to which the caller belongs. Otherwise, the query is performed based on the caller&quot;s own identity.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1234567890123456</para>
@@ -151,7 +155,7 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
         public long? ViewPartnerUid { get; set; }
 
         /// <summary>
-        /// <para>The UID of the RAM user whose records you want to view. This parameter takes effect only when called by a RAM user and must be consistent with the caller. Otherwise, the query is performed based on the caller identity.</para>
+        /// <para>The UID of the RAM user to view. This parameter takes effect only when called by a RAM user and must match the caller&quot;s own UID. Otherwise, the query is performed based on the caller&quot;s own identity.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1234567890123456</para>

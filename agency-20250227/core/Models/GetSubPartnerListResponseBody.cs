@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
 {
     public class GetSubPartnerListResponseBody : TeaModel {
         /// <summary>
-        /// <para>The message returned.</para>
+        /// <para>The returned message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Success</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
         public string PageNo { get; set; }
 
         /// <summary>
-        /// <para>The number of secondary distributors returned per page. Maximum value: 100.</para>
+        /// <para>The number of sub-partners returned on each page. Maximum value: 100.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
         public string PageSize { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>9C14ADFE-DF0A-54D4-8BD5-45D0839246B4</para>
@@ -51,24 +51,24 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The list of secondary distributors.</para>
+        /// <para>The list of sub-partners.</para>
         /// </summary>
         [NameInMap("SubPartnerList")]
         [Validation(Required=false)]
         public List<GetSubPartnerListResponseBodySubPartnerList> SubPartnerList { get; set; }
         public class GetSubPartnerListResponseBodySubPartnerList : TeaModel {
             /// <summary>
-            /// <para>The detailed registered address.</para>
+            /// <para>The detailed address where the sub-partner is registered.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>xxx Street, No. xxx</para>
+            /// <para>No. xxx, xxx Street</para>
             /// </summary>
             [NameInMap("Address")]
             [Validation(Required=false)]
             public string Address { get; set; }
 
             /// <summary>
-            /// <para>The agreement status code.</para>
+            /// <para>The code of the agreement status.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ACTIVE_PERIOD</para>
@@ -81,14 +81,14 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
             /// <para>The description of the agreement status.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Effective period</para>
+            /// <para>Active period</para>
             /// </summary>
             [NameInMap("AgreementStatusDesc")]
             [Validation(Required=false)]
             public string AgreementStatusDesc { get; set; }
 
             /// <summary>
-            /// <para>The city of the registered address.</para>
+            /// <para>The city where the sub-partner is registered.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Hangzhou</para>
@@ -98,10 +98,10 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
             public string City { get; set; }
 
             /// <summary>
-            /// <para>The name of the secondary distributor.</para>
+            /// <para>The name of the sub-partner.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>xxx Co., Ltd.</para>
+            /// <para>xxx Co., Ltd</para>
             /// </summary>
             [NameInMap("CompanyName")]
             [Validation(Required=false)]
@@ -118,7 +118,7 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
             public string Contact { get; set; }
 
             /// <summary>
-            /// <para>The district or county of the registered address.</para>
+            /// <para>The district where the sub-partner is registered.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Xihu District</para>
@@ -128,7 +128,7 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
             public string District { get; set; }
 
             /// <summary>
-            /// <para>The time when the secondary distributor first joined.</para>
+            /// <para>The time when the sub-partner was initially onboarded.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2000-01-01</para>
@@ -138,17 +138,17 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
             public string JoinTime { get; set; }
 
             /// <summary>
-            /// <para>The name of the primary account of the secondary distributor.</para>
+            /// <para>The name of the main account of the sub-partner.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Primary account of xxxxxx Co., Ltd.</para>
+            /// <para>xxxxxx Co., Ltd. main account</para>
             /// </summary>
             [NameInMap("MasterAccount")]
             [Validation(Required=false)]
             public string MasterAccount { get; set; }
 
             /// <summary>
-            /// <para>The UID of the primary account of the secondary distributor.</para>
+            /// <para>The UID of the main account of the sub-partner.</para>
             /// 
             /// <b>Example:</b>
             /// <para>123456</para>
@@ -158,7 +158,7 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
             public string MasterUid { get; set; }
 
             /// <summary>
-            /// <para>The PID of the secondary distributor.</para>
+            /// <para>The PID of the sub-partner.</para>
             /// 
             /// <b>Example:</b>
             /// <para>P123456</para>
@@ -168,7 +168,7 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
             public string Pid { get; set; }
 
             /// <summary>
-            /// <para>The province of the registered address.</para>
+            /// <para>The province where the sub-partner is registered.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Zhejiang Province</para>
@@ -190,7 +190,7 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
         public bool? Success { get; set; }
 
         /// <summary>
-        /// <para>The total number of entries that match the query conditions.</para>
+        /// <para>The total number of entries that meet the query conditions.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>

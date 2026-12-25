@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
 {
     public class IntelligenceProcessRecordsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The detailed access denial information returned when the RAM user lacks permissions.</para>
+        /// <para>The details of the access denial when RAM permissions are insufficient.</para>
         /// 
         /// <b>Example:</b>
         /// <para>None</para>
@@ -40,16 +40,6 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
         public List<IntelligenceProcessRecordsResponseBodyData> Data { get; set; }
         public class IntelligenceProcessRecordsResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The outbound call summary.</para>
-            /// 
-            /// <b>Example:</b>
-            /// <para>{&quot;Conversation script&quot;:&quot;Opening greeting, stating partner identity, and ending with an apology&quot;,&quot;Customer interest&quot;:{&quot;Interest&quot;:&quot;None&quot;,&quot;Explicitly rejected&quot;:&quot;No&quot;},&quot;Cloud resource status&quot;:&quot;Not mentioned&quot;,&quot;Contact information&quot;:{&quot;Provided&quot;:&quot;No&quot;,&quot;Contact information&quot;:&quot;None&quot;},&quot;Next action&quot;:{&quot;Mentioned&quot;:&quot;No&quot;,&quot;Follow-up measures&quot;:&quot;None&quot;}}</para>
-            /// </summary>
-            [NameInMap("CallSummary")]
-            [Validation(Required=false)]
-            public string CallSummary { get; set; }
-
-            /// <summary>
             /// <para>The feedback information.</para>
             /// 
             /// <b>Example:</b>
@@ -70,7 +60,7 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
             public string GmtCreate { get; set; }
 
             /// <summary>
-            /// <para>The reason for no interest.</para>
+            /// <para>The reason for no intention.</para>
             /// </summary>
             [NameInMap("NoIntentionReason")]
             [Validation(Required=false)]
@@ -79,7 +69,7 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
             /// <summary>
             /// <para>The operator.</para>
             /// <list type="bullet">
-            /// <item><description>If the operation is performed by the Alibaba Cloud account, the value is the UID of the Alibaba Cloud account.</description></item>
+            /// <item><description>If the operation is performed by the primary account, the value is the UID of the primary account.</description></item>
             /// <item><description>If the operation is performed by an employee account, the value is the UID of the employee account.</description></item>
             /// </list>
             /// 
@@ -93,7 +83,7 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
             /// <summary>
             /// <para>The name of the operator.</para>
             /// <list type="bullet">
-            /// <item><description>If the operation is performed by the Alibaba Cloud account, the value is the logon name of the Alibaba Cloud account.</description></item>
+            /// <item><description>If the operation is performed by the primary account, the value is the logon name of the primary account.</description></item>
             /// <item><description>If the operation is performed by an employee account, the value is the logon name of the employee account.</description></item>
             /// </list>
             /// 
@@ -107,8 +97,8 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
             /// <summary>
             /// <para>The record type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>create: Creation.</description></item>
-            /// <item><description>update: Update.</description></item>
+            /// <item><description>create: creation</description></item>
+            /// <item><description>update: update</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

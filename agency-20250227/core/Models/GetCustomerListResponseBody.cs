@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
 {
     public class GetCustomerListResponseBody : TeaModel {
         /// <summary>
-        /// <para>The details of the RAM access denial.</para>
+        /// <para>The details of the RAM permission denial.</para>
         /// 
         /// <b>Example:</b>
         /// <para>None</para>
@@ -54,7 +54,12 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
                 public long? AssociationTime { get; set; }
 
                 /// <summary>
-                /// <para>The account association type. Valid values: 1 (cloud association) and 2 (MaaS association). For customers with both associations, two rows with the same UID may be returned.</para>
+                /// <para>The account association type. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description>1: Cloud association.</description></item>
+                /// <item><description>2: MaaS association.
+                /// For customers with both associations, two rows with the same UID may be returned.</description></item>
+                /// </list>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -98,7 +103,7 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
                 /// <list type="bullet">
                 /// <item><description>1: Domestic channel.</description></item>
                 /// <item><description>2: Partner customer.</description></item>
-                /// <item><description>3: Customer associated after public pool open report.</description></item>
+                /// <item><description>3: Customer associated after public pool open reporting.</description></item>
                 /// <item><description>4: International customer.</description></item>
                 /// <item><description>5: Domestic direct sales.</description></item>
                 /// <item><description>6: Telesales.</description></item>
@@ -138,7 +143,7 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
                 public int? CustomerRebateType { get; set; }
 
                 /// <summary>
-                /// <para>The accounts of the follow-up staff. Multiple accounts are separated by commas.</para>
+                /// <para>The accounts of the staff members who follow up with the customer. Multiple accounts are separated by commas.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>12345678,87654321</para>
@@ -148,7 +153,7 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
                 public string FollowUpAccountNames { get; set; }
 
                 /// <summary>
-                /// <para>The global consumption tag, such as top customer, key customer, mid-tier customer, or other customer. This parameter is empty for non-cloud associations.</para>
+                /// <para>The global consumption tag. Valid values: top customer, key customer, mid-tier customer, and other customer. This parameter is empty for non-cloud associations.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>头部客户</para>
@@ -172,7 +177,7 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
                 public int? IsNewCustomer { get; set; }
 
                 /// <summary>
-                /// <para>The MaaS consumption tag, such as MaaS key customer or MaaS other customer. This parameter has a value only for MaaS associations.</para>
+                /// <para>The MaaS consumption tag. Valid values: MaaS key customer and MaaS other customer. This parameter has a value only for MaaS associations.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>MaaS重点客户</para>
@@ -182,7 +187,11 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
                 public string MaasConsumptionTag { get; set; }
 
                 /// <summary>
-                /// <para>The pool type. Valid values: 1 (dynamic pool: occupies a job personnel pool quota. If the consumption reaches the target within 30 days after you associate the customer, the customer is transferred to the locked pool and the quota is released) and 2 (locked pool: has no quota limit. If the consumption fails to reach the target for 60 consecutive days, Automatic deactivation is triggered to dissociate the customer).</para>
+                /// <para>The pool type. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description>1: Dynamic pool. Occupies a quota slot for the job. If the consumption target is met within 30 days after the partner and the customer associate, the customer is transferred to the locked pool and the quota slot is released.</description></item>
+                /// <item><description>2: Locked pool. Has no quota limit. If the consumption target is not met for 60 consecutive days, the system will dissociate the customer through Automatic deactivation.</description></item>
+                /// </list>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -192,7 +201,14 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
                 public int? MaasLibraryType { get; set; }
 
                 /// <summary>
-                /// <para>The payment notification status. Valid values: 0 (not pushed), 1 (pending), 2 (in effect), and 3 (voided). This parameter is empty for MaaS associations.</para>
+                /// <para>The payment-on-behalf notification status. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description>0: Not pushed.</description></item>
+                /// <item><description>1: Pending to take effect.</description></item>
+                /// <item><description>2: In effect.</description></item>
+                /// <item><description>3: Voided.
+                /// This parameter is empty for MaaS associations.</description></item>
+                /// </list>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2</para>
@@ -222,7 +238,7 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
                 public long? PlanReleaseDate { get; set; }
 
                 /// <summary>
-                /// <para>The planned release reason. Valid values:</para>
+                /// <para>The reason for the planned release. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description>2: No consumption for 60 days.</description></item>
                 /// <item><description>3: No consumption in the last 12 months.</description></item>
@@ -252,7 +268,7 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
                 public string PreviousMonthConsumptionAmount { get; set; }
 
                 /// <summary>
-                /// <para>The real-name authentication name.</para>
+                /// <para>The real name used for identity verification.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>John Doe</para>
@@ -268,7 +284,7 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
                 /// <item><description>2: Public pool without consumption.</description></item>
                 /// <item><description>3: Opportunity report.</description></item>
                 /// <item><description>4: Public pool with consumption.
-                /// For MaaS associations, the valid values are:</description></item>
+                /// For MaaS associations, valid values are:</description></item>
                 /// <item><description>1: Purely new.</description></item>
                 /// <item><description>2: Existing account customer.</description></item>
                 /// </list>

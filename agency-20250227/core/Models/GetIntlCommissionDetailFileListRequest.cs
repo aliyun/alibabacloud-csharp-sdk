@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
         public string OssBucketName { get; set; }
 
         /// <summary>
-        /// <para>The endpoint of the OSS bucket used for file sharing.</para>
+        /// <para>The endpoint of the Object Storage Service (OSS) bucket for file sharing.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -65,7 +65,7 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
         public string OssEndpoint { get; set; }
 
         /// <summary>
-        /// <para>The region where the current OSS bucket is located.</para>
+        /// <para>The region of the current OSS bucket.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -76,7 +76,7 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
         public string OssRegion { get; set; }
 
         /// <summary>
-        /// <para>The STS token used to upload files to OSS.</para>
+        /// <para>The Security Token Service (STS) token used to upload files to OSS.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

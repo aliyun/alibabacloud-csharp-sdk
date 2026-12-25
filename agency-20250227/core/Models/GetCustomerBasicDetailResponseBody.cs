@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
         public GetCustomerBasicDetailResponseBodyData Data { get; set; }
         public class GetCustomerBasicDetailResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The association date. The value is a millisecond timestamp. This parameter has a value only for strong associations.</para>
+            /// <para>The association date. The value is a millisecond timestamp and is returned only for strong associations.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1727789348000</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
             public string CustomerAccount { get; set; }
 
             /// <summary>
-            /// <para>The customer classification. Valid values: 1: Domestic channel. 2: Partner customer. 3: Associated customer after public pool open reporting. 4: International customer. 5: Domestic direct sales. 6: Telesales. 7: Other. 8: Public pool.</para>
+            /// <para>The customer classification. Valid values: 1: Domestic channel. 2: Partner customer. 3: Customer associated after public pool open reporting. 4: International customer. 5: Domestic direct sales. 6: Telesales. 7: Other. 8: Public pool.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
             public long? CustomerPk { get; set; }
 
             /// <summary>
-            /// <para>The transaction mode. Valid values: 1: Domestic agency. 2: Domestic payment delegation. This parameter has a value only for strong associations.</para>
+            /// <para>The transaction mode. Valid values: 1: Domestic agency. 2: Domestic payment delegation. This parameter is returned only for strong associations.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
             public string Email { get; set; }
 
             /// <summary>
-            /// <para>The global consumption tag. Valid values: Top customer, Key customer, Mid-tier customer, and Other customer. This parameter has a value only for cloud associations.</para>
+            /// <para>The global consumption tag. Valid values: Top customer, Key customer, Mid-tier customer, and Other customer. This parameter is returned only for cloud associations.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Top customer</para>
@@ -117,7 +117,7 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
             public string GlobalConsumptionTag { get; set; }
 
             /// <summary>
-            /// <para>The MaaS consumption tag. Valid values: MaaS key customer and MaaS other customer. This parameter has a value only for MaaS associations.</para>
+            /// <para>The MaaS consumption tag. Valid values: MaaS key customer and MaaS other customer. This parameter is returned only for MaaS associations.</para>
             /// 
             /// <b>Example:</b>
             /// <para>MaaS key customer</para>
@@ -127,7 +127,7 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
             public string MaasConsumptionTag { get; set; }
 
             /// <summary>
-            /// <para>The payment delegation notification status. Valid values: 0: Not pushed. 1: Pending to take effect. 2: In effect. 3: Voided. This parameter has a value only for cloud associations.</para>
+            /// <para>The payment delegation notification status. Valid values: 0: Not pushed. 1: Pending effectiveness. 2: Effective. 3: Voided. This parameter is returned only for cloud associations.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -157,7 +157,7 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
             public string RealName { get; set; }
 
             /// <summary>
-            /// <para>The remark.</para>
+            /// <para>The remark. This field is not exposed externally.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Key follow-up customer</para>
@@ -167,7 +167,7 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
             public string Remark { get; set; }
 
             /// <summary>
-            /// <para>The report type. For cloud associations, valid values: 1: Purely new. 2: Public pool without consumption. 3: Opportunity report. 4: Public pool with consumption. For MaaS associations, valid values: 1: Purely new. 2: Existing account customer.</para>
+            /// <para>The report type. Valid values for cloud association: 1: Purely new. 2: Public pool without consumption. 3: Opportunity report. 4: Public pool with consumption. Valid values for MaaS association: 1: Purely new. 2: Existing account customer.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
