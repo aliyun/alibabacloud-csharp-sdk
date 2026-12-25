@@ -54,6 +54,9 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
 
         /// <summary>
         /// <para>The file-level chunking strategy configuration. This parameter is required when InheritSpaceStrategy is not set to true.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;DefaultStrategy&quot;:{&quot;Type&quot;:&quot;hybrid&quot;}}</para>
         /// </summary>
         [NameInMap("ShardingStrategyConfig")]
         [Validation(Required=false)]

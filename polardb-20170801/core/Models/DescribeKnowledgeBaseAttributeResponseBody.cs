@@ -10,6 +10,13 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
 {
     public class DescribeKnowledgeBaseAttributeResponseBody : TeaModel {
         /// <summary>
+        /// <para>The list of administrator accounts.</para>
+        /// </summary>
+        [NameInMap("Administrators")]
+        [Validation(Required=false)]
+        public List<string> Administrators { get; set; }
+
+        /// <summary>
         /// <para>The number of associated AI applications.</para>
         /// 
         /// <b>Example:</b>
@@ -38,6 +45,43 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         [NameInMap("Description")]
         [Validation(Required=false)]
         public string Description { get; set; }
+
+        /// <summary>
+        /// <para>The vector dimensions.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>1536</para>
+        /// </summary>
+        [NameInMap("EmbeddingDimension")]
+        [Validation(Required=false)]
+        public int? EmbeddingDimension { get; set; }
+
+        /// <summary>
+        /// <para>The name of the embedding model.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>text-embedding-v4</para>
+        /// </summary>
+        [NameInMap("EmbeddingModel")]
+        [Validation(Required=false)]
+        public string EmbeddingModel { get; set; }
+
+        /// <summary>
+        /// <para>The index mode. Valid values: shared (shared index) and dedicated (dedicated index).</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>dedicated</para>
+        /// </summary>
+        [NameInMap("IndexMode")]
+        [Validation(Required=false)]
+        public string IndexMode { get; set; }
+
+        /// <summary>
+        /// <para>Indicates whether the space chunking strategy is inherited.</para>
+        /// </summary>
+        [NameInMap("InheritSpaceStrategy")]
+        [Validation(Required=false)]
+        public bool? InheritSpaceStrategy { get; set; }
 
         /// <summary>
         /// <para>The unique identifier of the knowledge base.</para>
@@ -90,6 +134,16 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string RequestId { get; set; }
 
         /// <summary>
+        /// <para>The name of the reranking model.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>qwen3-vl-rerank</para>
+        /// </summary>
+        [NameInMap("RerankModel")]
+        [Validation(Required=false)]
+        public string RerankModel { get; set; }
+
+        /// <summary>
         /// <para>The search mode. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>balanced (default)</description></item>
@@ -117,6 +171,139 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public int? ShardCount { get; set; }
 
         /// <summary>
+        /// <para>The default chunking strategy for the knowledge base. This parameter is empty when the space configuration is inherited.</para>
+        /// </summary>
+        [NameInMap("ShardingStrategyConfig")]
+        [Validation(Required=false)]
+        public DescribeKnowledgeBaseAttributeResponseBodyShardingStrategyConfig ShardingStrategyConfig { get; set; }
+        public class DescribeKnowledgeBaseAttributeResponseBodyShardingStrategyConfig : TeaModel {
+            /// <summary>
+            /// <para>The default chunking strategy. This strategy is used when no rules are matched.</para>
+            /// </summary>
+            [NameInMap("DefaultStrategy")]
+            [Validation(Required=false)]
+            public DescribeKnowledgeBaseAttributeResponseBodyShardingStrategyConfigDefaultStrategy DefaultStrategy { get; set; }
+            public class DescribeKnowledgeBaseAttributeResponseBodyShardingStrategyConfigDefaultStrategy : TeaModel {
+                /// <summary>
+                /// <para>The parameters of the default chunking strategy.</para>
+                /// </summary>
+                [NameInMap("Parameters")]
+                [Validation(Required=false)]
+                public DescribeKnowledgeBaseAttributeResponseBodyShardingStrategyConfigDefaultStrategyParameters Parameters { get; set; }
+                public class DescribeKnowledgeBaseAttributeResponseBodyShardingStrategyConfigDefaultStrategyParameters : TeaModel {
+                    /// <summary>
+                    /// <para>The maximum number of tokens in a single chunk.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>512</para>
+                    /// </summary>
+                    [NameInMap("MaxTokens")]
+                    [Validation(Required=false)]
+                    public int? MaxTokens { get; set; }
+
+                    /// <summary>
+                    /// <para>Indicates whether to merge adjacent small chunks under the same heading.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>true</para>
+                    /// </summary>
+                    [NameInMap("MergePeers")]
+                    [Validation(Required=false)]
+                    public bool? MergePeers { get; set; }
+
+                }
+
+                /// <summary>
+                /// <para>The type of the default chunking strategy. Valid values: hybrid and hierarchical.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>hybrid</para>
+                /// </summary>
+                [NameInMap("Type")]
+                [Validation(Required=false)]
+                public string Type { get; set; }
+
+            }
+
+            /// <summary>
+            /// <para>The list of override rules matched in sequence.</para>
+            /// </summary>
+            [NameInMap("Rules")]
+            [Validation(Required=false)]
+            public List<DescribeKnowledgeBaseAttributeResponseBodyShardingStrategyConfigRules> Rules { get; set; }
+            public class DescribeKnowledgeBaseAttributeResponseBodyShardingStrategyConfigRules : TeaModel {
+                /// <summary>
+                /// <para>The match conditions for the override rule.</para>
+                /// </summary>
+                [NameInMap("Match")]
+                [Validation(Required=false)]
+                public DescribeKnowledgeBaseAttributeResponseBodyShardingStrategyConfigRulesMatch Match { get; set; }
+                public class DescribeKnowledgeBaseAttributeResponseBodyShardingStrategyConfigRulesMatch : TeaModel {
+                    /// <summary>
+                    /// <para>The content type. Currently, only table is supported.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>table</para>
+                    /// </summary>
+                    [NameInMap("ContentType")]
+                    [Validation(Required=false)]
+                    public string ContentType { get; set; }
+
+                }
+
+                /// <summary>
+                /// <para>The chunking strategy used when a match is successful.</para>
+                /// </summary>
+                [NameInMap("Strategy")]
+                [Validation(Required=false)]
+                public DescribeKnowledgeBaseAttributeResponseBodyShardingStrategyConfigRulesStrategy Strategy { get; set; }
+                public class DescribeKnowledgeBaseAttributeResponseBodyShardingStrategyConfigRulesStrategy : TeaModel {
+                    /// <summary>
+                    /// <para>The chunking strategy parameters used for the override rule.</para>
+                    /// </summary>
+                    [NameInMap("Parameters")]
+                    [Validation(Required=false)]
+                    public DescribeKnowledgeBaseAttributeResponseBodyShardingStrategyConfigRulesStrategyParameters Parameters { get; set; }
+                    public class DescribeKnowledgeBaseAttributeResponseBodyShardingStrategyConfigRulesStrategyParameters : TeaModel {
+                        /// <summary>
+                        /// <para>The Markdown table processing mode. Valid values: auto, on, and off.</para>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>auto</para>
+                        /// </summary>
+                        [NameInMap("MarkdownTables")]
+                        [Validation(Required=false)]
+                        public string MarkdownTables { get; set; }
+
+                        /// <summary>
+                        /// <para>The maximum number of tokens in a single chunk for the matched content.</para>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>512</para>
+                        /// </summary>
+                        [NameInMap("MaxTokens")]
+                        [Validation(Required=false)]
+                        public int? MaxTokens { get; set; }
+
+                    }
+
+                    /// <summary>
+                    /// <para>The type of the chunking strategy used after a rule is matched.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>hierarchical</para>
+                    /// </summary>
+                    [NameInMap("Type")]
+                    [Validation(Required=false)]
+                    public string Type { get; set; }
+
+                }
+
+            }
+
+        }
+
+        /// <summary>
         /// <para>Specifies whether source deletion synchronization is enabled.</para>
         /// 
         /// <b>Example:</b>
@@ -125,6 +312,13 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         [NameInMap("SourceDeleteSyncEnabled")]
         [Validation(Required=false)]
         public bool? SourceDeleteSyncEnabled { get; set; }
+
+        /// <summary>
+        /// <para>Indicates whether staging audit is enabled.</para>
+        /// </summary>
+        [NameInMap("StagingEnabled")]
+        [Validation(Required=false)]
+        public bool? StagingEnabled { get; set; }
 
         /// <summary>
         /// <para>The status.</para>

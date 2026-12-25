@@ -15575,7 +15575,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
         /// <para>Creates a knowledge base.</para>
         /// </summary>
         /// 
-        /// <param name="request">
+        /// <param name="tmpReq">
         /// CreateKnowledgeBaseRequest
         /// </param>
         /// <param name="runtime">
@@ -15585,13 +15585,35 @@ namespace AlibabaCloud.SDK.Polardb20170801
         /// <returns>
         /// CreateKnowledgeBaseResponse
         /// </returns>
-        public CreateKnowledgeBaseResponse CreateKnowledgeBaseWithOptions(CreateKnowledgeBaseRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public CreateKnowledgeBaseResponse CreateKnowledgeBaseWithOptions(CreateKnowledgeBaseRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            CreateKnowledgeBaseShrinkRequest request = new CreateKnowledgeBaseShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.ShardingStrategyConfig))
+            {
+                request.ShardingStrategyConfigShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.ShardingStrategyConfig, "ShardingStrategyConfig", "json");
+            }
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Administrators))
+            {
+                query["Administrators"] = request.Administrators;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Description))
             {
                 query["Description"] = request.Description;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EmbeddingDimension))
+            {
+                query["EmbeddingDimension"] = request.EmbeddingDimension;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EmbeddingModel))
+            {
+                query["EmbeddingModel"] = request.EmbeddingModel;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IndexMode))
+            {
+                query["IndexMode"] = request.IndexMode;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.KnowledgeBaseType))
             {
@@ -15609,13 +15631,25 @@ namespace AlibabaCloud.SDK.Polardb20170801
             {
                 query["RegionId"] = request.RegionId;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RerankModel))
+            {
+                query["RerankModel"] = request.RerankModel;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SearchMode))
             {
                 query["SearchMode"] = request.SearchMode;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ShardingStrategyConfigShrink))
+            {
+                query["ShardingStrategyConfig"] = request.ShardingStrategyConfigShrink;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SourceDeleteSyncEnabled))
             {
                 query["SourceDeleteSyncEnabled"] = request.SourceDeleteSyncEnabled;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StagingEnabled))
+            {
+                query["StagingEnabled"] = request.StagingEnabled;
             }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
@@ -15641,7 +15675,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
         /// <para>Creates a knowledge base.</para>
         /// </summary>
         /// 
-        /// <param name="request">
+        /// <param name="tmpReq">
         /// CreateKnowledgeBaseRequest
         /// </param>
         /// <param name="runtime">
@@ -15651,13 +15685,35 @@ namespace AlibabaCloud.SDK.Polardb20170801
         /// <returns>
         /// CreateKnowledgeBaseResponse
         /// </returns>
-        public async Task<CreateKnowledgeBaseResponse> CreateKnowledgeBaseWithOptionsAsync(CreateKnowledgeBaseRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<CreateKnowledgeBaseResponse> CreateKnowledgeBaseWithOptionsAsync(CreateKnowledgeBaseRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            CreateKnowledgeBaseShrinkRequest request = new CreateKnowledgeBaseShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.ShardingStrategyConfig))
+            {
+                request.ShardingStrategyConfigShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.ShardingStrategyConfig, "ShardingStrategyConfig", "json");
+            }
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Administrators))
+            {
+                query["Administrators"] = request.Administrators;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Description))
             {
                 query["Description"] = request.Description;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EmbeddingDimension))
+            {
+                query["EmbeddingDimension"] = request.EmbeddingDimension;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EmbeddingModel))
+            {
+                query["EmbeddingModel"] = request.EmbeddingModel;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IndexMode))
+            {
+                query["IndexMode"] = request.IndexMode;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.KnowledgeBaseType))
             {
@@ -15675,13 +15731,25 @@ namespace AlibabaCloud.SDK.Polardb20170801
             {
                 query["RegionId"] = request.RegionId;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RerankModel))
+            {
+                query["RerankModel"] = request.RerankModel;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SearchMode))
             {
                 query["SearchMode"] = request.SearchMode;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ShardingStrategyConfigShrink))
+            {
+                query["ShardingStrategyConfig"] = request.ShardingStrategyConfigShrink;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SourceDeleteSyncEnabled))
             {
                 query["SourceDeleteSyncEnabled"] = request.SourceDeleteSyncEnabled;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StagingEnabled))
+            {
+                query["StagingEnabled"] = request.StagingEnabled;
             }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
@@ -98011,7 +98079,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
         /// <para>Updates a knowledge base.</para>
         /// </summary>
         /// 
-        /// <param name="request">
+        /// <param name="tmpReq">
         /// UpdateKnowledgeBaseRequest
         /// </param>
         /// <param name="runtime">
@@ -98021,13 +98089,27 @@ namespace AlibabaCloud.SDK.Polardb20170801
         /// <returns>
         /// UpdateKnowledgeBaseResponse
         /// </returns>
-        public UpdateKnowledgeBaseResponse UpdateKnowledgeBaseWithOptions(UpdateKnowledgeBaseRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public UpdateKnowledgeBaseResponse UpdateKnowledgeBaseWithOptions(UpdateKnowledgeBaseRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            UpdateKnowledgeBaseShrinkRequest request = new UpdateKnowledgeBaseShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.ShardingStrategyConfig))
+            {
+                request.ShardingStrategyConfigShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.ShardingStrategyConfig, "ShardingStrategyConfig", "json");
+            }
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Administrators))
+            {
+                query["Administrators"] = request.Administrators;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Description))
             {
                 query["Description"] = request.Description;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InheritSpaceStrategy))
+            {
+                query["InheritSpaceStrategy"] = request.InheritSpaceStrategy;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.KnowledgeBaseId))
             {
@@ -98045,9 +98127,17 @@ namespace AlibabaCloud.SDK.Polardb20170801
             {
                 query["SearchMode"] = request.SearchMode;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ShardingStrategyConfigShrink))
+            {
+                query["ShardingStrategyConfig"] = request.ShardingStrategyConfigShrink;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SourceDeleteSyncEnabled))
             {
                 query["SourceDeleteSyncEnabled"] = request.SourceDeleteSyncEnabled;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StagingEnabled))
+            {
+                query["StagingEnabled"] = request.StagingEnabled;
             }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
@@ -98073,7 +98163,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
         /// <para>Updates a knowledge base.</para>
         /// </summary>
         /// 
-        /// <param name="request">
+        /// <param name="tmpReq">
         /// UpdateKnowledgeBaseRequest
         /// </param>
         /// <param name="runtime">
@@ -98083,13 +98173,27 @@ namespace AlibabaCloud.SDK.Polardb20170801
         /// <returns>
         /// UpdateKnowledgeBaseResponse
         /// </returns>
-        public async Task<UpdateKnowledgeBaseResponse> UpdateKnowledgeBaseWithOptionsAsync(UpdateKnowledgeBaseRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<UpdateKnowledgeBaseResponse> UpdateKnowledgeBaseWithOptionsAsync(UpdateKnowledgeBaseRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            UpdateKnowledgeBaseShrinkRequest request = new UpdateKnowledgeBaseShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.ShardingStrategyConfig))
+            {
+                request.ShardingStrategyConfigShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.ShardingStrategyConfig, "ShardingStrategyConfig", "json");
+            }
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Administrators))
+            {
+                query["Administrators"] = request.Administrators;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Description))
             {
                 query["Description"] = request.Description;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InheritSpaceStrategy))
+            {
+                query["InheritSpaceStrategy"] = request.InheritSpaceStrategy;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.KnowledgeBaseId))
             {
@@ -98107,9 +98211,17 @@ namespace AlibabaCloud.SDK.Polardb20170801
             {
                 query["SearchMode"] = request.SearchMode;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ShardingStrategyConfigShrink))
+            {
+                query["ShardingStrategyConfig"] = request.ShardingStrategyConfigShrink;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SourceDeleteSyncEnabled))
             {
                 query["SourceDeleteSyncEnabled"] = request.SourceDeleteSyncEnabled;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StagingEnabled))
+            {
+                query["StagingEnabled"] = request.StagingEnabled;
             }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
@@ -98359,6 +98471,14 @@ namespace AlibabaCloud.SDK.Polardb20170801
             {
                 query["Description"] = request.Description;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EmbeddingDimension))
+            {
+                query["EmbeddingDimension"] = request.EmbeddingDimension;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EmbeddingModel))
+            {
+                query["EmbeddingModel"] = request.EmbeddingModel;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.KnowledgeSpaceId))
             {
                 query["KnowledgeSpaceId"] = request.KnowledgeSpaceId;
@@ -98430,6 +98550,14 @@ namespace AlibabaCloud.SDK.Polardb20170801
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Description))
             {
                 query["Description"] = request.Description;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EmbeddingDimension))
+            {
+                query["EmbeddingDimension"] = request.EmbeddingDimension;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EmbeddingModel))
+            {
+                query["EmbeddingModel"] = request.EmbeddingModel;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.KnowledgeSpaceId))
             {

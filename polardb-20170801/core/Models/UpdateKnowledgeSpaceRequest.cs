@@ -20,6 +20,26 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string Description { get; set; }
 
         /// <summary>
+        /// <para>The new vector dimensions. If only the vector dimensions are modified, the current embedding model is retained.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>1536</para>
+        /// </summary>
+        [NameInMap("EmbeddingDimension")]
+        [Validation(Required=false)]
+        public int? EmbeddingDimension { get; set; }
+
+        /// <summary>
+        /// <para>The name of the new embedding model for the knowledge base. If omitted, the current model is retained. Changing this value triggers a rebuild of the affected vector indexes.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>qwen3.7-text-embedding</para>
+        /// </summary>
+        [NameInMap("EmbeddingModel")]
+        [Validation(Required=false)]
+        public string EmbeddingModel { get; set; }
+
+        /// <summary>
         /// <para>The unique identifier of the knowledge space.</para>
         /// <para>This parameter is required.</para>
         /// 
@@ -72,21 +92,24 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string RerankModel { get; set; }
 
         /// <summary>
-        /// <para>The default chunking strategy configuration for the knowledge space. Simple strategies and composite strategies matched by content type are supported.</para>
+        /// <para>The default chunking strategy configuration for the knowledge base. If omitted, the existing chunking strategy is retained. Supports simple strategies and composite strategies matched by content type.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;DefaultStrategy&quot;:{&quot;Type&quot;:&quot;hybrid&quot;}}</para>
         /// </summary>
         [NameInMap("ShardingStrategyConfig")]
         [Validation(Required=false)]
         public UpdateKnowledgeSpaceRequestShardingStrategyConfig ShardingStrategyConfig { get; set; }
         public class UpdateKnowledgeSpaceRequestShardingStrategyConfig : TeaModel {
             /// <summary>
-            /// <para>The default chunking strategy. This strategy is used when no rules are matched.</para>
+            /// <para>The default chunking strategy. Required when ShardingStrategyConfig is specified. This strategy is used when no rules are matched.</para>
             /// </summary>
             [NameInMap("DefaultStrategy")]
             [Validation(Required=false)]
             public UpdateKnowledgeSpaceRequestShardingStrategyConfigDefaultStrategy DefaultStrategy { get; set; }
             public class UpdateKnowledgeSpaceRequestShardingStrategyConfigDefaultStrategy : TeaModel {
                 /// <summary>
-                /// <para>The parameters of the default chunking strategy. MaxTokens and MergePeers take effect only when Type is set to hybrid.</para>
+                /// <para>The parameters for the default chunking strategy. MaxTokens and MergePeers can be specified only when Type is set to hybrid.</para>
                 /// </summary>
                 [NameInMap("Parameters")]
                 [Validation(Required=false)]
@@ -115,7 +138,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
                 }
 
                 /// <summary>
-                /// <para>The type of the default chunking strategy. Valid values: hybrid and hierarchical.</para>
+                /// <para>The type of the default chunking strategy. Required when DefaultStrategy is specified. Valid values: hybrid or hierarchical.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>hybrid</para>
@@ -127,21 +150,21 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
             }
 
             /// <summary>
-            /// <para>The list of override rules matched in sequence. Currently, a maximum of one exact match rule with ContentType set to table is supported.</para>
+            /// <para>The list of optional override rules. Currently, a maximum of one rule is supported. Each rule must specify both Match and Strategy.</para>
             /// </summary>
             [NameInMap("Rules")]
             [Validation(Required=false)]
             public List<UpdateKnowledgeSpaceRequestShardingStrategyConfigRules> Rules { get; set; }
             public class UpdateKnowledgeSpaceRequestShardingStrategyConfigRules : TeaModel {
                 /// <summary>
-                /// <para>The match conditions of the rule. Currently, only exact match for table content by content type is supported.</para>
+                /// <para>The match condition for the rule. Required when a rule is specified. Matches table content by exact match on content type.</para>
                 /// </summary>
                 [NameInMap("Match")]
                 [Validation(Required=false)]
                 public UpdateKnowledgeSpaceRequestShardingStrategyConfigRulesMatch Match { get; set; }
                 public class UpdateKnowledgeSpaceRequestShardingStrategyConfigRulesMatch : TeaModel {
                     /// <summary>
-                    /// <para>The content type. Currently, only table is supported.</para>
+                    /// <para>The content type. Required when Match is specified. Currently, only table is supported.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>table</para>
@@ -153,14 +176,14 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
                 }
 
                 /// <summary>
-                /// <para>The chunking strategy used after a successful match.</para>
+                /// <para>The chunking strategy for the rule. Required when a rule is specified. This strategy is used after a successful match.</para>
                 /// </summary>
                 [NameInMap("Strategy")]
                 [Validation(Required=false)]
                 public UpdateKnowledgeSpaceRequestShardingStrategyConfigRulesStrategy Strategy { get; set; }
                 public class UpdateKnowledgeSpaceRequestShardingStrategyConfigRulesStrategy : TeaModel {
                     /// <summary>
-                    /// <para>The chunking strategy parameters for the override rule. MaxTokens takes effect only when Type is set to hybrid. MarkdownTables supports auto, on, or off.</para>
+                    /// <para>The chunking strategy parameters for the override rule. MaxTokens can be specified only when Type is set to hybrid. MarkdownTables supports auto, on, or off.</para>
                     /// </summary>
                     [NameInMap("Parameters")]
                     [Validation(Required=false)]
@@ -189,7 +212,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
                     }
 
                     /// <summary>
-                    /// <para>The type of the chunking strategy used after a rule is matched. Valid values: hybrid and hierarchical.</para>
+                    /// <para>The type of the chunking strategy for the rule. Required when Strategy is specified. Valid values: hybrid or hierarchical.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>hierarchical</para>

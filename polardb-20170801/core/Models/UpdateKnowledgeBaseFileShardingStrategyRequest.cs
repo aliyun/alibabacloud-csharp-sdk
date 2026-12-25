@@ -54,13 +54,16 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
 
         /// <summary>
         /// <para>The file-level chunking strategy configuration. This parameter is required when InheritSpaceStrategy is not set to true.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;DefaultStrategy&quot;:{&quot;Type&quot;:&quot;hybrid&quot;}}</para>
         /// </summary>
         [NameInMap("ShardingStrategyConfig")]
         [Validation(Required=false)]
         public UpdateKnowledgeBaseFileShardingStrategyRequestShardingStrategyConfig ShardingStrategyConfig { get; set; }
         public class UpdateKnowledgeBaseFileShardingStrategyRequestShardingStrategyConfig : TeaModel {
             /// <summary>
-            /// <para>The default chunking strategy. This strategy is used when no rule is matched.</para>
+            /// <para>The default chunking strategy. This strategy is used when no rules are matched.</para>
             /// <para>This parameter is required.</para>
             /// </summary>
             [NameInMap("DefaultStrategy")]
@@ -97,11 +100,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
                 }
 
                 /// <summary>
-                /// <para>The type of the default chunking strategy. Valid values:</para>
-                /// <list type="bullet">
-                /// <item><description>hybrid: Splits by document structure and limits the token count.</description></item>
-                /// <item><description>hierarchical: Splits only by document structure.</description></item>
-                /// </list>
+                /// <para>The default chunking strategy type. Valid values: hybrid (chunks by document structure and limits the number of tokens) or hierarchical (chunks only by document structure).</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -114,14 +113,14 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
             }
 
             /// <summary>
-            /// <para>The list of override rules that are matched in order. Currently, a maximum of one exact-match rule with ContentType set to table is supported.</para>
+            /// <para>The list of override rules matched in sequence. Currently, up to one exact match rule for ContentType=table is supported.</para>
             /// </summary>
             [NameInMap("Rules")]
             [Validation(Required=false)]
             public List<UpdateKnowledgeBaseFileShardingStrategyRequestShardingStrategyConfigRules> Rules { get; set; }
             public class UpdateKnowledgeBaseFileShardingStrategyRequestShardingStrategyConfigRules : TeaModel {
                 /// <summary>
-                /// <para>The rule match condition. Currently, only exact matching by content type for table content is supported.</para>
+                /// <para>The rule matching condition. Currently, only exact match for table content by content type is supported.</para>
                 /// <para>This parameter is required.</para>
                 /// </summary>
                 [NameInMap("Match")]
@@ -129,7 +128,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
                 public UpdateKnowledgeBaseFileShardingStrategyRequestShardingStrategyConfigRulesMatch Match { get; set; }
                 public class UpdateKnowledgeBaseFileShardingStrategyRequestShardingStrategyConfigRulesMatch : TeaModel {
                     /// <summary>
-                    /// <para>The content type. Currently, only table is supported, which matches content that is parsed as tables.</para>
+                    /// <para>The content type. Currently, only table is supported, which matches content parsed as tables.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>table</para>
@@ -141,7 +140,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
                 }
 
                 /// <summary>
-                /// <para>The chunking strategy to use when the rule is matched.</para>
+                /// <para>The chunking strategy used after a successful match.</para>
                 /// <para>This parameter is required.</para>
                 /// </summary>
                 [NameInMap("Strategy")]
@@ -149,7 +148,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
                 public UpdateKnowledgeBaseFileShardingStrategyRequestShardingStrategyConfigRulesStrategy Strategy { get; set; }
                 public class UpdateKnowledgeBaseFileShardingStrategyRequestShardingStrategyConfigRulesStrategy : TeaModel {
                     /// <summary>
-                    /// <para>The chunking strategy parameters of the override rule. MaxTokens takes effect only when Type is set to hybrid. MarkdownTables supports auto, on, or off.</para>
+                    /// <para>The chunking strategy parameters for the override rule. MaxTokens takes effect only when Type=hybrid. MarkdownTables supports auto, on, or off.</para>
                     /// </summary>
                     [NameInMap("Parameters")]
                     [Validation(Required=false)]
@@ -183,11 +182,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
                     }
 
                     /// <summary>
-                    /// <para>The chunking strategy type of the override rule. Valid values:</para>
-                    /// <list type="bullet">
-                    /// <item><description>hybrid</description></item>
-                    /// <item><description>hierarchical</description></item>
-                    /// </list>
+                    /// <para>The chunking strategy type of the override rule. Valid values: hybrid or hierarchical.</para>
                     /// <para>This parameter is required.</para>
                     /// 
                     /// <b>Example:</b>
