@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class DeleteBusinessRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the business flow. You can call the <a href="https://help.aliyun.com/document_detail/173945.html">ListBusiness</a> operation to query the ID of the business flow based on its name.</para>
+        /// <para>The ID of the workflow. You can call the <a href="https://help.aliyun.com/document_detail/173945.html">ListBusiness</a> operation to query the workflow ID by name.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

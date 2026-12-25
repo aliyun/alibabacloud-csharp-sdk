@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class Table : TeaModel {
         /// <summary>
-        /// <para>The business metadata related to DataWorks, including the instructions, tags, categories, upstream tasks that produce the table, and extension information.</para>
+        /// <para>The information about the business metadata that is related to DataWorks, including the usage notes, tags, categories, ancestor tasks, and extended information.</para>
         /// </summary>
         [NameInMap("BusinessMetadata")]
         [Validation(Required=false)]
         public TableBusinessMetadata BusinessMetadata { get; set; }
         public class TableBusinessMetadata : TeaModel {
             /// <summary>
-            /// <para>The list of categories.</para>
+            /// <para>The categories.</para>
             /// </summary>
             [NameInMap("Categories")]
             [Validation(Required=false)]
@@ -34,17 +34,17 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string Id { get; set; }
 
                 /// <summary>
-                /// <para>The name.</para>
+                /// <para>The category name.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Test category</para>
+                /// <para>测试类目</para>
                 /// </summary>
                 [NameInMap("Name")]
                 [Validation(Required=false)]
                 public string Name { get; set; }
 
                 /// <summary>
-                /// <para>The parent category ID, which can be empty.</para>
+                /// <para>The parent category ID. You can leave this parameter empty.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>CATEGORY.123</para>
@@ -55,28 +55,22 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 
             }
 
-            /// <summary>
-            /// <para>The custom attribute values. The key is the custom attribute identifier, and the value is the list of attribute values.</para>
-            /// 
-            /// <b>Example:</b>
-            /// <para>{&quot;owner_name&quot;:[&quot;Zhang San&quot;]}</para>
-            /// </summary>
             [NameInMap("CustomAttributes")]
             [Validation(Required=false)]
             public Dictionary<string, List<string>> CustomAttributes { get; set; }
 
             /// <summary>
-            /// <para>The extension information. Currently, only the MaxCompute type is supported.</para>
+            /// <para>The extended information. Only MaxCompute tables supports this parameter.</para>
             /// </summary>
             [NameInMap("Extension")]
             [Validation(Required=false)]
             public TableBusinessMetadataExtension Extension { get; set; }
             public class TableBusinessMetadataExtension : TeaModel {
                 /// <summary>
-                /// <para>The environment type. Valid values:</para>
+                /// <para>The type of the environment. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>Prod: production environment.</description></item>
-                /// <item><description>Dev: development environment.</description></item>
+                /// <item><description>Prod</description></item>
+                /// <item><description>Dev</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -87,7 +81,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string EnvType { get; set; }
 
                 /// <summary>
-                /// <para>The favorite count.</para>
+                /// <para>The number of times the table is added to favorites.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -97,7 +91,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public long? FavorCount { get; set; }
 
                 /// <summary>
-                /// <para>The workspace ID.</para>
+                /// <para>The DataWorks workspace ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>234</para>
@@ -107,7 +101,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public long? ProjectId { get; set; }
 
                 /// <summary>
-                /// <para>The read count.</para>
+                /// <para>The number of times the table is read.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -117,7 +111,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public long? ReadCount { get; set; }
 
                 /// <summary>
-                /// <para>The view count.</para>
+                /// <para>The number of times the table is viewed.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -129,24 +123,24 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             }
 
             /// <summary>
-            /// <para>The instructions.</para>
+            /// <para>The usage notes.</para>
             /// 
             /// <b>Example:</b>
-            /// <h2>Instructions</h2>
+            /// <h2>使用说明</h2>
             /// </summary>
             [NameInMap("Readme")]
             [Validation(Required=false)]
             public string Readme { get; set; }
 
             /// <summary>
-            /// <para>The list of tags.</para>
+            /// <para>The tags.</para>
             /// </summary>
             [NameInMap("Tags")]
             [Validation(Required=false)]
             public List<TableBusinessMetadataTags> Tags { get; set; }
             public class TableBusinessMetadataTags : TeaModel {
                 /// <summary>
-                /// <para>The tag key. This parameter cannot be empty.</para>
+                /// <para>The tag key. You cannot leave this parameter empty.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>tag_key</para>
@@ -156,7 +150,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string Key { get; set; }
 
                 /// <summary>
-                /// <para>The tag value. This parameter can be empty.</para>
+                /// <para>The tag value. You can leave this parameter empty.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>tag_value</para>
@@ -171,14 +165,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             }
 
             /// <summary>
-            /// <para>The list of upstream tasks that produce the table.</para>
+            /// <para>The ancestor tasks.</para>
             /// </summary>
             [NameInMap("UpstreamTasks")]
             [Validation(Required=false)]
             public List<TableBusinessMetadataUpstreamTasks> UpstreamTasks { get; set; }
             public class TableBusinessMetadataUpstreamTasks : TeaModel {
                 /// <summary>
-                /// <para>The task ID.</para>
+                /// <para>The ancestor task ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>123456</para>
@@ -188,7 +182,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public long? Id { get; set; }
 
                 /// <summary>
-                /// <para>The task name.</para>
+                /// <para>The ancestor task name.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>test_task</para>
@@ -202,17 +196,17 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         }
 
         /// <summary>
-        /// <para>The comment.</para>
+        /// <para>The comments.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Test table</para>
+        /// <para>测试表</para>
         /// </summary>
         [NameInMap("Comment")]
         [Validation(Required=false)]
         public string Comment { get; set; }
 
         /// <summary>
-        /// <para>The creation time (millisecond timestamp).</para>
+        /// <para>The creation time. This value is a UNIX timestamp. Unit: milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1736852168000</para>
@@ -222,33 +216,36 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public long? CreateTime { get; set; }
 
         /// <summary>
-        /// <para>The ID. For more information, see <a href="https://help.aliyun.com/document_detail/2880092.html">Metadata entity concepts</a>.</para>
-        /// <para>The format is <c>${EntityType}:${Instance ID or URL-encoded JDBC URL}:${Data catalog identifier}:${Database name}:${Schema name}:${Table name}</c>. Use an empty string as a placeholder for non-existent levels.</para>
+        /// <para>The table ID. For more information, see <a href="https://help.aliyun.com/document_detail/2880092.html">Concepts related to metadata entities</a>.</para>
+        /// <para>The common format of this parameter is <c>${Entity type}:${Instance ID or escaped URL}:${Catalog identifier}:${Database name}:${Schema name}:${Table name}</c>. If a level does not exist, specify an empty string as a placeholder.</para>
         /// <remarks>
-        /// <para>For MaxCompute and DLF types, use an empty string as a placeholder for the instance ID. For the MaxCompute type, the database name is the MaxCompute project name. If the three-tier model is enabled for the project, the schema name must be provided. Otherwise, use an empty string as a placeholder for the schema name.</para>
+        /// <para> For MaxCompute and DLF tables, specify an empty string at the Instance ID level as a placeholder. For MaxCompute tables, specify a MaxCompute project name at the Database name level. If the three-layer model is enabled for your MaxCompute project, you must specify a schema name at the Schema name level. Otherwise, you can specify an empty string at the Schema name level as a placeholder.</para>
         /// </remarks>
         /// <remarks>
-        /// <para>For the StarRocks type, the data catalog identifier is the catalog name. For the DLF type, the data catalog identifier is the catalog ID. Other types do not support the catalog level, so you can use an empty string as a placeholder. </para>
+        /// <para> For StarRocks tables, specify a catalog name at the Catalog identifier level. For DLF tables, specify a catalog ID at the Catalog identifier level. Other types of tables do not support the Catalog identifier level, and you can specify an empty string as a placeholder.</para>
         /// </remarks>
-        /// <para>The ID formats for several common types are as follows: </para>
+        /// <para>You can configure this parameter in one of the following formats based on your table type:</para>
         /// <para><c>maxcompute-table:::project_name:[schema_name]:table_name</c></para>
         /// <para><c>dlf-table::catalog_id:database_name::table_name</c></para>
         /// <para><c>hms-table:instance_id::database_name::table_name</c></para>
         /// <para><c>holo-table:instance_id::database_name:schema_name:table_name</c></para>
         /// <para><c>mysql-table:(instance_id|encoded_jdbc_url)::database_name::table_name</c></para>
         /// <remarks>
-        /// <para>Where:<br><c>instance_id</c>: the instance ID, which is required when the data source is registered in instance mode.<br><c>encoded_jdbc_url</c>: the URL-encoded JDBC connection string, which is required when the data source is registered in connection string mode.<br><c>catalog_id</c>: the DLF catalog ID.<br><c>project_name</c>: the MaxCompute project name.<br><c>database_name</c>: the database name.<br><c>schema_name</c>: the schema name. For the MaxCompute type, this is required only when the three-tier model is enabled for the project. Otherwise, use an empty string as a placeholder.<br><c>table_name</c>: the table name.</para>
+        /// <para><br><c>instance_id</c>: the ID of an instance. If the related data source is added to DataWorks in Alibaba Cloud instance mode, you must configure this parameter.<br><c>encoded_jdbc_url</c>: the JDBC connection string that is URL-encoded. If the related data source is added to DataWorks in connection string mode, you must configure this parameter.<br><c>catalog_id</c>: the ID of a DLF catalog.<br><c>project_name</c>: the name of a MaxCompute project.<br><c>database_name</c>: the name of a database.<br><c>schema_name</c>: the name of a schema. For a MaxCompute table, this parameter is required only if the three-layer model is enabled for the MaxCompute project to which the table belongs. If the schema feature is not enabled for the MaxCompute project, specify an empty string for this parameter as a placeholder.<br><c>table_name</c>: the name of a table.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
-        /// <para>dlf-table::catalog_id:database_name::table_name</para>
+        /// <para>maxcompute-table:123456XXX::test_project::test_tbl
+        /// dlf-table:123456XXX:test_catalog:test_db::test_tbl
+        /// hms-table:c-abc123xxx::test_db::test_tbl
+        /// holo-table:h-abc123xxx::test_db:test_schema:test_tbl</para>
         /// </summary>
         [NameInMap("Id")]
         [Validation(Required=false)]
         public string Id { get; set; }
 
         /// <summary>
-        /// <para>The modification time (millisecond timestamp).</para>
+        /// <para>The modification time. This value is a UNIX timestamp. Unit: milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1736852168000</para>
@@ -258,66 +255,62 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public long? ModifyTime { get; set; }
 
         /// <summary>
-        /// <para>The name.</para>
+        /// <para>The table name.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>table_name</para>
+        /// <para>test_tbl</para>
         /// </summary>
         [NameInMap("Name")]
         [Validation(Required=false)]
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The ID of the parent metadata entity. For more information, see <a href="https://help.aliyun.com/document_detail/2880092.html">Metadata entity concepts</a>.</para>
+        /// <para>The ID of a parent metadata entity. For more information, see <a href="https://help.aliyun.com/document_detail/2880092.html">Concepts related to metadata entities</a>.</para>
         /// <list type="bullet">
-        /// <item><description><para>For types that support schemas (<c>maxcompute/holo/postgresql/sqlserver/hybriddb_for_postgresql/oracle</c>, where the MaxCompute type requires the three-tier model to be enabled for the project), <c>ParentMetaEntityId</c> is the database schema to which the table belongs. The format is <c>${EntityType}:${Instance ID or URL-encoded JDBC URL}:${Data catalog identifier}:${Database name}:${Schema name}</c>. Use an empty string as a placeholder for non-existent levels.</para>
-        /// </description></item>
-        /// <item><description><para>For other types, <c>ParentMetaEntityId</c> is the database to which the table belongs. The format is <c>${EntityType}:${Instance ID or URL-encoded JDBC URL}:${Data catalog identifier}:${Database name}</c>. Use an empty string as a placeholder for non-existent levels.</para>
-        /// </description></item>
+        /// <item><description>For data source types that support schemas, such as <c>MaxCompute, Hologres, PostgreSQL, SQL Server, HybridDB for PostgreSQL, and Oracle</c>, the <c>ParentMetaEntityId</c> parameter specifies the schema of the database to which the table belongs. In this case, the common format of this parameter is <c>${Entity type}:${Instance ID or escaped URL}:${Catalog identifier}:${Database name}:${Schema name}</c>. If a level does not exist, leave the level empty. For a MaxCompute data table, you must make sure that the three-layer model is enabled for the MaxCompute project to which the table belongs.</description></item>
+        /// <item><description>For other data source types that do not support schemas, the <c>ParentMetaEntityId</c> parameter specifies the database to which the table belongs. In this case, the common format of this parameter is <c>${Entity type}:${Instance ID or escaped URL}:${Catalog identifier}:${Database name}</c>. If a level does not exist, leave the level empty.</description></item>
         /// </list>
         /// <remarks>
-        /// <para>For MaxCompute and DLF types, use an empty string as a placeholder for the instance ID. For the MaxCompute type, the database name is the MaxCompute project name.</para>
+        /// <para> For MaxCompute and DLF tables, specify an empty string at the Instance ID level as a placeholder. For MaxCompute tables, specify a MaxCompute project name at the Database name level.</para>
         /// </remarks>
         /// <remarks>
-        /// <para>For the StarRocks type, the data catalog identifier is the catalog name. For the DLF type, the data catalog identifier is the catalog ID. Other types do not support the catalog level, so you can use an empty string as a placeholder.</para>
+        /// <para> For StarRocks tables, specify a catalog name at the Catalog identifier level. For DLF tables, specify a catalog ID at the Catalog identifier level. Other types of tables do not support the Catalog identifier level, and you can specify an empty string as a placeholder.</para>
         /// </remarks>
-        /// <para>The <c>ParentMetaEntityId</c> formats for several common types are as follows:</para>
+        /// <para>You can configure this parameter in one of the following formats based on your table type:</para>
         /// <para><c>maxcompute-project:::project_name</c></para>
-        /// <para><c>maxcompute-schema:::project_name:schema_name</c> (only when the three-tier model is enabled for the project)</para>
+        /// <para><c>maxcompute-schema:::project_name:schema_name</c> (Three-layer model enabled for the MaxCompute project)</para>
         /// <para><c>dlf-database::catalog_id:database_name</c></para>
         /// <para><c>hms-database:instance_id::database_name</c></para>
         /// <para><c>holo-schema:instance_id::database_name:schema_name</c></para>
         /// <para><c>mysql-database:(instance_id|encoded_jdbc_url)::database_name</c></para>
         /// <remarks>
-        /// <para>Where:<br><c>instance_id</c>: the instance ID, which is required when the data source is registered in instance mode.<br><c>encoded_jdbc_url</c>: the URL-encoded JDBC connection string, which is required when the data source is registered in connection string mode.<br><c>catalog_id</c>: the DLF catalog ID.<br><c>project_name</c>: the MaxCompute project name.<br><c>database_name</c>: the database name.<br><c>schema_name</c>: the schema name.</para>
+        /// <para><br><c>instance_id</c>: the ID of an instance. If the related data source is added to DataWorks in Alibaba Cloud instance mode, you must configure this parameter.<br><c>encoded_jdbc_url</c>: the JDBC connection string that is URL-encoded. If the related data source is added to DataWorks in connection string mode, you must configure this parameter.<br><c>catalog_id</c>: the ID of a DLF catalog.<br><c>project_name</c>: the name of a MaxCompute project.<br><c>database_name</c>: the name of a database.<br><c>schema_name</c>: the name of a schema.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
-        /// <para>dlf-database::catalog_id:database_name</para>
+        /// <para>maxcompute-schema:123456XXX::test_project_with_schema:default
+        /// maxcompute-project:123456XXX::test_project_without_schema
+        /// dlf-database:123456XXX:test_catalog:test_db
+        /// hms-database:c-abc123xxx::test_db
+        /// holo-schema:h-abc123xxx::test_db:test_schema</para>
         /// </summary>
         [NameInMap("ParentMetaEntityId")]
         [Validation(Required=false)]
         public string ParentMetaEntityId { get; set; }
 
         /// <summary>
-        /// <para>The list of partition keys. This parameter is empty for non-partitioned tables.</para>
+        /// <para>The partition keys. If the table is a non-partitioned table, leave this parameter empty.</para>
         /// </summary>
         [NameInMap("PartitionKeys")]
         [Validation(Required=false)]
         public List<string> PartitionKeys { get; set; }
 
-        /// <summary>
-        /// <para>The statistical metrics of the table. The key is the metric name, and the value is the statistical value in string format. Currently, the metrics include the number of production runs in the last 30 days (prodRunCount30d), the number of ad hoc queries in the last 30 days (adhocQueryCount30d), the number of downstream tasks that depended on the table in the last 30 days (downstreamTaskCount30d), and the number of downstream tables that depended on it in the last 30 days (downstreamTableCount30d). Metrics without statistical values are not returned.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>{&quot;prodRunCount30d&quot;: &quot;128&quot;}</para>
-        /// </summary>
         [NameInMap("StatisticsInfos")]
         [Validation(Required=false)]
         public Dictionary<string, string> StatisticsInfos { get; set; }
 
         /// <summary>
-        /// <para>The table type. The valid values depend on the metadata collector type.</para>
+        /// <para>The table type. The value of this parameter is related to the type of metadata crawler.</para>
         /// 
         /// <b>Example:</b>
         /// <para>TABLE</para>
@@ -334,7 +327,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public TableTechnicalMetadata TechnicalMetadata { get; set; }
         public class TableTechnicalMetadata : TeaModel {
             /// <summary>
-            /// <para>Specifies whether the table is compressed.</para>
+            /// <para>Specifies whether the table is a compressed table. Valid values: true and false.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -354,7 +347,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string InputFormat { get; set; }
 
             /// <summary>
-            /// <para>The storage location.</para>
+            /// <para>The storage location of the table.</para>
             /// 
             /// <b>Example:</b>
             /// <para>oss://test-bucket/test_tbl</para>
@@ -374,7 +367,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string OutputFormat { get; set; }
 
             /// <summary>
-            /// <para>The owner.</para>
+            /// <para>The table owner.</para>
             /// 
             /// <b>Example:</b>
             /// <para>test_user</para>
@@ -384,17 +377,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string Owner { get; set; }
 
             /// <summary>
-            /// <para>The parameter information.</para>
-            /// 
-            /// <b>Example:</b>
-            /// <para>{&quot;key1&quot;:&quot;value&quot;}</para>
+            /// <para>The information about parameters.</para>
             /// </summary>
             [NameInMap("Parameters")]
             [Validation(Required=false)]
             public Dictionary<string, string> Parameters { get; set; }
 
             /// <summary>
-            /// <para>The SerDe class.</para>
+            /// <para>The implementation class of SerDe.</para>
             /// 
             /// <b>Example:</b>
             /// <para>org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe</para>

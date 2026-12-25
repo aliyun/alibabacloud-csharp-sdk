@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class CreateResourceFileRequest : TeaModel {
         /// <summary>
-        /// <para>The code content of the file. The code format varies based on the file type. You can find a task of the corresponding type in Operation Center, right-click the task, and select View Code to view the specific code format.</para>
+        /// <para>The code contained in the file. The code format varies depending on the file type (fileType). You can find a task of the corresponding type in Operation Center, right-click the task, and select View Code to view the specific code format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>SHOW TABLES;</para>

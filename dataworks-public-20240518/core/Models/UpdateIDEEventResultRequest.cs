@@ -10,11 +10,11 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class UpdateIDEEventResultRequest : TeaModel {
         /// <summary>
-        /// <para>The check status of the extension for the current extension point event. Valid values:</para>
+        /// <para>The result of the extension&quot;s check of the current extension point event. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>OK: The extension passes the check for the current extension point event.</description></item>
-        /// <item><description>FAIL: The extension fails the check for the current extension point event. You must view and handle the error promptly to avoid affecting the normal execution of subsequent programs.</description></item>
-        /// <item><description>WARN: The extension passes the check for the current extension point event, but a warning is generated.</description></item>
+        /// <item><description>OK: The event passes the extension&quot;s check.</description></item>
+        /// <item><description>FAIL: The event fails the extension&quot;s check. You must view and handle the error promptly to avoid affecting the normal execution of subsequent programs.</description></item>
+        /// <item><description>WARN: The event passes the extension&quot;s check, but a warning is generated.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

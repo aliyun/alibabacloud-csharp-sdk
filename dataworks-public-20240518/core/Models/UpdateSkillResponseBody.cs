@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>The creation time as a timestamp in milliseconds.</para>
+            /// <para>The creation time in milliseconds.</para>
             /// <para>Use the UTC time format: yyyy-MM-ddTHH:mmZ</para>
             /// 
             /// <b>Example:</b>
@@ -68,7 +68,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string GmtCreateTime { get; set; }
 
             /// <summary>
-            /// <para>The last modification time as a timestamp in milliseconds.</para>
+            /// <para>The last modification time in milliseconds.</para>
             /// <para>Use the UTC time format: yyyy-MM-ddTHH:mmZ</para>
             /// 
             /// <b>Example:</b>
@@ -99,7 +99,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The integer version number of the currently published skill. This field is empty if the skill has not been published. If <c>PublishImmediately</c> is <c>true</c> and publishing succeeds, this field contains the version saved by this request.</para>
+            /// <para>The integer version pointed to by the current publish pointer. This parameter is empty if the skill has not been published. If PublishImmediately is set to true and the operation succeeds, this parameter points to the version saved in this request.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -155,11 +155,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             [Validation(Required=false)]
             public UpdateSkillResponseBodySkillVisibilityScope VisibilityScope { get; set; }
             public class UpdateSkillResponseBodySkillVisibilityScope : TeaModel {
+                /// <term><b>Obsolete</b></term>
+                /// 
                 /// <summary>
                 /// <para>The list of visible project IDs.</para>
                 /// </summary>
                 [NameInMap("ProjectIds")]
                 [Validation(Required=false)]
+                [Obsolete]
                 public List<string> ProjectIds { get; set; }
 
                 /// <summary>

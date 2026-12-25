@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Id { get; set; }
 
         /// <summary>
-        /// <para>The JSON-RPC version. The value is always <c>2.0</c>.</para>
+        /// <para>The JSON-RPC version. Set the value to 2.0.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2.0</para>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public LoadAgentSessionRequestParamsMeta Meta { get; set; }
             public class LoadAgentSessionRequestParamsMeta : TeaModel {
                 /// <summary>
-                /// <para>The offset from which to retrieve subsequent SSE output when resuming an interrupted stream.</para>
+                /// <para>In a resumable transfer scenario, pulls subsequent SSE output from the specified position.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>10000</para>
@@ -54,7 +54,17 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public long? BeginLogOffset { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether to resume an interrupted SSE stream. For example, if an unstable network connection interrupts the stream, use this flag to retrieve the remaining data from the saved offset.</para>
+                /// <para>Specifies whether to query the pending interaction status. If you set this parameter to true, the system attempts to return hasActivePrompt and pendingInteractions in the Result._meta of the final history frame to verify unanswered questions or pending approval requests when resuming a session. If this parameter is omitted or set to false, the original loading behavior applies. The history can still be returned when the status query is unavailable. The absence of status fields indicates that the status is unknown. An empty list in an archived snapshot does not indicate that there are no pending interaction requests.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>true</para>
+                /// </summary>
+                [NameInMap("IncludePendingInteractions")]
+                [Validation(Required=false)]
+                public bool? IncludePendingInteractions { get; set; }
+
+                /// <summary>
+                /// <para>Specifies whether the scenario is a resumable transfer. In scenarios where the SSE stream is unstable, such as network instability causing the SSE stream to be interrupted, you can use this flag to indicate that SSE return data should be repulled from the breakpoint position.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>

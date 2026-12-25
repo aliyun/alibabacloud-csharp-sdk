@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string FileContent { get; set; }
 
             /// <summary>
-            /// <para>The name of the file that generated this file version.</para>
+            /// <para>The name of the file for this version.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ods_user_info_d</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string FileName { get; set; }
 
             /// <summary>
-            /// <para>The basic information of the file that generated this file version.</para>
+            /// <para>The basic information about the file for this version.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;fileName&quot;:&quot;ods_user_info_d&quot;,&quot;fileType&quot;:10}</para>
@@ -138,7 +138,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             /// <item><description>PACKAGED: ready for deployment</description></item>
             /// <item><description>DEPLOYING: deploying</description></item>
             /// <item><description>DEPLOYED: deployed</description></item>
-            /// <item><description>CANCELLED: canceled</description></item>
+            /// <item><description>CANCELLED: deployment canceled</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

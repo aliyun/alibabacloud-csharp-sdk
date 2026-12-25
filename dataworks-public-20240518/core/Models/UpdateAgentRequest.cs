@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class UpdateAgentRequest : TeaModel {
         /// <summary>
-        /// <para>The list of callable sub-agent references. Non-empty references must be visible, and cannot reference themselves or form call loops. Omit this parameter if no modification is needed. Do not use an empty array to express general retention or clearing semantics.</para>
+        /// <para>The list of callable sub-agent references. Non-empty references must refer to agents that are visible to the caller. The agent cannot reference itself or form a call cycle. Omit this parameter if no modification is needed. Do not use an empty array as a general way to retain or clear references.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[{&quot;Name&quot;:&quot;data-analysis&quot;}]</para>
@@ -362,14 +362,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public UpdateAgentRequestVisibilityScope VisibilityScope { get; set; }
         public class UpdateAgentRequestVisibilityScope : TeaModel {
             /// <summary>
-            /// <para>The list of visible project IDs. This parameter takes effect only when Visibility is set to <c>PROJECT</c>.</para>
+            /// <para>The list of IDs of projects to which the agent is visible. This parameter takes effect only when Visibility is set to <c>PROJECT</c>.</para>
             /// </summary>
             [NameInMap("ProjectIds")]
             [Validation(Required=false)]
             public List<string> ProjectIds { get; set; }
 
             /// <summary>
-            /// <para>The list of visible user IDs. This parameter takes effect only when Visibility is set to USER.</para>
+            /// <para>The list of IDs of users to whom the agent is visible. This parameter takes effect only when Visibility is set to USER.</para>
             /// </summary>
             [NameInMap("UserIds")]
             [Validation(Required=false)]

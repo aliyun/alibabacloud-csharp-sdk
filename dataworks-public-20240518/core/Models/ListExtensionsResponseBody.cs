@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     /// <para>The name of the extension point event.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>File submission pre-event</para>
+                    /// <para>Pre-submission event for a file</para>
                     /// </summary>
                     [NameInMap("EventName")]
                     [Validation(Required=false)]
@@ -99,10 +99,10 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 /// <item><description>1: online.</description></item>
                 /// <item><description>2: disabled.</description></item>
                 /// <item><description>3: invalid.</description></item>
-                /// <item><description>4: under approval.</description></item>
+                /// <item><description>4: pending approval.</description></item>
                 /// <item><description>5: approved.</description></item>
                 /// <item><description>6: rejected.
-                /// To query the effective status in a workspace, call ListEnabledExtensionsForProject.</description></item>
+                /// To check whether the extension is enabled in a workspace, call the ListEnabledExtensionsForProject operation.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>

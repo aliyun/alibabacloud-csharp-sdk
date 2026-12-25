@@ -20,10 +20,10 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public long? BusinessId { get; set; }
 
         /// <summary>
-        /// <para>The error code. Valid values:</para>
+        /// <para>The error code.</para>
         /// <list type="bullet">
-        /// <item><description>If the request is successful, the ErrorCode parameter is not returned.</description></item>
-        /// <item><description>If the request fails, the ErrorCode parameter is returned.</description></item>
+        /// <item><description>If the request succeeds, the ErrorCode field is omitted.</description></item>
+        /// <item><description>If the request fails, the ErrorCode field is returned.</description></item>
         /// </list>
         /// <para>For more information, see the error code list in this topic.</para>
         /// 
@@ -65,7 +65,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the call was successful. Valid values:</para>
+        /// <para>Indicates whether the call was successful. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>true: The call was successful.</description></item>
         /// <item><description>false: The call failed.</description></item>

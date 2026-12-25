@@ -103,7 +103,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The integer version number of the currently published skill. This field is empty if the skill has not been published. If <c>PublishImmediately</c> is <c>true</c> and publishing succeeds, this field contains the version saved by this request.</para>
+            /// <para>The integer version pointed to by the current publish pointer. This value is empty if the skill has not been published. If PublishImmediately is set to true and the publication succeeds, this value points to the version saved in this request.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -159,15 +159,18 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             [Validation(Required=false)]
             public CreateSkillResponseBodySkillVisibilityScope VisibilityScope { get; set; }
             public class CreateSkillResponseBodySkillVisibilityScope : TeaModel {
+                /// <term><b>Obsolete</b></term>
+                /// 
                 /// <summary>
                 /// <para>The list of visible project IDs.</para>
                 /// </summary>
                 [NameInMap("ProjectIds")]
                 [Validation(Required=false)]
+                [Obsolete]
                 public List<string> ProjectIds { get; set; }
 
                 /// <summary>
-                /// <para>The list of visible user IDs. This field applies when <c>Visibility</c> is set to <c>USER</c>.</para>
+                /// <para>The list of visible user IDs. This field is returned when Visibility is set to USER.</para>
                 /// </summary>
                 [NameInMap("UserIds")]
                 [Validation(Required=false)]

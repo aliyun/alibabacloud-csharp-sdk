@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string Owner { get; set; }
 
             /// <summary>
-            /// <para>The parameter settings of the extension. This field may not be returned when querying the list of effective extensions. To view the settings, call GetExtension.</para>
+            /// <para>The parameter settings of the extension. This field may be absent when querying extensions that apply to an event. To view the settings, call the GetExtension operation.</para>
             /// 
             /// <b>Example:</b>
             /// <para>extension.project.disabled=123458</para>

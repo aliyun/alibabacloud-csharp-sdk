@@ -65,7 +65,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string FileTypes { get; set; }
 
         /// <summary>
-        /// <para>The keyword in the file name. Fuzzy match is supported. You can enter a keyword to query all files that contain the keyword.</para>
+        /// <para>The keyword in the file name. Fuzzy matching is supported. You can enter a keyword to query all files whose names contain the keyword.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ods</para>
@@ -169,10 +169,10 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         /// <summary>
         /// <para>The functional module to which the file belongs. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>NORMAL: Data Studio.</description></item>
+        /// <item><description>NORMAL: Data development.</description></item>
         /// <item><description>MANUAL: Manual task.</description></item>
         /// <item><description>MANUAL_BIZ: Manual workflow.</description></item>
-        /// <item><description>SKIP: Dry run in Data Studio.</description></item>
+        /// <item><description>SKIP: Dry-run scheduling in data development.</description></item>
         /// <item><description>ADHOCQUERY: Ad hoc query.</description></item>
         /// <item><description>COMPONENT: Component management.</description></item>
         /// </list>

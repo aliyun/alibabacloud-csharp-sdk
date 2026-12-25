@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class RetrieveKnowledgePointsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The business error code. This parameter is omitted if the request is successful. If the request fails, the common error response protocol is followed.</para>
+        /// <para>The business error code. This field may be omitted if the request is successful. If the request fails, the common error response protocol is followed.</para>
         /// 
         /// <b>Example:</b>
         /// <para>InvalidParameter</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The knowledge point summaries, relationship paths, ambiguity candidates, and warnings for the current search.</para>
+        /// <para>The knowledge point summaries, relationship paths, candidates for ambiguous matches, and warnings for the current search.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public List<RetrieveKnowledgePointsResponseBodyDataAmbiguitiesCandidates> Candidates { get; set; }
                 public class RetrieveKnowledgePointsResponseBodyDataAmbiguitiesCandidates : TeaModel {
                     /// <summary>
-                    /// <para>The location ID of the knowledge point. Copy this value exactly as it appears in the search results and use it together with the corresponding KnowledgeBaseId and Type. Do not parse or convert this value.</para>
+                    /// <para>The ID used to locate the knowledge point. Copy this value exactly as it appears in the search results and use it together with the corresponding KnowledgeBaseId and Type. Do not parse or convert this value.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>node-sales</para>
@@ -71,7 +71,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public string Title { get; set; }
 
                     /// <summary>
-                    /// <para>The read category of the knowledge point. Use GRAPH for the current focus objects and graph nodes.</para>
+                    /// <para>The category used to retrieve the knowledge point. Use GRAPH for the current focus objects and graph nodes.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>GRAPH</para>
@@ -148,7 +148,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public List<RetrieveKnowledgePointsResponseBodyDataPathsNodes> Nodes { get; set; }
                 public class RetrieveKnowledgePointsResponseBodyDataPathsNodes : TeaModel {
                     /// <summary>
-                    /// <para>The location ID of the knowledge point. Copy this value exactly as it appears in the search results and use it together with the corresponding KnowledgeBaseId and Type. Do not parse or convert this value.</para>
+                    /// <para>The ID used to locate the knowledge point. Copy this value exactly as it appears in the search results and use it together with the corresponding KnowledgeBaseId and Type. Do not parse or convert this value.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>node-sales</para>
@@ -178,7 +178,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public string Title { get; set; }
 
                     /// <summary>
-                    /// <para>The read category of the knowledge point. Use GRAPH for the current focus objects and graph nodes.</para>
+                    /// <para>The category used to retrieve the knowledge point. Use GRAPH for the current focus objects and graph nodes.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>GRAPH</para>
@@ -192,7 +192,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             }
 
             /// <summary>
-            /// <para>The knowledge point summaries returned by unified relevance, with the total count across knowledge bases not exceeding MaxResults. The results can include GRAPH, WIKI, and KNOWLEDGE_CONTENT.</para>
+            /// <para>Knowledge point summaries ranked using a common relevance measure. The total number of results across knowledge bases does not exceed MaxResults. The results can include GRAPH, WIKI, and KNOWLEDGE_CONTENT.</para>
             /// </summary>
             [NameInMap("Results")]
             [Validation(Required=false)]
@@ -229,7 +229,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string ExpressionDialect { get; set; }
 
                 /// <summary>
-                /// <para>The location ID of the knowledge point. Copy this value exactly as it appears in the search results and use it together with the corresponding KnowledgeBaseId and Type. Do not parse or convert this value.</para>
+                /// <para>The ID used to locate the knowledge point. Copy this value exactly as it appears in the search results and use it together with the corresponding KnowledgeBaseId and Type. Do not parse or convert this value.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>node-sales</para>
@@ -249,7 +249,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string KnowledgeBaseId { get; set; }
 
                 /// <summary>
-                /// <para>The semantics context returned when a metric in the knowledge graph is hit. The object can contain the following character string fields: Definition (business definition), Expression (calculation expression), ExpressionDialect (expression dialect), and CalculationInstructions (calculation specifications, such as deduplicate rules and filter conditions). Only fields with values are returned. This object is omitted if no semantics information is active. The retrieved summary may be incomplete. To view details, invoke GetKnowledgePoint by using the KnowledgeBaseId, Type, and Id from the result.</para>
+                /// <para>The semantic context returned when a metric in the knowledge graph matches the query. The object can contain the following string fields: Definition (business definition), Expression (calculation expression), ExpressionDialect (expression dialect), and CalculationInstructions (calculation rules, such as deduplication rules and filter conditions). Only fields with values are returned. This object is omitted if no semantic information is available. The search summary may be incomplete. To view details, call GetKnowledgePoint by using the KnowledgeBaseId, Type, and Id from the result.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>{&quot;Definition&quot;: &quot;The sum of the actual payment amounts of paid orders.&quot;, &quot;Expression&quot;: &quot;SUM(paid_amount)&quot;, &quot;ExpressionDialect&quot;: &quot;sql&quot;, &quot;CalculationInstructions&quot;: &quot;Only successfully paid orders are counted, and each order is counted once.&quot;}</para>
@@ -318,7 +318,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string Title { get; set; }
 
                 /// <summary>
-                /// <para>The read category of the knowledge point. GRAPH indicates a local graph, WIKI indicates a topic page, and KNOWLEDGE_CONTENT indicates knowledge content.</para>
+                /// <para>The category used to retrieve the knowledge point. GRAPH indicates a local graph, WIKI indicates a topic page, and KNOWLEDGE_CONTENT indicates knowledge content.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>GRAPH</para>
@@ -361,7 +361,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         }
 
         /// <summary>
-        /// <para>The human-readable explanation of the business error. This parameter is omitted if the request is successful. When troubleshooting a failure, provide the RequestId as well.</para>
+        /// <para>The human-readable explanation of the business error. This field may be omitted if the request is successful. When troubleshooting a failure, provide RequestId as well.</para>
         /// 
         /// <b>Example:</b>
         /// <para>The request parameters are invalid.</para>

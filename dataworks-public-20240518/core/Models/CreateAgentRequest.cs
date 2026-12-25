@@ -49,7 +49,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string DisplayName { get; set; }
 
         /// <summary>
-        /// <para>The optional workspace environment variables. They take effect on newly created managed sessions after being published. Both keys and values are strings. Variables are stored in plaintext. Do not store secrets or other sensitive information.</para>
+        /// <para>The optional workspace environment variables. They take effect for new managed sessions after the agent is published. Both keys and values are strings. Variables are stored in plaintext. Do not store secrets or other sensitive information.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;reportMode&quot;:&quot;compact&quot;}</para>
@@ -128,7 +128,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string Mode { get; set; }
 
             /// <summary>
-            /// <para>Saves the identifier of the default model used by the agent. The actual model selection is subject to the available models in the directory at execution time.</para>
+            /// <para>The identifier of the model used by default by the agent. The actual model selection is based on the available models in the catalog at execution time.</para>
             /// 
             /// <b>Example:</b>
             /// <para>qwen4-max</para>
@@ -300,7 +300,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string Kind { get; set; }
 
             /// <summary>
-            /// <para>The list of selected MCP tool names. If omitted or an empty array, no filtering by tool name is applied. Each item must be a tool name that actually exists in the target service.</para>
+            /// <para>The list of selected MCP tool names. If this parameter is omitted or an empty array is passed, no filtering by tool name is performed. Each item must be the name of a tool that actually exists in the target service.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[&quot;only-this-tool&quot;]</para>
@@ -310,7 +310,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public List<string> McpItems { get; set; }
 
             /// <summary>
-            /// <para>The MCP service name. Required when Kind is MCP_TOOLSET. Must be a service that the current user has permission to invoke and that has an active published version.</para>
+            /// <para>The MCP service name. This parameter is required when Kind is MCP_TOOLSET. The service must be one that the current caller has permission to reference and that has an available published version.</para>
             /// 
             /// <b>Example:</b>
             /// <para>mcp-a</para>
@@ -352,14 +352,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public CreateAgentRequestVisibilityScope VisibilityScope { get; set; }
         public class CreateAgentRequestVisibilityScope : TeaModel {
             /// <summary>
-            /// <para>The list of visible project IDs. Takes effect when Visibility is <c>PROJECT</c>.</para>
+            /// <para>The list of IDs of projects to which the agent is visible. This parameter takes effect when Visibility is <c>PROJECT</c>.</para>
             /// </summary>
             [NameInMap("ProjectIds")]
             [Validation(Required=false)]
             public List<string> ProjectIds { get; set; }
 
             /// <summary>
-            /// <para>The list of visible user IDs. Takes effect when Visibility is <c>USER</c>.</para>
+            /// <para>The list of IDs of users to whom the agent is visible. This parameter takes effect when Visibility is <c>USER</c>.</para>
             /// </summary>
             [NameInMap("UserIds")]
             [Validation(Required=false)]

@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 /// <para>The name of the extension point event.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Pre-event for file submission</para>
+                /// <para>Pre-submission event for a file</para>
                 /// </summary>
                 [NameInMap("EventName")]
                 [Validation(Required=false)]
@@ -145,7 +145,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string ParameterSetting { get; set; }
 
             /// <summary>
-            /// <para>The ID of the test workspace specified when the extension is registered. To query the actual effective status, use the ID of the target workspace that you want to check.</para>
+            /// <para>The ID of the test workspace specified during extension registration. To check whether the extension applies in a workspace, use the ID of the target workspace.</para>
             /// 
             /// <b>Example:</b>
             /// <para>123457</para>
@@ -157,14 +157,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             /// <summary>
             /// <para>The status of the extension. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>0: Testing.</description></item>
-            /// <item><description>1: Online.</description></item>
-            /// <item><description>2: Disabled.</description></item>
-            /// <item><description>3: Invalid.</description></item>
-            /// <item><description>4: Pending approval.</description></item>
-            /// <item><description>5: Approved.</description></item>
-            /// <item><description>6: Rejected.
-            /// To check the effective status of the extension in a workspace, call ListEnabledExtensionsForProject.</description></item>
+            /// <item><description>0: testing.</description></item>
+            /// <item><description>1: online.</description></item>
+            /// <item><description>2: disabled.</description></item>
+            /// <item><description>3: invalid.</description></item>
+            /// <item><description>4: pending approval.</description></item>
+            /// <item><description>5: approved.</description></item>
+            /// <item><description>6: rejected.
+            /// To check whether the extension is enabled in a workspace, call the ListEnabledExtensionsForProject operation.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

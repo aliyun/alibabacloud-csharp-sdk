@@ -51,6 +51,16 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public List<ListAgentSessionArtifactsResponseBodyJsonRpcResponseResultArtifacts> Artifacts { get; set; }
                 public class ListAgentSessionArtifactsResponseBodyJsonRpcResponseResultArtifacts : TeaModel {
                     /// <summary>
+                    /// <para>The stable artifact identifier, which remains unchanged for the same session and path. To download an artifact, pass SessionId and ArtifactPath to GetAgentSessionArtifactMeta and set IncludeDownloadUrl to true.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>artifact-example-id</para>
+                    /// </summary>
+                    [NameInMap("ArtifactId")]
+                    [Validation(Required=false)]
+                    public string ArtifactId { get; set; }
+
+                    /// <summary>
                     /// <para>The name of the model artifact.</para>
                     /// 
                     /// <b>Example:</b>
@@ -79,6 +89,16 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     [NameInMap("ArtifactType")]
                     [Validation(Required=false)]
                     public string ArtifactType { get; set; }
+
+                    /// <summary>
+                    /// <para>The size of the original file in bytes.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>71</para>
+                    /// </summary>
+                    [NameInMap("FileSize")]
+                    [Validation(Required=false)]
+                    public long? FileSize { get; set; }
 
                 }
 

@@ -97,11 +97,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         [Validation(Required=false)]
         public UpdateSkillRequestVisibilityScope VisibilityScope { get; set; }
         public class UpdateSkillRequestVisibilityScope : TeaModel {
+            /// <term><b>Obsolete</b></term>
+            /// 
             /// <summary>
             /// <para>The list of visible project IDs.</para>
             /// </summary>
             [NameInMap("ProjectIds")]
             [Validation(Required=false)]
+            [Obsolete]
             public List<string> ProjectIds { get; set; }
 
             /// <summary>

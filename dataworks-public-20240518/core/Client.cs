@@ -4094,7 +4094,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Specify the workspace by using ProjectId or ProjectIdentifier, and set the flow name by using BusinessName. You can also specify the flow description, owner, and business flow type during creation.</para>
+        /// <para>Specify the workspace by using ProjectId or ProjectIdentifier, and set the workflow name by using BusinessName. You can also specify the workflow description, owner, and workflow type during creation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4161,7 +4161,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Specify the workspace by using ProjectId or ProjectIdentifier, and set the flow name by using BusinessName. You can also specify the flow description, owner, and business flow type during creation.</para>
+        /// <para>Specify the workspace by using ProjectId or ProjectIdentifier, and set the workflow name by using BusinessName. You can also specify the workflow description, owner, and workflow type during creation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4228,7 +4228,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Specify the workspace by using ProjectId or ProjectIdentifier, and set the flow name by using BusinessName. You can also specify the flow description, owner, and business flow type during creation.</para>
+        /// <para>Specify the workspace by using ProjectId or ProjectIdentifier, and set the workflow name by using BusinessName. You can also specify the workflow description, owner, and workflow type during creation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4251,7 +4251,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Specify the workspace by using ProjectId or ProjectIdentifier, and set the flow name by using BusinessName. You can also specify the flow description, owner, and business flow type during creation.</para>
+        /// <para>Specify the workspace by using ProjectId or ProjectIdentifier, and set the workflow name by using BusinessName. You can also specify the workflow description, owner, and workflow type during creation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9494,7 +9494,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Use FileName and FileType to specify the file name and type. You can also provide the folder path, file content, and scheduling configuration. For automatic creation of missing folders, configure the Settings for CreateFolderIfNotExists.</para>
+        /// <para>Use FileName and FileType to specify the file name and type. You can also provide the folder path, file content, and scheduling configuration. To automatically create missing folders, set CreateFolderIfNotExists to true.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9677,7 +9677,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Use FileName and FileType to specify the file name and type. You can also provide the folder path, file content, and scheduling configuration. For automatic creation of missing folders, configure the Settings for CreateFolderIfNotExists.</para>
+        /// <para>Use FileName and FileType to specify the file name and type. You can also provide the folder path, file content, and scheduling configuration. To automatically create missing folders, set CreateFolderIfNotExists to true.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9860,7 +9860,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Use FileName and FileType to specify the file name and type. You can also provide the folder path, file content, and scheduling configuration. For automatic creation of missing folders, configure the Settings for CreateFolderIfNotExists.</para>
+        /// <para>Use FileName and FileType to specify the file name and type. You can also provide the folder path, file content, and scheduling configuration. To automatically create missing folders, set CreateFolderIfNotExists to true.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9883,7 +9883,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Use FileName and FileType to specify the file name and type. You can also provide the folder path, file content, and scheduling configuration. For automatic creation of missing folders, configure the Settings for CreateFolderIfNotExists.</para>
+        /// <para>Use FileName and FileType to specify the file name and type. You can also provide the folder path, file content, and scheduling configuration. To automatically create missing folders, set CreateFolderIfNotExists to true.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15129,7 +15129,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a data development resource file from a user-specified file, such as a JAR, Python, archive, or file.</para>
+        /// <para>Creates a resource file in DataStudio from a file that you specify, such as a JAR file, Python file, archive, or other file.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -15220,7 +15220,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a data development resource file from a user-specified file, such as a JAR, Python, archive, or file.</para>
+        /// <para>Creates a resource file in DataStudio from a file that you specify, such as a JAR file, Python file, archive, or other file.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -15311,7 +15311,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a data development resource file from a user-specified file, such as a JAR, Python, archive, or file.</para>
+        /// <para>Creates a resource file in DataStudio from a file that you specify, such as a JAR file, Python file, archive, or other file.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -15334,7 +15334,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a data development resource file from a user-specified file, such as a JAR, Python, archive, or file.</para>
+        /// <para>Creates a resource file in DataStudio from a file that you specify, such as a JAR file, Python file, archive, or other file.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -18061,12 +18061,12 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a business flow.</para>
+        /// <para>Deletes a workflow.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Uses BusinessId to locate the business process to be deleted. You can specify the workspace by using ProjectId or ProjectIdentifier. Before calling this operation, you can call GetBusiness to query the target process.</para>
+        /// <para>Use BusinessId to identify the workflow to be deleted. You can specify the workspace by using ProjectId or ProjectIdentifier. Before calling this operation, you can call GetBusiness to query the target workflow.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -18116,12 +18116,12 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a business flow.</para>
+        /// <para>Deletes a workflow.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Uses BusinessId to locate the business process to be deleted. You can specify the workspace by using ProjectId or ProjectIdentifier. Before calling this operation, you can call GetBusiness to query the target process.</para>
+        /// <para>Use BusinessId to identify the workflow to be deleted. You can specify the workspace by using ProjectId or ProjectIdentifier. Before calling this operation, you can call GetBusiness to query the target workflow.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -18171,12 +18171,12 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a business flow.</para>
+        /// <para>Deletes a workflow.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Uses BusinessId to locate the business process to be deleted. You can specify the workspace by using ProjectId or ProjectIdentifier. Before calling this operation, you can call GetBusiness to query the target process.</para>
+        /// <para>Use BusinessId to identify the workflow to be deleted. You can specify the workspace by using ProjectId or ProjectIdentifier. Before calling this operation, you can call GetBusiness to query the target workflow.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -18194,12 +18194,12 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a business flow.</para>
+        /// <para>Deletes a workflow.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Uses BusinessId to locate the business process to be deleted. You can specify the workspace by using ProjectId or ProjectIdentifier. Before calling this operation, you can call GetBusiness to query the target process.</para>
+        /// <para>Use BusinessId to identify the workflow to be deleted. You can specify the workspace by using ProjectId or ProjectIdentifier. Before calling this operation, you can call GetBusiness to query the target workflow.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -21217,7 +21217,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a folder in Data Studio.</para>
+        /// <para>Deletes a folder in DataStudio.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -21272,7 +21272,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a folder in Data Studio.</para>
+        /// <para>Deletes a folder in DataStudio.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -21327,7 +21327,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a folder in Data Studio.</para>
+        /// <para>Deletes a folder in DataStudio.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -21350,7 +21350,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a folder in Data Studio.</para>
+        /// <para>Deletes a folder in DataStudio.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -26577,23 +26577,23 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Dissociates a specified workspace from a workspace-level extension.</para>
+        /// <para>Unbinds a workspace-level extension from the specified workspace.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before using a custom extension, confirm that the target region supports this feature and that <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions">DataWorks Enterprise Edition</a> is activated. The caller must have access to the target workspace and the extension operation permissions for the workspace or tenant, such as a workspace administrator or tenant administrator. When using a RAM identity, the <c>dataworks:DisableProjectExtension</c> operation permission is also required.
-        /// <b>Confirm the impact scope before disabling.</b> Disabling a strictly controlled extension requires tenant-level operation permissions. If the extension is globally enabled, successfully dissociating it from the specified workspace also clears its global enablement flag. Independent enablement relationships in other workspaces are retained. Confirm with the tenant administrator first.</para>
+        /// <para>Before you use custom extensions, make sure that the target region supports this feature and that you have activated <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions">DataWorks Enterprise Edition</a>. The caller must have access to the target workspace and permissions to manage extensions at the workspace or tenant level, such as those granted to workspace administrators or tenant administrators. If you use a RAM identity, the <c>dataworks:DisableProjectExtension</c> permission is also required.
+        /// <b>Confirm the scope of impact before disabling an extension.</b> Disabling a strictly controlled extension requires tenant-level operation permissions. If the extension is globally enabled, successfully disabling it in the specified workspace also clears its global enablement flag. Independent enablement settings for other workspaces are retained. Confirm with the tenant administrator first.</para>
         /// <ol>
-        /// <item><description>Call ListEnabledExtensionsForProject to query the target workspace and events, and record the <c>ExtensionCode</c> of the extension to be disabled.</description></item>
-        /// <item><description>Pass in <c>ProjectId</c> and <c>ExtensionCode</c>. This operation dissociates the workspace binding. You do not need to specify events one by one. The extension can remain online after being disabled.</description></item>
-        /// <item><description>After disabling the extension, there may be a short delay in query results. To confirm the operation result, call ListEnabledExtensionsForProject again after a while. Use the same workspace, event, and file type as before disabling, and check whether the returned <c>Extensions</c> no longer contains the target <c>ExtensionCode</c>. If multiple events are bound, check them separately.
+        /// <item><description>Call ListEnabledExtensionsForProject to query the target workspace and event, and record the <c>ExtensionCode</c> of the extension to disable.</description></item>
+        /// <item><description>Specify <c>ProjectId</c> and <c>ExtensionCode</c>. This operation removes the workspace binding. You do not need to specify each event individually. The extension can remain online after it is disabled in the workspace.</description></item>
+        /// <item><description>After you disable the extension, there may be a short delay before the change appears in the query results. To confirm the result, call ListEnabledExtensionsForProject again after a short interval. Use the same workspace, event, and file type as before, and check whether the returned <c>Extensions</c> list no longer contains the target <c>ExtensionCode</c>. If the extension is bound to multiple events, check each event separately.
         /// You can specify only one workspace per request. For batch operations, call the operation separately for each workspace on the client side, and record the result and RequestId of each call.
-        /// <b>Common issues and solutions</b></description></item>
+        /// <b>FAQ and troubleshooting</b></description></item>
         /// </ol>
         /// <list type="bullet">
-        /// <item><description>If a permission denied error occurs, check the RAM authorization, workspace access permissions, and extension management permissions for the disable operation. If the extension is strictly controlled, contact the tenant administrator.</description></item>
-        /// <item><description>If the request times out, query the result by using the same workspace and event first to avoid repeated operations.</description></item>
+        /// <item><description>If a permission error occurs, check the RAM authorization for the disable operation, workspace access permissions, and extension management permissions. If the extension is strictly controlled, contact the tenant administrator.</description></item>
+        /// <item><description>If the request times out, first query the result using the same workspace and event to avoid repeating the operation.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -26640,23 +26640,23 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Dissociates a specified workspace from a workspace-level extension.</para>
+        /// <para>Unbinds a workspace-level extension from the specified workspace.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before using a custom extension, confirm that the target region supports this feature and that <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions">DataWorks Enterprise Edition</a> is activated. The caller must have access to the target workspace and the extension operation permissions for the workspace or tenant, such as a workspace administrator or tenant administrator. When using a RAM identity, the <c>dataworks:DisableProjectExtension</c> operation permission is also required.
-        /// <b>Confirm the impact scope before disabling.</b> Disabling a strictly controlled extension requires tenant-level operation permissions. If the extension is globally enabled, successfully dissociating it from the specified workspace also clears its global enablement flag. Independent enablement relationships in other workspaces are retained. Confirm with the tenant administrator first.</para>
+        /// <para>Before you use custom extensions, make sure that the target region supports this feature and that you have activated <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions">DataWorks Enterprise Edition</a>. The caller must have access to the target workspace and permissions to manage extensions at the workspace or tenant level, such as those granted to workspace administrators or tenant administrators. If you use a RAM identity, the <c>dataworks:DisableProjectExtension</c> permission is also required.
+        /// <b>Confirm the scope of impact before disabling an extension.</b> Disabling a strictly controlled extension requires tenant-level operation permissions. If the extension is globally enabled, successfully disabling it in the specified workspace also clears its global enablement flag. Independent enablement settings for other workspaces are retained. Confirm with the tenant administrator first.</para>
         /// <ol>
-        /// <item><description>Call ListEnabledExtensionsForProject to query the target workspace and events, and record the <c>ExtensionCode</c> of the extension to be disabled.</description></item>
-        /// <item><description>Pass in <c>ProjectId</c> and <c>ExtensionCode</c>. This operation dissociates the workspace binding. You do not need to specify events one by one. The extension can remain online after being disabled.</description></item>
-        /// <item><description>After disabling the extension, there may be a short delay in query results. To confirm the operation result, call ListEnabledExtensionsForProject again after a while. Use the same workspace, event, and file type as before disabling, and check whether the returned <c>Extensions</c> no longer contains the target <c>ExtensionCode</c>. If multiple events are bound, check them separately.
+        /// <item><description>Call ListEnabledExtensionsForProject to query the target workspace and event, and record the <c>ExtensionCode</c> of the extension to disable.</description></item>
+        /// <item><description>Specify <c>ProjectId</c> and <c>ExtensionCode</c>. This operation removes the workspace binding. You do not need to specify each event individually. The extension can remain online after it is disabled in the workspace.</description></item>
+        /// <item><description>After you disable the extension, there may be a short delay before the change appears in the query results. To confirm the result, call ListEnabledExtensionsForProject again after a short interval. Use the same workspace, event, and file type as before, and check whether the returned <c>Extensions</c> list no longer contains the target <c>ExtensionCode</c>. If the extension is bound to multiple events, check each event separately.
         /// You can specify only one workspace per request. For batch operations, call the operation separately for each workspace on the client side, and record the result and RequestId of each call.
-        /// <b>Common issues and solutions</b></description></item>
+        /// <b>FAQ and troubleshooting</b></description></item>
         /// </ol>
         /// <list type="bullet">
-        /// <item><description>If a permission denied error occurs, check the RAM authorization, workspace access permissions, and extension management permissions for the disable operation. If the extension is strictly controlled, contact the tenant administrator.</description></item>
-        /// <item><description>If the request times out, query the result by using the same workspace and event first to avoid repeated operations.</description></item>
+        /// <item><description>If a permission error occurs, check the RAM authorization for the disable operation, workspace access permissions, and extension management permissions. If the extension is strictly controlled, contact the tenant administrator.</description></item>
+        /// <item><description>If the request times out, first query the result using the same workspace and event to avoid repeating the operation.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -26703,23 +26703,23 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Dissociates a specified workspace from a workspace-level extension.</para>
+        /// <para>Unbinds a workspace-level extension from the specified workspace.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before using a custom extension, confirm that the target region supports this feature and that <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions">DataWorks Enterprise Edition</a> is activated. The caller must have access to the target workspace and the extension operation permissions for the workspace or tenant, such as a workspace administrator or tenant administrator. When using a RAM identity, the <c>dataworks:DisableProjectExtension</c> operation permission is also required.
-        /// <b>Confirm the impact scope before disabling.</b> Disabling a strictly controlled extension requires tenant-level operation permissions. If the extension is globally enabled, successfully dissociating it from the specified workspace also clears its global enablement flag. Independent enablement relationships in other workspaces are retained. Confirm with the tenant administrator first.</para>
+        /// <para>Before you use custom extensions, make sure that the target region supports this feature and that you have activated <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions">DataWorks Enterprise Edition</a>. The caller must have access to the target workspace and permissions to manage extensions at the workspace or tenant level, such as those granted to workspace administrators or tenant administrators. If you use a RAM identity, the <c>dataworks:DisableProjectExtension</c> permission is also required.
+        /// <b>Confirm the scope of impact before disabling an extension.</b> Disabling a strictly controlled extension requires tenant-level operation permissions. If the extension is globally enabled, successfully disabling it in the specified workspace also clears its global enablement flag. Independent enablement settings for other workspaces are retained. Confirm with the tenant administrator first.</para>
         /// <ol>
-        /// <item><description>Call ListEnabledExtensionsForProject to query the target workspace and events, and record the <c>ExtensionCode</c> of the extension to be disabled.</description></item>
-        /// <item><description>Pass in <c>ProjectId</c> and <c>ExtensionCode</c>. This operation dissociates the workspace binding. You do not need to specify events one by one. The extension can remain online after being disabled.</description></item>
-        /// <item><description>After disabling the extension, there may be a short delay in query results. To confirm the operation result, call ListEnabledExtensionsForProject again after a while. Use the same workspace, event, and file type as before disabling, and check whether the returned <c>Extensions</c> no longer contains the target <c>ExtensionCode</c>. If multiple events are bound, check them separately.
+        /// <item><description>Call ListEnabledExtensionsForProject to query the target workspace and event, and record the <c>ExtensionCode</c> of the extension to disable.</description></item>
+        /// <item><description>Specify <c>ProjectId</c> and <c>ExtensionCode</c>. This operation removes the workspace binding. You do not need to specify each event individually. The extension can remain online after it is disabled in the workspace.</description></item>
+        /// <item><description>After you disable the extension, there may be a short delay before the change appears in the query results. To confirm the result, call ListEnabledExtensionsForProject again after a short interval. Use the same workspace, event, and file type as before, and check whether the returned <c>Extensions</c> list no longer contains the target <c>ExtensionCode</c>. If the extension is bound to multiple events, check each event separately.
         /// You can specify only one workspace per request. For batch operations, call the operation separately for each workspace on the client side, and record the result and RequestId of each call.
-        /// <b>Common issues and solutions</b></description></item>
+        /// <b>FAQ and troubleshooting</b></description></item>
         /// </ol>
         /// <list type="bullet">
-        /// <item><description>If a permission denied error occurs, check the RAM authorization, workspace access permissions, and extension management permissions for the disable operation. If the extension is strictly controlled, contact the tenant administrator.</description></item>
-        /// <item><description>If the request times out, query the result by using the same workspace and event first to avoid repeated operations.</description></item>
+        /// <item><description>If a permission error occurs, check the RAM authorization for the disable operation, workspace access permissions, and extension management permissions. If the extension is strictly controlled, contact the tenant administrator.</description></item>
+        /// <item><description>If the request times out, first query the result using the same workspace and event to avoid repeating the operation.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -26738,23 +26738,23 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Dissociates a specified workspace from a workspace-level extension.</para>
+        /// <para>Unbinds a workspace-level extension from the specified workspace.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before using a custom extension, confirm that the target region supports this feature and that <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions">DataWorks Enterprise Edition</a> is activated. The caller must have access to the target workspace and the extension operation permissions for the workspace or tenant, such as a workspace administrator or tenant administrator. When using a RAM identity, the <c>dataworks:DisableProjectExtension</c> operation permission is also required.
-        /// <b>Confirm the impact scope before disabling.</b> Disabling a strictly controlled extension requires tenant-level operation permissions. If the extension is globally enabled, successfully dissociating it from the specified workspace also clears its global enablement flag. Independent enablement relationships in other workspaces are retained. Confirm with the tenant administrator first.</para>
+        /// <para>Before you use custom extensions, make sure that the target region supports this feature and that you have activated <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions">DataWorks Enterprise Edition</a>. The caller must have access to the target workspace and permissions to manage extensions at the workspace or tenant level, such as those granted to workspace administrators or tenant administrators. If you use a RAM identity, the <c>dataworks:DisableProjectExtension</c> permission is also required.
+        /// <b>Confirm the scope of impact before disabling an extension.</b> Disabling a strictly controlled extension requires tenant-level operation permissions. If the extension is globally enabled, successfully disabling it in the specified workspace also clears its global enablement flag. Independent enablement settings for other workspaces are retained. Confirm with the tenant administrator first.</para>
         /// <ol>
-        /// <item><description>Call ListEnabledExtensionsForProject to query the target workspace and events, and record the <c>ExtensionCode</c> of the extension to be disabled.</description></item>
-        /// <item><description>Pass in <c>ProjectId</c> and <c>ExtensionCode</c>. This operation dissociates the workspace binding. You do not need to specify events one by one. The extension can remain online after being disabled.</description></item>
-        /// <item><description>After disabling the extension, there may be a short delay in query results. To confirm the operation result, call ListEnabledExtensionsForProject again after a while. Use the same workspace, event, and file type as before disabling, and check whether the returned <c>Extensions</c> no longer contains the target <c>ExtensionCode</c>. If multiple events are bound, check them separately.
+        /// <item><description>Call ListEnabledExtensionsForProject to query the target workspace and event, and record the <c>ExtensionCode</c> of the extension to disable.</description></item>
+        /// <item><description>Specify <c>ProjectId</c> and <c>ExtensionCode</c>. This operation removes the workspace binding. You do not need to specify each event individually. The extension can remain online after it is disabled in the workspace.</description></item>
+        /// <item><description>After you disable the extension, there may be a short delay before the change appears in the query results. To confirm the result, call ListEnabledExtensionsForProject again after a short interval. Use the same workspace, event, and file type as before, and check whether the returned <c>Extensions</c> list no longer contains the target <c>ExtensionCode</c>. If the extension is bound to multiple events, check each event separately.
         /// You can specify only one workspace per request. For batch operations, call the operation separately for each workspace on the client side, and record the result and RequestId of each call.
-        /// <b>Common issues and solutions</b></description></item>
+        /// <b>FAQ and troubleshooting</b></description></item>
         /// </ol>
         /// <list type="bullet">
-        /// <item><description>If a permission denied error occurs, check the RAM authorization, workspace access permissions, and extension management permissions for the disable operation. If the extension is strictly controlled, contact the tenant administrator.</description></item>
-        /// <item><description>If the request times out, query the result by using the same workspace and event first to avoid repeated operations.</description></item>
+        /// <item><description>If a permission error occurs, check the RAM authorization for the disable operation, workspace access permissions, and extension management permissions. If the extension is strictly controlled, contact the tenant administrator.</description></item>
+        /// <item><description>If the request times out, first query the result using the same workspace and event to avoid repeating the operation.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -27738,18 +27738,18 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you use a custom extension program, confirm that the target region supports this feature and that <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions">DataWorks Enterprise Edition</a> is activated. The caller must have access to the target workspace and have permissions to manage extensions for the workspace or tenant, such as a workspace administrator with storage management permissions or a tenant administrator. If you use a RAM identity, you must also be granted the <c>dataworks:EnableProjectExtension</c> permission.</para>
+        /// <para>Before you use custom extensions, make sure that the target region supports this feature and that you have activated <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions">DataWorks Enterprise Edition</a>. The caller must have access to the target workspace and permissions to manage extensions at the workspace or tenant level, such as those granted to workspace administrators or tenant administrators. If you use a RAM identity, the <c>dataworks:EnableProjectExtension</c> permission is also required.</para>
         /// <ol>
-        /// <item><description>Call ListExtensions to obtain the <c>ExtensionCode</c> of the custom extension, and then call GetExtension to check the online status and bound events. Use a workspace-level extension that applies to the target workspace. Calling this operation for a tenant-level extension may return a success response, but no workspace binding is created.</description></item>
-        /// <item><description>Specify <c>ProjectId</c> and <c>ExtensionCode</c>. If the extension configuration explicitly prohibits the use of the extension in the workspace, the enabling operation fails.</description></item>
-        /// <item><description>After you enable the extension, a short delay may occur before the query results are updated. To confirm the operation result, we recommend that you wait for a period of time and then call ListEnabledExtensionsForProject again. Specify the same workspace ID and target event code, such as <c>commit-file</c>. If file type restrictions are configured, also specify <c>FileType</c>. Even if the request is successful, check whether the returned <c>Extensions</c> for the event contains the target <c>ExtensionCode</c>.
-        /// An enabling operation establishes a binding between the workspace and the extension program, which applies to conditional events that are bound to the extension program. The enabling operation does not bring an extension program in testing online. For extension programs under strict control, the tenant administrator must check the control policy first to prevent repeated enabling operations from changing the control status.
-        /// You can specify only one workspace in each request. For batch operations, call this operation separately for each workspace on the client and record the result and RequestId of each call.
+        /// <item><description>Call ListExtensions to obtain the <c>ExtensionCode</c> of the custom extension, and then call GetExtension to check its online status and bound events. Use a workspace-level extension that applies to the target workspace. Calling this operation for a tenant-level extension may succeed without creating a workspace binding.</description></item>
+        /// <item><description>Specify <c>ProjectId</c> and <c>ExtensionCode</c>. If the extension configuration explicitly prohibits its use in the workspace, the enable operation fails.</description></item>
+        /// <item><description>After you enable the extension, there may be a short delay before the change appears in the query results. To confirm the result, call ListEnabledExtensionsForProject again after a short interval. Specify the same workspace ID and target event code, such as <c>commit-file</c>. If file type restrictions are configured, also specify <c>FileType</c>. Even if the request succeeds, check whether the returned <c>Extensions</c> list for the event contains the target <c>ExtensionCode</c>.
+        /// Enabling an extension establishes a binding between the workspace and the extension. The binding applies to events that are bound to the extension and meet the applicable conditions. Enabling an extension does not publish an extension that is still in testing. For strictly controlled extensions, have the tenant administrator check the control policy first to prevent repeated enable operations from changing the control status.
+        /// You can specify only one workspace per request. For batch operations, call the operation separately for each workspace on the client side, and record the result and RequestId of each call.
         /// <b>FAQ and troubleshooting</b></description></item>
         /// </ol>
         /// <list type="bullet">
-        /// <item><description>If the target code cannot be found after the extension is enabled, check the online status, event code, file type, and workspace restrictions.</description></item>
-        /// <item><description>If the request times out, check the current status of the extension and the effective status of the target event before you decide whether to retry.</description></item>
+        /// <item><description>If the target code cannot be found after you enable the extension, check its online status, the event code, the file type, and workspace restrictions.</description></item>
+        /// <item><description>If the request times out, check the current status of the extension and whether it applies to the target event before you decide whether to retry.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -27801,18 +27801,18 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you use a custom extension program, confirm that the target region supports this feature and that <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions">DataWorks Enterprise Edition</a> is activated. The caller must have access to the target workspace and have permissions to manage extensions for the workspace or tenant, such as a workspace administrator with storage management permissions or a tenant administrator. If you use a RAM identity, you must also be granted the <c>dataworks:EnableProjectExtension</c> permission.</para>
+        /// <para>Before you use custom extensions, make sure that the target region supports this feature and that you have activated <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions">DataWorks Enterprise Edition</a>. The caller must have access to the target workspace and permissions to manage extensions at the workspace or tenant level, such as those granted to workspace administrators or tenant administrators. If you use a RAM identity, the <c>dataworks:EnableProjectExtension</c> permission is also required.</para>
         /// <ol>
-        /// <item><description>Call ListExtensions to obtain the <c>ExtensionCode</c> of the custom extension, and then call GetExtension to check the online status and bound events. Use a workspace-level extension that applies to the target workspace. Calling this operation for a tenant-level extension may return a success response, but no workspace binding is created.</description></item>
-        /// <item><description>Specify <c>ProjectId</c> and <c>ExtensionCode</c>. If the extension configuration explicitly prohibits the use of the extension in the workspace, the enabling operation fails.</description></item>
-        /// <item><description>After you enable the extension, a short delay may occur before the query results are updated. To confirm the operation result, we recommend that you wait for a period of time and then call ListEnabledExtensionsForProject again. Specify the same workspace ID and target event code, such as <c>commit-file</c>. If file type restrictions are configured, also specify <c>FileType</c>. Even if the request is successful, check whether the returned <c>Extensions</c> for the event contains the target <c>ExtensionCode</c>.
-        /// An enabling operation establishes a binding between the workspace and the extension program, which applies to conditional events that are bound to the extension program. The enabling operation does not bring an extension program in testing online. For extension programs under strict control, the tenant administrator must check the control policy first to prevent repeated enabling operations from changing the control status.
-        /// You can specify only one workspace in each request. For batch operations, call this operation separately for each workspace on the client and record the result and RequestId of each call.
+        /// <item><description>Call ListExtensions to obtain the <c>ExtensionCode</c> of the custom extension, and then call GetExtension to check its online status and bound events. Use a workspace-level extension that applies to the target workspace. Calling this operation for a tenant-level extension may succeed without creating a workspace binding.</description></item>
+        /// <item><description>Specify <c>ProjectId</c> and <c>ExtensionCode</c>. If the extension configuration explicitly prohibits its use in the workspace, the enable operation fails.</description></item>
+        /// <item><description>After you enable the extension, there may be a short delay before the change appears in the query results. To confirm the result, call ListEnabledExtensionsForProject again after a short interval. Specify the same workspace ID and target event code, such as <c>commit-file</c>. If file type restrictions are configured, also specify <c>FileType</c>. Even if the request succeeds, check whether the returned <c>Extensions</c> list for the event contains the target <c>ExtensionCode</c>.
+        /// Enabling an extension establishes a binding between the workspace and the extension. The binding applies to events that are bound to the extension and meet the applicable conditions. Enabling an extension does not publish an extension that is still in testing. For strictly controlled extensions, have the tenant administrator check the control policy first to prevent repeated enable operations from changing the control status.
+        /// You can specify only one workspace per request. For batch operations, call the operation separately for each workspace on the client side, and record the result and RequestId of each call.
         /// <b>FAQ and troubleshooting</b></description></item>
         /// </ol>
         /// <list type="bullet">
-        /// <item><description>If the target code cannot be found after the extension is enabled, check the online status, event code, file type, and workspace restrictions.</description></item>
-        /// <item><description>If the request times out, check the current status of the extension and the effective status of the target event before you decide whether to retry.</description></item>
+        /// <item><description>If the target code cannot be found after you enable the extension, check its online status, the event code, the file type, and workspace restrictions.</description></item>
+        /// <item><description>If the request times out, check the current status of the extension and whether it applies to the target event before you decide whether to retry.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -27864,18 +27864,18 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you use a custom extension program, confirm that the target region supports this feature and that <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions">DataWorks Enterprise Edition</a> is activated. The caller must have access to the target workspace and have permissions to manage extensions for the workspace or tenant, such as a workspace administrator with storage management permissions or a tenant administrator. If you use a RAM identity, you must also be granted the <c>dataworks:EnableProjectExtension</c> permission.</para>
+        /// <para>Before you use custom extensions, make sure that the target region supports this feature and that you have activated <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions">DataWorks Enterprise Edition</a>. The caller must have access to the target workspace and permissions to manage extensions at the workspace or tenant level, such as those granted to workspace administrators or tenant administrators. If you use a RAM identity, the <c>dataworks:EnableProjectExtension</c> permission is also required.</para>
         /// <ol>
-        /// <item><description>Call ListExtensions to obtain the <c>ExtensionCode</c> of the custom extension, and then call GetExtension to check the online status and bound events. Use a workspace-level extension that applies to the target workspace. Calling this operation for a tenant-level extension may return a success response, but no workspace binding is created.</description></item>
-        /// <item><description>Specify <c>ProjectId</c> and <c>ExtensionCode</c>. If the extension configuration explicitly prohibits the use of the extension in the workspace, the enabling operation fails.</description></item>
-        /// <item><description>After you enable the extension, a short delay may occur before the query results are updated. To confirm the operation result, we recommend that you wait for a period of time and then call ListEnabledExtensionsForProject again. Specify the same workspace ID and target event code, such as <c>commit-file</c>. If file type restrictions are configured, also specify <c>FileType</c>. Even if the request is successful, check whether the returned <c>Extensions</c> for the event contains the target <c>ExtensionCode</c>.
-        /// An enabling operation establishes a binding between the workspace and the extension program, which applies to conditional events that are bound to the extension program. The enabling operation does not bring an extension program in testing online. For extension programs under strict control, the tenant administrator must check the control policy first to prevent repeated enabling operations from changing the control status.
-        /// You can specify only one workspace in each request. For batch operations, call this operation separately for each workspace on the client and record the result and RequestId of each call.
+        /// <item><description>Call ListExtensions to obtain the <c>ExtensionCode</c> of the custom extension, and then call GetExtension to check its online status and bound events. Use a workspace-level extension that applies to the target workspace. Calling this operation for a tenant-level extension may succeed without creating a workspace binding.</description></item>
+        /// <item><description>Specify <c>ProjectId</c> and <c>ExtensionCode</c>. If the extension configuration explicitly prohibits its use in the workspace, the enable operation fails.</description></item>
+        /// <item><description>After you enable the extension, there may be a short delay before the change appears in the query results. To confirm the result, call ListEnabledExtensionsForProject again after a short interval. Specify the same workspace ID and target event code, such as <c>commit-file</c>. If file type restrictions are configured, also specify <c>FileType</c>. Even if the request succeeds, check whether the returned <c>Extensions</c> list for the event contains the target <c>ExtensionCode</c>.
+        /// Enabling an extension establishes a binding between the workspace and the extension. The binding applies to events that are bound to the extension and meet the applicable conditions. Enabling an extension does not publish an extension that is still in testing. For strictly controlled extensions, have the tenant administrator check the control policy first to prevent repeated enable operations from changing the control status.
+        /// You can specify only one workspace per request. For batch operations, call the operation separately for each workspace on the client side, and record the result and RequestId of each call.
         /// <b>FAQ and troubleshooting</b></description></item>
         /// </ol>
         /// <list type="bullet">
-        /// <item><description>If the target code cannot be found after the extension is enabled, check the online status, event code, file type, and workspace restrictions.</description></item>
-        /// <item><description>If the request times out, check the current status of the extension and the effective status of the target event before you decide whether to retry.</description></item>
+        /// <item><description>If the target code cannot be found after you enable the extension, check its online status, the event code, the file type, and workspace restrictions.</description></item>
+        /// <item><description>If the request times out, check the current status of the extension and whether it applies to the target event before you decide whether to retry.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -27899,18 +27899,18 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you use a custom extension program, confirm that the target region supports this feature and that <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions">DataWorks Enterprise Edition</a> is activated. The caller must have access to the target workspace and have permissions to manage extensions for the workspace or tenant, such as a workspace administrator with storage management permissions or a tenant administrator. If you use a RAM identity, you must also be granted the <c>dataworks:EnableProjectExtension</c> permission.</para>
+        /// <para>Before you use custom extensions, make sure that the target region supports this feature and that you have activated <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions">DataWorks Enterprise Edition</a>. The caller must have access to the target workspace and permissions to manage extensions at the workspace or tenant level, such as those granted to workspace administrators or tenant administrators. If you use a RAM identity, the <c>dataworks:EnableProjectExtension</c> permission is also required.</para>
         /// <ol>
-        /// <item><description>Call ListExtensions to obtain the <c>ExtensionCode</c> of the custom extension, and then call GetExtension to check the online status and bound events. Use a workspace-level extension that applies to the target workspace. Calling this operation for a tenant-level extension may return a success response, but no workspace binding is created.</description></item>
-        /// <item><description>Specify <c>ProjectId</c> and <c>ExtensionCode</c>. If the extension configuration explicitly prohibits the use of the extension in the workspace, the enabling operation fails.</description></item>
-        /// <item><description>After you enable the extension, a short delay may occur before the query results are updated. To confirm the operation result, we recommend that you wait for a period of time and then call ListEnabledExtensionsForProject again. Specify the same workspace ID and target event code, such as <c>commit-file</c>. If file type restrictions are configured, also specify <c>FileType</c>. Even if the request is successful, check whether the returned <c>Extensions</c> for the event contains the target <c>ExtensionCode</c>.
-        /// An enabling operation establishes a binding between the workspace and the extension program, which applies to conditional events that are bound to the extension program. The enabling operation does not bring an extension program in testing online. For extension programs under strict control, the tenant administrator must check the control policy first to prevent repeated enabling operations from changing the control status.
-        /// You can specify only one workspace in each request. For batch operations, call this operation separately for each workspace on the client and record the result and RequestId of each call.
+        /// <item><description>Call ListExtensions to obtain the <c>ExtensionCode</c> of the custom extension, and then call GetExtension to check its online status and bound events. Use a workspace-level extension that applies to the target workspace. Calling this operation for a tenant-level extension may succeed without creating a workspace binding.</description></item>
+        /// <item><description>Specify <c>ProjectId</c> and <c>ExtensionCode</c>. If the extension configuration explicitly prohibits its use in the workspace, the enable operation fails.</description></item>
+        /// <item><description>After you enable the extension, there may be a short delay before the change appears in the query results. To confirm the result, call ListEnabledExtensionsForProject again after a short interval. Specify the same workspace ID and target event code, such as <c>commit-file</c>. If file type restrictions are configured, also specify <c>FileType</c>. Even if the request succeeds, check whether the returned <c>Extensions</c> list for the event contains the target <c>ExtensionCode</c>.
+        /// Enabling an extension establishes a binding between the workspace and the extension. The binding applies to events that are bound to the extension and meet the applicable conditions. Enabling an extension does not publish an extension that is still in testing. For strictly controlled extensions, have the tenant administrator check the control policy first to prevent repeated enable operations from changing the control status.
+        /// You can specify only one workspace per request. For batch operations, call the operation separately for each workspace on the client side, and record the result and RequestId of each call.
         /// <b>FAQ and troubleshooting</b></description></item>
         /// </ol>
         /// <list type="bullet">
-        /// <item><description>If the target code cannot be found after the extension is enabled, check the online status, event code, file type, and workspace restrictions.</description></item>
-        /// <item><description>If the request times out, check the current status of the extension and the effective status of the target event before you decide whether to retry.</description></item>
+        /// <item><description>If the target code cannot be found after you enable the extension, check its online status, the event code, the file type, and workspace restrictions.</description></item>
+        /// <item><description>If the request times out, check the current status of the extension and whether it applies to the target event before you decide whether to retry.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -27934,9 +27934,9 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Prerequisites and common errors when you invoke the API</h2>
+        /// <h2>Prerequisites and common errors</h2>
         /// <list type="bullet">
-        /// <item><description>This API operation requires the tenant to have activated DataWorks Enterprise Edition or Ultimate Edition. If the edition is not activated, or the invoking account lacks access permissions to the target workspace, the API returns a 403 <c>Forbidden.Access</c> error (error code <c>9990010001</c>) with the error message <c>Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.</c></description></item>
+        /// <item><description>This API operation requires the tenant to have activated DataWorks Enterprise Edition or Flagship Edition. If the edition is not activated, or the invoking account lacks access permissions to the target workspace, the API returns a 403 <c>Forbidden.Access</c> error (error code <c>9990010001</c>) with the error message <c>Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.</c></description></item>
         /// </list>
         /// </description>
         /// 
@@ -28000,9 +28000,9 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Prerequisites and common errors when you invoke the API</h2>
+        /// <h2>Prerequisites and common errors</h2>
         /// <list type="bullet">
-        /// <item><description>This API operation requires the tenant to have activated DataWorks Enterprise Edition or Ultimate Edition. If the edition is not activated, or the invoking account lacks access permissions to the target workspace, the API returns a 403 <c>Forbidden.Access</c> error (error code <c>9990010001</c>) with the error message <c>Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.</c></description></item>
+        /// <item><description>This API operation requires the tenant to have activated DataWorks Enterprise Edition or Flagship Edition. If the edition is not activated, or the invoking account lacks access permissions to the target workspace, the API returns a 403 <c>Forbidden.Access</c> error (error code <c>9990010001</c>) with the error message <c>Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.</c></description></item>
         /// </list>
         /// </description>
         /// 
@@ -28066,9 +28066,9 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Prerequisites and common errors when you invoke the API</h2>
+        /// <h2>Prerequisites and common errors</h2>
         /// <list type="bullet">
-        /// <item><description>This API operation requires the tenant to have activated DataWorks Enterprise Edition or Ultimate Edition. If the edition is not activated, or the invoking account lacks access permissions to the target workspace, the API returns a 403 <c>Forbidden.Access</c> error (error code <c>9990010001</c>) with the error message <c>Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.</c></description></item>
+        /// <item><description>This API operation requires the tenant to have activated DataWorks Enterprise Edition or Flagship Edition. If the edition is not activated, or the invoking account lacks access permissions to the target workspace, the API returns a 403 <c>Forbidden.Access</c> error (error code <c>9990010001</c>) with the error message <c>Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.</c></description></item>
         /// </list>
         /// </description>
         /// 
@@ -28092,9 +28092,9 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Prerequisites and common errors when you invoke the API</h2>
+        /// <h2>Prerequisites and common errors</h2>
         /// <list type="bullet">
-        /// <item><description>This API operation requires the tenant to have activated DataWorks Enterprise Edition or Ultimate Edition. If the edition is not activated, or the invoking account lacks access permissions to the target workspace, the API returns a 403 <c>Forbidden.Access</c> error (error code <c>9990010001</c>) with the error message <c>Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.</c></description></item>
+        /// <item><description>This API operation requires the tenant to have activated DataWorks Enterprise Edition or Flagship Edition. If the edition is not activated, or the invoking account lacks access permissions to the target workspace, the API returns a 403 <c>Forbidden.Access</c> error (error code <c>9990010001</c>) with the error message <c>Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.</c></description></item>
         /// </list>
         /// </description>
         /// 
@@ -30342,7 +30342,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Locates the target business flow by using BusinessId. The returned Data includes the flow name, description, owner, and business flow type, which can be used to confirm the target to be updated or deleted.</para>
+        /// <para>Use BusinessId to identify the target workflow. The returned Data contains the workflow name, description, owner, and type, which you can use to confirm which workflow to update or delete.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -30397,7 +30397,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Locates the target business flow by using BusinessId. The returned Data includes the flow name, description, owner, and business flow type, which can be used to confirm the target to be updated or deleted.</para>
+        /// <para>Use BusinessId to identify the target workflow. The returned Data contains the workflow name, description, owner, and type, which you can use to confirm which workflow to update or delete.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -30452,7 +30452,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Locates the target business flow by using BusinessId. The returned Data includes the flow name, description, owner, and business flow type, which can be used to confirm the target to be updated or deleted.</para>
+        /// <para>Use BusinessId to identify the target workflow. The returned Data contains the workflow name, description, owner, and type, which you can use to confirm which workflow to update or delete.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -30475,7 +30475,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Locates the target business flow by using BusinessId. The returned Data includes the flow name, description, owner, and business flow type, which can be used to confirm the target to be updated or deleted.</para>
+        /// <para>Use BusinessId to identify the target workflow. The returned Data contains the workflow name, description, owner, and type, which you can use to confirm which workflow to update or delete.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -34806,9 +34806,9 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Invocation prerequisites and common errors</h2>
+        /// <h2>Prerequisites and common errors</h2>
         /// <list type="bullet">
-        /// <item><description>This operation requires the tenant to have activated DataWorks Enterprise Edition or Ultimate Edition. If the edition is not activated, or the invoking account lacks access permissions to the target workspace, the operation returns a 403 <c>Forbidden.Access</c> error (error code <c>9990010001</c>) with the error message <c>Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.</c></description></item>
+        /// <item><description>This operation requires the tenant to have activated DataWorks Enterprise Edition or Flagship Edition. If the edition is not activated, or the invoking account lacks access permissions to the target workspace, the operation returns a 403 <c>Forbidden.Access</c> error (error code <c>9990010001</c>) with the error message <c>Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.</c></description></item>
         /// </list>
         /// </description>
         /// 
@@ -34864,9 +34864,9 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Invocation prerequisites and common errors</h2>
+        /// <h2>Prerequisites and common errors</h2>
         /// <list type="bullet">
-        /// <item><description>This operation requires the tenant to have activated DataWorks Enterprise Edition or Ultimate Edition. If the edition is not activated, or the invoking account lacks access permissions to the target workspace, the operation returns a 403 <c>Forbidden.Access</c> error (error code <c>9990010001</c>) with the error message <c>Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.</c></description></item>
+        /// <item><description>This operation requires the tenant to have activated DataWorks Enterprise Edition or Flagship Edition. If the edition is not activated, or the invoking account lacks access permissions to the target workspace, the operation returns a 403 <c>Forbidden.Access</c> error (error code <c>9990010001</c>) with the error message <c>Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.</c></description></item>
         /// </list>
         /// </description>
         /// 
@@ -34922,9 +34922,9 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Invocation prerequisites and common errors</h2>
+        /// <h2>Prerequisites and common errors</h2>
         /// <list type="bullet">
-        /// <item><description>This operation requires the tenant to have activated DataWorks Enterprise Edition or Ultimate Edition. If the edition is not activated, or the invoking account lacks access permissions to the target workspace, the operation returns a 403 <c>Forbidden.Access</c> error (error code <c>9990010001</c>) with the error message <c>Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.</c></description></item>
+        /// <item><description>This operation requires the tenant to have activated DataWorks Enterprise Edition or Flagship Edition. If the edition is not activated, or the invoking account lacks access permissions to the target workspace, the operation returns a 403 <c>Forbidden.Access</c> error (error code <c>9990010001</c>) with the error message <c>Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.</c></description></item>
         /// </list>
         /// </description>
         /// 
@@ -34948,9 +34948,9 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Invocation prerequisites and common errors</h2>
+        /// <h2>Prerequisites and common errors</h2>
         /// <list type="bullet">
-        /// <item><description>This operation requires the tenant to have activated DataWorks Enterprise Edition or Ultimate Edition. If the edition is not activated, or the invoking account lacks access permissions to the target workspace, the operation returns a 403 <c>Forbidden.Access</c> error (error code <c>9990010001</c>) with the error message <c>Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.</c></description></item>
+        /// <item><description>This operation requires the tenant to have activated DataWorks Enterprise Edition or Flagship Edition. If the edition is not activated, or the invoking account lacks access permissions to the target workspace, the operation returns a 403 <c>Forbidden.Access</c> error (error code <c>9990010001</c>) with the error message <c>Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.</c></description></item>
         /// </list>
         /// </description>
         /// 
@@ -34974,13 +34974,13 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The minimum edition required for this query operation is DataWorks Basic Edition. Before using a custom extension, ensure that the feature is supported in the target region and that <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions">DataWorks Enterprise Edition</a> is activated.
-        /// You can call ListExtensions to obtain the codes of custom extensions for the current tenant. If no valid Extension object is returned, verify the code and the associated tenant. Even if the HTTP status code is 200, check whether Extension.ExtensionCode matches the request.
-        /// Status=1 indicates that the extension is online. After the extension goes online, you must still enable it in the target workspace. ProjectTesting refers only to the test workspace specified during registration. To confirm whether the extension takes effect when a file is submitted in a specific workspace, verify that commit-file is bound in BindEventList, and then call ListEnabledExtensionsForProject to query the workspace and event.
+        /// <para>The minimum edition required for this query operation is DataWorks Basic Edition. Before you use custom extensions, make sure that the target region supports this feature and that you have activated <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions">DataWorks Enterprise Edition</a>.
+        /// You can call the ListExtensions operation to obtain the codes of custom extensions in the current tenant. If no valid <c>Extension</c> object is returned, verify the code and the associated tenant. Even if the HTTP status code is 200, check whether <c>Extension.ExtensionCode</c> matches the request.
+        /// <c>Status=1</c> indicates that the extension is online. You must still enable it in the target workspace. <c>ProjectTesting</c> refers only to the test workspace specified during registration. To verify whether the extension applies when a file is submitted in a specific workspace, check whether <c>commit-file</c> is bound in <c>BindEventList</c>, and then call ListEnabledExtensionsForProject with the workspace and event.
         /// <b>FAQ and troubleshooting</b></para>
         /// <list type="bullet">
-        /// <item><description>If MissingExtensionCode is returned, check whether ExtensionCode is passed.</description></item>
-        /// <item><description>If the response is successful but no Extension object is returned, verify the tenant and the code. When querying events, use the EventCode in BindEventList to avoid misusing CategoryCode.</description></item>
+        /// <item><description>If <c>MissingExtensionCode</c> is returned, check whether ExtensionCode was specified.</description></item>
+        /// <item><description>If the operation succeeds but no Extension object is returned, verify the tenant and the code. To check an event, use EventCode from BindEventList instead of CategoryCode.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -35028,13 +35028,13 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The minimum edition required for this query operation is DataWorks Basic Edition. Before using a custom extension, ensure that the feature is supported in the target region and that <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions">DataWorks Enterprise Edition</a> is activated.
-        /// You can call ListExtensions to obtain the codes of custom extensions for the current tenant. If no valid Extension object is returned, verify the code and the associated tenant. Even if the HTTP status code is 200, check whether Extension.ExtensionCode matches the request.
-        /// Status=1 indicates that the extension is online. After the extension goes online, you must still enable it in the target workspace. ProjectTesting refers only to the test workspace specified during registration. To confirm whether the extension takes effect when a file is submitted in a specific workspace, verify that commit-file is bound in BindEventList, and then call ListEnabledExtensionsForProject to query the workspace and event.
+        /// <para>The minimum edition required for this query operation is DataWorks Basic Edition. Before you use custom extensions, make sure that the target region supports this feature and that you have activated <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions">DataWorks Enterprise Edition</a>.
+        /// You can call the ListExtensions operation to obtain the codes of custom extensions in the current tenant. If no valid <c>Extension</c> object is returned, verify the code and the associated tenant. Even if the HTTP status code is 200, check whether <c>Extension.ExtensionCode</c> matches the request.
+        /// <c>Status=1</c> indicates that the extension is online. You must still enable it in the target workspace. <c>ProjectTesting</c> refers only to the test workspace specified during registration. To verify whether the extension applies when a file is submitted in a specific workspace, check whether <c>commit-file</c> is bound in <c>BindEventList</c>, and then call ListEnabledExtensionsForProject with the workspace and event.
         /// <b>FAQ and troubleshooting</b></para>
         /// <list type="bullet">
-        /// <item><description>If MissingExtensionCode is returned, check whether ExtensionCode is passed.</description></item>
-        /// <item><description>If the response is successful but no Extension object is returned, verify the tenant and the code. When querying events, use the EventCode in BindEventList to avoid misusing CategoryCode.</description></item>
+        /// <item><description>If <c>MissingExtensionCode</c> is returned, check whether ExtensionCode was specified.</description></item>
+        /// <item><description>If the operation succeeds but no Extension object is returned, verify the tenant and the code. To check an event, use EventCode from BindEventList instead of CategoryCode.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -35082,13 +35082,13 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The minimum edition required for this query operation is DataWorks Basic Edition. Before using a custom extension, ensure that the feature is supported in the target region and that <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions">DataWorks Enterprise Edition</a> is activated.
-        /// You can call ListExtensions to obtain the codes of custom extensions for the current tenant. If no valid Extension object is returned, verify the code and the associated tenant. Even if the HTTP status code is 200, check whether Extension.ExtensionCode matches the request.
-        /// Status=1 indicates that the extension is online. After the extension goes online, you must still enable it in the target workspace. ProjectTesting refers only to the test workspace specified during registration. To confirm whether the extension takes effect when a file is submitted in a specific workspace, verify that commit-file is bound in BindEventList, and then call ListEnabledExtensionsForProject to query the workspace and event.
+        /// <para>The minimum edition required for this query operation is DataWorks Basic Edition. Before you use custom extensions, make sure that the target region supports this feature and that you have activated <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions">DataWorks Enterprise Edition</a>.
+        /// You can call the ListExtensions operation to obtain the codes of custom extensions in the current tenant. If no valid <c>Extension</c> object is returned, verify the code and the associated tenant. Even if the HTTP status code is 200, check whether <c>Extension.ExtensionCode</c> matches the request.
+        /// <c>Status=1</c> indicates that the extension is online. You must still enable it in the target workspace. <c>ProjectTesting</c> refers only to the test workspace specified during registration. To verify whether the extension applies when a file is submitted in a specific workspace, check whether <c>commit-file</c> is bound in <c>BindEventList</c>, and then call ListEnabledExtensionsForProject with the workspace and event.
         /// <b>FAQ and troubleshooting</b></para>
         /// <list type="bullet">
-        /// <item><description>If MissingExtensionCode is returned, check whether ExtensionCode is passed.</description></item>
-        /// <item><description>If the response is successful but no Extension object is returned, verify the tenant and the code. When querying events, use the EventCode in BindEventList to avoid misusing CategoryCode.</description></item>
+        /// <item><description>If <c>MissingExtensionCode</c> is returned, check whether ExtensionCode was specified.</description></item>
+        /// <item><description>If the operation succeeds but no Extension object is returned, verify the tenant and the code. To check an event, use EventCode from BindEventList instead of CategoryCode.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -35112,13 +35112,13 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The minimum edition required for this query operation is DataWorks Basic Edition. Before using a custom extension, ensure that the feature is supported in the target region and that <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions">DataWorks Enterprise Edition</a> is activated.
-        /// You can call ListExtensions to obtain the codes of custom extensions for the current tenant. If no valid Extension object is returned, verify the code and the associated tenant. Even if the HTTP status code is 200, check whether Extension.ExtensionCode matches the request.
-        /// Status=1 indicates that the extension is online. After the extension goes online, you must still enable it in the target workspace. ProjectTesting refers only to the test workspace specified during registration. To confirm whether the extension takes effect when a file is submitted in a specific workspace, verify that commit-file is bound in BindEventList, and then call ListEnabledExtensionsForProject to query the workspace and event.
+        /// <para>The minimum edition required for this query operation is DataWorks Basic Edition. Before you use custom extensions, make sure that the target region supports this feature and that you have activated <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions">DataWorks Enterprise Edition</a>.
+        /// You can call the ListExtensions operation to obtain the codes of custom extensions in the current tenant. If no valid <c>Extension</c> object is returned, verify the code and the associated tenant. Even if the HTTP status code is 200, check whether <c>Extension.ExtensionCode</c> matches the request.
+        /// <c>Status=1</c> indicates that the extension is online. You must still enable it in the target workspace. <c>ProjectTesting</c> refers only to the test workspace specified during registration. To verify whether the extension applies when a file is submitted in a specific workspace, check whether <c>commit-file</c> is bound in <c>BindEventList</c>, and then call ListEnabledExtensionsForProject with the workspace and event.
         /// <b>FAQ and troubleshooting</b></para>
         /// <list type="bullet">
-        /// <item><description>If MissingExtensionCode is returned, check whether ExtensionCode is passed.</description></item>
-        /// <item><description>If the response is successful but no Extension object is returned, verify the tenant and the code. When querying events, use the EventCode in BindEventList to avoid misusing CategoryCode.</description></item>
+        /// <item><description>If <c>MissingExtensionCode</c> is returned, check whether ExtensionCode was specified.</description></item>
+        /// <item><description>If the operation succeeds but no Extension object is returned, verify the tenant and the code. To check an event, use EventCode from BindEventList instead of CategoryCode.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -35306,7 +35306,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Locates a submitted file version by using FileId and FileVersion. The response includes the file content of the version, the submitter, the submission time, and whether it is the current production version.</para>
+        /// <para>Use FileId and FileVersion to identify a committed file version. The response includes the file content for that version, the committer, the commit time, and whether it is the current production version.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -35365,7 +35365,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Locates a submitted file version by using FileId and FileVersion. The response includes the file content of the version, the submitter, the submission time, and whether it is the current production version.</para>
+        /// <para>Use FileId and FileVersion to identify a committed file version. The response includes the file content for that version, the committer, the commit time, and whether it is the current production version.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -35424,7 +35424,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Locates a submitted file version by using FileId and FileVersion. The response includes the file content of the version, the submitter, the submission time, and whether it is the current production version.</para>
+        /// <para>Use FileId and FileVersion to identify a committed file version. The response includes the file content for that version, the committer, the commit time, and whether it is the current production version.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -35447,7 +35447,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Locates a submitted file version by using FileId and FileVersion. The response includes the file content of the version, the submitter, the submission time, and whether it is the current production version.</para>
+        /// <para>Use FileId and FileVersion to identify a committed file version. The response includes the file content for that version, the committer, the commit time, and whether it is the current production version.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -44756,7 +44756,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
         /// <description>
         /// <h2>Prerequisites and common errors</h2>
         /// <list type="bullet">
-        /// <item><description>This operation requires the tenant to have activated DataWorks Enterprise Edition or Ultimate Edition. If the edition is not activated, or the calling account lacks access permissions to the target workspace, the operation returns a 403 <c>Forbidden.Access</c> error (error code <c>9990010001</c>) with the error message <c>Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.</c></description></item>
+        /// <item><description>This operation requires the tenant to have activated DataWorks Enterprise Edition or Flagship Edition. If the edition is not activated, or the calling account lacks access permissions to the target workspace, the operation returns a 403 <c>Forbidden.Access</c> error (error code <c>9990010001</c>) with the error message <c>Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.</c></description></item>
         /// </list>
         /// </description>
         /// 
@@ -44822,7 +44822,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
         /// <description>
         /// <h2>Prerequisites and common errors</h2>
         /// <list type="bullet">
-        /// <item><description>This operation requires the tenant to have activated DataWorks Enterprise Edition or Ultimate Edition. If the edition is not activated, or the calling account lacks access permissions to the target workspace, the operation returns a 403 <c>Forbidden.Access</c> error (error code <c>9990010001</c>) with the error message <c>Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.</c></description></item>
+        /// <item><description>This operation requires the tenant to have activated DataWorks Enterprise Edition or Flagship Edition. If the edition is not activated, or the calling account lacks access permissions to the target workspace, the operation returns a 403 <c>Forbidden.Access</c> error (error code <c>9990010001</c>) with the error message <c>Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.</c></description></item>
         /// </list>
         /// </description>
         /// 
@@ -44888,7 +44888,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
         /// <description>
         /// <h2>Prerequisites and common errors</h2>
         /// <list type="bullet">
-        /// <item><description>This operation requires the tenant to have activated DataWorks Enterprise Edition or Ultimate Edition. If the edition is not activated, or the calling account lacks access permissions to the target workspace, the operation returns a 403 <c>Forbidden.Access</c> error (error code <c>9990010001</c>) with the error message <c>Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.</c></description></item>
+        /// <item><description>This operation requires the tenant to have activated DataWorks Enterprise Edition or Flagship Edition. If the edition is not activated, or the calling account lacks access permissions to the target workspace, the operation returns a 403 <c>Forbidden.Access</c> error (error code <c>9990010001</c>) with the error message <c>Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.</c></description></item>
         /// </list>
         /// </description>
         /// 
@@ -44914,7 +44914,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
         /// <description>
         /// <h2>Prerequisites and common errors</h2>
         /// <list type="bullet">
-        /// <item><description>This operation requires the tenant to have activated DataWorks Enterprise Edition or Ultimate Edition. If the edition is not activated, or the calling account lacks access permissions to the target workspace, the operation returns a 403 <c>Forbidden.Access</c> error (error code <c>9990010001</c>) with the error message <c>Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.</c></description></item>
+        /// <item><description>This operation requires the tenant to have activated DataWorks Enterprise Edition or Flagship Edition. If the edition is not activated, or the calling account lacks access permissions to the target workspace, the operation returns a 403 <c>Forbidden.Access</c> error (error code <c>9990010001</c>) with the error message <c>Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.</c></description></item>
         /// </list>
         /// </description>
         /// 
@@ -49257,12 +49257,12 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paging query on DataWorks data assets associated with tags.</para>
+        /// <para>Returns a paginated list of DataWorks data assets associated with tags.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You must purchase DataWorks Enterprise Edition or a later edition to use this feature.</para>
+        /// <para>You must purchase DataWorks Enterprise Edition or higher to use this feature.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -49310,12 +49310,12 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paging query on DataWorks data assets associated with tags.</para>
+        /// <para>Returns a paginated list of DataWorks data assets associated with tags.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You must purchase DataWorks Enterprise Edition or a later edition to use this feature.</para>
+        /// <para>You must purchase DataWorks Enterprise Edition or higher to use this feature.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -49363,12 +49363,12 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paging query on DataWorks data assets associated with tags.</para>
+        /// <para>Returns a paginated list of DataWorks data assets associated with tags.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You must purchase DataWorks Enterprise Edition or a later edition to use this feature.</para>
+        /// <para>You must purchase DataWorks Enterprise Edition or higher to use this feature.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -49386,12 +49386,12 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paging query on DataWorks data assets associated with tags.</para>
+        /// <para>Returns a paginated list of DataWorks data assets associated with tags.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You must purchase DataWorks Enterprise Edition or a later edition to use this feature.</para>
+        /// <para>You must purchase DataWorks Enterprise Edition or higher to use this feature.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -52216,7 +52216,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
         /// <description>
         /// <h2>Prerequisites and common errors</h2>
         /// <list type="bullet">
-        /// <item><description>This operation requires the tenant to have activated DataWorks Enterprise Edition or Ultimate Edition. If the edition is not activated, or the account used to invoke the operation lacks access permissions to the target workspace, the operation returns a 403 <c>Forbidden.Access</c> error (error code <c>9990010001</c>), and the error message is <c>Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.</c></description></item>
+        /// <item><description>This operation requires the tenant to have activated DataWorks Enterprise Edition or Flagship Edition. If the edition is not activated, or the account used to invoke the operation lacks access permissions to the target workspace, the operation returns a 403 <c>Forbidden.Access</c> error (error code <c>9990010001</c>), and the error message is <c>Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.</c></description></item>
         /// </list>
         /// </description>
         /// 
@@ -52302,7 +52302,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
         /// <description>
         /// <h2>Prerequisites and common errors</h2>
         /// <list type="bullet">
-        /// <item><description>This operation requires the tenant to have activated DataWorks Enterprise Edition or Ultimate Edition. If the edition is not activated, or the account used to invoke the operation lacks access permissions to the target workspace, the operation returns a 403 <c>Forbidden.Access</c> error (error code <c>9990010001</c>), and the error message is <c>Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.</c></description></item>
+        /// <item><description>This operation requires the tenant to have activated DataWorks Enterprise Edition or Flagship Edition. If the edition is not activated, or the account used to invoke the operation lacks access permissions to the target workspace, the operation returns a 403 <c>Forbidden.Access</c> error (error code <c>9990010001</c>), and the error message is <c>Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.</c></description></item>
         /// </list>
         /// </description>
         /// 
@@ -52388,7 +52388,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
         /// <description>
         /// <h2>Prerequisites and common errors</h2>
         /// <list type="bullet">
-        /// <item><description>This operation requires the tenant to have activated DataWorks Enterprise Edition or Ultimate Edition. If the edition is not activated, or the account used to invoke the operation lacks access permissions to the target workspace, the operation returns a 403 <c>Forbidden.Access</c> error (error code <c>9990010001</c>), and the error message is <c>Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.</c></description></item>
+        /// <item><description>This operation requires the tenant to have activated DataWorks Enterprise Edition or Flagship Edition. If the edition is not activated, or the account used to invoke the operation lacks access permissions to the target workspace, the operation returns a 403 <c>Forbidden.Access</c> error (error code <c>9990010001</c>), and the error message is <c>Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.</c></description></item>
         /// </list>
         /// </description>
         /// 
@@ -52414,7 +52414,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
         /// <description>
         /// <h2>Prerequisites and common errors</h2>
         /// <list type="bullet">
-        /// <item><description>This operation requires the tenant to have activated DataWorks Enterprise Edition or Ultimate Edition. If the edition is not activated, or the account used to invoke the operation lacks access permissions to the target workspace, the operation returns a 403 <c>Forbidden.Access</c> error (error code <c>9990010001</c>), and the error message is <c>Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.</c></description></item>
+        /// <item><description>This operation requires the tenant to have activated DataWorks Enterprise Edition or Flagship Edition. If the edition is not activated, or the account used to invoke the operation lacks access permissions to the target workspace, the operation returns a 403 <c>Forbidden.Access</c> error (error code <c>9990010001</c>), and the error message is <c>Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.</c></description></item>
         /// </list>
         /// </description>
         /// 
@@ -52697,20 +52697,20 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the sequence of effective extension programs based on the workspace and extension point event query. You can further filter the extension programs by file type.</para>
+        /// <para>Lists the extensions that apply to a specified workspace and extension point event. You can further filter the results by file type.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The minimum edition required for this query operation is DataWorks Basic Edition. Before using custom extensions, make sure that the target region supports this feature and that you have activated <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions">DataWorks Enterprise Edition</a>.
-        /// The caller must have access to the target workspace. To query extensions that take effect when a file is submitted, set EventCode to commit-file. To query extensions that take effect when code is run, use run-file. The query results for the same workspace may vary depending on the event. To verify the bindings of a specific workspace, use a workspace-level event.</para>
+        /// <para>The minimum edition required for this query operation is DataWorks Basic Edition. Before you use custom extensions, make sure that the target region supports this feature and that you have activated <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions">DataWorks Enterprise Edition</a>.
+        /// The caller must have access to the target workspace. To query extensions that apply when a file is submitted, set <c>EventCode</c> to <c>commit-file</c>. To query extensions that apply when code is run, use <c>run-file</c>. The query results for the same workspace may vary depending on the event. To verify the bindings of a specific workspace, use a workspace-level event.</para>
         /// <list type="bullet">
-        /// <item><description>The results may include system extensions and custom extensions, depending on the DataWorks edition, the online status of the extensions, the event scope, and the applicable scope. When a tenant-level event is passed, you must still provide ProjectId, and the system queries based on the tenant scope.</description></item>
-        /// <item><description>This operation filters a maximum of 1,000 candidate records and does not support pagination. An empty array only indicates that no effective extensions match the current query conditions. It cannot be used to determine whether extensions are effective for other events or file types.</description></item>
-        /// <item><description>After you enable or disable an extension, there may be a short delay in the query results. To confirm the operation result, call ListEnabledExtensionsForProject again after a period of time. Use the same query conditions and verify the target extension by ExtensionCode.
+        /// <item><description>The results may include system extensions and custom extensions, depending on the DataWorks edition, the online status of the extensions, the event scope, and their applicability. For a tenant-level event, you must still provide <c>ProjectId</c>. The system performs the query within the tenant.</description></item>
+        /// <item><description>This operation filters up to 1,000 candidate records and does not support pagination. An empty array indicates only that no applicable extensions match the current query conditions. It provides no information about whether extensions apply to other events or file types.</description></item>
+        /// <item><description>After you enable or disable an extension, there may be a short delay before the change appears in the query results. To confirm the result, call ListEnabledExtensionsForProject again after a short interval. Use the same query conditions and verify the target extension by its <c>ExtensionCode</c>.
         /// <b>FAQ and troubleshooting</b></description></item>
-        /// <item><description>If MissingEventCode or MissingProjectId is returned, provide the corresponding required parameters.</description></item>
-        /// <item><description>If InvalidProjectId is returned, check whether the workspace ID is a positive integer. If 1100010003 is returned, verify the event code and its applicable scope first.</description></item>
+        /// <item><description>If <c>MissingEventCode</c> or <c>MissingProjectId</c> is returned, provide the corresponding required parameters.</description></item>
+        /// <item><description>If <c>InvalidProjectId</c> is returned, check whether the workspace ID is a positive integer. If <c>1100010003</c> is returned, verify the event code and its applicable scope first.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -52761,20 +52761,20 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the sequence of effective extension programs based on the workspace and extension point event query. You can further filter the extension programs by file type.</para>
+        /// <para>Lists the extensions that apply to a specified workspace and extension point event. You can further filter the results by file type.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The minimum edition required for this query operation is DataWorks Basic Edition. Before using custom extensions, make sure that the target region supports this feature and that you have activated <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions">DataWorks Enterprise Edition</a>.
-        /// The caller must have access to the target workspace. To query extensions that take effect when a file is submitted, set EventCode to commit-file. To query extensions that take effect when code is run, use run-file. The query results for the same workspace may vary depending on the event. To verify the bindings of a specific workspace, use a workspace-level event.</para>
+        /// <para>The minimum edition required for this query operation is DataWorks Basic Edition. Before you use custom extensions, make sure that the target region supports this feature and that you have activated <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions">DataWorks Enterprise Edition</a>.
+        /// The caller must have access to the target workspace. To query extensions that apply when a file is submitted, set <c>EventCode</c> to <c>commit-file</c>. To query extensions that apply when code is run, use <c>run-file</c>. The query results for the same workspace may vary depending on the event. To verify the bindings of a specific workspace, use a workspace-level event.</para>
         /// <list type="bullet">
-        /// <item><description>The results may include system extensions and custom extensions, depending on the DataWorks edition, the online status of the extensions, the event scope, and the applicable scope. When a tenant-level event is passed, you must still provide ProjectId, and the system queries based on the tenant scope.</description></item>
-        /// <item><description>This operation filters a maximum of 1,000 candidate records and does not support pagination. An empty array only indicates that no effective extensions match the current query conditions. It cannot be used to determine whether extensions are effective for other events or file types.</description></item>
-        /// <item><description>After you enable or disable an extension, there may be a short delay in the query results. To confirm the operation result, call ListEnabledExtensionsForProject again after a period of time. Use the same query conditions and verify the target extension by ExtensionCode.
+        /// <item><description>The results may include system extensions and custom extensions, depending on the DataWorks edition, the online status of the extensions, the event scope, and their applicability. For a tenant-level event, you must still provide <c>ProjectId</c>. The system performs the query within the tenant.</description></item>
+        /// <item><description>This operation filters up to 1,000 candidate records and does not support pagination. An empty array indicates only that no applicable extensions match the current query conditions. It provides no information about whether extensions apply to other events or file types.</description></item>
+        /// <item><description>After you enable or disable an extension, there may be a short delay before the change appears in the query results. To confirm the result, call ListEnabledExtensionsForProject again after a short interval. Use the same query conditions and verify the target extension by its <c>ExtensionCode</c>.
         /// <b>FAQ and troubleshooting</b></description></item>
-        /// <item><description>If MissingEventCode or MissingProjectId is returned, provide the corresponding required parameters.</description></item>
-        /// <item><description>If InvalidProjectId is returned, check whether the workspace ID is a positive integer. If 1100010003 is returned, verify the event code and its applicable scope first.</description></item>
+        /// <item><description>If <c>MissingEventCode</c> or <c>MissingProjectId</c> is returned, provide the corresponding required parameters.</description></item>
+        /// <item><description>If <c>InvalidProjectId</c> is returned, check whether the workspace ID is a positive integer. If <c>1100010003</c> is returned, verify the event code and its applicable scope first.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -52825,20 +52825,20 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the sequence of effective extension programs based on the workspace and extension point event query. You can further filter the extension programs by file type.</para>
+        /// <para>Lists the extensions that apply to a specified workspace and extension point event. You can further filter the results by file type.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The minimum edition required for this query operation is DataWorks Basic Edition. Before using custom extensions, make sure that the target region supports this feature and that you have activated <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions">DataWorks Enterprise Edition</a>.
-        /// The caller must have access to the target workspace. To query extensions that take effect when a file is submitted, set EventCode to commit-file. To query extensions that take effect when code is run, use run-file. The query results for the same workspace may vary depending on the event. To verify the bindings of a specific workspace, use a workspace-level event.</para>
+        /// <para>The minimum edition required for this query operation is DataWorks Basic Edition. Before you use custom extensions, make sure that the target region supports this feature and that you have activated <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions">DataWorks Enterprise Edition</a>.
+        /// The caller must have access to the target workspace. To query extensions that apply when a file is submitted, set <c>EventCode</c> to <c>commit-file</c>. To query extensions that apply when code is run, use <c>run-file</c>. The query results for the same workspace may vary depending on the event. To verify the bindings of a specific workspace, use a workspace-level event.</para>
         /// <list type="bullet">
-        /// <item><description>The results may include system extensions and custom extensions, depending on the DataWorks edition, the online status of the extensions, the event scope, and the applicable scope. When a tenant-level event is passed, you must still provide ProjectId, and the system queries based on the tenant scope.</description></item>
-        /// <item><description>This operation filters a maximum of 1,000 candidate records and does not support pagination. An empty array only indicates that no effective extensions match the current query conditions. It cannot be used to determine whether extensions are effective for other events or file types.</description></item>
-        /// <item><description>After you enable or disable an extension, there may be a short delay in the query results. To confirm the operation result, call ListEnabledExtensionsForProject again after a period of time. Use the same query conditions and verify the target extension by ExtensionCode.
+        /// <item><description>The results may include system extensions and custom extensions, depending on the DataWorks edition, the online status of the extensions, the event scope, and their applicability. For a tenant-level event, you must still provide <c>ProjectId</c>. The system performs the query within the tenant.</description></item>
+        /// <item><description>This operation filters up to 1,000 candidate records and does not support pagination. An empty array indicates only that no applicable extensions match the current query conditions. It provides no information about whether extensions apply to other events or file types.</description></item>
+        /// <item><description>After you enable or disable an extension, there may be a short delay before the change appears in the query results. To confirm the result, call ListEnabledExtensionsForProject again after a short interval. Use the same query conditions and verify the target extension by its <c>ExtensionCode</c>.
         /// <b>FAQ and troubleshooting</b></description></item>
-        /// <item><description>If MissingEventCode or MissingProjectId is returned, provide the corresponding required parameters.</description></item>
-        /// <item><description>If InvalidProjectId is returned, check whether the workspace ID is a positive integer. If 1100010003 is returned, verify the event code and its applicable scope first.</description></item>
+        /// <item><description>If <c>MissingEventCode</c> or <c>MissingProjectId</c> is returned, provide the corresponding required parameters.</description></item>
+        /// <item><description>If <c>InvalidProjectId</c> is returned, check whether the workspace ID is a positive integer. If <c>1100010003</c> is returned, verify the event code and its applicable scope first.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -52857,20 +52857,20 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the sequence of effective extension programs based on the workspace and extension point event query. You can further filter the extension programs by file type.</para>
+        /// <para>Lists the extensions that apply to a specified workspace and extension point event. You can further filter the results by file type.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The minimum edition required for this query operation is DataWorks Basic Edition. Before using custom extensions, make sure that the target region supports this feature and that you have activated <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions">DataWorks Enterprise Edition</a>.
-        /// The caller must have access to the target workspace. To query extensions that take effect when a file is submitted, set EventCode to commit-file. To query extensions that take effect when code is run, use run-file. The query results for the same workspace may vary depending on the event. To verify the bindings of a specific workspace, use a workspace-level event.</para>
+        /// <para>The minimum edition required for this query operation is DataWorks Basic Edition. Before you use custom extensions, make sure that the target region supports this feature and that you have activated <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions">DataWorks Enterprise Edition</a>.
+        /// The caller must have access to the target workspace. To query extensions that apply when a file is submitted, set <c>EventCode</c> to <c>commit-file</c>. To query extensions that apply when code is run, use <c>run-file</c>. The query results for the same workspace may vary depending on the event. To verify the bindings of a specific workspace, use a workspace-level event.</para>
         /// <list type="bullet">
-        /// <item><description>The results may include system extensions and custom extensions, depending on the DataWorks edition, the online status of the extensions, the event scope, and the applicable scope. When a tenant-level event is passed, you must still provide ProjectId, and the system queries based on the tenant scope.</description></item>
-        /// <item><description>This operation filters a maximum of 1,000 candidate records and does not support pagination. An empty array only indicates that no effective extensions match the current query conditions. It cannot be used to determine whether extensions are effective for other events or file types.</description></item>
-        /// <item><description>After you enable or disable an extension, there may be a short delay in the query results. To confirm the operation result, call ListEnabledExtensionsForProject again after a period of time. Use the same query conditions and verify the target extension by ExtensionCode.
+        /// <item><description>The results may include system extensions and custom extensions, depending on the DataWorks edition, the online status of the extensions, the event scope, and their applicability. For a tenant-level event, you must still provide <c>ProjectId</c>. The system performs the query within the tenant.</description></item>
+        /// <item><description>This operation filters up to 1,000 candidate records and does not support pagination. An empty array indicates only that no applicable extensions match the current query conditions. It provides no information about whether extensions apply to other events or file types.</description></item>
+        /// <item><description>After you enable or disable an extension, there may be a short delay before the change appears in the query results. To confirm the result, call ListEnabledExtensionsForProject again after a short interval. Use the same query conditions and verify the target extension by its <c>ExtensionCode</c>.
         /// <b>FAQ and troubleshooting</b></description></item>
-        /// <item><description>If MissingEventCode or MissingProjectId is returned, provide the corresponding required parameters.</description></item>
-        /// <item><description>If InvalidProjectId is returned, check whether the workspace ID is a positive integer. If 1100010003 is returned, verify the event code and its applicable scope first.</description></item>
+        /// <item><description>If <c>MissingEventCode</c> or <c>MissingProjectId</c> is returned, provide the corresponding required parameters.</description></item>
+        /// <item><description>If <c>InvalidProjectId</c> is returned, check whether the workspace ID is a positive integer. If <c>1100010003</c> is returned, verify the event code and its applicable scope first.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -53029,20 +53029,20 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paging query on the custom extensions of the current tenant to retrieve extension codes, statuses, and bound extension point events.</para>
+        /// <para>Lists custom extensions in the current tenant by page and retrieves their codes, statuses, and associated extension point events.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>The minimum edition required for this query operation is DataWorks Basic Edition. Before you use custom extensions, make sure that the target region supports this feature and that you have activated <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions">DataWorks Enterprise Edition</a>.
-        /// Before enabling an extension, retrieve the paginated list, find the target extension by name in the returned results, and record ExtensionCode and EventCode in BindEventList.</para>
+        /// Before enabling an extension, retrieve the paginated list, find the target extension by name in the returned results, and record its <c>ExtensionCode</c> and the <c>EventCode</c> values in <c>BindEventList</c>.</para>
         /// <list type="bullet">
-        /// <item><description>Call GetExtension and pass ExtensionCode to view the detailed configurations of the extension. Status=1 indicates that the extension is online. You must still separately verify whether it is enabled in the workspace.</description></item>
-        /// <item><description>Call ListEnabledExtensionsForProject and pass the workspace ID and EventCode to check whether the extension takes effect for the specified event. The query scope of this operation also includes eligible system extensions.</description></item>
-        /// <item><description>To traverse the list, keep PageSize fixed and query page by page starting from page 1. Stop the query when PageNumber × PageSize is greater than or equal to PagingInfo.TotalCount.
+        /// <item><description>Call the GetExtension operation with <c>ExtensionCode</c> to view the detailed configuration of the extension. <c>Status=1</c> indicates that the extension is online. You must still verify whether it is enabled in the workspace separately.</description></item>
+        /// <item><description>Call the ListEnabledExtensionsForProject operation with the workspace ID and <c>EventCode</c> to check whether the extension applies to the specified event. The query scope also includes eligible system extensions.</description></item>
+        /// <item><description>To retrieve all pages, keep <c>PageSize</c> fixed and query each page starting from page 1. Stop when <c>PageNumber × PageSize</c> is greater than or equal to <c>PagingInfo.TotalCount</c>.
         /// <b>FAQ and troubleshooting</b></description></item>
-        /// <item><description>If InvalidPageNumber is returned, set PageNumber to a positive integer starting from 1.</description></item>
-        /// <item><description>If InvalidPageSize is returned, adjust PageSize to a value from 1 to 100.</description></item>
+        /// <item><description>If <c>InvalidPageNumber</c> is returned, set PageNumber to a positive integer greater than or equal to 1.</description></item>
+        /// <item><description>If <c>InvalidPageSize</c> is returned, set PageSize to a value from 1 to 100.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -53089,20 +53089,20 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paging query on the custom extensions of the current tenant to retrieve extension codes, statuses, and bound extension point events.</para>
+        /// <para>Lists custom extensions in the current tenant by page and retrieves their codes, statuses, and associated extension point events.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>The minimum edition required for this query operation is DataWorks Basic Edition. Before you use custom extensions, make sure that the target region supports this feature and that you have activated <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions">DataWorks Enterprise Edition</a>.
-        /// Before enabling an extension, retrieve the paginated list, find the target extension by name in the returned results, and record ExtensionCode and EventCode in BindEventList.</para>
+        /// Before enabling an extension, retrieve the paginated list, find the target extension by name in the returned results, and record its <c>ExtensionCode</c> and the <c>EventCode</c> values in <c>BindEventList</c>.</para>
         /// <list type="bullet">
-        /// <item><description>Call GetExtension and pass ExtensionCode to view the detailed configurations of the extension. Status=1 indicates that the extension is online. You must still separately verify whether it is enabled in the workspace.</description></item>
-        /// <item><description>Call ListEnabledExtensionsForProject and pass the workspace ID and EventCode to check whether the extension takes effect for the specified event. The query scope of this operation also includes eligible system extensions.</description></item>
-        /// <item><description>To traverse the list, keep PageSize fixed and query page by page starting from page 1. Stop the query when PageNumber × PageSize is greater than or equal to PagingInfo.TotalCount.
+        /// <item><description>Call the GetExtension operation with <c>ExtensionCode</c> to view the detailed configuration of the extension. <c>Status=1</c> indicates that the extension is online. You must still verify whether it is enabled in the workspace separately.</description></item>
+        /// <item><description>Call the ListEnabledExtensionsForProject operation with the workspace ID and <c>EventCode</c> to check whether the extension applies to the specified event. The query scope also includes eligible system extensions.</description></item>
+        /// <item><description>To retrieve all pages, keep <c>PageSize</c> fixed and query each page starting from page 1. Stop when <c>PageNumber × PageSize</c> is greater than or equal to <c>PagingInfo.TotalCount</c>.
         /// <b>FAQ and troubleshooting</b></description></item>
-        /// <item><description>If InvalidPageNumber is returned, set PageNumber to a positive integer starting from 1.</description></item>
-        /// <item><description>If InvalidPageSize is returned, adjust PageSize to a value from 1 to 100.</description></item>
+        /// <item><description>If <c>InvalidPageNumber</c> is returned, set PageNumber to a positive integer greater than or equal to 1.</description></item>
+        /// <item><description>If <c>InvalidPageSize</c> is returned, set PageSize to a value from 1 to 100.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -53149,20 +53149,20 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paging query on the custom extensions of the current tenant to retrieve extension codes, statuses, and bound extension point events.</para>
+        /// <para>Lists custom extensions in the current tenant by page and retrieves their codes, statuses, and associated extension point events.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>The minimum edition required for this query operation is DataWorks Basic Edition. Before you use custom extensions, make sure that the target region supports this feature and that you have activated <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions">DataWorks Enterprise Edition</a>.
-        /// Before enabling an extension, retrieve the paginated list, find the target extension by name in the returned results, and record ExtensionCode and EventCode in BindEventList.</para>
+        /// Before enabling an extension, retrieve the paginated list, find the target extension by name in the returned results, and record its <c>ExtensionCode</c> and the <c>EventCode</c> values in <c>BindEventList</c>.</para>
         /// <list type="bullet">
-        /// <item><description>Call GetExtension and pass ExtensionCode to view the detailed configurations of the extension. Status=1 indicates that the extension is online. You must still separately verify whether it is enabled in the workspace.</description></item>
-        /// <item><description>Call ListEnabledExtensionsForProject and pass the workspace ID and EventCode to check whether the extension takes effect for the specified event. The query scope of this operation also includes eligible system extensions.</description></item>
-        /// <item><description>To traverse the list, keep PageSize fixed and query page by page starting from page 1. Stop the query when PageNumber × PageSize is greater than or equal to PagingInfo.TotalCount.
+        /// <item><description>Call the GetExtension operation with <c>ExtensionCode</c> to view the detailed configuration of the extension. <c>Status=1</c> indicates that the extension is online. You must still verify whether it is enabled in the workspace separately.</description></item>
+        /// <item><description>Call the ListEnabledExtensionsForProject operation with the workspace ID and <c>EventCode</c> to check whether the extension applies to the specified event. The query scope also includes eligible system extensions.</description></item>
+        /// <item><description>To retrieve all pages, keep <c>PageSize</c> fixed and query each page starting from page 1. Stop when <c>PageNumber × PageSize</c> is greater than or equal to <c>PagingInfo.TotalCount</c>.
         /// <b>FAQ and troubleshooting</b></description></item>
-        /// <item><description>If InvalidPageNumber is returned, set PageNumber to a positive integer starting from 1.</description></item>
-        /// <item><description>If InvalidPageSize is returned, adjust PageSize to a value from 1 to 100.</description></item>
+        /// <item><description>If <c>InvalidPageNumber</c> is returned, set PageNumber to a positive integer greater than or equal to 1.</description></item>
+        /// <item><description>If <c>InvalidPageSize</c> is returned, set PageSize to a value from 1 to 100.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -53181,20 +53181,20 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paging query on the custom extensions of the current tenant to retrieve extension codes, statuses, and bound extension point events.</para>
+        /// <para>Lists custom extensions in the current tenant by page and retrieves their codes, statuses, and associated extension point events.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>The minimum edition required for this query operation is DataWorks Basic Edition. Before you use custom extensions, make sure that the target region supports this feature and that you have activated <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions">DataWorks Enterprise Edition</a>.
-        /// Before enabling an extension, retrieve the paginated list, find the target extension by name in the returned results, and record ExtensionCode and EventCode in BindEventList.</para>
+        /// Before enabling an extension, retrieve the paginated list, find the target extension by name in the returned results, and record its <c>ExtensionCode</c> and the <c>EventCode</c> values in <c>BindEventList</c>.</para>
         /// <list type="bullet">
-        /// <item><description>Call GetExtension and pass ExtensionCode to view the detailed configurations of the extension. Status=1 indicates that the extension is online. You must still separately verify whether it is enabled in the workspace.</description></item>
-        /// <item><description>Call ListEnabledExtensionsForProject and pass the workspace ID and EventCode to check whether the extension takes effect for the specified event. The query scope of this operation also includes eligible system extensions.</description></item>
-        /// <item><description>To traverse the list, keep PageSize fixed and query page by page starting from page 1. Stop the query when PageNumber × PageSize is greater than or equal to PagingInfo.TotalCount.
+        /// <item><description>Call the GetExtension operation with <c>ExtensionCode</c> to view the detailed configuration of the extension. <c>Status=1</c> indicates that the extension is online. You must still verify whether it is enabled in the workspace separately.</description></item>
+        /// <item><description>Call the ListEnabledExtensionsForProject operation with the workspace ID and <c>EventCode</c> to check whether the extension applies to the specified event. The query scope also includes eligible system extensions.</description></item>
+        /// <item><description>To retrieve all pages, keep <c>PageSize</c> fixed and query each page starting from page 1. Stop when <c>PageNumber × PageSize</c> is greater than or equal to <c>PagingInfo.TotalCount</c>.
         /// <b>FAQ and troubleshooting</b></description></item>
-        /// <item><description>If InvalidPageNumber is returned, set PageNumber to a positive integer starting from 1.</description></item>
-        /// <item><description>If InvalidPageSize is returned, adjust PageSize to a value from 1 to 100.</description></item>
+        /// <item><description>If <c>InvalidPageNumber</c> is returned, set PageNumber to a positive integer greater than or equal to 1.</description></item>
+        /// <item><description>If <c>InvalidPageSize</c> is returned, set PageSize to a value from 1 to 100.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -65050,7 +65050,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
         /// <list type="bullet">
         /// <item><description>This operation is used to recover the details of a specified session and return the agent response in a streaming manner over Server-Sent Events (SSE).</description></item>
         /// <item><description>If the target session does not exist, an error frame with the error code 400 is returned.</description></item>
-        /// <item><description>The response contains process information about how the agent handles the request, such as message chunks, thinking processes, and tool call status updates.</description></item>
+        /// <item><description>The response contains process information about how the agent handles the request, such as message chunks, thinking processes, and tool invoke status updates.</description></item>
         /// <item><description>The <c>stopReason</c> field indicates the reason why the agent stops the current conversation turn. Valid values include but are not limited to reaching the maximum turn limit and being canceled.</description></item>
         /// <item><description>The returned content conforms to the open source Agent Client Protocol (ACP) specification. For more information, visit <a href="https://agentclientprotocol.com">https://agentclientprotocol.com</a>.</description></item>
         /// </list>
@@ -65120,7 +65120,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
         /// <list type="bullet">
         /// <item><description>This operation is used to recover the details of a specified session and return the agent response in a streaming manner over Server-Sent Events (SSE).</description></item>
         /// <item><description>If the target session does not exist, an error frame with the error code 400 is returned.</description></item>
-        /// <item><description>The response contains process information about how the agent handles the request, such as message chunks, thinking processes, and tool call status updates.</description></item>
+        /// <item><description>The response contains process information about how the agent handles the request, such as message chunks, thinking processes, and tool invoke status updates.</description></item>
         /// <item><description>The <c>stopReason</c> field indicates the reason why the agent stops the current conversation turn. Valid values include but are not limited to reaching the maximum turn limit and being canceled.</description></item>
         /// <item><description>The returned content conforms to the open source Agent Client Protocol (ACP) specification. For more information, visit <a href="https://agentclientprotocol.com">https://agentclientprotocol.com</a>.</description></item>
         /// </list>
@@ -65190,7 +65190,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
         /// <list type="bullet">
         /// <item><description>This operation is used to recover the details of a specified session and return the agent response in a streaming manner over Server-Sent Events (SSE).</description></item>
         /// <item><description>If the target session does not exist, an error frame with the error code 400 is returned.</description></item>
-        /// <item><description>The response contains process information about how the agent handles the request, such as message chunks, thinking processes, and tool call status updates.</description></item>
+        /// <item><description>The response contains process information about how the agent handles the request, such as message chunks, thinking processes, and tool invoke status updates.</description></item>
         /// <item><description>The <c>stopReason</c> field indicates the reason why the agent stops the current conversation turn. Valid values include but are not limited to reaching the maximum turn limit and being canceled.</description></item>
         /// <item><description>The returned content conforms to the open source Agent Client Protocol (ACP) specification. For more information, visit <a href="https://agentclientprotocol.com">https://agentclientprotocol.com</a>.</description></item>
         /// </list>
@@ -65222,7 +65222,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
         /// <list type="bullet">
         /// <item><description>This operation is used to recover the details of a specified session and return the agent response in a streaming manner over Server-Sent Events (SSE).</description></item>
         /// <item><description>If the target session does not exist, an error frame with the error code 400 is returned.</description></item>
-        /// <item><description>The response contains process information about how the agent handles the request, such as message chunks, thinking processes, and tool call status updates.</description></item>
+        /// <item><description>The response contains process information about how the agent handles the request, such as message chunks, thinking processes, and tool invoke status updates.</description></item>
         /// <item><description>The <c>stopReason</c> field indicates the reason why the agent stops the current conversation turn. Valid values include but are not limited to reaching the maximum turn limit and being canceled.</description></item>
         /// <item><description>The returned content conforms to the open source Agent Client Protocol (ACP) specification. For more information, visit <a href="https://agentclientprotocol.com">https://agentclientprotocol.com</a>.</description></item>
         /// </list>
@@ -68397,12 +68397,12 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves knowledge points in one or more authorized knowledge bases and returns summaries, relationship paths, and ambiguity candidates.</para>
+        /// <para>Retrieves knowledge points from one or more authorized knowledge bases and returns summaries, relationship paths, and candidates for ambiguous matches.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Retrieves knowledge points from one or more knowledge bases within the authorization scope of the current caller, and returns knowledge point summaries, relationship paths, and ambiguity candidates.</para>
+        /// <para>Retrieves knowledge points from one or more knowledge bases within the current caller\&quot;s authorized scope and returns knowledge point summaries, relationship paths, and candidates for ambiguous matches.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -68474,12 +68474,12 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves knowledge points in one or more authorized knowledge bases and returns summaries, relationship paths, and ambiguity candidates.</para>
+        /// <para>Retrieves knowledge points from one or more authorized knowledge bases and returns summaries, relationship paths, and candidates for ambiguous matches.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Retrieves knowledge points from one or more knowledge bases within the authorization scope of the current caller, and returns knowledge point summaries, relationship paths, and ambiguity candidates.</para>
+        /// <para>Retrieves knowledge points from one or more knowledge bases within the current caller\&quot;s authorized scope and returns knowledge point summaries, relationship paths, and candidates for ambiguous matches.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -68551,12 +68551,12 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves knowledge points in one or more authorized knowledge bases and returns summaries, relationship paths, and ambiguity candidates.</para>
+        /// <para>Retrieves knowledge points from one or more authorized knowledge bases and returns summaries, relationship paths, and candidates for ambiguous matches.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Retrieves knowledge points from one or more knowledge bases within the authorization scope of the current caller, and returns knowledge point summaries, relationship paths, and ambiguity candidates.</para>
+        /// <para>Retrieves knowledge points from one or more knowledge bases within the current caller\&quot;s authorized scope and returns knowledge point summaries, relationship paths, and candidates for ambiguous matches.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -68574,12 +68574,12 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves knowledge points in one or more authorized knowledge bases and returns summaries, relationship paths, and ambiguity candidates.</para>
+        /// <para>Retrieves knowledge points from one or more authorized knowledge bases and returns summaries, relationship paths, and candidates for ambiguous matches.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Retrieves knowledge points from one or more knowledge bases within the authorization scope of the current caller, and returns knowledge point summaries, relationship paths, and ambiguity candidates.</para>
+        /// <para>Retrieves knowledge points from one or more knowledge bases within the current caller\&quot;s authorized scope and returns knowledge point summaries, relationship paths, and candidates for ambiguous matches.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -78754,7 +78754,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Identifies the callback by using the MessageId of the event and the ExtensionCode of the extension, and passes in CheckResult. To provide the cause of a check failure or additional information, specify CheckResultTip.</para>
+        /// <para>Use MessageId of the event and ExtensionCode of the extension to identify the callback, and pass in CheckResult. To provide the cause of a check failure or additional information, specify CheckResultTip.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -78813,7 +78813,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Identifies the callback by using the MessageId of the event and the ExtensionCode of the extension, and passes in CheckResult. To provide the cause of a check failure or additional information, specify CheckResultTip.</para>
+        /// <para>Use MessageId of the event and ExtensionCode of the extension to identify the callback, and pass in CheckResult. To provide the cause of a check failure or additional information, specify CheckResultTip.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -78872,7 +78872,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Identifies the callback by using the MessageId of the event and the ExtensionCode of the extension, and passes in CheckResult. To provide the cause of a check failure or additional information, specify CheckResultTip.</para>
+        /// <para>Use MessageId of the event and ExtensionCode of the extension to identify the callback, and pass in CheckResult. To provide the cause of a check failure or additional information, specify CheckResultTip.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -78895,7 +78895,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Identifies the callback by using the MessageId of the event and the ExtensionCode of the extension, and passes in CheckResult. To provide the cause of a check failure or additional information, specify CheckResultTip.</para>
+        /// <para>Use MessageId of the event and ExtensionCode of the extension to identify the callback, and pass in CheckResult. To provide the cause of a check failure or additional information, specify CheckResultTip.</para>
         /// </description>
         /// 
         /// <param name="request">

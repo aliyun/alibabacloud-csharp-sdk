@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Executor { get; set; }
 
         /// <summary>
-        /// <para>The keyword in the name of the deployment package. DataWorks supports fuzzy match. You can enter a keyword to query deployment packages whose names contain the keyword.</para>
+        /// <para>The keyword in the name of the deployment package. DataWorks supports fuzzy matching. You can enter a keyword to query deployment packages whose names contain the keyword.</para>
         /// 
         /// <b>Example:</b>
         /// <para>abc</para>

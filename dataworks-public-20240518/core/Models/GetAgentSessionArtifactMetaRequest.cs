@@ -47,6 +47,26 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string ArtifactPath { get; set; }
 
             /// <summary>
+            /// <para>Specifies whether to include the content. Default value: true. If both optional parameters are omitted, the original content reading method is retained. Set this parameter to false and omit IncludeDownloadUrl when only metadata is required.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>false</para>
+            /// </summary>
+            [NameInMap("IncludeContent")]
+            [Validation(Required=false)]
+            public bool? IncludeContent { get; set; }
+
+            /// <summary>
+            /// <para>Specifies whether to issue a temporary download URL for the current file. Default value: false. Set this parameter to true and set IncludeContent to false when downloading binary files.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>true</para>
+            /// </summary>
+            [NameInMap("IncludeDownloadUrl")]
+            [Validation(Required=false)]
+            public bool? IncludeDownloadUrl { get; set; }
+
+            /// <summary>
             /// <para>The session ID. This parameter is required.</para>
             /// 
             /// <b>Example:</b>

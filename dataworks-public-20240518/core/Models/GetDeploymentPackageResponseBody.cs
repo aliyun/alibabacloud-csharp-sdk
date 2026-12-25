@@ -166,7 +166,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public int? Status { get; set; }
 
                 /// <summary>
-                /// <para>The target environment for publishing the file information. Valid values: 1 (Development environment) and 2 (Production environment).</para>
+                /// <para>The target environment for file deployment. Valid values: 1 (Development environment) and 2 (Production environment).</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>

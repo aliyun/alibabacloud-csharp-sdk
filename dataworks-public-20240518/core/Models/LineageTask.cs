@@ -10,10 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class LineageTask : TeaModel {
         /// <summary>
-        /// <para>The task properties.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>{&quot;key1&quot;: &quot;value&quot;}</para>
+        /// <para>The properties of the task.</para>
         /// </summary>
         [NameInMap("Attributes")]
         [Validation(Required=false)]
@@ -30,7 +27,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Id { get; set; }
 
         /// <summary>
-        /// <para>The task type.</para>
+        /// <para>The type of the task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>custom-sql</para>

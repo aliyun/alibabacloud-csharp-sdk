@@ -20,17 +20,17 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public long? CreateTime { get; set; }
 
         /// <summary>
-        /// <para>The target entity.</para>
+        /// <para>The destination entity.</para>
         /// </summary>
         [NameInMap("DstEntity")]
         [Validation(Required=false)]
         public LineageEntity DstEntity { get; set; }
 
         /// <summary>
-        /// <para>ID</para>
+        /// <para>The ID.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>as78d756asd</para>
+        /// <para>maxcompute-table.p.table:custom-table.xxx:custom-sql.123</para>
         /// </summary>
         [NameInMap("Id")]
         [Validation(Required=false)]

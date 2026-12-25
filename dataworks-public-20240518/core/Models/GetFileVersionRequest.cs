@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public int? FileVersion { get; set; }
 
         /// <summary>
-        /// <para>The ID of the DataWorks workspace. You can click the Settings icon in the upper-right corner to go to the storage management page and view the ID.</para>
+        /// <para>The ID of the DataWorks workspace. You can click the Settings icon in the upper-right corner to go to the workspace management page and view the ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1000011</para>

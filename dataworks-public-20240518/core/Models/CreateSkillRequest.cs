@@ -101,11 +101,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         [Validation(Required=false)]
         public CreateSkillRequestVisibilityScope VisibilityScope { get; set; }
         public class CreateSkillRequestVisibilityScope : TeaModel {
+            /// <term><b>Obsolete</b></term>
+            /// 
             /// <summary>
             /// <para>The list of visible project IDs. This parameter takes effect when Visibility is set to PROJECT.</para>
             /// </summary>
             [NameInMap("ProjectIds")]
             [Validation(Required=false)]
+            [Obsolete]
             public List<string> ProjectIds { get; set; }
 
             /// <summary>

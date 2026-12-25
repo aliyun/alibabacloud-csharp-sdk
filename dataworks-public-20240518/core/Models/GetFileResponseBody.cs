@@ -29,7 +29,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 /// <remarks>
                 /// <para>Advanced parameters are not supported for EMR Shell nodes.</para>
                 /// </remarks>
-                /// <para>For more information about the advanced metric description for different EMR nodes, see <a href="https://help.aliyun.com/document_detail/473077.html">Develop EMR nodes</a>.</para>
+                /// <para>For more information about the advanced parameters for different EMR nodes, see <a href="https://help.aliyun.com/document_detail/473077.html">Develop EMR nodes</a>.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>{&quot;priority&quot;:&quot;1&quot;,&quot;ENABLE_SPARKSQL_JDBC&quot;:false,&quot;FLOW_SKIP_SQL_ANALYZE&quot;:false,&quot;queue&quot;:&quot;default&quot;}</para>
@@ -343,8 +343,8 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string CycleType { get; set; }
 
                 /// <summary>
-                /// <para>When the parameter settings for DependentType are USER_DEFINE, this parameter is used to specify the Settings for the node IDs on which the current file depends. Separate multiple node IDs with commas (,).</para>
-                /// <para>This parameter corresponds to the configuration when you select the previous epoch for Scheduling Dependencies and then select Other Nodes for the dependent item of a data development node in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>.</para>
+                /// <para>The IDs of the nodes on which the current file depends when DependentType is set to USER_DEFINE. Separate multiple node IDs with commas (,).</para>
+                /// <para>This parameter corresponds to the settings for Other Nodes when you select Previous Cycle for Scheduling Dependencies of a data development node in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>5,10,15,20</para>
@@ -581,7 +581,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string RerunMode { get; set; }
 
                 /// <summary>
-                /// <para>The resource group used when the node is executed after the file is published as a node. You can call the <a href="https://help.aliyun.com/document_detail/173913.html">ListResourceGroups</a> operation to query the available resource groups in the workspace.</para>
+                /// <para>The resource group used when the node is executed after the file is deployed as a node. You can call the <a href="https://help.aliyun.com/document_detail/173913.html">ListResourceGroups</a> operation to query the available resource groups in the workspace.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>375827434852437</para>
@@ -663,7 +663,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public GetFileResponseBodyDataResourceDownloadLink ResourceDownloadLink { get; set; }
             public class GetFileResponseBodyDataResourceDownloadLink : TeaModel {
                 /// <summary>
-                /// <para>The link to the resource download URL.</para>
+                /// <para>The resource download URL.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para><a href="http://xx">http://xx</a></para>

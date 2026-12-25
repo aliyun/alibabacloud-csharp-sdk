@@ -34,12 +34,12 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string AbsoluteFolderPath { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether the automatic parsing feature is enabled for the file. Valid values:</para>
+                /// <para>Indicates whether the automatic parsing feature is enabled for the file. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>true: The file automatically parses code.</description></item>
-                /// <item><description>false: The file does not automatically parse code.</description></item>
+                /// <item><description>true: The system automatically parses the code in the file.</description></item>
+                /// <item><description>false: The system does not automatically parse the code in the file.</description></item>
                 /// </list>
-                /// <para>This parameter corresponds to the Code Parsing setting when you select Same Cycle for Schedule Dependencies in the Schedule section of the Data Studio page in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>.</para>
+                /// <para>This parameter corresponds to the Code Parsing setting when you select Same Cycle for Scheduling Dependencies in the Scheduling Configuration section of a data development node in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -98,7 +98,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 /// <term><b>Obsolete</b></term>
                 /// 
                 /// <summary>
-                /// <para><b>[Deprecated]</b> This parameter is deprecated. You can call the <a href="https://help.aliyun.com/document_detail/173954.html">GetFile</a> operation to query the file content.</para>
+                /// <para><b>[Deprecated]</b> You can call the <a href="https://help.aliyun.com/document_detail/173954.html">GetFile</a> operation to query the file content.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>SHOW TABLES;</para>
@@ -252,10 +252,10 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 /// <summary>
                 /// <para>The functional module to which the file belongs. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>NORMAL: Data Studio.</description></item>
+                /// <item><description>NORMAL: Data development.</description></item>
                 /// <item><description>MANUAL: Manual task.</description></item>
                 /// <item><description>MANUAL_BIZ: Manual workflow.</description></item>
-                /// <item><description>SKIP: Dry run in Data Studio.</description></item>
+                /// <item><description>SKIP: Dry-run scheduling in data development.</description></item>
                 /// <item><description>ADHOCQUERY: Ad hoc query.</description></item>
                 /// <item><description>COMPONENT: Component management.</description></item>
                 /// </list>

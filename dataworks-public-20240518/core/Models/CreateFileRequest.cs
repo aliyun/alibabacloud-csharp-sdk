@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public int? AutoRerunIntervalMillis { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of automatic reruns after an error occurs.
+        /// <para>The number of automatic reruns after an error occurs.
         /// Maximum value: 10.</para>
         /// 
         /// <b>Example:</b>
@@ -93,10 +93,10 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Content { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable automatic creation of the directory specified by the FileFolderPath parameter if it does not exist in the system. Valid values:</para>
+        /// <para>Specifies whether to automatically create the folder specified by FileFolderPath if it does not exist. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: Enables automatic creation of the directory if it does not exist.</description></item>
-        /// <item><description>false: The invoke failed if the directory does not exist.</description></item>
+        /// <item><description>true: Automatically creates the folder if it does not exist.</description></item>
+        /// <item><description>false: The call fails if the folder does not exist.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public bool? CreateFolderIfNotExists { get; set; }
 
         /// <summary>
-        /// <para>The cron expression for periodic scheduling. This parameter corresponds to the Cron Expression setting in Schedule Configuration &gt; Time Property &gt; Cron Expression for a DataStudio node in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>. After you configure the scheduling epoch and timed scheduling time, DataWorks automatically generates the corresponding cron expression.</para>
+        /// <para>The cron expression for periodic scheduling. This parameter corresponds to the Cron Expression setting in Scheduling Configuration &gt; Time Attributes &gt; Cron Expression for a DataStudio node in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>. After you configure the scheduling cycle and scheduled time, DataWorks automatically generates the corresponding cron expression.</para>
         /// <para>Examples:</para>
         /// <list type="bullet">
         /// <item><description><para>Schedule the task at 05:30 every day: <c>00 30 05 * * ?</c></para>
@@ -152,8 +152,8 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string CycleType { get; set; }
 
         /// <summary>
-        /// <para>The IDs of the nodes on which the current file depends. This parameter takes effect when the parameter settings of DependentType is USER_DEFINE. Separate multiple node IDs with commas (,).</para>
-        /// <para>This parameter corresponds to the Settings when you set Scheduling Dependency to Cross-epoch Dependency (formerly Previous Epoch) and select Other Nodes for a DataStudio node in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>.</para>
+        /// <para>The IDs of the nodes on which the current file depends when DependentType is set to USER_DEFINE. Separate multiple node IDs with commas (,).</para>
+        /// <para>This parameter corresponds to the settings for Other Nodes when you select Cross-cycle Dependencies (formerly Previous Cycle) under Scheduling Configuration &gt; Scheduling Dependencies for a DataStudio node in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>abc</para>

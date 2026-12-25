@@ -213,8 +213,8 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public string CycleType { get; set; }
 
                     /// <summary>
-                    /// <para>The IDs of the nodes on which the current file depends. This parameter is used for the Settings of the specific node IDs on which the current file depends when the DependentType parameter settings are set to USER_DEFINE. Separate multiple node IDs with commas (,).</para>
-                    /// <para>This parameter corresponds to the Settings in &quot;Scheduling Settings &gt; Scheduling dependencies &gt; Cross-epoch dependencies (formerly Previous epoch)&quot; for data development tasks in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a> when &quot;Other nodes&quot; is selected for the dependent item.</para>
+                    /// <para>The IDs of the nodes on which the current file depends when DependentType is set to USER_DEFINE. Separate multiple node IDs with commas (,).</para>
+                    /// <para>This parameter corresponds to the settings for &quot;Other nodes&quot; under &quot;Scheduling configuration &gt; Scheduling dependencies &gt; Cross-cycle dependencies (formerly Previous cycle)&quot; for data development tasks in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>5,10,15,20</para>
@@ -620,7 +620,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public string Comment { get; set; }
 
                     /// <summary>
-                    /// <para>Specifies whether the field is a partition field. Valid values:</para>
+                    /// <para>Indicates whether the field is a partition field. Valid values:</para>
                     /// <list type="bullet">
                     /// <item><description>true: The field is a partition field.</description></item>
                     /// <item><description>false: The field is not a partition field.</description></item>

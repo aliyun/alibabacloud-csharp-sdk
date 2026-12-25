@@ -321,7 +321,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string ModelName { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether to use streaming output.</para>
+                /// <para>Indicates whether streaming output is enabled.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -522,14 +522,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public GetAgentResponseBodyAgentVisibilityScope VisibilityScope { get; set; }
             public class GetAgentResponseBodyAgentVisibilityScope : TeaModel {
                 /// <summary>
-                /// <para>The list of visible project IDs.</para>
+                /// <para>The list of IDs of projects to which the agent is visible.</para>
                 /// </summary>
                 [NameInMap("ProjectIds")]
                 [Validation(Required=false)]
                 public List<string> ProjectIds { get; set; }
 
                 /// <summary>
-                /// <para>The list of visible user IDs.</para>
+                /// <para>The list of IDs of users to whom the agent is visible.</para>
                 /// </summary>
                 [NameInMap("UserIds")]
                 [Validation(Required=false)]
