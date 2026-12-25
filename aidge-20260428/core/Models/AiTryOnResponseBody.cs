@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Aidge20260428.Models
 {
     public class AiTryOnResponseBody : TeaModel {
         /// <summary>
-        /// <para>The error code. This parameter is not returned when the call is successful.</para>
+        /// <para>The error code. This parameter is not returned if the call is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -21,13 +21,24 @@ namespace AlibabaCloud.SDK.Aidge20260428.Models
 
         /// <summary>
         /// <para>The returned result struct.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>&quot;Data&quot;: {
+        ///     &quot;ImageUrl&quot;: &quot;<a href="https://dashscope-a717.oss-accelerate.aliyuncs.com/1d/7a/20261109/2f0f/06ca433e-c997-9332-bfe1-2153b49dbca6_qwen_image3_serving_output_0.png?Expires=17942978&OSSAccessKeyId=LTAI5tPxpi****jmWrFXrym1&Signature=J2iuXQNt5dA0PR***%2FSTJyo3fEK58%3D">https://dashscope-a717.oss-accelerate.aliyuncs.com/1d/7a/20261109/2f0f/06ca433e-c997-9332-bfe1-2153b49dbca6_qwen_image3_serving_output_0.png?Expires=17942978&amp;OSSAccessKeyId=LTAI5tPxpi****jmWrFXrym1&amp;Signature=J2iuXQNt5dA0PR***%2FSTJyo3fEK58%3D</a>&quot;,
+        ///     &quot;UsageMap&quot;: {
+        ///       &quot;ProcessedImageCount&quot;: 1,
+        ///       &quot;Resolution&quot;: &quot;1K&quot;
+        ///     },
+        ///     &quot;ImageHeight&quot;: &quot;1536&quot;,
+        ///     &quot;ImageWidth&quot;: &quot;1024&quot;
+        ///   },</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public AiTryOnResponseBodyData Data { get; set; }
         public class AiTryOnResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The actual height of the generated image.</para>
+            /// <para>The actual height of the generated image in pixels.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1360</para>
@@ -37,7 +48,7 @@ namespace AlibabaCloud.SDK.Aidge20260428.Models
             public string ImageHeight { get; set; }
 
             /// <summary>
-            /// <para>The recognition result of a single image.</para>
+            /// <para>The URL of the generated result image.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="https://example.com/virtual-try-on-result.png">https://example.com/virtual-try-on-result.png</a></para>
@@ -47,7 +58,7 @@ namespace AlibabaCloud.SDK.Aidge20260428.Models
             public string ImageUrl { get; set; }
 
             /// <summary>
-            /// <para>The actual width of the generated image.</para>
+            /// <para>The actual width of the generated image in pixels.</para>
             /// 
             /// <b>Example:</b>
             /// <para>768</para>
@@ -77,7 +88,7 @@ namespace AlibabaCloud.SDK.Aidge20260428.Models
                 public long? ProcessedImageCount { get; set; }
 
                 /// <summary>
-                /// <para>The image resolution.</para>
+                /// <para>The resolution of the processed image.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1K</para>
@@ -91,10 +102,10 @@ namespace AlibabaCloud.SDK.Aidge20260428.Models
         }
 
         /// <summary>
-        /// <para>The error message. This parameter is not returned when the call is successful.</para>
+        /// <para>The status message. If the call is successful, success is returned. If the call fails, the error message is returned.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>OK</para>
+        /// <para>success</para>
         /// </summary>
         [NameInMap("Message")]
         [Validation(Required=false)]

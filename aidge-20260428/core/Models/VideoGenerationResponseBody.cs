@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Aidge20260428.Models
             public string TaskId { get; set; }
 
             /// <summary>
-            /// <para>The metering and usage information. For the camera_motion mode, ProcessedVideoDurationSeconds indicates the total duration of the actually generated video: 5 seconds when a single stream is successfully generated, and 10 seconds when both streams are successfully generated. It is not calculated based on the value of Output.Duration in the request.</para>
+            /// <para>The metering and usage information. For the camera_motion mode, ProcessedVideoDurationSeconds indicates the total duration of the actually generated video: 5 seconds when a single route is successfully generated, and 10 seconds when both routes are successfully generated. It is not calculated based on the value of Output.Duration in the request.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;ProcessedVideoDurationSeconds&quot;:10}</para>

@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Aidge20260428.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The submission result of the asynchronous task.</para>
+        /// <para>The result of the asynchronous task submission.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
@@ -61,8 +61,8 @@ namespace AlibabaCloud.SDK.Aidge20260428.Models
         /// <summary>
         /// <para>Indicates whether the call is successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><c>true</c>: The call is successful.</description></item>
-        /// <item><description><c>false</c>: The call fails.</description></item>
+        /// <item><description>true: The call is successful.</description></item>
+        /// <item><description>false: The call fails.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

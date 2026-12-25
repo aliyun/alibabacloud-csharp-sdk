@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Aidge20260428.Models
 {
     public class ImageRemovalProAsyncResponseBody : TeaModel {
         /// <summary>
-        /// <para>The error code. This parameter is not returned for successful calls.</para>
+        /// <para>The error code. This parameter is not returned for normal calls.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>
@@ -39,7 +39,7 @@ namespace AlibabaCloud.SDK.Aidge20260428.Models
         }
 
         /// <summary>
-        /// <para>The error message. This parameter is not returned for successful calls. Example: &quot;The parameters contain sensitive information. Try other inputs.&quot;</para>
+        /// <para>The error message. This parameter is not returned for normal calls. Example: &quot;The parameters contain sensitive information. Try another input.&quot;</para>
         /// 
         /// <b>Example:</b>
         /// <para>OK</para>
@@ -49,7 +49,7 @@ namespace AlibabaCloud.SDK.Aidge20260428.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The request ID, which is used to identify a unique request call.</para>
+        /// <para>The request ID. It is used to identify a unique request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>E1AD60F1-BAC7-546B-9533-E7AD02B16E3F</para>

@@ -28,7 +28,7 @@ namespace AlibabaCloud.SDK.Aidge20260428.Models
         public string ReqId { get; set; }
 
         /// <summary>
-        /// <para>The HTTPS OSS or CDN URL of the target image to be annotated with bounding boxes.</para>
+        /// <para>The HTTPS OSS or CDN URL of the target image for bounding box detection.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

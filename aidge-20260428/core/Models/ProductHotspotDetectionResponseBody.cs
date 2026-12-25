@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Aidge20260428.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The product hot zone recognition results.</para>
+        /// <para>The product hot zone recognition result.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Aidge20260428.Models
             public List<ProductHotspotDetectionResponseBodyDataProducts> Products { get; set; }
             public class ProductHotspotDetectionResponseBodyDataProducts : TeaModel {
                 /// <summary>
-                /// <para>The detection boxes for product instances.</para>
+                /// <para>The detection boxes of product instances.</para>
                 /// </summary>
                 [NameInMap("Boxes")]
                 [Validation(Required=false)]
@@ -137,7 +137,7 @@ namespace AlibabaCloud.SDK.Aidge20260428.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the call was successful.</para>
+        /// <para>Indicates whether the call is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>True</para>

@@ -23,7 +23,14 @@ namespace AlibabaCloud.SDK.Aidge20260428.Models
         /// <para>The submission result of the asynchronous task.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>[]</para>
+        /// <para>&quot;Data&quot;: {
+        ///     &quot;Status&quot;: &quot;COMPLETED&quot;,
+        ///     &quot;UsageMap&quot;: {
+        ///       &quot;OutputProcessedImageCount&quot;: 1,
+        ///       &quot;InputProcessedImageCount&quot;: 1,
+        ///       &quot;Mode&quot;: &quot;lite&quot;,
+        ///       &quot;Resolution&quot;: &quot;1K&quot;
+        ///     },</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]

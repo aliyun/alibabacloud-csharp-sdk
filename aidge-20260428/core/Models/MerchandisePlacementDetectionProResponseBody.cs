@@ -43,22 +43,9 @@ namespace AlibabaCloud.SDK.Aidge20260428.Models
             [Validation(Required=false)]
             public List<MerchandisePlacementDetectionProResponseBodyDataData> Data { get; set; }
             public class MerchandisePlacementDetectionProResponseBodyDataData : TeaModel {
-                /// <summary>
-                /// <para>The normalized bounding box coordinates in the [x1,y1,x2,y2] format. Valid values: 0 to 1000.</para>
-                /// </summary>
-                [NameInMap("Bbox2d")]
+                [NameInMap("Bbox")]
                 [Validation(Required=false)]
-                public List<int?> Bbox2d { get; set; }
-
-                /// <summary>
-                /// <para>The recognized product name. If the name cannot be determined, the value is unknown.</para>
-                /// 
-                /// <b>Example:</b>
-                /// <para>unknown</para>
-                /// </summary>
-                [NameInMap("DetectedSkuName")]
-                [Validation(Required=false)]
-                public string DetectedSkuName { get; set; }
+                public List<double?> Bbox { get; set; }
 
                 /// <summary>
                 /// <para>The index of the bounding box, starting from 1.</para>
@@ -69,6 +56,78 @@ namespace AlibabaCloud.SDK.Aidge20260428.Models
                 [NameInMap("Idx")]
                 [Validation(Required=false)]
                 public int? Idx { get; set; }
+
+                /// <summary>
+                /// <b>if can be null:</b>
+                /// <c>true</c>
+                /// </summary>
+                [NameInMap("Top1")]
+                [Validation(Required=false)]
+                public MerchandisePlacementDetectionProResponseBodyDataDataTop1 Top1 { get; set; }
+                public class MerchandisePlacementDetectionProResponseBodyDataDataTop1 : TeaModel {
+                    /// <summary>
+                    /// <b>Example:</b>
+                    /// <para>0.89</para>
+                    /// </summary>
+                    [NameInMap("Score")]
+                    [Validation(Required=false)]
+                    public double? Score { get; set; }
+
+                    /// <summary>
+                    /// <b>Example:</b>
+                    /// <para>176079</para>
+                    /// </summary>
+                    [NameInMap("SkuId")]
+                    [Validation(Required=false)]
+                    public string SkuId { get; set; }
+
+                    /// <summary>
+                    /// <b>Example:</b>
+                    /// <para>光明牛奶500ml</para>
+                    /// </summary>
+                    [NameInMap("SkuName")]
+                    [Validation(Required=false)]
+                    public string SkuName { get; set; }
+
+                }
+
+                [NameInMap("Topk")]
+                [Validation(Required=false)]
+                public List<MerchandisePlacementDetectionProResponseBodyDataDataTopk> Topk { get; set; }
+                public class MerchandisePlacementDetectionProResponseBodyDataDataTopk : TeaModel {
+                    /// <summary>
+                    /// <b>Example:</b>
+                    /// <para>2</para>
+                    /// </summary>
+                    [NameInMap("Rank")]
+                    [Validation(Required=false)]
+                    public int? Rank { get; set; }
+
+                    /// <summary>
+                    /// <b>Example:</b>
+                    /// <para>0.82</para>
+                    /// </summary>
+                    [NameInMap("Score")]
+                    [Validation(Required=false)]
+                    public double? Score { get; set; }
+
+                    /// <summary>
+                    /// <b>Example:</b>
+                    /// <para>50032804</para>
+                    /// </summary>
+                    [NameInMap("SkuId")]
+                    [Validation(Required=false)]
+                    public string SkuId { get; set; }
+
+                    /// <summary>
+                    /// <b>Example:</b>
+                    /// <para>王饺子</para>
+                    /// </summary>
+                    [NameInMap("SkuName")]
+                    [Validation(Required=false)]
+                    public string SkuName { get; set; }
+
+                }
 
             }
 

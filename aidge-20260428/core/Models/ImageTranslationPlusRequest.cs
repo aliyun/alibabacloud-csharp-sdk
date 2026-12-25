@@ -10,7 +10,17 @@ namespace AlibabaCloud.SDK.Aidge20260428.Models
 {
     public class ImageTranslationPlusRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the intervention glossary. This parameter is optional.</para>
+        /// <para>The custom translation style prompt, which includes the translation domain, tone, expression style, and terminology preferences. The prompt must not exceed 200 words.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>DomainHint</para>
+        /// </summary>
+        [NameInMap("DomainHint")]
+        [Validation(Required=false)]
+        public string DomainHint { get; set; }
+
+        /// <summary>
+        /// <para>The ID of the intervention glossary. You must create the glossary in the console and provide its ID. If this parameter is left empty, the translation results are not modified.</para>
         /// 
         /// <b>Example:</b>
         /// <para>glossary-001</para>
@@ -20,7 +30,12 @@ namespace AlibabaCloud.SDK.Aidge20260428.Models
         public string Glossary { get; set; }
 
         /// <summary>
-        /// <para>The URL of the original image. This parameter is required.</para>
+        /// <list type="bullet">
+        /// <item><description>Image URL: The image must be accessible over the Internet.   </description></item>
+        /// <item><description>Format: PNG, JPEG, JPG, BMP, or WebP.   </description></item>
+        /// <item><description>Pixels: The aspect ratio must be less than or equal to 10, and the length of a single side must be between 15 pixels and 8,000 pixels.   </description></item>
+        /// <item><description>File size: The original file size must be less than or equal to 10 MB.</description></item>
+        /// </list>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -31,7 +46,7 @@ namespace AlibabaCloud.SDK.Aidge20260428.Models
         public string ImageUrl { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to translate the text on the product subject. This parameter is optional. Default value: false.</para>
+        /// <para>Specifies whether to translate the text on the image subject. Default value: false. If you set this parameter to false, the subject information such as the product name is not translated.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -41,7 +56,7 @@ namespace AlibabaCloud.SDK.Aidge20260428.Models
         public bool? IncludingProductArea { get; set; }
 
         /// <summary>
-        /// <para>The source language. This parameter is required.</para>
+        /// <para>The source language code. Automatic detection is supported when this parameter is set to auto. For supported language pairs, see the following sections.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -52,7 +67,7 @@ namespace AlibabaCloud.SDK.Aidge20260428.Models
         public string SourceLanguage { get; set; }
 
         /// <summary>
-        /// <para>The target language. This parameter is required.</para>
+        /// <para>The target language code. For supported language pairs, see the following section.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -63,7 +78,7 @@ namespace AlibabaCloud.SDK.Aidge20260428.Models
         public string TargetLanguage { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to translate the text on the brand. This parameter is optional. Default value: false.</para>
+        /// <para>Specifies whether to translate brand names in the image. Default value: false, which indicates that brand names are not translated.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -73,10 +88,10 @@ namespace AlibabaCloud.SDK.Aidge20260428.Models
         public bool? TranslatingBrandInTheProduct { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to use the image translation editor protocol. This parameter is optional.</para>
+        /// <para>Specifies whether to return layout information such as the position, font, and color of the text.<br>If you set this parameter to true, layer information is returned, and you can connect to an image editor for secondary editing. Default value: false.<br>If you set this parameter to true, the response additionally returns the editor protocol Data.GenFiles, which includes the original image SrcImage, editor details EditInfo, and translation results ResultList. For complete field descriptions, see the image translation editor protocol.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>true</para>
+        /// <para>false</para>
         /// </summary>
         [NameInMap("UseImageEditor")]
         [Validation(Required=false)]

@@ -21,6 +21,14 @@ namespace AlibabaCloud.SDK.Aidge20260428.Models
         public string ImageUrl { get; set; }
 
         /// <summary>
+        /// <b>Example:</b>
+        /// <para>kb-202609120001</para>
+        /// </summary>
+        [NameInMap("RagId")]
+        [Validation(Required=false)]
+        public string RagId { get; set; }
+
+        /// <summary>
         /// <para>The detection rule. If this parameter is not empty, it takes precedence as the model prompt.</para>
         /// 
         /// <b>Example:</b>
@@ -29,6 +37,14 @@ namespace AlibabaCloud.SDK.Aidge20260428.Models
         [NameInMap("Rule")]
         [Validation(Required=false)]
         public string Rule { get; set; }
+
+        /// <summary>
+        /// <b>Example:</b>
+        /// <para>5</para>
+        /// </summary>
+        [NameInMap("TopK")]
+        [Validation(Required=false)]
+        public int? TopK { get; set; }
 
         /// <summary>
         /// <para>The product type. If the Rule parameter is empty, you must set this parameter to Genki Forest.</para>

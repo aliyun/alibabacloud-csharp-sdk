@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Aidge20260428.Models
 {
     public class EcomVideoRecreationResponseBody : TeaModel {
         /// <summary>
-        /// <para>The result code. A value of <c>success</c> indicates success. If the call fails, the corresponding error code is returned.</para>
+        /// <para>The result code. success indicates success. If the request fails, the corresponding error code is returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>
@@ -20,14 +20,18 @@ namespace AlibabaCloud.SDK.Aidge20260428.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The submission result of the asynchronous task.</para>
+        /// <para>The asynchronous task submission result.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>&quot;Data&quot;: {
+        ///     &quot;TaskId&quot;: &quot;task_778fa8bd2180e30edac&quot;</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public EcomVideoRecreationResponseBodyData Data { get; set; }
         public class EcomVideoRecreationResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The ID of the asynchronous task, which is used to query the task result by calling QueryAsyncTaskResult.</para>
+            /// <para>The asynchronous task ID used for querying with QueryAsyncTaskResult.</para>
             /// 
             /// <b>Example:</b>
             /// <para>task_778fa8bd21804828a5d147050e30edac</para>
@@ -39,7 +43,7 @@ namespace AlibabaCloud.SDK.Aidge20260428.Models
         }
 
         /// <summary>
-        /// <para>The return message. If the call fails, an error description is returned.</para>
+        /// <para>The return message. If the request fails, an error description is returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Task submitted</para>
@@ -49,7 +53,7 @@ namespace AlibabaCloud.SDK.Aidge20260428.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The request ID, which is used to identify a unique call.</para>
+        /// <para>The request ID, used to identify a unique call.</para>
         /// 
         /// <b>Example:</b>
         /// <para>70CBEFDF-BB17-1EB3-8A21-569F3124738F</para>
@@ -59,7 +63,7 @@ namespace AlibabaCloud.SDK.Aidge20260428.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the submission was successful.</para>
+        /// <para>Specifies whether the submission is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
