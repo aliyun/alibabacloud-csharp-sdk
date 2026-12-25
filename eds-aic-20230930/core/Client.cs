@@ -9330,7 +9330,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries images.</para>
+        /// <para>Queries the list of images.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9410,7 +9410,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries images.</para>
+        /// <para>Queries the list of images.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9490,7 +9490,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries images.</para>
+        /// <para>Queries the list of images.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9508,7 +9508,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries images.</para>
+        /// <para>Queries the list of images.</para>
         /// </summary>
         /// 
         /// <param name="request">

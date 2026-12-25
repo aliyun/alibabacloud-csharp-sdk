@@ -106,7 +106,10 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
             public string ImageName { get; set; }
 
             /// <summary>
-            /// <para>The image distribution information by region. The key is the region, and the value is the distribution information.</para>
+            /// <para>The image distribution region information. The key is the region and the value is the distribution information.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>{&quot;cn-hangzhou&quot;:{&quot;DistributeStatus&quot;:&quot;AVAILABLE&quot;,&quot;Progress&quot;:&quot;100%&quot;}}</para>
             /// </summary>
             [NameInMap("ImageRegionDistributeMap")]
             [Validation(Required=false)]
@@ -118,6 +121,16 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
             [NameInMap("ImageRegionList")]
             [Validation(Required=false)]
             public List<string> ImageRegionList { get; set; }
+
+            /// <summary>
+            /// <para>The image source: user creation, import, or push.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>User creation</para>
+            /// </summary>
+            [NameInMap("ImageSource")]
+            [Validation(Required=false)]
+            public string ImageSource { get; set; }
 
             /// <summary>
             /// <para>The image type.</para>
@@ -168,6 +181,36 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
             [NameInMap("RenderingType")]
             [Validation(Required=false)]
             public string RenderingType { get; set; }
+
+            /// <summary>
+            /// <para>Indicates whether an available data cloud disk snapshot is associated.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>false</para>
+            /// </summary>
+            [NameInMap("SnapshotAssociated")]
+            [Validation(Required=false)]
+            public bool? SnapshotAssociated { get; set; }
+
+            /// <summary>
+            /// <para>The centralized ID of the associated data cloud disk snapshot. This parameter is empty if no snapshot is associated.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>s-bp1iw2kvmy0u63yaqq10</para>
+            /// </summary>
+            [NameInMap("SnapshotId")]
+            [Validation(Required=false)]
+            public string SnapshotId { get; set; }
+
+            /// <summary>
+            /// <para>The snapshot size (GB).</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>10</para>
+            /// </summary>
+            [NameInMap("SnapshotSizeGb")]
+            [Validation(Required=false)]
+            public int? SnapshotSizeGb { get; set; }
 
             /// <summary>
             /// <para>The image status.</para>
