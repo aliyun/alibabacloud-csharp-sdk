@@ -18,7 +18,10 @@ namespace AlibabaCloud.SDK.Dms_dg20230914
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
-            this._endpointRule = "";
+            this._productId = "dms-dg";
+            AlibabaCloud.GatewayPop.Client gatewayClient = new AlibabaCloud.GatewayPop.Client();
+            this._spi = gatewayClient;
+            this._endpointRule = "regional";
             CheckConfig(config);
             this._endpoint = GetEndpoint("dms-dg", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
         }
@@ -37,11 +40,21 @@ namespace AlibabaCloud.SDK.Dms_dg20230914
             return AlibabaCloud.EndpointUtil.Common.GetEndpointRules(productId, regionId, endpointRule, network, suffix);
         }
 
-        /**
-         * @param request AddDatabaseRequest
-         * @param runtime runtime options for this request RuntimeOptions
-         * @return AddDatabaseResponse
-         */
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Connects databases from other cloud providers or on-premises environments to Alibaba Cloud.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// AddDatabaseRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// AddDatabaseResponse
+        /// </returns>
         public AddDatabaseResponse AddDatabaseWithOptions(AddDatabaseRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
@@ -105,11 +118,21 @@ namespace AlibabaCloud.SDK.Dms_dg20230914
             return TeaModel.ToObject<AddDatabaseResponse>(CallApi(params_, req, runtime));
         }
 
-        /**
-         * @param request AddDatabaseRequest
-         * @param runtime runtime options for this request RuntimeOptions
-         * @return AddDatabaseResponse
-         */
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Connects databases from other cloud providers or on-premises environments to Alibaba Cloud.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// AddDatabaseRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// AddDatabaseResponse
+        /// </returns>
         public async Task<AddDatabaseResponse> AddDatabaseWithOptionsAsync(AddDatabaseRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
@@ -173,31 +196,57 @@ namespace AlibabaCloud.SDK.Dms_dg20230914
             return TeaModel.ToObject<AddDatabaseResponse>(await CallApiAsync(params_, req, runtime));
         }
 
-        /**
-         * @param request AddDatabaseRequest
-         * @return AddDatabaseResponse
-         */
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Connects databases from other cloud providers or on-premises environments to Alibaba Cloud.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// AddDatabaseRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// AddDatabaseResponse
+        /// </returns>
         public AddDatabaseResponse AddDatabase(AddDatabaseRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return AddDatabaseWithOptions(request, runtime);
         }
 
-        /**
-         * @param request AddDatabaseRequest
-         * @return AddDatabaseResponse
-         */
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Connects databases from other cloud providers or on-premises environments to Alibaba Cloud.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// AddDatabaseRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// AddDatabaseResponse
+        /// </returns>
         public async Task<AddDatabaseResponse> AddDatabaseAsync(AddDatabaseRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await AddDatabaseWithOptionsAsync(request, runtime);
         }
 
-        /**
-         * @param request AddDatabaseListRequest
-         * @param runtime runtime options for this request RuntimeOptions
-         * @return AddDatabaseListResponse
-         */
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Adds multiple databases to a database gateway.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// AddDatabaseListRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// AddDatabaseListResponse
+        /// </returns>
         public AddDatabaseListResponse AddDatabaseListWithOptions(AddDatabaseListRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
@@ -229,11 +278,21 @@ namespace AlibabaCloud.SDK.Dms_dg20230914
             return TeaModel.ToObject<AddDatabaseListResponse>(CallApi(params_, req, runtime));
         }
 
-        /**
-         * @param request AddDatabaseListRequest
-         * @param runtime runtime options for this request RuntimeOptions
-         * @return AddDatabaseListResponse
-         */
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Adds multiple databases to a database gateway.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// AddDatabaseListRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// AddDatabaseListResponse
+        /// </returns>
         public async Task<AddDatabaseListResponse> AddDatabaseListWithOptionsAsync(AddDatabaseListRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
@@ -265,31 +324,54 @@ namespace AlibabaCloud.SDK.Dms_dg20230914
             return TeaModel.ToObject<AddDatabaseListResponse>(await CallApiAsync(params_, req, runtime));
         }
 
-        /**
-         * @param request AddDatabaseListRequest
-         * @return AddDatabaseListResponse
-         */
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Adds multiple databases to a database gateway.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// AddDatabaseListRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// AddDatabaseListResponse
+        /// </returns>
         public AddDatabaseListResponse AddDatabaseList(AddDatabaseListRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return AddDatabaseListWithOptions(request, runtime);
         }
 
-        /**
-         * @param request AddDatabaseListRequest
-         * @return AddDatabaseListResponse
-         */
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Adds multiple databases to a database gateway.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// AddDatabaseListRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// AddDatabaseListResponse
+        /// </returns>
         public async Task<AddDatabaseListResponse> AddDatabaseListAsync(AddDatabaseListRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await AddDatabaseListWithOptionsAsync(request, runtime);
         }
 
-        /**
-         * @param request CheckDGEnabledRequest
-         * @param runtime runtime options for this request RuntimeOptions
-         * @return CheckDGEnabledResponse
-         */
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Checks whether the current user has activated Database Gateway.</para>
+        /// </summary>
+        /// 
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CheckDGEnabledResponse
+        /// </returns>
         public CheckDGEnabledResponse CheckDGEnabledWithOptions(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
@@ -308,11 +390,18 @@ namespace AlibabaCloud.SDK.Dms_dg20230914
             return TeaModel.ToObject<CheckDGEnabledResponse>(CallApi(params_, req, runtime));
         }
 
-        /**
-         * @param request CheckDGEnabledRequest
-         * @param runtime runtime options for this request RuntimeOptions
-         * @return CheckDGEnabledResponse
-         */
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Checks whether the current user has activated Database Gateway.</para>
+        /// </summary>
+        /// 
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CheckDGEnabledResponse
+        /// </returns>
         public async Task<CheckDGEnabledResponse> CheckDGEnabledWithOptionsAsync(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
@@ -331,29 +420,49 @@ namespace AlibabaCloud.SDK.Dms_dg20230914
             return TeaModel.ToObject<CheckDGEnabledResponse>(await CallApiAsync(params_, req, runtime));
         }
 
-        /**
-         * @return CheckDGEnabledResponse
-         */
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Checks whether the current user has activated Database Gateway.</para>
+        /// </summary>
+        /// 
+        /// <returns>
+        /// CheckDGEnabledResponse
+        /// </returns>
         public CheckDGEnabledResponse CheckDGEnabled()
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return CheckDGEnabledWithOptions(runtime);
         }
 
-        /**
-         * @return CheckDGEnabledResponse
-         */
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Checks whether the current user has activated Database Gateway.</para>
+        /// </summary>
+        /// 
+        /// <returns>
+        /// CheckDGEnabledResponse
+        /// </returns>
         public async Task<CheckDGEnabledResponse> CheckDGEnabledAsync()
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await CheckDGEnabledWithOptionsAsync(runtime);
         }
 
-        /**
-         * @param request ConnectDatabaseRequest
-         * @param runtime runtime options for this request RuntimeOptions
-         * @return ConnectDatabaseResponse
-         */
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Tests database connectivity.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ConnectDatabaseRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ConnectDatabaseResponse
+        /// </returns>
         public ConnectDatabaseResponse ConnectDatabaseWithOptions(ConnectDatabaseRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
@@ -405,11 +514,21 @@ namespace AlibabaCloud.SDK.Dms_dg20230914
             return TeaModel.ToObject<ConnectDatabaseResponse>(CallApi(params_, req, runtime));
         }
 
-        /**
-         * @param request ConnectDatabaseRequest
-         * @param runtime runtime options for this request RuntimeOptions
-         * @return ConnectDatabaseResponse
-         */
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Tests database connectivity.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ConnectDatabaseRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ConnectDatabaseResponse
+        /// </returns>
         public async Task<ConnectDatabaseResponse> ConnectDatabaseWithOptionsAsync(ConnectDatabaseRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
@@ -461,33 +580,57 @@ namespace AlibabaCloud.SDK.Dms_dg20230914
             return TeaModel.ToObject<ConnectDatabaseResponse>(await CallApiAsync(params_, req, runtime));
         }
 
-        /**
-         * @param request ConnectDatabaseRequest
-         * @return ConnectDatabaseResponse
-         */
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Tests database connectivity.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ConnectDatabaseRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ConnectDatabaseResponse
+        /// </returns>
         public ConnectDatabaseResponse ConnectDatabase(ConnectDatabaseRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return ConnectDatabaseWithOptions(request, runtime);
         }
 
-        /**
-         * @param request ConnectDatabaseRequest
-         * @return ConnectDatabaseResponse
-         */
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Tests database connectivity.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ConnectDatabaseRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ConnectDatabaseResponse
+        /// </returns>
         public async Task<ConnectDatabaseResponse> ConnectDatabaseAsync(ConnectDatabaseRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await ConnectDatabaseWithOptionsAsync(request, runtime);
         }
 
-        /**
-         * @summary 创建网关
-         *
-         * @param request CreateGatewayRequest
-         * @param runtime runtime options for this request RuntimeOptions
-         * @return CreateGatewayResponse
-         */
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates a database gateway.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CreateGatewayRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateGatewayResponse
+        /// </returns>
         public CreateGatewayResponse CreateGatewayWithOptions(CreateGatewayRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
@@ -523,13 +666,21 @@ namespace AlibabaCloud.SDK.Dms_dg20230914
             return TeaModel.ToObject<CreateGatewayResponse>(CallApi(params_, req, runtime));
         }
 
-        /**
-         * @summary 创建网关
-         *
-         * @param request CreateGatewayRequest
-         * @param runtime runtime options for this request RuntimeOptions
-         * @return CreateGatewayResponse
-         */
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates a database gateway.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CreateGatewayRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateGatewayResponse
+        /// </returns>
         public async Task<CreateGatewayResponse> CreateGatewayWithOptionsAsync(CreateGatewayRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
@@ -565,37 +716,57 @@ namespace AlibabaCloud.SDK.Dms_dg20230914
             return TeaModel.ToObject<CreateGatewayResponse>(await CallApiAsync(params_, req, runtime));
         }
 
-        /**
-         * @summary 创建网关
-         *
-         * @param request CreateGatewayRequest
-         * @return CreateGatewayResponse
-         */
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates a database gateway.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CreateGatewayRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateGatewayResponse
+        /// </returns>
         public CreateGatewayResponse CreateGateway(CreateGatewayRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return CreateGatewayWithOptions(request, runtime);
         }
 
-        /**
-         * @summary 创建网关
-         *
-         * @param request CreateGatewayRequest
-         * @return CreateGatewayResponse
-         */
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates a database gateway.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CreateGatewayRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateGatewayResponse
+        /// </returns>
         public async Task<CreateGatewayResponse> CreateGatewayAsync(CreateGatewayRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await CreateGatewayWithOptionsAsync(request, runtime);
         }
 
-        /**
-         * @summary 创建网关的随机验证码
-         *
-         * @param request CreateGatewayVerifyCodeRequest
-         * @param runtime runtime options for this request RuntimeOptions
-         * @return CreateGatewayVerifyCodeResponse
-         */
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Generates the verification code required for on-premises gateway installation. This verification code corresponds to the gateway created in the cloud.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CreateGatewayVerifyCodeRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateGatewayVerifyCodeResponse
+        /// </returns>
         public CreateGatewayVerifyCodeResponse CreateGatewayVerifyCodeWithOptions(CreateGatewayVerifyCodeRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
@@ -623,13 +794,21 @@ namespace AlibabaCloud.SDK.Dms_dg20230914
             return TeaModel.ToObject<CreateGatewayVerifyCodeResponse>(CallApi(params_, req, runtime));
         }
 
-        /**
-         * @summary 创建网关的随机验证码
-         *
-         * @param request CreateGatewayVerifyCodeRequest
-         * @param runtime runtime options for this request RuntimeOptions
-         * @return CreateGatewayVerifyCodeResponse
-         */
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Generates the verification code required for on-premises gateway installation. This verification code corresponds to the gateway created in the cloud.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CreateGatewayVerifyCodeRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateGatewayVerifyCodeResponse
+        /// </returns>
         public async Task<CreateGatewayVerifyCodeResponse> CreateGatewayVerifyCodeWithOptionsAsync(CreateGatewayVerifyCodeRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
@@ -657,35 +836,57 @@ namespace AlibabaCloud.SDK.Dms_dg20230914
             return TeaModel.ToObject<CreateGatewayVerifyCodeResponse>(await CallApiAsync(params_, req, runtime));
         }
 
-        /**
-         * @summary 创建网关的随机验证码
-         *
-         * @param request CreateGatewayVerifyCodeRequest
-         * @return CreateGatewayVerifyCodeResponse
-         */
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Generates the verification code required for on-premises gateway installation. This verification code corresponds to the gateway created in the cloud.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CreateGatewayVerifyCodeRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateGatewayVerifyCodeResponse
+        /// </returns>
         public CreateGatewayVerifyCodeResponse CreateGatewayVerifyCode(CreateGatewayVerifyCodeRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return CreateGatewayVerifyCodeWithOptions(request, runtime);
         }
 
-        /**
-         * @summary 创建网关的随机验证码
-         *
-         * @param request CreateGatewayVerifyCodeRequest
-         * @return CreateGatewayVerifyCodeResponse
-         */
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Generates the verification code required for on-premises gateway installation. This verification code corresponds to the gateway created in the cloud.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CreateGatewayVerifyCodeRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateGatewayVerifyCodeResponse
+        /// </returns>
         public async Task<CreateGatewayVerifyCodeResponse> CreateGatewayVerifyCodeAsync(CreateGatewayVerifyCodeRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await CreateGatewayVerifyCodeWithOptionsAsync(request, runtime);
         }
 
-        /**
-         * @param request DeleteDatabaseRequest
-         * @param runtime runtime options for this request RuntimeOptions
-         * @return DeleteDatabaseResponse
-         */
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes a database added to a Database Gateway.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteDatabaseRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteDatabaseResponse
+        /// </returns>
         public DeleteDatabaseResponse DeleteDatabaseWithOptions(DeleteDatabaseRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
@@ -713,11 +914,21 @@ namespace AlibabaCloud.SDK.Dms_dg20230914
             return TeaModel.ToObject<DeleteDatabaseResponse>(CallApi(params_, req, runtime));
         }
 
-        /**
-         * @param request DeleteDatabaseRequest
-         * @param runtime runtime options for this request RuntimeOptions
-         * @return DeleteDatabaseResponse
-         */
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes a database added to a Database Gateway.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteDatabaseRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteDatabaseResponse
+        /// </returns>
         public async Task<DeleteDatabaseResponse> DeleteDatabaseWithOptionsAsync(DeleteDatabaseRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
@@ -745,33 +956,57 @@ namespace AlibabaCloud.SDK.Dms_dg20230914
             return TeaModel.ToObject<DeleteDatabaseResponse>(await CallApiAsync(params_, req, runtime));
         }
 
-        /**
-         * @param request DeleteDatabaseRequest
-         * @return DeleteDatabaseResponse
-         */
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes a database added to a Database Gateway.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteDatabaseRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteDatabaseResponse
+        /// </returns>
         public DeleteDatabaseResponse DeleteDatabase(DeleteDatabaseRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return DeleteDatabaseWithOptions(request, runtime);
         }
 
-        /**
-         * @param request DeleteDatabaseRequest
-         * @return DeleteDatabaseResponse
-         */
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes a database added to a Database Gateway.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteDatabaseRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteDatabaseResponse
+        /// </returns>
         public async Task<DeleteDatabaseResponse> DeleteDatabaseAsync(DeleteDatabaseRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await DeleteDatabaseWithOptionsAsync(request, runtime);
         }
 
-        /**
-         * @summary 删除网关
-         *
-         * @param request DeleteGatewayRequest
-         * @param runtime runtime options for this request RuntimeOptions
-         * @return DeleteGatewayResponse
-         */
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes a specified gateway.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteGatewayRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteGatewayResponse
+        /// </returns>
         public DeleteGatewayResponse DeleteGatewayWithOptions(DeleteGatewayRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
@@ -799,13 +1034,21 @@ namespace AlibabaCloud.SDK.Dms_dg20230914
             return TeaModel.ToObject<DeleteGatewayResponse>(CallApi(params_, req, runtime));
         }
 
-        /**
-         * @summary 删除网关
-         *
-         * @param request DeleteGatewayRequest
-         * @param runtime runtime options for this request RuntimeOptions
-         * @return DeleteGatewayResponse
-         */
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes a specified gateway.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteGatewayRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteGatewayResponse
+        /// </returns>
         public async Task<DeleteGatewayResponse> DeleteGatewayWithOptionsAsync(DeleteGatewayRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
@@ -833,35 +1076,57 @@ namespace AlibabaCloud.SDK.Dms_dg20230914
             return TeaModel.ToObject<DeleteGatewayResponse>(await CallApiAsync(params_, req, runtime));
         }
 
-        /**
-         * @summary 删除网关
-         *
-         * @param request DeleteGatewayRequest
-         * @return DeleteGatewayResponse
-         */
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes a specified gateway.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteGatewayRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteGatewayResponse
+        /// </returns>
         public DeleteGatewayResponse DeleteGateway(DeleteGatewayRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return DeleteGatewayWithOptions(request, runtime);
         }
 
-        /**
-         * @summary 删除网关
-         *
-         * @param request DeleteGatewayRequest
-         * @return DeleteGatewayResponse
-         */
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes a specified gateway.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteGatewayRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteGatewayResponse
+        /// </returns>
         public async Task<DeleteGatewayResponse> DeleteGatewayAsync(DeleteGatewayRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await DeleteGatewayWithOptionsAsync(request, runtime);
         }
 
-        /**
-         * @param request DeleteGatewayInstanceRequest
-         * @param runtime runtime options for this request RuntimeOptions
-         * @return DeleteGatewayInstanceResponse
-         */
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes a specified database gateway node.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteGatewayInstanceRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteGatewayInstanceResponse
+        /// </returns>
         public DeleteGatewayInstanceResponse DeleteGatewayInstanceWithOptions(DeleteGatewayInstanceRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
@@ -897,11 +1162,21 @@ namespace AlibabaCloud.SDK.Dms_dg20230914
             return TeaModel.ToObject<DeleteGatewayInstanceResponse>(CallApi(params_, req, runtime));
         }
 
-        /**
-         * @param request DeleteGatewayInstanceRequest
-         * @param runtime runtime options for this request RuntimeOptions
-         * @return DeleteGatewayInstanceResponse
-         */
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes a specified database gateway node.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteGatewayInstanceRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteGatewayInstanceResponse
+        /// </returns>
         public async Task<DeleteGatewayInstanceResponse> DeleteGatewayInstanceWithOptionsAsync(DeleteGatewayInstanceRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
@@ -937,31 +1212,57 @@ namespace AlibabaCloud.SDK.Dms_dg20230914
             return TeaModel.ToObject<DeleteGatewayInstanceResponse>(await CallApiAsync(params_, req, runtime));
         }
 
-        /**
-         * @param request DeleteGatewayInstanceRequest
-         * @return DeleteGatewayInstanceResponse
-         */
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes a specified database gateway node.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteGatewayInstanceRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteGatewayInstanceResponse
+        /// </returns>
         public DeleteGatewayInstanceResponse DeleteGatewayInstance(DeleteGatewayInstanceRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return DeleteGatewayInstanceWithOptions(request, runtime);
         }
 
-        /**
-         * @param request DeleteGatewayInstanceRequest
-         * @return DeleteGatewayInstanceResponse
-         */
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes a specified database gateway node.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteGatewayInstanceRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteGatewayInstanceResponse
+        /// </returns>
         public async Task<DeleteGatewayInstanceResponse> DeleteGatewayInstanceAsync(DeleteGatewayInstanceRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await DeleteGatewayInstanceWithOptionsAsync(request, runtime);
         }
 
-        /**
-         * @param request DescribeRegionsRequest
-         * @param runtime runtime options for this request RuntimeOptions
-         * @return DescribeRegionsResponse
-         */
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the regions where Database Gateway can be created.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeRegionsRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeRegionsResponse
+        /// </returns>
         public DescribeRegionsResponse DescribeRegionsWithOptions(DescribeRegionsRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
@@ -989,11 +1290,21 @@ namespace AlibabaCloud.SDK.Dms_dg20230914
             return TeaModel.ToObject<DescribeRegionsResponse>(CallApi(params_, req, runtime));
         }
 
-        /**
-         * @param request DescribeRegionsRequest
-         * @param runtime runtime options for this request RuntimeOptions
-         * @return DescribeRegionsResponse
-         */
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the regions where Database Gateway can be created.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeRegionsRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeRegionsResponse
+        /// </returns>
         public async Task<DescribeRegionsResponse> DescribeRegionsWithOptionsAsync(DescribeRegionsRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
@@ -1021,31 +1332,57 @@ namespace AlibabaCloud.SDK.Dms_dg20230914
             return TeaModel.ToObject<DescribeRegionsResponse>(await CallApiAsync(params_, req, runtime));
         }
 
-        /**
-         * @param request DescribeRegionsRequest
-         * @return DescribeRegionsResponse
-         */
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the regions where Database Gateway can be created.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeRegionsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeRegionsResponse
+        /// </returns>
         public DescribeRegionsResponse DescribeRegions(DescribeRegionsRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return DescribeRegionsWithOptions(request, runtime);
         }
 
-        /**
-         * @param request DescribeRegionsRequest
-         * @return DescribeRegionsResponse
-         */
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the regions where Database Gateway can be created.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeRegionsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeRegionsResponse
+        /// </returns>
         public async Task<DescribeRegionsResponse> DescribeRegionsAsync(DescribeRegionsRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await DescribeRegionsWithOptionsAsync(request, runtime);
         }
 
-        /**
-         * @param request DownloadGatewayProgramRequest
-         * @param runtime runtime options for this request RuntimeOptions
-         * @return DownloadGatewayProgramResponse
-         */
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the download URL of the gateway program. Any Alibaba Cloud user can download the program without authentication.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DownloadGatewayProgramRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DownloadGatewayProgramResponse
+        /// </returns>
         public DownloadGatewayProgramResponse DownloadGatewayProgramWithOptions(DownloadGatewayProgramRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
@@ -1077,11 +1414,21 @@ namespace AlibabaCloud.SDK.Dms_dg20230914
             return TeaModel.ToObject<DownloadGatewayProgramResponse>(CallApi(params_, req, runtime));
         }
 
-        /**
-         * @param request DownloadGatewayProgramRequest
-         * @param runtime runtime options for this request RuntimeOptions
-         * @return DownloadGatewayProgramResponse
-         */
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the download URL of the gateway program. Any Alibaba Cloud user can download the program without authentication.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DownloadGatewayProgramRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DownloadGatewayProgramResponse
+        /// </returns>
         public async Task<DownloadGatewayProgramResponse> DownloadGatewayProgramWithOptionsAsync(DownloadGatewayProgramRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
@@ -1113,33 +1460,57 @@ namespace AlibabaCloud.SDK.Dms_dg20230914
             return TeaModel.ToObject<DownloadGatewayProgramResponse>(await CallApiAsync(params_, req, runtime));
         }
 
-        /**
-         * @param request DownloadGatewayProgramRequest
-         * @return DownloadGatewayProgramResponse
-         */
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the download URL of the gateway program. Any Alibaba Cloud user can download the program without authentication.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DownloadGatewayProgramRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DownloadGatewayProgramResponse
+        /// </returns>
         public DownloadGatewayProgramResponse DownloadGatewayProgram(DownloadGatewayProgramRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return DownloadGatewayProgramWithOptions(request, runtime);
         }
 
-        /**
-         * @param request DownloadGatewayProgramRequest
-         * @return DownloadGatewayProgramResponse
-         */
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the download URL of the gateway program. Any Alibaba Cloud user can download the program without authentication.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DownloadGatewayProgramRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DownloadGatewayProgramResponse
+        /// </returns>
         public async Task<DownloadGatewayProgramResponse> DownloadGatewayProgramAsync(DownloadGatewayProgramRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await DownloadGatewayProgramWithOptionsAsync(request, runtime);
         }
 
-        /**
-         * @summary 根据GatewayId查找网关详情
-         *
-         * @param request FindUserGatewayByIdRequest
-         * @param runtime runtime options for this request RuntimeOptions
-         * @return FindUserGatewayByIdResponse
-         */
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the details of a gateway, including the creator of the gateway and the number of running gateway nodes.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// FindUserGatewayByIdRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// FindUserGatewayByIdResponse
+        /// </returns>
         public FindUserGatewayByIdResponse FindUserGatewayByIdWithOptions(FindUserGatewayByIdRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
@@ -1167,13 +1538,21 @@ namespace AlibabaCloud.SDK.Dms_dg20230914
             return TeaModel.ToObject<FindUserGatewayByIdResponse>(CallApi(params_, req, runtime));
         }
 
-        /**
-         * @summary 根据GatewayId查找网关详情
-         *
-         * @param request FindUserGatewayByIdRequest
-         * @param runtime runtime options for this request RuntimeOptions
-         * @return FindUserGatewayByIdResponse
-         */
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the details of a gateway, including the creator of the gateway and the number of running gateway nodes.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// FindUserGatewayByIdRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// FindUserGatewayByIdResponse
+        /// </returns>
         public async Task<FindUserGatewayByIdResponse> FindUserGatewayByIdWithOptionsAsync(FindUserGatewayByIdRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
@@ -1201,35 +1580,57 @@ namespace AlibabaCloud.SDK.Dms_dg20230914
             return TeaModel.ToObject<FindUserGatewayByIdResponse>(await CallApiAsync(params_, req, runtime));
         }
 
-        /**
-         * @summary 根据GatewayId查找网关详情
-         *
-         * @param request FindUserGatewayByIdRequest
-         * @return FindUserGatewayByIdResponse
-         */
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the details of a gateway, including the creator of the gateway and the number of running gateway nodes.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// FindUserGatewayByIdRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// FindUserGatewayByIdResponse
+        /// </returns>
         public FindUserGatewayByIdResponse FindUserGatewayById(FindUserGatewayByIdRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return FindUserGatewayByIdWithOptions(request, runtime);
         }
 
-        /**
-         * @summary 根据GatewayId查找网关详情
-         *
-         * @param request FindUserGatewayByIdRequest
-         * @return FindUserGatewayByIdResponse
-         */
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the details of a gateway, including the creator of the gateway and the number of running gateway nodes.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// FindUserGatewayByIdRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// FindUserGatewayByIdResponse
+        /// </returns>
         public async Task<FindUserGatewayByIdResponse> FindUserGatewayByIdAsync(FindUserGatewayByIdRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await FindUserGatewayByIdWithOptionsAsync(request, runtime);
         }
 
-        /**
-         * @param request GetUserDatabasesRequest
-         * @param runtime runtime options for this request RuntimeOptions
-         * @return GetUserDatabasesResponse
-         */
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the list of databases added to a specified gateway.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetUserDatabasesRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetUserDatabasesResponse
+        /// </returns>
         public GetUserDatabasesResponse GetUserDatabasesWithOptions(GetUserDatabasesRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
@@ -1289,11 +1690,21 @@ namespace AlibabaCloud.SDK.Dms_dg20230914
             return TeaModel.ToObject<GetUserDatabasesResponse>(CallApi(params_, req, runtime));
         }
 
-        /**
-         * @param request GetUserDatabasesRequest
-         * @param runtime runtime options for this request RuntimeOptions
-         * @return GetUserDatabasesResponse
-         */
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the list of databases added to a specified gateway.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetUserDatabasesRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetUserDatabasesResponse
+        /// </returns>
         public async Task<GetUserDatabasesResponse> GetUserDatabasesWithOptionsAsync(GetUserDatabasesRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
@@ -1353,31 +1764,57 @@ namespace AlibabaCloud.SDK.Dms_dg20230914
             return TeaModel.ToObject<GetUserDatabasesResponse>(await CallApiAsync(params_, req, runtime));
         }
 
-        /**
-         * @param request GetUserDatabasesRequest
-         * @return GetUserDatabasesResponse
-         */
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the list of databases added to a specified gateway.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetUserDatabasesRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetUserDatabasesResponse
+        /// </returns>
         public GetUserDatabasesResponse GetUserDatabases(GetUserDatabasesRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return GetUserDatabasesWithOptions(request, runtime);
         }
 
-        /**
-         * @param request GetUserDatabasesRequest
-         * @return GetUserDatabasesResponse
-         */
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the list of databases added to a specified gateway.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetUserDatabasesRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetUserDatabasesResponse
+        /// </returns>
         public async Task<GetUserDatabasesResponse> GetUserDatabasesAsync(GetUserDatabasesRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await GetUserDatabasesWithOptionsAsync(request, runtime);
         }
 
-        /**
-         * @param request GetUserGatewayInstancesRequest
-         * @param runtime runtime options for this request RuntimeOptions
-         * @return GetUserGatewayInstancesResponse
-         */
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the details of a gateway node.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetUserGatewayInstancesRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetUserGatewayInstancesResponse
+        /// </returns>
         public GetUserGatewayInstancesResponse GetUserGatewayInstancesWithOptions(GetUserGatewayInstancesRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
@@ -1405,11 +1842,21 @@ namespace AlibabaCloud.SDK.Dms_dg20230914
             return TeaModel.ToObject<GetUserGatewayInstancesResponse>(CallApi(params_, req, runtime));
         }
 
-        /**
-         * @param request GetUserGatewayInstancesRequest
-         * @param runtime runtime options for this request RuntimeOptions
-         * @return GetUserGatewayInstancesResponse
-         */
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the details of a gateway node.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetUserGatewayInstancesRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetUserGatewayInstancesResponse
+        /// </returns>
         public async Task<GetUserGatewayInstancesResponse> GetUserGatewayInstancesWithOptionsAsync(GetUserGatewayInstancesRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
@@ -1437,33 +1884,57 @@ namespace AlibabaCloud.SDK.Dms_dg20230914
             return TeaModel.ToObject<GetUserGatewayInstancesResponse>(await CallApiAsync(params_, req, runtime));
         }
 
-        /**
-         * @param request GetUserGatewayInstancesRequest
-         * @return GetUserGatewayInstancesResponse
-         */
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the details of a gateway node.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetUserGatewayInstancesRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetUserGatewayInstancesResponse
+        /// </returns>
         public GetUserGatewayInstancesResponse GetUserGatewayInstances(GetUserGatewayInstancesRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return GetUserGatewayInstancesWithOptions(request, runtime);
         }
 
-        /**
-         * @param request GetUserGatewayInstancesRequest
-         * @return GetUserGatewayInstancesResponse
-         */
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the details of a gateway node.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetUserGatewayInstancesRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetUserGatewayInstancesResponse
+        /// </returns>
         public async Task<GetUserGatewayInstancesResponse> GetUserGatewayInstancesAsync(GetUserGatewayInstancesRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await GetUserGatewayInstancesWithOptionsAsync(request, runtime);
         }
 
-        /**
-         * @summary 获取用户DG网关列表
-         *
-         * @param request GetUserGatewaysRequest
-         * @param runtime runtime options for this request RuntimeOptions
-         * @return GetUserGatewaysResponse
-         */
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the list of DG gateways created by the user.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetUserGatewaysRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetUserGatewaysResponse
+        /// </returns>
         public GetUserGatewaysResponse GetUserGatewaysWithOptions(GetUserGatewaysRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
@@ -1503,13 +1974,21 @@ namespace AlibabaCloud.SDK.Dms_dg20230914
             return TeaModel.ToObject<GetUserGatewaysResponse>(CallApi(params_, req, runtime));
         }
 
-        /**
-         * @summary 获取用户DG网关列表
-         *
-         * @param request GetUserGatewaysRequest
-         * @param runtime runtime options for this request RuntimeOptions
-         * @return GetUserGatewaysResponse
-         */
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the list of DG gateways created by the user.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetUserGatewaysRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetUserGatewaysResponse
+        /// </returns>
         public async Task<GetUserGatewaysResponse> GetUserGatewaysWithOptionsAsync(GetUserGatewaysRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
@@ -1549,35 +2028,57 @@ namespace AlibabaCloud.SDK.Dms_dg20230914
             return TeaModel.ToObject<GetUserGatewaysResponse>(await CallApiAsync(params_, req, runtime));
         }
 
-        /**
-         * @summary 获取用户DG网关列表
-         *
-         * @param request GetUserGatewaysRequest
-         * @return GetUserGatewaysResponse
-         */
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the list of DG gateways created by the user.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetUserGatewaysRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetUserGatewaysResponse
+        /// </returns>
         public GetUserGatewaysResponse GetUserGateways(GetUserGatewaysRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return GetUserGatewaysWithOptions(request, runtime);
         }
 
-        /**
-         * @summary 获取用户DG网关列表
-         *
-         * @param request GetUserGatewaysRequest
-         * @return GetUserGatewaysResponse
-         */
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the list of DG gateways created by the user.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetUserGatewaysRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetUserGatewaysResponse
+        /// </returns>
         public async Task<GetUserGatewaysResponse> GetUserGatewaysAsync(GetUserGatewaysRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await GetUserGatewaysWithOptionsAsync(request, runtime);
         }
 
-        /**
-         * @param request ListDatabaseAccessPointRequest
-         * @param runtime runtime options for this request RuntimeOptions
-         * @return ListDatabaseAccessPointResponse
-         */
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves a list of database access points.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListDatabaseAccessPointRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListDatabaseAccessPointResponse
+        /// </returns>
         public ListDatabaseAccessPointResponse ListDatabaseAccessPointWithOptions(ListDatabaseAccessPointRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
@@ -1637,11 +2138,21 @@ namespace AlibabaCloud.SDK.Dms_dg20230914
             return TeaModel.ToObject<ListDatabaseAccessPointResponse>(CallApi(params_, req, runtime));
         }
 
-        /**
-         * @param request ListDatabaseAccessPointRequest
-         * @param runtime runtime options for this request RuntimeOptions
-         * @return ListDatabaseAccessPointResponse
-         */
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves a list of database access points.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListDatabaseAccessPointRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListDatabaseAccessPointResponse
+        /// </returns>
         public async Task<ListDatabaseAccessPointResponse> ListDatabaseAccessPointWithOptionsAsync(ListDatabaseAccessPointRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
@@ -1701,31 +2212,57 @@ namespace AlibabaCloud.SDK.Dms_dg20230914
             return TeaModel.ToObject<ListDatabaseAccessPointResponse>(await CallApiAsync(params_, req, runtime));
         }
 
-        /**
-         * @param request ListDatabaseAccessPointRequest
-         * @return ListDatabaseAccessPointResponse
-         */
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves a list of database access points.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListDatabaseAccessPointRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListDatabaseAccessPointResponse
+        /// </returns>
         public ListDatabaseAccessPointResponse ListDatabaseAccessPoint(ListDatabaseAccessPointRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return ListDatabaseAccessPointWithOptions(request, runtime);
         }
 
-        /**
-         * @param request ListDatabaseAccessPointRequest
-         * @return ListDatabaseAccessPointResponse
-         */
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves a list of database access points.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListDatabaseAccessPointRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListDatabaseAccessPointResponse
+        /// </returns>
         public async Task<ListDatabaseAccessPointResponse> ListDatabaseAccessPointAsync(ListDatabaseAccessPointRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await ListDatabaseAccessPointWithOptionsAsync(request, runtime);
         }
 
-        /**
-         * @param request ModifyDatabaseRequest
-         * @param runtime runtime options for this request RuntimeOptions
-         * @return ModifyDatabaseResponse
-         */
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Modifies the description and other information of a database.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ModifyDatabaseRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ModifyDatabaseResponse
+        /// </returns>
         public ModifyDatabaseResponse ModifyDatabaseWithOptions(ModifyDatabaseRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
@@ -1781,11 +2318,21 @@ namespace AlibabaCloud.SDK.Dms_dg20230914
             return TeaModel.ToObject<ModifyDatabaseResponse>(CallApi(params_, req, runtime));
         }
 
-        /**
-         * @param request ModifyDatabaseRequest
-         * @param runtime runtime options for this request RuntimeOptions
-         * @return ModifyDatabaseResponse
-         */
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Modifies the description and other information of a database.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ModifyDatabaseRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ModifyDatabaseResponse
+        /// </returns>
         public async Task<ModifyDatabaseResponse> ModifyDatabaseWithOptionsAsync(ModifyDatabaseRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
@@ -1841,33 +2388,57 @@ namespace AlibabaCloud.SDK.Dms_dg20230914
             return TeaModel.ToObject<ModifyDatabaseResponse>(await CallApiAsync(params_, req, runtime));
         }
 
-        /**
-         * @param request ModifyDatabaseRequest
-         * @return ModifyDatabaseResponse
-         */
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Modifies the description and other information of a database.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ModifyDatabaseRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ModifyDatabaseResponse
+        /// </returns>
         public ModifyDatabaseResponse ModifyDatabase(ModifyDatabaseRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return ModifyDatabaseWithOptions(request, runtime);
         }
 
-        /**
-         * @param request ModifyDatabaseRequest
-         * @return ModifyDatabaseResponse
-         */
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Modifies the description and other information of a database.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ModifyDatabaseRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ModifyDatabaseResponse
+        /// </returns>
         public async Task<ModifyDatabaseResponse> ModifyDatabaseAsync(ModifyDatabaseRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await ModifyDatabaseWithOptionsAsync(request, runtime);
         }
 
-        /**
-         * @summary 修改网关信息
-         *
-         * @param request ModifyGatewayRequest
-         * @param runtime runtime options for this request RuntimeOptions
-         * @return ModifyGatewayResponse
-         */
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Call this API to modify the basic information of a gateway, including the gateway name and gateway description.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ModifyGatewayRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ModifyGatewayResponse
+        /// </returns>
         public ModifyGatewayResponse ModifyGatewayWithOptions(ModifyGatewayRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
@@ -1903,13 +2474,21 @@ namespace AlibabaCloud.SDK.Dms_dg20230914
             return TeaModel.ToObject<ModifyGatewayResponse>(CallApi(params_, req, runtime));
         }
 
-        /**
-         * @summary 修改网关信息
-         *
-         * @param request ModifyGatewayRequest
-         * @param runtime runtime options for this request RuntimeOptions
-         * @return ModifyGatewayResponse
-         */
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Call this API to modify the basic information of a gateway, including the gateway name and gateway description.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ModifyGatewayRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ModifyGatewayResponse
+        /// </returns>
         public async Task<ModifyGatewayResponse> ModifyGatewayWithOptionsAsync(ModifyGatewayRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
@@ -1945,35 +2524,57 @@ namespace AlibabaCloud.SDK.Dms_dg20230914
             return TeaModel.ToObject<ModifyGatewayResponse>(await CallApiAsync(params_, req, runtime));
         }
 
-        /**
-         * @summary 修改网关信息
-         *
-         * @param request ModifyGatewayRequest
-         * @return ModifyGatewayResponse
-         */
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Call this API to modify the basic information of a gateway, including the gateway name and gateway description.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ModifyGatewayRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ModifyGatewayResponse
+        /// </returns>
         public ModifyGatewayResponse ModifyGateway(ModifyGatewayRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return ModifyGatewayWithOptions(request, runtime);
         }
 
-        /**
-         * @summary 修改网关信息
-         *
-         * @param request ModifyGatewayRequest
-         * @return ModifyGatewayResponse
-         */
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Call this API to modify the basic information of a gateway, including the gateway name and gateway description.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ModifyGatewayRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ModifyGatewayResponse
+        /// </returns>
         public async Task<ModifyGatewayResponse> ModifyGatewayAsync(ModifyGatewayRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await ModifyGatewayWithOptionsAsync(request, runtime);
         }
 
-        /**
-         * @param request RetryDatabaseRequest
-         * @param runtime runtime options for this request RuntimeOptions
-         * @return RetryDatabaseResponse
-         */
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Call this API operation to reconnect a database gateway to a database.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// RetryDatabaseRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// RetryDatabaseResponse
+        /// </returns>
         public RetryDatabaseResponse RetryDatabaseWithOptions(RetryDatabaseRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
@@ -2037,11 +2638,21 @@ namespace AlibabaCloud.SDK.Dms_dg20230914
             return TeaModel.ToObject<RetryDatabaseResponse>(CallApi(params_, req, runtime));
         }
 
-        /**
-         * @param request RetryDatabaseRequest
-         * @param runtime runtime options for this request RuntimeOptions
-         * @return RetryDatabaseResponse
-         */
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Call this API operation to reconnect a database gateway to a database.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// RetryDatabaseRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// RetryDatabaseResponse
+        /// </returns>
         public async Task<RetryDatabaseResponse> RetryDatabaseWithOptionsAsync(RetryDatabaseRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
@@ -2105,33 +2716,57 @@ namespace AlibabaCloud.SDK.Dms_dg20230914
             return TeaModel.ToObject<RetryDatabaseResponse>(await CallApiAsync(params_, req, runtime));
         }
 
-        /**
-         * @param request RetryDatabaseRequest
-         * @return RetryDatabaseResponse
-         */
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Call this API operation to reconnect a database gateway to a database.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// RetryDatabaseRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// RetryDatabaseResponse
+        /// </returns>
         public RetryDatabaseResponse RetryDatabase(RetryDatabaseRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return RetryDatabaseWithOptions(request, runtime);
         }
 
-        /**
-         * @param request RetryDatabaseRequest
-         * @return RetryDatabaseResponse
-         */
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Call this API operation to reconnect a database gateway to a database.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// RetryDatabaseRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// RetryDatabaseResponse
+        /// </returns>
         public async Task<RetryDatabaseResponse> RetryDatabaseAsync(RetryDatabaseRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await RetryDatabaseWithOptionsAsync(request, runtime);
         }
 
-        /**
-         * @summary 停止网关实例
-         *
-         * @param request StopGatewayRequest
-         * @param runtime runtime options for this request RuntimeOptions
-         * @return StopGatewayResponse
-         */
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Stops a gateway.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// StopGatewayRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// StopGatewayResponse
+        /// </returns>
         public StopGatewayResponse StopGatewayWithOptions(StopGatewayRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
@@ -2163,13 +2798,21 @@ namespace AlibabaCloud.SDK.Dms_dg20230914
             return TeaModel.ToObject<StopGatewayResponse>(CallApi(params_, req, runtime));
         }
 
-        /**
-         * @summary 停止网关实例
-         *
-         * @param request StopGatewayRequest
-         * @param runtime runtime options for this request RuntimeOptions
-         * @return StopGatewayResponse
-         */
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Stops a gateway.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// StopGatewayRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// StopGatewayResponse
+        /// </returns>
         public async Task<StopGatewayResponse> StopGatewayWithOptionsAsync(StopGatewayRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
@@ -2201,24 +2844,36 @@ namespace AlibabaCloud.SDK.Dms_dg20230914
             return TeaModel.ToObject<StopGatewayResponse>(await CallApiAsync(params_, req, runtime));
         }
 
-        /**
-         * @summary 停止网关实例
-         *
-         * @param request StopGatewayRequest
-         * @return StopGatewayResponse
-         */
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Stops a gateway.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// StopGatewayRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// StopGatewayResponse
+        /// </returns>
         public StopGatewayResponse StopGateway(StopGatewayRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return StopGatewayWithOptions(request, runtime);
         }
 
-        /**
-         * @summary 停止网关实例
-         *
-         * @param request StopGatewayRequest
-         * @return StopGatewayResponse
-         */
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Stops a gateway.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// StopGatewayRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// StopGatewayResponse
+        /// </returns>
         public async Task<StopGatewayResponse> StopGatewayAsync(StopGatewayRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();

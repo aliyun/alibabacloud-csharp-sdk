@@ -10,7 +10,11 @@ namespace AlibabaCloud.SDK.Dms_dg20230914.Models
 {
     public class GetUserGatewayInstancesRequest : TeaModel {
         /// <summary>
-        /// This parameter is required.
+        /// <para>The gateway ID.</para>
+        /// <para>This parameter is required.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>dg-nmz841r7b681****</para>
         /// </summary>
         [NameInMap("GatewayId")]
         [Validation(Required=false)]
