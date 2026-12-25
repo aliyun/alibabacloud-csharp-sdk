@@ -10,6 +10,8 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class ListAlertRulesShrinkRequest : TeaModel {
         /// <summary>
+        /// <para>The UUID of the alert rule.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>ac36a3f3-25b7-470a-82ba-01278bb6ede0</para>
         /// </summary>
@@ -18,6 +20,8 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string AlertRuleId { get; set; }
 
         /// <summary>
+        /// <para>The business source, which indicates the monitoring type.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>application_insights</para>
         /// </summary>
@@ -26,6 +30,8 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string BizSource { get; set; }
 
         /// <summary>
+        /// <para>The data source type of the alert rule used for filtering. Examples: CMS_BASIC_DS (CloudMonitor basic monitoring data source) and PROMETHEUS_DS (Prometheus data source).</para>
+        /// 
         /// <b>Example:</b>
         /// <para>CMS_BASIC_DS</para>
         /// </summary>
@@ -34,6 +40,8 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string DatasourceType { get; set; }
 
         /// <summary>
+        /// <para>The keyword contained in the display name of the alert rule.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>demo</para>
         /// </summary>
@@ -42,6 +50,8 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string DisplayNameKeyWord { get; set; }
 
         /// <summary>
+        /// <para>Specifies whether the alert rule is enabled.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>true</para>
         /// </summary>
@@ -49,11 +59,16 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         [Validation(Required=false)]
         public bool? Enabled { get; set; }
 
+        /// <summary>
+        /// <para>The labels used to filter alert rules.</para>
+        /// </summary>
         [NameInMap("labelFilter")]
         [Validation(Required=false)]
         public string LabelFilterShrink { get; set; }
 
         /// <summary>
+        /// <para>The maximum number of entries to return.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>2</para>
         /// </summary>
@@ -62,6 +77,8 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
+        /// <para>The pagination token.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>2-2f28-415d-ac79-73b40694bc71</para>
         /// </summary>
@@ -69,11 +86,16 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         [Validation(Required=false)]
         public string NextToken { get; set; }
 
+        /// <summary>
+        /// <para>The notification recipients used to filter alert rules.</para>
+        /// </summary>
         [NameInMap("notificationFilter")]
         [Validation(Required=false)]
         public string NotificationFilterShrink { get; set; }
 
         /// <summary>
+        /// <para>The ID of the associated notification policy used to filter alert rules. This matches the ID of the first notification policy in the send.notifyStrategies configuration of the alert rule.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>old-strategy</para>
         /// </summary>
@@ -81,11 +103,16 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         [Validation(Required=false)]
         public string NotifyStrategyId { get; set; }
 
+        /// <summary>
+        /// <para>Specifies whether to filter by the global scope of monitored resources. A value of true indicates that the alert rule applies to all resources of the specified type in the account and region. A value of false indicates that the alert rule does not apply to all resources. If observeResourceInstanceId is specified, the API queries rules with a non-global scope, and this parameter is overridden to false even if true is passed.</para>
+        /// </summary>
         [NameInMap("observeResourceGlobalScope")]
         [Validation(Required=false)]
         public bool? ObserveResourceGlobalScope { get; set; }
 
         /// <summary>
+        /// <para>The monitored resource instance or observation group ID used to filter alert rules. Only non-global rules are returned, and the resource ID list of the rule must contain this ID. For observation groups synchronized from CloudMonitor 1.0, the original group ID is also matched.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>og-61fd2e3d2ef140db</para>
         /// </summary>
@@ -94,6 +121,8 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string ObserveResourceInstanceId { get; set; }
 
         /// <summary>
+        /// <para>The monitored resource or entity type associated with the alert rule used for filtering. Examples: acs.ecs.instance (ECS instance) and apm.service (APM service).</para>
+        /// 
         /// <b>Example:</b>
         /// <para>apm.service</para>
         /// </summary>
@@ -102,6 +131,8 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string ObserveResourceType { get; set; }
 
         /// <summary>
+        /// <para>The page number. Pages start from page 1.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>1</para>
         /// </summary>
@@ -110,6 +141,8 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
+        /// <para>The number of entries per page. Default value: 10.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>10</para>
         /// </summary>
@@ -118,6 +151,8 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public int? PageSize { get; set; }
 
         /// <summary>
+        /// <para>The tenant partition key used to filter alert rules. The partition key is the QwenCloud UID, which is different from the workspace identifier.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>partition-1</para>
         /// </summary>
@@ -126,6 +161,8 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string PartitionKey { get; set; }
 
         /// <summary>
+        /// <para>The alert severity levels configured for the rule used for filtering. Separate multiple levels with commas (,). The values are case-insensitive, and rules matching any specified level are returned. Valid values: CRITICAL, ERROR, WARNING, and INFO. If this parameter is not specified or is left empty, rules are not filtered by severity level. Unrecognized levels return a parameter error.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>CRITICAL,ERROR</para>
         /// </summary>
@@ -134,6 +171,8 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string SeverityLevels { get; set; }
 
         /// <summary>
+        /// <para>The status used to filter alert rules.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>Alarm</para>
         /// </summary>
@@ -142,6 +181,8 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string Status { get; set; }
 
         /// <summary>
+        /// <para>The workspace used to filter alert rules.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>default-cms-<userId>-cn-hangzhou</para>
         /// </summary>

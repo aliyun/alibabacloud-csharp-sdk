@@ -85,7 +85,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public string Role { get; set; }
 
             /// <summary>
-            /// <para>The event sequence number. The value increments to ensure the order of events.</para>
+            /// <para>The event sequence number. It increments to ensure the order of events.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>

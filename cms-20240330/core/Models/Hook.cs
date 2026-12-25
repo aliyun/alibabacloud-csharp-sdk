@@ -10,6 +10,8 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class Hook : TeaModel {
         /// <summary>
+        /// <para>Specifies whether to enable debug mode.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>false</para>
         /// </summary>
@@ -18,15 +20,17 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public bool? Debug { get; set; }
 
         /// <summary>
+        /// <para>The description.</para>
+        /// 
         /// <b>Example:</b>
-        /// <para>检查工具调用中的命令是否安全。</para>
+        /// <para>Check whether the commands in tool calls are safe.</para>
         /// </summary>
         [NameInMap("description")]
         [Validation(Required=false)]
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>仅为 true 时执行；未配置时不启用。</para>
+        /// <para>Specifies whether the Hook is enabled. It is executed only when this parameter is set to true. If not configured, the Hook is disabled.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -36,7 +40,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public bool? Enable { get; set; }
 
         /// <summary>
-        /// <para>每个 Hook 仅处理一个事件。</para>
+        /// <para>The event. Each Hook processes only one event.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ToolStart</para>
@@ -46,14 +50,14 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string Event { get; set; }
 
         /// <summary>
-        /// <para>配置该 Hook 的同步执行、总超时、重试次数和非法返回值处理策略。</para>
+        /// <para>The execution configuration. Configures the synchronous execution, total timeout, number of retries, and invalid return value handling policy for the Hook.</para>
         /// </summary>
         [NameInMap("execution")]
         [Validation(Required=false)]
         public HookExecution Execution { get; set; }
         public class HookExecution : TeaModel {
             /// <summary>
-            /// <para>重试后 Handler 返回值仍不合法时，按 allow 或 reject 处理。</para>
+            /// <para>The invalid return value handling policy. If the handler return value is still invalid after retries, it is processed as allow or reject.</para>
             /// 
             /// <b>Example:</b>
             /// <para>allow</para>
@@ -63,17 +67,17 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public string FailResult { get; set; }
 
             /// <summary>
-            /// <para>prompt 类型为提示词，bash 类型为 Bash 脚本，python3 类型为 Python 3 脚本，hint 类型为直接追加到上下文的文本；这四种类型必须提供非空 UTF-8 文本。</para>
+            /// <para>The execution instruction. For the prompt type, it is a prompt. For the bash type, it is a Bash script. For the python3 type, it is a Python 3 script. For the hint type, it is contextual text directly appended. Non-empty UTF-8 text must be provided for all four types.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>检查当前工具调用是否安全。</para>
+            /// <para>Check whether the current tool call is safe.</para>
             /// </summary>
             [NameInMap("instruction")]
             [Validation(Required=false)]
             public string Instruction { get; set; }
 
             /// <summary>
-            /// <para>失败后的额外尝试次数，取值范围为 0–3 次。</para>
+            /// <para>The maximum number of retries. Specifies the number of additional attempts after a failure. Valid values: 0 to 3.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -83,7 +87,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public long? MaxRetry { get; set; }
 
             /// <summary>
-            /// <para>超时范围为 1–30 秒，该 Hook 的全部尝试与等待共用此超时。</para>
+            /// <para>The timeout period in seconds. Valid values: 1 to 30. All attempts and waits for this Hook share this timeout period.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -93,7 +97,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public long? TimeoutSeconds { get; set; }
 
             /// <summary>
-            /// <para>仅支持 prompt、bash、python3 和 hint。</para>
+            /// <para>The handler type. Only prompt, bash, python3, and hint are supported.</para>
             /// 
             /// <b>Example:</b>
             /// <para>prompt</para>
@@ -105,7 +109,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         }
 
         /// <summary>
-        /// <para>为 true 时，Hook 调用事件不发送给前端，无论是否开启 debug。</para>
+        /// <para>Specifies whether to hide Hook invocation events. When set to true, Hook invocation events are not sent to the frontend, regardless of whether debug mode is enabled.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -115,7 +119,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public bool? Invisible { get; set; }
 
         /// <summary>
-        /// <para>仅 ToolStart、ToolEnd 按实际工具名称精确匹配，支持 Read、Write、Bash、Edit 等工具名称，不支持通配符；空数组不限制工具，其他事件忽略此字段。</para>
+        /// <para>The list of tool names. Only ToolStart and ToolEnd perform an exact match based on the actual tool name. Tool names such as Read, Write, Bash, and Edit are supported. Wildcards are not supported. An empty array does not restrict tools. This field is ignored for other events.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[&quot;Read&quot;,&quot;Write&quot;,&quot;Bash&quot;,&quot;Edit&quot;]</para>
@@ -125,7 +129,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public List<string> Match { get; set; }
 
         /// <summary>
-        /// <para>仅允许数字、英文字母、下划线和连字符，不能为空；同名 Hook 仍按列表顺序独立执行。</para>
+        /// <para>The Hook name. Only digits, letters, underscores, and hyphens are allowed, and it cannot be empty. Hooks with the same name are executed independently in the order of the list.</para>
         /// 
         /// <b>Example:</b>
         /// <para>command-guard</para>
@@ -135,6 +139,8 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string Name { get; set; }
 
         /// <summary>
+        /// <para>The configuration protocol version.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>v1</para>
         /// </summary>
@@ -143,7 +149,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string SchemaVersion { get; set; }
 
         /// <summary>
-        /// <para>all 表示 Chat 和 Mission；chat 或 mission 表示仅对应场景生效。</para>
+        /// <para>The effective scope. A value of all indicates Chat and Mission. A value of chat or mission indicates that the Hook takes effect only in the corresponding scenario.</para>
         /// 
         /// <b>Example:</b>
         /// <para>all</para>
