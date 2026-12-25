@@ -10,18 +10,18 @@ namespace AlibabaCloud.SDK.Dyplsapi20170525.Models
 {
     public class CancelPickUpWaybillRequest : TeaModel {
         /// <summary>
-        /// <para>The cancellation reason.</para>
+        /// <para>The reason for cancellation.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>不想退货了</para>
+        /// <para>I no longer want to return the item</para>
         /// </summary>
         [NameInMap("CancelDesc")]
         [Validation(Required=false)]
         public string CancelDesc { get; set; }
 
         /// <summary>
-        /// <para>The ID of the external order.</para>
+        /// <para>The external order ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

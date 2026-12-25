@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Dyplsapi20170525.Models
 {
     public class BindAxnExtensionResponseBody : TeaModel {
         /// <summary>
-        /// <para>The request status code.</para>
+        /// <para>The request status code. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>A value of OK indicates that the request is successful.</description></item>
-        /// <item><description>For other error codes, see <a href="https://help.aliyun.com/document_detail/109196.html">Error codes</a>.</description></item>
+        /// <item><description>OK: The request is successful.</description></item>
+        /// <item><description>Other error codes: For more information, see <a href="https://help.aliyun.com/document_detail/109196.html">Error codes</a>.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.Dyplsapi20170525.Models
             public string Extension { get; set; }
 
             /// <summary>
-            /// <para>The privacy number, which is number X.</para>
+            /// <para>The privacy number, which is the X number.</para>
             /// 
             /// <b>Example:</b>
             /// <para>139*****1111</para>
@@ -71,7 +71,7 @@ namespace AlibabaCloud.SDK.Dyplsapi20170525.Models
             public string SecretNo { get; set; }
 
             /// <summary>
-            /// <para>The binding relationship ID.</para>
+            /// <para>The ID of the binding relationship.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1***************3</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dyplsapi20170525.Models
 {
     public class GetSecretAsrDetailResponseBody : TeaModel {
         /// <summary>
-        /// <para>The response code.</para>
+        /// <para>The error code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>OK</para>
@@ -23,14 +23,14 @@ namespace AlibabaCloud.SDK.Dyplsapi20170525.Models
         /// <para>The ASR details.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{&quot;bizDuration&quot;:10944,&quot;businessId&quot;:&quot;435ee78c7a019650@!FC100000074672458@!20200615225802&quot;,&quot;businessKey&quot;:&quot;JCGTncltuNaolegJ&quot;,&quot;code&quot;:&quot;21050000&quot;,&quot;msg&quot;:&quot;SUCCESS&quot;,&quot;requestId&quot;:&quot;8d2329d407a83447a83be441681f4872ac74nE&quot;,&quot;sentences&quot;:[{&quot;beginTime&quot;:1020,&quot;channelId&quot;:0,&quot;emotionValue&quot;:&quot;5.7&quot;,&quot;endTime&quot;:1770,&quot;silenceDuration&quot;:&quot;0&quot;,&quot;speechRate&quot;:&quot;80&quot;,&quot;text&quot;:&quot;喂&quot;}],&quot;success&quot;:true,&quot;type&quot;:&quot;asrResult&quot;}</para>
+        /// <para>{&quot;bizDuration&quot;:10944,&quot;businessId&quot;:&quot;435ee78c7a019650@!FC100000074672458@!20200615225802&quot;,&quot;businessKey&quot;:&quot;JCGTncltuNaolegJ&quot;,&quot;code&quot;:&quot;21050000&quot;,&quot;msg&quot;:&quot;SUCCESS&quot;,&quot;requestId&quot;:&quot;8d2329d407a83447a83be441681f4872ac74nE&quot;,&quot;sentences&quot;:[{&quot;beginTime&quot;:1020,&quot;channelId&quot;:0,&quot;emotionValue&quot;:&quot;5.7&quot;,&quot;endTime&quot;:1770,&quot;silenceDuration&quot;:&quot;0&quot;,&quot;speechRate&quot;:&quot;80&quot;,&quot;text&quot;:&quot;Hello&quot;}],&quot;success&quot;:true,&quot;type&quot;:&quot;asrResult&quot;}</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public GetSecretAsrDetailResponseBodyData Data { get; set; }
         public class GetSecretAsrDetailResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The total duration of the audio file that was recognized. Unit: milliseconds.</para>
+            /// <para>The total duration of the recognized audio file, in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10944</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Dyplsapi20170525.Models
             public long? BizDuration { get; set; }
 
             /// <summary>
-            /// <para>The ID of the business process.</para>
+            /// <para>The ID of the business flow.</para>
             /// 
             /// <b>Example:</b>
             /// <para>435ee78c7a******@!FC100000074******@!2020061522****</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Dyplsapi20170525.Models
             public string BusinessKey { get; set; }
 
             /// <summary>
-            /// <para>The status code. The status code 21050000 indicates that the request was successful.</para>
+            /// <para>The status code. A value of 21050000 indicates that the request is successful.</para>
             /// 
             /// <b>Example:</b>
             /// <para>21050000</para>
@@ -90,14 +90,14 @@ namespace AlibabaCloud.SDK.Dyplsapi20170525.Models
             public string RequestId { get; set; }
 
             /// <summary>
-            /// <para>The ASR result.</para>
+            /// <para>The ASR recognition results.</para>
             /// </summary>
             [NameInMap("Sentences")]
             [Validation(Required=false)]
             public List<GetSecretAsrDetailResponseBodyDataSentences> Sentences { get; set; }
             public class GetSecretAsrDetailResponseBodyDataSentences : TeaModel {
                 /// <summary>
-                /// <para>The start time offset of the sentence. Unit: milliseconds.</para>
+                /// <para>The start time offset of the sentence, in milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1020</para>
@@ -117,7 +117,7 @@ namespace AlibabaCloud.SDK.Dyplsapi20170525.Models
                 public int? ChannelId { get; set; }
 
                 /// <summary>
-                /// <para>The emotion value. Value range: 1 to 10. The higher the value, the stronger the emotion.</para>
+                /// <para>The emotion energy value. Valid values: <b>1 to 10</b>. A larger value indicates a stronger emotion.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>5.7</para>
@@ -127,7 +127,7 @@ namespace AlibabaCloud.SDK.Dyplsapi20170525.Models
                 public string EmotionValue { get; set; }
 
                 /// <summary>
-                /// <para>The end time offset of the sentence. Unit: milliseconds.</para>
+                /// <para>The end time offset of the sentence, in milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1770</para>
@@ -137,7 +137,7 @@ namespace AlibabaCloud.SDK.Dyplsapi20170525.Models
                 public long? EndTime { get; set; }
 
                 /// <summary>
-                /// <para>The silence duration between the current sentence and the previous sentence. Unit: seconds.</para>
+                /// <para>The silence duration between the current sentence and the previous sentence, in seconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -147,7 +147,7 @@ namespace AlibabaCloud.SDK.Dyplsapi20170525.Models
                 public long? SilenceDuration { get; set; }
 
                 /// <summary>
-                /// <para>The average speech rate of the sentence. Unit: number of words per minute.</para>
+                /// <para>The average speech rate of the sentence, in words per minute.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>80</para>
@@ -157,10 +157,10 @@ namespace AlibabaCloud.SDK.Dyplsapi20170525.Models
                 public int? SpeechRate { get; set; }
 
                 /// <summary>
-                /// <para>The recognition result of the sentence.</para>
+                /// <para>The recognized text of the sentence.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>您好</para>
+                /// <para>Hello</para>
                 /// </summary>
                 [NameInMap("Text")]
                 [Validation(Required=false)]
@@ -181,7 +181,7 @@ namespace AlibabaCloud.SDK.Dyplsapi20170525.Models
         }
 
         /// <summary>
-        /// <para>The returned message.</para>
+        /// <para>The description of the error code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>OK</para>

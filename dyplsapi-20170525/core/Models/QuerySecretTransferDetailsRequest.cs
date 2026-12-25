@@ -10,6 +10,8 @@ namespace AlibabaCloud.SDK.Dyplsapi20170525.Models
 {
     public class QuerySecretTransferDetailsRequest : TeaModel {
         /// <summary>
+        /// <para>The current page number.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>1</para>
         /// </summary>
@@ -18,6 +20,8 @@ namespace AlibabaCloud.SDK.Dyplsapi20170525.Models
         public long? PageNo { get; set; }
 
         /// <summary>
+        /// <para>The number of entries per page.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>10</para>
         /// </summary>
@@ -26,7 +30,7 @@ namespace AlibabaCloud.SDK.Dyplsapi20170525.Models
         public long? PageSize { get; set; }
 
         /// <summary>
-        /// <para>迁移记录的id</para>
+        /// <para>The ID of the migration record.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

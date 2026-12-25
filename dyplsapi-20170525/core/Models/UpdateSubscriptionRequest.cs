@@ -64,6 +64,10 @@ namespace AlibabaCloud.SDK.Dyplsapi20170525.Models
         [Validation(Required=false)]
         public string CallRestrict { get; set; }
 
+        [NameInMap("CallTimeout")]
+        [Validation(Required=false)]
+        public int? CallTimeout { get; set; }
+
         /// <summary>
         /// <para>Re-sets the expiration time of the phone number binding.</para>
         /// <remarks>
@@ -81,6 +85,10 @@ namespace AlibabaCloud.SDK.Dyplsapi20170525.Models
         [NameInMap("Expiration")]
         [Validation(Required=false)]
         public string Expiration { get; set; }
+
+        [NameInMap("Extend")]
+        [Validation(Required=false)]
+        public string Extend { get; set; }
 
         /// <summary>
         /// <para>The ID of number group G in the phone number binding.</para>

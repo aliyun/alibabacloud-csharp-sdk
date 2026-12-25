@@ -10,13 +10,13 @@ namespace AlibabaCloud.SDK.Dyplsapi20170525.Models
 {
     public class BindAxnRequest : TeaModel {
         /// <summary>
-        /// <para>The ASR model ID. Valid values:</para>
+        /// <para>The ID of the ASR model. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>7ee372834d2f4cc7ac0d0ab2d0ae1aac: General-Telephone-Mandarin Chinese model.</para>
+        /// <item><description><para>7ee372834d2f4cc7ac0d0ab2d0ae1aac: the ID of the general-telephone-Mandarin Chinese model.</para>
         /// </description></item>
-        /// <item><description><para>9b4afe3d224e4fa3bf963697113e2f77: General-Telephone-Cantonese model.</para>
+        /// <item><description><para>9b4afe3d224e4fa3bf963697113e2f77: the ID of the general-telephone-Cantonese model.</para>
         /// </description></item>
-        /// <item><description><para>3655a6cb94764145a1f9a38a3c3b3b4b: General-Telephone-Regional accent model.</para>
+        /// <item><description><para>3655a6cb94764145a1f9a38a3c3b3b4b: the ID of the general-telephone-regional accent model.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -28,10 +28,10 @@ namespace AlibabaCloud.SDK.Dyplsapi20170525.Models
         public string ASRModelId { get; set; }
 
         /// <summary>
-        /// <para>The ASR status. Valid values:</para>
+        /// <para>The Automatic Speech Recognition (ASR) status. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>false</b>: Disabled. This is the default value.</description></item>
-        /// <item><description><b>true</b>: Enabled.</description></item>
+        /// <item><description><b>false</b>: disables ASR. This is the default value.</description></item>
+        /// <item><description><b>true</b>: enables ASR.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.Dyplsapi20170525.Models
         public bool? ASRStatus { get; set; }
 
         /// <summary>
-        /// <para>Resets the number display logic in the binding relationship. Set the value to <b>1</b>, which indicates that the intermediate Number X is displayed for both the caller and the callee.</para>
+        /// <para>The number display logic in the binding relationship. Fixed value: <b>1</b> (both the caller and the callee see the intermediate Number X).</para>
         /// <remarks>
         /// <para>Due to carrier regulatory restrictions, the setting to display the real number during a call does not take effect.</para>
         /// </remarks>
@@ -55,7 +55,7 @@ namespace AlibabaCloud.SDK.Dyplsapi20170525.Models
         public int? CallDisplayType { get; set; }
 
         /// <summary>
-        /// <para>The single-call restriction status. Valid values:</para>
+        /// <para>The status of the single-call restriction. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>CONTROL_AX_DISABLE</b>: Number A cannot call Number X.</description></item>
         /// <item><description><b>CONTROL_BX_DISABLE</b>: Number B cannot call Number X.</description></item>
@@ -69,7 +69,7 @@ namespace AlibabaCloud.SDK.Dyplsapi20170525.Models
         public string CallRestrict { get; set; }
 
         /// <summary>
-        /// <para>The ring duration. Unit: seconds.</para>
+        /// <para>The ringing duration. Unit: seconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -83,7 +83,7 @@ namespace AlibabaCloud.SDK.Dyplsapi20170525.Models
         /// <remarks>
         /// <list type="bullet">
         /// <item><description>If no available numbers in the specified city exist in the current number pool, or if this parameter is not specified, a number from another city is randomly assigned from the current number pool as Number X.</description></item>
-        /// <item><description>If the <b>Number X allocation mode</b> is set to <b>strict match mode</b>, the system returns an allocation error when no eligible numbers are available.</description></item>
+        /// <item><description>If the <b>Number X allocation mode</b> is set to <b>Strict match mode</b> and no eligible numbers exist, the system returns an allocation error.</description></item>
         /// </list>
         /// </remarks>
         /// 
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.Dyplsapi20170525.Models
         /// <summary>
         /// <para>The expiration time of the binding relationship. Unit: seconds.</para>
         /// <remarks>
-        /// <para>The expiration time must be at least 60 seconds later than the current time.</para>
+        /// <para>The time must be at least 60 seconds later than the current time.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -108,6 +108,12 @@ namespace AlibabaCloud.SDK.Dyplsapi20170525.Models
         [Validation(Required=false)]
         public string Expiration { get; set; }
 
+        /// <summary>
+        /// <para>The extension field.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{}</para>
+        /// </summary>
         [NameInMap("Extend")]
         [Validation(Required=false)]
         public string Extend { get; set; }
@@ -129,7 +135,7 @@ namespace AlibabaCloud.SDK.Dyplsapi20170525.Models
         /// <summary>
         /// <para>The number type.</para>
         /// <remarks>
-        /// <para>This parameter applies to former Alibaba Dayu customers. Alibaba Cloud users can ignore this parameter.</para>
+        /// <para>This parameter was used for the legacy Alibaba Dayu customer number type. The Dayu platform has been fully migrated to the cloud. You can ignore this parameter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -164,7 +170,8 @@ namespace AlibabaCloud.SDK.Dyplsapi20170525.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>Number A of the AXN privacy number. Number A can be a mobile phone number or a landline number. If it is a landline number, the area code must be included, and no hyphen is required between the area code and the phone number.</para>
+        /// <para>Number A of the AXN private number.
+        /// Number A can be a mobile phone number or a landline number. If you use a landline number, you must add the area code. Do not add a hyphen between the area code and the phone number.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -175,13 +182,12 @@ namespace AlibabaCloud.SDK.Dyplsapi20170525.Models
         public string PhoneNoA { get; set; }
 
         /// <summary>
-        /// <para>Number B of the AXN privacy number.</para>
-        /// <para>Number B can be a mobile phone number or a landline number. If it is a landline number, the area code must be included, and no hyphen is required between the area code and the phone number.</para>
+        /// <para>Number B of the AXN private number. Number B can be a mobile phone number or a landline number. If you use a landline number, you must add the area code. Do not add a hyphen between the area code and the phone number.</para>
         /// <remarks>
         /// <list type="bullet">
         /// <item><description>When Number A dials Number X, the call is forwarded to Number B by default. If Number B is not set, the call cannot be connected.</description></item>
-        /// <item><description>When Number A dials Number X, the call is forwarded to Number B only when the <b>callback mode for Number A</b> is set to <b>default mode</b>. Otherwise, the call cannot be connected.</description></item>
-        /// <item><description>To modify the <b>callback mode for Number A</b>, go to <a href="https://dyplsnext.console.aliyun.com/number-pool?resType=1">Number Pool Management</a> &gt; filter <b>AXN privacy number</b> &gt; <b>Number Pool Management</b> &gt; <b>Callback mode for Number A</b> &gt; <b>Adjust Configuration</b>.</description></item>
+        /// <item><description>When Number A dials Number X, the call is forwarded to Number B only when the <b>Number A callback mode</b> is set to <b>Default mode</b>. If it is not set to <b>Default mode</b>, the call cannot be connected.</description></item>
+        /// <item><description>To modify the <b>Number A callback mode</b>, go to <a href="https://dyplsnext.console.aliyun.com/number-pool?resType=1">Number Pool Management</a> &gt; filter by <b>AXN private number</b> &gt; <b>Number Pool Management</b> &gt; <b>Number A callback mode</b> &gt; <b>Adjust Configuration</b>.</description></item>
         /// <item><description>To update Number B, call the <a href="https://www.alibabacloud.com/help/en/pnp/developer-reference/api-dyplsapi-2017-05-25-updatesubscription">UpdateSubscription</a> operation.</description></item>
         /// </list>
         /// </remarks>
@@ -194,10 +200,9 @@ namespace AlibabaCloud.SDK.Dyplsapi20170525.Models
         public string PhoneNoB { get; set; }
 
         /// <summary>
-        /// <para>Number X of the AXN privacy number.</para>
-        /// <para>Number X is a privacy number that you have <a href="https://dyplsnext.console.aliyun.com/numberbuy?spm=a2c4g.11186623.0.0.7e6449bbtiHP8m">purchased</a> in the console.</para>
+        /// <para>Number X of the AXN private number. Number X is a private number that you have <a href="https://dyplsnext.console.aliyun.com/numberbuy?spm=a2c4g.11186623.0.0.7e6449bbtiHP8m">purchased</a> in the console.</para>
         /// <remarks>
-        /// <para>If Number X is not specified, a number is randomly selected from the specified number pool based on the ExpectCity parameter as Number X.</para>
+        /// <para>If Number X is not specified, a number is randomly selected from the specified number pool based on the ExpectCity parameter and used as Number X.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -208,7 +213,7 @@ namespace AlibabaCloud.SDK.Dyplsapi20170525.Models
         public string PhoneNoX { get; set; }
 
         /// <summary>
-        /// <para>The key of the number pool. You can obtain the <b>number pool key</b> on the <a href="https://dyplsnext.console.aliyun.com/number-pool?spm=a2c4g.11186623.0.0.7e6449bbtiHP8m">Number Pool Management</a> page in the Privacy Protection console.</para>
+        /// <para>The key of the number pool. You can obtain the key on the <a href="https://dyplsnext.console.aliyun.com/number-pool?spm=a2c4g.11186623.0.0.7e6449bbtiHP8m">Number Pool Management</a> page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>FC2256****</para>
@@ -226,26 +231,30 @@ namespace AlibabaCloud.SDK.Dyplsapi20170525.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>Sets the corporate color ringback tone (CRBT) played during a dial-up to Number X after the AXN privacy number is attached.</para>
-        /// <para>Specify the <b>ringtone field</b> and <b>CRBT encoding</b> for this parameter.</para>
-        /// <para><b>Ringtone field</b> valid values:</para>
+        /// <para>Settings for the corporate ringtone for dial-up to Number X after the AXN privacy number is attached.</para>
+        /// <para>Specify the <b>ringtone field</b> and the <b>ringtone encoding</b> for this parameter.</para>
+        /// <para>Valid values for the <b>ringtone field</b>:</para>
         /// <list type="bullet">
-        /// <item><description>AXNRing_AB: The ringtone Settings before Number A dials Number X and the call is connected (with a callback number) in AXN mode.</description></item>
-        /// <item><description>AXNRing_A: The ringtone Settings before Number A dials Number X and the call is connected (without a callback number) in AXN mode.</description></item>
-        /// <item><description>AXNRing_N: The ringtone Settings before Number N dials Number X and the call is connected in AXN mode.</description></item>
-        /// <item><description>AXNRing_A_PICKUP: The ringtone Settings after Number A dials Number X and the call is connected in AXN mode.</description></item>
-        /// <item><description>AXNRing_N_PICKUP: The ringtone Settings after Number N dials Number X and the call is connected in AXN mode.</description></item>
+        /// <item><description>AXNRing_AB: the ringtone Settings played before the dial-up from Number A to Number X is connected (with a callback number).</description></item>
+        /// <item><description>AXNRing_A: the ringtone Settings played before the dial-up from Number A to Number X is connected (without a callback number).</description></item>
+        /// <item><description>AXNRing_N: the ringtone Settings played before the dial-up from Number N to Number X is connected.</description></item>
+        /// <item><description>AXNRing_A_PICKUP: the ringtone Settings played after the dial-up from Number A to Number X is connected.</description></item>
+        /// <item><description>AXNRing_N_PICKUP: the ringtone Settings played after the dial-up from Number N to Number X is connected.</description></item>
+        /// <item><description>CALLED_PLAY_CODE: the audio played after the callee answers the dial-up (regardless of whether Number A or Number N initiates the dial-up).</description></item>
         /// </list>
-        /// <para><b>CRBT encoding</b>:</para>
-        /// <para>You can obtain the corporate CRBT encoding on the <a href="https://dyplsnext.console.aliyun.com/number-pool/ringtone?resType=1">Corporate CRBT Management</a> page in the Privacy Protection console.</para>
+        /// <para><b>Ringtone encoding</b>:</para>
+        /// <para>You can obtain the corporate ringtone encoding on the <a href="https://dyplsnext.console.aliyun.com/number-pool/ringtone?resType=1">Corporate Ringtone Management</a> page in the privacy protection console.</para>
         /// <para><b>Example</b>:</para>
-        /// <para>To set the ringtone played before Number A dials Number X and the call is connected (without a callback number), enter &quot;AXNRing_A&quot;: &quot;1000****1&quot;.</para>
+        /// <para>To configure the ringtone Settings played before the dial-up from Number A to Number X is connected (without a callback number), enter &quot;AXNRing_A&quot;: &quot;1000****1&quot;.</para>
         /// <remarks>
-        /// <para>The corporate CRBT configured at the attachment level takes precedence. If it is not set or does not take effect, the CRBT configured at the number pool level is used.</para>
+        /// <para>The corporate ringtone prioritizes the ringtone Settings at the attach level. If no ringtone Settings are set at the attach level or the Settings do not take effect, the ringtone at the number pool level is used.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
-        /// <para>{&quot;AXNRing_N&quot;:&quot;1000<b><b>1&quot;,&quot;AXNRing_A&quot;:&quot;1000</b></b>1&quot;}</para>
+        /// <para>{
+        ///   &quot;AXNRing_N&quot;: &quot;1000<b><b>1&quot;,
+        ///   &quot;AXNRing_A&quot;: &quot;1000</b></b>1&quot;
+        /// }</para>
         /// </summary>
         [NameInMap("RingConfig")]
         [Validation(Required=false)]

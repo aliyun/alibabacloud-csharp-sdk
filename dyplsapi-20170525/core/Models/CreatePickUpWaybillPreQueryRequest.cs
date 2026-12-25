@@ -38,7 +38,7 @@ namespace AlibabaCloud.SDK.Dyplsapi20170525.Models
                 /// <para>The district where the recipient is located.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Chang\&quot;an District</para>
+                /// <para>Chang&quot;an District</para>
                 /// </summary>
                 [NameInMap("AreaName")]
                 [Validation(Required=false)]
@@ -48,7 +48,7 @@ namespace AlibabaCloud.SDK.Dyplsapi20170525.Models
                 /// <para>The city where the recipient is located.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Xi\&quot;an</para>
+                /// <para>Xi&quot;an</para>
                 /// </summary>
                 [NameInMap("CityName")]
                 [Validation(Required=false)]
@@ -122,7 +122,7 @@ namespace AlibabaCloud.SDK.Dyplsapi20170525.Models
         public string OrderChannels { get; set; }
 
         /// <summary>
-        /// <para>The order number in the caller\&quot;s system.</para>
+        /// <para>The order number in the caller&quot;s system.</para>
         /// 
         /// <b>Example:</b>
         /// <para>787DFHHDS989****</para>

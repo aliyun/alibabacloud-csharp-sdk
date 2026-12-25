@@ -266,7 +266,7 @@ namespace AlibabaCloud.SDK.Dyplsapi20170525.Models
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Xi\&quot;an</para>
+            /// <para>Xi&quot;an</para>
             /// </summary>
             [NameInMap("CityName")]
             [Validation(Required=false)]

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dyplsapi20170525.Models
 {
     public class CreateSecretTransferRecordRequest : TeaModel {
         /// <summary>
-        /// <para>迁移后的新号码池key</para>
+        /// <para>The key of the new number pool after migration.</para>
         /// 
         /// <b>Example:</b>
         /// <para>FC111111</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dyplsapi20170525.Models
         public string LastPartnerKey { get; set; }
 
         /// <summary>
-        /// <para>指定号码（单一、批量）迁移;一次最多可迁移500个号码，号码间请换行隔开.</para>
+        /// <para>The numbers to migrate. You can specify a single number or multiple numbers. A maximum of 500 numbers can be migrated at a time. Separate multiple numbers with line breaks.</para>
         /// 
         /// <b>Example:</b>
         /// <para>198xxxxxxxx
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Dyplsapi20170525.Models
         public string NumberList { get; set; }
 
         /// <summary>
-        /// <para>要迁移的原号码池key</para>
+        /// <para>The key of the original number pool to be migrated.</para>
         /// 
         /// <b>Example:</b>
         /// <para>FC123456</para>

@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Dyplsapi20170525.Models
 {
     public class OperateAxgGroupRequest : TeaModel {
         /// <summary>
-        /// <para>The group ID in the AXG binding.</para>
-        /// <para>You can view the group ID by using either of the following methods:</para>
+        /// <para>The ID of the G group in AXG, which is the GID.</para>
+        /// <para>You can view the GID by using one of the following methods:</para>
         /// <list type="bullet">
-        /// <item><description>On the <b>Number Pool Management</b> page in the <a href="https://dypls.console.aliyun.com/dypls.htm#/account">Phone Number Protection console</a>, filter AXG private numbers and click <b>Number Group G Management</b> to view the group IDs of number groups G.****</description></item>
-        /// <item><description>If the <a href="https://help.aliyun.com/document_detail/110250.html">CreateAxgGroup</a> operation is called to create number group G, the value of <b>GroupId</b> in the response of the CreateAxgGroup operation is specified as the value of the request parameter <b>GroupId</b> of the OperateAxgGroup operation.</description></item>
+        /// <item><description>To view the GID, log on to the Phone Number Privacy Protection console, go to the <a href="https://dyplsnext.console.aliyun.com/number-pool">Number Pool Management</a> page, filter for <b>AXG Private Number</b>, and then click <b>G Number Group Management</b> to view the GIDs of all G number groups.</description></item>
+        /// <item><description>If the G number group was created by calling the <a href="https://help.aliyun.com/document_detail/110250.html">CreateAxgGroup</a> operation, the <b>GroupID</b> response parameter of the operation is the <b>GroupID</b> request parameter here.</description></item>
         /// </list>
         /// <remarks>
-        /// <para> Number group G must have one or more phone numbers.</para>
+        /// <para>A G number group must contain at least one phone number.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -29,7 +29,15 @@ namespace AlibabaCloud.SDK.Dyplsapi20170525.Models
         public long? GroupId { get; set; }
 
         /// <summary>
-        /// <para>The phone numbers that you add to number group G. Separate the phone numbers with commas (,). You can add up to 200 phone numbers at a time.</para>
+        /// <para>The phone numbers to be operated on.</para>
+        /// <para>Separate multiple phone numbers with commas (,). You can specify up to 200 phone numbers at a time.</para>
+        /// <remarks>
+        /// <list type="bullet">
+        /// <item><description>If you set the <b>OperateType</b> parameter to <b>addNumbers</b>, the phone numbers specified by the <b>Numbers</b> parameter are <b>added</b> to the G number group.</description></item>
+        /// <item><description>If you set the <b>OperateType</b> parameter to <b>deleteNumbers</b>, the phone numbers specified by the <b>Numbers</b> parameter are <b>deleted</b> from the G number group.</description></item>
+        /// <item><description>If you set the <b>OperateType</b> parameter to <b>overwriteNumbers</b>, the existing phone numbers in the G number group are <b>fully replaced</b> with the phone numbers specified by the <b>Numbers</b> parameter.</description></item>
+        /// </list>
+        /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -40,20 +48,18 @@ namespace AlibabaCloud.SDK.Dyplsapi20170525.Models
         public string Numbers { get; set; }
 
         /// <summary>
-        /// <para>The type of the operation on number group G. Valid values:</para>
+        /// <para>The type of operation to perform on the G number group. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>addNumbers</b>: adds phone numbers to number group G.</description></item>
-        /// <item><description><b>deleteNumbers</b>: deletes phone numbers from number group G.</description></item>
-        /// <item><description><b>overwriteNumbers</b>: replaces all phone numbers in number group G. All the original phone numbers are deleted from number group G, and new phone numbers are added to number group G.</description></item>
+        /// <item><description><b>addNumbers</b>: adds phone numbers.</description></item>
+        /// <item><description><b>deleteNumbers</b>: deletes phone numbers.</description></item>
+        /// <item><description><b>overwriteNumbers</b>: fully replaces phone numbers. All existing phone numbers in the G number group are deleted and new phone numbers are added.</description></item>
         /// </list>
         /// <remarks>
-        /// </remarks>
         /// <list type="bullet">
-        /// <item><description><para>When you replace all phone numbers in number group G, the quantity of original phone numbers in number group G cannot exceed 200.</para>
-        /// </description></item>
-        /// <item><description><para>You can add up to 200 phone numbers to number group G at a time.</para>
-        /// </description></item>
+        /// <item><description>You can add up to 200 phone numbers at a time.</description></item>
+        /// <item><description>When you fully replace phone numbers, the G number group can contain a maximum of 200 existing phone numbers.</description></item>
         /// </list>
+        /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -68,7 +74,8 @@ namespace AlibabaCloud.SDK.Dyplsapi20170525.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The key of the phone number pool. Log on to the <a href="https://dypls.console.aliyun.com/dypls.htm#/account">Phone Number Protection console</a> and view the key of the phone number pool on the <b>Number Pool Management</b> page.</para>
+        /// <para>The key of the number pool.</para>
+        /// <para>You can obtain the <b>number pool key</b> on the <a href="https://dyplsnext.console.aliyun.com/number-pool">Number Pool Management</a> page in the Phone Number Privacy Protection console.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

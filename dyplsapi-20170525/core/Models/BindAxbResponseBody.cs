@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Dyplsapi20170525.Models
 {
     public class BindAxbResponseBody : TeaModel {
         /// <summary>
-        /// <para>The response code.</para>
+        /// <para>The request status code.</para>
         /// <list type="bullet">
-        /// <item><description>The value OK indicates that the request was successful.</description></item>
-        /// <item><description>Other status codes indicate that the request failed. For more information, see <a href="https://help.aliyun.com/document_detail/109196.html">Error codes</a>.</description></item>
+        /// <item><description>A value of OK indicates that the request is successful.</description></item>
+        /// <item><description>For other error codes, see <a href="https://help.aliyun.com/document_detail/109196.html">Error codes</a>.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.Dyplsapi20170525.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The returned message.</para>
+        /// <para>The description of the status code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>OK</para>
@@ -44,17 +44,14 @@ namespace AlibabaCloud.SDK.Dyplsapi20170525.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The information returned after the phone numbers were bound.</para>
+        /// <para>The struct returned after the number is successfully bound.</para>
         /// </summary>
         [NameInMap("SecretBindDTO")]
         [Validation(Required=false)]
         public BindAxbResponseBodySecretBindDTO SecretBindDTO { get; set; }
         public class BindAxbResponseBodySecretBindDTO : TeaModel {
             /// <summary>
-            /// <para>The extension of the phone number.</para>
-            /// <remarks>
-            /// <para> The BindAxb operation does not involve an extension. Ignore this parameter.</para>
-            /// </remarks>
+            /// <para>This parameter is not applicable to the BindAxb operation. Ignore this response parameter.</para>
             /// 
             /// <b>Example:</b>
             /// <para>130</para>
@@ -64,7 +61,7 @@ namespace AlibabaCloud.SDK.Dyplsapi20170525.Models
             public string Extension { get; set; }
 
             /// <summary>
-            /// <para>The private number, that is, phone number X.</para>
+            /// <para>The purchased private number, which is Number X.</para>
             /// 
             /// <b>Example:</b>
             /// <para>171****1893</para>
@@ -74,7 +71,10 @@ namespace AlibabaCloud.SDK.Dyplsapi20170525.Models
             public string SecretNo { get; set; }
 
             /// <summary>
-            /// <para>The binding ID.</para>
+            /// <para>The number binding ID.</para>
+            /// <remarks>
+            /// <para>You can use the returned <b>number binding ID</b> to call the <a href="https://www.alibabacloud.com/help/en/pnp/developer-reference/api-dyplsapi-2017-05-25-querysubscriptiondetail">QuerySubscriptionDetail</a> operation to query the details of the number binding.</para>
+            /// </remarks>
             /// 
             /// <b>Example:</b>
             /// <para>100017838816****</para>

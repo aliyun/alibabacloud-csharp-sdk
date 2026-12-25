@@ -10,6 +10,8 @@ namespace AlibabaCloud.SDK.Dyplsapi20170525.Models
 {
     public class QuerySecretTransferDetailsResponseBody : TeaModel {
         /// <summary>
+        /// <para>The details of the access denial.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>{}</para>
         /// </summary>
@@ -18,6 +20,12 @@ namespace AlibabaCloud.SDK.Dyplsapi20170525.Models
         public string AccessDeniedDetail { get; set; }
 
         /// <summary>
+        /// <para>The status code of the request.</para>
+        /// <list type="bullet">
+        /// <item><description>A value of OK indicates that the request is successful.</description></item>
+        /// <item><description>For other error codes, see <a href="https://help.aliyun.com/document_detail/109196.html">Error codes</a>.</description></item>
+        /// </list>
+        /// 
         /// <b>Example:</b>
         /// <para>OK</para>
         /// </summary>
@@ -25,31 +33,43 @@ namespace AlibabaCloud.SDK.Dyplsapi20170525.Models
         [Validation(Required=false)]
         public string Code { get; set; }
 
+        /// <summary>
+        /// <para>The struct returned after a successful query.</para>
+        /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public QuerySecretTransferDetailsResponseBodyData Data { get; set; }
         public class QuerySecretTransferDetailsResponseBodyData : TeaModel {
+            /// <summary>
+            /// <para>The key-value pairs of each data item.</para>
+            /// </summary>
             [NameInMap("List")]
             [Validation(Required=false)]
             public List<QuerySecretTransferDetailsResponseBodyDataList> List { get; set; }
             public class QuerySecretTransferDetailsResponseBodyDataList : TeaModel {
                 /// <summary>
+                /// <para>The city.</para>
+                /// 
                 /// <b>Example:</b>
-                /// <para>杭州</para>
+                /// <para>Hangzhou</para>
                 /// </summary>
                 [NameInMap("City")]
                 [Validation(Required=false)]
                 public string City { get; set; }
 
                 /// <summary>
+                /// <para>The reason for the failure.</para>
+                /// 
                 /// <b>Example:</b>
-                /// <para>号码不存在</para>
+                /// <para>The number does not exist</para>
                 /// </summary>
                 [NameInMap("FailReason")]
                 [Validation(Required=false)]
                 public string FailReason { get; set; }
 
                 /// <summary>
+                /// <para>The creation time of the number migration record.</para>
+                /// 
                 /// <b>Example:</b>
                 /// <para>&quot;2026-11-20 00:00:00&quot;</para>
                 /// </summary>
@@ -58,6 +78,8 @@ namespace AlibabaCloud.SDK.Dyplsapi20170525.Models
                 public string GmtCreate { get; set; }
 
                 /// <summary>
+                /// <para>The last modification time of the number migration record.</para>
+                /// 
                 /// <b>Example:</b>
                 /// <para>&quot;2026-11-20 00:00:00&quot;</para>
                 /// </summary>
@@ -66,6 +88,8 @@ namespace AlibabaCloud.SDK.Dyplsapi20170525.Models
                 public string GmtModified { get; set; }
 
                 /// <summary>
+                /// <para>id</para>
+                /// 
                 /// <b>Example:</b>
                 /// <para>90</para>
                 /// </summary>
@@ -74,6 +98,8 @@ namespace AlibabaCloud.SDK.Dyplsapi20170525.Models
                 public long? Id { get; set; }
 
                 /// <summary>
+                /// <para>The ID of the migration record.</para>
+                /// 
                 /// <b>Example:</b>
                 /// <para>46</para>
                 /// </summary>
@@ -82,6 +108,8 @@ namespace AlibabaCloud.SDK.Dyplsapi20170525.Models
                 public long? RecordId { get; set; }
 
                 /// <summary>
+                /// <para>The privacy number.</para>
+                /// 
                 /// <b>Example:</b>
                 /// <para>138XXXXXX</para>
                 /// </summary>
@@ -90,6 +118,12 @@ namespace AlibabaCloud.SDK.Dyplsapi20170525.Models
                 public string SecretNo { get; set; }
 
                 /// <summary>
+                /// <para>The status of the number migration. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description><b>0</b>: The migration failed.</description></item>
+                /// <item><description><b>1</b>: The migration succeeded.</description></item>
+                /// </list>
+                /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
                 /// </summary>
@@ -100,6 +134,8 @@ namespace AlibabaCloud.SDK.Dyplsapi20170525.Models
             }
 
             /// <summary>
+            /// <para>The current page number.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>1</para>
             /// </summary>
@@ -108,6 +144,8 @@ namespace AlibabaCloud.SDK.Dyplsapi20170525.Models
             public long? PageNo { get; set; }
 
             /// <summary>
+            /// <para>The number of entries per page.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>10</para>
             /// </summary>
@@ -116,6 +154,8 @@ namespace AlibabaCloud.SDK.Dyplsapi20170525.Models
             public long? PageSize { get; set; }
 
             /// <summary>
+            /// <para>The total number of entries.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>87</para>
             /// </summary>
@@ -126,6 +166,8 @@ namespace AlibabaCloud.SDK.Dyplsapi20170525.Models
         }
 
         /// <summary>
+        /// <para>The message returned in the response.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>OK</para>
         /// </summary>
@@ -134,6 +176,8 @@ namespace AlibabaCloud.SDK.Dyplsapi20170525.Models
         public string Message { get; set; }
 
         /// <summary>
+        /// <para>The request ID.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>123456</para>
         /// </summary>
@@ -142,6 +186,14 @@ namespace AlibabaCloud.SDK.Dyplsapi20170525.Models
         public string RequestId { get; set; }
 
         /// <summary>
+        /// <para>Indicates whether the request is successful. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description><para>true: The request is successful. </para>
+        /// </description></item>
+        /// <item><description><para>false: The request fails.</para>
+        /// </description></item>
+        /// </list>
+        /// 
         /// <b>Example:</b>
         /// <para>true</para>
         /// </summary>

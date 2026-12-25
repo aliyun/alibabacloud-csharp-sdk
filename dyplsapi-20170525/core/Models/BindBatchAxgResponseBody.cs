@@ -45,9 +45,6 @@ namespace AlibabaCloud.SDK.Dyplsapi20170525.Models
         [Validation(Required=false)]
         public string RequestId { get; set; }
 
-        /// <summary>
-        /// <para>The returned data.</para>
-        /// </summary>
         [NameInMap("SecretBindList")]
         [Validation(Required=false)]
         public BindBatchAxgResponseBodySecretBindList SecretBindList { get; set; }

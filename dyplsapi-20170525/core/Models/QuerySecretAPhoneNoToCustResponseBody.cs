@@ -83,7 +83,7 @@ namespace AlibabaCloud.SDK.Dyplsapi20170525.Models
             public string PhoneNoA { get; set; }
 
             /// <summary>
-            /// <para>Remarks (user\&quot;s own business notes).</para>
+            /// <para>Remarks (user&quot;s own business notes).</para>
             /// 
             /// <b>Example:</b>
             /// <para>***报备</para>

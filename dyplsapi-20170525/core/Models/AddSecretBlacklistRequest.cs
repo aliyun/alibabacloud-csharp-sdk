@@ -16,7 +16,7 @@ namespace AlibabaCloud.SDK.Dyplsapi20170525.Models
         /// <item><description><b>Number pool blacklist</b>: A single number.</description></item>
         /// </list>
         /// <remarks>
-        /// <para>(\*) is not a wildcard.</para>
+        /// <para>(*) is not a wildcard.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 

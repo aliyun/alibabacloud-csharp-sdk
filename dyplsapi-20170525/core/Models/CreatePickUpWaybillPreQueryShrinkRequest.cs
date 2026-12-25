@@ -39,7 +39,7 @@ namespace AlibabaCloud.SDK.Dyplsapi20170525.Models
         public string OrderChannels { get; set; }
 
         /// <summary>
-        /// <para>The order number in the caller\&quot;s system.</para>
+        /// <para>The order number in the caller&quot;s system.</para>
         /// 
         /// <b>Example:</b>
         /// <para>787DFHHDS989****</para>

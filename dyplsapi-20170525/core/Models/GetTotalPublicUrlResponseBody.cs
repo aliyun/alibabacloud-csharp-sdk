@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Dyplsapi20170525.Models
 {
     public class GetTotalPublicUrlResponseBody : TeaModel {
         /// <summary>
-        /// <para>The response code.</para>
+        /// <para>The status code of the request.</para>
         /// <list type="bullet">
-        /// <item><description>The value OK indicates that the request was successful.</description></item>
-        /// <item><description>Other status codes indicate that the request failed. For more information, see <a href="https://help.aliyun.com/document_detail/109196.html">Error codes</a>.</description></item>
+        /// <item><description>A value of OK indicates that the request is successful.</description></item>
+        /// <item><description>For other error codes, see <a href="https://help.aliyun.com/document_detail/109196.html">Error codes</a>.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -24,16 +24,16 @@ namespace AlibabaCloud.SDK.Dyplsapi20170525.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The download URLs of the recording files.</para>
+        /// <para>The download URL of the recording file.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public GetTotalPublicUrlResponseBodyData Data { get; set; }
         public class GetTotalPublicUrlResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The download URL of the recorded call.</para>
+            /// <para>The download URL of the call recording.</para>
             /// <remarks>
-            /// <para> The download URL of the recorded call is valid for 30 days.</para>
+            /// <para>The URL is valid for 30 days.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -44,9 +44,9 @@ namespace AlibabaCloud.SDK.Dyplsapi20170525.Models
             public string PhonePublicUrl { get; set; }
 
             /// <summary>
-            /// <para>The download URL of the recorded ringing tone.</para>
+            /// <para>The download URL of the ringback tone recording.</para>
             /// <remarks>
-            /// <para> The download URL of the recorded ringing tone is valid for 30 days.</para>
+            /// <para>The URL is valid for 30 days.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -59,7 +59,7 @@ namespace AlibabaCloud.SDK.Dyplsapi20170525.Models
         }
 
         /// <summary>
-        /// <para>The returned message.</para>
+        /// <para>The description of the status code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>OK</para>
@@ -69,7 +69,7 @@ namespace AlibabaCloud.SDK.Dyplsapi20170525.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1AB3CEF7-DCBE-488C-9C33-D180982CE031</para>

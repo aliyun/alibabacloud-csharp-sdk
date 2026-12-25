@@ -10,7 +10,12 @@ namespace AlibabaCloud.SDK.Dyplsapi20170525.Models
 {
     public class QueryRecordFileDownloadUrlRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the call record. Log on to the <a href="https://dypls.console.aliyun.com/dypls.htm#/account">Phone Number Protection console</a> and view <b>Call Record ID</b> on the <b>Call Record Query</b> page.</para>
+        /// <para>The call record ID, which is used to identify a call record.</para>
+        /// <para>You can obtain the call record ID by using one of the following methods:</para>
+        /// <list type="bullet">
+        /// <item><description>Query call records on the <a href="https://dyplsnext.console.aliyun.com/call">Call Record Query</a> page in the console to obtain the <b>call record ID</b>.</description></item>
+        /// <item><description>View the <b>call_id</b> field in the <b>Recording Status Report</b> receipt message.</description></item>
+        /// </list>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +26,15 @@ namespace AlibabaCloud.SDK.Dyplsapi20170525.Models
         public string CallId { get; set; }
 
         /// <summary>
-        /// <para>The call initiation time in the call record. Log on to the <a href="https://dypls.console.aliyun.com/dypls.htm#/account">Phone Number Protection console</a>. View <b>Call Initiated At</b> on the <b>Call Record Query</b> page, or view the call_time field in the Call Detail Record (CDR) receipt.</para>
+        /// <para>The call start time in the call record.</para>
+        /// <para>You can obtain the call start time by using one of the following methods:</para>
+        /// <list type="bullet">
+        /// <item><description>Query call records on the <a href="https://dyplsnext.console.aliyun.com/call">Call Record Query</a> page in the console to obtain the <b>call start</b> time in the <b>Call Time</b> column.</description></item>
+        /// <item><description>View the <b>call_time</b> field in the <b>Recording Status Report</b> receipt message.</description></item>
+        /// </list>
+        /// <remarks>
+        /// <para><b>CallTime</b> does not support parameters in the timestamp format.</para>
+        /// </remarks>
         /// 
         /// <b>Example:</b>
         /// <para>2019-03-05 12:00:00</para>
@@ -35,9 +48,10 @@ namespace AlibabaCloud.SDK.Dyplsapi20170525.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The key of the phone number pool. Log on to the <a href="https://dypls.console.aliyun.com/dypls.htm#/account">Phone Number Protection console</a> and view the key of the phone number pool on the <b>Number Pool Management</b> page.</para>
+        /// <para>The number pool key.</para>
+        /// <para>You can obtain the <b>number pool key</b> on the <a href="https://dyplsnext.console.aliyun.com/number-pool">Number Pool Management</a> page in the Phone Number Privacy Protection console.</para>
         /// <remarks>
-        /// <para> This parameter is required when <b>ProductType</b> is left empty.</para>
+        /// <para>Required when <b>ProductType</b> is empty.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -50,19 +64,17 @@ namespace AlibabaCloud.SDK.Dyplsapi20170525.Models
         /// <summary>
         /// <para>The product type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>AXB_170</b>.</description></item>
-        /// <item><description><b>AXN_170</b>.</description></item>
-        /// <item><description><b>AXN_95</b>.</description></item>
+        /// <item><description><b>AXB_170</b></description></item>
+        /// <item><description><b>AXN_170</b></description></item>
+        /// <item><description><b>AXN_95</b></description></item>
         /// <item><description><b>AXN_EXTENSION_REUSE</b></description></item>
         /// </list>
         /// <remarks>
-        /// </remarks>
         /// <list type="bullet">
-        /// <item><description><para>This parameter is applicable to the original key accounts of Alibaba Cloud. This parameter can be ignored for Alibaba Cloud users.</para>
-        /// </description></item>
-        /// <item><description><para>This parameter is required when <b>PoolKey</b> is left empty.</para>
-        /// </description></item>
+        /// <item><description>This parameter applies to former Alidayu customers and can be ignored by Alibaba Cloud users.</description></item>
+        /// <item><description>Required when <b>PoolKey</b> is empty.</description></item>
         /// </list>
+        /// </remarks>
         /// 
         /// <b>Example:</b>
         /// <para>AXB_170</para>
