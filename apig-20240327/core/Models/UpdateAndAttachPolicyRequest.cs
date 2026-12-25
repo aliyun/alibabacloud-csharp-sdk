@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
 {
     public class UpdateAndAttachPolicyRequest : TeaModel {
         /// <summary>
-        /// <para>The IDs of the attachment points.</para>
+        /// <para>The list of attachment target IDs.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("attachResourceIds")]
@@ -18,7 +18,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public List<string> AttachResourceIds { get; set; }
 
         /// <summary>
-        /// <para>The types of attachment points supported by the policy. Valid values:</para>
+        /// <para>The type of attachment target supported by the policy. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>HttpApi: HTTP API.</description></item>
         /// <item><description>Operation: Operation of an HTTP API.</description></item>
@@ -58,18 +58,21 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         [Validation(Required=false)]
         public string Description { get; set; }
 
+        /// <term><b>Obsolete</b></term>
+        /// 
         /// <summary>
-        /// <para>The ID of the environment to which the attachment point belongs.</para>
+        /// <para>The ID of the environment to which the attachment target belongs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>env-cq2avtllhtgja4dk5djg</para>
         /// </summary>
         [NameInMap("environmentId")]
         [Validation(Required=false)]
+        [Obsolete]
         public string EnvironmentId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the gateway to which the attachment point belongs.</para>
+        /// <para>The ID of the gateway to which the attachment target belongs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>gw-cq2avtllhtgja4dk5djg</para>

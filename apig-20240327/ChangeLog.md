@@ -1,3 +1,6 @@
+2026-12-25 Version: 11.16.1
+- Generated csharp 2024-03-27 for APIG.
+
 2026-12-24 Version: 11.16.0
 - Support API ChangeGatewayChargeType.
 

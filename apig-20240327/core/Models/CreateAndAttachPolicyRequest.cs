@@ -60,6 +60,8 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         [Validation(Required=false)]
         public string Description { get; set; }
 
+        /// <term><b>Obsolete</b></term>
+        /// 
         /// <summary>
         /// <para>The environment ID.</para>
         /// 
@@ -68,6 +70,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         /// </summary>
         [NameInMap("environmentId")]
         [Validation(Required=false)]
+        [Obsolete]
         public string EnvironmentId { get; set; }
 
         /// <summary>

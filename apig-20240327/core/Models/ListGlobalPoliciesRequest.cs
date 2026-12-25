@@ -39,6 +39,8 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         [Validation(Required=false)]
         public bool? Enable { get; set; }
 
+        /// <term><b>Obsolete</b></term>
+        /// 
         /// <summary>
         /// <para>Filters by environment ID.</para>
         /// 
@@ -47,6 +49,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         /// </summary>
         [NameInMap("environmentId")]
         [Validation(Required=false)]
+        [Obsolete]
         public string EnvironmentId { get; set; }
 
         /// <summary>
