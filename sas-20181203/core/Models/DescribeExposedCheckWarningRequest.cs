@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DescribeExposedCheckWarningRequest : TeaModel {
         /// <summary>
-        /// <para>The language type for the request and response. Default value: <b>zh</b>. Valid values:</para>
+        /// <para>Specifies the language of the request and response. Default value: <b>zh</b>. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>zh</b>: Chinese</description></item>
-        /// <item><description><b>en</b>: English.</description></item>
+        /// <item><description><b>en</b>: English</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -24,9 +24,22 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The type to which the baseline belongs.</para>
+        /// <para>The ID of the member accounts in the resource folder (Alibaba Cloud account).</para>
         /// <remarks>
-        /// <para>The <b>TypeName</b> field returned by calling the <a href="~~DescribeRiskType~~">DescribeRiskType</a> operation.</para>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
+        /// <summary>
+        /// <para>Specifies the type to which the baseline belongs.</para>
+        /// <remarks>
+        /// <para>The value of the <b>TypeName</b> field returned by the <a href="~~DescribeRiskType~~">DescribeRiskType</a> operation.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -37,9 +50,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string TypeName { get; set; }
 
         /// <summary>
-        /// <para>The UUID of the server to query. Separate multiple UUIDs with commas (,).</para>
+        /// <para>The UUIDs of the servers to query. Separate multiple UUIDs with commas (,).</para>
         /// <remarks>
-        /// <para>You can call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to obtain the UUID of a server.</para>
+        /// <para>You can call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to obtain the UUIDs of the servers.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

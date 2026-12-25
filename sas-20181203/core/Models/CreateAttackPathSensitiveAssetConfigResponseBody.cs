@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class CreateAttackPathSensitiveAssetConfigResponseBody : TeaModel {
         /// <summary>
-        /// <para>The sensitive asset configuration data for attack paths.</para>
+        /// <para>The attack path sensitive asset configuration data.</para>
         /// </summary>
         [NameInMap("AttackPathSensitiveAssetConfig")]
         [Validation(Required=false)]
         public CreateAttackPathSensitiveAssetConfigResponseBodyAttackPathSensitiveAssetConfig AttackPathSensitiveAssetConfig { get; set; }
         public class CreateAttackPathSensitiveAssetConfigResponseBodyAttackPathSensitiveAssetConfig : TeaModel {
             /// <summary>
-            /// <para>The ID of the sensitive asset configuration for attack paths.</para>
+            /// <para>The ID of the attack path sensitive asset configuration.</para>
             /// 
             /// <b>Example:</b>
             /// <para>apsac-123</para>

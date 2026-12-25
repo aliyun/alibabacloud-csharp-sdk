@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public List<VerifyCheckCustomConfigShrinkRequestCustomConfigs> CustomConfigs { get; set; }
         public class VerifyCheckCustomConfigShrinkRequestCustomConfigs : TeaModel {
             /// <summary>
-            /// <para>The name of the custom configuration item for the check item. The name is unique within the same check item.</para>
+            /// <para>The name of the custom configuration item for the check item. The name must be unique within the same check item.</para>
             /// 
             /// <b>Example:</b>
             /// <para>IPList</para>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The operation type for the custom configuration item of the check item. Set this parameter to DELETE only when deleting the item. Do not set this parameter when creating or updating the item.</para>
+            /// <para>The operation type for the custom configuration item of the check item. Set this parameter to DELETE only when deleting the item. Do not set this parameter for create or update operations.</para>
             /// 
             /// <b>Example:</b>
             /// <para>DELETE</para>
@@ -83,7 +83,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string FlowId { get; set; }
 
             /// <summary>
-            /// <para>The name of the repair parameter for the check item. The name is unique within the same check item.</para>
+            /// <para>The name of the repair parameter for the check item. The name must be unique within the same check item.</para>
             /// 
             /// <b>Example:</b>
             /// <para>IPLists</para>
@@ -93,7 +93,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The operation type for the custom configuration item of the check item. Set this parameter to DELETE only when deleting the item. Do not set this parameter when creating or updating the item.</para>
+            /// <para>The operation type for the custom configuration item of the check item. Set this parameter to DELETE only when deleting the item. Do not set this parameter for create or update operations.</para>
             /// 
             /// <b>Example:</b>
             /// <para>DELETE</para>
@@ -115,6 +115,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
+        /// <para>The ID of the member account in the resource directory. The member account is an Alibaba Cloud account.</para>
+        /// <remarks>
+        /// <para>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain the value of this parameter.</para>
+        /// </remarks>
+        /// 
         /// <b>Example:</b>
         /// <para>127608589417****</para>
         /// </summary>
@@ -125,8 +130,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The parameter validation type for Threat Detection Service. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>REPAIR_CONFIG</b>: repair and custom parameter validation (default).</description></item>
-        /// <item><description><b>CHECK_ITEM_CONFIG</b>: custom check item validation.</description></item>
+        /// <item><description><b>REPAIR_CONFIG</b>: repair and custom parameter validation (default)</description></item>
+        /// <item><description><b>CHECK_ITEM_CONFIG</b>: custom check item validation</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

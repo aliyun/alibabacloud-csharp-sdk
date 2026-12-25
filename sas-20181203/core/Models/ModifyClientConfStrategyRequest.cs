@@ -10,6 +10,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ModifyClientConfStrategyRequest : TeaModel {
         /// <summary>
+        /// <para>The ID of the member accounts in the resource folder (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
         /// <b>Example:</b>
         /// <para>1766185894104675</para>
         /// </summary>
@@ -55,7 +60,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string TagValue { get; set; }
 
         /// <summary>
-        /// <para>The UUID of the asset to query. You must specify either the Uuid parameter for a single asset or the Uuids parameter for multiple assets. Otherwise, the API returns a 400 error.</para>
+        /// <para>The UUID of the asset. You must specify either the Uuid parameter for a single asset or the Uuids parameter for multiple assets. Otherwise, the API returns a 400 error.</para>
         /// 
         /// <b>Example:</b>
         /// <para>4fe8e1cd-3c37-4851-b9de-124da32c****</para>

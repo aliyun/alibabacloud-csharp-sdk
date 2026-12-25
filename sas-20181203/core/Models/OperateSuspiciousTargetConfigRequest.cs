@@ -12,8 +12,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>Specifies the language of the request and response. Default value: <b>zh</b>. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>zh</b>: Chinese</description></item>
-        /// <item><description><b>en</b>: English</description></item>
+        /// <item><description><b>zh</b>: Chinese.</description></item>
+        /// <item><description><b>en</b>: English.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -24,6 +24,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Lang { get; set; }
 
         /// <summary>
+        /// <para>The ID of the member accounts (Alibaba Cloud account) in the resource folder.</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain the value of this parameter.</para>
+        /// </remarks>
+        /// 
         /// <b>Example:</b>
         /// <para>1766185894104675</para>
         /// </summary>
@@ -42,11 +47,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string SourceIp { get; set; }
 
         /// <summary>
-        /// <para>Specifies the proactive defense parameters for servers. The following parameters are included:</para>
+        /// <para>The parameters for configuring proactive defense for servers. This includes the following parameters:</para>
         /// <list type="bullet">
-        /// <item><description><b>targetType</b>: the dimension of the defense configuration. Currently, only the UUID dimension is supported. Fixed value: <b>uuid</b>.</description></item>
-        /// <item><description><b>target</b>: the UUID of the server for which you want to configure defense settings.</description></item>
-        /// <item><description><b>flag</b>: specifies whether to enable or disable proactive defense for the server. Valid values: <b>add</b> (enable) and <b>del</b> (disable).</description></item>
+        /// <item><description><b>targetType</b>: The dimension of the defense configuration. Currently, only the UUID dimension is supported. Set the value to <b>uuid</b>.</description></item>
+        /// <item><description><b>target</b>: The UUID of the server for which you want to configure proactive defense.</description></item>
+        /// <item><description><b>flag</b>: Specifies whether to enable or disable proactive defense for the server. Valid values: <b>add</b> (enable) and <b>del</b> (disable).</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -58,8 +63,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string TargetOperations { get; set; }
 
         /// <summary>
-        /// <para>Specifies the dimension for managing proactive defense. Currently, only the server UUID dimension is supported.</para>
-        /// <para>Valid value: <b>uuid</b>.</para>
+        /// <para>Specifies the dimension for managing proactive defense. Currently, only the server UUID dimension is supported. Valid value: <b>uuid</b>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -72,11 +76,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>Specifies the type of proactive defense. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>auto_breaking</b>: automatic interception</description></item>
-        /// <item><description><b>webshell_cloud_breaking</b>: web shell connection defense</description></item>
-        /// <item><description><b>alinet</b>: malicious network behavior defense</description></item>
-        /// <item><description><b>ransomware_breaking</b>: anti-ransomware (bait capture)</description></item>
-        /// <item><description><b>alisecguard</b>: client self-protection</description></item>
+        /// <item><description><b>auto_breaking</b>: Automatic blocking.</description></item>
+        /// <item><description><b>webshell_cloud_breaking</b>: Web shell connection defense.</description></item>
+        /// <item><description><b>alinet</b>: Malicious network behavior defense.</description></item>
+        /// <item><description><b>ransomware_breaking</b>: Anti-ransomware (bait capture).</description></item>
+        /// <item><description><b>alisecguard</b>: Client self-protection.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

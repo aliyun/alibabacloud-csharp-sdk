@@ -15,9 +15,6 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <item><description><b>zh</b>: Chinese.</description></item>
         /// <item><description><b>en</b>: English.</description></item>
         /// </list>
-        /// 
-        /// <b>Example:</b>
-        /// <para>zh</para>
         /// </summary>
         [NameInMap("Lang")]
         [Validation(Required=false)]
@@ -29,9 +26,6 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 
         /// <summary>
         /// <para>The IP address of the access source.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>1.2.3.4</para>
         /// </summary>
         [NameInMap("SourceIp")]
         [Validation(Required=false)]

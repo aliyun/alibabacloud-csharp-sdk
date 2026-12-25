@@ -11,9 +11,6 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
     public class DescribeUserBaselineAuthorizationResponseBody : TeaModel {
         /// <summary>
         /// <para>The request ID.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>0AF20EB0-EBBC-4B94-9B84-F3BAFAC53EDE</para>
         /// </summary>
         [NameInMap("RequestId")]
         [Validation(Required=false)]
@@ -32,9 +29,6 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <item><description><b>0</b>: Authorization is disabled. If authorization is disabled, you cannot use the cloud platform configuration check feature.</description></item>
             /// <item><description><b>1</b>: Authorization is enabled. If authorization is enabled, you can use the cloud platform configuration check feature.</description></item>
             /// </list>
-            /// 
-            /// <b>Example:</b>
-            /// <para>1</para>
             /// </summary>
             [NameInMap("Status")]
             [Validation(Required=false)]

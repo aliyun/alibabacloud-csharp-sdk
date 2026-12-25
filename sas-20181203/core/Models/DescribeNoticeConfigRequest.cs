@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DescribeNoticeConfigRequest : TeaModel {
         /// <summary>
-        /// <para>Notification configuration type, with values:</para>
+        /// <para>The notification configuration type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>Default (not provided)</b>: SMS/Email/Site Message </description></item>
-        /// <item><description><b>cms</b>: Cloud Monitor Push</description></item>
+        /// <item><description><b>Default (not specified)</b>: SMS, email, and internal message.</description></item>
+        /// <item><description><b>cms</b>: CloudMonitor push notification.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string BizType { get; set; }
 
         /// <summary>
-        /// <para>The source IP address of the request.</para>
+        /// <para>The IP address of the access source.</para>
         /// 
         /// <b>Example:</b>
         /// <para>60.191.XX.XX</para>

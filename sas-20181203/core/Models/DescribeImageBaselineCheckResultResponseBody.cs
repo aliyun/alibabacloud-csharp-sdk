@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DescribeImageBaselineCheckResultResponseBody : TeaModel {
         /// <summary>
-        /// <para>The details of the image baseline check results.</para>
+        /// <para>The details of the image baseline check list.</para>
         /// </summary>
         [NameInMap("BaselineResult")]
         [Validation(Required=false)]
@@ -59,9 +59,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The risk level of the baseline. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>high</b>: high risk</description></item>
-            /// <item><description><b>medium</b>: medium risk</description></item>
-            /// <item><description><b>low</b>: low risk</description></item>
+            /// <item><description><b>high</b>: high-risk</description></item>
+            /// <item><description><b>medium</b>: medium-risk</description></item>
+            /// <item><description><b>low</b>: low-risk</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -138,14 +138,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The paging information for a paged query.</para>
+        /// <para>The page information for a paging query.</para>
         /// </summary>
         [NameInMap("PageInfo")]
         [Validation(Required=false)]
         public DescribeImageBaselineCheckResultResponseBodyPageInfo PageInfo { get; set; }
         public class DescribeImageBaselineCheckResultResponseBodyPageInfo : TeaModel {
             /// <summary>
-            /// <para>The number of entries returned on the current page when paging in a paged query.</para>
+            /// <para>The number of entries returned on the current page for a paging query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -155,7 +155,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? Count { get; set; }
 
             /// <summary>
-            /// <para>The page number of the current page when paging in a paged query.</para>
+            /// <para>The page number of the current page for a paging query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -165,7 +165,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? CurrentPage { get; set; }
 
             /// <summary>
-            /// <para>The maximum number of entries returned per page when paging in a paged query.</para>
+            /// <para>The maximum number of entries to return on each page for a paging query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>

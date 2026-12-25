@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DescribeCloudVendorProductTemplateConfigRequest : TeaModel {
         /// <summary>
-        /// <para>Set the language type for request and response messages, default is <b>zh</b>. Values:</para>
+        /// <para>Specifies the language of the request and response. Default value: <b>zh</b>. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>zh</b>: Chinese</description></item>
         /// <item><description><b>en</b>: English</description></item>
@@ -23,10 +23,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [Validation(Required=false)]
         public string Lang { get; set; }
 
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
         /// <summary>
-        /// <para>Cloud asset vendor. Values:</para>
+        /// <para>The cloud asset vendor. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>CHAITIN</b>: Chaitin Technology</description></item>
+        /// <item><description><b>CHAITIN</b>: Chaitin</description></item>
         /// <item><description><b>FORTINET</b>: Fortinet</description></item>
         /// <item><description><b>THREATBOOK</b>: ThreatBook</description></item>
         /// </list>

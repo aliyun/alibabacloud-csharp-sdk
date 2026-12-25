@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class GetAuthSummaryResponseBody : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to allow pay-as-you-go authorization when you make a new purchase. Valid values:</para>
+        /// <para>Specifies whether pay-as-you-go authorization is allowed for new purchases. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>0</b>: Not allowed.</description></item>
         /// <item><description><b>1</b>: Allowed.</description></item>
@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? AllowPartialBuy { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to allow upgrading to pay-as-you-go authorization during an upgrade. Valid values:</para>
+        /// <para>Specifies whether upgrading to pay-as-you-go authorization is allowed during an upgrade. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>0</b>: Not allowed.</description></item>
         /// <item><description><b>1</b>: Allowed.</description></item>
@@ -38,7 +38,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? AllowUpgradePartialBuy { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to allow immediate unbinding of all bound assets. Valid values:</para>
+        /// <para>Specifies whether all bound assets can be immediately unbound. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>0</b>: No.</description></item>
         /// <item><description><b>1</b>: Yes.</description></item>
@@ -52,7 +52,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? AllowUserUnbind { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to automatically bind new assets when you activate the subscription service for Security Center. Valid values:</para>
+        /// <para>Specifies whether newly added assets are automatically bound when the subscription Host and Container Security service is activated. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>0</b>: Disabled.</description></item>
         /// <item><description><b>1</b>: Enabled.</description></item>
@@ -66,7 +66,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? AutoBind { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to verify the machine version for cluster nodes. Valid values:</para>
+        /// <para>Specifies whether cluster nodes need to verify the machine version. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>0</b>: No.</description></item>
         /// <item><description><b>1</b>: Yes.</description></item>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? ClusterNodeCheck { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to authorize all assets by default. Valid values:</para>
+        /// <para>Specifies whether default authorization is applied to all assets. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>0</b>: No.</description></item>
         /// <item><description><b>1</b>: Yes.</description></item>
@@ -150,7 +150,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public bool? HasPreBindSetting { get; set; }
 
         /// <summary>
-        /// <para>The highest edition of Security Center that you purchased. Valid values:</para>
+        /// <para>The highest purchased edition of Security Center. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>1</b>: Free Edition</description></item>
         /// <item><description><b>3</b>: Enterprise Edition</description></item>
@@ -185,7 +185,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string InvalidBindStatus { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether multiple editions are used. Valid values:</para>
+        /// <para>Specifies whether multiple versions are used. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>0</b>: No.</description></item>
         /// <item><description><b>1</b>: Yes.</description></item>
@@ -206,7 +206,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public GetAuthSummaryResponseBodyMachine Machine { get; set; }
         public class GetAuthSummaryResponseBodyMachine : TeaModel {
             /// <summary>
-            /// <para>The number of cores for assets that are bound to authorizations.</para>
+            /// <para>The number of cores for assets bound with authorization.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -216,7 +216,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? BindCoreCount { get; set; }
 
             /// <summary>
-            /// <para>The number of assets that are bound to authorizations.</para>
+            /// <para>The number of bound assets.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -226,7 +226,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? BindEcsCount { get; set; }
 
             /// <summary>
-            /// <para>The number of cores for assets that are bound to pay-as-you-go authorizations.</para>
+            /// <para>The number of cores for assets bound with pay-as-you-go authorization.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -236,7 +236,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? PostPaidBindCoreCount { get; set; }
 
             /// <summary>
-            /// <para>The number of assets that are bound to pay-as-you-go authorizations.</para>
+            /// <para>The number of assets bound with pay-as-you-go authorization.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -266,7 +266,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? RiskEcsCount { get; set; }
 
             /// <summary>
-            /// <para>The total number of cores for assets.</para>
+            /// <para>The total number of cores for all assets.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -286,7 +286,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? TotalEcsCount { get; set; }
 
             /// <summary>
-            /// <para>The number of cores for assets that are not bound to authorizations.</para>
+            /// <para>The number of cores for unbound assets.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -296,7 +296,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? UnBindCoreCount { get; set; }
 
             /// <summary>
-            /// <para>The number of assets that are not bound to authorizations.</para>
+            /// <para>The number of unbound assets.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -308,7 +308,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The protection edition of the pay-as-you-go service for Security Center. This is the highest protection edition among all bound hosts. Valid values:  </para>
+        /// <para>The protection edition of the pay-as-you-go Host and Container Security service. This is the highest protection edition among all bound hosts. Valid values:  </para>
         /// <list type="bullet">
         /// <item><description><b>1</b>: Free Edition </description></item>
         /// <item><description><b>3</b>: Enterprise Edition</description></item>
@@ -325,7 +325,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string PostPaidHighestVersion { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to automatically bind new hosts for the pay-as-you-go service of Security Center. Valid values:</para>
+        /// <para>Specifies whether newly added hosts are automatically bound for the pay-as-you-go Host and Container Security service. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>0</b>: Disabled.</description></item>
         /// <item><description><b>1</b>: Enabled.</description></item>
@@ -339,7 +339,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string PostPaidHostAutoBind { get; set; }
 
         /// <summary>
-        /// <para>The edition to which new assets are automatically bound for the pay-as-you-go service of Security Center. Valid values:</para>
+        /// <para>The edition to which newly added assets are automatically bound for the pay-as-you-go Host and Container Security service. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>1</b>: Free Edition </description></item>
         /// <item><description><b>3</b>: Enterprise Edition</description></item>
@@ -356,7 +356,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string PostPaidHostAutoBindVersion { get; set; }
 
         /// <summary>
-        /// <para>The pay-as-you-go service authorization statistics for Security Center.</para>
+        /// <para>The service authorization statistics for the pay-as-you-go Host and Container Security.</para>
         /// </summary>
         [NameInMap("PostPaidVersionSummary")]
         [Validation(Required=false)]
@@ -365,9 +365,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The type of authorization consumed during binding. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>ASSET</b>: Consumes the number of authorizations.</description></item>
-            /// <item><description><b>CORE</b>: Consumes the number of authorization cores.</description></item>
-            /// <item><description><b>ASSET_AND_CORE</b>: Consumes both the number of authorizations and the number of authorization cores.</description></item>
+            /// <item><description><b>ASSET</b>: Consumes asset authorizations.</description></item>
+            /// <item><description><b>CORE</b>: Consumes core authorizations.</description></item>
+            /// <item><description><b>ASSET_AND_CORE</b>: Consumes both asset and core authorizations.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -378,7 +378,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string AuthBindType { get; set; }
 
             /// <summary>
-            /// <para>The number of free authorization cores.</para>
+            /// <para>The number of free core authorizations.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -388,7 +388,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? FreeCoreCount { get; set; }
 
             /// <summary>
-            /// <para>The number of free authorizations.</para>
+            /// <para>The number of free asset authorizations.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -425,7 +425,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? Index { get; set; }
 
             /// <summary>
-            /// <para>The number of used authorization cores.</para>
+            /// <para>The number of used core authorizations.</para>
             /// <remarks>
             /// <para>This parameter is valid only when AuthBindType is set to CORE or ASSET_AND_CORE.</para>
             /// </remarks>
@@ -438,7 +438,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? UsedCoreCount { get; set; }
 
             /// <summary>
-            /// <para>The number of used authorizations.</para>
+            /// <para>The number of used asset authorizations.</para>
             /// <remarks>
             /// <para>This parameter is valid only when AuthBindType is set to ASSET or ASSET_AND_CORE.</para>
             /// </remarks>
@@ -451,7 +451,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? UsedEcsCount { get; set; }
 
             /// <summary>
-            /// <para>The pay-as-you-go edition bound to the host asset. Valid values:  </para>
+            /// <para>The pay-as-you-go edition bound to the host assets. Valid values:  </para>
             /// <list type="bullet">
             /// <item><description><b>1</b>: Free Edition </description></item>
             /// <item><description><b>3</b>: Enterprise Edition</description></item>
@@ -470,7 +470,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request. This ID is generated by Alibaba Cloud and can be used to troubleshoot issues.</para>
+        /// <para>The ID of the request. It is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0B48AB3C-***-B9270EF46038</para>
@@ -489,9 +489,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The type of authorization consumed during binding. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>ASSET: Consumes the number of authorizations.</description></item>
-            /// <item><description>CORE: Consumes the number of authorization cores.</description></item>
-            /// <item><description>ASSET_AND_CORE: Consumes both the number of authorizations and the number of authorization cores.</description></item>
+            /// <item><description>ASSET: Consumes asset authorizations.</description></item>
+            /// <item><description>CORE: Consumes core authorizations.</description></item>
+            /// <item><description>ASSET_AND_CORE: Consumes both asset and core authorizations.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -519,7 +519,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? Index { get; set; }
 
             /// <summary>
-            /// <para>The total number of authorization cores.</para>
+            /// <para>The total number of core authorizations.</para>
             /// <remarks>
             /// <para>This parameter is valid only when AuthBindType is set to CORE or ASSET_AND_CORE.</para>
             /// </remarks>
@@ -532,7 +532,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? TotalCoreAuthCount { get; set; }
 
             /// <summary>
-            /// <para>The total number of authorizations for the current edition.</para>
+            /// <para>The total number of asset authorizations for the current edition.</para>
             /// <remarks>
             /// <para>This parameter is valid only when AuthBindType is set to ASSET or ASSET_AND_CORE.</para>
             /// </remarks>
@@ -545,7 +545,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? TotalCount { get; set; }
 
             /// <summary>
-            /// <para>The total number of authorizations.</para>
+            /// <para>The total number of asset authorizations.</para>
             /// <remarks>
             /// <para>This parameter is valid only when AuthBindType is set to ASSET or ASSET_AND_CORE.</para>
             /// </remarks>
@@ -558,7 +558,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? TotalEcsAuthCount { get; set; }
 
             /// <summary>
-            /// <para>The number of unused authorizations.</para>
+            /// <para>The number of unused asset authorizations.</para>
             /// <remarks>
             /// <para>This parameter is valid only when AuthBindType is set to ASSET or ASSET_AND_CORE.</para>
             /// </remarks>
@@ -571,7 +571,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? UnUsedCount { get; set; }
 
             /// <summary>
-            /// <para>The number of unused authorization cores.</para>
+            /// <para>The number of unused core authorizations.</para>
             /// <remarks>
             /// <para>This parameter is valid only when AuthBindType is set to CORE or ASSET_AND_CORE.</para>
             /// </remarks>
@@ -584,7 +584,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? UnusedCoreAuthCount { get; set; }
 
             /// <summary>
-            /// <para>The number of unused authorizations.</para>
+            /// <para>The number of unused asset authorizations.</para>
             /// <remarks>
             /// <para>This parameter is valid only when AuthBindType is set to ASSET or ASSET_AND_CORE.</para>
             /// </remarks>
@@ -597,7 +597,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? UnusedEcsAuthCount { get; set; }
 
             /// <summary>
-            /// <para>The number of used authorization cores.</para>
+            /// <para>The number of used core authorizations.</para>
             /// <remarks>
             /// <para>This parameter is valid only when AuthBindType is set to CORE or ASSET_AND_CORE.</para>
             /// </remarks>
@@ -610,7 +610,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? UsedCoreCount { get; set; }
 
             /// <summary>
-            /// <para>The number of used authorizations.</para>
+            /// <para>The number of used asset authorizations.</para>
             /// <remarks>
             /// <para>This parameter is valid only when AuthBindType is set to ASSET or ASSET_AND_CORE.</para>
             /// </remarks>

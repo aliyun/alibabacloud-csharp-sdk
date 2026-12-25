@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DescribeSecurityEventOperationsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The ID of the request, which is used to locate and troubleshoot issues.</para>
+        /// <para>The request ID. Alibaba Cloud generates a unique identifier for each request to help troubleshoot and locate issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>B7A2000F-497E-5DA0-B14D-615CD410DD7E</para>
@@ -20,21 +20,21 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The operations that are performed to handle the alert.</para>
+        /// <para>The list of details about the operations for handling the alert event.</para>
         /// </summary>
         [NameInMap("SecurityEventOperationsResponse")]
         [Validation(Required=false)]
         public List<DescribeSecurityEventOperationsResponseBodySecurityEventOperationsResponse> SecurityEventOperationsResponse { get; set; }
         public class DescribeSecurityEventOperationsResponseBodySecurityEventOperationsResponse : TeaModel {
             /// <summary>
-            /// <para>The objects on which the operations are performed. This parameter is required when you add the alert to the whitelist by configuring precise defense rules.</para>
+            /// <para>The list of whitelist configurations for precise defense.</para>
             /// </summary>
             [NameInMap("MappingMarkFields")]
             [Validation(Required=false)]
             public List<DescribeSecurityEventOperationsResponseBodySecurityEventOperationsResponseMappingMarkFields> MappingMarkFields { get; set; }
             public class DescribeSecurityEventOperationsResponseBodySecurityEventOperationsResponseMappingMarkFields : TeaModel {
                 /// <summary>
-                /// <para>The description of the field that is added to the whitelist.</para>
+                /// <para>The description of the whitelist configuration for precise defense.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>test</para>
@@ -44,10 +44,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string Description { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether the value of the field can be changed.</para>
+                /// <para>Specifies whether the value of the current whitelisted field can be modified. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>CUSTOM</b>: The value of the field can be changed.</description></item>
-                /// <item><description><b>SYSTEM</b>: The value of the field cannot be changed.</description></item>
+                /// <item><description><b>CUSTOM</b>: modifiable</description></item>
+                /// <item><description><b>SYSTEM</b>: not modifiable</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -58,7 +58,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string FillType { get; set; }
 
                 /// <summary>
-                /// <para>The maximum length of the field that is added to the whitelist.</para>
+                /// <para>The maximum length of the value for the whitelist configuration of precise defense.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2048</para>
@@ -68,7 +68,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public int? MaxLength { get; set; }
 
                 /// <summary>
-                /// <para>The minimum length of the field that is added to the whitelist.</para>
+                /// <para>The minimum length of the value for the whitelist configuration of precise defense.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1024</para>
@@ -78,7 +78,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public int? MinLength { get; set; }
 
                 /// <summary>
-                /// <para>The name of the field that is added to the whitelist.</para>
+                /// <para>The name of the field that can be whitelisted for precise defense.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>pid</para>
@@ -88,10 +88,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string Name { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether the parameter is required. Valid values:</para>
+                /// <para>Specifies whether the parameter is required. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>true</b></description></item>
-                /// <item><description><b>false</b></description></item>
+                /// <item><description><b>true</b>: required</description></item>
+                /// <item><description><b>false</b>: not required</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -102,7 +102,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public bool? Required { get; set; }
 
                 /// <summary>
-                /// <para>The display name of the field that can be used in the whitelist rule.</para>
+                /// <para>The display name of the field to be whitelisted in the whitelist rule.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>pid</para>
@@ -112,7 +112,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string ShowName { get; set; }
 
                 /// <summary>
-                /// <para>The display name of the field that is added to the whitelist.</para>
+                /// <para>The display name of the field that can be whitelisted for precise defense.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1791</para>
@@ -122,7 +122,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string ShowValue { get; set; }
 
                 /// <summary>
-                /// <para>The value of the field that is added to the whitelist.</para>
+                /// <para>The value of the field that can be whitelisted for precise defense.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1791</para>
@@ -134,14 +134,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             }
 
             /// <summary>
-            /// <para>The configurations that are used when the value of the OperationCode parameter is <b>advance_mark_mis_info</b>.</para>
+            /// <para>The list of configurations for the <b>advance_mark_mis_info</b> operation.</para>
             /// </summary>
             [NameInMap("MarkField")]
             [Validation(Required=false)]
             public List<DescribeSecurityEventOperationsResponseBodySecurityEventOperationsResponseMarkField> MarkField { get; set; }
             public class DescribeSecurityEventOperationsResponseBodySecurityEventOperationsResponseMarkField : TeaModel {
                 /// <summary>
-                /// <para>The alias of the field that is used in the whitelist rule.</para>
+                /// <para>The name of the field to be whitelisted in the configured whitelist rule.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>file path</para>
@@ -151,7 +151,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string FiledAliasName { get; set; }
 
                 /// <summary>
-                /// <para>The field that is used in the whitelist rule.</para>
+                /// <para>The field to be whitelisted in the configured whitelist rule.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>gmtModified</para>
@@ -161,7 +161,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string FiledName { get; set; }
 
                 /// <summary>
-                /// <para>The operation that is used in the whitelist rule. Valid values:</para>
+                /// <para>The wildcard in the configured whitelist rule. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description><b>contains</b>: contains</description></item>
                 /// <item><description><b>notContains</b>: does not contain</description></item>
@@ -178,7 +178,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string MarkMisType { get; set; }
 
                 /// <summary>
-                /// <para>The value of the field that is used in the whitelist rule.</para>
+                /// <para>The rule value of the configured whitelist rule.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2022-04-25 10:11:04</para>
@@ -188,14 +188,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string MarkMisValue { get; set; }
 
                 /// <summary>
-                /// <para>An array consisting of the operations that are supported by the method to add the alert event to the whitelist.</para>
+                /// <para>The specific operations supported for adding to the whitelist.</para>
                 /// </summary>
                 [NameInMap("SupportedMisType")]
                 [Validation(Required=false)]
                 public List<string> SupportedMisType { get; set; }
 
                 /// <summary>
-                /// <para>The UUID of the server on which the alert event is detected.</para>
+                /// <para>The UUID of the server where the alert event occurred.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>3d6b4a75-c28f-447b-9142-38f6252c****</para>
@@ -207,14 +207,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             }
 
             /// <summary>
-            /// <para>The configuration items that can be used when the value of the OperationCode parameter is advance_mark_mis_info.</para>
+            /// <para>The list of available configuration types for the whitelist operation.</para>
             /// </summary>
             [NameInMap("MarkFieldsSource")]
             [Validation(Required=false)]
             public List<DescribeSecurityEventOperationsResponseBodySecurityEventOperationsResponseMarkFieldsSource> MarkFieldsSource { get; set; }
             public class DescribeSecurityEventOperationsResponseBodySecurityEventOperationsResponseMarkFieldsSource : TeaModel {
                 /// <summary>
-                /// <para>The alias of the field that can be used in the whitelist rule.</para>
+                /// <para>The name of the field to be whitelisted in the whitelist rule.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>file path</para>
@@ -224,7 +224,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string FiledAliasName { get; set; }
 
                 /// <summary>
-                /// <para>The field that can be used in the whitelist rule.</para>
+                /// <para>The field to be whitelisted in the whitelist rule.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>gmtModified</para>
@@ -234,7 +234,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string FiledName { get; set; }
 
                 /// <summary>
-                /// <para>The value of the field that can be used in the whitelist rule.</para>
+                /// <para>The rule value for configuring the whitelist rule.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>contains</para>
@@ -244,7 +244,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string MarkMisValue { get; set; }
 
                 /// <summary>
-                /// <para>An array consisting of the operations that are supported by the method to add the alert event to the whitelist.</para>
+                /// <para>The specific operations supported for adding to the whitelist.</para>
                 /// </summary>
                 [NameInMap("SupportedMisType")]
                 [Validation(Required=false)]
@@ -253,22 +253,22 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             }
 
             /// <summary>
-            /// <para>The operation that is performed to handle the alert. Valid values:</para>
+            /// <para>The operation for handling the alert. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>block_ip</b>: blocks the source IP address.</description></item>
-            /// <item><description><b>advance_mark_mis_info</b>: adds the alert to the whitelist.</description></item>
-            /// <item><description><b>ignore</b>: ignores the alert.</description></item>
-            /// <item><description><b>manual_handled</b>: marks the alert as manually handled.</description></item>
-            /// <item><description><b>kill_process</b>: terminates the malicious process.</description></item>
-            /// <item><description><b>cleanup</b>: performs in-depth virus detection and removal.</description></item>
-            /// <item><description><b>kill_and_quara</b>: terminates the malicious process and quarantines the source file.</description></item>
-            /// <item><description><b>disable_malicious_defense</b>: disables the malicious behavior defense feature.</description></item>
-            /// <item><description><b>client_problem_check</b>: performs troubleshooting.</description></item>
-            /// <item><description><b>quara</b>: quarantines the source file of the malicious process.</description></item>
-            /// <item><description><b>defense_mark_mis_info</b>: enables the precise defense feature but disables the notification feature.</description></item>
-            /// <item><description><b>rm_defense_mark_mis_info</b>: enables the notification feature.</description></item>
-            /// <item><description><b>rm_mark_mis_info</b>: removes the alert from the whitelist.</description></item>
-            /// <item><description><b>cancle_manual</b>: cancels marking the alert as manually handled.</description></item>
+            /// <item><description><b>block_ip</b>: block</description></item>
+            /// <item><description><b>advance_mark_mis_info</b>: add to whitelist</description></item>
+            /// <item><description><b>ignore</b>: ignore</description></item>
+            /// <item><description><b>manual_handled</b>: manually handled</description></item>
+            /// <item><description><b>kill_process</b>: terminate process</description></item>
+            /// <item><description><b>cleanup</b>: deep scan and remove</description></item>
+            /// <item><description><b>kill_and_quara</b>: virus scan and removal</description></item>
+            /// <item><description><b>disable_malicious_defense</b>: disable malicious behavior defense</description></item>
+            /// <item><description><b>client_problem_check</b>: troubleshoot</description></item>
+            /// <item><description><b>quara</b>: quarantine</description></item>
+            /// <item><description><b>defense_mark_mis_info</b>: defend without notification</description></item>
+            /// <item><description><b>rm_defense_mark_mis_info</b>: enable message notification</description></item>
+            /// <item><description><b>rm_mark_mis_info</b>: remove from whitelist</description></item>
+            /// <item><description><b>cancle_manual</b>: cancel manual handling</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -279,9 +279,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string OperationCode { get; set; }
 
             /// <summary>
-            /// <para>The configuration of the operation that is performed to handle the alert.</para>
+            /// <para>The configuration of the sub-operation for handling the alert event.</para>
             /// <remarks>
-            /// <para> If the value of the <b>OperationCode</b> parameter is <b>kill_and_quara</b> or <b>block_ip</b>, the OperationParams parameter is required. If the value of the <b>OperationCode</b> parameter is a different value, the OperationParams parameter can be left empty.</para>
+            /// <para>This parameter is required only when the value of <b>OperationCode</b> is <b>kill_and_quara</b> or <b>block_ip</b>. If <b>OperationCode</b> is set to other values, this parameter can be left empty.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -292,10 +292,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string OperationParams { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether you can handle the alert in the current edition of Security Center. Valid values:</para>
+            /// <para>Specifies whether the current edition of Security Center allows you to handle this alert. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>true</b></description></item>
-            /// <item><description><b>false</b></description></item>
+            /// <item><description><b>true</b>: allowed</description></item>
+            /// <item><description><b>false</b>: not allowed</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

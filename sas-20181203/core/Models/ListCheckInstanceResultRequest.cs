@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? CheckId { get; set; }
 
         /// <summary>
-        /// <para>The page number of the current page returned for a paging query.</para>
+        /// <para>The page number of the current page returned during paging for a paged query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string InstanceIdKey { get; set; }
 
         /// <summary>
-        /// <para>The instance IDs of the cloud services to query.</para>
+        /// <para>The instance ID set of the cloud services to query.</para>
         /// </summary>
         [NameInMap("InstanceIds")]
         [Validation(Required=false)]
@@ -60,8 +60,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The language of the request and response. Default value: <b>zh</b>. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>zh</b>: Chinese</description></item>
-        /// <item><description><b>en</b>: English</description></item>
+        /// <item><description><b>zh</b>: Chinese.</description></item>
+        /// <item><description><b>en</b>: English.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -72,7 +72,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries to return on each page for a paging query. Maximum value: 100.</para>
+        /// <para>The maximum number of entries to return on each page during paging for a paged query. Maximum value: 100.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -92,6 +92,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RegionIdKey { get; set; }
 
         /// <summary>
+        /// <para>The ID of the member accounts in the folder of the resource directory. A member account is an Alibaba Cloud account. You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>127608589417****</para>
         /// </summary>
@@ -100,7 +102,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? ResourceDirectoryAccountId { get; set; }
 
         /// <summary>
-        /// <para>The sort types for the check items.</para>
+        /// <para>The sort types of the check items.</para>
         /// </summary>
         [NameInMap("SortTypes")]
         [Validation(Required=false)]

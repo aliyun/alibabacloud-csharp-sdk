@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class CreateAttackPathSensitiveAssetConfigRequest : TeaModel {
         /// <summary>
-        /// <para>The list of cloud service assets.</para>
+        /// <para>The list of cloud assets.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("AttackPathAssetList")]
@@ -18,9 +18,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public List<CreateAttackPathSensitiveAssetConfigRequestAttackPathAssetList> AttackPathAssetList { get; set; }
         public class CreateAttackPathSensitiveAssetConfigRequestAttackPathAssetList : TeaModel {
             /// <summary>
-            /// <para>The subtype of the cloud service asset.</para>
+            /// <para>The subtype of the cloud asset.</para>
             /// <remarks>
-            /// <para>You can call the <a href="~~ListCloudAssetInstances~~">ListCloudAssetInstances</a> operation to query the subtype of the cloud service asset.</para>
+            /// <para>You can call the <a href="~~ListCloudAssetInstances~~">ListCloudAssetInstances</a> operation to query the subtype of the cloud asset.</para>
             /// </remarks>
             /// <para>This parameter is required.</para>
             /// 
@@ -32,9 +32,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? AssetSubType { get; set; }
 
             /// <summary>
-            /// <para>The type of the cloud service asset.</para>
+            /// <para>The type of the cloud asset.</para>
             /// <remarks>
-            /// <para>You can call the <a href="~~ListCloudAssetInstances~~">ListCloudAssetInstances</a> operation to query the type of the cloud service asset.</para>
+            /// <para>You can call the <a href="~~ListCloudAssetInstances~~">ListCloudAssetInstances</a> operation to query the type of the cloud asset.</para>
             /// </remarks>
             /// <para>This parameter is required.</para>
             /// 
@@ -46,9 +46,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? AssetType { get; set; }
 
             /// <summary>
-            /// <para>The instance ID of the cloud service asset.</para>
+            /// <para>Instance ID of the cloud asset instance.</para>
             /// <remarks>
-            /// <para>You can call the <a href="~~ListCloudAssetInstances~~">ListCloudAssetInstances</a> operation to query the instance ID of the cloud service asset.</para>
+            /// <para>You can call the <a href="~~ListCloudAssetInstances~~">ListCloudAssetInstances</a> operation to query instance ID of the cloud asset instance.</para>
             /// </remarks>
             /// <para>This parameter is required.</para>
             /// 
@@ -60,9 +60,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string InstanceId { get; set; }
 
             /// <summary>
-            /// <para>The region ID of the cloud service asset instance.</para>
+            /// <para>The region ID of the cloud asset instance.</para>
             /// <remarks>
-            /// <para>You can call the <a href="~~ListCloudAssetInstances~~">ListCloudAssetInstances</a> operation to query the region ID of the cloud service asset instance.</para>
+            /// <para>You can call the <a href="~~ListCloudAssetInstances~~">ListCloudAssetInstances</a> operation to query the region ID of the cloud asset instance.</para>
             /// </remarks>
             /// <para>This parameter is required.</para>
             /// 
@@ -74,9 +74,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string RegionId { get; set; }
 
             /// <summary>
-            /// <para>The vendor of the cloud service asset.</para>
+            /// <para>The vendor of the cloud asset.</para>
             /// <remarks>
-            /// <para>You can call the <a href="~~ListCloudAssetInstances~~">ListCloudAssetInstances</a> operation to query the vendor of the cloud service asset.</para>
+            /// <para>You can call the <a href="~~ListCloudAssetInstances~~">ListCloudAssetInstances</a> operation to query the vendor of the cloud asset.</para>
             /// </remarks>
             /// <para>This parameter is required.</para>
             /// 
@@ -104,6 +104,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string ConfigType { get; set; }
 
         /// <summary>
+        /// <para>The ID of the resource folder member accounts (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
         /// <b>Example:</b>
         /// <para>127608589417****</para>
         /// </summary>

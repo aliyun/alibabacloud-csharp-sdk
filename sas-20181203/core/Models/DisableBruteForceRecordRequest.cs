@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DisableBruteForceRecordRequest : TeaModel {
         /// <summary>
-        /// <para>The IP address that you want to specify in the policy.</para>
+        /// <para>The IP address blocked against brute-force attacks.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string BlockIp { get; set; }
 
         /// <summary>
-        /// <para>The traffic direction that you want to specify in the policy. Valid values:</para>
+        /// <para>The direction of the IP address blocked by the brute-force attacks blocking policy of the server. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>in</b>: inbound</description></item>
         /// <item><description><b>out</b>: outbound</description></item>
@@ -35,9 +35,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Bound { get; set; }
 
         /// <summary>
-        /// <para>The ID of the IP address blocking policy.</para>
+        /// <para>The ID of the IP blocking record against brute-force attacks.</para>
         /// <remarks>
-        /// <para>You can call the <a href="~~DescribeBruteForceRecords~~">DescribeBruteForceRecords</a> operation to query the policy ID.</para>
+        /// <para>You can invoke the <a href="~~DescribeBruteForceRecords~~">DescribeBruteForceRecords</a> operation to obtain this parameter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

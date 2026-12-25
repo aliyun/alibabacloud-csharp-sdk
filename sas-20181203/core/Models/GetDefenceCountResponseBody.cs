@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The number of handled security alerts in Security Center.</para>
+        /// <para>The number of security alerts handled by Security Center.</para>
         /// 
         /// <b>Example:</b>
         /// <para>3</para>

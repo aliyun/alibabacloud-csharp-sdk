@@ -129,7 +129,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? HighWarningCount { get; set; }
 
             /// <summary>
-            /// <para>The time when the last baseline check was performed. The time is in the YYYY-MM-DD HH:mm:ss format.</para>
+            /// <para>The time when the last baseline check was performed. The format is YYYY-MM-DD HH:mm:ss.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2019-01-01 12:23:00</para>

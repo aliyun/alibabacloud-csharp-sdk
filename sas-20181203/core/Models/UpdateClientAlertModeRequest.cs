@@ -13,7 +13,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <para>Specifies the protection mode. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>strict</b>: Strict mode. Defense mode has a certain risk of false positives and is recommended during critical event protection.</description></item>
-        /// <item><description><b>balance</b>: Balanced mode. Defense mode detects more suspicious risks while reducing false positives.</description></item>
+        /// <item><description><b>balance</b>: Balance mode. Defense mode detects more suspicious risks while reducing false positives.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -24,6 +24,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Mode { get; set; }
 
         /// <summary>
+        /// <para>The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.</para>
+        /// <remarks>
+        /// <para>Invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
         /// <b>Example:</b>
         /// <para>1766185894104675</para>
         /// </summary>

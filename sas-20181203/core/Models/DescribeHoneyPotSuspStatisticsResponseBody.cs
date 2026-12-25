@@ -10,8 +10,6 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DescribeHoneyPotSuspStatisticsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The ID of the request.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>9E3969FA-5ACC-4256-9FDE-BB6918CD0410</para>
         /// </summary>
@@ -19,16 +17,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [Validation(Required=false)]
         public string RequestId { get; set; }
 
-        /// <summary>
-        /// <para>The list of the top 5 VPCs or assets ranked by the number of security alerts.</para>
-        /// </summary>
         [NameInMap("SuspHoneyPotStatisticsResponse")]
         [Validation(Required=false)]
         public List<DescribeHoneyPotSuspStatisticsResponseBodySuspHoneyPotStatisticsResponse> SuspHoneyPotStatisticsResponse { get; set; }
         public class DescribeHoneyPotSuspStatisticsResponseBodySuspHoneyPotStatisticsResponse : TeaModel {
             /// <summary>
-            /// <para>The total number of security alerts on the asset.</para>
-            /// 
             /// <b>Example:</b>
             /// <para>8793</para>
             /// </summary>
@@ -37,11 +30,6 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? Count { get; set; }
 
             /// <summary>
-            /// <para>The instance ID of the server.</para>
-            /// <remarks>
-            /// <para>This parameter is returned only when the <b>StatisticsKeyType</b> request parameter is set to <b>uuid</b>.</para>
-            /// </remarks>
-            /// 
             /// <b>Example:</b>
             /// <para>i-p0whhoba24wd28p8****</para>
             /// </summary>
@@ -50,11 +38,6 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string InstanceId { get; set; }
 
             /// <summary>
-            /// <para>The name of the server.</para>
-            /// <remarks>
-            /// <para>This parameter is returned only when the <b>StatisticsKeyType</b> request parameter is set to <b>uuid</b>.</para>
-            /// </remarks>
-            /// 
             /// <b>Example:</b>
             /// <para>abc-launch-advisor</para>
             /// </summary>
@@ -63,12 +46,6 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string InstanceName { get; set; }
 
             /// <summary>
-            /// <para>The queried Asset Type. Valid values:</para>
-            /// <list type="bullet">
-            /// <item><description><b>vpcInstanceId</b>: VPC-connected instance</description></item>
-            /// <item><description><b>uuid</b>: server</description></item>
-            /// </list>
-            /// 
             /// <b>Example:</b>
             /// <para>vpcInstanceId</para>
             /// </summary>
@@ -77,11 +54,6 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Type { get; set; }
 
             /// <summary>
-            /// <para>The instance ID of the VPC-connected instance.</para>
-            /// <remarks>
-            /// <para>This parameter is returned only when the <b>StatisticsKeyType</b> request parameter is set to <b>vpcInstanceId</b>.</para>
-            /// </remarks>
-            /// 
             /// <b>Example:</b>
             /// <para>vpc-p0wwdsuutdyu1ygkt****</para>
             /// </summary>
@@ -90,11 +62,6 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string VpcId { get; set; }
 
             /// <summary>
-            /// <para>The name of the VPC-connected instance.</para>
-            /// <remarks>
-            /// <para>This parameter is returned only when the <b>StatisticsKeyType</b> request parameter is set to <b>vpcInstanceId</b>.</para>
-            /// </remarks>
-            /// 
             /// <b>Example:</b>
             /// <para>abc01</para>
             /// </summary>

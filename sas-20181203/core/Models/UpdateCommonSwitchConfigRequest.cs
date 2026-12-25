@@ -10,6 +10,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class UpdateCommonSwitchConfigRequest : TeaModel {
         /// <summary>
+        /// <para>The ID of the member accounts in the resource folder (Alibaba Cloud account). You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>1766185894104675</para>
         /// </summary>
@@ -20,8 +22,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>Specifies whether the switch takes effect by default. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>add</b>: Takes effect by default for newly added servers.</description></item>
-        /// <item><description><b>del</b>: Does not take effect by default for newly added servers.</description></item>
+        /// <item><description><b>add</b>: The switch takes effect by default for newly added servers.</description></item>
+        /// <item><description><b>del</b>: The switch does not take effect by default for newly added servers.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -32,10 +34,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string TargetDefault { get; set; }
 
         /// <summary>
-        /// <para>The general switch type.</para>
-        /// <remarks>
-        /// <para>You can obtain this parameter from the SwitchId response parameter of the <a href="~~ListClientUserDefineRules~~">ListClientUserDefineRules</a> and <a href="~~ListSystemClientRules~~">ListSystemClientRules</a> operations.</para>
-        /// </remarks>
+        /// <para>The general switch type. You can obtain this parameter from the SwitchId response parameter of the <a href="~~ListClientUserDefineRules~~">ListClientUserDefineRules</a> and <a href="~~ListSystemClientRules~~">ListSystemClientRules</a> operations.</para>
         /// 
         /// <b>Example:</b>
         /// <para>USER-DEFINE-RULE-SWITCH-TYPE_190****</para>

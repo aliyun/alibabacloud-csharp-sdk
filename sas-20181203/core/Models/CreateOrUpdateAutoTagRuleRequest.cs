@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class CreateOrUpdateAutoTagRuleRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to check the rule on the backend. Valid values:</para>
+        /// <para>Specifies whether to perform a backend check. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b></description></item>
-        /// <item><description><b>false</b></description></item>
+        /// <item><description><b>true</b>: yes</description></item>
+        /// <item><description><b>false</b>: no</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -34,6 +34,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Expression { get; set; }
 
         /// <summary>
+        /// <para>The ID of the member accounts in a resource folder (Alibaba Cloud account). You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain the parameter.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>127608589417****</para>
         /// </summary>
@@ -52,10 +54,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RuleDesc { get; set; }
 
         /// <summary>
-        /// <para>The ID of the rule.</para>
-        /// <remarks>
-        /// <para> You can call the <a href="~~ListAutoTagRules~~">ListAutoTagRules</a> operation to query the ID.</para>
-        /// </remarks>
+        /// <para>The rule ID. You can call the <a href="~~ListAutoTagRules~~">ListAutoTagRules</a> operation to obtain the value.</para>
         /// 
         /// <b>Example:</b>
         /// <para>300566</para>
@@ -65,7 +64,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? RuleId { get; set; }
 
         /// <summary>
-        /// <para>The name of the rule.</para>
+        /// <para>The rule name.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -76,10 +75,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RuleName { get; set; }
 
         /// <summary>
-        /// <para>The tag specified by the operation type of the rule.</para>
+        /// <para>The tagging content.</para>
         /// <list type="bullet">
-        /// <item><description>If TagType is set to group, set this parameter to {&quot;groupId&quot;:XXX}. XXX specifies the ID of the group. You can call the <a href="~~DescribeGroupStruct~~">DescribeGroupStruct</a> operation to query the ID.</description></item>
-        /// <item><description>If TagType is set to tag, set this parameter to {&quot;tagId&quot;:XXX}. XXX specifies the ID of the tag. You can call the <a href="~~DescribeGroupedTags~~">DescribeGroupedTags</a> operation to query the ID.</description></item>
+        /// <item><description>If TagType is set to group, set this parameter to {&quot;groupId&quot;:XXX}, where XXX is the group ID. You can call the <a href="~~DescribeGroupStruct~~">DescribeGroupStruct</a> operation to obtain the value.</description></item>
+        /// <item><description>If TagType is set to tag, set this parameter to {&quot;tagId&quot;:XXX}, where XXX is the tag ID. You can call the <a href="~~DescribeGroupedTags~~">DescribeGroupedTags</a> operation to obtain the value.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -90,10 +89,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string TagContext { get; set; }
 
         /// <summary>
-        /// <para>The operation type of the rule. Valid values:</para>
+        /// <para>The tagging type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>group</b></description></item>
-        /// <item><description><b>tag</b></description></item>
+        /// <item><description><b>group</b>: group</description></item>
+        /// <item><description><b>tag</b>: tag</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

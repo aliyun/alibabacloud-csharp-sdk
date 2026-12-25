@@ -198,7 +198,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 /// <item><description>LONG_GT: greater than </description></item>
                 /// <item><description>LONG_GTE: greater than or equal to </description></item>
                 /// <item><description>LONG_LT: less than </description></item>
-                /// <item><description>LONG_LTE: less than or equal to<details></description></item>
+                /// <item><description>LONG_LTE: less than or equal to</description></item>
                 /// </ol>
                 /// 
                 /// <b>Example:</b>

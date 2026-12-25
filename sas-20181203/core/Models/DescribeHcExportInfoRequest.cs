@@ -12,8 +12,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The ID of the export task.</para>
         /// <remarks>
-        /// <para>To obtain the task ID (<b>Id</b>), call the <a href="https://help.aliyun.com/document_detail/425092.html">ExportWarning</a> operation.
-        /// This parameter is required. If you do not specify this parameter, the API returns HTTP 400 and the error code -101.</para>
+        /// <para>The <b>ExportWarning</b> operation is deprecated. Call the <a href="~~ExportRecord~~">ExportRecord</a> operation, set <b>ExportType</b> to <b>exportHcWarning</b> (system baseline risk list) to initiate an export, and use the returned <b>Id</b> as the value for this parameter.
+        /// This parameter is required. If it is not provided, the API returns HTTP 400 with error code -101.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -22,6 +22,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [NameInMap("ExportId")]
         [Validation(Required=false)]
         public long? ExportId { get; set; }
+
+        /// <summary>
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
 
     }
 

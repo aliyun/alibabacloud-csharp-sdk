@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string InstallCommand { get; set; }
 
             /// <summary>
-            /// <para>The access address of the cluster, which can be an IP address or a domain name.</para>
+            /// <para>The access address of the cluster, which is an IP address or a domain name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>114.115.XXX.XXX</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Ip { get; set; }
 
             /// <summary>
-            /// <para>The timestamp of the last heartbeat from the cluster. Unit: milliseconds.</para>
+            /// <para>The timestamp of the last heartbeat of the cluster. Unit: milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1608304654000</para>
@@ -136,7 +136,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? Count { get; set; }
 
             /// <summary>
-            /// <para>The page number of the current page in a paging query.</para>
+            /// <para>The page number of the current page during paging in a paged query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -146,7 +146,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? CurrentPage { get; set; }
 
             /// <summary>
-            /// <para>The maximum number of entries returned per page in a paging query.</para>
+            /// <para>The maximum number of entries per page during paging in a paged query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>

@@ -71,7 +71,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                     public string ShowName { get; set; }
 
                     /// <summary>
-                    /// <para>The value of the configuration for the current asset.</para>
+                    /// <para>The value of the corresponding configuration for the current asset.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>8080</para>
@@ -83,7 +83,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 }
 
                 /// <summary>
-                /// <para>The time of the first check. The value is a UNIX timestamp in milliseconds.</para>
+                /// <para>The time when the first check was performed. The value is a UNIX timestamp in milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1716447535531</para>
@@ -93,7 +93,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public long? FirstUpdateTime { get; set; }
 
                 /// <summary>
-                /// <para>The time of the latest check. The value is a UNIX timestamp in milliseconds.</para>
+                /// <para>The time when the last check was performed. The value is a UNIX timestamp in milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1716447535531</para>
@@ -127,12 +127,12 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The statuses of the check items. Separate multiple statuses with commas (,). Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>PASS</b>: passed</description></item>
-            /// <item><description><b>NOT_PASS</b>: not passed</description></item>
-            /// <item><description><b>CHECKING</b>: checking</description></item>
-            /// <item><description><b>NOT_CHECK</b>: not checked</description></item>
-            /// <item><description><b>WHITELIST</b>: whitelisted</description></item>
-            /// <item><description><b>FAILED</b>: failed</description></item>
+            /// <item><description><b>PASS</b>: Passed.</description></item>
+            /// <item><description><b>NOT_PASS</b>: Not passed.</description></item>
+            /// <item><description><b>CHECKING</b>: Checking.</description></item>
+            /// <item><description><b>NOT_CHECK</b>: Not checked.</description></item>
+            /// <item><description><b>WHITELIST</b>: Whitelisted.</description></item>
+            /// <item><description><b>FAILED</b>: Failed.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -143,7 +143,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The abnormal status message of the check item.</para>
+            /// <para>The exception status message of the check item.</para>
             /// 
             /// <b>Example:</b>
             /// <para>The check task failed</para>
@@ -190,7 +190,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public List<ListCheckInstanceResultResponseBodyColumns> Columns { get; set; }
         public class ListCheckInstanceResultResponseBodyColumns : TeaModel {
             /// <summary>
-            /// <para>The list of metadata for the list type.</para>
+            /// <para>The metadata list for the list type.</para>
             /// </summary>
             [NameInMap("Grids")]
             [Validation(Required=false)]
@@ -219,8 +219,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 /// <summary>
                 /// <para>The type of the check result for the instance. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>text</b>: text</description></item>
-                /// <item><description><b>link</b>: link</description></item>
+                /// <item><description><b>text</b>: Text.</description></item>
+                /// <item><description><b>link</b>: Link.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -245,8 +245,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>Specifies whether search is supported. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>true</b>: yes</description></item>
-            /// <item><description><b>false</b>: no</description></item>
+            /// <item><description><b>true</b>: Yes.</description></item>
+            /// <item><description><b>false</b>: No.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -279,8 +279,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The property type of the check result for the instance. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>text</b>: text</description></item>
-            /// <item><description><b>link</b>: link</description></item>
+            /// <item><description><b>text</b>: Text.</description></item>
+            /// <item><description><b>link</b>: Link.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -293,7 +293,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The information displayed on the page during a paging query.</para>
+        /// <para>The paging information displayed for a paged query.</para>
         /// </summary>
         [NameInMap("PageInfo")]
         [Validation(Required=false)]
@@ -310,7 +310,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Count { get; set; }
 
             /// <summary>
-            /// <para>The page number of the current page returned for a paging query.</para>
+            /// <para>The page number of the current page returned during paging for a paged query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -320,7 +320,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? CurrentPage { get; set; }
 
             /// <summary>
-            /// <para>The maximum number of entries returned per page for a paging query.</para>
+            /// <para>The maximum number of entries returned per page during paging for a paged query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>

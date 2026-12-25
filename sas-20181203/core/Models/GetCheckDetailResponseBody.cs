@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public GetCheckDetailResponseBodyAssistInfo AssistInfo { get; set; }
         public class GetCheckDetailResponseBodyAssistInfo : TeaModel {
             /// <summary>
-            /// <para>The link to the help information when the help information type is link.</para>
+            /// <para>The link when the help information type is link.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="https://www.alibabacloud.com/help/en/resource-access-management/latest/faq-about-ram-users">https://www.alibabacloud.com/help/en/resource-access-management/latest/faq-about-ram-users</a></para>
@@ -29,8 +29,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The type of the help information for the check item risk. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>text</b>: text</description></item>
-            /// <item><description><b>link</b>: link</description></item>
+            /// <item><description><b>text</b>: Text</description></item>
+            /// <item><description><b>link</b>: Link</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Type { get; set; }
 
             /// <summary>
-            /// <para>The text content of the help information when the help information type is text.</para>
+            /// <para>The text content when the help information type is text.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Configure an IP address whitelist</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public List<GetCheckDetailResponseBodyCustomConfigs> CustomConfigs { get; set; }
         public class GetCheckDetailResponseBodyCustomConfigs : TeaModel {
             /// <summary>
-            /// <para>The default string value of the custom configuration item.</para>
+            /// <para>The default value string of the custom configuration item.</para>
             /// 
             /// <b>Example:</b>
             /// <para>12</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string DefaultValue { get; set; }
 
             /// <summary>
-            /// <para>The name of the custom configuration item. The name is unique within the same check item.</para>
+            /// <para>The name of the custom configuration item. It is unique within the same check item.</para>
             /// 
             /// <b>Example:</b>
             /// <para>SessionTimeMax</para>
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string TypeDefine { get; set; }
 
             /// <summary>
-            /// <para>The user-configured string value of the custom configuration item.</para>
+            /// <para>The user-configured value string of the custom configuration item.</para>
             /// 
             /// <b>Example:</b>
             /// <para>11</para>
@@ -119,7 +119,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public GetCheckDetailResponseBodyDescription Description { get; set; }
         public class GetCheckDetailResponseBodyDescription : TeaModel {
             /// <summary>
-            /// <para>The link to the check item description.</para>
+            /// <para>The link in the description of the check item.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="https://www.alibabacloud.com/help/en/object-storage-service/latest/tutorial-implement-data-sharing-across-departments-based-on-bucket-policies">https://www.alibabacloud.com/help/en/object-storage-service/latest/tutorial-implement-data-sharing-across-departments-based-on-bucket-policies</a></para>
@@ -129,7 +129,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Link { get; set; }
 
             /// <summary>
-            /// <para>The type of the description. The value is fixed to text.</para>
+            /// <para>The type of the description. Fixed value: text.</para>
             /// 
             /// <b>Example:</b>
             /// <para>text</para>
@@ -154,7 +154,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// 
         /// <summary>
         /// <remarks>
-        /// <para>Notice: This parameter is deprecated.</notice></para>
+        /// <para>Notice: <b>[Deprecated]</b> This parameter is deprecated.</notice></para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -211,8 +211,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 /// <summary>
                 /// <para>Specifies whether the parameter type is displayed in the console. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>0: Displays the parameter values for rollback and real-time assets.</description></item>
-                /// <item><description>1: Displays only the real-time values of the corresponding parameters for the asset.</description></item>
+                /// <item><description>0: Displays the rollback and real-time parameter values of the asset.</description></item>
+                /// <item><description>1: Displays only the real-time value of the corresponding parameter for the asset.</description></item>
                 /// <item><description>2: Not displayed in the console.</description></item>
                 /// </list>
                 /// 
@@ -224,7 +224,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string ConsoleParamType { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether the repair parameter supports custom user configuration. Valid values:</para>
+                /// <para>Specifies whether the repair parameter supports custom configuration. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description><b>true</b>: Supported.</description></item>
                 /// <item><description><b>false</b>: Not supported.</description></item>
@@ -242,7 +242,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 /// <list type="bullet">
                 /// <item><description>0: No encryption is required.</description></item>
                 /// <item><description>1: Encrypted transmission is required. </description></item>
-                /// <item><description>2: Encrypted transmission and secondary user confirmation are required.</description></item>
+                /// <item><description>2: Encrypted transmission is required, and secondary confirmation from the user is required.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -253,7 +253,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string DataTransformType { get; set; }
 
                 /// <summary>
-                /// <para>The default string value of the repair configuration parameter.</para>
+                /// <para>The default value string of the repair configuration parameter.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -266,7 +266,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 /// <para>Specifies whether the user needs to fill in this parameter. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description>0: The parameter has a default value.</description></item>
-                /// <item><description>1: The parameter does not have a default value, and the user must fill it in.</description></item>
+                /// <item><description>1: The parameter has no default value, and the user must fill it in.</description></item>
                 /// <item><description>2: The parameter can be empty.</description></item>
                 /// </list>
                 /// 
@@ -295,7 +295,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string FlowId { get; set; }
 
                 /// <summary>
-                /// <para>The name of the custom repair parameter. The name is unique within the same check item.</para>
+                /// <para>The name of the custom repair parameter. It is unique within the same check item.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>navicat</para>
@@ -327,9 +327,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 /// <summary>
                 /// <para>The usage type of the parameter. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>1: Asset parameter required for repair.</description></item>
-                /// <item><description>2: Parameter transmitted by the user during repair.</description></item>
-                /// <item><description>3: Temporary parameter passed by the user.</description></item>
+                /// <item><description>1: The asset parameter required for repair.</description></item>
+                /// <item><description>2: The parameter that the user needs to transmit during repair.</description></item>
+                /// <item><description>3: The temporary parameter passed by the user.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -352,7 +352,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             }
 
             /// <summary>
-            /// <para>Specifies whether a restart is required after the repair operation for the check item. Valid values:</para>
+            /// <para>Specifies whether a restart is required after the repair. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>true</b>: A restart is required.</description></item>
             /// <item><description><b>false</b>: No restart is required.</description></item>
@@ -368,8 +368,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>Specifies whether the check item supports the repair feature. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>true</b>: Supported.</description></item>
-            /// <item><description><b>false</b>: Not supported.</description></item>
+            /// <item><description><b>true</b>: Yes.</description></item>
+            /// <item><description><b>false</b>: No.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -400,7 +400,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// 
         /// <summary>
         /// <remarks>
-        /// <para>Notice: This parameter is deprecated.</notice></para>
+        /// <para>Notice: <b>[Deprecated]</b> This parameter is deprecated.</notice></para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -412,7 +412,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? RepairSupportType { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request. The ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.</para>
+        /// <para>The ID of the request. It is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>15A6ED6A-DBFE-5255-A248-289907809BEC</para>
@@ -422,14 +422,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The Solutions for the check item risk.</para>
+        /// <para>The Solutions to the check item risk.</para>
         /// </summary>
         [NameInMap("Solution")]
         [Validation(Required=false)]
         public GetCheckDetailResponseBodySolution Solution { get; set; }
         public class GetCheckDetailResponseBodySolution : TeaModel {
             /// <summary>
-            /// <para>The link to the Solutions when the Solutions type is link.</para>
+            /// <para>The link when the Solutions type is link.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="https://www.alibabacloud.com/help/en/object-storage-service/latest/tutorial-implement-data-sharing-across-departments-based-on-bucket-policies">https://www.alibabacloud.com/help/en/object-storage-service/latest/tutorial-implement-data-sharing-across-departments-based-on-bucket-policies</a></para>
@@ -439,10 +439,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Link { get; set; }
 
             /// <summary>
-            /// <para>The type of the Solutions for the check item risk. Valid values:</para>
+            /// <para>The type of the Solutions to the check item risk. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>text</b>: text</description></item>
-            /// <item><description><b>link</b>: link</description></item>
+            /// <item><description><b>text</b>: Text</description></item>
+            /// <item><description><b>link</b>: Link</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -453,7 +453,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Type { get; set; }
 
             /// <summary>
-            /// <para>The text content of the Solutions when the Solutions type is text.</para>
+            /// <para>The text content when the Solutions type is text.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Enter the MSE product console - registration and configuration center - instance list, click the corresponding instance name to enter the instance details, find the public network whitelist setting option in the basic information, and configure the whitelist according to business needs. It is forbidden to configure 0.0.0.0 or the whitelist as null.</para>

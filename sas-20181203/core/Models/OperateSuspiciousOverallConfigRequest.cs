@@ -25,7 +25,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Config { get; set; }
 
         /// <summary>
-        /// <para>Specifies the language type for requests and response messages. Default value: <b>zh</b>. Valid values:</para>
+        /// <para>Specifies the language of the request and response. Default value: <b>zh</b>. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>zh</b>: Chinese</description></item>
         /// <item><description><b>en</b>: English</description></item>
@@ -43,7 +43,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <list type="bullet">
         /// <item><description><b>true</b>: Yes</description></item>
         /// <item><description><b>false</b>: No<remarks>
-        /// <para>This value is valid only when <b>config</b> is set to <b>on</b>.</para>
+        /// <para>This value takes effect only when <b>Config</b> is set to <b>on</b>.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -56,6 +56,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public bool? NoTargetAsOn { get; set; }
 
         /// <summary>
+        /// <para>The ID of the member account in the resource folder (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
         /// <b>Example:</b>
         /// <para>1766185894104675</para>
         /// </summary>

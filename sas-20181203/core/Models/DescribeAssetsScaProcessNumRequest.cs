@@ -12,8 +12,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The type of the application process. Default value: java. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>java</b></description></item>
-        /// <item><description><b>php</b></description></item>
+        /// <item><description><b>java</b>: Java process.</description></item>
+        /// <item><description><b>php</b>: PHP process.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -22,6 +22,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [NameInMap("BizType")]
         [Validation(Required=false)]
         public string BizType { get; set; }
+
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
 
         /// <summary>
         /// <para>The UUIDs of the servers.</para>

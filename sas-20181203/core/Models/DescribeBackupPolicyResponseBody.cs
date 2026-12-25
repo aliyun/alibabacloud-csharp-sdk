@@ -19,9 +19,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The status of the anti-ransomware client. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>running</b>: Normal.</para>
+            /// <item><description><para><b>running</b>: normal</para>
             /// </description></item>
-            /// <item><description><para><b>exception</b>: Abnormal.</para>
+            /// <item><description><para><b>exception</b>: abnormal</para>
             /// </description></item>
             /// </list>
             /// 
@@ -53,32 +53,32 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The content of the anti-ransomware protection policy. This parameter is in JSON format. The following fields are included:</para>
+            /// <para>The content of the anti-ransomware protection policy. The value is in JSON format. The following fields are included:</para>
             /// <list type="bullet">
             /// <item><description><b>IsDefault</b>: The type of the protection policy. Valid values:<list type="bullet">
             /// <item><description><b>1</b>: recommended policy</description></item>
             /// <item><description><b>0</b>: custom policy</description></item>
             /// </list>
             /// </description></item>
-            /// <item><description><b>Include</b>: The file types to protect. If all file types are protected, this parameter is set to [].</description></item>
-            /// <item><description><b>Source</b>: The server folders to protect. If all folders are protected, this parameter is set to [].</description></item>
-            /// <item><description><b>ExcludeSystemPath</b>: Specifies whether to exclude specified folders. Set this parameter to <b>true</b> to exclude folders. If no folders need to be excluded, you do not need to configure this parameter.</description></item>
-            /// <item><description><b>Exclude</b>: The specified protection folder addresses. If no specific protection folder addresses are configured, this parameter is set to [].</description></item>
-            /// <item><description><b>Schedule</b>: Settings for the execution time and interval of the data backup task. Specify an off-peak hour that is not on the hour. Examples:<list type="bullet">
-            /// <item><description>Example 1: I|1583216092|P21D indicates that the data backup starts at 2020-03-03 14:14:52 and the backup policy executes at an interval of 3 weeks.</description></item>
-            /// <item><description>Example 2: I|1583216092|PT24H indicates that the data backup starts at 2020-03-03 14:14:52 and the backup policy executes at an interval of 24 hours.</description></item>
+            /// <item><description><b>Include</b>: The types of files to be protected. To protect all file types, set this parameter to [].</description></item>
+            /// <item><description><b>Source</b>: The server directories to be protected. To protect all directories, set this parameter to [].</description></item>
+            /// <item><description><b>ExcludeSystemPath</b>: Specifies whether to exclude the specified directories. To exclude the directories, set this parameter to <b>true</b>. If you do not want to exclude the directories, you do not need to set this parameter.</description></item>
+            /// <item><description><b>Exclude</b>: The specified protection directory addresses. If no protection directory addresses are specified, set this parameter to [].</description></item>
+            /// <item><description><b>Schedule</b>: The execution time and interval of the data backup task. Specify a non-integer hour during off-peak hours. Examples:<list type="bullet">
+            /// <item><description>Example 1: I|1583216092|P21D indicates that the data backup starts at 14:14:52 on March 3, 2020, and the execution interval of the backup policy is 3 weeks.</description></item>
+            /// <item><description>Example 2: I|1583216092|PT24H indicates that the data backup starts at 14:14:52 on March 3, 2020, and the execution interval of the backup policy is 24 hours.</description></item>
             /// </list>
             /// </description></item>
-            /// <item><description><b>Retention</b>: Settings for the retention period of backup data, in days. 7 indicates 1 week, 365 indicates 1 year, and -1 indicates permanent retention.</description></item>
-            /// <item><description><b>SpeedLimiter</b>: Settings for the backup network bandwidth throttling. For example, 0:24:30720 indicates that the backup network bandwidth throttling is 30 MB/s from 00:00 to 24:00.</description></item>
+            /// <item><description><b>Retention</b>: The retention period of backup data. Unit: days. A value of 7 indicates 1 week, 365 indicates 1 year, and -1 indicates permanent retention.</description></item>
+            /// <item><description><b>SpeedLimiter</b>: The backup network bandwidth limit. For example, 0:24:30720 indicates that the network bandwidth limit for the backup network is 30 MByte/s from 00:00 to 24:00.</description></item>
             /// <item><description><b>UseVss</b>: Specifies whether to enable the Volume Shadow Copy Service (VSS) feature for Windows. Valid values:<list type="bullet">
             /// <item><description><b>true</b>: enabled</description></item>
-            /// <item><description><b>false</b>: not enabled</description></item>
+            /// <item><description><b>false</b>: disabled</description></item>
             /// </list>
             /// </description></item>
             /// </list>
             /// <remarks>
-            /// <para>The VSS feature is available only for Windows systems. After this feature is enabled, it effectively reduces the issue of individual file backup failures caused by process occupation. Enable this feature. After this feature is enabled, file backup for exFAT and FAT32 disk formats is not supported.</para>
+            /// <para>The VSS feature is available only for Windows. Enabling this feature effectively reduces the issue where individual file backups fail due to process occupation. We recommend that you enable this feature. After this feature is enabled, file backup for exFAT and FAT32 disk formats is not supported.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -129,7 +129,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Policy { get; set; }
 
             /// <summary>
-            /// <para>The version of the protection policy. Valid values:</para>
+            /// <para>The version of the protection policy.</para>
             /// <list type="bullet">
             /// <item><description><b>1.0.0</b></description></item>
             /// <item><description><b>2.0.0</b></description></item>
@@ -153,7 +153,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string RegionId { get; set; }
 
             /// <summary>
-            /// <para>The status of the anti-ransomware protection policy. Valid values:</para>
+            /// <para>The status of the anti-ransomware protection policy.</para>
             /// <list type="bullet">
             /// <item><description><para><b>enabled</b>: The policy is manually enabled.</para>
             /// </description></item>
@@ -171,7 +171,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The UUIDs of the servers for which the backup policy is enabled.</para>
+            /// <para>The list of UUIDs of the servers for which the backup policy is enabled.</para>
             /// </summary>
             [NameInMap("UuidList")]
             [Validation(Required=false)]
@@ -180,7 +180,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The request ID. It is a unique identifier generated by Alibaba Cloud for the request and can be used for troubleshooting.</para>
+        /// <para>The ID of the request. This is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot and locate issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>A4EB8B1C-1DEC-5E18-BCD0-D1BBB3936FA7</para>

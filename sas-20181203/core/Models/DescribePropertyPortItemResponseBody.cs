@@ -18,9 +18,6 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public class DescribePropertyPortItemResponseBodyPageInfo : TeaModel {
             /// <summary>
             /// <para>The number of entries on the current page in a paged query.</para>
-            /// 
-            /// <b>Example:</b>
-            /// <para>5</para>
             /// </summary>
             [NameInMap("Count")]
             [Validation(Required=false)]
@@ -28,9 +25,6 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 
             /// <summary>
             /// <para>The page number of the current page to display in a paged query.</para>
-            /// 
-            /// <b>Example:</b>
-            /// <para>1</para>
             /// </summary>
             [NameInMap("CurrentPage")]
             [Validation(Required=false)]
@@ -38,9 +32,6 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 
             /// <summary>
             /// <para>The maximum number of entries to display on each page in a paged query.</para>
-            /// 
-            /// <b>Example:</b>
-            /// <para>5</para>
             /// </summary>
             [NameInMap("PageSize")]
             [Validation(Required=false)]
@@ -48,9 +39,6 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 
             /// <summary>
             /// <para>The total number of entries.</para>
-            /// 
-            /// <b>Example:</b>
-            /// <para>163</para>
             /// </summary>
             [NameInMap("TotalCount")]
             [Validation(Required=false)]
@@ -67,9 +55,6 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public class DescribePropertyPortItemResponseBodyPropertyItems : TeaModel {
             /// <summary>
             /// <para>The number of servers associated with the port.</para>
-            /// 
-            /// <b>Example:</b>
-            /// <para>495</para>
             /// </summary>
             [NameInMap("Count")]
             [Validation(Required=false)]
@@ -77,9 +62,6 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 
             /// <summary>
             /// <para>The listening port number.</para>
-            /// 
-            /// <b>Example:</b>
-            /// <para>22</para>
             /// </summary>
             [NameInMap("Port")]
             [Validation(Required=false)]
@@ -87,9 +69,6 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 
             /// <summary>
             /// <para>The network protocol associated with the port.</para>
-            /// 
-            /// <b>Example:</b>
-            /// <para>tcp</para>
             /// </summary>
             [NameInMap("Proto")]
             [Validation(Required=false)]
@@ -99,9 +78,6 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 
         /// <summary>
         /// <para>The request ID.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>7E0618A9-D5EF-4220-9471-C42B5E92719F</para>
         /// </summary>
         [NameInMap("RequestId")]
         [Validation(Required=false)]

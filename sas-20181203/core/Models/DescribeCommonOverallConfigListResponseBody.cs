@@ -10,24 +10,24 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DescribeCommonOverallConfigListResponseBody : TeaModel {
         /// <summary>
-        /// <para>The information about the configuration items.</para>
+        /// <para>The list of configuration information for the main switches.</para>
         /// </summary>
         [NameInMap("OverallList")]
         [Validation(Required=false)]
         public List<DescribeCommonOverallConfigListResponseBodyOverallList> OverallList { get; set; }
         public class DescribeCommonOverallConfigListResponseBodyOverallList : TeaModel {
             /// <summary>
-            /// <para>The editions of Security Center.</para>
+            /// <para>The list of asset authorization versions.</para>
             /// </summary>
             [NameInMap("AuthVersionList")]
             [Validation(Required=false)]
             public List<string> AuthVersionList { get; set; }
 
             /// <summary>
-            /// <para>Indicates the status of the switch. Valid values:</para>
+            /// <para>The switch status. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>off</b></description></item>
-            /// <item><description><b>on</b></description></item>
+            /// <item><description><b>off</b>: Disabled.</description></item>
+            /// <item><description><b>on</b>: Enabled.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -38,7 +38,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Config { get; set; }
 
             /// <summary>
-            /// <para>The total number of entries that are returned.</para>
+            /// <para>The total number of main switch configurations queried.</para>
             /// 
             /// <b>Example:</b>
             /// <para>184</para>
@@ -48,78 +48,78 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? TotalCount { get; set; }
 
             /// <summary>
-            /// <para>The type of the configuration. Valid values:</para>
+            /// <para>The configuration type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>kdump_switch</b>: Active defense experience optimization.</description></item>
+            /// <item><description><b>kdump_switch</b>: Proactive defense optimization.</description></item>
             /// <item><description><b>threat_detect</b>: Adaptive threat detection.</description></item>
-            /// <item><description><b>suspicious_aggregation</b>: Alert association.</description></item>
+            /// <item><description><b>suspicious_aggregation</b>: Alerting associate.</description></item>
             /// <item><description><b>alidetect</b>: File detection.</description></item>
-            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_38857</b>: Entrance service performs high-risk operations (Linux).</description></item>
-            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_50858</b>: Web service performs high-risk operations (Linux).</description></item>
-            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_50859</b>: Entrance service performs suspicious operations (Linux).</description></item>
-            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_50862</b>: Cloud Assistant advanced protection (Linux).</description></item>
-            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_50867</b>: Injects malicious files (Linux).</description></item>
-            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_50868</b>: Injects suspicious files (Linux).</description></item>
-            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_64025</b>: Entrance service executes commands in an enhanced mode (Linux).</description></item>
-            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_51229</b>: Browser service performs high-risk operations (Windows).</description></item>
-            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_51230</b>: Entrance service performs suspicious operations (Windows).</description></item>
-            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_51232</b>: System processes perform high-risk operations (Windows).</description></item>
-            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_51233</b>: Java service performs high-risk operations (Windows).</description></item>
-            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_51234</b>: Office components perform high-risk operations (Windows).</description></item>
-            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_51235</b>: Web service performs high-risk operations (Windows).</description></item>
-            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_52820</b>: Injects malicious files (Windows).</description></item>
-            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_52826</b>: Entrance service performs high-risk operations (Windows).</description></item>
-            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_55251</b>: Database services perform high-risk operations (Windows).</description></item>
-            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_63725</b>: Entrance service injects suspicious scripts or binary files (Windows).</description></item>
-            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_3277</b>: Suspicious process startup (Linux).</description></item>
-            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_50983</b>: Obfuscated commands (Linux).</description></item>
-            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_51200</b>: Uses command line to download and run malicious files (Linux).</description></item>
-            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_71131</b>: Entrance service executes sequence of suspicious behavior (Linux).</description></item>
-            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_51225</b>: Powershell executes high-risk commands (Windows).</description></item>
-            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_51226</b>: Powershell executes suspicious commands (Windows).</description></item>
-            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_52821</b>: Suspicious process startup (Windows).</description></item>
-            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_57242</b>: Malicious command execution (Windows).</description></item>
-            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_57340</b>: Uses command line to download and run malicious files (Windows).</description></item>
-            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_39659</b>: Sensitive registry key protection (Windows).</description></item>
-            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_52816</b>: High-risk account manipulation behavior (Windows).</description></item>
-            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_54365</b>: Creates service auto-startup items (Windows).</description></item>
-            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_54366</b>: Creates high-risk auto-startup items (Windows).</description></item>
-            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_54367</b>: Creates scheduled task auto-startup items (Windows).</description></item>
-            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_54368</b>: Creates registry auto-startup items (Windows).</description></item>
-            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_54369</b>: Creates WMI auto-startup items (Windows).</description></item>
-            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_50869</b>: Unauthorized execution of high-risk commands (Linux).</description></item>
-            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_53272</b>: Exploits kernel vulnerabilities to elevate privileges (Linux).</description></item>
-            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_54395</b>: Unauthorized reading and writing of sensitive files (Linux).</description></item>
-            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_57897</b>: Suspected privilege escalation (Linux).</description></item>
-            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_52825</b>: Unauthorized execution of high-risk commands (Windows).</description></item>
-            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_5507</b>: Malicious drivers (Linux).</description></item>
-            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_50876</b>: Uninstalls security software (Linux).</description></item>
-            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_53168</b>: Process debugging (Linux).</description></item>
-            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_54699</b>: Hijacks dynamic link library (Linux).</description></item>
-            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_62981</b>: Bypasses security monitoring (Linux).</description></item>
-            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_52815</b>: Loads high-risk drivers (Windows).</description></item>
-            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_52823</b>: Runs high-risk anti-rootkit (ARK) tools (Windows).</description></item>
-            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_54373</b>: Uninstalls security software (Windows).</description></item>
-            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_54374</b>: Intrusion trace cleanup (Windows).</description></item>
-            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_54265</b>: Hijacks the pluggable authentication module (PAM) (Linux).</description></item>
-            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_54953</b>: Hashdump attack (Linux).</description></item>
-            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_54383</b>: MimiKatz credential stealing (Windows).</description></item>
-            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_54384</b>: Hashdump attack (Windows).</description></item>
-            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_50861</b>: Information detection (Linux).</description></item>
-            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_52818</b>: Information detection (Windows).</description></item>
-            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_54034</b>: Intranet scan (Linux).</description></item>
-            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_51228</b>: High-risk lateral penetration tools (Windows).</description></item>
-            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_50870</b>: Rebound shell (Linux).</description></item>
-            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_50873</b>: WebShell executes commands.</description></item>
-            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_51236</b>: Rebound shell (Windows).</description></item>
-            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_50877</b>: Malicious program communication (Linux).</description></item>
-            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_50884</b>: Suspicious worm script behavior (Linux).</description></item>
-            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_50885</b>: Malicious script behavior (Linux).</description></item>
-            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_51201</b>: Ransomware (Linux).</description></item>
-            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_51202</b>: Suspected extortion (Linux).</description></item>
-            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_52827</b>: Ransomware (Windows).</description></item>
-            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_52828</b>: Suspected extortion (Windows).</description></item>
-            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_52829</b>: Deletes system backup behavior (Windows).</description></item>
+            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_38857</b>: High-risk operations executed by Linux entry services.</description></item>
+            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_50858</b>: High-risk operations executed by Linux web services.</description></item>
+            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_50859</b>: Suspicious operations executed by Linux entry services.</description></item>
+            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_50862</b>: Advanced protection for Linux Cloud Assistant.</description></item>
+            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_50867</b>: Malicious file implantation in Linux.</description></item>
+            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_50868</b>: Suspicious file implantation in Linux.</description></item>
+            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_64025</b>: Command execution by Linux entry services [Enhanced pattern].</description></item>
+            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_51229</b>: High-risk operations executed by Windows browser services.</description></item>
+            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_51230</b>: Suspicious operations executed by Windows entry services.</description></item>
+            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_51232</b>: High-risk operations executed by Windows system processes.</description></item>
+            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_51233</b>: High-risk operations executed by Windows Java services.</description></item>
+            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_51234</b>: High-risk operations executed by Windows Office components.</description></item>
+            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_51235</b>: High-risk operations executed by Windows web services.</description></item>
+            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_52820</b>: Malicious file implantation in Windows.</description></item>
+            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_52826</b>: High-risk operations executed by Windows entry services.</description></item>
+            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_55251</b>: High-risk operations executed by Windows database services.</description></item>
+            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_63725</b>: Suspicious script or binary file implantation by Windows entry services.</description></item>
+            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_3277</b>: Suspicious process startup in Linux.</description></item>
+            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_50983</b>: Command obfuscation in Linux.</description></item>
+            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_51200</b>: Malicious file download and execution via Linux command line.</description></item>
+            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_71131</b>: Suspicious behavior sequences executed by Linux entry services.</description></item>
+            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_51225</b>: High-risk commands executed by Windows PowerShell.</description></item>
+            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_51226</b>: Suspicious commands executed by Windows PowerShell.</description></item>
+            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_52821</b>: Suspicious process startup in Windows.</description></item>
+            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_57242</b>: Malicious command execution in Windows.</description></item>
+            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_57340</b>: Malicious file download and execution via Windows command line.</description></item>
+            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_39659</b>: Protection of sensitive registry keys in Windows.</description></item>
+            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_52816</b>: High-risk account manipulation in Windows.</description></item>
+            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_54365</b>: Service auto-start item creation in Windows.</description></item>
+            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_54366</b>: High-risk auto-start item creation in Windows.</description></item>
+            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_54367</b>: Scheduled node auto-start item creation in Windows.</description></item>
+            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_54368</b>: Registry auto-start item creation in Windows.</description></item>
+            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_54369</b>: WMI auto-start item creation in Windows.</description></item>
+            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_50869</b>: Unauthorized execution of high-risk commands in Linux.</description></item>
+            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_53272</b>: Privilege escalation by exploiting kernel vulnerabilities in Linux.</description></item>
+            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_54395</b>: Unauthorized reading and writing of sensitive files in Linux.</description></item>
+            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_57897</b>: Suspected privilege escalation in Linux.</description></item>
+            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_52825</b>: Unauthorized execution of high-risk commands in Windows.</description></item>
+            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_5507</b>: Malicious drivers in Linux.</description></item>
+            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_50876</b>: Security software evasion in Linux.</description></item>
+            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_53168</b>: Process debugging in Linux.</description></item>
+            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_54699</b>: Dynamic-link library hijacking in Linux.</description></item>
+            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_62981</b>: Security monitoring bypass in Linux.</description></item>
+            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_52815</b>: High-risk driver loading in Windows.</description></item>
+            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_52823</b>: High-risk ARK tool execution in Windows.</description></item>
+            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_54373</b>: Security software evasion in Windows.</description></item>
+            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_54374</b>: Intrusion trace clearing in Windows.</description></item>
+            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_54265</b>: PAM module hijacking in Linux.</description></item>
+            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_54953</b>: HashDump attacks in Linux.</description></item>
+            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_54383</b>: MimiKatz credential theft in Windows.</description></item>
+            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_54384</b>: HashDump attacks in Windows.</description></item>
+            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_50861</b>: Information probing in Linux.</description></item>
+            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_52818</b>: Information probing in Windows.</description></item>
+            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_54034</b>: Internal network scanning in Linux.</description></item>
+            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_51228</b>: High-risk lateral movement tools in Windows.</description></item>
+            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_50870</b>: Reverse shells in Linux.</description></item>
+            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_50873</b>: Command execution by webshells.</description></item>
+            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_51236</b>: Reverse shells in Windows.</description></item>
+            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_50877</b>: Malicious program communication in Linux.</description></item>
+            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_50884</b>: Suspicious worm script behavior in Linux.</description></item>
+            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_50885</b>: Malicious script behavior in Linux.</description></item>
+            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_51201</b>: Ransomware virus in Linux.</description></item>
+            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_51202</b>: Suspicious ransomware behavior in Linux.</description></item>
+            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_52827</b>: Ransomware virus in Windows.</description></item>
+            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_52828</b>: Suspicious ransomware behavior in Windows.</description></item>
+            /// <item><description><b>USER-ENABLE-SWITCH-TYPE_52829</b>: System backup delete behavior in Windows.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -132,7 +132,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request, which is used to locate and troubleshoot issues.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>CE500770-42D3-442E-9DDD-156E0F9F3B45</para>

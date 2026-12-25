@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DescribeContainerInstancesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The list of container asset information.</para>
+        /// <para>The list of container assets.</para>
         /// </summary>
         [NameInMap("ContainerInstanceList")]
         [Validation(Required=false)]
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? AlarmCount { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether security alerts exist for the container. Valid values:</para>
+            /// <para>Indicates whether the container has security alerts. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>YES</b>: Security alerts exist.</description></item>
             /// <item><description><b>NO</b>: No security alerts exist.</description></item>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string AlarmStatus { get; set; }
 
             /// <summary>
-            /// <para>The application name.</para>
+            /// <para>The name of the application.</para>
             /// 
             /// <b>Example:</b>
             /// <para>alibaba-log-controller</para>
@@ -81,7 +81,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string ContainerId { get; set; }
 
             /// <summary>
-            /// <para>The timestamp when the cluster was created, in milliseconds.</para>
+            /// <para>The timestamp when the cluster was created. Unit: milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1670368337000</para>
@@ -91,10 +91,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? CreateTimestamp { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the container is exposed to the Internet. Valid values:</para>
+            /// <para>Indicates whether the instance is exposed to the Internet. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>1</b>: exposed.</description></item>
-            /// <item><description><b>0</b>: not exposed.</description></item>
+            /// <item><description><b>1</b>: exposed</description></item>
+            /// <item><description><b>0</b>: not exposed</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -105,7 +105,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? Exposed { get; set; }
 
             /// <summary>
-            /// <para>The exposure details in JSON format.</para>
+            /// <para>The exposure details in JSON string format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[{&quot;exposedName&quot;:&quot;nginx-ingress-lb&quot;,&quot;exposedType&quot;:&quot;LoadBalancer&quot;,&quot;portDOList&quot;:[{&quot;name&quot;:&quot;http&quot;,&quot;nodePort&quot;:32268,&quot;port&quot;:80,&quot;targetPort&quot;:80},{&quot;name&quot;:&quot;https&quot;,&quot;nodePort&quot;:32376,&quot;port&quot;:443,&quot;targetPort&quot;:443}]}]</para>
@@ -139,7 +139,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string HcStatus { get; set; }
 
             /// <summary>
-            /// <para>The host IP address.</para>
+            /// <para>The IP address of the host.</para>
             /// 
             /// <b>Example:</b>
             /// <para>172.24.XX.XX</para>
@@ -219,7 +219,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string ImageUuid { get; set; }
 
             /// <summary>
-            /// <para>The asset instance ID.</para>
+            /// <para>The instance ID of the asset.</para>
             /// 
             /// <b>Example:</b>
             /// <para>i-2zegzjyotydfkz9****</para>
@@ -259,7 +259,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string NodeName { get; set; }
 
             /// <summary>
-            /// <para>The pod name.</para>
+            /// <para>The pod.</para>
             /// 
             /// <b>Example:</b>
             /// <para>alibaba-log-controller-6f847f8786-mk2mg</para>
@@ -269,7 +269,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Pod { get; set; }
 
             /// <summary>
-            /// <para>The pod IP address.</para>
+            /// <para>The IP address of the pod.</para>
             /// 
             /// <b>Example:</b>
             /// <para>172.24.XX.XX</para>
@@ -333,7 +333,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? VulCount { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether vulnerabilities exist in the container asset. Valid values:</para>
+            /// <para>Indicates whether the container asset has vulnerabilities. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>YES</b>: Vulnerabilities exist.</description></item>
             /// <item><description><b>NO</b>: No vulnerabilities exist.</description></item>
@@ -356,7 +356,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public DescribeContainerInstancesResponseBodyPageInfo PageInfo { get; set; }
         public class DescribeContainerInstancesResponseBodyPageInfo : TeaModel {
             /// <summary>
-            /// <para>The number of entries on the current page in a paging query.</para>
+            /// <para>The number of entries returned on the current page in a paging query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>3</para>
@@ -376,7 +376,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? CurrentPage { get; set; }
 
             /// <summary>
-            /// <para>The maximum number of entries per page in a paging query.</para>
+            /// <para>The maximum number of entries returned per page in a paging query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -386,7 +386,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? PageSize { get; set; }
 
             /// <summary>
-            /// <para>The total number of entries returned.</para>
+            /// <para>The total number of returned entries.</para>
             /// 
             /// <b>Example:</b>
             /// <para>45</para>
@@ -398,7 +398,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The request ID, which is a unique identifier generated by Alibaba Cloud for the request. You can use it for troubleshooting.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>79CFF74D-E967-5407-8A78-EE03B925FDAA</para>

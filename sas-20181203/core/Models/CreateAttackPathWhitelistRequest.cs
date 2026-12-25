@@ -43,9 +43,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? AssetType { get; set; }
 
             /// <summary>
-            /// <para>The instance ID of the cloud service asset.</para>
+            /// <para>Instance ID of the cloud service asset instance.</para>
             /// <remarks>
-            /// <para>You can call <a href="~~ListCloudAssetInstances~~">ListCloudAssetInstances</a> to query the instance ID of the cloud service asset.</para>
+            /// <para>You can call <a href="~~ListCloudAssetInstances~~">ListCloudAssetInstances</a> to query instance ID of the cloud service asset instance.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -58,8 +58,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The node type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>start</b>: start node.</description></item>
-            /// <item><description><b>end</b>: end node.</description></item>
+            /// <item><description><b>start</b>: Start node.</description></item>
+            /// <item><description><b>end</b>: End node.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -101,7 +101,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <para>The path name.</para>
         /// <remarks>
         /// <para>You can call <a href="~~ListAvailableAttackPath~~">ListAvailableAttackPath</a> to query the path name.
-        /// This parameter is required. If this parameter is not specified, the API returns a 400 InvalidParam error.</para>
+        /// This parameter is required. If you do not specify this parameter, the API returns a 400 InvalidParam error.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -136,6 +136,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Remark { get; set; }
 
         /// <summary>
+        /// <para>The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
         /// <b>Example:</b>
         /// <para>127608589417****</para>
         /// </summary>
@@ -157,8 +162,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The whitelist type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>ALL_ASSET</b>: all assets.</description></item>
-        /// <item><description><b>PART_ASSET</b>: partial assets.</description></item>
+        /// <item><description><b>ALL_ASSET</b>: All assets.</description></item>
+        /// <item><description><b>PART_ASSET</b>: Partial assets.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

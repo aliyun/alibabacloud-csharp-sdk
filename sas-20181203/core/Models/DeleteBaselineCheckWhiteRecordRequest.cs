@@ -38,6 +38,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public List<long?> RecordIds { get; set; }
 
         /// <summary>
+        /// <para>The ID of the member accounts in the resource folder (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to retrieve this parameter.</para>
+        /// </remarks>
+        /// 
         /// <b>Example:</b>
         /// <para>127608589417****</para>
         /// </summary>
@@ -48,7 +53,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The data source. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>default</b>: server baseline</description></item>
+        /// <item><description><b>default</b>: host baseline</description></item>
         /// <item><description><b>agentless</b>: agentless baseline</description></item>
         /// </list>
         /// 

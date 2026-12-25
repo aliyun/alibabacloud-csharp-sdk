@@ -191,7 +191,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 }
 
                 /// <summary>
-                /// <para>The description of the rule.</para>
+                /// <para>The description of the rule.
+                /// <a href="/etc/system-auth">_single.resp.200.props.CheckFixDetails.items.Rules.items.RuleDesc.example</a>Force users not to reuse the number of recently used passwords between 5 and 24</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>(/etc/system-auth)Force users not to reuse the number of recently used passwords between 5 and 24</para>

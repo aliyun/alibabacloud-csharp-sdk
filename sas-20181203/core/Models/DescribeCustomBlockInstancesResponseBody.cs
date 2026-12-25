@@ -10,17 +10,17 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DescribeCustomBlockInstancesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The server ID.</para>
+        /// <para>The instance IDs.</para>
         /// </summary>
         [NameInMap("InstanceList")]
         [Validation(Required=false)]
         public List<DescribeCustomBlockInstancesResponseBodyInstanceList> InstanceList { get; set; }
         public class DescribeCustomBlockInstancesResponseBodyInstanceList : TeaModel {
             /// <summary>
-            /// <para>The status of the host network extension. Valid values:</para>
+            /// <para>The online status of the host network plugin. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>true</b>: online</description></item>
-            /// <item><description><b>false</b>: offline</description></item>
+            /// <item><description><b>true</b>: Online.</description></item>
+            /// <item><description><b>false</b>: Offline.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -31,10 +31,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public bool? AliNetOnline { get; set; }
 
             /// <summary>
-            /// <para>The blocking type. Valid values:</para>
+            /// <para>The block type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>group</b>: security group</description></item>
-            /// <item><description><b>alinet</b>: host network extension</description></item>
+            /// <item><description><b>group</b>: Blocked by security group.</description></item>
+            /// <item><description><b>alinet</b>: Blocked by the host network plugin.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -45,7 +45,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string BlockType { get; set; }
 
             /// <summary>
-            /// <para>The error code returned.</para>
+            /// <para>The error code returned for the abnormal status.</para>
             /// 
             /// <b>Example:</b>
             /// <para>AliNetNotOnline</para>
@@ -55,7 +55,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string ErrorCode { get; set; }
 
             /// <summary>
-            /// <para>The name of the asset.</para>
+            /// <para>The name of the asset instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>myInstance</para>
@@ -85,11 +85,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string IntranetIp { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the rule is enabled for the server.</para>
+            /// <para>The enabling status of the rule for the corresponding instance.</para>
             /// <list type="bullet">
-            /// <item><description><b>2</b>: enabling failed</description></item>
-            /// <item><description><b>1</b>: enabled</description></item>
-            /// <item><description><b>0</b>: disabled</description></item>
+            /// <item><description><b>2</b>: Failed to enable.</description></item>
+            /// <item><description><b>1</b>: Enabled.</description></item>
+            /// <item><description><b>0</b>: Disabled.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? Status { get; set; }
 
             /// <summary>
-            /// <para>The information that is returned after brute-force attacks are blocked.</para>
+            /// <para>The block information returned for successful block events.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;aliUid&quot;:*******,&quot;groupId&quot;:&quot;sg-xxxx&quot;,&quot;groupName&quot;:&quot;Sas_Malicious_Ip_Security_Group&quot;,&quot;groupType&quot;:&quot;normal&quot;,&quot;instanceId&quot;:&quot;i-xxxx&quot;,&quot;regionId&quot;:&quot;cn-shenzhen&quot;,&quot;vpcId&quot;:&quot;vpc-xxxxxxxx&quot;}</para>
@@ -110,7 +110,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string SuccessInfo { get; set; }
 
             /// <summary>
-            /// <para>The UUID of the server.</para>
+            /// <para>The UUID of the device.</para>
             /// 
             /// <b>Example:</b>
             /// <para>f2d6e901-1004-4ca8-9dae-53ec04a9****</para>
@@ -122,7 +122,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The pagination information.</para>
+        /// <para>The pagination information of the query results.</para>
         /// </summary>
         [NameInMap("PageInfo")]
         [Validation(Required=false)]
@@ -139,7 +139,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? Count { get; set; }
 
             /// <summary>
-            /// <para>The page number.</para>
+            /// <para>The page number of the current page during paging in a paged query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -149,7 +149,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? CurrentPage { get; set; }
 
             /// <summary>
-            /// <para>The number of entries per page. Default value: <b>20</b>.</para>
+            /// <para>The number of client nodes contained on each page during paging in a paged query. Default value: <b>20</b>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -159,7 +159,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? PageSize { get; set; }
 
             /// <summary>
-            /// <para>The total number of servers to which the defense rule is applied.</para>
+            /// <para>The total number of servers on which the defense rules against brute-force attacks take effect.</para>
             /// 
             /// <b>Example:</b>
             /// <para>83</para>
@@ -171,7 +171,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request. The ID is generated by Alibaba Cloud for the request and can be used to troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>D81DD78E-E006-5C65-A171-C8CB09XXXXX</para>

@@ -12,9 +12,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The information about the Windows system vulnerability to query. The value is a JSON string that contains the following fields:</para>
         /// <list type="bullet">
-        /// <item><description><b>name</b>: the vulnerability name.</description></item>
-        /// <item><description><b>uuid</b>: the UUID of the server that has the vulnerability.</description></item>
-        /// <item><description><b>tag</b>: the vulnerability tag. Set this field to <b>system</b>, which indicates a system vulnerability.</description></item>
+        /// <item><description><b>name</b>: the name of the vulnerability.</description></item>
+        /// <item><description><b>uuid</b>: the UUID of the server where the vulnerability exists.</description></item>
+        /// <item><description><b>tag</b>: the tag of the vulnerability. Set the value to <b>system</b>, which indicates a system vulnerability.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -29,7 +29,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <para>The language of the request and response. Default value: <b>zh</b>. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>zh</b>: Chinese</description></item>
-        /// <item><description><b>en</b>: English.</description></item>
+        /// <item><description><b>en</b>: English</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The method to handle the vulnerability. Set this parameter to <b>vul_fix</b>, which indicates fixing the vulnerability.</para>
+        /// <para>The operation type for the vulnerability. Set the value to <b>vul_fix</b>, which indicates fixing the vulnerability.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -51,7 +51,20 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string OperateType { get; set; }
 
         /// <summary>
-        /// <para>The type of vulnerability to query. Set this parameter to <b>sys</b>, which indicates a Windows vulnerability.</para>
+        /// <para>The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
+        /// <summary>
+        /// <para>The type of the vulnerability to query. Set the value to <b>sys</b>, which indicates a Windows system vulnerability.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

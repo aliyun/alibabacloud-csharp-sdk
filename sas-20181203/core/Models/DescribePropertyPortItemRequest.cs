@@ -11,9 +11,6 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
     public class DescribePropertyPortItemRequest : TeaModel {
         /// <summary>
         /// <para>The page number of the current page to display in a paged query.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>1</para>
         /// </summary>
         [NameInMap("CurrentPage")]
         [Validation(Required=false)]
@@ -21,9 +18,6 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 
         /// <summary>
         /// <para>Specifies whether to forcibly refresh the data to be queried.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>true</para>
         /// </summary>
         [NameInMap("ForceFlush")]
         [Validation(Required=false)]
@@ -31,9 +25,6 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 
         /// <summary>
         /// <para>The maximum number of entries to display on each page in a paged query.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>5</para>
         /// </summary>
         [NameInMap("PageSize")]
         [Validation(Required=false)]
@@ -41,9 +32,6 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 
         /// <summary>
         /// <para>The port number.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>22</para>
         /// </summary>
         [NameInMap("Port")]
         [Validation(Required=false)]

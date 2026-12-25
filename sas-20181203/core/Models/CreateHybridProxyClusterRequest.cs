@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class CreateHybridProxyClusterRequest : TeaModel {
         /// <summary>
-        /// <para>The cluster name.</para>
+        /// <para>The name of the cluster. This parameter is required. The cluster name must be unique within the same account. If a duplicate name is used, DataExists is returned.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -25,6 +25,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <remarks>
         /// <para>The access IP address or domain name.</para>
         /// </remarks>
+        /// <para>This parameter is required. If it is not provided, ILLEGAL_PARAM is returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>117.71.xx.xx</para>
@@ -34,7 +35,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Ip { get; set; }
 
         /// <summary>
-        /// <para>The cluster remark.</para>
+        /// <para>The description of the cluster.</para>
         /// 
         /// <b>Example:</b>
         /// <para>testRemark</para>
@@ -44,6 +45,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Remark { get; set; }
 
         /// <summary>
+        /// <para>The ID of the resource folder member accounts (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>Invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
         /// <b>Example:</b>
         /// <para>127608589417****</para>
         /// </summary>
