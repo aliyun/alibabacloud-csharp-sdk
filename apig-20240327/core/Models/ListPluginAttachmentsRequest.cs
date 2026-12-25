@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
 {
     public class ListPluginAttachmentsRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the attached resource.</para>
+        /// <para>The ID of the mount resource.</para>
         /// 
         /// <b>Example:</b>
         /// <para>hr-cv2h58em1hkg7c6vt43g</para>
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string PluginId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to return parent resource mounts. <notice>If you set this parameter to true, you must specify a single value for attachResourceTypes. Valid values: GatewayRoute and Operation.</notice></para>
+        /// <para>Specifies whether to return parent resource mounts.&gt;Notice: When this parameter is set to true, it must be used together with a single value of attachResourceTypes. Valid values: GatewayRoute and Operation.</notice></para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>

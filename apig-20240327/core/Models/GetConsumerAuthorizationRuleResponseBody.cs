@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public EnvironmentInfo EnvironmentInfo { get; set; }
 
         /// <summary>
-        /// <para>The expiration mode. Valid values: LongTerm, ShortTerm.</para>
+        /// <para>The expiration mode. Valid values: LongTerm and ShortTerm.</para>
         /// 
         /// <b>Example:</b>
         /// <para>LongTerm</para>

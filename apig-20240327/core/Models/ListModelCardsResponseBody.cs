@@ -56,7 +56,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             }
 
             /// <summary>
-            /// <para>The feature configuration of the model card. This is a key-value pair mapping structure. The set of keys is not declared in the API definition.</para>
+            /// <para>The feature configuration of the model card. This is a key-value pair map structure. The set of keys is not declared in the API definition.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;functionCall&quot;:true}</para>
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             /// <term><b>Obsolete</b></term>
             /// 
             /// <summary>
-            /// <para>The pricing information of the model card. This is a key-value pair mapping structure. The set of keys and the billing criteria are not declared in the API definition.</para>
+            /// <para>The pricing information of the model card. This is a key-value pair map structure. The set of keys and billing criteria are not declared in the API definition.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;input&quot;:0.004,&quot;output&quot;:0.012}</para>
@@ -108,7 +108,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public Dictionary<string, object> Pricing { get; set; }
 
             /// <summary>
-            /// <para>The default credits pricing per million tokens, grouped by CNY and USD. The pricing for a new model card is previewed in this currency only when modelCardDualCurrencyPricingEnabled returned by GetGateway is true and modelCardDefaultCurrency is specified. Unquoted items are omitted, and 0 indicates free of charge.</para>
+            /// <para>The default credits unit price per million tokens, grouped by CNY and USD. The unit price for a new model card is previewed in this currency only when modelCardDualCurrencyPricingEnabled returned by GetGateway is true and modelCardDefaultCurrency is present. Unquoted items are omitted, and 0 indicates free of charge.</para>
             /// </summary>
             [NameInMap("pricingPerMillionTokens")]
             [Validation(Required=false)]
@@ -125,7 +125,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string Provider { get; set; }
 
             /// <summary>
-            /// <para>The list of snapshots for the model card. The array items are mapping structures with undeclared members. The API definition does not specify the snapshot content or generation rules.</para>
+            /// <para>The list of snapshots for the model card. Array items are map structures with undeclared members. The API definition does not specify the snapshot content or generation rules.</para>
             /// </summary>
             [NameInMap("snapshots")]
             [Validation(Required=false)]

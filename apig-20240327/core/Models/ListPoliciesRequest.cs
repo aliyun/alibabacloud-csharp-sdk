@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
 {
     public class ListPoliciesRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the mount point. This parameter filters policies by the mounted resource.</para>
+        /// <para>The ID of the mount point. Filters policies by the mounted resource.</para>
         /// 
         /// <b>Example:</b>
         /// <para>api-cq7l5s5lhtgi6qasrdc0</para>
@@ -20,10 +20,10 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string AttachResourceId { get; set; }
 
         /// <summary>
-        /// <para>The type of the mount point supported by the policy. Valid values:</para>
+        /// <para>The type of mount point supported by the policy. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>HttpApi: HttpApi.</description></item>
-        /// <item><description>Operation: The operation of the HTTP API.</description></item>
+        /// <item><description>HttpApi: HTTP API.</description></item>
+        /// <item><description>Operation: Operation of an HTTP API.</description></item>
         /// <item><description>GatewayRoute: Gateway route.</description></item>
         /// <item><description>GatewayService: Gateway service.</description></item>
         /// <item><description>GatewayServicePort: Gateway service port.</description></item>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         /// <term><b>Obsolete</b></term>
         /// 
         /// <summary>
-        /// <para>The ID of the environment. This parameter filters policies by environment.</para>
+        /// <para>The ID of the environment. Filters policies by the environment to which they belong.</para>
         /// 
         /// <b>Example:</b>
         /// <para>env-cq7l5s5lhtgi6qasrdc0</para>
@@ -52,7 +52,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string EnvironmentId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the gateway. This parameter filters policies by gateway.</para>
+        /// <para>The ID of the gateway. Filters policies by the gateway to which they belong.</para>
         /// 
         /// <b>Example:</b>
         /// <para>gw-cq2fm65lhtgm9nrrl7ag</para>
@@ -62,7 +62,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string GatewayId { get; set; }
 
         /// <summary>
-        /// <para>The page number. Pages start from 1.</para>
+        /// <para>The page number, starting from 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

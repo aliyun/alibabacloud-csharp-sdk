@@ -10,7 +10,17 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
 {
     public class ListModelCardsRequest : TeaModel {
         /// <summary>
-        /// <para>The model provider identifier, used to filter model cards by model provider.</para>
+        /// <para>The ID of the target gateway.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>gw-example01</para>
+        /// </summary>
+        [NameInMap("gatewayId")]
+        [Validation(Required=false)]
+        public string GatewayId { get; set; }
+
+        /// <summary>
+        /// <para>The model provider identifier used to filter model cards by provider.</para>
         /// 
         /// <b>Example:</b>
         /// <para>provider-xxxxxxxx</para>

@@ -270,7 +270,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 }
 
                 /// <summary>
-                /// <para>The warning messages. If the warning messages are not empty, some operations or data structures may fail to be imported.</para>
+                /// <para>The warning messages. If the warning messages are not empty, some operations or data structures may fail to import.</para>
                 /// </summary>
                 [NameInMap("warningMessages")]
                 [Validation(Required=false)]

@@ -5275,21 +5275,21 @@ namespace AlibabaCloud.SDK.APIG20240327
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Call procedure</h2>
-        /// <para>This operation creates an export task for the consumption details of a consumer or consumer group under a specified gateway quota rule. The exported content is derived from gateway access logs.</para>
+        /// <h2>Procedure</h2>
+        /// <para>This operation creates an export task for the consumption details of a consumer or consumer group under a specified gateway quota rule. The exported data is sourced from gateway access logs.</para>
         /// <ol>
-        /// <item><description>Call this operation to obtain the taskId. A new task returns Pending, indicating that the task is submitted and the file is not yet generated.</description></item>
-        /// <item><description>Use the same gatewayId, ruleId, subjectId, and the returned taskId to call GetGatewayQuotaRuleSubjectUsageExportTask and poll the task status.</description></item>
+        /// <item><description>Call this operation to obtain the taskId. A new task returns Pending, which indicates that the task is submitted and the file is not yet generated.</description></item>
+        /// <item><description>Call GetGatewayQuotaRuleSubjectUsageExportTask with the same gatewayId, ruleId, subjectId, and the returned taskId to poll the task status.</description></item>
         /// <item><description>When the polled status is Success and the file has not expired, download the csv.gz file by using GetGatewayQuotaRuleSubjectUsageExportTask. If the status is Failed, troubleshoot the issue based on the errorMessage and recreate the task.</description></item>
         /// </ol>
-        /// <h2>Prerequisites and limits</h2>
+        /// <h2>Limits</h2>
         /// <list type="bullet">
-        /// <item><description>When you create a task, the quota rule must exist, and the target subject must be bound to the rule. Use the consumer ID for consumer rules and the consumer group ID for consumer group rules.</description></item>
+        /// <item><description>When you create a task, the quota rule must exist, and the target subject must be bound to the rule. Use a consumer ID for a consumer rule and a consumer group ID for a consumer group rule.</description></item>
         /// <item><description>The details within the valid export time range depend on the delivery of gateway access logs. Enable log delivery first and ensure that the logs for the required time period are queryable.</description></item>
-        /// <item><description>The time span for a single export cannot exceed one rule period. A single export can contain up to 100,000 details. If the background statistics exceed the limit, the task fails. Narrow the time range and try again.</description></item>
-        /// <item><description>If the same user already has a Pending or Running task for the same gateway, rule, and subject in the current region within the last 10 minutes, repeated creation is rejected. Creation is also rejected if the total number of export tasks created within the last 10 minutes that are still Pending or Running reaches 3. Wait for the existing tasks to complete. Idempotent retries with the same clientToken and identical parameters can reuse existing tasks.</description></item>
-        /// <item><description>The processing timeout for a task is 10 minutes from the time of creation. After the timeout, the task is processed as Failed. This is not a guarantee that the task will definitely complete successfully within this time limit.</description></item>
-        /// <item><description>The export time range, metering dimension, and subject name are determined at creation time, and subsequent queries do not recalculate these conditions. After the file is successfully generated, the download link can be obtained within 24 hours. The signed link generated for each query is valid for 10 minutes, subject to the actual query result.</description></item>
+        /// <item><description>The time span for a single export cannot exceed one rule period. A single export can contain up to 100,000 details. If the background statistics exceed this limit, the task fails. Narrow the time range and try again.</description></item>
+        /// <item><description>If the same user already has a Pending or Running task for the same gateway, rule, and subject in the current region within the last 10 minutes, repeated creation is rejected. Creation is also rejected if the total number of export tasks created within the last 10 minutes that are still Pending or Running reaches three. Wait for the existing tasks to complete. Idempotent retries with the same clientToken and parameters can reuse existing tasks.</description></item>
+        /// <item><description>The processing timeout for a task is 10 minutes from creation. If the task times out, it is processed as Failed. This is not a guarantee that the task will successfully complete within the time limit.</description></item>
+        /// <item><description>The export time range, metering dimension, and subject name are determined at creation. Subsequent queries do not recalculate these conditions. After a file is successfully generated, you can obtain the download link within 24 hours. The signed link generated for each query is valid for 10 minutes. The exact validity period is subject to the query result.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -5357,21 +5357,21 @@ namespace AlibabaCloud.SDK.APIG20240327
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Call procedure</h2>
-        /// <para>This operation creates an export task for the consumption details of a consumer or consumer group under a specified gateway quota rule. The exported content is derived from gateway access logs.</para>
+        /// <h2>Procedure</h2>
+        /// <para>This operation creates an export task for the consumption details of a consumer or consumer group under a specified gateway quota rule. The exported data is sourced from gateway access logs.</para>
         /// <ol>
-        /// <item><description>Call this operation to obtain the taskId. A new task returns Pending, indicating that the task is submitted and the file is not yet generated.</description></item>
-        /// <item><description>Use the same gatewayId, ruleId, subjectId, and the returned taskId to call GetGatewayQuotaRuleSubjectUsageExportTask and poll the task status.</description></item>
+        /// <item><description>Call this operation to obtain the taskId. A new task returns Pending, which indicates that the task is submitted and the file is not yet generated.</description></item>
+        /// <item><description>Call GetGatewayQuotaRuleSubjectUsageExportTask with the same gatewayId, ruleId, subjectId, and the returned taskId to poll the task status.</description></item>
         /// <item><description>When the polled status is Success and the file has not expired, download the csv.gz file by using GetGatewayQuotaRuleSubjectUsageExportTask. If the status is Failed, troubleshoot the issue based on the errorMessage and recreate the task.</description></item>
         /// </ol>
-        /// <h2>Prerequisites and limits</h2>
+        /// <h2>Limits</h2>
         /// <list type="bullet">
-        /// <item><description>When you create a task, the quota rule must exist, and the target subject must be bound to the rule. Use the consumer ID for consumer rules and the consumer group ID for consumer group rules.</description></item>
+        /// <item><description>When you create a task, the quota rule must exist, and the target subject must be bound to the rule. Use a consumer ID for a consumer rule and a consumer group ID for a consumer group rule.</description></item>
         /// <item><description>The details within the valid export time range depend on the delivery of gateway access logs. Enable log delivery first and ensure that the logs for the required time period are queryable.</description></item>
-        /// <item><description>The time span for a single export cannot exceed one rule period. A single export can contain up to 100,000 details. If the background statistics exceed the limit, the task fails. Narrow the time range and try again.</description></item>
-        /// <item><description>If the same user already has a Pending or Running task for the same gateway, rule, and subject in the current region within the last 10 minutes, repeated creation is rejected. Creation is also rejected if the total number of export tasks created within the last 10 minutes that are still Pending or Running reaches 3. Wait for the existing tasks to complete. Idempotent retries with the same clientToken and identical parameters can reuse existing tasks.</description></item>
-        /// <item><description>The processing timeout for a task is 10 minutes from the time of creation. After the timeout, the task is processed as Failed. This is not a guarantee that the task will definitely complete successfully within this time limit.</description></item>
-        /// <item><description>The export time range, metering dimension, and subject name are determined at creation time, and subsequent queries do not recalculate these conditions. After the file is successfully generated, the download link can be obtained within 24 hours. The signed link generated for each query is valid for 10 minutes, subject to the actual query result.</description></item>
+        /// <item><description>The time span for a single export cannot exceed one rule period. A single export can contain up to 100,000 details. If the background statistics exceed this limit, the task fails. Narrow the time range and try again.</description></item>
+        /// <item><description>If the same user already has a Pending or Running task for the same gateway, rule, and subject in the current region within the last 10 minutes, repeated creation is rejected. Creation is also rejected if the total number of export tasks created within the last 10 minutes that are still Pending or Running reaches three. Wait for the existing tasks to complete. Idempotent retries with the same clientToken and parameters can reuse existing tasks.</description></item>
+        /// <item><description>The processing timeout for a task is 10 minutes from creation. If the task times out, it is processed as Failed. This is not a guarantee that the task will successfully complete within the time limit.</description></item>
+        /// <item><description>The export time range, metering dimension, and subject name are determined at creation. Subsequent queries do not recalculate these conditions. After a file is successfully generated, you can obtain the download link within 24 hours. The signed link generated for each query is valid for 10 minutes. The exact validity period is subject to the query result.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -5439,21 +5439,21 @@ namespace AlibabaCloud.SDK.APIG20240327
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Call procedure</h2>
-        /// <para>This operation creates an export task for the consumption details of a consumer or consumer group under a specified gateway quota rule. The exported content is derived from gateway access logs.</para>
+        /// <h2>Procedure</h2>
+        /// <para>This operation creates an export task for the consumption details of a consumer or consumer group under a specified gateway quota rule. The exported data is sourced from gateway access logs.</para>
         /// <ol>
-        /// <item><description>Call this operation to obtain the taskId. A new task returns Pending, indicating that the task is submitted and the file is not yet generated.</description></item>
-        /// <item><description>Use the same gatewayId, ruleId, subjectId, and the returned taskId to call GetGatewayQuotaRuleSubjectUsageExportTask and poll the task status.</description></item>
+        /// <item><description>Call this operation to obtain the taskId. A new task returns Pending, which indicates that the task is submitted and the file is not yet generated.</description></item>
+        /// <item><description>Call GetGatewayQuotaRuleSubjectUsageExportTask with the same gatewayId, ruleId, subjectId, and the returned taskId to poll the task status.</description></item>
         /// <item><description>When the polled status is Success and the file has not expired, download the csv.gz file by using GetGatewayQuotaRuleSubjectUsageExportTask. If the status is Failed, troubleshoot the issue based on the errorMessage and recreate the task.</description></item>
         /// </ol>
-        /// <h2>Prerequisites and limits</h2>
+        /// <h2>Limits</h2>
         /// <list type="bullet">
-        /// <item><description>When you create a task, the quota rule must exist, and the target subject must be bound to the rule. Use the consumer ID for consumer rules and the consumer group ID for consumer group rules.</description></item>
+        /// <item><description>When you create a task, the quota rule must exist, and the target subject must be bound to the rule. Use a consumer ID for a consumer rule and a consumer group ID for a consumer group rule.</description></item>
         /// <item><description>The details within the valid export time range depend on the delivery of gateway access logs. Enable log delivery first and ensure that the logs for the required time period are queryable.</description></item>
-        /// <item><description>The time span for a single export cannot exceed one rule period. A single export can contain up to 100,000 details. If the background statistics exceed the limit, the task fails. Narrow the time range and try again.</description></item>
-        /// <item><description>If the same user already has a Pending or Running task for the same gateway, rule, and subject in the current region within the last 10 minutes, repeated creation is rejected. Creation is also rejected if the total number of export tasks created within the last 10 minutes that are still Pending or Running reaches 3. Wait for the existing tasks to complete. Idempotent retries with the same clientToken and identical parameters can reuse existing tasks.</description></item>
-        /// <item><description>The processing timeout for a task is 10 minutes from the time of creation. After the timeout, the task is processed as Failed. This is not a guarantee that the task will definitely complete successfully within this time limit.</description></item>
-        /// <item><description>The export time range, metering dimension, and subject name are determined at creation time, and subsequent queries do not recalculate these conditions. After the file is successfully generated, the download link can be obtained within 24 hours. The signed link generated for each query is valid for 10 minutes, subject to the actual query result.</description></item>
+        /// <item><description>The time span for a single export cannot exceed one rule period. A single export can contain up to 100,000 details. If the background statistics exceed this limit, the task fails. Narrow the time range and try again.</description></item>
+        /// <item><description>If the same user already has a Pending or Running task for the same gateway, rule, and subject in the current region within the last 10 minutes, repeated creation is rejected. Creation is also rejected if the total number of export tasks created within the last 10 minutes that are still Pending or Running reaches three. Wait for the existing tasks to complete. Idempotent retries with the same clientToken and parameters can reuse existing tasks.</description></item>
+        /// <item><description>The processing timeout for a task is 10 minutes from creation. If the task times out, it is processed as Failed. This is not a guarantee that the task will successfully complete within the time limit.</description></item>
+        /// <item><description>The export time range, metering dimension, and subject name are determined at creation. Subsequent queries do not recalculate these conditions. After a file is successfully generated, you can obtain the download link within 24 hours. The signed link generated for each query is valid for 10 minutes. The exact validity period is subject to the query result.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -5478,21 +5478,21 @@ namespace AlibabaCloud.SDK.APIG20240327
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Call procedure</h2>
-        /// <para>This operation creates an export task for the consumption details of a consumer or consumer group under a specified gateway quota rule. The exported content is derived from gateway access logs.</para>
+        /// <h2>Procedure</h2>
+        /// <para>This operation creates an export task for the consumption details of a consumer or consumer group under a specified gateway quota rule. The exported data is sourced from gateway access logs.</para>
         /// <ol>
-        /// <item><description>Call this operation to obtain the taskId. A new task returns Pending, indicating that the task is submitted and the file is not yet generated.</description></item>
-        /// <item><description>Use the same gatewayId, ruleId, subjectId, and the returned taskId to call GetGatewayQuotaRuleSubjectUsageExportTask and poll the task status.</description></item>
+        /// <item><description>Call this operation to obtain the taskId. A new task returns Pending, which indicates that the task is submitted and the file is not yet generated.</description></item>
+        /// <item><description>Call GetGatewayQuotaRuleSubjectUsageExportTask with the same gatewayId, ruleId, subjectId, and the returned taskId to poll the task status.</description></item>
         /// <item><description>When the polled status is Success and the file has not expired, download the csv.gz file by using GetGatewayQuotaRuleSubjectUsageExportTask. If the status is Failed, troubleshoot the issue based on the errorMessage and recreate the task.</description></item>
         /// </ol>
-        /// <h2>Prerequisites and limits</h2>
+        /// <h2>Limits</h2>
         /// <list type="bullet">
-        /// <item><description>When you create a task, the quota rule must exist, and the target subject must be bound to the rule. Use the consumer ID for consumer rules and the consumer group ID for consumer group rules.</description></item>
+        /// <item><description>When you create a task, the quota rule must exist, and the target subject must be bound to the rule. Use a consumer ID for a consumer rule and a consumer group ID for a consumer group rule.</description></item>
         /// <item><description>The details within the valid export time range depend on the delivery of gateway access logs. Enable log delivery first and ensure that the logs for the required time period are queryable.</description></item>
-        /// <item><description>The time span for a single export cannot exceed one rule period. A single export can contain up to 100,000 details. If the background statistics exceed the limit, the task fails. Narrow the time range and try again.</description></item>
-        /// <item><description>If the same user already has a Pending or Running task for the same gateway, rule, and subject in the current region within the last 10 minutes, repeated creation is rejected. Creation is also rejected if the total number of export tasks created within the last 10 minutes that are still Pending or Running reaches 3. Wait for the existing tasks to complete. Idempotent retries with the same clientToken and identical parameters can reuse existing tasks.</description></item>
-        /// <item><description>The processing timeout for a task is 10 minutes from the time of creation. After the timeout, the task is processed as Failed. This is not a guarantee that the task will definitely complete successfully within this time limit.</description></item>
-        /// <item><description>The export time range, metering dimension, and subject name are determined at creation time, and subsequent queries do not recalculate these conditions. After the file is successfully generated, the download link can be obtained within 24 hours. The signed link generated for each query is valid for 10 minutes, subject to the actual query result.</description></item>
+        /// <item><description>The time span for a single export cannot exceed one rule period. A single export can contain up to 100,000 details. If the background statistics exceed this limit, the task fails. Narrow the time range and try again.</description></item>
+        /// <item><description>If the same user already has a Pending or Running task for the same gateway, rule, and subject in the current region within the last 10 minutes, repeated creation is rejected. Creation is also rejected if the total number of export tasks created within the last 10 minutes that are still Pending or Running reaches three. Wait for the existing tasks to complete. Idempotent retries with the same clientToken and parameters can reuse existing tasks.</description></item>
+        /// <item><description>The processing timeout for a task is 10 minutes from creation. If the task times out, it is processed as Failed. This is not a guarantee that the task will successfully complete within the time limit.</description></item>
+        /// <item><description>The export time range, metering dimension, and subject name are determined at creation. Subsequent queries do not recalculate these conditions. After a file is successfully generated, you can obtain the download link within 24 hours. The signed link generated for each query is valid for 10 minutes. The exact validity period is subject to the query result.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -15891,7 +15891,7 @@ namespace AlibabaCloud.SDK.APIG20240327
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><em>[Deprecated]</em>* This operation is deprecated. To query a single authorization rule for a specified consumer, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Pass the consumerId from the original path as a query parameter, and set groupByApi to false. The new operation does not support direct queries by consumerAuthorizationRuleId. Use pageNumber and pageSize for pagination, and match the target rule by consumerAuthorizationRuleId in the data.items array on each page.</para>
+        /// <para>This operation is deprecated. To query an authorization rule for a specified consumer, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Pass the consumerId from the original path as a query parameter and set groupByApi to false. The new operation does not support direct queries by consumerAuthorizationRuleId. Use pageNumber and pageSize for pagination, and match the target rule by consumerAuthorizationRuleId in the data.items array of each page.</para>
         /// </description>
         /// 
         /// <param name="headers">
@@ -15938,7 +15938,7 @@ namespace AlibabaCloud.SDK.APIG20240327
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><em>[Deprecated]</em>* This operation is deprecated. To query a single authorization rule for a specified consumer, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Pass the consumerId from the original path as a query parameter, and set groupByApi to false. The new operation does not support direct queries by consumerAuthorizationRuleId. Use pageNumber and pageSize for pagination, and match the target rule by consumerAuthorizationRuleId in the data.items array on each page.</para>
+        /// <para>This operation is deprecated. To query an authorization rule for a specified consumer, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Pass the consumerId from the original path as a query parameter and set groupByApi to false. The new operation does not support direct queries by consumerAuthorizationRuleId. Use pageNumber and pageSize for pagination, and match the target rule by consumerAuthorizationRuleId in the data.items array of each page.</para>
         /// </description>
         /// 
         /// <param name="headers">
@@ -15985,7 +15985,7 @@ namespace AlibabaCloud.SDK.APIG20240327
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><em>[Deprecated]</em>* This operation is deprecated. To query a single authorization rule for a specified consumer, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Pass the consumerId from the original path as a query parameter, and set groupByApi to false. The new operation does not support direct queries by consumerAuthorizationRuleId. Use pageNumber and pageSize for pagination, and match the target rule by consumerAuthorizationRuleId in the data.items array on each page.</para>
+        /// <para>This operation is deprecated. To query an authorization rule for a specified consumer, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Pass the consumerId from the original path as a query parameter and set groupByApi to false. The new operation does not support direct queries by consumerAuthorizationRuleId. Use pageNumber and pageSize for pagination, and match the target rule by consumerAuthorizationRuleId in the data.items array of each page.</para>
         /// </description>
         /// 
         /// <returns>
@@ -16011,7 +16011,7 @@ namespace AlibabaCloud.SDK.APIG20240327
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><em>[Deprecated]</em>* This operation is deprecated. To query a single authorization rule for a specified consumer, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Pass the consumerId from the original path as a query parameter, and set groupByApi to false. The new operation does not support direct queries by consumerAuthorizationRuleId. Use pageNumber and pageSize for pagination, and match the target rule by consumerAuthorizationRuleId in the data.items array on each page.</para>
+        /// <para>This operation is deprecated. To query an authorization rule for a specified consumer, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Pass the consumerId from the original path as a query parameter and set groupByApi to false. The new operation does not support direct queries by consumerAuthorizationRuleId. Use pageNumber and pageSize for pagination, and match the target rule by consumerAuthorizationRuleId in the data.items array of each page.</para>
         /// </description>
         /// 
         /// <returns>
@@ -16944,7 +16944,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves basic information about a gateway, such as the associated VPC, vSwitch, and gateway ingress.</para>
+        /// <para>Retrieves the basic information of a gateway, such as the associated VPC, vSwitch, and gateway endpoint.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -16980,7 +16980,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves basic information about a gateway, such as the associated VPC, vSwitch, and gateway ingress.</para>
+        /// <para>Retrieves the basic information of a gateway, such as the associated VPC, vSwitch, and gateway endpoint.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -17016,7 +17016,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves basic information about a gateway, such as the associated VPC, vSwitch, and gateway ingress.</para>
+        /// <para>Retrieves the basic information of a gateway, such as the associated VPC, vSwitch, and gateway endpoint.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -17031,7 +17031,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves basic information about a gateway, such as the associated VPC, vSwitch, and gateway ingress.</para>
+        /// <para>Retrieves the basic information of a gateway, such as the associated VPC, vSwitch, and gateway endpoint.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -17662,7 +17662,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the status, processing progress, failure cause, and file download information of an export task for quota rule subject consumption details.</para>
+        /// <para>Queries the status, processing progress, failure cause, and file download information of an export task for quota rule subject usage details.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -17670,16 +17670,16 @@ namespace AlibabaCloud.SDK.APIG20240327
         /// <h2>Call flow</h2>
         /// <para>First, call CreateGatewayQuotaRuleSubjectUsageExportTask to create a task. Then, use the returned taskId along with the same gatewayId, ruleId, and subjectId to call this operation in the same region.</para>
         /// <list type="bullet">
-        /// <item><description>Pending or Running: The task is not completed. You can query the task again after a period of time.</description></item>
-        /// <item><description>Success: Check result.fileExpired and result.downloadUrl. If the file is not expired and a link is returned, you can download the file.</description></item>
-        /// <item><description>Failed: Troubleshoot the issue based on errorMessage. To export the data again, call the create operation with a new clientToken.</description></item>
+        /// <item><description>Pending or Running: The task is not yet complete. You can query again after a period of time.</description></item>
+        /// <item><description>Success: Check result.fileExpired and result.downloadUrl. If the file has not expired and a link is returned, you can download the file.</description></item>
+        /// <item><description>Failed: Troubleshoot the issue based on errorMessage. To re-export, call the create operation with a new clientToken.</description></item>
         /// </list>
         /// <h2>Download link and file validity period</h2>
-        /// <para>For each successful query where the file is not expired, a signed link with a validity period of 10 minutes is generated. Download the file promptly based on downloadUrlExpiredAt. If the link expires but the file has not reached fileExpiredAt, you can query the task again to obtain a new link. Querying the task again does not regenerate the file or extend the 24-hour validity period of the file.
-        /// After the file reaches fileExpiredAt, this operation no longer issues new links. It returns fileExpired=true and omits downloadUrl and downloadUrlExpiredAt. The task status remains Success. To export the data again, create a new task.</para>
+        /// <para>Each successful query for a task whose file has not expired generates a signed link valid for 10 minutes. Download the file promptly based on downloadUrlExpiredAt. If the link expires but the file has not reached fileExpiredAt, you can query again to obtain a new link. Re-querying does not regenerate the file or extend its 24-hour validity period.
+        /// After the file reaches fileExpiredAt, this operation no longer issues new links. It returns fileExpired=true and omits downloadUrl and downloadUrlExpiredAt. The task status remains Success. To export again, create a new task.</para>
         /// <h2>Query scope and task progress</h2>
-        /// <para>This operation returns only the export tasks of the current user in the current region that match the gateway, rule, and subject paths. If the paths do not match or the task does not exist, a not found error is returned. Existing tasks are queried based on the information recorded at creation. The export conditions are not recalculated due to subsequent rule resets or subject name changes.
-        /// If a task remains in the Pending or Running state for more than 10 minutes after creation, the query treats it as a timeout failure. Determine whether the task is completed based on the status, not only on totalCount or processedCount.</para>
+        /// <para>This operation returns only export tasks that match the current user, region, gateway, rule, and subject path. If the path does not match or the task does not exist, a not found error is returned. Existing tasks are queried based on the information recorded at creation. The export conditions are not recalculated due to subsequent rule resets or subject name changes.
+        /// If a task remains in the Pending or Running state for more than 10 minutes after creation, the query treats it as a timeout failure. Determine completion based on the status field, not just totalCount or processedCount.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -17719,7 +17719,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the status, processing progress, failure cause, and file download information of an export task for quota rule subject consumption details.</para>
+        /// <para>Queries the status, processing progress, failure cause, and file download information of an export task for quota rule subject usage details.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -17727,16 +17727,16 @@ namespace AlibabaCloud.SDK.APIG20240327
         /// <h2>Call flow</h2>
         /// <para>First, call CreateGatewayQuotaRuleSubjectUsageExportTask to create a task. Then, use the returned taskId along with the same gatewayId, ruleId, and subjectId to call this operation in the same region.</para>
         /// <list type="bullet">
-        /// <item><description>Pending or Running: The task is not completed. You can query the task again after a period of time.</description></item>
-        /// <item><description>Success: Check result.fileExpired and result.downloadUrl. If the file is not expired and a link is returned, you can download the file.</description></item>
-        /// <item><description>Failed: Troubleshoot the issue based on errorMessage. To export the data again, call the create operation with a new clientToken.</description></item>
+        /// <item><description>Pending or Running: The task is not yet complete. You can query again after a period of time.</description></item>
+        /// <item><description>Success: Check result.fileExpired and result.downloadUrl. If the file has not expired and a link is returned, you can download the file.</description></item>
+        /// <item><description>Failed: Troubleshoot the issue based on errorMessage. To re-export, call the create operation with a new clientToken.</description></item>
         /// </list>
         /// <h2>Download link and file validity period</h2>
-        /// <para>For each successful query where the file is not expired, a signed link with a validity period of 10 minutes is generated. Download the file promptly based on downloadUrlExpiredAt. If the link expires but the file has not reached fileExpiredAt, you can query the task again to obtain a new link. Querying the task again does not regenerate the file or extend the 24-hour validity period of the file.
-        /// After the file reaches fileExpiredAt, this operation no longer issues new links. It returns fileExpired=true and omits downloadUrl and downloadUrlExpiredAt. The task status remains Success. To export the data again, create a new task.</para>
+        /// <para>Each successful query for a task whose file has not expired generates a signed link valid for 10 minutes. Download the file promptly based on downloadUrlExpiredAt. If the link expires but the file has not reached fileExpiredAt, you can query again to obtain a new link. Re-querying does not regenerate the file or extend its 24-hour validity period.
+        /// After the file reaches fileExpiredAt, this operation no longer issues new links. It returns fileExpired=true and omits downloadUrl and downloadUrlExpiredAt. The task status remains Success. To export again, create a new task.</para>
         /// <h2>Query scope and task progress</h2>
-        /// <para>This operation returns only the export tasks of the current user in the current region that match the gateway, rule, and subject paths. If the paths do not match or the task does not exist, a not found error is returned. Existing tasks are queried based on the information recorded at creation. The export conditions are not recalculated due to subsequent rule resets or subject name changes.
-        /// If a task remains in the Pending or Running state for more than 10 minutes after creation, the query treats it as a timeout failure. Determine whether the task is completed based on the status, not only on totalCount or processedCount.</para>
+        /// <para>This operation returns only export tasks that match the current user, region, gateway, rule, and subject path. If the path does not match or the task does not exist, a not found error is returned. Existing tasks are queried based on the information recorded at creation. The export conditions are not recalculated due to subsequent rule resets or subject name changes.
+        /// If a task remains in the Pending or Running state for more than 10 minutes after creation, the query treats it as a timeout failure. Determine completion based on the status field, not just totalCount or processedCount.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -17776,7 +17776,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the status, processing progress, failure cause, and file download information of an export task for quota rule subject consumption details.</para>
+        /// <para>Queries the status, processing progress, failure cause, and file download information of an export task for quota rule subject usage details.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -17784,16 +17784,16 @@ namespace AlibabaCloud.SDK.APIG20240327
         /// <h2>Call flow</h2>
         /// <para>First, call CreateGatewayQuotaRuleSubjectUsageExportTask to create a task. Then, use the returned taskId along with the same gatewayId, ruleId, and subjectId to call this operation in the same region.</para>
         /// <list type="bullet">
-        /// <item><description>Pending or Running: The task is not completed. You can query the task again after a period of time.</description></item>
-        /// <item><description>Success: Check result.fileExpired and result.downloadUrl. If the file is not expired and a link is returned, you can download the file.</description></item>
-        /// <item><description>Failed: Troubleshoot the issue based on errorMessage. To export the data again, call the create operation with a new clientToken.</description></item>
+        /// <item><description>Pending or Running: The task is not yet complete. You can query again after a period of time.</description></item>
+        /// <item><description>Success: Check result.fileExpired and result.downloadUrl. If the file has not expired and a link is returned, you can download the file.</description></item>
+        /// <item><description>Failed: Troubleshoot the issue based on errorMessage. To re-export, call the create operation with a new clientToken.</description></item>
         /// </list>
         /// <h2>Download link and file validity period</h2>
-        /// <para>For each successful query where the file is not expired, a signed link with a validity period of 10 minutes is generated. Download the file promptly based on downloadUrlExpiredAt. If the link expires but the file has not reached fileExpiredAt, you can query the task again to obtain a new link. Querying the task again does not regenerate the file or extend the 24-hour validity period of the file.
-        /// After the file reaches fileExpiredAt, this operation no longer issues new links. It returns fileExpired=true and omits downloadUrl and downloadUrlExpiredAt. The task status remains Success. To export the data again, create a new task.</para>
+        /// <para>Each successful query for a task whose file has not expired generates a signed link valid for 10 minutes. Download the file promptly based on downloadUrlExpiredAt. If the link expires but the file has not reached fileExpiredAt, you can query again to obtain a new link. Re-querying does not regenerate the file or extend its 24-hour validity period.
+        /// After the file reaches fileExpiredAt, this operation no longer issues new links. It returns fileExpired=true and omits downloadUrl and downloadUrlExpiredAt. The task status remains Success. To export again, create a new task.</para>
         /// <h2>Query scope and task progress</h2>
-        /// <para>This operation returns only the export tasks of the current user in the current region that match the gateway, rule, and subject paths. If the paths do not match or the task does not exist, a not found error is returned. Existing tasks are queried based on the information recorded at creation. The export conditions are not recalculated due to subsequent rule resets or subject name changes.
-        /// If a task remains in the Pending or Running state for more than 10 minutes after creation, the query treats it as a timeout failure. Determine whether the task is completed based on the status, not only on totalCount or processedCount.</para>
+        /// <para>This operation returns only export tasks that match the current user, region, gateway, rule, and subject path. If the path does not match or the task does not exist, a not found error is returned. Existing tasks are queried based on the information recorded at creation. The export conditions are not recalculated due to subsequent rule resets or subject name changes.
+        /// If a task remains in the Pending or Running state for more than 10 minutes after creation, the query treats it as a timeout failure. Determine completion based on the status field, not just totalCount or processedCount.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -17812,7 +17812,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the status, processing progress, failure cause, and file download information of an export task for quota rule subject consumption details.</para>
+        /// <para>Queries the status, processing progress, failure cause, and file download information of an export task for quota rule subject usage details.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -17820,16 +17820,16 @@ namespace AlibabaCloud.SDK.APIG20240327
         /// <h2>Call flow</h2>
         /// <para>First, call CreateGatewayQuotaRuleSubjectUsageExportTask to create a task. Then, use the returned taskId along with the same gatewayId, ruleId, and subjectId to call this operation in the same region.</para>
         /// <list type="bullet">
-        /// <item><description>Pending or Running: The task is not completed. You can query the task again after a period of time.</description></item>
-        /// <item><description>Success: Check result.fileExpired and result.downloadUrl. If the file is not expired and a link is returned, you can download the file.</description></item>
-        /// <item><description>Failed: Troubleshoot the issue based on errorMessage. To export the data again, call the create operation with a new clientToken.</description></item>
+        /// <item><description>Pending or Running: The task is not yet complete. You can query again after a period of time.</description></item>
+        /// <item><description>Success: Check result.fileExpired and result.downloadUrl. If the file has not expired and a link is returned, you can download the file.</description></item>
+        /// <item><description>Failed: Troubleshoot the issue based on errorMessage. To re-export, call the create operation with a new clientToken.</description></item>
         /// </list>
         /// <h2>Download link and file validity period</h2>
-        /// <para>For each successful query where the file is not expired, a signed link with a validity period of 10 minutes is generated. Download the file promptly based on downloadUrlExpiredAt. If the link expires but the file has not reached fileExpiredAt, you can query the task again to obtain a new link. Querying the task again does not regenerate the file or extend the 24-hour validity period of the file.
-        /// After the file reaches fileExpiredAt, this operation no longer issues new links. It returns fileExpired=true and omits downloadUrl and downloadUrlExpiredAt. The task status remains Success. To export the data again, create a new task.</para>
+        /// <para>Each successful query for a task whose file has not expired generates a signed link valid for 10 minutes. Download the file promptly based on downloadUrlExpiredAt. If the link expires but the file has not reached fileExpiredAt, you can query again to obtain a new link. Re-querying does not regenerate the file or extend its 24-hour validity period.
+        /// After the file reaches fileExpiredAt, this operation no longer issues new links. It returns fileExpired=true and omits downloadUrl and downloadUrlExpiredAt. The task status remains Success. To export again, create a new task.</para>
         /// <h2>Query scope and task progress</h2>
-        /// <para>This operation returns only the export tasks of the current user in the current region that match the gateway, rule, and subject paths. If the paths do not match or the task does not exist, a not found error is returned. Existing tasks are queried based on the information recorded at creation. The export conditions are not recalculated due to subsequent rule resets or subject name changes.
-        /// If a task remains in the Pending or Running state for more than 10 minutes after creation, the query treats it as a timeout failure. Determine whether the task is completed based on the status, not only on totalCount or processedCount.</para>
+        /// <para>This operation returns only export tasks that match the current user, region, gateway, rule, and subject path. If the path does not match or the task does not exist, a not found error is returned. Existing tasks are queried based on the information recorded at creation. The export conditions are not recalculated due to subsequent rule resets or subject name changes.
+        /// If a task remains in the Pending or Running state for more than 10 minutes after creation, the query treats it as a timeout failure. Determine completion based on the status field, not just totalCount or processedCount.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -18360,7 +18360,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the HTTP API information.</para>
+        /// <para>Retrieves HTTP API information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -18411,7 +18411,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the HTTP API information.</para>
+        /// <para>Retrieves HTTP API information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -18462,7 +18462,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the HTTP API information.</para>
+        /// <para>Retrieves HTTP API information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -18486,7 +18486,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the HTTP API information.</para>
+        /// <para>Retrieves HTTP API information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -18510,7 +18510,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the API operation information.</para>
+        /// <para>Retrieves API operation information.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -18546,7 +18546,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the API operation information.</para>
+        /// <para>Retrieves API operation information.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -18582,7 +18582,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the API operation information.</para>
+        /// <para>Retrieves API operation information.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -18597,7 +18597,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the API operation information.</para>
+        /// <para>Retrieves API operation information.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -19308,12 +19308,12 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Query Model API Details</para>
+        /// <para>Queries the details of a model API.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>During deletion, use deleteStatus to read the Deleting or DeleteFailed status and deployErrorMessage. Only the complete deletion of the target model API returns NotFound.ModelApi; missing dependencies, permission issues, or storage errors do not indicate deletion completion.</para>
+        /// <para>During deletion, check the deleteStatus for Deleting or DeleteFailed and review the deployErrorMessage. The NotFound.ModelApi error is returned only after the target model API is completely deleted. Missing dependencies, permission errors, or storage errors do not indicate that the deletion is complete.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -19353,12 +19353,12 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Query Model API Details</para>
+        /// <para>Queries the details of a model API.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>During deletion, use deleteStatus to read the Deleting or DeleteFailed status and deployErrorMessage. Only the complete deletion of the target model API returns NotFound.ModelApi; missing dependencies, permission issues, or storage errors do not indicate deletion completion.</para>
+        /// <para>During deletion, check the deleteStatus for Deleting or DeleteFailed and review the deployErrorMessage. The NotFound.ModelApi error is returned only after the target model API is completely deleted. Missing dependencies, permission errors, or storage errors do not indicate that the deletion is complete.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -19398,12 +19398,12 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Query Model API Details</para>
+        /// <para>Queries the details of a model API.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>During deletion, use deleteStatus to read the Deleting or DeleteFailed status and deployErrorMessage. Only the complete deletion of the target model API returns NotFound.ModelApi; missing dependencies, permission issues, or storage errors do not indicate deletion completion.</para>
+        /// <para>During deletion, check the deleteStatus for Deleting or DeleteFailed and review the deployErrorMessage. The NotFound.ModelApi error is returned only after the target model API is completely deleted. Missing dependencies, permission errors, or storage errors do not indicate that the deletion is complete.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -19422,12 +19422,12 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Query Model API Details</para>
+        /// <para>Queries the details of a model API.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>During deletion, use deleteStatus to read the Deleting or DeleteFailed status and deployErrorMessage. Only the complete deletion of the target model API returns NotFound.ModelApi; missing dependencies, permission issues, or storage errors do not indicate deletion completion.</para>
+        /// <para>During deletion, check the deleteStatus for Deleting or DeleteFailed and review the deployErrorMessage. The NotFound.ModelApi error is returned only after the target model API is completely deleted. Missing dependencies, permission errors, or storage errors do not indicate that the deletion is complete.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -25054,6 +25054,10 @@ namespace AlibabaCloud.SDK.APIG20240327
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DescriptionLike))
+            {
+                query["descriptionLike"] = request.DescriptionLike;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExpireStatus))
             {
                 query["expireStatus"] = request.ExpireStatus;
@@ -25124,6 +25128,10 @@ namespace AlibabaCloud.SDK.APIG20240327
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DescriptionLike))
+            {
+                query["descriptionLike"] = request.DescriptionLike;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExpireStatus))
             {
                 query["expireStatus"] = request.ExpireStatus;
@@ -27867,7 +27875,7 @@ namespace AlibabaCloud.SDK.APIG20240327
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries a list of API operations for a specified HTTP API. You can filter the results by request method, path prefix, or API operation name. Pagination information is also returned.</para>
+        /// <para>Queries the list of API operations for a specified HTTP API. Supports filtering by request method, path prefix, and API operation name, and returns pagination information.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -27966,7 +27974,7 @@ namespace AlibabaCloud.SDK.APIG20240327
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries a list of API operations for a specified HTTP API. You can filter the results by request method, path prefix, or API operation name. Pagination information is also returned.</para>
+        /// <para>Queries the list of API operations for a specified HTTP API. Supports filtering by request method, path prefix, and API operation name, and returns pagination information.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -28065,7 +28073,7 @@ namespace AlibabaCloud.SDK.APIG20240327
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries a list of API operations for a specified HTTP API. You can filter the results by request method, path prefix, or API operation name. Pagination information is also returned.</para>
+        /// <para>Queries the list of API operations for a specified HTTP API. Supports filtering by request method, path prefix, and API operation name, and returns pagination information.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -28089,7 +28097,7 @@ namespace AlibabaCloud.SDK.APIG20240327
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries a list of API operations for a specified HTTP API. You can filter the results by request method, path prefix, or API operation name. Pagination information is also returned.</para>
+        /// <para>Queries the list of API operations for a specified HTTP API. Supports filtering by request method, path prefix, and API operation name, and returns pagination information.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -29690,6 +29698,10 @@ namespace AlibabaCloud.SDK.APIG20240327
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.GatewayId))
+            {
+                query["gatewayId"] = request.GatewayId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Provider))
             {
                 query["provider"] = request.Provider;
@@ -29736,6 +29748,10 @@ namespace AlibabaCloud.SDK.APIG20240327
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.GatewayId))
+            {
+                query["gatewayId"] = request.GatewayId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Provider))
             {
                 query["provider"] = request.Provider;
@@ -30072,7 +30088,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of plugin mounts.</para>
+        /// <para>Retrieves the plugin mount list.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -30150,7 +30166,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of plugin mounts.</para>
+        /// <para>Retrieves the plugin mount list.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -30228,7 +30244,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of plugin mounts.</para>
+        /// <para>Retrieves the plugin mount list.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -30247,7 +30263,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of plugin mounts.</para>
+        /// <para>Retrieves the plugin mount list.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -30971,7 +30987,7 @@ namespace AlibabaCloud.SDK.APIG20240327
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries a list of policies. You can filter policies by mount point, environment, gateway, and system policy. The response includes pagination information.</para>
+        /// <para>Queries a list of policies. You can filter policies by mount point, environment, gateway, and system policy. Pagination information is returned.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -31050,7 +31066,7 @@ namespace AlibabaCloud.SDK.APIG20240327
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries a list of policies. You can filter policies by mount point, environment, gateway, and system policy. The response includes pagination information.</para>
+        /// <para>Queries a list of policies. You can filter policies by mount point, environment, gateway, and system policy. Pagination information is returned.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -31129,7 +31145,7 @@ namespace AlibabaCloud.SDK.APIG20240327
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries a list of policies. You can filter policies by mount point, environment, gateway, and system policy. The response includes pagination information.</para>
+        /// <para>Queries a list of policies. You can filter policies by mount point, environment, gateway, and system policy. Pagination information is returned.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -31153,7 +31169,7 @@ namespace AlibabaCloud.SDK.APIG20240327
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries a list of policies. You can filter policies by mount point, environment, gateway, and system policy. The response includes pagination information.</para>
+        /// <para>Queries a list of policies. You can filter policies by mount point, environment, gateway, and system policy. Pagination information is returned.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -34624,7 +34640,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of consumer authorization rules.</para>
+        /// <para>Queries consumer authorization rules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -34726,7 +34742,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of consumer authorization rules.</para>
+        /// <para>Queries consumer authorization rules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -34828,7 +34844,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of consumer authorization rules.</para>
+        /// <para>Queries consumer authorization rules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -34847,7 +34863,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of consumer authorization rules.</para>
+        /// <para>Queries consumer authorization rules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -37838,12 +37854,12 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates and attaches a policy.</para>
+        /// <para>Updates and mounts a policy.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Updates the name, description, and configuration of a specified policy, and attaches the policy to specified resources.</para>
+        /// <para>Updates the name, description, and configuration of a specified policy, and mounts the policy to specified resources.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -37913,12 +37929,12 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates and attaches a policy.</para>
+        /// <para>Updates and mounts a policy.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Updates the name, description, and configuration of a specified policy, and attaches the policy to specified resources.</para>
+        /// <para>Updates the name, description, and configuration of a specified policy, and mounts the policy to specified resources.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -37988,12 +38004,12 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates and attaches a policy.</para>
+        /// <para>Updates and mounts a policy.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Updates the name, description, and configuration of a specified policy, and attaches the policy to specified resources.</para>
+        /// <para>Updates the name, description, and configuration of a specified policy, and mounts the policy to specified resources.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -38012,12 +38028,12 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates and attaches a policy.</para>
+        /// <para>Updates and mounts a policy.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Updates the name, description, and configuration of a specified policy, and attaches the policy to specified resources.</para>
+        /// <para>Updates the name, description, and configuration of a specified policy, and mounts the policy to specified resources.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -42620,7 +42636,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the network access type of a gateway.</para>
+        /// <para>Changes the network access type of a gateway.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -42674,7 +42690,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the network access type of a gateway.</para>
+        /// <para>Changes the network access type of a gateway.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -42728,7 +42744,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the network access type of a gateway.</para>
+        /// <para>Changes the network access type of a gateway.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -42747,7 +42763,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the network access type of a gateway.</para>
+        /// <para>Changes the network access type of a gateway.</para>
         /// </summary>
         /// 
         /// <param name="request">

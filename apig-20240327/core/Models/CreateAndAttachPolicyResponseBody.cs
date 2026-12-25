@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public CreateAndAttachPolicyResponseBodyData Data { get; set; }
         public class CreateAndAttachPolicyResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The attachment information.</para>
+            /// <para>The attachment relationship information.</para>
             /// </summary>
             [NameInMap("attachment")]
             [Validation(Required=false)]

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
 {
     public class CreateAndAttachPolicyRequest : TeaModel {
         /// <summary>
-        /// <para>The IDs of the target resources to which the policy is attached.</para>
+        /// <para>The list of target resource IDs to attach.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("attachResourceIds")]
@@ -18,7 +18,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public List<string> AttachResourceIds { get; set; }
 
         /// <summary>
-        /// <para>The type of the target resource to which the policy is attached.</para>
+        /// <para>The type of the target resource to attach.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -29,7 +29,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string AttachResourceType { get; set; }
 
         /// <summary>
-        /// <para>The type of the policy.</para>
+        /// <para>The policy type.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string Config { get; set; }
 
         /// <summary>
-        /// <para>The description of the policy.</para>
+        /// <para>The policy description.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Fallback when the primary route fails</para>
@@ -84,7 +84,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string GatewayId { get; set; }
 
         /// <summary>
-        /// <para>Policy Name of the policy. This parameter is required when className is set to IpAccessControl, JWTAuth, OIDCAuth, or ExternalZAuth, and must be unique within the same gateway instance (gatewayId) under the current account. If Policy Name duplicates an existing policy, a PolicyExisted error is returned. When you retry after receiving this error, you must specify a new name. Resubmitting the same name will always fail. For other className values, such as RateLimit, Timeout, Retry, ServiceTls, and AiProxy, this parameter is optional and used only for display purposes. You can omit it.</para>
+        /// <para>The policy name. This parameter is required when className is set to IpAccessControl, JWTAuth, OIDCAuth, or ExternalZAuth, and must be unique within the same gateway instance (gatewayId) under the current account. If the name duplicates an existing policy, a PolicyExisted error is returned. When you retry after receiving this error, you must use a new name. Resubmitting the same name will always fail. For other className values (such as RateLimit, Timeout, Retry, ServiceTls, and AiProxy), the name is optional, used only for display purposes, and can be omitted.</para>
         /// 
         /// <b>Example:</b>
         /// <para>my-fallback-policy</para>

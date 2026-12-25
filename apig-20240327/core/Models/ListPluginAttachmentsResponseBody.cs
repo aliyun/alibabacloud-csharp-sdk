@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public List<ListPluginAttachmentsResponseBodyDataItems> Items { get; set; }
             public class ListPluginAttachmentsResponseBodyDataItems : TeaModel {
                 /// <summary>
-                /// <para>The type of the resource to which the plugin is attached. Valid values: GatewayRoute, Gateway, GatewayDomain, HttpApi, and Operation.</para>
+                /// <para>The mount resource type of the plugin. Valid values: GatewayRoute, Gateway, GatewayDomain, HttpApi, and Operation.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>GatewayRoute</para>
@@ -68,7 +68,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public ParentResourceInfo ParentResourceInfo { get; set; }
 
                 /// <summary>
-                /// <para>The plugin attachment ID.</para>
+                /// <para>The plugin mount ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>pa-d0j9t5em1hkncrlo51mg</para>
@@ -105,7 +105,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public string PluginId { get; set; }
 
                 /// <summary>
-                /// <para>The attached resource information.</para>
+                /// <para>The mount resource information.</para>
                 /// </summary>
                 [NameInMap("resourceInfos")]
                 [Validation(Required=false)]

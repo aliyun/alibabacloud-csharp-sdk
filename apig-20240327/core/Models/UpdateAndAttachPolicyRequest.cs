@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
 {
     public class UpdateAndAttachPolicyRequest : TeaModel {
         /// <summary>
-        /// <para>The list of attachment target IDs.</para>
+        /// <para>The list of mount point IDs.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("attachResourceIds")]
@@ -18,7 +18,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public List<string> AttachResourceIds { get; set; }
 
         /// <summary>
-        /// <para>The type of attachment target supported by the policy. Valid values:</para>
+        /// <para>The types of mount points supported by the policy. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>HttpApi: HTTP API.</description></item>
         /// <item><description>Operation: Operation of an HTTP API.</description></item>
@@ -38,7 +38,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string AttachResourceType { get; set; }
 
         /// <summary>
-        /// <para>The configuration information. The value is a JSON string.</para>
+        /// <para>The configuration information in JSON string format.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         /// <term><b>Obsolete</b></term>
         /// 
         /// <summary>
-        /// <para>The ID of the environment to which the attachment target belongs.</para>
+        /// <para>The ID of the environment to which the mount point belongs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>env-cq2avtllhtgja4dk5djg</para>
@@ -72,7 +72,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string EnvironmentId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the gateway to which the attachment target belongs.</para>
+        /// <para>The ID of the gateway to which the mount point belongs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>gw-cq2avtllhtgja4dk5djg</para>

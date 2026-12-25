@@ -27,14 +27,14 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public ListConsumersResponseBodyData Data { get; set; }
         public class ListConsumersResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The count of expiration reminders for all consumers under the same account and gateway type. This count is not affected by name, status filters, or pagination. This field is returned only when includeExpirationSummary is set to true.</para>
+            /// <para>The count of expiration reminders for all consumers under the same account and gateway type. This count is not affected by the name, description, status filters, or pagination. This field is returned only when includeExpirationSummary is set to true.</para>
             /// </summary>
             [NameInMap("expirationSummary")]
             [Validation(Required=false)]
             public ListConsumersResponseBodyDataExpirationSummary ExpirationSummary { get; set; }
             public class ListConsumersResponseBodyDataExpirationSummary : TeaModel {
                 /// <summary>
-                /// <para>The number of unexpired consumers with a remaining validity period of seven days or less, including those that are manually disabled.</para>
+                /// <para>The number of unexpired consumers with a remaining validity period of no more than seven days, including those that are manually disabled.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -56,7 +56,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             }
 
             /// <summary>
-            /// <para>The list of consumer information.</para>
+            /// <para>The list of consumers.</para>
             /// </summary>
             [NameInMap("items")]
             [Validation(Required=false)]
@@ -113,7 +113,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public bool? Enable { get; set; }
 
                 /// <summary>
-                /// <para>The expiration time of the consumer, in UTC UNIX seconds. A null value indicates that the consumer is permanently valid.</para>
+                /// <para>The expiration time of the consumer. The value is a UNIX timestamp in seconds in UTC. A null value indicates that the consumer is permanently valid.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1893456000</para>
@@ -123,7 +123,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public long? ExpireAt { get; set; }
 
                 /// <summary>
-                /// <para>The expiration status. Valid values: Permanent, InEffect, AboutToExpire, and Expired. The status is accurate to the second. A remaining validity period of exactly seven days is classified as AboutToExpire, and an expired status is classified as Expired.</para>
+                /// <para>The expiration status. Valid values: Permanent, InEffect, AboutToExpire, and Expired. The status is accurate to the second. A remaining validity period of exactly seven days is considered AboutToExpire, and an expired period is considered Expired.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>InEffect</para>

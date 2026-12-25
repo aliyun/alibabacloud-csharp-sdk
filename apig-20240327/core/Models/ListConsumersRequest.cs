@@ -10,7 +10,17 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
 {
     public class ListConsumersRequest : TeaModel {
         /// <summary>
-        /// <para>The expiration status filter. Valid values: Permanent, InEffect, AboutToExpire, and Expired. You can specify multiple values separated by commas to form a union. If this parameter is not specified, all statuses are included, and the result is intersected with the name and display status filters.</para>
+        /// <para>Searches for continuous text in the consumer description. Leading and trailing spaces and letter cases are ignored. If this parameter is not specified or is empty, the description is not filtered. This condition is intersected with the name, display status, and expiration status filters.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>Order service</para>
+        /// </summary>
+        [NameInMap("descriptionLike")]
+        [Validation(Required=false)]
+        public string DescriptionLike { get; set; }
+
+        /// <summary>
+        /// <para>The expiration status filter. Valid values: Permanent, InEffect, AboutToExpire, and Expired. You can specify multiple values separated by commas to form a union. If you do not specify this parameter, all consumers are queried. This condition is intersected with the name, description, and display status filters.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Expired,AboutToExpire</para>
@@ -20,7 +30,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string ExpireStatus { get; set; }
 
         /// <summary>
-        /// <para>The gateway type filter. Currently, <b>AI</b> and <b>API</b> gateway types are supported.</para>
+        /// <para>The gateway type filter. Valid values: <b>AI</b> and <b>API</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>AI</para>
@@ -30,7 +40,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string GatewayType { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to return the total count of expiration reminders. Default value: false. The statistical scope is limited only by the current account and gatewayType.</para>
+        /// <para>Specifies whether to return the total count of expiration reminders. Default value: false. The statistics scope is limited only by the current account and the gatewayType parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -40,7 +50,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public bool? IncludeExpirationSummary { get; set; }
 
         /// <summary>
-        /// <para>The keyword used to perform a fuzzy search by API name.</para>
+        /// <para>Performs a fuzzy search by name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>UI-test</para>
@@ -73,9 +83,9 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         /// <para>The display status filter. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>Enabled: Enabled and not expired.</description></item>
-        /// <item><description>Disabled: Disabled, regardless of whether it has expired.</description></item>
+        /// <item><description>Disabled: Disabled regardless of expiration.</description></item>
         /// <item><description>Expired: Enabled and expired.
-        /// If this parameter is not specified, all statuses are included, and the result is intersected with other filter conditions.</description></item>
+        /// If you do not specify this parameter, all consumers are queried. This condition is intersected with other filter conditions.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

@@ -80,14 +80,12 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public Backend Backend { get; set; }
 
             /// <summary>
-            /// <para>The creation source type. Valid values:</para>
-            /// <list type="bullet">
-            /// <item><description>ApiGatewayHttpToMCP: Gateway-hosted HTTP-to-MCP.</description></item>
-            /// <item><description>ApiGatewayMcpHosting: Gateway-hosted direct MCP proxy.</description></item>
-            /// <item><description>ApiGatewayAssembly: Gateway MCP assembly.</description></item>
-            /// <item><description>NacosHttpToMCP: Gateway-hosted Nacos-synchronized HTTP-to-MCP.</description></item>
-            /// <item><description>NacosMcpHosting: Gateway-hosted Nacos-synchronized direct MCP proxy.</description></item>
-            /// </list>
+            /// <para>The creation source type.
+            /// ApiGatewayHttpToMCP Gateway-hosted HTTP-to-MCP
+            /// ApiGatewayMcpHosting Gateway-hosted direct MCP proxy
+            /// ApiGatewayAssembly Gateway MCP assembly
+            /// NacosHttpToMCP Gateway-hosted Nacos-synchronized HTTP-to-MCP
+            /// NacosMcpHosting Gateway-hosted Nacos-synchronized direct MCP proxy.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ApiGatewayHttpToMCP</para>
@@ -110,7 +108,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             /// <para>The description.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>MCP server dedicated for testing</para>
+            /// <para>Test MCP server</para>
             /// </summary>
             [NameInMap("description")]
             [Validation(Required=false)]
@@ -183,7 +181,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string ExposedUriPath { get; set; }
 
             /// <summary>
-            /// <para>The instance ID of the gateway.</para>
+            /// <para>The gateway instance ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>gw-cq2vundlhtg***</para>
@@ -234,7 +232,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                         public int? Port { get; set; }
 
                         /// <summary>
-                        /// <para>The service protocol.</para>
+                        /// <para>The protocol.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>HTTP</para>
@@ -303,14 +301,14 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             /// <para>The MCP service instructions.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Used to query order status. An order number is required for the query</para>
+            /// <para>Used to query order status. The order number is required for queries</para>
             /// </summary>
             [NameInMap("instructions")]
             [Validation(Required=false)]
             public string Instructions { get; set; }
 
             /// <summary>
-            /// <para>The match rules for the route.</para>
+            /// <para>The match rules of the route.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;product_code&quot;:&quot;apigw&quot;}</para>
@@ -323,14 +321,14 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             /// <para>The HTTP-to-MCP configuration.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Base64-encoded MCP server configuration</para>
+            /// <para>MCP server configuration in Base64</para>
             /// </summary>
             [NameInMap("mcpServerConfig")]
             [Validation(Required=false)]
             public string McpServerConfig { get; set; }
 
             /// <summary>
-            /// <para>The attachment ID of the MCP server plug-in configuration.</para>
+            /// <para>The mount ID of the MCP server plugin configuration.</para>
             /// 
             /// <b>Example:</b>
             /// <para>pa-adfaefwaef</para>
@@ -370,7 +368,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public bool? McpStatisticsEnable { get; set; }
 
             /// <summary>
-            /// <para>The information about the Nacos-synchronized managed MCP.</para>
+            /// <para>The Nacos-synchronized managed MCP information.</para>
             /// </summary>
             [NameInMap("nacosMcpSyncInfo")]
             [Validation(Required=false)]
@@ -419,7 +417,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The service protocol.</para>
+            /// <para>The protocol.</para>
             /// 
             /// <b>Example:</b>
             /// <para>HTTP</para>

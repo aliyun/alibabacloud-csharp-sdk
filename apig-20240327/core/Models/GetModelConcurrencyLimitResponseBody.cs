@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public GetModelConcurrencyLimitResponseBodyData Data { get; set; }
         public class GetModelConcurrencyLimitResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The most recent configuration version successfully delivered to the control plane.</para>
+            /// <para>The configuration version that was most recently delivered to the control plane successfully.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -144,7 +144,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public long? GlobalConcurrency { get; set; }
 
             /// <summary>
-            /// <para>The rule ID for the global model quota, which can be matched with the rule hits in the gateway throttling logs. This field is returned only when the global quota is configured.</para>
+            /// <para>The rule ID for the global quota of the model, which can be matched with the rule hits in the gateway throttling logs. This field is returned only when the global quota is configured.</para>
             /// 
             /// <b>Example:</b>
             /// <para>model-concurrency/gw-example01/msc-example01/global</para>
@@ -154,7 +154,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string GlobalRuleId { get; set; }
 
             /// <summary>
-            /// <para>The physical model card ID (starting with mc- or msc-) or the logical model ID (starting with vm-).</para>
+            /// <para>The actual model card ID (starting with mc- or msc-) or the logical model ID (starting with vm-).</para>
             /// 
             /// <b>Example:</b>
             /// <para>msc-example01</para>
@@ -164,7 +164,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string ModelId { get; set; }
 
             /// <summary>
-            /// <para>The saved version shared by the model TPM, RPM, and concurrency configurations. Pass this value as expectedRevision in subsequent modifications.</para>
+            /// <para>The saved version shared by the TPM, RPM, and concurrency configurations of the model. Pass this value as expectedRevision for subsequent modifications.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -176,7 +176,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         }
 
         /// <summary>
-        /// <para>The cause of the error. This field may be omitted if the request is successful.</para>
+        /// <para>The cause of the error. This field can be omitted if the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>The specified gateway does not exist.</para>

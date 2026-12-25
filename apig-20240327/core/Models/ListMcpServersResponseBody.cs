@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public ListMcpServersResponseBodyData Data { get; set; }
         public class ListMcpServersResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The list of MCP servers.</para>
+            /// <para>The MCP server list information.</para>
             /// </summary>
             [NameInMap("items")]
             [Validation(Required=false)]
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                     public string McpServerId { get; set; }
 
                     /// <summary>
-                    /// <para>The MCP server name.</para>
+                    /// <para>The name of the MCP server.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>test-mcp</para>
@@ -87,12 +87,14 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public Backend Backend { get; set; }
 
                 /// <summary>
-                /// <para>The creation source type.</para>
-                /// <para>ApiGatewayHttpToMCP: HTTP-to-MCP hosted by the gateway
-                /// ApiGatewayMcpHosting: Direct MCP proxy hosted by the gateway
-                /// ApiGatewayAssembly: MCP assembly by the gateway
-                /// NacosHttpToMCP: HTTP-to-MCP synchronized from Nacos and hosted by the gateway
-                /// NacosMcpHosting: Direct MCP proxy synchronized from Nacos and hosted by the gateway</para>
+                /// <para>The creation source type. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description>ApiGatewayHttpToMCP: Gateway-hosted HTTP-to-MCP.</description></item>
+                /// <item><description>ApiGatewayMcpHosting: Gateway-hosted direct MCP proxy.</description></item>
+                /// <item><description>ApiGatewayAssembly: Gateway MCP assembly.</description></item>
+                /// <item><description>NacosHttpToMCP: Gateway-hosted Nacos-synchronized HTTP-to-MCP.</description></item>
+                /// <item><description>NacosMcpHosting: Gateway-hosted Nacos-synchronized direct MCP proxy.</description></item>
+                /// </list>
                 /// 
                 /// <b>Example:</b>
                 /// <para>ApiGatewayHttpToMCP</para>
@@ -102,7 +104,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public string CreateFromType { get; set; }
 
                 /// <summary>
-                /// <para>The deployment status of the API in the current environment.</para>
+                /// <para>The publish status of the API in the current environment.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Deployed</para>
@@ -169,7 +171,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 /// <para>The MCP service instructions.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Used to query the order status. An order number is required for the query</para>
+                /// <para>Used to query the order status. The order number is required for the query</para>
                 /// </summary>
                 [NameInMap("instructions")]
                 [Validation(Required=false)]
@@ -186,7 +188,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 /// <para>The HTTP-to-MCP configuration.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>The Base64-encoded value of the HTTP-to-MCP configuration</para>
+                /// <para>Base64-encoded value of the HTTP-to-MCP configuration</para>
                 /// </summary>
                 [NameInMap("mcpServerConfig")]
                 [Validation(Required=false)]
@@ -203,7 +205,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public string McpServerId { get; set; }
 
                 /// <summary>
-                /// <para>The MCP server access path provided by the gateway.</para>
+                /// <para>The access path of the MCP server provided by the gateway.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>/mcp-servers/test-mcp</para>
@@ -213,7 +215,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public string McpServerPath { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether MCP observability is enabled. Default value: false.</para>
+                /// <para>Specifies whether to enable MCP observability. Default value: false.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>false</para>
@@ -223,7 +225,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public bool? McpStatisticsEnable { get; set; }
 
                 /// <summary>
-                /// <para>The Nacos-synchronized and hosted MCP information.</para>
+                /// <para>The Nacos-synchronized hosted MCP information.</para>
                 /// </summary>
                 [NameInMap("nacosMcpSyncInfo")]
                 [Validation(Required=false)]
@@ -262,7 +264,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 }
 
                 /// <summary>
-                /// <para>The MCP server name.</para>
+                /// <para>The name of the MCP server.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>itemcenter-dev-cluster</para>
@@ -272,7 +274,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public string Name { get; set; }
 
                 /// <summary>
-                /// <para>The protocol.</para>
+                /// <para>The service protocol.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>HTTP</para>
@@ -295,7 +297,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 /// <para>The MCP server type.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Valid values: RealMCP, AssemblyMCP</para>
+                /// <para>Valid values: RealMCP and AssemblyMCP</para>
                 /// </summary>
                 [NameInMap("type")]
                 [Validation(Required=false)]
