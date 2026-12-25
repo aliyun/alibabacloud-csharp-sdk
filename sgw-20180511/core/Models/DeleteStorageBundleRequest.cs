@@ -13,6 +13,13 @@ namespace AlibabaCloud.SDK.Sgw20180511.Models
         [Validation(Required=false)]
         public string SecurityToken { get; set; }
 
+        /// <summary>
+        /// <para>The ID of the gateway cluster.</para>
+        /// <para>This parameter is required.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>sb-0001b2otnkdxrige****</para>
+        /// </summary>
         [NameInMap("StorageBundleId")]
         [Validation(Required=false)]
         public string StorageBundleId { get; set; }

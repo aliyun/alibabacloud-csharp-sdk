@@ -57,9 +57,6 @@ namespace AlibabaCloud.SDK.Sgw20180511.Models
                 [Validation(Required=false)]
                 public string LocalPath { get; set; }
 
-                /// <summary>
-                /// LUN ID。
-                /// </summary>
                 [NameInMap("LunId")]
                 [Validation(Required=false)]
                 public int? LunId { get; set; }
@@ -71,6 +68,10 @@ namespace AlibabaCloud.SDK.Sgw20180511.Models
                 [NameInMap("OssBucketName")]
                 [Validation(Required=false)]
                 public string OssBucketName { get; set; }
+
+                [NameInMap("OssBucketRegionId")]
+                [Validation(Required=false)]
+                public string OssBucketRegionId { get; set; }
 
                 [NameInMap("OssBucketSsl")]
                 [Validation(Required=false)]
@@ -120,18 +121,42 @@ namespace AlibabaCloud.SDK.Sgw20180511.Models
 
         }
 
+        /// <summary>
+        /// <para>The status code. A status code of 200 indicates that the request is successful.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>200</para>
+        /// </summary>
         [NameInMap("Code")]
         [Validation(Required=false)]
         public string Code { get; set; }
 
+        /// <summary>
+        /// <para>The description of the request result.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>successful</para>
+        /// </summary>
         [NameInMap("Message")]
         [Validation(Required=false)]
         public string Message { get; set; }
 
+        /// <summary>
+        /// <para>The request ID.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>787D4AD4-5536-4C36-9FB0-D74C0554D344</para>
+        /// </summary>
         [NameInMap("RequestId")]
         [Validation(Required=false)]
         public string RequestId { get; set; }
 
+        /// <summary>
+        /// <para>Indicates whether the request is successful.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>true</para>
+        /// </summary>
         [NameInMap("Success")]
         [Validation(Required=false)]
         public bool? Success { get; set; }

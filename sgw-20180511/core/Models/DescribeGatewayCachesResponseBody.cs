@@ -37,9 +37,6 @@ namespace AlibabaCloud.SDK.Sgw20180511.Models
                 [Validation(Required=false)]
                 public long? ExpiredTime { get; set; }
 
-                /// <summary>
-                /// IOPS。
-                /// </summary>
                 [NameInMap("Iops")]
                 [Validation(Required=false)]
                 public long? Iops { get; set; }
@@ -80,18 +77,42 @@ namespace AlibabaCloud.SDK.Sgw20180511.Models
 
         }
 
+        /// <summary>
+        /// <para>The status code. A status code of 200 indicates that the request is successful.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>200</para>
+        /// </summary>
         [NameInMap("Code")]
         [Validation(Required=false)]
         public string Code { get; set; }
 
+        /// <summary>
+        /// <para>The message that is returned.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>successful</para>
+        /// </summary>
         [NameInMap("Message")]
         [Validation(Required=false)]
         public string Message { get; set; }
 
+        /// <summary>
+        /// <para>The ID of the request.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>40797B4D-09D9-482E-B163-CCB568BADE35</para>
+        /// </summary>
         [NameInMap("RequestId")]
         [Validation(Required=false)]
         public string RequestId { get; set; }
 
+        /// <summary>
+        /// <para>Indicates whether the request is successful.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>true</para>
+        /// </summary>
         [NameInMap("Success")]
         [Validation(Required=false)]
         public bool? Success { get; set; }

@@ -9,6 +9,12 @@ using Tea;
 namespace AlibabaCloud.SDK.Sgw20180511.Models
 {
     public class DescribeGatewayImagesResponseBody : TeaModel {
+        /// <summary>
+        /// <para>The status code. A value of 200 indicates that the request was successful.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>200</para>
+        /// </summary>
         [NameInMap("Code")]
         [Validation(Required=false)]
         public string Code { get; set; }
@@ -61,14 +67,32 @@ namespace AlibabaCloud.SDK.Sgw20180511.Models
 
         }
 
+        /// <summary>
+        /// <para>The description of the request result.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>successful</para>
+        /// </summary>
         [NameInMap("Message")]
         [Validation(Required=false)]
         public string Message { get; set; }
 
+        /// <summary>
+        /// <para>The request ID.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>30DFF66156-3672-4204-B708-24389F01FC77</para>
+        /// </summary>
         [NameInMap("RequestId")]
         [Validation(Required=false)]
         public string RequestId { get; set; }
 
+        /// <summary>
+        /// <para>Indicates whether the request was successful.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>true</para>
+        /// </summary>
         [NameInMap("Success")]
         [Validation(Required=false)]
         public bool? Success { get; set; }

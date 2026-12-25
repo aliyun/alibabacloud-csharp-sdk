@@ -9,10 +9,22 @@ using Tea;
 namespace AlibabaCloud.SDK.Sgw20180511.Models
 {
     public class ListTagResourcesResponseBody : TeaModel {
+        /// <summary>
+        /// <para>If not all results are returned in a query, you can use the token that is returned for the previous query to retrieve the next page of results.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>212db86sca4384811e0b5e8707ec21345</para>
+        /// </summary>
         [NameInMap("NextToken")]
         [Validation(Required=false)]
         public string NextToken { get; set; }
 
+        /// <summary>
+        /// <para>The request ID.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>47A514A1-4B77-4E30-B4C5-2A880650B3FD</para>
+        /// </summary>
         [NameInMap("RequestId")]
         [Validation(Required=false)]
         public string RequestId { get; set; }

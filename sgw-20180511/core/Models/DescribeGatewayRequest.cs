@@ -9,6 +9,13 @@ using Tea;
 namespace AlibabaCloud.SDK.Sgw20180511.Models
 {
     public class DescribeGatewayRequest : TeaModel {
+        /// <summary>
+        /// <para>The gateway ID.</para>
+        /// <para>This parameter is required.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>gw-000eg44nmxbsfwbvq***</para>
+        /// </summary>
         [NameInMap("GatewayId")]
         [Validation(Required=false)]
         public string GatewayId { get; set; }
