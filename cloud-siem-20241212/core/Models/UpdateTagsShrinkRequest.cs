@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
 {
     public class UpdateTagsShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The language of the returned message. Set the value to zh for Chinese or en for English. Explicitly specify this parameter.</para>
+        /// <para>The language of the returned message. Valid values: zh: Chinese. en: English. Specify this parameter explicitly.</para>
         /// 
         /// <b>Example:</b>
         /// <para>zh</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The region where the data management center of Cloud Threat Detection and Response (CTDR) is located. Use cn-hangzhou for the Chinese mainland and ap-southeast-1 for regions outside China.</para>
+        /// <para>The region where the data management center of Cloud Threat Detection and Response (CTDR) is located. Use cn-hangzhou for the Chinese mainland and ap-southeast-1 for regions outside the Chinese mainland.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string Remark { get; set; }
 
         /// <summary>
-        /// <para>The UID of the member accounts specified when the administrator switches to the member accounts perspective.</para>
+        /// <para>The UID of the member accounts specified when an administrator switches to the member accounts perspective.</para>
         /// 
         /// <b>Example:</b>
         /// <para>113091674488****</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public long? RoleFor { get; set; }
 
         /// <summary>
-        /// <para>The operation perspective. A value of 0 indicates the current account, and a value of 1 indicates all accounts in the enterprise.</para>
+        /// <para>The operation perspective. Valid values: 0: the current account. 1: all accounts in the enterprise.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string TargetRelation { get; set; }
 
         /// <summary>
-        /// <para>The object type associated with the label. alert indicates alerting, incident indicates an event, and entity indicates an entity.</para>
+        /// <para>The object type associated with the label. Valid values: alert: alerting. incident: event. entity: entity.</para>
         /// 
         /// <b>Example:</b>
         /// <para>entity</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string TargetType { get; set; }
 
         /// <summary>
-        /// <para>The UUID of the object whose tags are to be updated. Specify the UUID of the alert, incident, or entity based on TargetType.</para>
+        /// <para>The unique identifier of the object whose tags are to be updated. Specify the UUID of the alert, incident, or entity based on TargetType.</para>
         /// 
         /// <b>Example:</b>
         /// <para>a2d7c854df624c2aa5ec7f34a1b3****</para>

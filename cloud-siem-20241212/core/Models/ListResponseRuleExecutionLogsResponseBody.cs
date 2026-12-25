@@ -245,7 +245,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public string ExecutionMode { get; set; }
 
             /// <summary>
-            /// <para>The summary of action configurations planned to be executed when matched, with a maximum of 10 items. This list is empty when not matched.</para>
+            /// <para>The summary of action configurations planned to be executed when matched. A maximum of 10 items are included. This list is empty when not matched.</para>
             /// </summary>
             [NameInMap("IntendedActionDetails")]
             [Validation(Required=false)]
@@ -330,7 +330,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         }
 
         /// <summary>
-        /// <para>The statistics of all records that meet the query conditions, including all pages.</para>
+        /// <para>The statistics of all entries that meet the query conditions, including all pages.</para>
         /// </summary>
         [NameInMap("Summary")]
         [Validation(Required=false)]
@@ -357,7 +357,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public long? Matched { get; set; }
 
             /// <summary>
-            /// <para>The number of mismatches, excluding records with evaluation errors and unknown results.</para>
+            /// <para>The number of mismatches, excluding records with evaluation errors or unknown results.</para>
             /// 
             /// <b>Example:</b>
             /// <para>5</para>
@@ -377,7 +377,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public long? Total { get; set; }
 
             /// <summary>
-            /// <para>The number of evaluations in the observation pattern.</para>
+            /// <para>The number of evaluations in the monitor pattern.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -389,7 +389,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         }
 
         /// <summary>
-        /// <para>The total number of records that meet the query conditions.</para>
+        /// <para>The total number of entries that meet the query conditions.</para>
         /// 
         /// <b>Example:</b>
         /// <para>5</para>

@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
 {
     public class ValidateResponseRuleRequest : TeaModel {
         /// <summary>
-        /// <para>The sample input mode. The two modes cannot be used at the same time.</para>
+        /// <para>The sample input mode. You cannot use both modes at the same time.</para>
         /// <list type="bullet">
         /// <item><description><b>NORMALIZED</b>: Use the normalized samples in SamplesJson (default).</description></item>
-        /// <item><description><b>SOURCE_IDS</b>: Read the current snapshot based on SourceType and SourceIdsJson, and retrieve up to 100 samples.</description></item>
+        /// <item><description><b>SOURCE_IDS</b>: Read the current snapshot based on SourceType and SourceIdsJson to retrieve up to 100 samples.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -52,7 +52,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The JSON array string of the action configuration. When adding an alert tag, the value of eventTag is the JSON string of the tag array.</para>
+        /// <para>The JSON array string of the action configuration. When you add an alert tag, the value of eventTag is a JSON string of the tag array.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[{&quot;actionType&quot;:&quot;addAlertTag&quot;,&quot;eventTag&quot;:&quot;[&quot;needs-review&quot;]&quot;}]</para>
@@ -62,7 +62,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string ResponseActionConfig { get; set; }
 
         /// <summary>
-        /// <para>The action type. Separate multiple values with commas (,). If the action type is missing, the simulation result is UNKNOWN.</para>
+        /// <para>The action type. Separate multiple values with commas. If no action type is specified, the simulation result is UNKNOWN.</para>
         /// <list type="bullet">
         /// <item><description><b>doPlaybook</b>: Run a playbook.</description></item>
         /// <item><description><b>changeEventStatus</b>: Change the event status.</description></item>
@@ -83,8 +83,8 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string ResponseActionType { get; set; }
 
         /// <summary>
-        /// <para>The JSON string of the matching condition. This parameter is required when simulating a new rule. The maximum size is 64 KiB, and the maximum number of nodes is 100. The depth of the root node is 0, and the maximum depth is 12.</para>
-        /// <para>The logic parameter specifies how sub-conditions are combined.</para>
+        /// <para>The JSON string of the matching condition. This parameter is required when you simulate a new rule. The maximum size is 64 KiB. The expression can contain up to 100 nodes. The depth of the root node is 0, and the maximum depth is 12.</para>
+        /// <para>The logic parameter specifies how subconditions are combined.</para>
         /// <list type="bullet">
         /// <item><description><b>&amp;</b>: All conditions are met.</description></item>
         /// <item><description><b>|</b>: At least one condition is met.</description></item>
@@ -98,10 +98,10 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string ResponseExecutionCondition { get; set; }
 
         /// <summary>
-        /// <para>The rule execution mode. During simulation, neither mode executes actions.</para>
+        /// <para>The rule execution mode. In simulation, neither mode executes actions.</para>
         /// <list type="bullet">
-        /// <item><description><b>EXECUTE</b>: Execute.</description></item>
-        /// <item><description><b>WATCH</b>: Record only evaluation results without executing actions.</description></item>
+        /// <item><description><b>EXECUTE</b>: Formal execution.</description></item>
+        /// <item><description><b>WATCH</b>: Records only the evaluation results and does not execute actions.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -112,7 +112,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string ResponseExecutionMode { get; set; }
 
         /// <summary>
-        /// <para>The ID of the saved rule. This parameter is not required when simulating a new rule.</para>
+        /// <para>The ID of the saved rule. This parameter is not required when you simulate a new rule.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100001</para>
@@ -122,12 +122,12 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public long? ResponseRuleId { get; set; }
 
         /// <summary>
-        /// <para>The trigger type. This parameter is required when simulating a new rule.</para>
+        /// <para>The trigger type. This parameter is required when you simulate a new rule.</para>
         /// <list type="bullet">
-        /// <item><description><b>alert</b>: An alert is triggered.</description></item>
-        /// <item><description><b>event</b>: An event is triggered.</description></item>
-        /// <item><description><b>event_update</b>: An event is updated.</description></item>
-        /// <item><description><b>event_modify</b>: A compatible value for event update.</description></item>
+        /// <item><description><b>alert</b>: Alert generated.</description></item>
+        /// <item><description><b>event</b>: Event generated.</description></item>
+        /// <item><description><b>event_update</b>: Event updated.</description></item>
+        /// <item><description><b>event_modify</b>: Compatible value for event update.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -140,8 +140,8 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         /// <summary>
         /// <para>Specifies whether to return the simulated samples.</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: Return the samples. The total size of the samples and source information does not exceed 50 KiB.</description></item>
-        /// <item><description><b>false</b>: Do not return the samples (default).</description></item>
+        /// <item><description><b>true</b>: Returns the samples. The total size of the samples and source information does not exceed 50 KiB.</description></item>
+        /// <item><description><b>false</b>: Does not return the samples (default).</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -176,7 +176,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public int? RoleType { get; set; }
 
         /// <summary>
-        /// <para>The JSON array string of normalized samples. This parameter is required in NORMALIZED mode. It must contain 1 to 100 objects, and the maximum size is 256 KiB. The samples must contain the fields referenced by the conditions. For the event type, the data_type field must also be provided.</para>
+        /// <para>The JSON array string of normalized samples. This parameter is required in NORMALIZED mode. The array must contain 1 to 100 objects, and the maximum size is 256 KiB. Samples must contain the fields referenced in the condition. For the event type, the data_type field must also be provided.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[{&quot;alert_type&quot;:&quot;malware&quot;},{&quot;alert_type&quot;:&quot;other&quot;}]</para>
@@ -186,7 +186,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string SamplesJson { get; set; }
 
         /// <summary>
-        /// <para>The JSON array string of source IDs. This parameter is required in SOURCE_IDS mode. It must contain 1 to 20 IDs, and the maximum size is 4,096 bytes. Each ID must be 1 to 128 characters in length, start with a letter or a digit, and can contain letters, digits, underscores (_), periods (.), colons (:), and hyphens (-). For duplicate IDs, only the first occurrence is retained.</para>
+        /// <para>The JSON array string of source IDs. This parameter is required in SOURCE_IDS mode. The array must contain 1 to 20 IDs, and the maximum size is 4,096 bytes. Each ID must be 1 to 128 characters in length, start with a letter or a digit, and can contain letters, digits, underscores (_), periods (.), colons (:), and hyphens (-). If duplicate IDs exist, only the first occurrence is retained.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[&quot;siem_0123456789abcdef0123456789abcdef&quot;]</para>

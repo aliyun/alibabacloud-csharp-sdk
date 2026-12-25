@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
 {
     public class GetRemoteConfigRequest : TeaModel {
         /// <summary>
-        /// <para>The language of the response message. Set the value to zh for Chinese or en for English. Explicitly specifying this parameter is recommended.</para>
+        /// <para>The language of the returned message. Set the value to zh for Chinese or en for English. Explicitly specify this parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>zh</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The region where the data management center of Cloud Threat Detection and Response (CTDR) is located. Use cn-hangzhou for the Chinese mainland and ap-southeast-1 for regions outside the Chinese mainland.</para>
+        /// <para>The region where the data management center of Cloud Threat Detection and Response (CTDR) is located. Use cn-hangzhou for the Chinese mainland and ap-southeast-1 for regions outside China.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The resource query conditions in the format of a JSON object string. When querying oss_buckets, use regionId to specify the OSS region. This parameter can be omitted when querying oss_regions. When querying kafka_topics or s3_buckets, use secretId to specify the ID of the configured credential.</para>
+        /// <para>The resource query conditions in the format of a JSON object string. When you query oss_buckets, use regionId to specify the OSS region. You can omit this parameter when you query oss_regions. When you query kafka_topics or s3_buckets, use secretId to specify the ID of the configured credential.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;regionId&quot;:&quot;cn-hangzhou&quot;}</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string RemoteConfigParameter { get; set; }
 
         /// <summary>
-        /// <para>The type of resource to query. For example, set the value to oss_regions to query OSS regions, oss_buckets to query OSS buckets, kafka_topics to query Kafka topics, or s3_buckets to query Amazon S3 buckets.</para>
+        /// <para>The type of resource to query. For example, oss_regions queries OSS regions, oss_buckets queries OSS buckets, kafka_topics queries Kafka topics, and s3_buckets queries Amazon S3 buckets.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

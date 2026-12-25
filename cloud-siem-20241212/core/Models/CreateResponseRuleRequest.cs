@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of data records to return in the current request.</para>
+        /// <para>The maximum number of entries to return in the current request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>50</para>
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The token that marks the position from which to start reading. If this parameter is left empty, the reading starts from the beginning.</para>
+        /// <para>The pagination token that specifies the position from which to start reading data. If this parameter is left empty, the reading starts from the beginning.</para>
         /// 
         /// <b>Example:</b>
         /// <para>AAAAAUqcj6VO4E3ECWIrFczs****</para>
@@ -44,10 +44,10 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The region where the data management center of Threat Analysis is located. You must select the region of the management center based on the region where your assets are located. Valid values:</para>
+        /// <para>The region where the data management center of Threat Analysis is deployed. Select the region based on the region where your assets are deployed. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>cn-hangzhou: Assets are located in the Chinese mainland and Hong Kong (China).</description></item>
-        /// <item><description>ap-southeast-1: Assets are located outside China.</description></item>
+        /// <item><description>cn-hangzhou: Assets are deployed in the Chinese mainland and Hong Kong (China).</description></item>
+        /// <item><description>ap-southeast-1: Assets are deployed outside China.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -58,7 +58,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The action configuration of the automated response rule.</para>
+        /// <para>The action configuration of the automated response rule. For the changeOwner action, the owner is the numeric user ID of the RAM user. For the addEventTag and deleteEventTag actions, the eventTag is a JSON array string.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[{&quot;actionType&quot;:&quot;doPlaybook&quot;,&quot;playbookName&quot;:&quot;block waf IP&quot;,&quot;playbookUuid&quot;:&quot;system_aliyun_waf_whole_process_book&quot;,&quot;disposeParam&quot;:{&quot;period&quot;:&quot;7d&quot;}}]</para>
@@ -76,6 +76,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         /// <item><description>addEventTag: Adds an event tag.</description></item>
         /// <item><description>deleteEventTag: Deletes an event tag.</description></item>
         /// <item><description>alertWhitelist: Adds an alert to the whitelist.</description></item>
+        /// <item><description>changeOwner: Changes the owner of the event.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -96,7 +97,11 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string ResponseExecutionCondition { get; set; }
 
         /// <summary>
-        /// <para>The execution mode of the response rule. EXECUTE (default) indicates formal execution, where the configured action is performed when a match occurs after the rule is enabled. WATCH indicates observation only, where match results are recorded without performing any action.</para>
+        /// <para>The execution mode of the response rule. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>EXECUTE (default): Formal execution. After the rule is enabled, the configured actions are executed when the rule is matched.</description></item>
+        /// <item><description>WATCH: Observation only. Matching results are recorded, but no actions are executed.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>WATCH</para>
@@ -126,7 +131,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string ResponseRulePriority { get; set; }
 
         /// <summary>
-        /// <para>The remarks of the response rule.</para>
+        /// <para>The remark of the response rule.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Automatic notification rule for high-risk alerts</para>

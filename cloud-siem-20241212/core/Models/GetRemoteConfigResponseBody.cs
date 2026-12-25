@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public string RemoteConfigParameter { get; set; }
 
             /// <summary>
-            /// <para>The JSON string of the query results. The content depends on the resource type. For example, when querying oss_buckets, an array of bucket names is returned.</para>
+            /// <para>The JSON string of the query result. The content depends on the resource type. For example, when you query oss_buckets, an array of bucket names is returned.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[&quot;example-bucket-a&quot;,&quot;example-bucket-b&quot;]</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public string RemoteConfigResult { get; set; }
 
             /// <summary>
-            /// <para>The resource type queried in this request.</para>
+            /// <para>The type of resource queried in this request.</para>
             /// 
             /// <b>Example:</b>
             /// <para>oss_buckets</para>

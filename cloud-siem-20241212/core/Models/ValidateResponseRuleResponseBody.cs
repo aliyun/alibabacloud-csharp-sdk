@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
 {
     public class ValidateResponseRuleResponseBody : TeaModel {
         /// <summary>
-        /// <para>The simulation statistics and itemized results.</para>
+        /// <para>The simulation statistics and individual results.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public ValidateResponseRuleResponseBodyData Data { get; set; }
         public class ValidateResponseRuleResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The hash of the rule configuration before temporary adjustments. This field can be empty when simulating a new rule.</para>
+            /// <para>The hash of the rule configuration before temporary adjustments. This parameter can be empty when you simulate a new rule.</para>
             /// 
             /// <b>Example:</b>
             /// <para>67cccd8f5393d70e534061284e053768da9fd87b8d4cd8797a518695e449096f</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public string BaseContentHash { get; set; }
 
             /// <summary>
-            /// <para>The time when the source snapshot was read. The value is a UNIX timestamp in milliseconds.</para>
+            /// <para>The time when the source snapshot is read. The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1767225600000</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public long? CapturedAt { get; set; }
 
             /// <summary>
-            /// <para>The hash of the rule configuration used for this simulation.</para>
+            /// <para>The hash of the rule configuration used in this simulation.</para>
             /// 
             /// <b>Example:</b>
             /// <para>79d1105872aee994c65b5a14498ce0d3888f8d5bd038ceac253788aa7413ec65</para>
@@ -71,7 +71,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public string Engine { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether any samples were excluded from the simulation due to quantity limits.</para>
+            /// <para>Specifies whether any samples are excluded from the simulation due to quantity limits.</para>
             /// <list type="bullet">
             /// <item><description><b>true</b>: Yes.</description></item>
             /// <item><description><b>false</b>: No.</description></item>
@@ -87,8 +87,8 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             /// <summary>
             /// <para>The sample field parsing mode.</para>
             /// <list type="bullet">
-            /// <item><description><b>PRESERVE_EXPLICIT_KEYS</b>: Retain the original field names.</description></item>
-            /// <item><description><b>LEGACY_JSONPATH</b>: Parse fields by using JSONPath.</description></item>
+            /// <item><description><b>PRESERVE_EXPLICIT_KEYS</b>: Retains the original field names.</description></item>
+            /// <item><description><b>LEGACY_JSONPATH</b>: Parses fields by using JSONPath.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -129,7 +129,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public long? NotMatchedCount { get; set; }
 
             /// <summary>
-            /// <para>The itemized simulation results. An UNKNOWN record is also returned for sources with no available samples.</para>
+            /// <para>The individual simulation results. An UNKNOWN record is also returned for sources without available samples.</para>
             /// </summary>
             [NameInMap("Results")]
             [Validation(Required=false)]
@@ -190,8 +190,8 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
                 /// <list type="bullet">
                 /// <item><description><b>DRAFT_NOT_SAVED</b>: The rule is not saved.</description></item>
                 /// <item><description><b>RULE_DISABLED</b>: The rule is disabled.</description></item>
-                /// <item><description><b>WATCH_ONLY</b>: The rule is in monitor mode.</description></item>
-                /// <item><description><b>EXECUTION_NOT_VERIFIED</b>: The rule is matched, but the action execution is not verified.</description></item>
+                /// <item><description><b>WATCH_ONLY</b>: The rule is in the monitor pattern.</description></item>
+                /// <item><description><b>EXECUTION_NOT_VERIFIED</b>: Matched, but the action execution is not authenticated.</description></item>
                 /// <item><description><b>CONDITION_NOT_MATCHED</b>: The condition is not matched.</description></item>
                 /// <item><description><b>CONDITION_UNKNOWN</b>: It cannot be determined whether the condition is met.</description></item>
                 /// </list>
@@ -204,7 +204,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
                 public string Eligibility { get; set; }
 
                 /// <summary>
-                /// <para>The list of action types configured for the rule. This field may also be returned when the condition is not matched.</para>
+                /// <para>The list of action types configured in the rule. This parameter may also be returned when the rule is not matched.</para>
                 /// </summary>
                 [NameInMap("IntendedActions")]
                 [Validation(Required=false)]
@@ -256,7 +256,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
                 public long? SampleIndex { get; set; }
 
                 /// <summary>
-                /// <para>The source index in Sources, starting from 0. This field is returned only when simulating by source ID.</para>
+                /// <para>The source index in Sources, starting from 0. This parameter is returned only when you simulate by source ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -268,7 +268,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             }
 
             /// <summary>
-            /// <para>The ID of the saved rule. This field can be empty when simulating a new rule.</para>
+            /// <para>The ID of the saved rule. This parameter can be empty when you simulate a new rule.</para>
             /// 
             /// <b>Example:</b>
             /// <para>100001</para>
@@ -288,7 +288,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public long? SampleCount { get; set; }
 
             /// <summary>
-            /// <para>The list of normalized samples. This field is returned only when ReturnSamples is set to true.</para>
+            /// <para>The list of normalized samples. This parameter is returned only when ReturnSamples is set to true.</para>
             /// </summary>
             [NameInMap("Samples")]
             [Validation(Required=false)]
@@ -318,7 +318,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
                 /// <summary>
                 /// <para>The reason code for sample retrieval.</para>
                 /// <list type="bullet">
-                /// <item><description><b>PRODUCTION_INPUT_PREPARATION</b>: The sample is prepared in the same way as during rule execution.</description></item>
+                /// <item><description><b>PRODUCTION_INPUT_PREPARATION</b>: Prepares samples in the same way as during rule execution.</description></item>
                 /// <item><description><b>BOUNDED_SAMPLE_LIMIT</b>: The maximum number of samples is reached.</description></item>
                 /// <item><description><b>SOURCE_UNAVAILABLE</b>: The source is unavailable.</description></item>
                 /// </list>
@@ -331,7 +331,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
                 public string ReasonCode { get; set; }
 
                 /// <summary>
-                /// <para>The number of samples provided by this source.</para>
+                /// <para>The number of samples provided by the source.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -368,7 +368,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             }
 
             /// <summary>
-            /// <para>The number of unknown results, including sources that failed to provide samples.</para>
+            /// <para>The number of results that cannot be determined, including sources that failed to provide samples.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>

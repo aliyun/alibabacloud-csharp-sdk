@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public List<ListResponseRuleFieldsResponseBodyListResponseRuleFields> ListResponseRuleFields { get; set; }
         public class ListResponseRuleFieldsResponseBodyListResponseRuleFields : TeaModel {
             /// <summary>
-            /// <para>The data type of the automated response rule condition field.</para>
+            /// <para>The data type of the condition field for the automated response rule.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ip</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public string DataType { get; set; }
 
             /// <summary>
-            /// <para>The whitelisted field.</para>
+            /// <para>The allowlisted field.</para>
             /// 
             /// <b>Example:</b>
             /// <para>appname</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public List<ListResponseRuleFieldsResponseBodyListResponseRuleFieldsRightValue> RightValue { get; set; }
             public class ListResponseRuleFieldsResponseBodyListResponseRuleFieldsRightValue : TeaModel {
                 /// <summary>
-                /// <para>The right-side value.</para>
+                /// <para>The right value.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>dev_selectdb_cluster</para>
@@ -86,14 +86,14 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             }
 
             /// <summary>
-            /// <para>The English descriptions of the operators.</para>
+            /// <para>The English description of the operators.</para>
             /// </summary>
             [NameInMap("SupportOperators")]
             [Validation(Required=false)]
             public List<ListResponseRuleFieldsResponseBodyListResponseRuleFieldsSupportOperators> SupportOperators { get; set; }
             public class ListResponseRuleFieldsResponseBodyListResponseRuleFieldsSupportOperators : TeaModel {
                 /// <summary>
-                /// <para>Indicates whether a right-side value is required. Valid values:</para>
+                /// <para>Specifies whether a right value is required. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description>true: Required.</description></item>
                 /// <item><description>false: Not required.</description></item>
@@ -117,14 +117,14 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
                 public int? Index { get; set; }
 
                 /// <summary>
-                /// <para>The aggregation method for the dispatch rule condition. Valid values:</para>
+                /// <para>The aggregation method for the dispatch rule condition.</para>
                 /// <list type="bullet">
-                /// <item><description><c>=</c>: Equal to.</description></item>
-                /// <item><description><c>&lt;&gt;</c>: Not equal to.</description></item>
-                /// <item><description><c>in</c>: Contains.</description></item>
-                /// <item><description><c>not in</c>: Does not contain.</description></item>
-                /// <item><description><c>REGEXP</c>: Matches the regular expression.</description></item>
-                /// <item><description><c>NOT REGEXP</c>: Does not match the regular expression.</description></item>
+                /// <item><description><c>=</c>: Equal to</description></item>
+                /// <item><description><c>&lt;&gt;</c>: Not equal to</description></item>
+                /// <item><description><c>in</c>: Contains</description></item>
+                /// <item><description><c>not in</c>: Does not contain</description></item>
+                /// <item><description><c>REGEXP</c>: Matches the regular expression</description></item>
+                /// <item><description><c>NOT REGEXP</c>: Does not match the regular expression</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -159,7 +159,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         }
 
         /// <summary>
-        /// <para>The maximum number of entries to return in this request.</para>
+        /// <para>The maximum number of entries to return for this request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>50</para>
@@ -169,7 +169,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination token for the next query. You do not need to specify this parameter for the first query or if no more results exist. If a next query exists, set this parameter to the NextToken value returned by the previous API call.</para>
+        /// <para>The token for the next query. If this is the first query or no subsequent query is required, you do not need to specify this parameter. If a subsequent query is required, set this parameter to the NextToken value returned by the previous API call.</para>
         /// 
         /// <b>Example:</b>
         /// <para>AAAAAUqcj6VO4E3ECWIrFczs****</para>

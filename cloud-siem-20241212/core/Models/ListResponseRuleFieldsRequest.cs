@@ -10,13 +10,11 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
 {
     public class ListResponseRuleFieldsRequest : TeaModel {
         /// <summary>
-        /// <para>The language of the response. Valid values:</para>
+        /// <para>The language of the response message. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>zh</b> (default): Chinese.</description></item>
-        /// <item><description><b>en</b>: English.<remarks>
-        /// <para>This parameter is required. If you do not specify this parameter, the API returns a 400 error.</para>
-        /// </remarks>
-        /// </description></item>
+        /// <item><description><b>en</b>: English.
+        /// Note: This parameter is actually required. If it is not provided, the API returns a 400 error.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -27,7 +25,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries to return in this request.</para>
+        /// <para>The maximum number of entries to return for this request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>50</para>
@@ -37,7 +35,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination token that marks the current position for reading. Leave this parameter empty to read from the beginning.</para>
+        /// <para>The token that specifies the position from which to start reading. If this parameter is left empty, the reading starts from the beginning.</para>
         /// 
         /// <b>Example:</b>
         /// <para>AAAAAUqcj6VO4E3ECWIrFczs****</para>
@@ -47,10 +45,10 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The region in which the data management center of the threat analysis feature resides. Specify this parameter based on the region where your assets reside. Valid values:</para>
+        /// <para>The region where the data management center for threat analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>cn-hangzhou: Your assets reside in the Chinese mainland.</description></item>
-        /// <item><description>ap-southeast-1: Your assets reside outside China.</description></item>
+        /// <item><description>cn-hangzhou: The assets are located in the Chinese mainland.</description></item>
+        /// <item><description>ap-southeast-1: The assets are located outside the Chinese mainland.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -61,7 +59,23 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the member to which the administrator switches the view.</para>
+        /// <para>The trigger type of the response rule. If this parameter is not specified, common fields are returned.</para>
+        /// <list type="bullet">
+        /// <item><description><b>alert</b>: An alert is triggered.</description></item>
+        /// <item><description><b>event</b>: An event occurs.</description></item>
+        /// <item><description><b>event_update</b>: An alert is associated when an event is updated.</description></item>
+        /// <item><description><b>incident_info_changed</b>: Event information is changed. The event fields and the change fields of the event severity, status, and AI analysis conclusion are returned.</description></item>
+        /// </list>
+        /// 
+        /// <b>Example:</b>
+        /// <para>incident_info_changed</para>
+        /// </summary>
+        [NameInMap("ResponseTriggerType")]
+        [Validation(Required=false)]
+        public string ResponseTriggerType { get; set; }
+
+        /// <summary>
+        /// <para>The ID of the user whose view the administrator switches to.</para>
         /// 
         /// <b>Example:</b>
         /// <para>113091674488****</para>

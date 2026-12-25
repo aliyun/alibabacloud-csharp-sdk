@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
 {
     public class UpdateTagsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The reserved field for the number of entries per page. Pagination is not required for tag updates, so this field may be empty.</para>
+        /// <para>The reserved field for the number of entries per page. Pagination is not required for updating tags, so this field may be empty.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The reserved token for the next page. Pagination is not required for tag updates, so this field may be empty.</para>
+        /// <para>The reserved token for the next page. Pagination is not required for updating tags, so this field may be empty.</para>
         /// 
         /// <b>Example:</b>
         /// <para>AAAAASLVeIxed4466E0LVmGkzwS6hJKd9DGVGMDRM6Lu****</para>
@@ -40,14 +40,14 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The response object for the tag update. This operation does not return the updated tag list. Call ListTags to query the tags.</para>
+        /// <para>The response object for the tag update. The current API operation does not return the updated tag list. Use ListTags to query the tags.</para>
         /// </summary>
         [NameInMap("Tag")]
         [Validation(Required=false)]
         public UpdateTagsResponseBodyTag Tag { get; set; }
         public class UpdateTagsResponseBodyTag : TeaModel {
             /// <summary>
-            /// <para>The reserved field for the tag name. This field may be empty if the update is successful.</para>
+            /// <para>The reserved field for the tag name. This field may be empty if the current update is successful.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Reviewed</para>

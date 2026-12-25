@@ -143,7 +143,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         /// <para>The view type. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>0</b>: The current Alibaba Cloud account.</description></item>
-        /// <item><description><b>1</b>: All accounts in the enterprise.</description></item>
+        /// <item><description><b>1</b>: All accounts under the enterprise.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -154,7 +154,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public int? RoleType { get; set; }
 
         /// <summary>
-        /// <para>The alert ID or event ID. The maximum length is 256 characters.</para>
+        /// <para>The alert ID or event ID. Maximum length: 256 characters.</para>
         /// 
         /// <b>Example:</b>
         /// <para>siem_0123456789abcdef0123456789abcdef</para>

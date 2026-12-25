@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
 {
     public class ListIncidentInvestigationsRequest : TeaModel {
         /// <summary>
-        /// <para>The unique identifier of the incident. You can obtain the value from the response of ListIncidents.</para>
+        /// <para>The unique identifier of the incident. You can obtain this value from the response of the ListIncidents operation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>85ea4241-798f-4684-a876-65d4f0c3****</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string IncidentUuid { get; set; }
 
         /// <summary>
-        /// <para>The language of the response message. Valid values: zh: Chinese. en: English. Explicitly specify this parameter.</para>
+        /// <para>The language of the returned message. Valid values: zh: Chinese. en: English. Explicitly specify this parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>zh</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The reserved maximum number of entries to return for a single query. The current query returns a maximum of 100 entries. You can omit this parameter.</para>
+        /// <para>The reserved maximum number of records to return in a single query. The current query returns a maximum of 100 records. You can omit this parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>
@@ -63,7 +63,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The reserved number of entries per page. Default value: 100. Maximum value: 100. The current query does not adjust the number of returned entries based on this parameter. You can omit this parameter.</para>
+        /// <para>The reserved number of records per page. Default value: 100. Maximum value: 100. The current query does not adjust the number of returned records based on this parameter. You can omit this parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>
@@ -83,7 +83,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The UID of the member accounts specified when the administrator switches to the member accounts perspective.</para>
+        /// <para>The UID of the member accounts specified when the administrator switches to the member accounts view.</para>
         /// 
         /// <b>Example:</b>
         /// <para>113091674488****</para>

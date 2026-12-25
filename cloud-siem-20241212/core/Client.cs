@@ -3675,7 +3675,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The JsonConfig request parameter involves complex JSON configurations. A supporting utility class is provided to assist with specific configuration examples. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
+        /// <para>The JsonConfig request parameter is a complex JSON configuration. To help you configure it, a utility class with specific configuration examples is provided. For more information, refer to <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3774,7 +3774,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The JsonConfig request parameter involves complex JSON configurations. A supporting utility class is provided to assist with specific configuration examples. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
+        /// <para>The JsonConfig request parameter is a complex JSON configuration. To help you configure it, a utility class with specific configuration examples is provided. For more information, refer to <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3873,7 +3873,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The JsonConfig request parameter involves complex JSON configurations. A supporting utility class is provided to assist with specific configuration examples. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
+        /// <para>The JsonConfig request parameter is a complex JSON configuration. To help you configure it, a utility class with specific configuration examples is provided. For more information, refer to <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3896,7 +3896,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The JsonConfig request parameter involves complex JSON configurations. A supporting utility class is provided to assist with specific configuration examples. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
+        /// <para>The JsonConfig request parameter is a complex JSON configuration. To help you configure it, a utility class with specific configuration examples is provided. For more information, refer to <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8906,12 +8906,12 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the global configuration values of the current account by configuration item name.</para>
+        /// <para>Queries the global configuration value of the current account by configuration item name.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>To modify the configuration, read the current configuration values, confirm the fields to modify, and then call UpdateGlobalConfig.</para>
+        /// <para>To modify a configuration, first read the current configuration value, confirm the fields to modify, and then call UpdateGlobalConfig.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8965,12 +8965,12 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the global configuration values of the current account by configuration item name.</para>
+        /// <para>Queries the global configuration value of the current account by configuration item name.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>To modify the configuration, read the current configuration values, confirm the fields to modify, and then call UpdateGlobalConfig.</para>
+        /// <para>To modify a configuration, first read the current configuration value, confirm the fields to modify, and then call UpdateGlobalConfig.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9024,12 +9024,12 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the global configuration values of the current account by configuration item name.</para>
+        /// <para>Queries the global configuration value of the current account by configuration item name.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>To modify the configuration, read the current configuration values, confirm the fields to modify, and then call UpdateGlobalConfig.</para>
+        /// <para>To modify a configuration, first read the current configuration value, confirm the fields to modify, and then call UpdateGlobalConfig.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9047,12 +9047,12 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the global configuration values of the current account by configuration item name.</para>
+        /// <para>Queries the global configuration value of the current account by configuration item name.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>To modify the configuration, read the current configuration values, confirm the fields to modify, and then call UpdateGlobalConfig.</para>
+        /// <para>To modify a configuration, first read the current configuration value, confirm the fields to modify, and then call UpdateGlobalConfig.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10126,12 +10126,12 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of resources required for configuring data ingestion based on the resource type and query conditions.</para>
+        /// <para>Retrieves the list of resources required to configure data ingestion based on the resource type and query conditions.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For example, set RemoteConfigType to oss_regions to obtain the list of OSS regions, then set it to oss_buckets and specify the target region in RemoteConfigParameter to query the buckets in that region.</para>
+        /// <para>For example, set RemoteConfigType to oss_regions to retrieve the list of OSS regions, and then set it to oss_buckets and specify the target region in RemoteConfigParameter to query the buckets in that region.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10189,12 +10189,12 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of resources required for configuring data ingestion based on the resource type and query conditions.</para>
+        /// <para>Retrieves the list of resources required to configure data ingestion based on the resource type and query conditions.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For example, set RemoteConfigType to oss_regions to obtain the list of OSS regions, then set it to oss_buckets and specify the target region in RemoteConfigParameter to query the buckets in that region.</para>
+        /// <para>For example, set RemoteConfigType to oss_regions to retrieve the list of OSS regions, and then set it to oss_buckets and specify the target region in RemoteConfigParameter to query the buckets in that region.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10252,12 +10252,12 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of resources required for configuring data ingestion based on the resource type and query conditions.</para>
+        /// <para>Retrieves the list of resources required to configure data ingestion based on the resource type and query conditions.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For example, set RemoteConfigType to oss_regions to obtain the list of OSS regions, then set it to oss_buckets and specify the target region in RemoteConfigParameter to query the buckets in that region.</para>
+        /// <para>For example, set RemoteConfigType to oss_regions to retrieve the list of OSS regions, and then set it to oss_buckets and specify the target region in RemoteConfigParameter to query the buckets in that region.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10275,12 +10275,12 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of resources required for configuring data ingestion based on the resource type and query conditions.</para>
+        /// <para>Retrieves the list of resources required to configure data ingestion based on the resource type and query conditions.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For example, set RemoteConfigType to oss_regions to obtain the list of OSS regions, then set it to oss_buckets and specify the target region in RemoteConfigParameter to query the buckets in that region.</para>
+        /// <para>For example, set RemoteConfigType to oss_regions to retrieve the list of OSS regions, and then set it to oss_buckets and specify the target region in RemoteConfigParameter to query the buckets in that region.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13494,7 +13494,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the successfully completed AI investigation records of a specified incident, including the investigation time, evaluation category, summary, and conclusion.</para>
+        /// <para>Queries the successfully completed AI investigation records for a specified incident, including the investigation time, evaluation category, summary, and conclusion.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -13569,7 +13569,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the successfully completed AI investigation records of a specified incident, including the investigation time, evaluation category, summary, and conclusion.</para>
+        /// <para>Queries the successfully completed AI investigation records for a specified incident, including the investigation time, evaluation category, summary, and conclusion.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -13644,7 +13644,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the successfully completed AI investigation records of a specified incident, including the investigation time, evaluation category, summary, and conclusion.</para>
+        /// <para>Queries the successfully completed AI investigation records for a specified incident, including the investigation time, evaluation category, summary, and conclusion.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -13667,7 +13667,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the successfully completed AI investigation records of a specified incident, including the investigation time, evaluation category, summary, and conclusion.</para>
+        /// <para>Queries the successfully completed AI investigation records for a specified incident, including the investigation time, evaluation category, summary, and conclusion.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -16406,7 +16406,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the match status and condition details of automatic response rules within a specified time range.</para>
+        /// <para>Queries the hit records and condition details of automatic response rules within a specified time period.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -16508,7 +16508,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the match status and condition details of automatic response rules within a specified time range.</para>
+        /// <para>Queries the hit records and condition details of automatic response rules within a specified time period.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -16610,7 +16610,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the match status and condition details of automatic response rules within a specified time range.</para>
+        /// <para>Queries the hit records and condition details of automatic response rules within a specified time period.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -16634,7 +16634,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the match status and condition details of automatic response rules within a specified time range.</para>
+        /// <para>Queries the hit records and condition details of automatic response rules within a specified time period.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -16658,13 +16658,13 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the field list of automated response rules.</para>
+        /// <para>Retrieves the list of fields for automated response rules.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Notifications are subject to frequency and time restrictions.
-        /// Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time range.</para>
+        /// <para>Notifications are subject to frequency and time limits.
+        /// Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -16697,6 +16697,10 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
             {
                 body["RegionId"] = request.RegionId;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResponseTriggerType))
+            {
+                body["ResponseTriggerType"] = request.ResponseTriggerType;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RoleFor))
             {
                 body["RoleFor"] = request.RoleFor;
@@ -16726,13 +16730,13 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the field list of automated response rules.</para>
+        /// <para>Retrieves the list of fields for automated response rules.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Notifications are subject to frequency and time restrictions.
-        /// Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time range.</para>
+        /// <para>Notifications are subject to frequency and time limits.
+        /// Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -16765,6 +16769,10 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
             {
                 body["RegionId"] = request.RegionId;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResponseTriggerType))
+            {
+                body["ResponseTriggerType"] = request.ResponseTriggerType;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RoleFor))
             {
                 body["RoleFor"] = request.RoleFor;
@@ -16794,13 +16802,13 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the field list of automated response rules.</para>
+        /// <para>Retrieves the list of fields for automated response rules.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Notifications are subject to frequency and time restrictions.
-        /// Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time range.</para>
+        /// <para>Notifications are subject to frequency and time limits.
+        /// Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -16818,13 +16826,13 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the field list of automated response rules.</para>
+        /// <para>Retrieves the list of fields for automated response rules.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Notifications are subject to frequency and time restrictions.
-        /// Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time range.</para>
+        /// <para>Notifications are subject to frequency and time limits.
+        /// Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -21795,7 +21803,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>When updating the observability configuration, call GetGlobalConfig first to retrieve the original values and retain the fields that do not require modification. You cannot change the configured storage region by using this operation. After the update, query the configuration again to verify the changes.</para>
+        /// <para>When updating the observability configuration, first call GetGlobalConfig to retrieve the original values and retain the fields that do not require modification. You cannot change a configured storage region by using this operation. After the update, query the configuration again to verify the changes.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -21858,7 +21866,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>When updating the observability configuration, call GetGlobalConfig first to retrieve the original values and retain the fields that do not require modification. You cannot change the configured storage region by using this operation. After the update, query the configuration again to verify the changes.</para>
+        /// <para>When updating the observability configuration, first call GetGlobalConfig to retrieve the original values and retain the fields that do not require modification. You cannot change a configured storage region by using this operation. After the update, query the configuration again to verify the changes.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -21921,7 +21929,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>When updating the observability configuration, call GetGlobalConfig first to retrieve the original values and retain the fields that do not require modification. You cannot change the configured storage region by using this operation. After the update, query the configuration again to verify the changes.</para>
+        /// <para>When updating the observability configuration, first call GetGlobalConfig to retrieve the original values and retain the fields that do not require modification. You cannot change a configured storage region by using this operation. After the update, query the configuration again to verify the changes.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -21944,7 +21952,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>When updating the observability configuration, call GetGlobalConfig first to retrieve the original values and retain the fields that do not require modification. You cannot change the configured storage region by using this operation. After the update, query the configuration again to verify the changes.</para>
+        /// <para>When updating the observability configuration, first call GetGlobalConfig to retrieve the original values and retain the fields that do not require modification. You cannot change a configured storage region by using this operation. After the update, query the configuration again to verify the changes.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -22639,7 +22647,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The JsonConfig request parameter is a complex JSON configuration. We provide a utility class to help you with specific configuration examples. For more information, refer to <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
+        /// <para>The JsonConfig request parameter is a complex JSON configuration. A supporting utility class with specific configuration examples is provided to help you configure it. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -22738,7 +22746,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The JsonConfig request parameter is a complex JSON configuration. We provide a utility class to help you with specific configuration examples. For more information, refer to <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
+        /// <para>The JsonConfig request parameter is a complex JSON configuration. A supporting utility class with specific configuration examples is provided to help you configure it. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -22837,7 +22845,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The JsonConfig request parameter is a complex JSON configuration. We provide a utility class to help you with specific configuration examples. For more information, refer to <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
+        /// <para>The JsonConfig request parameter is a complex JSON configuration. A supporting utility class with specific configuration examples is provided to help you configure it. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -22860,7 +22868,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The JsonConfig request parameter is a complex JSON configuration. We provide a utility class to help you with specific configuration examples. For more information, refer to <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
+        /// <para>The JsonConfig request parameter is a complex JSON configuration. A supporting utility class with specific configuration examples is provided to help you configure it. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -23682,13 +23690,13 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Simulates an automatic response rule using samples to check whether each sample matches.</para>
+        /// <para>Simulates an automatic response rule by using samples to check whether each sample matches.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>You can simulate a new rule or temporarily adjust a saved rule. Simulation does not save the rule or execute actions.
-        /// When simulating by source ID, only the current snapshot is read. Therefore, the result for event update rules is UNKNOWN. To query historical match records, call ListResponseRuleExecutionLogs.</para>
+        /// When you simulate by source ID, only the current snapshot is read. Therefore, the result for event update rules is UNKNOWN. To query historical match records, call ListResponseRuleExecutionLogs.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -23786,13 +23794,13 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Simulates an automatic response rule using samples to check whether each sample matches.</para>
+        /// <para>Simulates an automatic response rule by using samples to check whether each sample matches.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>You can simulate a new rule or temporarily adjust a saved rule. Simulation does not save the rule or execute actions.
-        /// When simulating by source ID, only the current snapshot is read. Therefore, the result for event update rules is UNKNOWN. To query historical match records, call ListResponseRuleExecutionLogs.</para>
+        /// When you simulate by source ID, only the current snapshot is read. Therefore, the result for event update rules is UNKNOWN. To query historical match records, call ListResponseRuleExecutionLogs.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -23890,13 +23898,13 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Simulates an automatic response rule using samples to check whether each sample matches.</para>
+        /// <para>Simulates an automatic response rule by using samples to check whether each sample matches.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>You can simulate a new rule or temporarily adjust a saved rule. Simulation does not save the rule or execute actions.
-        /// When simulating by source ID, only the current snapshot is read. Therefore, the result for event update rules is UNKNOWN. To query historical match records, call ListResponseRuleExecutionLogs.</para>
+        /// When you simulate by source ID, only the current snapshot is read. Therefore, the result for event update rules is UNKNOWN. To query historical match records, call ListResponseRuleExecutionLogs.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -23914,13 +23922,13 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Simulates an automatic response rule using samples to check whether each sample matches.</para>
+        /// <para>Simulates an automatic response rule by using samples to check whether each sample matches.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>You can simulate a new rule or temporarily adjust a saved rule. Simulation does not save the rule or execute actions.
-        /// When simulating by source ID, only the current snapshot is read. Therefore, the result for event update rules is UNKNOWN. To query historical match records, call ListResponseRuleExecutionLogs.</para>
+        /// When you simulate by source ID, only the current snapshot is read. Therefore, the result for event update rules is UNKNOWN. To query historical match records, call ListResponseRuleExecutionLogs.</para>
         /// </description>
         /// 
         /// <param name="request">
