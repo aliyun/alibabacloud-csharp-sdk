@@ -3986,6 +3986,174 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>用户在云监控注册其他云的AK信息</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CreateUserCloudAccessRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateUserCloudAccessResponse
+        /// </returns>
+        public CreateUserCloudAccessResponse CreateUserCloudAccessWithOptions(CreateUserCloudAccessRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CloudAccessDesc))
+            {
+                query["CloudAccessDesc"] = request.CloudAccessDesc;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CloudAccessKey))
+            {
+                query["CloudAccessKey"] = request.CloudAccessKey;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CloudAccessSecret))
+            {
+                query["CloudAccessSecret"] = request.CloudAccessSecret;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CloudType))
+            {
+                query["CloudType"] = request.CloudType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CloudUserId))
+            {
+                query["CloudUserId"] = request.CloudUserId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.KmsKeyRegion))
+            {
+                query["KmsKeyRegion"] = request.KmsKeyRegion;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.KmsMainKeyId))
+            {
+                query["KmsMainKeyId"] = request.KmsMainKeyId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CreateUserCloudAccess",
+                Version = "2019-01-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CreateUserCloudAccessResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>用户在云监控注册其他云的AK信息</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CreateUserCloudAccessRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateUserCloudAccessResponse
+        /// </returns>
+        public async Task<CreateUserCloudAccessResponse> CreateUserCloudAccessWithOptionsAsync(CreateUserCloudAccessRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CloudAccessDesc))
+            {
+                query["CloudAccessDesc"] = request.CloudAccessDesc;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CloudAccessKey))
+            {
+                query["CloudAccessKey"] = request.CloudAccessKey;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CloudAccessSecret))
+            {
+                query["CloudAccessSecret"] = request.CloudAccessSecret;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CloudType))
+            {
+                query["CloudType"] = request.CloudType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CloudUserId))
+            {
+                query["CloudUserId"] = request.CloudUserId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.KmsKeyRegion))
+            {
+                query["KmsKeyRegion"] = request.KmsKeyRegion;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.KmsMainKeyId))
+            {
+                query["KmsMainKeyId"] = request.KmsMainKeyId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CreateUserCloudAccess",
+                Version = "2019-01-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CreateUserCloudAccessResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>用户在云监控注册其他云的AK信息</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CreateUserCloudAccessRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateUserCloudAccessResponse
+        /// </returns>
+        public CreateUserCloudAccessResponse CreateUserCloudAccess(CreateUserCloudAccessRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return CreateUserCloudAccessWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>用户在云监控注册其他云的AK信息</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CreateUserCloudAccessRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateUserCloudAccessResponse
+        /// </returns>
+        public async Task<CreateUserCloudAccessResponse> CreateUserCloudAccessAsync(CreateUserCloudAccessRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await CreateUserCloudAccessWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Defines the scope of monitoring data to export and returns a cursor value for the initial call to the BatchExport operation.</para>
         /// </summary>
         /// 
@@ -5106,7 +5274,7 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invokes the DeleteExporterRule API operation to delete export rules.</para>
+        /// <para>Invokes the DeleteExporterRule operation to delete data export rules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5154,7 +5322,7 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invokes the DeleteExporterRule API operation to delete export rules.</para>
+        /// <para>Invokes the DeleteExporterRule operation to delete data export rules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5202,7 +5370,7 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invokes the DeleteExporterRule API operation to delete export rules.</para>
+        /// <para>Invokes the DeleteExporterRule operation to delete data export rules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5226,7 +5394,7 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invokes the DeleteExporterRule API operation to delete export rules.</para>
+        /// <para>Invokes the DeleteExporterRule operation to delete data export rules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7394,6 +7562,126 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Deletes a specified resource report task by task UUID. The API rejects the deletion if the task is running or has succeeded.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteResourceReportTaskRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteResourceReportTaskResponse
+        /// </returns>
+        public DeleteResourceReportTaskResponse DeleteResourceReportTaskWithOptions(DeleteResourceReportTaskRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ReportTaskUuid))
+            {
+                query["ReportTaskUuid"] = request.ReportTaskUuid;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DeleteResourceReportTask",
+                Version = "2019-01-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DeleteResourceReportTaskResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes a specified resource report task by task UUID. The API rejects the deletion if the task is running or has succeeded.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteResourceReportTaskRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteResourceReportTaskResponse
+        /// </returns>
+        public async Task<DeleteResourceReportTaskResponse> DeleteResourceReportTaskWithOptionsAsync(DeleteResourceReportTaskRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ReportTaskUuid))
+            {
+                query["ReportTaskUuid"] = request.ReportTaskUuid;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DeleteResourceReportTask",
+                Version = "2019-01-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DeleteResourceReportTaskResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes a specified resource report task by task UUID. The API rejects the deletion if the task is running or has succeeded.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteResourceReportTaskRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteResourceReportTaskResponse
+        /// </returns>
+        public DeleteResourceReportTaskResponse DeleteResourceReportTask(DeleteResourceReportTaskRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return DeleteResourceReportTaskWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes a specified resource report task by task UUID. The API rejects the deletion if the task is running or has succeeded.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteResourceReportTaskRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteResourceReportTaskResponse
+        /// </returns>
+        public async Task<DeleteResourceReportTaskResponse> DeleteResourceReportTaskAsync(DeleteResourceReportTaskRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await DeleteResourceReportTaskWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Deletes site monitoring tasks.</para>
         /// </summary>
         /// 
@@ -7538,6 +7826,126 @@ namespace AlibabaCloud.SDK.Cms20190101
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await DeleteSiteMonitorsWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes a registered third-party cloud access configuration in CloudMonitor. The deletion fails if the configuration is still referenced by data access tasks of other cloud providers.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteUserCloudAccessRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteUserCloudAccessResponse
+        /// </returns>
+        public DeleteUserCloudAccessResponse DeleteUserCloudAccessWithOptions(DeleteUserCloudAccessRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CloudAccessId))
+            {
+                query["CloudAccessId"] = request.CloudAccessId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DeleteUserCloudAccess",
+                Version = "2019-01-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DeleteUserCloudAccessResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes a registered third-party cloud access configuration in CloudMonitor. The deletion fails if the configuration is still referenced by data access tasks of other cloud providers.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteUserCloudAccessRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteUserCloudAccessResponse
+        /// </returns>
+        public async Task<DeleteUserCloudAccessResponse> DeleteUserCloudAccessWithOptionsAsync(DeleteUserCloudAccessRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CloudAccessId))
+            {
+                query["CloudAccessId"] = request.CloudAccessId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DeleteUserCloudAccess",
+                Version = "2019-01-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DeleteUserCloudAccessResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes a registered third-party cloud access configuration in CloudMonitor. The deletion fails if the configuration is still referenced by data access tasks of other cloud providers.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteUserCloudAccessRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteUserCloudAccessResponse
+        /// </returns>
+        public DeleteUserCloudAccessResponse DeleteUserCloudAccess(DeleteUserCloudAccessRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return DeleteUserCloudAccessWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes a registered third-party cloud access configuration in CloudMonitor. The deletion fails if the configuration is still referenced by data access tasks of other cloud providers.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteUserCloudAccessRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteUserCloudAccessResponse
+        /// </returns>
+        public async Task<DeleteUserCloudAccessResponse> DeleteUserCloudAccessAsync(DeleteUserCloudAccessRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await DeleteUserCloudAccessWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -17206,6 +17614,158 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Retrieves the packet capture data generated during the execution of a site monitoring task.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeSiteMonitorExecutionPackageRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeSiteMonitorExecutionPackageResponse
+        /// </returns>
+        public DescribeSiteMonitorExecutionPackageResponse DescribeSiteMonitorExecutionPackageWithOptions(DescribeSiteMonitorExecutionPackageRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EndTime))
+            {
+                query["EndTime"] = request.EndTime;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ProbeIp))
+            {
+                query["ProbeIp"] = request.ProbeIp;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StartTime))
+            {
+                query["StartTime"] = request.StartTime;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TaskId))
+            {
+                query["TaskId"] = request.TaskId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TransactionId))
+            {
+                query["TransactionId"] = request.TransactionId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DescribeSiteMonitorExecutionPackage",
+                Version = "2019-01-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DescribeSiteMonitorExecutionPackageResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the packet capture data generated during the execution of a site monitoring task.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeSiteMonitorExecutionPackageRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeSiteMonitorExecutionPackageResponse
+        /// </returns>
+        public async Task<DescribeSiteMonitorExecutionPackageResponse> DescribeSiteMonitorExecutionPackageWithOptionsAsync(DescribeSiteMonitorExecutionPackageRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EndTime))
+            {
+                query["EndTime"] = request.EndTime;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ProbeIp))
+            {
+                query["ProbeIp"] = request.ProbeIp;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StartTime))
+            {
+                query["StartTime"] = request.StartTime;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TaskId))
+            {
+                query["TaskId"] = request.TaskId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TransactionId))
+            {
+                query["TransactionId"] = request.TransactionId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DescribeSiteMonitorExecutionPackage",
+                Version = "2019-01-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DescribeSiteMonitorExecutionPackageResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the packet capture data generated during the execution of a site monitoring task.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeSiteMonitorExecutionPackageRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeSiteMonitorExecutionPackageResponse
+        /// </returns>
+        public DescribeSiteMonitorExecutionPackageResponse DescribeSiteMonitorExecutionPackage(DescribeSiteMonitorExecutionPackageRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return DescribeSiteMonitorExecutionPackageWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the packet capture data generated during the execution of a site monitoring task.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeSiteMonitorExecutionPackageRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeSiteMonitorExecutionPackageResponse
+        /// </returns>
+        public async Task<DescribeSiteMonitorExecutionPackageResponse> DescribeSiteMonitorExecutionPackageAsync(DescribeSiteMonitorExecutionPackageRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await DescribeSiteMonitorExecutionPackageWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Queries the details of all carrier detection points by calling the DescribeSiteMonitorISPCityList operation.</para>
         /// </summary>
         /// 
@@ -20766,6 +21326,134 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>获取拨测使用的文件的上传URL</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetSyntheticFileUploadURLRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetSyntheticFileUploadURLResponse
+        /// </returns>
+        public GetSyntheticFileUploadURLResponse GetSyntheticFileUploadURLWithOptions(GetSyntheticFileUploadURLRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FileName))
+            {
+                query["FileName"] = request.FileName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FileType))
+            {
+                query["FileType"] = request.FileType;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetSyntheticFileUploadURL",
+                Version = "2019-01-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetSyntheticFileUploadURLResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>获取拨测使用的文件的上传URL</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetSyntheticFileUploadURLRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetSyntheticFileUploadURLResponse
+        /// </returns>
+        public async Task<GetSyntheticFileUploadURLResponse> GetSyntheticFileUploadURLWithOptionsAsync(GetSyntheticFileUploadURLRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FileName))
+            {
+                query["FileName"] = request.FileName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FileType))
+            {
+                query["FileType"] = request.FileType;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetSyntheticFileUploadURL",
+                Version = "2019-01-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetSyntheticFileUploadURLResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>获取拨测使用的文件的上传URL</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetSyntheticFileUploadURLRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetSyntheticFileUploadURLResponse
+        /// </returns>
+        public GetSyntheticFileUploadURLResponse GetSyntheticFileUploadURL(GetSyntheticFileUploadURLRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return GetSyntheticFileUploadURLWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>获取拨测使用的文件的上传URL</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetSyntheticFileUploadURLRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetSyntheticFileUploadURLResponse
+        /// </returns>
+        public async Task<GetSyntheticFileUploadURLResponse> GetSyntheticFileUploadURLAsync(GetSyntheticFileUploadURLRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await GetSyntheticFileUploadURLWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Installs the CloudMonitor agent on a specified Alibaba Cloud host.</para>
         /// </summary>
         /// 
@@ -22796,6 +23484,134 @@ namespace AlibabaCloud.SDK.Cms20190101
             return await ModifySiteMonitorWithOptionsAsync(request, runtime);
         }
 
+        /// <term><b>Deprecated</b></term>
+        /// 
+        /// OpenAPI OpenCmsService is deprecated
+        /// 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Activates the pay-as-you-go CloudMonitor service and returns the order ID upon successful activation.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// OpenCmsServiceRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// OpenCmsServiceResponse
+        /// </returns>
+        [Obsolete("OpenAPI OpenCmsService is deprecated")]
+        // Deprecated
+        public OpenCmsServiceResponse OpenCmsServiceWithOptions(OpenCmsServiceRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "OpenCmsService",
+                Version = "2019-01-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<OpenCmsServiceResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Deprecated</b></term>
+        /// 
+        /// OpenAPI OpenCmsService is deprecated
+        /// 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Activates the pay-as-you-go CloudMonitor service and returns the order ID upon successful activation.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// OpenCmsServiceRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// OpenCmsServiceResponse
+        /// </returns>
+        [Obsolete("OpenAPI OpenCmsService is deprecated")]
+        // Deprecated
+        public async Task<OpenCmsServiceResponse> OpenCmsServiceWithOptionsAsync(OpenCmsServiceRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "OpenCmsService",
+                Version = "2019-01-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<OpenCmsServiceResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Deprecated</b></term>
+        /// 
+        /// OpenAPI OpenCmsService is deprecated
+        /// 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Activates the pay-as-you-go CloudMonitor service and returns the order ID upon successful activation.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// OpenCmsServiceRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// OpenCmsServiceResponse
+        /// </returns>
+        [Obsolete("OpenAPI OpenCmsService is deprecated")]
+        // Deprecated
+        public OpenCmsServiceResponse OpenCmsService(OpenCmsServiceRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return OpenCmsServiceWithOptions(request, runtime);
+        }
+
+        /// <term><b>Deprecated</b></term>
+        /// 
+        /// OpenAPI OpenCmsService is deprecated
+        /// 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Activates the pay-as-you-go CloudMonitor service and returns the order ID upon successful activation.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// OpenCmsServiceRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// OpenCmsServiceResponse
+        /// </returns>
+        [Obsolete("OpenAPI OpenCmsService is deprecated")]
+        // Deprecated
+        public async Task<OpenCmsServiceResponse> OpenCmsServiceAsync(OpenCmsServiceRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await OpenCmsServiceWithOptionsAsync(request, runtime);
+        }
+
         /// <term><b>Summary:</b></term>
         /// <summary>
         /// <para>Creates or modifies an alert contact.</para>
@@ -24220,7 +25036,7 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>Currently, only Simple Log Service (SLS) is supported. Export to more Alibaba Cloud services will be supported in the future.</para>
+        /// <para>Currently, only Simple Log Service (SLS) is supported. More services will be supported for export in the future.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -24287,7 +25103,7 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>Currently, only Simple Log Service (SLS) is supported. Export to more Alibaba Cloud services will be supported in the future.</para>
+        /// <para>Currently, only Simple Log Service (SLS) is supported. More services will be supported for export in the future.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -24354,7 +25170,7 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>Currently, only Simple Log Service (SLS) is supported. Export to more Alibaba Cloud services will be supported in the future.</para>
+        /// <para>Currently, only Simple Log Service (SLS) is supported. More services will be supported for export in the future.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -24385,7 +25201,7 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>Currently, only Simple Log Service (SLS) is supported. Export to more Alibaba Cloud services will be supported in the future.</para>
+        /// <para>Currently, only Simple Log Service (SLS) is supported. More services will be supported for export in the future.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -26386,6 +27202,134 @@ namespace AlibabaCloud.SDK.Cms20190101
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await RemoveTagsWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Checks and registers the uploaded CA certificate file for site monitoring after the upload is complete.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ReportSyntheticFileUploadedRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ReportSyntheticFileUploadedResponse
+        /// </returns>
+        public ReportSyntheticFileUploadedResponse ReportSyntheticFileUploadedWithOptions(ReportSyntheticFileUploadedRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FileName))
+            {
+                query["FileName"] = request.FileName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FileType))
+            {
+                query["FileType"] = request.FileType;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ReportSyntheticFileUploaded",
+                Version = "2019-01-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ReportSyntheticFileUploadedResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Checks and registers the uploaded CA certificate file for site monitoring after the upload is complete.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ReportSyntheticFileUploadedRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ReportSyntheticFileUploadedResponse
+        /// </returns>
+        public async Task<ReportSyntheticFileUploadedResponse> ReportSyntheticFileUploadedWithOptionsAsync(ReportSyntheticFileUploadedRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FileName))
+            {
+                query["FileName"] = request.FileName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FileType))
+            {
+                query["FileType"] = request.FileType;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ReportSyntheticFileUploaded",
+                Version = "2019-01-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ReportSyntheticFileUploadedResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Checks and registers the uploaded CA certificate file for site monitoring after the upload is complete.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ReportSyntheticFileUploadedRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ReportSyntheticFileUploadedResponse
+        /// </returns>
+        public ReportSyntheticFileUploadedResponse ReportSyntheticFileUploaded(ReportSyntheticFileUploadedRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return ReportSyntheticFileUploadedWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Checks and registers the uploaded CA certificate file for site monitoring after the upload is complete.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ReportSyntheticFileUploadedRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ReportSyntheticFileUploadedResponse
+        /// </returns>
+        public async Task<ReportSyntheticFileUploadedResponse> ReportSyntheticFileUploadedAsync(ReportSyntheticFileUploadedRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await ReportSyntheticFileUploadedWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
