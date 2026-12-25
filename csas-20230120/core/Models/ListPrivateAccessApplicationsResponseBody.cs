@@ -41,10 +41,10 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             public string ApplicationId { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether the application is automatically created. Valid values:</para>
+            /// <para>Specifies whether the application is created by automatic creation. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>0: Manual creation.</description></item>
-            /// <item><description>1: Automatic creation.</description></item>
+            /// <item><description>0: The application is manually created.</description></item>
+            /// <item><description>1: The application is automatically created.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -57,8 +57,8 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             /// <summary>
             /// <para>The browser access mode. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>Enabled</b>: enabled.</description></item>
-            /// <item><description><b>Disabled</b>: disabled.</description></item>
+            /// <item><description><b>Enabled</b>: Enabled.</description></item>
+            /// <item><description><b>Disabled</b>: Disabled.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -71,8 +71,8 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             /// <summary>
             /// <para>The configuration mode. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>Empty string: default mode.</description></item>
-            /// <item><description>Precise: precise mode.</description></item>
+            /// <item><description>Empty string: The default mode.</description></item>
+            /// <item><description>Precise: The precise mode.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -110,7 +110,14 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>The health check configuration. This parameter contains valid configurations only when the health check mode is set to Continuous.</para>
+            /// <para>The list of download control policy IDs associated with the application.</para>
+            /// </summary>
+            [NameInMap("DownloadControlPolicyIds")]
+            [Validation(Required=false)]
+            public List<string> DownloadControlPolicyIds { get; set; }
+
+            /// <summary>
+            /// <para>The health check configuration. This parameter contains valid configurations only when the health check mode is Continuous.</para>
             /// </summary>
             [NameInMap("HealthCheckConfig")]
             [Validation(Required=false)]
@@ -119,8 +126,8 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             /// <summary>
             /// <para>The health check mode. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>OnAccess: check upon access.</description></item>
-            /// <item><description>Continuous: continuous check.</description></item>
+            /// <item><description>OnAccess: checks upon access.</description></item>
+            /// <item><description>Continuous: continuous checks.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -168,7 +175,7 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             public List<string> PolicyIds { get; set; }
 
             /// <summary>
-            /// <para>The port ranges of the private access application. Multiple port ranges cannot be duplicate or overlap.</para>
+            /// <para>The port ranges of the private access application. Multiple port ranges cannot overlap or be duplicates.</para>
             /// </summary>
             [NameInMap("PortRanges")]
             [Validation(Required=false)]
@@ -244,8 +251,8 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             /// <summary>
             /// <para>The status of the private access application. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>Enabled</b>: enabled</description></item>
-            /// <item><description><b>Disabled</b>: disabled</description></item>
+            /// <item><description><b>Enabled</b>: Enabled.</description></item>
+            /// <item><description><b>Disabled</b>: Disabled.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

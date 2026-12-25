@@ -171,7 +171,7 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             public string Department { get; set; }
 
             /// <summary>
-            /// <para>The ownership of the terminal device. Valid values:</para>
+            /// <para>The ownership of the endpoint device. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>Personal</b>: Personal device.</description></item>
             /// <item><description><b>Company</b>: Corporate device.</description></item>
@@ -223,14 +223,14 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             public string DeviceTag { get; set; }
 
             /// <summary>
-            /// <para>The terminal device operating system type. Valid values:</para>
+            /// <para>The operating system type of the endpoint device. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>Windows</b>: Windows.</description></item>
             /// <item><description><b>macOS</b>: macOS.</description></item>
             /// <item><description><b>Linux</b>: Linux.</description></item>
             /// <item><description><b>Android</b>: Android.</description></item>
             /// <item><description><b>iOS</b>: iOS.</description></item>
-            /// <item><description><b>Windows_Wuying</b>: Wuying cloud desktop.</description></item>
+            /// <item><description><b>Windows_Wuying</b>: WUYING Workspace.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -261,7 +261,7 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             public string Disk { get; set; }
 
             /// <summary>
-            /// <para>The disk encryption status of the user endpoint device. Valid values: Unsupported (encryption is not supported), Unencrypted (not encrypted), Encrypting (encrypting), Encrypted (encrypted), and EncryptFailed (encryption failed). If the status is not reported, null, or unknown, Unencrypted is returned.</para>
+            /// <para>The disk encryption status of the user endpoint device. Valid values: Unsupported (not supported), Unencrypted (not encrypted), Encrypting (encrypting), Encrypted (encrypted), and EncryptFailed (encryption failed). If the status is not reported, is null, or is unknown, Unencrypted is returned.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Unsupported</para>
@@ -274,7 +274,7 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             /// <para>The reason why disk encryption failed or is not supported on the user endpoint device. This reason is returned only when DiskEncryptStatus is Unsupported or EncryptFailed. For other statuses, an empty string is returned. Maximum length: 512 characters.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>The current operating system version does not support BitLocker.</para>
+            /// <para>The current operating system version does not support BitLocker</para>
             /// </summary>
             [NameInMap("DiskEncryptStatusReason")]
             [Validation(Required=false)]
@@ -343,7 +343,7 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             public string IaStatus { get; set; }
 
             /// <summary>
-            /// <para>The internal IP address of the terminal device.</para>
+            /// <para>The internal IP address of the endpoint device.</para>
             /// 
             /// <b>Example:</b>
             /// <para>192.168.XX.XX</para>
@@ -353,7 +353,7 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             public string InnerIP { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the device is joined to an AD domain.</para>
+            /// <para>Indicates whether the device is added to an Active Directory (AD) domain.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -363,7 +363,7 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             public bool? JoinAdDomain { get; set; }
 
             /// <summary>
-            /// <para>The MAC address of the terminal device.</para>
+            /// <para>The MAC address of the endpoint device.</para>
             /// 
             /// <b>Example:</b>
             /// <para>00:16:XX:XX:7c:46</para>
@@ -405,14 +405,14 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             public string NacStatus { get; set; }
 
             /// <summary>
-            /// <para>The list of network interfaces.</para>
+            /// <para>The list of network interface cards (NICs) on the endpoint.</para>
             /// </summary>
             [NameInMap("NetInterfaceInfo")]
             [Validation(Required=false)]
             public List<ListUserDevicesResponseBodyDevicesNetInterfaceInfo> NetInterfaceInfo { get; set; }
             public class ListUserDevicesResponseBodyDevicesNetInterfaceInfo : TeaModel {
                 /// <summary>
-                /// <para>The MAC address of the network interface.</para>
+                /// <para>The MAC address of the NIC.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>00:16:XX:XX:7c:46</para>
@@ -422,7 +422,7 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
                 public string Mac { get; set; }
 
                 /// <summary>
-                /// <para>The name of the network interface.</para>
+                /// <para>The name of the NIC. Windows returns the device description of the NIC, while macOS and Linux return the network interface name.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>eth0</para>
@@ -491,8 +491,8 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             /// <summary>
             /// <para>Specifies whether sharing is enabled for the device. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>true</b>: Sharing is enabled.</description></item>
-            /// <item><description><b>false</b>: Sharing is disabled.</description></item>
+            /// <item><description><b>true</b>: Enabled.</description></item>
+            /// <item><description><b>false</b>: Disabled.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -553,7 +553,7 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             public string SnSystem { get; set; }
 
             /// <summary>
-            /// <para>The logon IP address of the terminal device.</para>
+            /// <para>The logon IP address of the endpoint.</para>
             /// 
             /// <b>Example:</b>
             /// <para>11.49.XX.XX</para>
@@ -563,7 +563,7 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             public string SrcIP { get; set; }
 
             /// <summary>
-            /// <para>The last online time of the terminal device, in the YYYY-MM-DD HH:mm:ss format.</para>
+            /// <para>The last time the endpoint was online, in the YYYY-MM-DD HH:mm:ss format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2023-08-24 19:04:42</para>
@@ -583,10 +583,10 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             public string Username { get; set; }
 
             /// <summary>
-            /// <para>The name of the office area.</para>
+            /// <para>The name of the office zone.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Test office area</para>
+            /// <para>Test Office Zone</para>
             /// </summary>
             [NameInMap("Workshop")]
             [Validation(Required=false)]
@@ -605,7 +605,7 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of terminal devices.</para>
+        /// <para>The total number of endpoints.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

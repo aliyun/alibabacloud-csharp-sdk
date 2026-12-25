@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
 {
     public class ListPrivateAccessTagsRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the internal access application. You can obtain the application ID by calling the following operations:</para>
+        /// <para>The ID of the private access application. You can obtain the value from the following operations:</para>
         /// <list type="bullet">
-        /// <item><description><a href="~~ListPrivateAccessApplications~~">ListPrivateAccessApplications</a>: queries all internal access applications.</description></item>
-        /// <item><description><a href="~~CreatePrivateAccessApplication~~">CreatePrivateAccessApplication</a>: creates an internal access application.</description></item>
+        /// <item><description><a href="~~ListPrivateAccessApplications~~">ListPrivateAccessApplications</a>: List private access applications.</description></item>
+        /// <item><description><a href="~~CreatePrivateAccessApplication~~">CreatePrivateAccessApplication</a>: Create a private access application.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
         public string ApplicationId { get; set; }
 
         /// <summary>
-        /// <para>The page number. Valid values: 1 to 10000.</para>
+        /// <para>The page number for paging in a paged query. Valid values: 1 to 10000.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -35,7 +35,7 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
         public int? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>The name of the internal access tag. The name must be 1 to 128 characters in length and can contain letters, digits, periods (.), underscores (_), and hyphens (-).</para>
+        /// <para>The name of the private access tag. The name must be 1 to 128 characters in length, and can contain Chinese characters, uppercase and lowercase letters, digits, periods (.), underscores (_), and hyphens (-).</para>
         /// 
         /// <b>Example:</b>
         /// <para>tag_name</para>
@@ -45,7 +45,7 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page. Valid values: 1 to 1000.</para>
+        /// <para>The page size Settings for paging in a paged query. Valid values: 1 to 1000.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -56,10 +56,10 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The ID of the internal access policy. You can obtain the policy ID by calling the following operations:</para>
+        /// <para>The ID of the private access policy. You can obtain the value from the following operations:</para>
         /// <list type="bullet">
-        /// <item><description><a href="~~ListPrivateAccessPolices~~">ListPrivateAccessPolices</a>: queries all internal access policies.</description></item>
-        /// <item><description><a href="~~CreatePrivateAccessPolicy~~">CreatePrivateAccessPolicy</a>: creates an internal access policy.</description></item>
+        /// <item><description><a href="~~ListPrivateAccessPolices~~">ListPrivateAccessPolices</a>: List private access policies.</description></item>
+        /// <item><description><a href="~~CreatePrivateAccessPolicy~~">CreatePrivateAccessPolicy</a>: Create a private access policy.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
         public string PolicyId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable the simple query mode. A value of true specifies that policy IDs are not queried.</para>
+        /// <para>Specifies whether to enable the simple query mode. A value of true indicates that the PolicyId field is not queried.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
         public bool? SimpleMode { get; set; }
 
         /// <summary>
-        /// <para>The IDs of internal access tags. You can specify up to 100 tag IDs.</para>
+        /// <para>The IDs of the private access tags. You can specify up to 100 private access tag IDs.</para>
         /// </summary>
         [NameInMap("TagIds")]
         [Validation(Required=false)]

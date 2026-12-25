@@ -10,8 +10,6 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
 {
     public class TypedAIAsset : TeaModel {
         /// <summary>
-        /// <para>The MCP access type. Valid values: local_process for local processes, remote_service for remote services, and unknown for undetermined.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>local_process</para>
         /// </summary>
@@ -20,8 +18,6 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
         public string AccessType { get; set; }
 
         /// <summary>
-        /// <para>The database primary key of the agent instance associated with the leaf asset, returned as a decimal string. This value can be 0 when not associated, and can also be 0 in the agent&quot;s own details. This field is not returned in aggregation lists.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>1234567890123456789</para>
         /// </summary>
@@ -30,8 +26,6 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
         public string AgentId { get; set; }
 
         /// <summary>
-        /// <para>The configuration path where the LLM, MCP, or tool declaration is located. This is not a skill package identifier. This field may be returned in instance details but is not returned in aggregated lists.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>/home/example/.config/example-agent/config.json</para>
         /// </summary>
@@ -40,18 +34,14 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
         public string ConfigPath { get; set; }
 
         /// <summary>
-        /// <para>The description text collected for the MCP, tool, or skill. This field is not returned if missing, and aggregated lists only return descriptions that are consistent within the group.</para>
-        /// 
         /// <b>Example:</b>
-        /// <para>Read and organize documents in the specified directory</para>
+        /// <para>读取并整理指定目录中的文档。</para>
         /// </summary>
         [NameInMap("Description")]
         [Validation(Required=false)]
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The configured service endpoint for the LLM model service or remote MCP. This field may be absent for local stdio MCP and does not indicate a successful connection or actual invocation.</para>
-        /// 
         /// <b>Example:</b>
         /// <para><a href="https://api.example.com/v1">https://api.example.com/v1</a></para>
         /// </summary>
@@ -60,8 +50,6 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
         public string Endpoint { get; set; }
 
         /// <summary>
-        /// <para>The classification of the LLM service endpoint. Valid values: official for official services, third_party for third-party services, and unknown for undetermined. This classification does not represent a security detection conclusion.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>official</para>
         /// </summary>
@@ -70,8 +58,6 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
         public string EndpointType { get; set; }
 
         /// <summary>
-        /// <para>The time when the asset instance was first observed. The value is a database datetime string that may include six decimal places for seconds. The returned value does not include a unified time zone indicator. This field is not returned in aggregated lists.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>2026-10-16 10:30:00.000000</para>
         /// </summary>
@@ -80,8 +66,6 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
         public string FirstSeen { get; set; }
 
         /// <summary>
-        /// <para>The installation form of the agent, such as desktop_app, ide_extension, cli, or sdk. This does not refer to endpoint operating systems like Windows or macOS. The specific value depends on the instance identification result.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>cli</para>
         /// </summary>
@@ -90,8 +74,6 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
         public string Form { get; set; }
 
         /// <summary>
-        /// <para>The database primary key of the table where the asset instance is located, returned as a decimal string to prevent precision loss for large integers. This is not the asset aggregation key AssetKey, and this instance field is not returned in aggregation lists.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>1234567890123456789</para>
         /// </summary>
@@ -100,8 +82,6 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
         public string Id { get; set; }
 
         /// <summary>
-        /// <para>The collected product identity clues, grouped by identifier type. These are used to assist identification and do not authenticate signatures, publishers, or file contents for security.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>{&quot;macos_bundle_id&quot;:[&quot;com.example.agent&quot;],&quot;npm_package&quot;:[&quot;@example/agent-cli&quot;]}</para>
         /// </summary>
@@ -110,8 +90,6 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
         public TypedAIAssetIdentityIdentifiers IdentityIdentifiers { get; set; }
         public class TypedAIAssetIdentityIdentifiers : TeaModel {
             /// <summary>
-            /// <para>The array of application names declared in the desktop application manifest.</para>
-            /// 
             /// <b>Example:</b>
             /// <para>[&quot;Example Agent&quot;]</para>
             /// </summary>
@@ -120,8 +98,6 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             public List<string> DesktopManifestName { get; set; }
 
             /// <summary>
-            /// <para>The array of plugin IDs declared in the JetBrains plugin manifest.</para>
-            /// 
             /// <b>Example:</b>
             /// <para>[&quot;com.example.agent.plugin&quot;]</para>
             /// </summary>
@@ -130,8 +106,6 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             public List<string> JetbrainsPluginId { get; set; }
 
             /// <summary>
-            /// <para>The array of macOS application bundle identifiers. This describes the collected product identity clues and does not indicate that the signature has been verified.</para>
-            /// 
             /// <b>Example:</b>
             /// <para>[&quot;com.example.agent&quot;]</para>
             /// </summary>
@@ -140,8 +114,6 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             public List<string> MacosBundleId { get; set; }
 
             /// <summary>
-            /// <para>The array of npm package names. Scoped packages retain the @scope/name format.</para>
-            /// 
             /// <b>Example:</b>
             /// <para>[&quot;@example/agent-cli&quot;]</para>
             /// </summary>
@@ -150,8 +122,6 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             public List<string> NpmPackage { get; set; }
 
             /// <summary>
-            /// <para>The array of product name and company name combinations in Windows PE version resources. This is not a file hash or a verified signature identity.</para>
-            /// 
             /// <b>Example:</b>
             /// <para>[{&quot;product_name&quot;:&quot;Example Agent&quot;,&quot;company_name&quot;:&quot;Example Corp&quot;}]</para>
             /// </summary>
@@ -160,8 +130,6 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             public List<TypedAIAssetIdentityIdentifiersPeProductIdentity> PeProductIdentity { get; set; }
             public class TypedAIAssetIdentityIdentifiersPeProductIdentity : TeaModel {
                 /// <summary>
-                /// <para>The CompanyName field of the Windows PE version resource. This is not a certified vendor identity.</para>
-                /// 
                 /// <b>Example:</b>
                 /// <para>Example Corp</para>
                 /// </summary>
@@ -170,8 +138,6 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
                 public string CompanyName { get; set; }
 
                 /// <summary>
-                /// <para>The ProductName field of the Windows PE version resource.</para>
-                /// 
                 /// <b>Example:</b>
                 /// <para>Example Agent</para>
                 /// </summary>
@@ -182,8 +148,6 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             }
 
             /// <summary>
-            /// <para>The array of Python package distribution names. This is used for product identity recognition and is not a list of imported module names.</para>
-            /// 
             /// <b>Example:</b>
             /// <para>[&quot;example-agent-sdk&quot;]</para>
             /// </summary>
@@ -192,8 +156,6 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             public List<string> PypiPackage { get; set; }
 
             /// <summary>
-            /// <para>The array of VS Code extension identifiers, typically the publisher name and extension name connected by a dot.</para>
-            /// 
             /// <b>Example:</b>
             /// <para>[&quot;example.agent-assistant&quot;]</para>
             /// </summary>
@@ -202,8 +164,6 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             public List<string> VscodeExtensionId { get; set; }
 
             /// <summary>
-            /// <para>The array of Windows AppX/MSIX manifest identities, where each item provides both the package name and publisher. This does not indicate that the publisher signature is verified.</para>
-            /// 
             /// <b>Example:</b>
             /// <para>[{&quot;name&quot;:&quot;Example.Agent&quot;,&quot;publisher&quot;:&quot;CN=Example Corp, O=Example Corp, C=US&quot;}]</para>
             /// </summary>
@@ -212,8 +172,6 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             public List<TypedAIAssetIdentityIdentifiersWindowsAppxIdentity> WindowsAppxIdentity { get; set; }
             public class TypedAIAssetIdentityIdentifiersWindowsAppxIdentity : TeaModel {
                 /// <summary>
-                /// <para>The original package name of the Windows AppX/MSIX manifest Identity.Name.</para>
-                /// 
                 /// <b>Example:</b>
                 /// <para>Example.Agent</para>
                 /// </summary>
@@ -222,8 +180,6 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
                 public string Name { get; set; }
 
                 /// <summary>
-                /// <para>The publisher string of the Windows AppX/MSIX manifest Identity.Publisher. This is not equivalent to the signature verification result.</para>
-                /// 
                 /// <b>Example:</b>
                 /// <para>CN=Example Corp, O=Example Corp, C=US</para>
                 /// </summary>
@@ -234,8 +190,6 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             }
 
             /// <summary>
-            /// <para>The array of Windows app package family names, which includes the package name and publisher ID suffix. This is not the application installation path.</para>
-            /// 
             /// <b>Example:</b>
             /// <para>[&quot;Example.Agent_123456789abcd&quot;]</para>
             /// </summary>
@@ -246,8 +200,6 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
         }
 
         /// <summary>
-        /// <para>The installation path of the agent instance. This field is used only for instance details, is not returned in aggregation lists, and is not applicable to other asset types.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>/opt/example-agent</para>
         /// </summary>
@@ -256,8 +208,6 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
         public string InstallPath { get; set; }
 
         /// <summary>
-        /// <para>The instance identity installed or declared within the endpoint, calculated by the script based on asset type, ownership, and location. The identity scope must still include the tenant and endpoint, and it cannot serve as a globally unique ID across endpoints. This field is not returned in aggregation lists.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>sha256:70e28ce51d55863f2ac5bb81efcee54026ff9fdde9b52346c659f4e24017e7f6</para>
         /// </summary>
@@ -266,8 +216,6 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
         public string InstanceLocalId { get; set; }
 
         /// <summary>
-        /// <para>The latest successful inspection time of the current skill content. This field is empty or not returned when there are no saved successful inspection records. The value is a database datetime string without a unified time zone indicator. This field is not returned in aggregated lists.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>2026-10-16 10:30:00.000000</para>
         /// </summary>
@@ -276,8 +224,6 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
         public string LastCheckTime { get; set; }
 
         /// <summary>
-        /// <para>The database ID of the latest inspection task associated with the current skill content, returned as a decimal numeric string. This can be 0 if no task is associated. The presence of a task ID does not indicate that the inspection is complete. This field is not returned in aggregated lists.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>1234567890123456791</para>
         /// </summary>
@@ -286,8 +232,6 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
         public string LastDetectTaskId { get; set; }
 
         /// <summary>
-        /// <para>The time when the asset instance was most recently observed. The value is a database datetime string that may include six decimal places for seconds. This is not the page query time. This field is not returned in aggregated lists.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>2026-10-16 11:30:00.000000</para>
         /// </summary>
@@ -296,8 +240,6 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
         public string LastSeen { get; set; }
 
         /// <summary>
-        /// <para>The array of static identification evidence tags matched by the agent, which may include model_call, tool_call, autonomous_execution, state_management, and agent_declaration. This does not indicate actual execution or security certification.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>[&quot;model_call&quot;,&quot;tool_call&quot;]</para>
         /// </summary>
@@ -306,8 +248,6 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
         public List<string> MatchedRules { get; set; }
 
         /// <summary>
-        /// <para>The database primary key of the MCP instance associated with the tool, returned as a decimal string. This value can be 0 when not associated with an MCP, and is not applicable to other asset types. This field is not returned in aggregation lists.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>1234567890123456790</para>
         /// </summary>
@@ -316,8 +256,6 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
         public string McpId { get; set; }
 
         /// <summary>
-        /// <para>The agent product code. Refer to the identification rule product catalog for specific values. This field is not returned when not applicable, unidentified, or when aggregation properties are inconsistent.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>example_agent</para>
         /// </summary>
@@ -326,8 +264,6 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
         public string ProductCode { get; set; }
 
         /// <summary>
-        /// <para>The provider identifier matched by the service endpoint and provider directory. This may not be returned if no match is found and is not the product code of the associated agent.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>example_provider</para>
         /// </summary>
@@ -336,8 +272,6 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
         public string ProviderId { get; set; }
 
         /// <summary>
-        /// <para>The provider display name of the tool, which is generated from the associated MCP, agent, or declaration source. This is not a proof of security or trust.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>Example MCP</para>
         /// </summary>
@@ -346,18 +280,14 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
         public string ProviderName { get; set; }
 
         /// <summary>
-        /// <para>The Chinese display name of the service provider. The directory name is preferred, but a name parsed from the service endpoint may be used if no match is found. The presence of this field does not indicate that the service provider is identified.</para>
-        /// 
         /// <b>Example:</b>
-        /// <para>Sample model service provider</para>
+        /// <para>示例模型服务商</para>
         /// </summary>
         [NameInMap("ProviderNameCn")]
         [Validation(Required=false)]
         public string ProviderNameCn { get; set; }
 
         /// <summary>
-        /// <para>The English display name of the service provider. The directory name is preferred, but a name parsed from the service endpoint may be used if no match is found. The presence of this field does not indicate that the service provider is identified.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>Example Model Provider</para>
         /// </summary>
@@ -366,8 +296,6 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
         public string ProviderNameEn { get; set; }
 
         /// <summary>
-        /// <para>The declared provider type of the tool. Valid values: mcp, agent, software, file, or unknown. This describes the declaration source and does not represent the actual caller, authorization status, or vendor identity.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>mcp</para>
         /// </summary>
@@ -376,8 +304,6 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
         public string ProviderType { get; set; }
 
         /// <summary>
-        /// <para>The static identification evidence for the agent, listing source locations and evidence text grouped by identification tags. This is not a runtime audit record, and instance-level evidence is not returned in aggregation lists.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>{&quot;model_call&quot;:[{&quot;source_path&quot;:&quot;/opt/example-agent/model.py&quot;}]}</para>
         /// </summary>
@@ -386,8 +312,6 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
         public TypedAIAssetRecognitionEvidence RecognitionEvidence { get; set; }
         public class TypedAIAssetRecognitionEvidence : TeaModel {
             /// <summary>
-            /// <para>The array of evidence for explicit declarations of agent roles, capabilities, or usage methods. The declaration content itself does not constitute security certification.</para>
-            /// 
             /// <b>Example:</b>
             /// <para>[{&quot;source_path&quot;:&quot;/opt/example-agent/package.json&quot;,&quot;content&quot;:&quot;An AI agent that plans tasks and uses configured tools.&quot;}]</para>
             /// </summary>
@@ -396,8 +320,6 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             public List<TypedAIAssetRecognitionEvidenceAgentDeclaration> AgentDeclaration { get; set; }
             public class TypedAIAssetRecognitionEvidenceAgentDeclaration : TeaModel {
                 /// <summary>
-                /// <para>The collected declaration text related to the identification evidence, currently used mainly for agent_declaration. Other identification evidence may not return content. This should not be interpreted as an actual execution log.</para>
-                /// 
                 /// <b>Example:</b>
                 /// <para>An AI agent that plans tasks and uses configured tools.</para>
                 /// </summary>
@@ -406,8 +328,6 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
                 public string Content { get; set; }
 
                 /// <summary>
-                /// <para>The local file or configuration location where the identification evidence is found. This is used to display and locate static clues, and is not a server-downloadable address.</para>
-                /// 
                 /// <b>Example:</b>
                 /// <para>/opt/example-agent/package.json</para>
                 /// </summary>
@@ -418,8 +338,6 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             }
 
             /// <summary>
-            /// <para>The array of static evidence related to autonomous task execution or agent loops. This does not indicate that actual execution was observed during this scan.</para>
-            /// 
             /// <b>Example:</b>
             /// <para>[{&quot;source_path&quot;:&quot;/opt/example-agent/agent.py&quot;}]</para>
             /// </summary>
@@ -428,8 +346,6 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             public List<TypedAIAssetRecognitionEvidenceAutonomousExecution> AutonomousExecution { get; set; }
             public class TypedAIAssetRecognitionEvidenceAutonomousExecution : TeaModel {
                 /// <summary>
-                /// <para>The collected declaration text related to the identification evidence, currently used mainly for agent_declaration. Other identification evidence may not return content. This should not be interpreted as an actual execution log.</para>
-                /// 
                 /// <b>Example:</b>
                 /// <para>An AI agent that plans tasks and uses configured tools.</para>
                 /// </summary>
@@ -438,8 +354,6 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
                 public string Content { get; set; }
 
                 /// <summary>
-                /// <para>The local file or configuration location where the identification evidence is found. This is used to display and locate static clues, and is not a server-downloadable address.</para>
-                /// 
                 /// <b>Example:</b>
                 /// <para>/opt/example-agent/package.json</para>
                 /// </summary>
@@ -450,8 +364,6 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             }
 
             /// <summary>
-            /// <para>The array of static evidence related to model clients, requests, or configurations. This does not indicate that model requests were actually sent.</para>
-            /// 
             /// <b>Example:</b>
             /// <para>[{&quot;source_path&quot;:&quot;/opt/example-agent/model.py&quot;}]</para>
             /// </summary>
@@ -460,8 +372,6 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             public List<TypedAIAssetRecognitionEvidenceModelCall> ModelCall { get; set; }
             public class TypedAIAssetRecognitionEvidenceModelCall : TeaModel {
                 /// <summary>
-                /// <para>The collected declaration text related to the identification evidence, currently used mainly for agent_declaration. Other identification evidence may not return content. This should not be interpreted as an actual execution log.</para>
-                /// 
                 /// <b>Example:</b>
                 /// <para>An AI agent that plans tasks and uses configured tools.</para>
                 /// </summary>
@@ -470,8 +380,6 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
                 public string Content { get; set; }
 
                 /// <summary>
-                /// <para>The local file or configuration location where the identification evidence is found. This is used to display and locate static clues, and is not a server-downloadable address.</para>
-                /// 
                 /// <b>Example:</b>
                 /// <para>/opt/example-agent/package.json</para>
                 /// </summary>
@@ -482,8 +390,6 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             }
 
             /// <summary>
-            /// <para>The array of static evidence related to sessions, memory, or state management. This does not prove actual data persistence or runtime behavior.</para>
-            /// 
             /// <b>Example:</b>
             /// <para>[{&quot;source_path&quot;:&quot;/opt/example-agent/session.py&quot;}]</para>
             /// </summary>
@@ -492,8 +398,6 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             public List<TypedAIAssetRecognitionEvidenceStateManagement> StateManagement { get; set; }
             public class TypedAIAssetRecognitionEvidenceStateManagement : TeaModel {
                 /// <summary>
-                /// <para>The collected declaration text related to the identification evidence, currently used mainly for agent_declaration. Other identification evidence may not return content. This should not be interpreted as an actual execution log.</para>
-                /// 
                 /// <b>Example:</b>
                 /// <para>An AI agent that plans tasks and uses configured tools.</para>
                 /// </summary>
@@ -502,8 +406,6 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
                 public string Content { get; set; }
 
                 /// <summary>
-                /// <para>The local file or configuration location where the identification evidence is found. This is used to display and locate static clues, and is not a server-downloadable address.</para>
-                /// 
                 /// <b>Example:</b>
                 /// <para>/opt/example-agent/package.json</para>
                 /// </summary>
@@ -514,8 +416,6 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             }
 
             /// <summary>
-            /// <para>The array of static evidence related to tool declarations or code to invoke tools. This does not indicate that the tool was actually executed.</para>
-            /// 
             /// <b>Example:</b>
             /// <para>[{&quot;source_path&quot;:&quot;/opt/example-agent/tools.py&quot;}]</para>
             /// </summary>
@@ -524,8 +424,6 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             public List<TypedAIAssetRecognitionEvidenceToolCall> ToolCall { get; set; }
             public class TypedAIAssetRecognitionEvidenceToolCall : TeaModel {
                 /// <summary>
-                /// <para>The collected declaration text related to the identification evidence, currently used mainly for agent_declaration. Other identification evidence may not return content. This should not be interpreted as an actual execution log.</para>
-                /// 
                 /// <b>Example:</b>
                 /// <para>An AI agent that plans tasks and uses configured tools.</para>
                 /// </summary>
@@ -534,8 +432,6 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
                 public string Content { get; set; }
 
                 /// <summary>
-                /// <para>The local file or configuration location where the identification evidence is found. This is used to display and locate static clues, and is not a server-downloadable address.</para>
-                /// 
                 /// <b>Example:</b>
                 /// <para>/opt/example-agent/package.json</para>
                 /// </summary>
@@ -548,8 +444,6 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
         }
 
         /// <summary>
-        /// <para>The product recognition status of the agent: identified means recognized, unidentified means pending recognition, and conflict means recognition conflict. This does not indicate whether the asset is secure.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>identified</para>
         /// </summary>
@@ -558,8 +452,6 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
         public string RecognitionStatus { get; set; }
 
         /// <summary>
-        /// <para>The saved counts of high, medium, and low risk items for the current skill content. This field may be empty or not returned when there are no detection results. The absence of this field cannot be interpreted as a zero risk count or a secure status.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>{&quot;highRiskCnt&quot;:1,&quot;mediumRiskCnt&quot;:0,&quot;lowRiskCnt&quot;:0}</para>
         /// </summary>
@@ -568,8 +460,6 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
         public TypedAIAssetRiskInfo RiskInfo { get; set; }
         public class TypedAIAssetRiskInfo : TeaModel {
             /// <summary>
-            /// <para>The number of high-risk items in the current saved detection results. This is interpreted as an actual count only when detection results are available.</para>
-            /// 
             /// <b>Example:</b>
             /// <para>1</para>
             /// </summary>
@@ -578,8 +468,6 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             public long? HighRiskCnt { get; set; }
 
             /// <summary>
-            /// <para>The number of low-risk items in the current saved detection results. A value of zero indicates no low-risk items in the results, but does not indicate overall security.</para>
-            /// 
             /// <b>Example:</b>
             /// <para>0</para>
             /// </summary>
@@ -588,8 +476,6 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             public long? LowRiskCnt { get; set; }
 
             /// <summary>
-            /// <para>The number of medium-risk items in the current saved detection results. A value of zero indicates no medium-risk items in the results, but does not indicate the absence of other risks.</para>
-            /// 
             /// <b>Example:</b>
             /// <para>0</para>
             /// </summary>
@@ -600,8 +486,6 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
         }
 
         /// <summary>
-        /// <para>The saved final risk level of the current skill content. This field is not returned when there is no detection conclusion. The value high is provided only as a format example and does not serve as a new enumeration constraint.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>high</para>
         /// </summary>
@@ -610,8 +494,6 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
         public string RiskLevel { get; set; }
 
         /// <summary>
-        /// <para>The scan batch identifier when this instance was last actually observed. This is not a database primary key or asset content hash. This field is not returned in aggregation lists.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>scan-0123456789abcdef0123456789abcdef</para>
         /// </summary>
@@ -620,8 +502,6 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
         public string ScanId { get; set; }
 
         /// <summary>
-        /// <para>The source channel classification of the skill. The default value for current collection and storage is unknown. The unknown value cannot be inferred as an official or community source.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>unknown</para>
         /// </summary>
@@ -630,8 +510,6 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
         public string SourceType { get; set; }
 
         /// <summary>
-        /// <para>The SHA-256 hash of the complete skill package bytes, formatted as a 64-character lowercase hexadecimal string without the sha256: prefix. The current script uses the skill-canonical-zip-v1 specification for compression. This is not equivalent to the installation instance ID and does not indicate that the package has been inspected or is secure.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>60d3292dd23fe7d2760d6a228123d1e4eb3d91bdb511089015e854d68ea9e460</para>
         /// </summary>
@@ -640,8 +518,6 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
         public string StandardSha256 { get; set; }
 
         /// <summary>
-        /// <para>The transport protocol declared in the MCP configuration. The collected value is preserved as-is, such as stdio, sse, or streamable_http. This cannot be used to determine whether the service is running or has been invoked.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>stdio</para>
         /// </summary>
@@ -650,8 +526,6 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
         public string Transport { get; set; }
 
         /// <summary>
-        /// <para>The vendor code for skill collection and storage. The current default value is 1000. This cannot be used to infer a specific vendor or security status.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>1000</para>
         /// </summary>
@@ -660,8 +534,6 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
         public int? Vendor { get; set; }
 
         /// <summary>
-        /// <para>The collected installation version of the agent. This field is not returned if not collected. In aggregation lists, it is only returned when all instances in the group have the same non-empty version.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>1.2.3</para>
         /// </summary>

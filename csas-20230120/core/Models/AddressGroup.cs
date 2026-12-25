@@ -25,9 +25,6 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
         public class AddressGroupPorts : TeaModel {
             /// <summary>
             /// <para>Start port. Must be less than or equal to the end port.</para>
-            /// 
-            /// <b>Example:</b>
-            /// <para>123</para>
             /// </summary>
             [NameInMap("Begin")]
             [Validation(Required=false)]
@@ -35,9 +32,6 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
 
             /// <summary>
             /// <para>End port. Must be greater than or equal to the start port.</para>
-            /// 
-            /// <b>Example:</b>
-            /// <para>1234</para>
             /// </summary>
             [NameInMap("End")]
             [Validation(Required=false)]

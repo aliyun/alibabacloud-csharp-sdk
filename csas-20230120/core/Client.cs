@@ -14307,7 +14307,7 @@ namespace AlibabaCloud.SDK.Csas20230120
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a private access application under the current Alibaba Cloud account.</para>
+        /// <para>Queries the details of a private access application within the current Alibaba Cloud account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14345,7 +14345,7 @@ namespace AlibabaCloud.SDK.Csas20230120
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a private access application under the current Alibaba Cloud account.</para>
+        /// <para>Queries the details of a private access application within the current Alibaba Cloud account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14383,7 +14383,7 @@ namespace AlibabaCloud.SDK.Csas20230120
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a private access application under the current Alibaba Cloud account.</para>
+        /// <para>Queries the details of a private access application within the current Alibaba Cloud account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14401,7 +14401,7 @@ namespace AlibabaCloud.SDK.Csas20230120
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a private access application under the current Alibaba Cloud account.</para>
+        /// <para>Queries the details of a private access application within the current Alibaba Cloud account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14999,7 +14999,7 @@ namespace AlibabaCloud.SDK.Csas20230120
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of user terminal devices in the current Alibaba Cloud account.</para>
+        /// <para>Queries the details of user terminal devices under the current Alibaba Cloud account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15037,7 +15037,7 @@ namespace AlibabaCloud.SDK.Csas20230120
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of user terminal devices in the current Alibaba Cloud account.</para>
+        /// <para>Queries the details of user terminal devices under the current Alibaba Cloud account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15075,7 +15075,7 @@ namespace AlibabaCloud.SDK.Csas20230120
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of user terminal devices in the current Alibaba Cloud account.</para>
+        /// <para>Queries the details of user terminal devices under the current Alibaba Cloud account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15093,7 +15093,7 @@ namespace AlibabaCloud.SDK.Csas20230120
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of user terminal devices in the current Alibaba Cloud account.</para>
+        /// <para>Queries the details of user terminal devices under the current Alibaba Cloud account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20843,7 +20843,7 @@ namespace AlibabaCloud.SDK.Csas20230120
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of all private access applications within the current Alibaba Cloud account.</para>
+        /// <para>Queries the details of all private access applications in the current Alibaba Cloud account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20925,7 +20925,7 @@ namespace AlibabaCloud.SDK.Csas20230120
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of all private access applications within the current Alibaba Cloud account.</para>
+        /// <para>Queries the details of all private access applications in the current Alibaba Cloud account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21007,7 +21007,7 @@ namespace AlibabaCloud.SDK.Csas20230120
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of all private access applications within the current Alibaba Cloud account.</para>
+        /// <para>Queries the details of all private access applications in the current Alibaba Cloud account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21025,7 +21025,7 @@ namespace AlibabaCloud.SDK.Csas20230120
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of all private access applications within the current Alibaba Cloud account.</para>
+        /// <para>Queries the details of all private access applications in the current Alibaba Cloud account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21267,7 +21267,7 @@ namespace AlibabaCloud.SDK.Csas20230120
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about all internal access tags within the current Alibaba Cloud account.</para>
+        /// <para>Queries the information about all private access tags under the current Alibaba Cloud account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21305,7 +21305,7 @@ namespace AlibabaCloud.SDK.Csas20230120
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about all internal access tags within the current Alibaba Cloud account.</para>
+        /// <para>Queries the information about all private access tags under the current Alibaba Cloud account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21343,7 +21343,7 @@ namespace AlibabaCloud.SDK.Csas20230120
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about all internal access tags within the current Alibaba Cloud account.</para>
+        /// <para>Queries the information about all private access tags under the current Alibaba Cloud account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21361,7 +21361,7 @@ namespace AlibabaCloud.SDK.Csas20230120
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about all internal access tags within the current Alibaba Cloud account.</para>
+        /// <para>Queries the information about all private access tags under the current Alibaba Cloud account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -23307,7 +23307,7 @@ namespace AlibabaCloud.SDK.Csas20230120
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of user terminal devices under the current Alibaba Cloud account.</para>
+        /// <para>Queries the list of user endpoint devices under the current Alibaba Cloud account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -23449,7 +23449,7 @@ namespace AlibabaCloud.SDK.Csas20230120
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of user terminal devices under the current Alibaba Cloud account.</para>
+        /// <para>Queries the list of user endpoint devices under the current Alibaba Cloud account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -23591,7 +23591,7 @@ namespace AlibabaCloud.SDK.Csas20230120
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of user terminal devices under the current Alibaba Cloud account.</para>
+        /// <para>Queries the list of user endpoint devices under the current Alibaba Cloud account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -23609,7 +23609,7 @@ namespace AlibabaCloud.SDK.Csas20230120
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of user terminal devices under the current Alibaba Cloud account.</para>
+        /// <para>Queries the list of user endpoint devices under the current Alibaba Cloud account.</para>
         /// </summary>
         /// 
         /// <param name="request">

@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
         public List<string> ApplicationIds { get; set; }
 
         /// <summary>
-        /// <para>The ID of the connector. You can obtain the value from the <a href="~~ListConnectors~~">ListConnectors</a> operation, which queries connectors.</para>
+        /// <para>The ID of the connector. You can obtain the value from the <a href="~~ListConnectors~~">ListConnectors</a> operation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>connector-94db94e06b98****</para>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
         public string ConnectorId { get; set; }
 
         /// <summary>
-        /// <para>The page number for a paging query. Valid values: 1 to 10000.</para>
+        /// <para>The page number of the current page for paging in a paged query. Valid values: 1 to 10000.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -62,11 +62,11 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
         public int? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>Filters applications by health check status. Valid values:</para>
+        /// <para>Filters the applications by health check status. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>normal: The success rate of the most recent check is greater than or equal to 95%.</description></item>
-        /// <item><description>partialError: The success rate of the most recent check is greater than 0 and less than 95%.</description></item>
-        /// <item><description>error: The success rate of the most recent check is 0.</description></item>
+        /// <item><description>normal: The success rate of the last check is greater than or equal to 95%.</description></item>
+        /// <item><description>partialError: The success rate of the last check is greater than 0 and less than 95%.</description></item>
+        /// <item><description>error: The success rate of the last check is 0.</description></item>
         /// <item><description>uncompleted: No check results are available.</description></item>
         /// </list>
         /// 
@@ -88,7 +88,7 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The Settings for the number of entries per page in a paging query. Valid values: 1 to 1000.</para>
+        /// <para>The settings for the number of entries to return on each page for paging in a paged query. Valid values: 1 to 1000.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -115,8 +115,8 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
         /// <summary>
         /// <para>The status of the private access application. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>Enabled</b>: enabled</description></item>
-        /// <item><description><b>Disabled</b>: disabled</description></item>
+        /// <item><description><b>Enabled</b>: Enabled.</description></item>
+        /// <item><description><b>Disabled</b>: Disabled.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

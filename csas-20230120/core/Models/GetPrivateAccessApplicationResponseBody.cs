@@ -41,10 +41,10 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             public string ApplicationId { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether the application is automatically created. Valid values:</para>
+            /// <para>Specifies whether the application is an automatic creation. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>0: Manually created.</description></item>
-            /// <item><description>1: Automatically created.</description></item>
+            /// <item><description>0: Manual creation.</description></item>
+            /// <item><description>1: Automatic creation.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -71,8 +71,8 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             /// <summary>
             /// <para>The configuration mode. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>Empty string: default mode.</description></item>
-            /// <item><description>Precise: precise mode.</description></item>
+            /// <item><description>Empty string: Default mode.</description></item>
+            /// <item><description>Precise: Precise mode.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -110,7 +110,14 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>The health check configuration. This parameter contains a valid configuration only when the health check mode is set to Continuous.</para>
+            /// <para>The list of download control policy IDs associated with the application.</para>
+            /// </summary>
+            [NameInMap("DownloadControlPolicyIds")]
+            [Validation(Required=false)]
+            public List<string> DownloadControlPolicyIds { get; set; }
+
+            /// <summary>
+            /// <para>The health check configuration. This parameter contains a valid configuration only when the health check mode is Continuous.</para>
             /// </summary>
             [NameInMap("HealthCheckConfig")]
             [Validation(Required=false)]
@@ -119,8 +126,8 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             /// <summary>
             /// <para>The health check mode. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>OnAccess: Check on access.</description></item>
-            /// <item><description>Continuous: Continuous check.</description></item>
+            /// <item><description>OnAccess: Checks upon access.</description></item>
+            /// <item><description>Continuous: Checks continuously.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -131,14 +138,14 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             public string HealthCheckMode { get; set; }
 
             /// <summary>
-            /// <para>The application configuration for the browser access mode.</para>
+            /// <para>The application configuration in browser access mode.</para>
             /// </summary>
             [NameInMap("L7Config")]
             [Validation(Required=false)]
             public PAL7Config L7Config { get; set; }
 
             /// <summary>
-            /// <para>The mapped proxy domain name for the browser access mode.</para>
+            /// <para>The mapped proxy domain name in browser access mode.</para>
             /// 
             /// <b>Example:</b>
             /// <para>app.example.com</para>
@@ -148,7 +155,7 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             public string L7ProxyDomainAutomatic { get; set; }
 
             /// <summary>
-            /// <para>The custom proxy domain name for the browser access mode.</para>
+            /// <para>The custom proxy domain name in browser access mode.</para>
             /// 
             /// <b>Example:</b>
             /// <para>app.example.com</para>
@@ -175,7 +182,7 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             public List<string> PolicyIds { get; set; }
 
             /// <summary>
-            /// <para>The port ranges of the private access application. Multiple port ranges cannot overlap or be duplicated.</para>
+            /// <para>The port ranges of the private access application. Multiple port ranges cannot be duplicate or overlap.</para>
             /// </summary>
             [NameInMap("PortRanges")]
             [Validation(Required=false)]
@@ -225,7 +232,7 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
                 public bool? Mobile { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether to display the application on the web portal.</para>
+                /// <para>Specifies whether to display the application on the portal website.</para>
                 /// </summary>
                 [NameInMap("Web")]
                 [Validation(Required=false)]
@@ -237,8 +244,8 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             /// <para>The protocol of the private access application. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>All</b>: All protocols.</description></item>
-            /// <item><description><b>TCP</b>.</description></item>
-            /// <item><description><b>UDP</b>.</description></item>
+            /// <item><description><b>TCP</b>: TCP.</description></item>
+            /// <item><description><b>UDP</b>: UDP.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -270,7 +277,7 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             public List<string> TagIds { get; set; }
 
             /// <summary>
-            /// <para>The unauthorized application access request configuration.</para>
+            /// <para>The configuration for unauthorized application access requests.</para>
             /// </summary>
             [NameInMap("UnauthorizedAccessConfig")]
             [Validation(Required=false)]
