@@ -10,6 +10,20 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
 {
     public class DescribeBaseRuleChangeLogRequest : TeaModel {
         /// <summary>
+        /// <para>The system rule category. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description><b>request</b> (default): inbound rules</description></item>
+        /// <item><description><b>full_transaction</b>: bidirectional rules</description></item>
+        /// </list>
+        /// 
+        /// <b>Example:</b>
+        /// <para>request</para>
+        /// </summary>
+        [NameInMap("Category")]
+        [Validation(Required=false)]
+        public string Category { get; set; }
+
+        /// <summary>
         /// <para>The ID of the WAF instance.</para>
         /// <remarks>
         /// <para>You can call the <a href="https://help.aliyun.com/document_detail/433756.html">DescribeInstance</a> operation to query the ID of the WAF instance.</para>

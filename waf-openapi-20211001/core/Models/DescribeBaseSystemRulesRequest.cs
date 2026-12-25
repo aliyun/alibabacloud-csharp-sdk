@@ -10,6 +10,20 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
 {
     public class DescribeBaseSystemRulesRequest : TeaModel {
         /// <summary>
+        /// <para>The system rule category. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description><b>request</b> (default): Inbound rules.</description></item>
+        /// <item><description><b>full_transaction</b>: Bidirectional rules.</description></item>
+        /// </list>
+        /// 
+        /// <b>Example:</b>
+        /// <para>request</para>
+        /// </summary>
+        [NameInMap("Category")]
+        [Validation(Required=false)]
+        public string Category { get; set; }
+
+        /// <summary>
         /// <para>The detection module. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>sqli</b>: SQL injection.</description></item>
