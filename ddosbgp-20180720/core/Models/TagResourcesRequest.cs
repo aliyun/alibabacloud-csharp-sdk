@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.Ddosbgp20180720.Models
 {
     public class TagResourcesRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the region in which the instance resides.</para>
+        /// <para>The region ID of the Anti-DDoS Origin instance.</para>
         /// <remarks>
-        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/118703.html">DescribeRegions</a> operation to query the most recent region list.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/118703.html">DescribeRegions</a> operation to query all region IDs supported by Anti-DDoS Origin.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -24,8 +24,8 @@ namespace AlibabaCloud.SDK.Ddosbgp20180720.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the resource group to which the instance belongs in Resource Management.</para>
-        /// <para>If you do not specify this parameter, the instance belongs to the default resource group.</para>
+        /// <para>The ID of the resource group to which the Anti-DDoS Origin instance belongs in Resource Management.</para>
+        /// <para>If you do not specify this parameter, the default resource group is used.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rg-acfm2pz25js****</para>
@@ -35,18 +35,18 @@ namespace AlibabaCloud.SDK.Ddosbgp20180720.Models
         public string ResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>The IDs of the instances to which you want to add tags. You can specify up to 51 IDs.</para>
+        /// <para>The IDs of the Anti-DDoS Origin instances to which you want to attach tags. You can specify up to 51 instance IDs.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>ddosbgp-cn-v0h1fmwb****</para>
+        /// <para>[&quot;ddosbgp-cn-v0h1fmwb****&quot;]</para>
         /// </summary>
         [NameInMap("ResourceId")]
         [Validation(Required=false)]
         public List<string> ResourceId { get; set; }
 
         /// <summary>
-        /// <para>The type of the resource to which you want to add tags. Set the value to <b>INSTANCE</b>, which indicates instances.</para>
+        /// <para>The type of the resource to which you want to attach tags. Set the value to <b>INSTANCE</b>, which specifies an instance.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -57,16 +57,16 @@ namespace AlibabaCloud.SDK.Ddosbgp20180720.Models
         public string ResourceType { get; set; }
 
         /// <summary>
-        /// <para>The tags to add. You can specify up to 21 tags.</para>
+        /// <para>The tags (key-value pairs) that you want to attach. This parameter is required. You must specify at least one Tag.Key and Tag.Value pair. You can specify up to 21 tag pairs.</para>
         /// </summary>
         [NameInMap("Tag")]
         [Validation(Required=false)]
         public List<TagResourcesRequestTag> Tag { get; set; }
         public class TagResourcesRequestTag : TeaModel {
             /// <summary>
-            /// <para>The key of the tag to add.</para>
+            /// <para>The key of the tag that you want to attach.</para>
             /// <remarks>
-            /// <para>If the specified key does not exist, a key is created.</para>
+            /// <para>If the specified tag key does not exist, the tag key is created.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Ddosbgp20180720.Models
             public string Key { get; set; }
 
             /// <summary>
-            /// <para>The value of the tag to add.</para>
+            /// <para>The value of the tag that you want to attach.</para>
             /// <remarks>
             /// <para>If the specified tag value does not exist, the tag value is created.</para>
             /// </remarks>

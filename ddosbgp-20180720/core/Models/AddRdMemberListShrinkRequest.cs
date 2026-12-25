@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ddosbgp20180720.Models
 {
     public class AddRdMemberListShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The list of the members.</para>
+        /// <para>The list of member accounts.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("MemberList")]

@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Ddosbgp20180720.Models
         public long? InterceptionRecordCount { get; set; }
 
         /// <summary>
-        /// <para>The interception record details.</para>
+        /// <para>The details of the interception records.</para>
         /// </summary>
         [NameInMap("InterceptionRecords")]
         [Validation(Required=false)]
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Ddosbgp20180720.Models
             public string InterceptAction { get; set; }
 
             /// <summary>
-            /// <para>The number of interceptions within the specified time range.</para>
+            /// <para>The number of interceptions between the start time and the end time.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -67,9 +67,9 @@ namespace AlibabaCloud.SDK.Ddosbgp20180720.Models
             public long? InterceptCount { get; set; }
 
             /// <summary>
-            /// <para>The interception end time.</para>
+            /// <para>The end time of the interception.</para>
             /// <remarks>
-            /// <para>The value is a Unix/POSIX timestamp. Unit: seconds.</para>
+            /// <para>The value is a UNIX timestamp in seconds.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -90,9 +90,9 @@ namespace AlibabaCloud.SDK.Ddosbgp20180720.Models
             public string InterceptModule { get; set; }
 
             /// <summary>
-            /// <para>The interception start time.</para>
+            /// <para>The start time of the interception.</para>
             /// <remarks>
-            /// <para>The value is a Unix/POSIX timestamp. Unit: seconds.</para>
+            /// <para>The value is a UNIX timestamp in seconds.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -113,7 +113,7 @@ namespace AlibabaCloud.SDK.Ddosbgp20180720.Models
             public string NetworkProtocol { get; set; }
 
             /// <summary>
-            /// <para>The network protocol number. This is a standard network protocol number.</para>
+            /// <para>The standard network protocol number.</para>
             /// 
             /// <b>Example:</b>
             /// <para>6</para>
@@ -155,7 +155,7 @@ namespace AlibabaCloud.SDK.Ddosbgp20180720.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of interception log entries that match the current filter conditions.</para>
+        /// <para>The total number of interception logs that meet the current filter conditions.</para>
         /// 
         /// <b>Example:</b>
         /// <para>17</para>

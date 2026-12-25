@@ -14,6 +14,7 @@ namespace AlibabaCloud.SDK.Ddosbgp20180720.Models
         /// <remarks>
         /// <para>You can call the <a href="https://help.aliyun.com/document_detail/118703.html">DescribeRegions</a> operation to query all region IDs supported by Anti-DDoS Origin.</para>
         /// </remarks>
+        /// <para>Note: This parameter is actually required. If it is not provided, the service returns the <c>DDosBgp.CheckError.InvalidRegion</c> (HTTP 400) error.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou</para>

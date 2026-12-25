@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Ddosbgp20180720.Models
 {
     public class DescribeDdosEventResponseBody : TeaModel {
         /// <summary>
-        /// <para>The details of the DDoS attack events.</para>
+        /// <para>The list of DDoS attack event details.</para>
         /// </summary>
         [NameInMap("Events")]
         [Validation(Required=false)]
         public List<DescribeDdosEventResponseBodyEvents> Events { get; set; }
         public class DescribeDdosEventResponseBodyEvents : TeaModel {
             /// <summary>
-            /// <para>The end time of the attack. The time is a UNIX timestamp in seconds.</para>
+            /// <para>The end time of the attack. The value is a UNIX timestamp. Unit: seconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1637554335</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Ddosbgp20180720.Models
             public string Ip { get; set; }
 
             /// <summary>
-            /// <para>The traffic volume at the start of the attack. Unit: Mbit/s.</para>
+            /// <para>The size of the request traffic at the start of the attack. Unit: Mbit/s.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Ddosbgp20180720.Models
             public int? Mbps { get; set; }
 
             /// <summary>
-            /// <para>The packet rate at the start of the attack. Unit: pps.</para>
+            /// <para>The number of packets at the start of the attack. Unit: pps.</para>
             /// 
             /// <b>Example:</b>
             /// <para>456</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Ddosbgp20180720.Models
             public int? Pps { get; set; }
 
             /// <summary>
-            /// <para>The end time of the attack. The time is a UNIX timestamp in seconds.</para>
+            /// <para>The start time of the attack. The value is a UNIX timestamp. Unit: seconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1637554034</para>
@@ -70,9 +70,9 @@ namespace AlibabaCloud.SDK.Ddosbgp20180720.Models
             /// <para>The current status of the attack event. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>hole_begin</b>: Indicates that the attacked IP address is in the blackhole filtering status.</description></item>
-            /// <item><description><b>hole_end</b>: Indicates that the attacked IP address is removed from the blackhole filtering status.</description></item>
-            /// <item><description><b>defense_begin</b>: Indicates that the system scrubs traffic.</description></item>
-            /// <item><description><b>defense_end</b>: Indicates that the attack ends and the system scrubs traffic no more.</description></item>
+            /// <item><description><b>hole_end</b>: Indicates that the attacked IP address is released from the blackhole filtering status.</description></item>
+            /// <item><description><b>defense_begin</b>: Indicates that the system scrubs attack traffic.</description></item>
+            /// <item><description><b>defense_end</b>: Indicates that the system has finished scrubbing attack traffic.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

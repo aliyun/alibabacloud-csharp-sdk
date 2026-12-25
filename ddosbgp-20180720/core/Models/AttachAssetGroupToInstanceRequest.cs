@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ddosbgp20180720.Models
 {
     public class AttachAssetGroupToInstanceRequest : TeaModel {
         /// <summary>
-        /// <para>The information about the asset to be associated.</para>
+        /// <para>The information about the asset groups to associate.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("AssetGroupList")]
@@ -18,7 +18,7 @@ namespace AlibabaCloud.SDK.Ddosbgp20180720.Models
         public List<AttachAssetGroupToInstanceRequestAssetGroupList> AssetGroupList { get; set; }
         public class AttachAssetGroupToInstanceRequestAssetGroupList : TeaModel {
             /// <summary>
-            /// <para>The UID of the member to which the asset belongs.</para>
+            /// <para>The UID of the member accounts to which the asset group belongs.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1743970208320***</para>
@@ -28,7 +28,7 @@ namespace AlibabaCloud.SDK.Ddosbgp20180720.Models
             public string MemberUid { get; set; }
 
             /// <summary>
-            /// <para>The ID of the asset that you want to add. If the asset is a Web Application Firewall (WAF) instance, specify the ID of the WAF instance.</para>
+            /// <para>The ID of the asset instance to add. For WAF, this parameter specifies the WAF instance ID.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -39,7 +39,7 @@ namespace AlibabaCloud.SDK.Ddosbgp20180720.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The region ID of the asset.</para>
+            /// <para>The region ID of the asset instance.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Ddosbgp20180720.Models
             public string Region { get; set; }
 
             /// <summary>
-            /// <para>The type of the asset.</para>
+            /// <para>The type of the asset group.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -63,9 +63,9 @@ namespace AlibabaCloud.SDK.Ddosbgp20180720.Models
         }
 
         /// <summary>
-        /// <para>The ID of the instance to query.</para>
+        /// <para>The ID of the purchased Anti-DDoS Origin instance with which you want to associate the asset group. The ID is prefixed with ddosbgp-cn-.</para>
         /// <remarks>
-        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/118698.html">DescribeInstanceList</a> operation to query the IDs of all Anti-DDoS Origin instances of paid editions.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/118698.html">DescribeInstanceList</a> operation to query the IDs of existing instances. If no available instance is found, purchase an instance on the Anti-DDoS Origin 2.0 buy page first.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -77,9 +77,9 @@ namespace AlibabaCloud.SDK.Ddosbgp20180720.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the region in which the instance resides.</para>
+        /// <para>The region ID of the Anti-DDoS Origin instance.</para>
         /// <remarks>
-        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/118703.html">DescribeRegions</a> operation to query the most recent region list.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/118703.html">DescribeRegions</a> operation to query all region IDs supported by Anti-DDoS Origin.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

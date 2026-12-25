@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ddosbgp20180720.Models
 {
     public class AttachAssetGroupToInstanceShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The information about the asset to be associated.</para>
+        /// <para>The information about the asset groups to associate.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("AssetGroupList")]
@@ -18,9 +18,9 @@ namespace AlibabaCloud.SDK.Ddosbgp20180720.Models
         public string AssetGroupListShrink { get; set; }
 
         /// <summary>
-        /// <para>The ID of the instance to query.</para>
+        /// <para>The ID of the purchased Anti-DDoS Origin instance with which you want to associate the asset group. The ID is prefixed with ddosbgp-cn-.</para>
         /// <remarks>
-        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/118698.html">DescribeInstanceList</a> operation to query the IDs of all Anti-DDoS Origin instances of paid editions.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/118698.html">DescribeInstanceList</a> operation to query the IDs of existing instances. If no available instance is found, purchase an instance on the Anti-DDoS Origin 2.0 buy page first.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -32,9 +32,9 @@ namespace AlibabaCloud.SDK.Ddosbgp20180720.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the region in which the instance resides.</para>
+        /// <para>The region ID of the Anti-DDoS Origin instance.</para>
         /// <remarks>
-        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/118703.html">DescribeRegions</a> operation to query the most recent region list.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/118703.html">DescribeRegions</a> operation to query all region IDs supported by Anti-DDoS Origin.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ddosbgp20180720.Models
 {
     public class UntagResourcesRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to remove all tags from the instances. Default value: No.</para>
+        /// <para>Specifies whether to remove all tags from the instances. Default value: false.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Ddosbgp20180720.Models
         public bool? All { get; set; }
 
         /// <summary>
-        /// <para>The ID of the region in which the instances reside.</para>
+        /// <para>The region ID of the Anti-DDoS Origin instance.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -41,18 +41,18 @@ namespace AlibabaCloud.SDK.Ddosbgp20180720.Models
         public string ResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>The IDs of the instances. Valid values of N: 0 to 49. You can specify up to 50 instances at a time. Example: ResourceId.0, ResourceId.1, ... , ResourceId.49.</para>
+        /// <para>The instance ID of the Anti-DDoS Origin instance. The value of N ranges from 1 to 50. You can specify up to 50 instances. Example: ResourceId.1, ResourceId.2, ..., ResourceId.50.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>ddosbgp-cn-v0h1fmwbc024</para>
+        /// <para>[&quot;ddosbgp-cn-v0h1fmwbc024&quot;]</para>
         /// </summary>
         [NameInMap("ResourceId")]
         [Validation(Required=false)]
         public List<string> ResourceId { get; set; }
 
         /// <summary>
-        /// <para>The resource type. Set the value to <b>INSTANCE</b>.</para>
+        /// <para>The resource type. Valid values: <b>INSTANCE</b>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -63,10 +63,10 @@ namespace AlibabaCloud.SDK.Ddosbgp20180720.Models
         public string ResourceType { get; set; }
 
         /// <summary>
-        /// <para>The keys of the tag that you want to remove. Valid values of N: 0 to 19. You can specify up to 20 tag keys at a time. Example: Tag.0.Key, Tag.1.Key, ... , Tag.19.Key.</para>
+        /// <para>The keys of the tags to be removed. The value of N ranges from 0 to 19. You can specify up to 20 tag keys. Example: Tag.0.Key, Tag.1.Key, ..., Tag.19.Key.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>testKey1</para>
+        /// <para>[&quot;testKey1&quot;]</para>
         /// </summary>
         [NameInMap("TagKey")]
         [Validation(Required=false)]

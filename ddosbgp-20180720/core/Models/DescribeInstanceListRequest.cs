@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ddosbgp20180720.Models
 {
     public class DescribeInstanceListRequest : TeaModel {
         /// <summary>
-        /// <para>The IDs of the Anti-DDoS Origin instances to query. Specify the value in the <c>[&quot;&lt;Instance ID 1&gt;&quot;,&quot;&lt;Instance ID 2&gt;&quot;,……]</c> format.</para>
+        /// <para>The IDs of the Anti-DDoS Origin instances to query. Specify the IDs in the <c>[&quot;&lt;Instance ID 1&gt;&quot;,&quot;&lt;Instance ID 2&gt;&quot;,...]</c> format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[&quot;ddosbgp-cn-oew1pjrk****&quot;]</para>
@@ -20,10 +20,10 @@ namespace AlibabaCloud.SDK.Ddosbgp20180720.Models
         public string InstanceIdList { get; set; }
 
         /// <summary>
-        /// <para>The mitigation plan type of the Anti-DDoS Origin instance to query. Valid values:</para>
+        /// <para>The protection plan type of the Anti-DDoS Origin instances to query. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>0</b>: Professional.</description></item>
-        /// <item><description><b>1</b>: Enterprise.</description></item>
+        /// <item><description><b>0</b>: Professional Edition.</description></item>
+        /// <item><description><b>1</b>: Enterprise Edition.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -34,14 +34,14 @@ namespace AlibabaCloud.SDK.Ddosbgp20180720.Models
         public string InstanceType { get; set; }
 
         /// <summary>
-        /// <para>The mitigation plan types of the Anti-DDoS Origin instances to query.</para>
+        /// <para>The protection plan types of the Anti-DDoS Origin instances to query.</para>
         /// </summary>
         [NameInMap("InstanceTypeList")]
         [Validation(Required=false)]
         public List<string> InstanceTypeList { get; set; }
 
         /// <summary>
-        /// <para>The protected IP address of the Anti-DDoS Origin instance to query.</para>
+        /// <para>The IP address of the protected object of the Anti-DDoS Origin instances to query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>47.89.XX.XX</para>
@@ -51,10 +51,10 @@ namespace AlibabaCloud.SDK.Ddosbgp20180720.Models
         public string Ip { get; set; }
 
         /// <summary>
-        /// <para>The protocol type of the IP assets protected by the Anti-DDoS Origin instance to query. Valid values:</para>
+        /// <para>The protocol type of the IP assets protected by the Anti-DDoS Origin instances to query. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>IPv4</b>: IPv4 protocol.</description></item>
-        /// <item><description><b>IPv6</b>: IPv6 protocol.</description></item>
+        /// <item><description><b>IPv4</b>: IPv4.</description></item>
+        /// <item><description><b>IPv6</b>: IPv6.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -65,7 +65,7 @@ namespace AlibabaCloud.SDK.Ddosbgp20180720.Models
         public string IpVersion { get; set; }
 
         /// <summary>
-        /// <para>The sort field for the Anti-DDoS Origin instance list. The value is fixed as <b>expireTime</b>, which indicates sorting by instance expiration time.</para>
+        /// <para>The field by which to sort the Anti-DDoS Origin instances. Set the value to <b>expireTime</b>, which indicates that the instances are sorted by expiration time.</para>
         /// <para>You can use the <b>Orderdire</b> parameter to specify the sort order.</para>
         /// 
         /// <b>Example:</b>
@@ -78,8 +78,8 @@ namespace AlibabaCloud.SDK.Ddosbgp20180720.Models
         /// <summary>
         /// <para>The sort order. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>desc</b> (default): descending order by expiration time.</description></item>
-        /// <item><description><b>asc</b>: ascending order by expiration time.</description></item>
+        /// <item><description><b>desc</b> (default): descending order based on expiration time.</description></item>
+        /// <item><description><b>asc</b>: ascending order based on expiration time.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.Ddosbgp20180720.Models
         public string Orderdire { get; set; }
 
         /// <summary>
-        /// <para>The page number of the current page in a paging query. Settings the current page number.</para>
+        /// <para>The Settings for the page number of the current page during paging in a paged query.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -101,7 +101,7 @@ namespace AlibabaCloud.SDK.Ddosbgp20180720.Models
         public int? PageNo { get; set; }
 
         /// <summary>
-        /// <para>The number of instances on each page in a paging query. Settings the number of instances per page.</para>
+        /// <para>The Settings for the number of instances on each page during paging in a paged query.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -112,10 +112,10 @@ namespace AlibabaCloud.SDK.Ddosbgp20180720.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The region ID of the Anti-DDoS Origin instance to query.</para>
+        /// <para>The region ID of the Anti-DDoS Origin instances to query.</para>
         /// <remarks>
-        /// <h2>You can call <a href="https://help.aliyun.com/document_detail/118703.html">DescribeRegions</a> to query all region IDs supported by Anti-DDoS Origin.</h2>
-        /// <para>Notice: This parameter is required. If it is not specified, the API returns DDosBgp.CheckError.InvalidRegion(400).</notice></para>
+        /// <h2>You can call the <a href="https://help.aliyun.com/document_detail/118703.html">DescribeRegions</a> operation to query all region IDs supported by Anti-DDoS Origin.</h2>
+        /// <para>Notice: This parameter is required. If you do not specify this parameter, the API returns the DDosBgp.CheckError.InvalidRegion(400) error.</notice></para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -126,7 +126,7 @@ namespace AlibabaCloud.SDK.Ddosbgp20180720.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The remark of the Anti-DDoS Origin instance to query. Fuzzy match is supported.</para>
+        /// <para>The remark of the Anti-DDoS Origin instances to query. Fuzzy match is supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test</para>
@@ -154,7 +154,7 @@ namespace AlibabaCloud.SDK.Ddosbgp20180720.Models
         public List<DescribeInstanceListRequestTag> Tag { get; set; }
         public class DescribeInstanceListRequestTag : TeaModel {
             /// <summary>
-            /// <para>The key of the tag bound to the Anti-DDoS Origin instance to query.</para>
+            /// <para>The key of the tag bound to the Anti-DDoS Origin instances to query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>test-key</para>
@@ -164,7 +164,7 @@ namespace AlibabaCloud.SDK.Ddosbgp20180720.Models
             public string Key { get; set; }
 
             /// <summary>
-            /// <para>The value of the tag bound to the Anti-DDoS Origin instance to query.</para>
+            /// <para>The value of the tag bound to the Anti-DDoS Origin instances to query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>test-value</para>

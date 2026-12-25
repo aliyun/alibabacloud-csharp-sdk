@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Ddosbgp20180720.Models
         public long? DestinationPort { get; set; }
 
         /// <summary>
-        /// <para>The end time of the DDoS attack event to query. The value is a UNIX timestamp. Unit: seconds.</para>
+        /// <para>The end time of the DDoS attack event to query. The value is a UNIX timestamp in seconds.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -72,7 +72,7 @@ namespace AlibabaCloud.SDK.Ddosbgp20180720.Models
         public string NetworkProtocol { get; set; }
 
         /// <summary>
-        /// <para>The page number.</para>
+        /// <para>The pagination information.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -82,7 +82,7 @@ namespace AlibabaCloud.SDK.Ddosbgp20180720.Models
         public long? Page { get; set; }
 
         /// <summary>
-        /// <para>The number of interception log entries per page in a paged query.</para>
+        /// <para>Settings for the number of interception logs to return on each page during a paged query. This parameter is used for paging.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -92,7 +92,7 @@ namespace AlibabaCloud.SDK.Ddosbgp20180720.Models
         public long? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The network protocol number. This is a standard network protocol number.</para>
+        /// <para>The standard network protocol number.</para>
         /// 
         /// <b>Example:</b>
         /// <para>6</para>
@@ -122,7 +122,7 @@ namespace AlibabaCloud.SDK.Ddosbgp20180720.Models
         public string SrcIp { get; set; }
 
         /// <summary>
-        /// <para>The start time of the DDoS attack event to query. The value is a UNIX timestamp. Unit: seconds.</para>
+        /// <para>The start time of the DDoS attack event to query. The value is a UNIX timestamp in seconds.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
