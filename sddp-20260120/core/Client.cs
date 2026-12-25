@@ -1282,6 +1282,282 @@ namespace AlibabaCloud.SDK.Sddp20260120
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Asynchronously detects an OSS object by using a specified detection template, or queries the task status, rule hits, and sensitive data samples by using a result ID.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h3>Submit a detection task</h3>
+        /// <para>Call DetectOssObject in the region where the bucket is located. Pass BucketRegionId, BucketName, ObjectKey, and TemplateId, and omit ResultId. Save the returned ResultId for subsequent queries. Omitting ResultId each time submits a new task.
+        /// The following example uses template 10 to detect a CSV file. Replace the template ID and object information in the example with actual values.</para>
+        /// <pre><code class="language-text">BucketRegionId=cn-zhangjiakou
+        /// BucketName=example-bucket
+        /// ObjectKey=examples/devices.csv
+        /// TemplateId=10
+        /// </c></pre>
+        /// <h3>Query detection results</h3>
+        /// <para>Use the account that submitted the task to call DetectOssObject again in the same region. Keep BucketRegionId, BucketName, and ObjectKey unchanged, and pass the ResultId returned during submission. You can omit TemplateId at this time.
+        /// The following is an example of query parameters. Replace ResultId with the value returned during submission.</para>
+        /// <pre><code class="language-text">BucketRegionId=cn-zhangjiakou
+        /// BucketName=example-bucket
+        /// ObjectKey=examples/devices.csv
+        /// ResultId=832bce4f-2bb5-40cb-9777-b4502ac955af
+        /// </c></pre>
+        /// <list type="bullet">
+        /// <item><description>PROCESSING indicates that detection is in progress. Use the same ResultId to query again later.</description></item>
+        /// <item><description>SUCCESS indicates that detection is complete. Read Result.IsSensitive to determine whether sensitive data is matched.</description></item>
+        /// <item><description>FAILED indicates that detection failed. Troubleshoot the issue based on ErrorMessage.
+        /// The task status cache is retained for 24 hours. Query it promptly. If scan_not_found is returned, verify the account, region, bucket, object name, and ResultId. You must resubmit the task after the task record expires.</description></item>
+        /// </list>
+        /// <h3>Interpret matched results</h3>
+        /// <para>For example, if one rule in a file is matched 100 times and the API returns 10 samples, RuleCount is 1, Count for the rule is 100, and SensitiveCount is 10.
+        /// Data in SensitiveData may contain the original sensitive text. Restrict access permissions and avoid writing samples directly to logs.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DetectOssObjectRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DetectOssObjectResponse
+        /// </returns>
+        public DetectOssObjectResponse DetectOssObjectWithOptions(DetectOssObjectRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BucketName))
+            {
+                query["BucketName"] = request.BucketName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BucketRegionId))
+            {
+                query["BucketRegionId"] = request.BucketRegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Lang))
+            {
+                query["Lang"] = request.Lang;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ObjectKey))
+            {
+                query["ObjectKey"] = request.ObjectKey;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResultId))
+            {
+                query["ResultId"] = request.ResultId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TemplateId))
+            {
+                query["TemplateId"] = request.TemplateId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DetectOssObject",
+                Version = "2026-01-20",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DetectOssObjectResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Asynchronously detects an OSS object by using a specified detection template, or queries the task status, rule hits, and sensitive data samples by using a result ID.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h3>Submit a detection task</h3>
+        /// <para>Call DetectOssObject in the region where the bucket is located. Pass BucketRegionId, BucketName, ObjectKey, and TemplateId, and omit ResultId. Save the returned ResultId for subsequent queries. Omitting ResultId each time submits a new task.
+        /// The following example uses template 10 to detect a CSV file. Replace the template ID and object information in the example with actual values.</para>
+        /// <pre><code class="language-text">BucketRegionId=cn-zhangjiakou
+        /// BucketName=example-bucket
+        /// ObjectKey=examples/devices.csv
+        /// TemplateId=10
+        /// </c></pre>
+        /// <h3>Query detection results</h3>
+        /// <para>Use the account that submitted the task to call DetectOssObject again in the same region. Keep BucketRegionId, BucketName, and ObjectKey unchanged, and pass the ResultId returned during submission. You can omit TemplateId at this time.
+        /// The following is an example of query parameters. Replace ResultId with the value returned during submission.</para>
+        /// <pre><code class="language-text">BucketRegionId=cn-zhangjiakou
+        /// BucketName=example-bucket
+        /// ObjectKey=examples/devices.csv
+        /// ResultId=832bce4f-2bb5-40cb-9777-b4502ac955af
+        /// </c></pre>
+        /// <list type="bullet">
+        /// <item><description>PROCESSING indicates that detection is in progress. Use the same ResultId to query again later.</description></item>
+        /// <item><description>SUCCESS indicates that detection is complete. Read Result.IsSensitive to determine whether sensitive data is matched.</description></item>
+        /// <item><description>FAILED indicates that detection failed. Troubleshoot the issue based on ErrorMessage.
+        /// The task status cache is retained for 24 hours. Query it promptly. If scan_not_found is returned, verify the account, region, bucket, object name, and ResultId. You must resubmit the task after the task record expires.</description></item>
+        /// </list>
+        /// <h3>Interpret matched results</h3>
+        /// <para>For example, if one rule in a file is matched 100 times and the API returns 10 samples, RuleCount is 1, Count for the rule is 100, and SensitiveCount is 10.
+        /// Data in SensitiveData may contain the original sensitive text. Restrict access permissions and avoid writing samples directly to logs.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DetectOssObjectRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DetectOssObjectResponse
+        /// </returns>
+        public async Task<DetectOssObjectResponse> DetectOssObjectWithOptionsAsync(DetectOssObjectRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BucketName))
+            {
+                query["BucketName"] = request.BucketName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BucketRegionId))
+            {
+                query["BucketRegionId"] = request.BucketRegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Lang))
+            {
+                query["Lang"] = request.Lang;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ObjectKey))
+            {
+                query["ObjectKey"] = request.ObjectKey;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResultId))
+            {
+                query["ResultId"] = request.ResultId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TemplateId))
+            {
+                query["TemplateId"] = request.TemplateId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DetectOssObject",
+                Version = "2026-01-20",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DetectOssObjectResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Asynchronously detects an OSS object by using a specified detection template, or queries the task status, rule hits, and sensitive data samples by using a result ID.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h3>Submit a detection task</h3>
+        /// <para>Call DetectOssObject in the region where the bucket is located. Pass BucketRegionId, BucketName, ObjectKey, and TemplateId, and omit ResultId. Save the returned ResultId for subsequent queries. Omitting ResultId each time submits a new task.
+        /// The following example uses template 10 to detect a CSV file. Replace the template ID and object information in the example with actual values.</para>
+        /// <pre><code class="language-text">BucketRegionId=cn-zhangjiakou
+        /// BucketName=example-bucket
+        /// ObjectKey=examples/devices.csv
+        /// TemplateId=10
+        /// </c></pre>
+        /// <h3>Query detection results</h3>
+        /// <para>Use the account that submitted the task to call DetectOssObject again in the same region. Keep BucketRegionId, BucketName, and ObjectKey unchanged, and pass the ResultId returned during submission. You can omit TemplateId at this time.
+        /// The following is an example of query parameters. Replace ResultId with the value returned during submission.</para>
+        /// <pre><code class="language-text">BucketRegionId=cn-zhangjiakou
+        /// BucketName=example-bucket
+        /// ObjectKey=examples/devices.csv
+        /// ResultId=832bce4f-2bb5-40cb-9777-b4502ac955af
+        /// </c></pre>
+        /// <list type="bullet">
+        /// <item><description>PROCESSING indicates that detection is in progress. Use the same ResultId to query again later.</description></item>
+        /// <item><description>SUCCESS indicates that detection is complete. Read Result.IsSensitive to determine whether sensitive data is matched.</description></item>
+        /// <item><description>FAILED indicates that detection failed. Troubleshoot the issue based on ErrorMessage.
+        /// The task status cache is retained for 24 hours. Query it promptly. If scan_not_found is returned, verify the account, region, bucket, object name, and ResultId. You must resubmit the task after the task record expires.</description></item>
+        /// </list>
+        /// <h3>Interpret matched results</h3>
+        /// <para>For example, if one rule in a file is matched 100 times and the API returns 10 samples, RuleCount is 1, Count for the rule is 100, and SensitiveCount is 10.
+        /// Data in SensitiveData may contain the original sensitive text. Restrict access permissions and avoid writing samples directly to logs.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DetectOssObjectRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DetectOssObjectResponse
+        /// </returns>
+        public DetectOssObjectResponse DetectOssObject(DetectOssObjectRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return DetectOssObjectWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Asynchronously detects an OSS object by using a specified detection template, or queries the task status, rule hits, and sensitive data samples by using a result ID.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h3>Submit a detection task</h3>
+        /// <para>Call DetectOssObject in the region where the bucket is located. Pass BucketRegionId, BucketName, ObjectKey, and TemplateId, and omit ResultId. Save the returned ResultId for subsequent queries. Omitting ResultId each time submits a new task.
+        /// The following example uses template 10 to detect a CSV file. Replace the template ID and object information in the example with actual values.</para>
+        /// <pre><code class="language-text">BucketRegionId=cn-zhangjiakou
+        /// BucketName=example-bucket
+        /// ObjectKey=examples/devices.csv
+        /// TemplateId=10
+        /// </c></pre>
+        /// <h3>Query detection results</h3>
+        /// <para>Use the account that submitted the task to call DetectOssObject again in the same region. Keep BucketRegionId, BucketName, and ObjectKey unchanged, and pass the ResultId returned during submission. You can omit TemplateId at this time.
+        /// The following is an example of query parameters. Replace ResultId with the value returned during submission.</para>
+        /// <pre><code class="language-text">BucketRegionId=cn-zhangjiakou
+        /// BucketName=example-bucket
+        /// ObjectKey=examples/devices.csv
+        /// ResultId=832bce4f-2bb5-40cb-9777-b4502ac955af
+        /// </c></pre>
+        /// <list type="bullet">
+        /// <item><description>PROCESSING indicates that detection is in progress. Use the same ResultId to query again later.</description></item>
+        /// <item><description>SUCCESS indicates that detection is complete. Read Result.IsSensitive to determine whether sensitive data is matched.</description></item>
+        /// <item><description>FAILED indicates that detection failed. Troubleshoot the issue based on ErrorMessage.
+        /// The task status cache is retained for 24 hours. Query it promptly. If scan_not_found is returned, verify the account, region, bucket, object name, and ResultId. You must resubmit the task after the task record expires.</description></item>
+        /// </list>
+        /// <h3>Interpret matched results</h3>
+        /// <para>For example, if one rule in a file is matched 100 times and the API returns 10 samples, RuleCount is 1, Count for the rule is 100, and SensitiveCount is 10.
+        /// Data in SensitiveData may contain the original sensitive text. Restrict access permissions and avoid writing samples directly to logs.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DetectOssObjectRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DetectOssObjectResponse
+        /// </returns>
+        public async Task<DetectOssObjectResponse> DetectOssObjectAsync(DetectOssObjectRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await DetectOssObjectWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Queries the statistics on account permissions for column encryption.</para>
         /// </summary>
         /// 
