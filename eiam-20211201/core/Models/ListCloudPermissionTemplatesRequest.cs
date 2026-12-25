@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
 {
     public class ListCloudPermissionTemplatesRequest : TeaModel {
         /// <summary>
-        /// <para>The status of the approval exemption configuration. Valid values: enabled and disabled. If this parameter is omitted, this condition is not restricted and intersects with other conditions.</para>
+        /// <para>The approval exemption status. Valid values: enabled and disabled. If this parameter is not specified, this condition is not applied and is intersected with other conditions.</para>
         /// 
         /// <b>Example:</b>
         /// <para>enabled</para>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
         public string CloudAccountId { get; set; }
 
         /// <summary>
-        /// <para>Filters the results by template name prefix.</para>
+        /// <para>The prefix of the template name used for matching.</para>
         /// 
         /// <b>Example:</b>
         /// <para>AdminAccess</para>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
         public string CloudPermissionTemplateNamePrefix { get; set; }
 
         /// <summary>
-        /// <para>Filters the results by permission template sharing mode. Valid values: shared and exclusive. If you do not specify this parameter, no filtering is applied.</para>
+        /// <para>The sharing mode of the permission template used for filtering. Valid values: shared and exclusive. If this parameter is not specified, no filtering is applied.</para>
         /// 
         /// <b>Example:</b>
         /// <para>shared</para>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
         public string CloudPermissionTemplateSharingMode { get; set; }
 
         /// <summary>
-        /// <para>Filters the results by permission template usage type. Valid values: user (privilege escalation for human users) and application (privilege escalation for M2M applications).</para>
+        /// <para>The usage type of the permission template used for filtering. Valid values: user (privilege escalation for human users) and application (privilege escalation for M2M applications).</para>
         /// 
         /// <b>Example:</b>
         /// <para>user</para>
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
         public string CloudPermissionTemplateUsageType { get; set; }
 
         /// <summary>
-        /// <para>Filters the results by creator type. Valid values: idaas_admin and idaas_user.</para>
+        /// <para>The creator type used for filtering. Valid values: idaas_admin and idaas_user.</para>
         /// 
         /// <b>Example:</b>
         /// <para>idaas_user</para>
@@ -82,7 +82,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries to return per page in paging. Default value: 20. Maximum value: 100.</para>
+        /// <para>The maximum number of entries to return on each page in a paged query. This parameter is used for paging. Default value: 20. Maximum value: 100.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -92,7 +92,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
         public long? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The query token. The value is the NextToken parameter value returned by the previous API call.</para>
+        /// <para>The pagination token. Set this parameter to the value of NextToken returned from the previous API call.</para>
         /// 
         /// <b>Example:</b>
         /// <para>NTxxxxxexample</para>
@@ -102,7 +102,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The status of the permission template. Valid values: initializing, init_failed, enabled, disabled, and updating. If this parameter is omitted, this condition is not restricted and intersects with other conditions.</para>
+        /// <para>The status of the permission template. Valid values: initializing, init_failed, enabled, disabled, and updating. If this parameter is not specified, this condition is not applied and is intersected with other conditions.</para>
         /// 
         /// <b>Example:</b>
         /// <para>initializing</para>

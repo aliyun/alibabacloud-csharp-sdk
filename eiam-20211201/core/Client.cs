@@ -4843,6 +4843,14 @@ namespace AlibabaCloud.SDK.Eiam20211201
             {
                 query["InstanceId"] = request.InstanceId;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RoleMaxSessionDurationSeconds))
+            {
+                query["RoleMaxSessionDurationSeconds"] = request.RoleMaxSessionDurationSeconds;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StsTokenDefaultDurationSeconds))
+            {
+                query["StsTokenDefaultDurationSeconds"] = request.StsTokenDefaultDurationSeconds;
+            }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
@@ -4920,6 +4928,14 @@ namespace AlibabaCloud.SDK.Eiam20211201
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceId))
             {
                 query["InstanceId"] = request.InstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RoleMaxSessionDurationSeconds))
+            {
+                query["RoleMaxSessionDurationSeconds"] = request.RoleMaxSessionDurationSeconds;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StsTokenDefaultDurationSeconds))
+            {
+                query["StsTokenDefaultDurationSeconds"] = request.StsTokenDefaultDurationSeconds;
             }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
@@ -33334,7 +33350,7 @@ namespace AlibabaCloud.SDK.Eiam20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information of one or more permission templates by using paging.</para>
+        /// <para>Queries the information of one or more permission templates by using a paged query. This operation supports paging.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -33412,7 +33428,7 @@ namespace AlibabaCloud.SDK.Eiam20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information of one or more permission templates by using paging.</para>
+        /// <para>Queries the information of one or more permission templates by using a paged query. This operation supports paging.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -33490,7 +33506,7 @@ namespace AlibabaCloud.SDK.Eiam20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information of one or more permission templates by using paging.</para>
+        /// <para>Queries the information of one or more permission templates by using a paged query. This operation supports paging.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -33508,7 +33524,7 @@ namespace AlibabaCloud.SDK.Eiam20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information of one or more permission templates by using paging.</para>
+        /// <para>Queries the information of one or more permission templates by using a paged query. This operation supports paging.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -50236,6 +50252,14 @@ namespace AlibabaCloud.SDK.Eiam20211201
             {
                 query["InstanceId"] = request.InstanceId;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RoleMaxSessionDurationSeconds))
+            {
+                query["RoleMaxSessionDurationSeconds"] = request.RoleMaxSessionDurationSeconds;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StsTokenDefaultDurationSeconds))
+            {
+                query["StsTokenDefaultDurationSeconds"] = request.StsTokenDefaultDurationSeconds;
+            }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
@@ -50318,6 +50342,14 @@ namespace AlibabaCloud.SDK.Eiam20211201
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceId))
             {
                 query["InstanceId"] = request.InstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RoleMaxSessionDurationSeconds))
+            {
+                query["RoleMaxSessionDurationSeconds"] = request.RoleMaxSessionDurationSeconds;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StsTokenDefaultDurationSeconds))
+            {
+                query["StsTokenDefaultDurationSeconds"] = request.StsTokenDefaultDurationSeconds;
             }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {

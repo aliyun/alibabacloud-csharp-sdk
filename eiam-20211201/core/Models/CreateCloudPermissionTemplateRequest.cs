@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
 {
     public class CreateCloudPermissionTemplateRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether users can apply for the template. Default value: true.</para>
+        /// <para>Specifies whether users are allowed to apply for the permission template. Default value: true.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -69,7 +69,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
         }
 
         /// <summary>
-        /// <para>The approval exemption configuration of the template. Valid values: enabled and disabled. Default value: disabled. When this feature is enabled, confirmed high-risk policies are rejected.</para>
+        /// <para>The approval exemption configuration for the template. Valid values: enabled and disabled. Default value: disabled. When this feature is enabled, confirmed high-risk policies are rejected.</para>
         /// 
         /// <b>Example:</b>
         /// <para>disabled</para>
@@ -79,7 +79,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
         public string ApprovalExemptStatus { get; set; }
 
         /// <summary>
-        /// <para>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that the value is unique among different requests. The client token can contain only ASCII characters and cannot exceed 64 characters in length.</para>
+        /// <para>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</para>
         /// 
         /// <b>Example:</b>
         /// <para>client-token-example</para>
@@ -159,6 +159,26 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
         [NameInMap("InstanceId")]
         [Validation(Required=false)]
         public string InstanceId { get; set; }
+
+        /// <summary>
+        /// <para>The maximum session duration of the role, in seconds. For human users, this parameter specifies the SSO session duration and the upper limit of the cloud role. For machine users, this parameter specifies the upper limit of the STS role. Valid values: 3600 to 43200. The value must be a multiple of 60. Default value for human users: 7200. Default value for machine users: 43200.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>43200</para>
+        /// </summary>
+        [NameInMap("RoleMaxSessionDurationSeconds")]
+        [Validation(Required=false)]
+        public int? RoleMaxSessionDurationSeconds { get; set; }
+
+        /// <summary>
+        /// <para>The default validity period of STS tokens for machine users, in seconds. This parameter applies only to machine user templates and cannot be greater than the maximum role session duration. Valid values: 3600 to 43200. The value must be a multiple of 60. Default value: 7200.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>7200</para>
+        /// </summary>
+        [NameInMap("StsTokenDefaultDurationSeconds")]
+        [Validation(Required=false)]
+        public int? StsTokenDefaultDurationSeconds { get; set; }
 
     }
 

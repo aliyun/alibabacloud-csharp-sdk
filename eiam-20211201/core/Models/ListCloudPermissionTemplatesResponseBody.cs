@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
 {
     public class ListCloudPermissionTemplatesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The list of permission templates.</para>
+        /// <para>The list of cloud permission templates.</para>
         /// </summary>
         [NameInMap("CloudPermissionTemplates")]
         [Validation(Required=false)]
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             }
 
             /// <summary>
-            /// <para>The approval exemption status of the saved template. Valid values: enabled and disabled. For existing templates that are not configured, disabled is returned to maintain consistency with the details.</para>
+            /// <para>The approval exemption configuration of the saved template. Valid values: enabled and disabled. For existing templates that are not configured, disabled is returned to maintain consistency with the details.</para>
             /// 
             /// <b>Example:</b>
             /// <para>disabled</para>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             public string ApprovalExemptStatus { get; set; }
 
             /// <summary>
-            /// <para>The ID of the cloud account to which the template belongs.</para>
+            /// <para>The ID of the associated cloud account.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ca_01kmegjc11qa1txxxxx</para>
@@ -104,7 +104,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
                 /// <para>The name of the creator.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Zhang San</para>
+                /// <para>John Doe</para>
                 /// </summary>
                 [NameInMap("CreatorName")]
                 [Validation(Required=false)]
@@ -140,7 +140,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             public ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplatesCloudPermissionTemplateInitResult CloudPermissionTemplateInitResult { get; set; }
             public class ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplatesCloudPermissionTemplateInitResult : TeaModel {
                 /// <summary>
-                /// <para>The error code returned when the initialization fails.</para>
+                /// <para>The error code returned when initialization fails.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>CloudPermissionTemplate.AsyncInitError</para>
@@ -150,7 +150,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
                 public string ErrorCode { get; set; }
 
                 /// <summary>
-                /// <para>The error message returned when the initialization fails.</para>
+                /// <para>The error message returned when initialization fails.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Failed to initialize the permission template. Try again later</para>
@@ -272,7 +272,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             public string PermissionEntityId { get; set; }
 
             /// <summary>
-            /// <para>The type of the permission entity. Valid value: cloud_account_role.</para>
+            /// <para>The type of the permission entity. Fixed value: cloud_account_role.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cloud_account_role</para>
@@ -280,6 +280,16 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             [NameInMap("PermissionEntityType")]
             [Validation(Required=false)]
             public string PermissionEntityType { get; set; }
+
+            /// <summary>
+            /// <para>The maximum session duration of the role, in seconds. For human users, it is the SSO session duration and the cloud role limit. For machine users, it is the STS role limit. This parameter may not be returned if it is not configured.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>43200</para>
+            /// </summary>
+            [NameInMap("RoleMaxSessionDurationSeconds")]
+            [Validation(Required=false)]
+            public int? RoleMaxSessionDurationSeconds { get; set; }
 
             /// <summary>
             /// <para>The status of the permission template. Valid values: initializing, init_failed, enabled, and disabled.</para>
@@ -292,7 +302,17 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The last update time in UNIX timestamp format, in milliseconds.</para>
+            /// <para>The default validity duration of the STS token for machine users, in seconds. This parameter applies only to machine user templates and must not exceed the maximum role session duration. This parameter may not be returned if it is not configured.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>7200</para>
+            /// </summary>
+            [NameInMap("StsTokenDefaultDurationSeconds")]
+            [Validation(Required=false)]
+            public int? StsTokenDefaultDurationSeconds { get; set; }
+
+            /// <summary>
+            /// <para>The last update time. The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1649830227000</para>
@@ -304,7 +324,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
         }
 
         /// <summary>
-        /// <para>The maximum number of entries per page for a paged query.</para>
+        /// <para>The maximum number of entries per page in a paged query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -314,7 +334,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
         public long? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination token returned by the current request for the next paged query.</para>
+        /// <para>The pagination token returned by the current call for the next paged query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>NTxxxexample</para>
