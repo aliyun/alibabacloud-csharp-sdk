@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string AIDBClusterId { get; set; }
 
         /// <summary>
-        /// <para>The AgenticDB branch specifications.</para>
+        /// <para>The specifications of the AgenticDB branch.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;DBClusterId&quot;:&quot;pagc-2zea920mcvd5o87&quot;,&quot;TenantId&quot;:&quot;t-cfc2d7df0e59439681f0087f51&quot;,&quot;ProjectId&quot;:&quot;proj-d7849d0050664c758af795d468&quot;,&quot;BranchId&quot;:&quot;br-9054b3b7649e4c0d977bd0df37&quot;,&quot;ForkFromBranch&quot;:true,&quot;ForkFromApplicationId&quot;:&quot;pa-source&quot;}</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string AgenticDBBranchSpecShrink { get; set; }
 
         /// <summary>
-        /// <para>The AgenticDB cluster ID.</para>
+        /// <para>The ID of the AgenticDB cluster.</para>
         /// 
         /// <b>Example:</b>
         /// <para>pagc-xxx</para>
@@ -40,12 +40,12 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string AgenticDBClusterId { get; set; }
 
         /// <summary>
-        /// <para>The application type. Valid values:</para>
+        /// <para>The type of the application. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>supabase: Create a managed Supabase application.</description></item>
-        /// <item><description>raycluster: Create a managed Ray Cluster application.</description></item>
-        /// <item><description>polarclaw: Create a managed PolarClaw application.</description></item>
-        /// <item><description>mem0: Create a memory service application. The ApplicationId of this type of application can be used for CreateApplicationPrompt. When creating the application, you must also configure the VPC, security group, and model or instance parameters as required.</description></item>
+        /// <item><description>supabase: Specify this value to create a managed Supabase application.</description></item>
+        /// <item><description>raycluster: Specify this value to create a managed Ray Cluster application.</description></item>
+        /// <item><description>polarclaw: Specify this value to create a managed PolarClaw application.</description></item>
+        /// <item><description>mem0: Creates a memory service application. The ApplicationId of this application type can be used in CreateApplicationPrompt. When you create this application, you must also configure the VPC, security group, and model or instance parameters as required.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -91,17 +91,17 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string AuthProviderConfig { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether an EIP is automatically created and attached.</para>
+        /// <para>Specifies whether an elastic IP address (EIP) is automatically created and attached.</para>
         /// </summary>
         [NameInMap("AutoAllocatePublicEip")]
         [Validation(Required=false)]
         public bool? AutoAllocatePublicEip { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to automatically create a PolarLakebase cold storage instance. Valid values:</para>
+        /// <para>Specifies whether to enable automatic creation of a Polarlakebase Cold Storage Edition instance. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>false (default): Do not automatically create.</description></item>
-        /// <item><description>true: Automatically create.</description></item>
+        /// <item><description>false: The instance is not automatically created. This is the default value.</description></item>
+        /// <item><description>true: The instance is automatically created.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -122,10 +122,10 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public bool? AutoRenew { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to automatically use a coupon. Valid values:</para>
+        /// <para>Specifies whether to automatically use coupons. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true (default): Use a coupon.</description></item>
-        /// <item><description>false: Do not use a coupon.</description></item>
+        /// <item><description>true: Uses coupons. This is the default value.</description></item>
+        /// <item><description>false: Does not use coupons.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -143,7 +143,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string ComponentsShrink { get; set; }
 
         /// <summary>
-        /// <para>The ID of the PolarDB instance that the application depends on.</para>
+        /// <para>The ID of the PolarDB instance on which the application depends.</para>
         /// 
         /// <b>Example:</b>
         /// <para>pc-**************</para>
@@ -163,14 +163,14 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The expected list of DNAT entries for NAT mapping. Specify this parameter together with VpcNatGatewayId. This parameter can be left empty, which indicates that no DNAT entries are created.</para>
+        /// <para>The expected list of DNAT entries for NAT mapping. This parameter must be specified together with VpcNatGatewayId. It can be left empty, which indicates that no DNAT entries are created.</para>
         /// </summary>
         [NameInMap("DnatEntries")]
         [Validation(Required=false)]
         public string DnatEntriesShrink { get; set; }
 
         /// <summary>
-        /// <para>The dedicated DNAT IP address allocated by the customer for NAT mapping, which is separate from the SNAT IP address. The IP address must belong to the NAT gateway, be in the available state, and the vSwitch where the gateway resides must belong to the primary CIDR block reachable from the office network. Specify this parameter together with VpcNatGatewayId. Prerequisite: An SNAT entry is bound to the vSwitch where the application resides.</para>
+        /// <para>The dedicated DNAT IP address allocated by the customer for NAT mapping, which is separate from the SNAT IP address. The IP address must belong to the gateway, be in the available state, and the vSwitch where the gateway resides must belong to the primary CIDR block reachable from the office network. This parameter must be specified together with VpcNatGatewayId. Prerequisite: An SNAT entry is bound to the vSwitch where the application resides.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10.64.0.10</para>
@@ -180,7 +180,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string DnatIpAddress { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to perform a dry run. Default value: <c>false</c>. If you set this parameter to <c>true</c>, only parameter and resource validation is performed, and no resources are actually created.</para>
+        /// <para>Specifies whether to perform a dry run. Default value: <c>false</c>. If you set this parameter to <c>true</c>, the system only checks the parameters and resources without actually creating the resources.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -197,21 +197,21 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string EndpointsShrink { get; set; }
 
         /// <summary>
-        /// <para>The required parameters for the knowledge application.</para>
+        /// <para>The specification for knowledge applications. This parameter is required.</para>
         /// </summary>
         [NameInMap("KnowledgeApplicationSpec")]
         [Validation(Required=false)]
         public string KnowledgeApplicationSpecShrink { get; set; }
 
         /// <summary>
-        /// <para>The required parameters for the mem0 application.</para>
+        /// <para>The specification for mem0 applications. This parameter is required.</para>
         /// </summary>
         [NameInMap("MemApplicationSpec")]
         [Validation(Required=false)]
         public string MemApplicationSpecShrink { get; set; }
 
         /// <summary>
-        /// <para>The API of the model. This parameter takes effect only when ApplicationType is set to polarclaw.</para>
+        /// <para>The model API. This parameter takes effect only when ApplicationType is set to polarclaw.</para>
         /// 
         /// <b>Example:</b>
         /// <para>openai-completions</para>
@@ -221,7 +221,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string ModelApi { get; set; }
 
         /// <summary>
-        /// <para>The API key of the model. This parameter takes effect only when ApplicationType is set to polarclaw.</para>
+        /// <para>The model API key. This parameter takes effect only when ApplicationType is set to polarclaw.</para>
         /// 
         /// <b>Example:</b>
         /// <para>sk-xxxxxx</para>
@@ -231,7 +231,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string ModelApiKey { get; set; }
 
         /// <summary>
-        /// <para>The base URL of the model. This parameter takes effect only when ApplicationType is set to polarclaw.</para>
+        /// <para>The model endpoint. This parameter takes effect only when ApplicationType is set to polarclaw.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="https://dashscope.aliyuncs.com/compatible-mode/v1">https://dashscope.aliyuncs.com/compatible-mode/v1</a></para>
@@ -241,11 +241,11 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string ModelBaseUrl { get; set; }
 
         /// <summary>
-        /// <para>The source of the model. Valid values:</para>
+        /// <para>The model source. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>bailian: Model Studio models.</description></item>
         /// <item><description>custom: Custom models.</description></item>
-        /// <item><description>maas: PolarDB model operator.</description></item>
+        /// <item><description>maas: PolarDB model operators.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -256,7 +256,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string ModelFrom { get; set; }
 
         /// <summary>
-        /// <para>The name of the model. This parameter takes effect only when ApplicationType is set to polarclaw.</para>
+        /// <para>The model name. This parameter takes effect only when ApplicationType is set to polarclaw.</para>
         /// 
         /// <b>Example:</b>
         /// <para>qwen3-max</para>
@@ -293,8 +293,8 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string Period { get; set; }
 
         /// <summary>
-        /// <para>The instance ID of the PolarLakebase cold storage or high-performance instance. Default value: empty. If you specify this parameter, the corresponding storage is mounted to the application.</para>
-        /// <para>This parameter is supported only for the following applications:</para>
+        /// <para>The instance ID of the Polarlakebase Cold Storage Edition or High-performance Edition. Default value: empty. If you specify this parameter, the corresponding storage is mounted to the application.</para>
+        /// <para>Currently, this parameter is supported only for the following applications:</para>
         /// <list type="bullet">
         /// <item><description>supabase</description></item>
         /// <item><description>raycluster</description></item>
@@ -328,7 +328,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The resource group ID.</para>
+        /// <para>The ID of the resource group.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rg-********************</para>
@@ -338,7 +338,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string ResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the security group.</para>
+        /// <para>The security group ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>sg-********************</para>
@@ -378,7 +378,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string SecurityIPType { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to apply for the use of model space. This parameter takes effect only for Mem0 applications. The final admission is determined by the server.</para>
+        /// <para>Specifies whether to apply for access to the model space. This parameter currently takes effect only for Mem0. The final admission is determined by the server.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -388,7 +388,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public bool? ShouldUseModelSpace { get; set; }
 
         /// <summary>
-        /// <para>The skill template ID.</para>
+        /// <para>The ID of the skill template.</para>
         /// 
         /// <b>Example:</b>
         /// <para>pst-123456</para>
@@ -398,7 +398,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string SkillTemplateId { get; set; }
 
         /// <summary>
-        /// <para>The list of application storages.</para>
+        /// <para>The list of storage resources for the application.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[{&quot;StorageType&quot;:&quot;oss&quot;,&quot;StorageInstanceId&quot;:&quot;pfs-xxxx&quot;,&quot;EndpointId&quot;:&quot;pe-xxxx&quot;}]</para>
@@ -447,7 +447,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string TargetVersion { get; set; }
 
         /// <summary>
-        /// <para>The subscription period.</para>
+        /// <para>The subscription duration.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -457,7 +457,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string UsedTime { get; set; }
 
         /// <summary>
-        /// <para>The vSwitch ID. Default value: the vSwitch in the primary zone of the instance.</para>
+        /// <para>The vSwitch ID. Default value: the current vSwitch in the primary zone of the instance.</para>
         /// 
         /// <b>Example:</b>
         /// <para>vsw-*********************</para>
@@ -467,7 +467,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string VSwitchId { get; set; }
 
         /// <summary>
-        /// <para>The VPC ID.</para>
+        /// <para>The ID of the virtual private cloud (VPC).</para>
         /// 
         /// <b>Example:</b>
         /// <para>vpc-********************</para>
@@ -477,7 +477,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string VpcId { get; set; }
 
         /// <summary>
-        /// <para>The NAT gateway ID of the customer-managed VPC NAT gateway for NAT mapping. If you specify this parameter, NAT mapping is enabled when the instance is created. The NAT gateway must be in the same VPC as the application, use the private network type (intranet), and be in the active state.</para>
+        /// <para>The VPC NAT gateway ID of the customer-managed NAT gateway for NAT mapping. If you specify this parameter, NAT mapping is enabled when the instance is created. The gateway must be in the same VPC as the application, use the private network type, and be active.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ngw-xxx</para>

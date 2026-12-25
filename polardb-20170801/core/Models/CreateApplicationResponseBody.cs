@@ -49,6 +49,16 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string Description { get; set; }
 
         /// <summary>
+        /// <para>The name of the model space. This parameter is returned when the model space is formally created and used.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>pms-app01a2b3c4d5e6f7</para>
+        /// </summary>
+        [NameInMap("ModelSpaceName")]
+        [Validation(Required=false)]
+        public string ModelSpaceName { get; set; }
+
+        /// <summary>
         /// <para>The generated order ID.</para>
         /// 
         /// <b>Example:</b>
@@ -69,7 +79,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the resources are sufficient. This parameter is returned only when <c>DryRun</c> is set to <c>true</c>.</para>
+        /// <para>Indicates whether the resources are sufficient. This parameter is returned only when DryRun is set to true.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -79,7 +89,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public bool? ResourceAvailable { get; set; }
 
         /// <summary>
-        /// <para>The resource group ID.</para>
+        /// <para>The ID of the resource group.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rg-********************</para>
@@ -89,7 +99,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string ResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the model space is used. This parameter is returned when DryRun is set to true.</para>
+        /// <para>Indicates whether the model space is used. This parameter is returned during a dry run.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
