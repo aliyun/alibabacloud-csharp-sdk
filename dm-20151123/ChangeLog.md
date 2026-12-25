@@ -1,3 +1,8 @@
+2026-12-25 Version: 1.11.5
+- Update API ValidateEmail: add request parameters AsyncOnRateLimit.
+- Update API ValidateEmail: add response parameters Body.IsAsync.
+
+
 2026-12-03 Version: 1.11.4
 - Update API CheckDisposable: add request parameters Timeout.
 

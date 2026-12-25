@@ -20,6 +20,16 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         public string DomainPart { get; set; }
 
         /// <summary>
+        /// <para>Indicates whether the request has been transferred to the server-side asynchronous processing workflow.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>false</para>
+        /// </summary>
+        [NameInMap("IsAsync")]
+        [Validation(Required=false)]
+        public bool? IsAsync { get; set; }
+
+        /// <summary>
         /// <para>Indicates whether the address is a free email address.</para>
         /// 
         /// <b>Example:</b>
@@ -33,7 +43,7 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         /// <para>The local part of the email address parsed through syntax validation. The value is converted to lowercase and the plus sign part is removed.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxx</para>
+        /// <para>bsldzpdfugo734</para>
         /// </summary>
         [NameInMap("LocalPart")]
         [Validation(Required=false)]

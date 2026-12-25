@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
 {
     public class CreateTemplateRequest : TeaModel {
         /// <summary>
-        /// <para><b>[Deprecated]</b> This parameter is deprecated and retained for backward compatibility.</para>
+        /// <para><b>[Deprecated]</b> This parameter is retained for backward compatibility.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para><b>[Deprecated]</b> This parameter is deprecated and retained for backward compatibility.</para>
+        /// <para><b>[Deprecated]</b> This parameter is retained for backward compatibility.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Abandoned, historical reasons for compatibility</para>
@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para><b>[Deprecated]</b> This parameter is deprecated and retained for backward compatibility.</para>
+        /// <para><b>[Deprecated]</b> This parameter is retained for backward compatibility.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Abandoned, historical reasons for compatibility</para>
@@ -52,7 +52,7 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
         public string SmsContent { get; set; }
 
         /// <summary>
-        /// <para><b>[Deprecated]</b> This parameter is deprecated and retained for backward compatibility.</para>
+        /// <para><b>[Deprecated]</b> This parameter is retained for backward compatibility.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>

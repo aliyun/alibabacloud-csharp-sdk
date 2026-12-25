@@ -10,6 +10,16 @@ namespace AlibabaCloud.SDK.Dm20151123.Models
 {
     public class ValidateEmailRequest : TeaModel {
         /// <summary>
+        /// <para>Specifies whether to allow requests to be transferred to an asynchronous queue for delayed processing when the IP pool rate limit is reached.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>false</para>
+        /// </summary>
+        [NameInMap("AsyncOnRateLimit")]
+        [Validation(Required=false)]
+        public bool? AsyncOnRateLimit { get; set; }
+
+        /// <summary>
         /// <para>Specifies whether to check the graylist. Default value: false. The result is asynchronously notified through EventBridge.</para>
         /// 
         /// <b>Example:</b>

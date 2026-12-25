@@ -3053,9 +3053,9 @@ namespace AlibabaCloud.SDK.Dm20151123
         /// <h2>Request description</h2>
         /// <list type="bullet">
         /// <item><description>The <b>templateType</b> field specifies the type of the template to create. A value of 0 indicates an email template.</description></item>
-        /// <item><description>For an email template, you must specify <c>templateSubject</c> (email subject), <c>templateNickName</c> (sender nickname), and <c>templateText</c> (HTML body of the email).</description></item>
+        /// <item><description>For an email template, you must specify <c>templateSubject</c> (the email subject), <c>templateNickName</c> (the sender nickname), and <c>templateText</c> (the HTML body of the email).</description></item>
         /// <item><description>The template name (<c>templateName</c>) must be unique within the same account.</description></item>
-        /// <item><description>The default status of a newly created template is Pending Review.</description></item>
+        /// <item><description>After creation, the template status is draft (TemplateStatus=0) by default. You must go to the DirectMail console &gt; Template Management and click Submit for Review. After the template is approved (TemplateStatus=2), it can be used for BatchSendMail or batch sending in the console.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3150,9 +3150,9 @@ namespace AlibabaCloud.SDK.Dm20151123
         /// <h2>Request description</h2>
         /// <list type="bullet">
         /// <item><description>The <b>templateType</b> field specifies the type of the template to create. A value of 0 indicates an email template.</description></item>
-        /// <item><description>For an email template, you must specify <c>templateSubject</c> (email subject), <c>templateNickName</c> (sender nickname), and <c>templateText</c> (HTML body of the email).</description></item>
+        /// <item><description>For an email template, you must specify <c>templateSubject</c> (the email subject), <c>templateNickName</c> (the sender nickname), and <c>templateText</c> (the HTML body of the email).</description></item>
         /// <item><description>The template name (<c>templateName</c>) must be unique within the same account.</description></item>
-        /// <item><description>The default status of a newly created template is Pending Review.</description></item>
+        /// <item><description>After creation, the template status is draft (TemplateStatus=0) by default. You must go to the DirectMail console &gt; Template Management and click Submit for Review. After the template is approved (TemplateStatus=2), it can be used for BatchSendMail or batch sending in the console.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3247,9 +3247,9 @@ namespace AlibabaCloud.SDK.Dm20151123
         /// <h2>Request description</h2>
         /// <list type="bullet">
         /// <item><description>The <b>templateType</b> field specifies the type of the template to create. A value of 0 indicates an email template.</description></item>
-        /// <item><description>For an email template, you must specify <c>templateSubject</c> (email subject), <c>templateNickName</c> (sender nickname), and <c>templateText</c> (HTML body of the email).</description></item>
+        /// <item><description>For an email template, you must specify <c>templateSubject</c> (the email subject), <c>templateNickName</c> (the sender nickname), and <c>templateText</c> (the HTML body of the email).</description></item>
         /// <item><description>The template name (<c>templateName</c>) must be unique within the same account.</description></item>
-        /// <item><description>The default status of a newly created template is Pending Review.</description></item>
+        /// <item><description>After creation, the template status is draft (TemplateStatus=0) by default. You must go to the DirectMail console &gt; Template Management and click Submit for Review. After the template is approved (TemplateStatus=2), it can be used for BatchSendMail or batch sending in the console.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3276,9 +3276,9 @@ namespace AlibabaCloud.SDK.Dm20151123
         /// <h2>Request description</h2>
         /// <list type="bullet">
         /// <item><description>The <b>templateType</b> field specifies the type of the template to create. A value of 0 indicates an email template.</description></item>
-        /// <item><description>For an email template, you must specify <c>templateSubject</c> (email subject), <c>templateNickName</c> (sender nickname), and <c>templateText</c> (HTML body of the email).</description></item>
+        /// <item><description>For an email template, you must specify <c>templateSubject</c> (the email subject), <c>templateNickName</c> (the sender nickname), and <c>templateText</c> (the HTML body of the email).</description></item>
         /// <item><description>The template name (<c>templateName</c>) must be unique within the same account.</description></item>
-        /// <item><description>The default status of a newly created template is Pending Review.</description></item>
+        /// <item><description>After creation, the template status is draft (TemplateStatus=0) by default. You must go to the DirectMail console &gt; Template Management and click Submit for Review. After the template is approved (TemplateStatus=2), it can be used for BatchSendMail or batch sending in the console.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -13040,6 +13040,10 @@ namespace AlibabaCloud.SDK.Dm20151123
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AsyncOnRateLimit))
+            {
+                query["AsyncOnRateLimit"] = request.AsyncOnRateLimit;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CheckGraylist))
             {
                 query["CheckGraylist"] = request.CheckGraylist;
@@ -13094,6 +13098,10 @@ namespace AlibabaCloud.SDK.Dm20151123
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AsyncOnRateLimit))
+            {
+                query["AsyncOnRateLimit"] = request.AsyncOnRateLimit;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CheckGraylist))
             {
                 query["CheckGraylist"] = request.CheckGraylist;
