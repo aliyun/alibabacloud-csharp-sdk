@@ -12,8 +12,8 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         /// <summary>
         /// <para>The visibility of the job. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>PUBLIC: The job is visible to all users in the workspace.</description></item>
-        /// <item><description>PRIVATE: The job is visible only to you and administrators in the workspace. This is the default value.</description></item>
+        /// <item><description>PUBLIC: visible to all users in the workspace.</description></item>
+        /// <item><description>PRIVATE: visible only to you and administrators in the workspace. This is the default value.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string Caller { get; set; }
 
         /// <summary>
-        /// <para>The keyword used for the full text search of the node description.</para>
+        /// <para>The keyword used for full text search in the node description.</para>
         /// 
         /// <b>Example:</b>
         /// <para>This is a training job</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The job name. Fuzzy match is supported. The match is case-insensitive and does not support wildcards. For example, if you enter test, the system can match test-job1, job-test, job-test2, or job-Test, but cannot match job-t1. Default value: empty, which indicates all job names.</para>
+        /// <para>The name of the job. Supports fuzzy match. The match is case-insensitive and does not support wildcards. For example, if you enter test, it matches test-job1, job-test, job-test2, or job-Test, but does not match job-t1. Default value: empty, which indicates any job name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>tf-mnist-test</para>
@@ -84,7 +84,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string EnableAssignNode { get; set; }
 
         /// <summary>
-        /// <para>The end time of the query interval. The system filters jobs based on their creation time. Default value: the current time.</para>
+        /// <para>The end time of the query interval. The creation time of the job is used for filtering. Default value: the current time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2025-04-16T07:26:41Z</para>
@@ -94,7 +94,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string EndTime { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to query jobs across workspaces. This parameter must be used together with the ShowOwn=true parameter to query the jobs recently submitted by the current user.</para>
+        /// <para>Specifies whether to retrieve the job list across workspaces. This parameter must be used together with the <c>ShowOwn=true</c> parameter to query the jobs recently submitted by the current user.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -104,7 +104,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public bool? FromAllWorkspaces { get; set; }
 
         /// <summary>
-        /// <para>Uses the full-text index to retrieve the images field. Chinese and English tokenization are supported.</para>
+        /// <para>Retrieves by using a full-text index in the image (images) field. Supports Chinese and English tokenization.</para>
         /// 
         /// <b>Example:</b>
         /// <para>pytorch</para>
@@ -114,7 +114,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string ImageSearch { get; set; }
 
         /// <summary>
-        /// <para>The job ID. Fuzzy match is not supported. The match is case-insensitive and does not support wildcards. Default value: empty, which indicates all job IDs.</para>
+        /// <para>The job ID. Fuzzy match is not supported. The match is case-insensitive and does not support wildcards. Default value: empty, which indicates any job ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>dlc********</para>
@@ -134,7 +134,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string JobIds { get; set; }
 
         /// <summary>
-        /// <para>The job type. Default value: empty, which indicates all types. Valid values:</para>
+        /// <para>The type of the job. Default value: empty, which indicates all types. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>TFJob</description></item>
         /// <item><description>PyTorchJob</description></item>
@@ -151,7 +151,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string JobType { get; set; }
 
         /// <summary>
-        /// <para>The field name for numeric range filtering. This parameter must be used together with NumericRangeMin and NumericRangeMax.</para>
+        /// <para>The name of the field used for numeric range filtering. This parameter must be used together with NumericRangeMin and NumericRangeMax.</para>
         /// 
         /// <b>Example:</b>
         /// <para>RequestGPU</para>
@@ -195,7 +195,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string Order { get; set; }
 
         /// <summary>
-        /// <para>The off-peak resource information. Valid values:</para>
+        /// <para>The information about off-peak resources. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>ForbiddenQuotaOverSold</description></item>
         /// <item><description>ForceQuotaOverSold</description></item>
@@ -211,7 +211,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string OversoldInfo { get; set; }
 
         /// <summary>
-        /// <para>The page number for the paged query. Paging starts from 1. Default value: 1.</para>
+        /// <para>The page number to return in a paged query. Pages start from 1. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -233,9 +233,9 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         /// <summary>
         /// <para>The resource type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>PrePaid: resource quota</description></item>
-        /// <item><description>Spot: preemptible resources</description></item>
-        /// <item><description>PostPaid: public resources</description></item>
+        /// <item><description>PrePaid: resource quota.</description></item>
+        /// <item><description>Spot: preemptible resources.</description></item>
+        /// <item><description>PostPaid: public resources.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -256,7 +256,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string PipelineId { get; set; }
 
         /// <summary>
-        /// <para>Uses the full-text index to retrieve the reason field of the failed node. Chinese and English tokenization are supported.</para>
+        /// <para>Retrieves by using a full-text index in the node failed reason (reason) field. Supports Chinese and English tokenization.</para>
         /// 
         /// <b>Example:</b>
         /// <para>OOM</para>
@@ -286,7 +286,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string ResourceIds { get; set; }
 
         /// <summary>
-        /// <para>The name of the resource quota used to filter the query results. Fuzzy match is supported, but wildcards are not supported. Default value: empty, which indicates that the resource quota is not filtered.</para>
+        /// <para>The name of the resource quota used to filter the job list. Supports fuzzy match. Wildcards are not supported. Default value: empty, which indicates that the resource quota is not filtered.</para>
         /// 
         /// <b>Example:</b>
         /// <para>quota***</para>
@@ -306,7 +306,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public bool? ShowOwn { get; set; }
 
         /// <summary>
-        /// <para>The field by which to sort the results. Valid values:</para>
+        /// <para>The field used for sorting. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>DisplayName</description></item>
         /// <item><description>JobType</description></item>
@@ -323,7 +323,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string SortBy { get; set; }
 
         /// <summary>
-        /// <para>The start time of the query interval. The system filters jobs based on their creation time. Default value: the current time minus 7 days. If neither StartTime nor EndTime is specified, the system queries jobs created in the last 7 days by default.</para>
+        /// <para>The start time of the query interval. The creation time of the job is used for filtering. Default value: the current time minus 7 days. If neither StartTime nor EndTime is configured, the jobs created in the last 7 days are queried by default.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2025-04-16T07:25:34Z</para>
@@ -368,7 +368,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string TagsShrink { get; set; }
 
         /// <summary>
-        /// <para>The template ID used to filter jobs created from a specific template.</para>
+        /// <para>The template ID used to filter jobs created by the specified template.</para>
         /// 
         /// <b>Example:</b>
         /// <para>tmlabc123</para>
@@ -378,7 +378,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string TemplateId { get; set; }
 
         /// <summary>
-        /// <para>The time field used for StartTime and EndTime filtering. Default value: creation time.</para>
+        /// <para>The time field used for StartTime and EndTime filtering. Default value: the creation time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>GmtFinishTime</para>
@@ -388,7 +388,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string TimeRangeField { get; set; }
 
         /// <summary>
-        /// <para>Uses the full-text index to retrieve the user_command field. Chinese and English tokenization are supported.</para>
+        /// <para>Retrieves by using a full-text index in the user command (user_command) field. Supports Chinese and English tokenization.</para>
         /// 
         /// <b>Example:</b>
         /// <para>python train.py</para>
@@ -398,7 +398,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string UserCommandSearch { get; set; }
 
         /// <summary>
-        /// <para>The ID of the user who submitted the job, used to filter the query results.</para>
+        /// <para>The user ID of the job submitter used to filter the job list.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20**************</para>
@@ -408,7 +408,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string UserIdForFilter { get; set; }
 
         /// <summary>
-        /// <para>The username of the user who submitted the job, used to filter the query results. Fuzzy match is supported, but wildcards are not supported. Default value: empty, which indicates that the username is not filtered.</para>
+        /// <para>The username of the job submitter used to filter the job list. Supports fuzzy match. Wildcards are not supported. Default value: empty, which indicates that the username is not filtered.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test***</para>
