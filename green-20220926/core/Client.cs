@@ -10656,7 +10656,7 @@ namespace AlibabaCloud.SDK.Green20220926
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the call results.</para>
+        /// <para>Queries the invocation results.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -10738,7 +10738,7 @@ namespace AlibabaCloud.SDK.Green20220926
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the call results.</para>
+        /// <para>Queries the invocation results.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -10820,7 +10820,7 @@ namespace AlibabaCloud.SDK.Green20220926
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the call results.</para>
+        /// <para>Queries the invocation results.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10838,7 +10838,7 @@ namespace AlibabaCloud.SDK.Green20220926
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the call results.</para>
+        /// <para>Queries the invocation results.</para>
         /// </summary>
         /// 
         /// <param name="request">
