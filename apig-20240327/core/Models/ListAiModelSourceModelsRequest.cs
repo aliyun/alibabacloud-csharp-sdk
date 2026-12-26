@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string GatewayId { get; set; }
 
         /// <summary>
-        /// <para>The search keyword used to match resources by name or identifier.</para>
+        /// <para>The query keyword used to match resources by name or identifier.</para>
         /// 
         /// <b>Example:</b>
         /// <para>beta</para>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string Keyword { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of results to return per page. Valid values: 1 to 100. This parameter is required. Token-based pagination does not use pageNumber or pageSize.</para>
+        /// <para>The maximum number of results per page. Valid values: 1 to 100. This parameter is required. Token-based pagination does not use pageNumber or pageSize.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -52,7 +52,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string ModelSourceId { get; set; }
 
         /// <summary>
-        /// <para>The pagination token returned from the previous page. Omit this parameter for the first page. The token is empty or omitted for the last page.</para>
+        /// <para>The pagination token returned from the previous page. Omit this parameter for the first page. The value is empty or omitted for the last page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>eyJvZmZzZXQiOjIwfQ==</para>

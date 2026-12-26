@@ -17,6 +17,16 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public List<CreateAiModelSourceModelRequestAvailablePaths> AvailablePaths { get; set; }
         public class CreateAiModelSourceModelRequestAvailablePaths : TeaModel {
             /// <summary>
+            /// <para>Specify /v1/chat/completions only when you convert messages in the new version.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>/v1/chat/completions</para>
+            /// </summary>
+            [NameInMap("convertTo")]
+            [Validation(Required=false)]
+            public string ConvertTo { get; set; }
+
+            /// <summary>
             /// <para>The invocation path of the model.</para>
             /// 
             /// <b>Example:</b>
@@ -27,7 +37,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string Path { get; set; }
 
             /// <summary>
-            /// <para>The protocol type used by the invocation path.</para>
+            /// <para>The protocol type used for the invocation path.</para>
             /// 
             /// <b>Example:</b>
             /// <para>OpenAI/v1</para>
@@ -46,7 +56,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public CreateAiModelSourceModelRequestCredit Credit { get; set; }
         public class CreateAiModelSourceModelRequestCredit : TeaModel {
             /// <summary>
-            /// <para>The number of credits per million cached input tokens. The value must be a non-negative number. A value of 0 indicates that cached input is free of charge.</para>
+            /// <para>The number of credits per million cached input tokens. Must be a non-negative number. A value of 0 indicates that cached input is free of charge.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0.1</para>
@@ -56,7 +66,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public float? CacheCost { get; set; }
 
             /// <summary>
-            /// <para>The number of credits per million input tokens. The value must be a non-negative number. A value of 0 indicates that the input is free of charge.</para>
+            /// <para>The number of credits per million input tokens. Must be a non-negative number. A value of 0 indicates that the input is free of charge.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -66,7 +76,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public float? InputCost { get; set; }
 
             /// <summary>
-            /// <para>The number of credits per million output tokens. The value must be a non-negative number. A value of 0 indicates that the output is free of charge.</para>
+            /// <para>The number of credits per million output tokens. Must be a non-negative number. A value of 0 indicates that the output is free of charge.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -76,7 +86,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public float? OutputCost { get; set; }
 
             /// <summary>
-            /// <para>The pricing method. Valid values: fixed (fixed credit pricing).</para>
+            /// <para>The pricing method. Valid value: fixed (fixed credit pricing).</para>
             /// 
             /// <b>Example:</b>
             /// <para>fixed</para>
@@ -88,7 +98,27 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         }
 
         /// <summary>
-        /// <para>The set of capabilities declared by the model. The key is the capability name, and the value indicates whether the capability is supported.</para>
+        /// <para>The endpoint declaration version. A value of 1 or the default value follows the legacy rules. A value of 2 uses the confirmed invocation method.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>2</para>
+        /// </summary>
+        [NameInMap("endpointSchemaVersion")]
+        [Validation(Required=false)]
+        public int? EndpointSchemaVersion { get; set; }
+
+        /// <summary>
+        /// <para>The confirmation basis returned in the preview after you bind the model source. Submit this value along with the complete endpoint list when you use the new declaration version.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>c3a9ef417bd28e6081f502db7a3649eaf2b804cd93a16f7e48d5b03cb7926ef1</para>
+        /// </summary>
+        [NameInMap("expectedEndpointBasis")]
+        [Validation(Required=false)]
+        public string ExpectedEndpointBasis { get; set; }
+
+        /// <summary>
+        /// <para>The set of capabilities declared for the model. The key is the capability name, and the value indicates whether the capability is supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;nativeStreaming&quot;:true}</para>
@@ -98,7 +128,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public Dictionary<string, object> Features { get; set; }
 
         /// <summary>
-        /// <para>The token limits and input and output modality information of the model.</para>
+        /// <para>The token limits and input and output modality information for the model.</para>
         /// </summary>
         [NameInMap("meta")]
         [Validation(Required=false)]
@@ -162,7 +192,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string ModelName { get; set; }
 
         /// <summary>
-        /// <para>The ID of the model source. Use the modelSourceId returned by CreateAiModelSource.</para>
+        /// <para>The ID of the model source. Use the modelSourceId returned by the CreateAiModelSource operation.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

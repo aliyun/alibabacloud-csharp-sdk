@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
 {
     public class UpdateAiModelSourceModelResponseBody : TeaModel {
         /// <summary>
-        /// <para>The response status code. Ok is returned for a successful request, and a specific business error code is returned for a failed request.</para>
+        /// <para>The response status code. Ok is returned if the request is successful. A specific business error code is returned if the request fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Ok</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The business result returned by the operation on the model in the source.</para>
+        /// <para>The business result returned for the operation on the model in the source.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
@@ -34,7 +34,17 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public List<UpdateAiModelSourceModelResponseBodyDataAvailablePaths> AvailablePaths { get; set; }
             public class UpdateAiModelSourceModelResponseBodyDataAvailablePaths : TeaModel {
                 /// <summary>
-                /// <para>The invocation path of the model.</para>
+                /// <para>Set this parameter to /v1/chat/completions only when you use the new Messages conversion.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>/v1/chat/completions</para>
+                /// </summary>
+                [NameInMap("convertTo")]
+                [Validation(Required=false)]
+                public string ConvertTo { get; set; }
+
+                /// <summary>
+                /// <para>The invocation path for the model.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>/v1/chat/completions</para>
@@ -44,7 +54,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public string Path { get; set; }
 
                 /// <summary>
-                /// <para>The protocol type used by the invocation path.</para>
+                /// <para>The protocol type used for the invocation path.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>OpenAI/v1</para>
@@ -56,7 +66,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             }
 
             /// <summary>
-            /// <para>The full name used to call this model, in the format of valid call name prefix of the model source/model name. When the model source uses the default prefix, the prefix is the provider identifier.</para>
+            /// <para>The full name used to call this model. The format is valid call name prefix of the model source/model name. If the model source uses the default prefix, the prefix is the provider identifier.</para>
             /// 
             /// <b>Example:</b>
             /// <para>qwen-prod/qwen-plus</para>
@@ -66,14 +76,14 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string CallName { get; set; }
 
             /// <summary>
-            /// <para>The credit pricing configuration of the model.</para>
+            /// <para>The credit pricing configuration for the model.</para>
             /// </summary>
             [NameInMap("credit")]
             [Validation(Required=false)]
             public UpdateAiModelSourceModelResponseBodyDataCredit Credit { get; set; }
             public class UpdateAiModelSourceModelResponseBodyDataCredit : TeaModel {
                 /// <summary>
-                /// <para>The number of credits per million cached input tokens. The value must be a non-negative number. A value of 0 indicates that cached input is free of charge.</para>
+                /// <para>The number of credits per million cached input tokens. This must be a non-negative number. A value of 0 indicates that cached input is free.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0.1</para>
@@ -83,7 +93,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public float? CacheCost { get; set; }
 
                 /// <summary>
-                /// <para>The number of credits per million input tokens. The value must be a non-negative number. A value of 0 indicates that the input is free of charge.</para>
+                /// <para>The number of credits per million input tokens. This must be a non-negative number. A value of 0 indicates that the input is free.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -93,7 +103,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public float? InputCost { get; set; }
 
                 /// <summary>
-                /// <para>The number of credits per million output tokens. The value must be a non-negative number. A value of 0 indicates that the output is free of charge.</para>
+                /// <para>The number of credits per million output tokens. This must be a non-negative number. A value of 0 indicates that the output is free.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2</para>
@@ -103,7 +113,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public float? OutputCost { get; set; }
 
                 /// <summary>
-                /// <para>The pricing method. Valid value: fixed (fixed credit pricing).</para>
+                /// <para>The pricing method. Currently, only fixed (fixed credit pricing) is supported.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>fixed</para>
@@ -113,6 +123,16 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public string Type { get; set; }
 
             }
+
+            /// <summary>
+            /// <para>The endpoint declaration version. If this parameter is left empty or set to 1, the original rules are used. If this parameter is set to 2, the confirmed invocation method is used.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>2</para>
+            /// </summary>
+            [NameInMap("endpointSchemaVersion")]
+            [Validation(Required=false)]
+            public int? EndpointSchemaVersion { get; set; }
 
             /// <summary>
             /// <para>The set of capabilities declared by the model. The key is the capability name, and the value indicates whether the capability is supported.</para>
@@ -135,7 +155,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string GatewayId { get; set; }
 
             /// <summary>
-            /// <para>The token limits and input and output modality information of the model.</para>
+            /// <para>The token limits and input and output modality information for the model.</para>
             /// </summary>
             [NameInMap("meta")]
             [Validation(Required=false)]
@@ -188,7 +208,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             }
 
             /// <summary>
-            /// <para>The model identifier. Use the source model card ID for standard models and the vm- identifier for logical model entries.</para>
+            /// <para>The model identifier. For standard models, use the source model card ID. For logical model entries, use the vm- identifier.</para>
             /// 
             /// <b>Example:</b>
             /// <para>msc-d00000000000000000000</para>
@@ -208,7 +228,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string ModelName { get; set; }
 
             /// <summary>
-            /// <para>The stable identifier of the provider to which the model belongs.</para>
+            /// <para>The stable identifier of the provider that owns the model.</para>
             /// 
             /// <b>Example:</b>
             /// <para>qwen</para>
@@ -248,7 +268,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public long? ModelSourceVersion { get; set; }
 
             /// <summary>
-            /// <para>The synchronization status of the model pricing configuration. A value of Pending indicates that the current version has not been synchronized, and a value of Ready indicates that the current version has been synchronized.</para>
+            /// <para>The synchronization status of the pricing configuration for the model. A value of Pending indicates that the current version is not synchronized. A value of Ready indicates that the current version is synchronized.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Ready</para>
@@ -258,7 +278,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string PricingStatus { get; set; }
 
             /// <summary>
-            /// <para>The ID of the actual AI service bound to the model source.</para>
+            /// <para>The ID of the actual AI service to which the model source is bound.</para>
             /// 
             /// <b>Example:</b>
             /// <para>svc-d00000000000000000000</para>
@@ -268,7 +288,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string ServiceId { get; set; }
 
             /// <summary>
-            /// <para>The source of the model asset. A value of user indicates a user model, and a value of builtin indicates a system built-in model.</para>
+            /// <para>The source of the model asset. A value of user indicates a user-defined model. A value of builtin indicates a system built-in model.</para>
             /// 
             /// <b>Example:</b>
             /// <para>user</para>
@@ -278,7 +298,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string Source { get; set; }
 
             /// <summary>
-            /// <para>The time of the most recent business update, in RFC 3339 format and the UTC time zone.</para>
+            /// <para>The time of the most recent business update. The time is in RFC 3339 format and in the UTC time zone.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-11-12T00:00:00Z</para>
@@ -288,7 +308,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string UpdateTime { get; set; }
 
             /// <summary>
-            /// <para>The current version of the object, which is used for conditional validation during updates or deletions.</para>
+            /// <para>The current version of the object. This version is used for conditional validation when you update or delete the object.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -300,7 +320,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         }
 
         /// <summary>
-        /// <para>The response message, which describes the request processing result.</para>
+        /// <para>The response message that describes the result of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>
@@ -310,7 +330,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The request ID. It is generated by the system to trace the call.</para>
+        /// <para>The request ID. This ID is generated by the system and used to trace the call.</para>
         /// 
         /// <b>Example:</b>
         /// <para>473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E</para>

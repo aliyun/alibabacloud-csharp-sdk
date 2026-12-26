@@ -3196,7 +3196,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an AI model in a source.</para>
+        /// <para>Creates an AI model in a model source.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3228,6 +3228,14 @@ namespace AlibabaCloud.SDK.APIG20240327
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Credit))
             {
                 body["credit"] = request.Credit;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EndpointSchemaVersion))
+            {
+                body["endpointSchemaVersion"] = request.EndpointSchemaVersion;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExpectedEndpointBasis))
+            {
+                body["expectedEndpointBasis"] = request.ExpectedEndpointBasis;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Features))
             {
@@ -3268,7 +3276,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an AI model in a source.</para>
+        /// <para>Creates an AI model in a model source.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3300,6 +3308,14 @@ namespace AlibabaCloud.SDK.APIG20240327
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Credit))
             {
                 body["credit"] = request.Credit;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EndpointSchemaVersion))
+            {
+                body["endpointSchemaVersion"] = request.EndpointSchemaVersion;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExpectedEndpointBasis))
+            {
+                body["expectedEndpointBasis"] = request.ExpectedEndpointBasis;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Features))
             {
@@ -3340,7 +3356,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an AI model in a source.</para>
+        /// <para>Creates an AI model in a model source.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3359,7 +3375,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an AI model in a source.</para>
+        /// <para>Creates an AI model in a model source.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14964,7 +14980,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries an AI model in a model source.</para>
+        /// <para>Queries AI models in a model source.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15004,7 +15020,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries an AI model in a model source.</para>
+        /// <para>Queries AI models in a model source.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15044,7 +15060,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries an AI model in a model source.</para>
+        /// <para>Queries AI models in a model source.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15063,7 +15079,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries an AI model in a model source.</para>
+        /// <para>Queries AI models in a model source.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -28892,7 +28908,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the logical models under a specified gateway. Supports keyword filtering and token-based pagination with maxResults and nextToken.</para>
+        /// <para>Queries a list of logical models under a specified gateway. This operation supports keyword filtering and token-based pagination with maxResults and nextToken.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -28950,7 +28966,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the logical models under a specified gateway. Supports keyword filtering and token-based pagination with maxResults and nextToken.</para>
+        /// <para>Queries a list of logical models under a specified gateway. This operation supports keyword filtering and token-based pagination with maxResults and nextToken.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -29008,7 +29024,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the logical models under a specified gateway. Supports keyword filtering and token-based pagination with maxResults and nextToken.</para>
+        /// <para>Queries a list of logical models under a specified gateway. This operation supports keyword filtering and token-based pagination with maxResults and nextToken.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -29027,7 +29043,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the logical models under a specified gateway. Supports keyword filtering and token-based pagination with maxResults and nextToken.</para>
+        /// <para>Queries a list of logical models under a specified gateway. This operation supports keyword filtering and token-based pagination with maxResults and nextToken.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -29678,7 +29694,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of model cards and returns the model name, provider, and source identifier for each card, along with the features, pricing, meta, availablePaths, and snapshots structures. The only business request parameter is the provider identifier.</para>
+        /// <para>Queries a list of model cards and returns the model name, model provider, and source identifier for each card, along with the features, pricing, meta, availablePaths, and snapshots structures. The only business request parameter is the model provider identifier provider.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -29728,7 +29744,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of model cards and returns the model name, provider, and source identifier for each card, along with the features, pricing, meta, availablePaths, and snapshots structures. The only business request parameter is the provider identifier.</para>
+        /// <para>Queries a list of model cards and returns the model name, model provider, and source identifier for each card, along with the features, pricing, meta, availablePaths, and snapshots structures. The only business request parameter is the model provider identifier provider.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -29778,7 +29794,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of model cards and returns the model name, provider, and source identifier for each card, along with the features, pricing, meta, availablePaths, and snapshots structures. The only business request parameter is the provider identifier.</para>
+        /// <para>Queries a list of model cards and returns the model name, model provider, and source identifier for each card, along with the features, pricing, meta, availablePaths, and snapshots structures. The only business request parameter is the model provider identifier provider.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -29797,7 +29813,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of model cards and returns the model name, provider, and source identifier for each card, along with the features, pricing, meta, availablePaths, and snapshots structures. The only business request parameter is the provider identifier.</para>
+        /// <para>Queries a list of model cards and returns the model name, model provider, and source identifier for each card, along with the features, pricing, meta, availablePaths, and snapshots structures. The only business request parameter is the model provider identifier provider.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -34332,6 +34348,184 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Previews the available endpoints and invocation methods for models in a model source.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// PreviewAiModelSourceModelEndpointsRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// PreviewAiModelSourceModelEndpointsResponse
+        /// </returns>
+        public PreviewAiModelSourceModelEndpointsResponse PreviewAiModelSourceModelEndpointsWithOptions(PreviewAiModelSourceModelEndpointsRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Address))
+            {
+                body["address"] = request.Address;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.GatewayId))
+            {
+                body["gatewayId"] = request.GatewayId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ModelCardIds))
+            {
+                body["modelCardIds"] = request.ModelCardIds;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ModelNames))
+            {
+                body["modelNames"] = request.ModelNames;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ModelSourceId))
+            {
+                body["modelSourceId"] = request.ModelSourceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Provider))
+            {
+                body["provider"] = request.Provider;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ServiceId))
+            {
+                body["serviceId"] = request.ServiceId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "PreviewAiModelSourceModelEndpoints",
+                Version = "2024-03-27",
+                Protocol = "HTTPS",
+                Pathname = "/v1/ai-model-source-models/preview-endpoints",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<PreviewAiModelSourceModelEndpointsResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Previews the available endpoints and invocation methods for models in a model source.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// PreviewAiModelSourceModelEndpointsRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// PreviewAiModelSourceModelEndpointsResponse
+        /// </returns>
+        public async Task<PreviewAiModelSourceModelEndpointsResponse> PreviewAiModelSourceModelEndpointsWithOptionsAsync(PreviewAiModelSourceModelEndpointsRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Address))
+            {
+                body["address"] = request.Address;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.GatewayId))
+            {
+                body["gatewayId"] = request.GatewayId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ModelCardIds))
+            {
+                body["modelCardIds"] = request.ModelCardIds;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ModelNames))
+            {
+                body["modelNames"] = request.ModelNames;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ModelSourceId))
+            {
+                body["modelSourceId"] = request.ModelSourceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Provider))
+            {
+                body["provider"] = request.Provider;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ServiceId))
+            {
+                body["serviceId"] = request.ServiceId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "PreviewAiModelSourceModelEndpoints",
+                Version = "2024-03-27",
+                Protocol = "HTTPS",
+                Pathname = "/v1/ai-model-source-models/preview-endpoints",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<PreviewAiModelSourceModelEndpointsResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Previews the available endpoints and invocation methods for models in a model source.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// PreviewAiModelSourceModelEndpointsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// PreviewAiModelSourceModelEndpointsResponse
+        /// </returns>
+        public PreviewAiModelSourceModelEndpointsResponse PreviewAiModelSourceModelEndpoints(PreviewAiModelSourceModelEndpointsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return PreviewAiModelSourceModelEndpointsWithOptions(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Previews the available endpoints and invocation methods for models in a model source.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// PreviewAiModelSourceModelEndpointsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// PreviewAiModelSourceModelEndpointsResponse
+        /// </returns>
+        public async Task<PreviewAiModelSourceModelEndpointsResponse> PreviewAiModelSourceModelEndpointsAsync(PreviewAiModelSourceModelEndpointsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await PreviewAiModelSourceModelEndpointsWithOptionsAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Previews the impact of modifying a logical model.</para>
         /// </summary>
         /// 
@@ -37712,6 +37906,14 @@ namespace AlibabaCloud.SDK.APIG20240327
             {
                 body["credit"] = request.Credit;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EndpointSchemaVersion))
+            {
+                body["endpointSchemaVersion"] = request.EndpointSchemaVersion;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExpectedEndpointBasis))
+            {
+                body["expectedEndpointBasis"] = request.ExpectedEndpointBasis;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExpectedVersion))
             {
                 body["expectedVersion"] = request.ExpectedVersion;
@@ -37777,6 +37979,14 @@ namespace AlibabaCloud.SDK.APIG20240327
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Credit))
             {
                 body["credit"] = request.Credit;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EndpointSchemaVersion))
+            {
+                body["endpointSchemaVersion"] = request.EndpointSchemaVersion;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExpectedEndpointBasis))
+            {
+                body["expectedEndpointBasis"] = request.ExpectedEndpointBasis;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExpectedVersion))
             {

@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The nextToken value returned in the response of the previous page. Omit this parameter for the first page. The last page does not return a nextToken value.</para>
+        /// <para>The nextToken value returned in the response of the previous page. Do not specify this parameter for the first page. The nextToken value is not returned on the last page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>next-token-xxxxxxxx</para>

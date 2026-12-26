@@ -34,6 +34,16 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public List<ListModelCardsResponseBodyDataAvailablePaths> AvailablePaths { get; set; }
             public class ListModelCardsResponseBodyDataAvailablePaths : TeaModel {
                 /// <summary>
+                /// <para>Specifies /v1/chat/completions only when converting new Messages.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>/v1/chat/completions</para>
+                /// </summary>
+                [NameInMap("convertTo")]
+                [Validation(Required=false)]
+                public string ConvertTo { get; set; }
+
+                /// <summary>
                 /// <para>The request path of the API.</para>
                 /// 
                 /// <b>Example:</b>
@@ -44,7 +54,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public string Path { get; set; }
 
                 /// <summary>
-                /// <para>The type identifier of the available path record. The set of valid values is not declared in the API definition.</para>
+                /// <para>The type identifier of the available paths record. The set of valid values is not declared in the API definition.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>type-xxxxxxxx</para>
@@ -56,7 +66,17 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             }
 
             /// <summary>
-            /// <para>The feature configuration of the model card. This is a key-value pair map structure. The set of keys is not declared in the API definition.</para>
+            /// <para>The endpoint declaration version. The default value or 1 follows the original rules, and 2 uses the confirmed invocation method.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>2</para>
+            /// </summary>
+            [NameInMap("endpointSchemaVersion")]
+            [Validation(Required=false)]
+            public int? EndpointSchemaVersion { get; set; }
+
+            /// <summary>
+            /// <para>The feature configuration of the model card. This is a key-value pair mapping structure. The set of keys is not declared in the API definition.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;functionCall&quot;:true}</para>
@@ -76,7 +96,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 /// <para>The description text of the model card.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Sample description text for the model card</para>
+                /// <para>The sample description text of the model card</para>
                 /// </summary>
                 [NameInMap("description")]
                 [Validation(Required=false)]
@@ -97,7 +117,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             /// <term><b>Obsolete</b></term>
             /// 
             /// <summary>
-            /// <para>The pricing information of the model card. This is a key-value pair map structure. The set of keys and billing criteria are not declared in the API definition.</para>
+            /// <para>The pricing information of the model card. This is a key-value pair mapping structure. The set of keys and the billing criteria are not declared in the API definition.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;input&quot;:0.004,&quot;output&quot;:0.012}</para>
@@ -125,7 +145,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string Provider { get; set; }
 
             /// <summary>
-            /// <para>The list of snapshots for the model card. Array items are map structures with undeclared members. The API definition does not specify the snapshot content or generation rules.</para>
+            /// <para>The list of snapshots for the model card. The array items are mapping structures with undeclared members. The API definition does not specify the snapshot content and generation rules.</para>
             /// </summary>
             [NameInMap("snapshots")]
             [Validation(Required=false)]

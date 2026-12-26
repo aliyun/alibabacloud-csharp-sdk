@@ -17,7 +17,17 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public List<UpdateAiModelSourceModelRequestAvailablePaths> AvailablePaths { get; set; }
         public class UpdateAiModelSourceModelRequestAvailablePaths : TeaModel {
             /// <summary>
-            /// <para>The invocation path of the model.</para>
+            /// <para>Set this parameter to /v1/chat/completions only when you use the new Messages conversion.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>/v1/chat/completions</para>
+            /// </summary>
+            [NameInMap("convertTo")]
+            [Validation(Required=false)]
+            public string ConvertTo { get; set; }
+
+            /// <summary>
+            /// <para>The invocation path for the model.</para>
             /// 
             /// <b>Example:</b>
             /// <para>/v1/chat/completions</para>
@@ -27,7 +37,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string Path { get; set; }
 
             /// <summary>
-            /// <para>The protocol type used by the invocation path.</para>
+            /// <para>The protocol type used for the invocation path.</para>
             /// 
             /// <b>Example:</b>
             /// <para>OpenAI/v1</para>
@@ -39,14 +49,14 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         }
 
         /// <summary>
-        /// <para>The credit pricing configuration of the model.</para>
+        /// <para>The credit pricing configuration for the model.</para>
         /// </summary>
         [NameInMap("credit")]
         [Validation(Required=false)]
         public UpdateAiModelSourceModelRequestCredit Credit { get; set; }
         public class UpdateAiModelSourceModelRequestCredit : TeaModel {
             /// <summary>
-            /// <para>The number of credits per million cached input tokens. The value must be a non-negative number. A value of 0 indicates that cached input is free of charge.</para>
+            /// <para>The number of credits per million cached input tokens. This must be a non-negative number. A value of 0 indicates that cached input is free.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0.1</para>
@@ -56,7 +66,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public float? CacheCost { get; set; }
 
             /// <summary>
-            /// <para>The number of credits per million input tokens. The value must be a non-negative number. A value of 0 indicates that the input is free of charge.</para>
+            /// <para>The number of credits per million input tokens. This must be a non-negative number. A value of 0 indicates that the input is free.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -66,7 +76,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public float? InputCost { get; set; }
 
             /// <summary>
-            /// <para>The number of credits per million output tokens. The value must be a non-negative number. A value of 0 indicates that the output is free of charge.</para>
+            /// <para>The number of credits per million output tokens. This must be a non-negative number. A value of 0 indicates that the output is free.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -76,7 +86,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public float? OutputCost { get; set; }
 
             /// <summary>
-            /// <para>The pricing method. Valid value: fixed (fixed credit pricing).</para>
+            /// <para>The pricing method. Currently, only fixed (fixed credit pricing) is supported.</para>
             /// 
             /// <b>Example:</b>
             /// <para>fixed</para>
@@ -86,6 +96,26 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string Type { get; set; }
 
         }
+
+        /// <summary>
+        /// <para>The endpoint declaration version. If this parameter is left empty or set to 1, the original rules are used. If this parameter is set to 2, the confirmed invocation method is used.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>2</para>
+        /// </summary>
+        [NameInMap("endpointSchemaVersion")]
+        [Validation(Required=false)]
+        public int? EndpointSchemaVersion { get; set; }
+
+        /// <summary>
+        /// <para>The confirmation basis returned in the preview after you bind the model source. If you use the new version declaration, submit this parameter together with the complete endpoint list.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>c3a9ef417bd28e6081f502db7a3649eaf2b804cd93a16f7e48d5b03cb7926ef1</para>
+        /// </summary>
+        [NameInMap("expectedEndpointBasis")]
+        [Validation(Required=false)]
+        public string ExpectedEndpointBasis { get; set; }
 
         /// <summary>
         /// <para>The expected object version. Use the version returned by the most recent query.</para>
@@ -109,7 +139,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public Dictionary<string, object> Features { get; set; }
 
         /// <summary>
-        /// <para>The token limits and input and output modality information of the model.</para>
+        /// <para>The token limits and input and output modality information for the model.</para>
         /// </summary>
         [NameInMap("meta")]
         [Validation(Required=false)]

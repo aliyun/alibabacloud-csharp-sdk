@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
 {
     public class GetLogicalModelResponseBody : TeaModel {
         /// <summary>
-        /// <para>The response status code. A value of Ok indicates success, and a specific business error code indicates failure.</para>
+        /// <para>The response status code. The value is Ok for successful requests and a specific business error code for failed requests.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Ok</para>
@@ -34,6 +34,16 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public List<GetLogicalModelResponseBodyDataAvailablePaths> AvailablePaths { get; set; }
             public class GetLogicalModelResponseBodyDataAvailablePaths : TeaModel {
                 /// <summary>
+                /// <para>The target path for conversion. This parameter is set to /v1/chat/completions only when the new version of Messages conversion is used.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>/v1/chat/completions</para>
+                /// </summary>
+                [NameInMap("convertTo")]
+                [Validation(Required=false)]
+                public string ConvertTo { get; set; }
+
+                /// <summary>
                 /// <para>The call path of the model.</para>
                 /// 
                 /// <b>Example:</b>
@@ -56,7 +66,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             }
 
             /// <summary>
-            /// <para>The call strategy. For the new version of Auto, valid values are balanced, cheap, fast, and quality. For legacy configurations, this can be omitted and the base name remains balanced. This is omitted for Mapping and Weighted.</para>
+            /// <para>The call strategy. For the new version of Auto, valid values are balanced, cheap, fast, and quality. For legacy configurations, this parameter can be omitted and the base name remains balanced. This parameter is omitted for Mapping and Weighted.</para>
             /// 
             /// <b>Example:</b>
             /// <para>balanced</para>
@@ -66,7 +76,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string CallStrategy { get; set; }
 
             /// <summary>
-            /// <para>The deployment. Saving the intent triggers an independent configuration delivery. Acceptance does not mean the configuration has taken effect.</para>
+            /// <para>The deployment information. Saving the intent triggers an independent configuration delivery. Acceptance does not mean the configuration has taken effect.</para>
             /// </summary>
             [NameInMap("deployment")]
             [Validation(Required=false)]
@@ -83,7 +93,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public string OperationId { get; set; }
 
                 /// <summary>
-                /// <para>The configuration revision of the object.</para>
+                /// <para>The revision of the object configuration.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -105,7 +115,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             }
 
             /// <summary>
-            /// <para>The ordered fallback targets. A maximum of 5 fallback targets are supported. They are deduplicated by the actual card ID and can be an empty array.</para>
+            /// <para>The ordered fallback targets. A maximum of 5 fallback targets are supported. The targets are deduplicated by actual card ID and can be an empty array.</para>
             /// </summary>
             [NameInMap("fallbackTargets")]
             [Validation(Required=false)]
@@ -145,7 +155,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string GatewayId { get; set; }
 
             /// <summary>
-            /// <para>The ID of the independent logical model, which starts with vm-.</para>
+            /// <para>The independent vm- logical model ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>vm-d00000000000000000000</para>
@@ -162,7 +172,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public GetLogicalModelResponseBodyDataMeta Meta { get; set; }
             public class GetLogicalModelResponseBodyDataMeta : TeaModel {
                 /// <summary>
-                /// <para>The maximum number of input tokens. The minimum value among all primary targets is used when all are known. Otherwise, this is omitted.</para>
+                /// <para>The maximum number of input tokens. The value is the minimum of all primary targets when known. Otherwise, this parameter is omitted.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>32768</para>
@@ -172,7 +182,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public long? MaxInputTokens { get; set; }
 
                 /// <summary>
-                /// <para>The maximum number of input tokens. The minimum value among all primary targets is used when all are known. Otherwise, this is omitted.</para>
+                /// <para>The maximum number of input tokens. The value is the minimum of all primary targets when known. Otherwise, this parameter is omitted.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>8192</para>
@@ -182,7 +192,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public long? MaxOutputTokens { get; set; }
 
                 /// <summary>
-                /// <para>The maximum number of input tokens. The minimum value among all primary targets is used when all are known. Otherwise, this is omitted.</para>
+                /// <para>The maximum number of input tokens. The value is the minimum of all primary targets when known. Otherwise, this parameter is omitted.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>40960</para>
@@ -218,14 +228,14 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether activation is required. This is returned only for Auto. A value of true indicates that the AI Credits Router commodity is not activated, and false indicates that it is activated. This is omitted if the read fails or the status is unknown, or for Mapping and Weighted.</para>
+            /// <para>Specifies whether activation is required. This parameter is returned only for Auto. The value is true if the AI Credits Router is not activated, and false if it is activated. This parameter is omitted if the read fails, the status is unknown, or the routing policy is Mapping or Weighted.</para>
             /// </summary>
             [NameInMap("requiresActivation")]
             [Validation(Required=false)]
             public bool? RequiresActivation { get; set; }
 
             /// <summary>
-            /// <para>The response model. Actual returns the public name of the actual model, and Logical returns the entry name, including SSE.</para>
+            /// <para>The response model. Actual returns the public name of the actual model, and Logical returns the entry name, including Server-Sent Events (SSE).</para>
             /// 
             /// <b>Example:</b>
             /// <para>Actual</para>
@@ -235,7 +245,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string ResponseModel { get; set; }
 
             /// <summary>
-            /// <para>The revision number. The initial value upon creation is 1, and it increments upon each successful update.</para>
+            /// <para>The revision number. The initial value is 1 upon creation and increments upon each successful update.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -245,7 +255,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public long? Revision { get; set; }
 
             /// <summary>
-            /// <para>The routing policy. Valid values: Mapping, Weighted, and Auto. If Auto is specified, targets must be an empty array and slots is required.</para>
+            /// <para>The routing policy. Valid values: Mapping, Weighted, and Auto. If the value is Auto, targets must be an empty array and slots is required.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Weighted</para>
@@ -255,7 +265,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string RoutingPolicy { get; set; }
 
             /// <summary>
-            /// <para>The slots. This is returned only for Auto. Each of the simple, standard, and complex slots contains 1 to 3 source cards. The three slots are globally deduplicated by modelCardId. This is omitted for Mapping and Weighted.</para>
+            /// <para>The slots. This parameter is returned only when the routing policy is Auto. Each of the simple, standard, and complex slots contains 1 to 3 source cards. The three slots are globally deduplicated by modelCardId. This parameter is omitted for Mapping and Weighted.</para>
             /// </summary>
             [NameInMap("slots")]
             [Validation(Required=false)]
@@ -270,7 +280,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public List<GetLogicalModelResponseBodyDataSlotsComplex> Complex { get; set; }
                 public class GetLogicalModelResponseBodyDataSlotsComplex : TeaModel {
                     /// <summary>
-                    /// <para>The ID of the actual source card in the same instance. The ID starts with msc-. VM or service overrides are not supported.</para>
+                    /// <para>The ID of the actual source card in the same instance. The ID starts with msc-. Virtual machines or service overrides are not supported.</para>
                     /// <para>This parameter is required.</para>
                     /// 
                     /// <b>Example:</b>
@@ -291,7 +301,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public List<GetLogicalModelResponseBodyDataSlotsSimple> Simple { get; set; }
                 public class GetLogicalModelResponseBodyDataSlotsSimple : TeaModel {
                     /// <summary>
-                    /// <para>The ID of the actual source card in the same instance. The ID starts with msc-. VM or service overrides are not supported.</para>
+                    /// <para>The ID of the actual source card in the same instance. The ID starts with msc-. Virtual machines or service overrides are not supported.</para>
                     /// <para>This parameter is required.</para>
                     /// 
                     /// <b>Example:</b>
@@ -312,7 +322,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public List<GetLogicalModelResponseBodyDataSlotsStandard> Standard { get; set; }
                 public class GetLogicalModelResponseBodyDataSlotsStandard : TeaModel {
                     /// <summary>
-                    /// <para>The ID of the actual source card in the same instance. The ID starts with msc-. VM or service overrides are not supported.</para>
+                    /// <para>The ID of the actual source card in the same instance. The ID starts with msc-. Virtual machines or service overrides are not supported.</para>
                     /// <para>This parameter is required.</para>
                     /// 
                     /// <b>Example:</b>
@@ -327,14 +337,14 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             }
 
             /// <summary>
-            /// <para>The primary targets. For Mapping, exactly one target is allowed. For Weighted, the sum of original relative weights must be greater than 0. For Auto, this must be an empty array.</para>
+            /// <para>The primary targets. For Mapping, exactly one target is allowed. For Weighted, the sum of original relative weights must be greater than 0. For Auto, the value must be an empty array.</para>
             /// </summary>
             [NameInMap("targets")]
             [Validation(Required=false)]
             public List<GetLogicalModelResponseBodyDataTargets> Targets { get; set; }
             public class GetLogicalModelResponseBodyDataTargets : TeaModel {
                 /// <summary>
-                /// <para>The ID of the actual source model card in the same instance. The ID starts with msc-. VM or service overrides are not supported.</para>
+                /// <para>The ID of the actual source model card in the same instance. The ID starts with msc-. Virtual machines or service overrides are not supported.</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -345,7 +355,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public string ModelCardId { get; set; }
 
                 /// <summary>
-                /// <para>The weight. The value is an integer from 0 to 10000 and is saved as the original value. A value of 0 is allowed for Mapping.</para>
+                /// <para>The weight. The value is an integer from 0 to 10000 and is saved as is. A value of 0 is allowed for Mapping.</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -370,7 +380,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         }
 
         /// <summary>
-        /// <para>The response message that describes the request processing result.</para>
+        /// <para>The response message, which describes the request processing result.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>
@@ -380,7 +390,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The request ID, which is generated by the system to trace the current call.</para>
+        /// <para>The request ID, which is generated by the system to trace the call.</para>
         /// 
         /// <b>Example:</b>
         /// <para>473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E</para>

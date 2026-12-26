@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
 {
     public class CreateLogicalModelRequest : TeaModel {
         /// <summary>
-        /// <para>The call strategy. This parameter is required for new Auto write requests. Valid values: balanced, cheap, fast, and quality. The new version uses only the basic call name. Do not submit this parameter for Mapping or Weighted. The server performs conditional validation.</para>
+        /// <para>The call strategy. Required for new Auto write requests. Valid values: balanced, cheap, fast, and quality. The new version uses only the basic call name. Do not submit this parameter for Mapping or Weighted. The server performs conditional validation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>balanced</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string CallStrategy { get; set; }
 
         /// <summary>
-        /// <para>The ordered fallback targets. You can specify up to 5 targets. The targets are deduplicated by actual card ID. This parameter can be an empty array.</para>
+        /// <para>The ordered fallback targets. A maximum of 5 targets are allowed. They are deduplicated by the actual card ID and can be an empty array.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("fallbackTargets")]
@@ -52,7 +52,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string GatewayId { get; set; }
 
         /// <summary>
-        /// <para>The client logical call name. It can be up to 256 bytes in UTF-8 encoding, must not contain spaces or slashes, and must not start with auto.</para>
+        /// <para>The client logical call name. The name can be up to 256 bytes in UTF-8, must not contain spaces or slashes, and must not start with auto.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -63,7 +63,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The response model. If you set this parameter to Actual, the public name of the actual model is returned. If you set this parameter to Logical, the entry name is returned. Server-Sent Events (SSE) are included.</para>
+        /// <para>The response model. Actual returns the public name of the actual model. Logical returns the entry name, including SSE.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string ResponseModel { get; set; }
 
         /// <summary>
-        /// <para>The routing policy. Valid values: Mapping, Weighted, and Auto. If you set this parameter to Auto, targets must be an empty array and slots is required.</para>
+        /// <para>The routing policy. Valid values: Mapping, Weighted, and Auto. If Auto is specified, targets must be an empty array and slots is required.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -85,14 +85,14 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string RoutingPolicy { get; set; }
 
         /// <summary>
-        /// <para>The slots. This parameter is submitted only for Auto. You can specify 1 to 3 source cards for each of the simple, standard, and complex slots. The three slots are globally deduplicated by modelCardId. Omit this parameter for Mapping and Weighted.</para>
+        /// <para>The slots. Submitted only for Auto. Each of the simple, standard, and complex slots requires 1 to 3 source cards. The three slots are globally deduplicated by modelCardId. Omit this parameter for Mapping and Weighted.</para>
         /// </summary>
         [NameInMap("slots")]
         [Validation(Required=false)]
         public CreateLogicalModelRequestSlots Slots { get; set; }
         public class CreateLogicalModelRequestSlots : TeaModel {
             /// <summary>
-            /// <para>The complex slot. You can specify 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.</para>
+            /// <para>The complex slot. Requires 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.</para>
             /// <para>This parameter is required.</para>
             /// </summary>
             [NameInMap("complex")]
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public List<CreateLogicalModelRequestSlotsComplex> Complex { get; set; }
             public class CreateLogicalModelRequestSlotsComplex : TeaModel {
                 /// <summary>
-                /// <para>The ID of the actual source card in the same instance. The ID starts with msc-. Virtual machines or service overrides are not supported.</para>
+                /// <para>The ID of the actual source card in the same instance. The ID starts with msc-. VM or service overrides are not supported.</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -113,7 +113,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             }
 
             /// <summary>
-            /// <para>The simple slot. You can specify 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.</para>
+            /// <para>The simple slot. Requires 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.</para>
             /// <para>This parameter is required.</para>
             /// </summary>
             [NameInMap("simple")]
@@ -121,7 +121,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public List<CreateLogicalModelRequestSlotsSimple> Simple { get; set; }
             public class CreateLogicalModelRequestSlotsSimple : TeaModel {
                 /// <summary>
-                /// <para>The ID of the actual source card in the same instance. The ID starts with msc-. Virtual machines or service overrides are not supported.</para>
+                /// <para>The ID of the actual source card in the same instance. The ID starts with msc-. VM or service overrides are not supported.</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -134,7 +134,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             }
 
             /// <summary>
-            /// <para>The standard slot. You can specify 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.</para>
+            /// <para>The standard slot. Requires 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.</para>
             /// <para>This parameter is required.</para>
             /// </summary>
             [NameInMap("standard")]
@@ -142,7 +142,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public List<CreateLogicalModelRequestSlotsStandard> Standard { get; set; }
             public class CreateLogicalModelRequestSlotsStandard : TeaModel {
                 /// <summary>
-                /// <para>The ID of the actual source card in the same instance. The ID starts with msc-. Virtual machines or service overrides are not supported.</para>
+                /// <para>The ID of the actual source card in the same instance. The ID starts with msc-. VM or service overrides are not supported.</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -157,7 +157,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         }
 
         /// <summary>
-        /// <para>The primary targets. For Mapping, exactly one target is allowed. For Weighted, the sum of original relative weights must be greater than 0. For Auto, this must be an empty array.</para>
+        /// <para>The primary targets. For Mapping, exactly one item is required. For Weighted, the sum of the original relative weights must be greater than 0. For Auto, it must be an empty array.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("targets")]
@@ -165,7 +165,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public List<CreateLogicalModelRequestTargets> Targets { get; set; }
         public class CreateLogicalModelRequestTargets : TeaModel {
             /// <summary>
-            /// <para>The ID of the actual source model card in the same instance. The ID starts with msc-. Virtual machines or service overrides are not supported.</para>
+            /// <para>The ID of the actual source model card in the same instance. The ID starts with msc-. VM or service overrides are not supported.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -176,7 +176,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string ModelCardId { get; set; }
 
             /// <summary>
-            /// <para>The weight. Valid values: integers from 0 to 10000. The original value is saved. For Mapping, 0 is allowed.</para>
+            /// <para>The weight. Valid values: integers from 0 to 10000. The original value is retained. For Mapping, 0 is allowed.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -189,7 +189,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         }
 
         /// <summary>
-        /// <para>The client token that is generated by the caller to ensure idempotence. It is used to identify the same creation or retry operation.</para>
+        /// <para>The client token generated by the caller to ensure idempotence. It is used to identify the same creation or retry operation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>b1907ca4-952c-4c5f-8d1f-0aa6ae339c96</para>

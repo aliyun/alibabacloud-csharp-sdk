@@ -41,6 +41,16 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public List<ListLogicalModelsResponseBodyDataItemsAvailablePaths> AvailablePaths { get; set; }
                 public class ListLogicalModelsResponseBodyDataItemsAvailablePaths : TeaModel {
                     /// <summary>
+                    /// <para>The conversion target path. This parameter is set to /v1/chat/completions only when the new version of Messages conversion is used.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>/v1/chat/completions</para>
+                    /// </summary>
+                    [NameInMap("convertTo")]
+                    [Validation(Required=false)]
+                    public string ConvertTo { get; set; }
+
+                    /// <summary>
                     /// <para>The call path.</para>
                     /// 
                     /// <b>Example:</b>
@@ -73,7 +83,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public string CallStrategy { get; set; }
 
                 /// <summary>
-                /// <para>The configuration delivery record. A successful API response only indicates that the request is accepted, not that the configuration has taken effect.</para>
+                /// <para>The configuration delivery record. A successful API response only indicates that the request is accepted and does not mean that the configuration has taken effect.</para>
                 /// </summary>
                 [NameInMap("deployment")]
                 [Validation(Required=false)]
@@ -152,7 +162,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public string GatewayId { get; set; }
 
                 /// <summary>
-                /// <para>The logical model ID. The ID starts with &quot;vm-&quot;.</para>
+                /// <para>The logical model ID. The ID starts with vm-.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>vm-xxxxxxxx</para>
@@ -215,7 +225,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 }
 
                 /// <summary>
-                /// <para>The client logical call name. It supports a maximum of 256 bytes in UTF-8, must not contain spaces or slashes, and must not start with &quot;auto&quot;.</para>
+                /// <para>The client logical call name. The name must be encoded in UTF-8, up to 256 bytes in length, and cannot contain spaces or slashes, or start with auto.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>chat-entry</para>
@@ -242,7 +252,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public string ResponseModel { get; set; }
 
                 /// <summary>
-                /// <para>The object version number. The initial value is 1 upon creation and increments after each successful update.</para>
+                /// <para>The object version number. The initial value is 1 upon creation and increments with each successful update.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -277,7 +287,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                     public List<ListLogicalModelsResponseBodyDataItemsSlotsComplex> Complex { get; set; }
                     public class ListLogicalModelsResponseBodyDataItemsSlotsComplex : TeaModel {
                         /// <summary>
-                        /// <para>The ID of the actual source card within the same instance. The ID starts with &quot;msc-&quot;. VMs or service overrides are not supported.</para>
+                        /// <para>The ID of the actual source card within the same instance. The ID starts with msc-. VMs or service overrides are not supported.</para>
                         /// <para>This parameter is required.</para>
                         /// 
                         /// <b>Example:</b>
@@ -298,7 +308,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                     public List<ListLogicalModelsResponseBodyDataItemsSlotsSimple> Simple { get; set; }
                     public class ListLogicalModelsResponseBodyDataItemsSlotsSimple : TeaModel {
                         /// <summary>
-                        /// <para>The ID of the actual source card within the same instance. The ID starts with &quot;msc-&quot;. VMs or service overrides are not supported.</para>
+                        /// <para>The ID of the actual source card within the same instance. The ID starts with msc-. VMs or service overrides are not supported.</para>
                         /// <para>This parameter is required.</para>
                         /// 
                         /// <b>Example:</b>
@@ -319,7 +329,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                     public List<ListLogicalModelsResponseBodyDataItemsSlotsStandard> Standard { get; set; }
                     public class ListLogicalModelsResponseBodyDataItemsSlotsStandard : TeaModel {
                         /// <summary>
-                        /// <para>The ID of the actual source card within the same instance. The ID starts with &quot;msc-&quot;. VMs or service overrides are not supported.</para>
+                        /// <para>The ID of the actual source card within the same instance. The ID starts with msc-. VMs or service overrides are not supported.</para>
                         /// <para>This parameter is required.</para>
                         /// 
                         /// <b>Example:</b>
@@ -334,14 +344,14 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 }
 
                 /// <summary>
-                /// <para>The primary targets. For the Mapping policy, exactly one target is allowed. For the Weighted policy, the sum of original relative weights must be greater than 0. For the Auto policy, this must be an empty array.</para>
+                /// <para>The primary targets. For the Mapping policy, exactly one target is allowed. For the Weighted policy, the sum of the original relative weights must be greater than 0. For the Auto policy, this must be an empty array.</para>
                 /// </summary>
                 [NameInMap("targets")]
                 [Validation(Required=false)]
                 public List<ListLogicalModelsResponseBodyDataItemsTargets> Targets { get; set; }
                 public class ListLogicalModelsResponseBodyDataItemsTargets : TeaModel {
                     /// <summary>
-                    /// <para>The ID of the actual source model card within the same instance. The ID starts with &quot;msc-&quot;. Virtual machines (VMs) or service overrides are not supported.</para>
+                    /// <para>The ID of the actual source model card within the same instance. The ID starts with msc-. Virtual machines (VMs) or service overrides are not supported.</para>
                     /// <para>This parameter is required.</para>
                     /// 
                     /// <b>Example:</b>
@@ -352,7 +362,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                     public string ModelCardId { get; set; }
 
                     /// <summary>
-                    /// <para>The weight. The value is an integer from 0 to 10000 and is saved as the original value. A value of 0 is allowed for the Mapping policy.</para>
+                    /// <para>The weight. The value must be an integer from 0 to 10000 and is saved as the original value. A value of 0 is allowed for the Mapping policy.</para>
                     /// <para>This parameter is required.</para>
                     /// 
                     /// <b>Example:</b>
@@ -365,7 +375,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 }
 
                 /// <summary>
-                /// <para>The last modification time. The time is in the ISO 8601 (RFC 3339) format and UTC time zone, such as 2026-05-15T10:00:00Z.</para>
+                /// <para>The last modification time. The time is in the ISO 8601 (RFC 3339) format and in the UTC time zone, such as 2026-05-15T10:00:00Z.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2026-05-15T10:00:00Z</para>

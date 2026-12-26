@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string CallStrategy { get; set; }
 
         /// <summary>
-        /// <para>The ordered fallback targets. A maximum of 5 targets are allowed. They are deduplicated by the actual card ID and can be an empty array.</para>
+        /// <para>The ordered fallback targets. You can specify up to 5 fallback targets. The targets are deduplicated by actual card ID. This parameter can be an empty array.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("fallbackTargets")]
@@ -28,7 +28,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public List<UpdateLogicalModelRequestFallbackTargets> FallbackTargets { get; set; }
         public class UpdateLogicalModelRequestFallbackTargets : TeaModel {
             /// <summary>
-            /// <para>The actual source card ID within the same instance.</para>
+            /// <para>The ID of the actual source card in the same instance.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         }
 
         /// <summary>
-        /// <para>The client logical call name. It must be encoded in UTF-8 and can be up to 256 bytes in length. It cannot contain spaces or slashes, and cannot start with auto.</para>
+        /// <para>The client logical call name. The value can be up to 256 bytes in UTF-8 encoding, must not contain spaces or slashes, and must not start with auto.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -52,7 +52,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The response model. Valid values: Actual and Logical. Actual returns the public name of the actual model. Logical returns the entry name, including Server-Sent Events (SSE).</para>
+        /// <para>The response model. Actual returns the public name of the actual model, and Logical returns the entry name, including SSE.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -74,14 +74,14 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string RoutingPolicy { get; set; }
 
         /// <summary>
-        /// <para>The slots. This parameter is submitted only for Auto. Each of the simple, standard, and complex slots requires 1 to 3 source cards. The three slots are globally deduplicated by modelCardId. Omit this parameter for Mapping or Weighted.</para>
+        /// <para>The slots. This parameter is submitted only for Auto. Each of the simple, standard, and complex slots requires 1 to 3 source cards. The three slots are globally deduplicated by modelCardId. Omit this parameter for Mapping and Weighted.</para>
         /// </summary>
         [NameInMap("slots")]
         [Validation(Required=false)]
         public UpdateLogicalModelRequestSlots Slots { get; set; }
         public class UpdateLogicalModelRequestSlots : TeaModel {
             /// <summary>
-            /// <para>The complex slot, which requires 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.</para>
+            /// <para>The complex slot. This slot requires 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.</para>
             /// <para>This parameter is required.</para>
             /// </summary>
             [NameInMap("complex")]
@@ -89,7 +89,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public List<UpdateLogicalModelRequestSlotsComplex> Complex { get; set; }
             public class UpdateLogicalModelRequestSlotsComplex : TeaModel {
                 /// <summary>
-                /// <para>The actual source card ID within the same instance, which uses the msc- prefix. VMs or service overrides are not supported.</para>
+                /// <para>The ID of the actual source card in the same instance. The ID starts with msc-. Virtual machines or service overrides are not supported.</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -102,7 +102,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             }
 
             /// <summary>
-            /// <para>The simple slot, which requires 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.</para>
+            /// <para>The simple slot. This slot requires 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.</para>
             /// <para>This parameter is required.</para>
             /// </summary>
             [NameInMap("simple")]
@@ -110,7 +110,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public List<UpdateLogicalModelRequestSlotsSimple> Simple { get; set; }
             public class UpdateLogicalModelRequestSlotsSimple : TeaModel {
                 /// <summary>
-                /// <para>The actual source card ID within the same instance, which uses the msc- prefix. VMs or service overrides are not supported.</para>
+                /// <para>The ID of the actual source card in the same instance. The ID starts with msc-. Virtual machines or service overrides are not supported.</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -123,7 +123,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             }
 
             /// <summary>
-            /// <para>The standard slot, which requires 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.</para>
+            /// <para>The standard slot. This slot requires 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.</para>
             /// <para>This parameter is required.</para>
             /// </summary>
             [NameInMap("standard")]
@@ -131,7 +131,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public List<UpdateLogicalModelRequestSlotsStandard> Standard { get; set; }
             public class UpdateLogicalModelRequestSlotsStandard : TeaModel {
                 /// <summary>
-                /// <para>The actual source card ID within the same instance, which uses the msc- prefix. VMs or service overrides are not supported.</para>
+                /// <para>The ID of the actual source card in the same instance. The ID starts with msc-. Virtual machines or service overrides are not supported.</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -154,7 +154,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public List<UpdateLogicalModelRequestTargets> Targets { get; set; }
         public class UpdateLogicalModelRequestTargets : TeaModel {
             /// <summary>
-            /// <para>The actual source model card ID within the same instance, which uses the msc- prefix. VMs or service overrides are not supported.</para>
+            /// <para>The ID of the actual source model card in the same instance. The ID starts with msc-. Virtual machines or service overrides are not supported.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -165,7 +165,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string ModelCardId { get; set; }
 
             /// <summary>
-            /// <para>The weight. It must be an integer from 0 to 10000 and is saved as the original value. For Mapping, 0 is allowed.</para>
+            /// <para>The weight. The value must be an integer from 0 to 10000 and is saved as the original value. A value of 0 is allowed for Mapping.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -178,7 +178,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         }
 
         /// <summary>
-        /// <para>The confirmation token returned by the configuration update dry run. Pass this token as-is when you submit the update.</para>
+        /// <para>The confirmation token returned by the configuration update dry run. Pass this token as is when you submit the update.</para>
         /// 
         /// <b>Example:</b>
         /// <para>6b8e7d61b3a94c7285cf0d9ee1a72c836b8e7d61b3a94c7285cf0d9ee1a72c83</para>

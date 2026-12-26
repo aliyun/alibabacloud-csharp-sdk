@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
 {
     public class ListModelCardsRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the target gateway.</para>
+        /// <para>The target gateway ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>gw-example01</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string GatewayId { get; set; }
 
         /// <summary>
-        /// <para>The model provider identifier used to filter model cards by provider.</para>
+        /// <para>The model provider identifier, used to filter model cards by model provider.</para>
         /// 
         /// <b>Example:</b>
         /// <para>provider-xxxxxxxx</para>
