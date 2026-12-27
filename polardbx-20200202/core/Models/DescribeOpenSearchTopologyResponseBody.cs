@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
 {
     public class DescribeOpenSearchTopologyResponseBody : TeaModel {
         /// <summary>
-        /// <para>The access denial details.</para>
+        /// <para>The details of the access denial.</para>
         /// </summary>
         [NameInMap("AccessDeniedDetail")]
         [Validation(Required=false)]
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public string AuthAction { get; set; }
 
             /// <summary>
-            /// <para>The name of the authentication principal.</para>
+            /// <para>The display name of the authentication principal.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Sample RAM user</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public string AuthPrincipalDisplayName { get; set; }
 
             /// <summary>
-            /// <para>The OwnerId of the authentication principal.</para>
+            /// <para>The owner ID of the authentication principal.</para>
             /// 
             /// <b>Example:</b>
             /// <para>111</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public string AuthPrincipalOwnerId { get; set; }
 
             /// <summary>
-            /// <para>The description as above.</para>
+            /// <para>The type of the authentication principal.</para>
             /// 
             /// <b>Example:</b>
             /// <para>222</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public string AuthPrincipalType { get; set; }
 
             /// <summary>
-            /// <para>The diagnostic information.</para>
+            /// <para>The diagnostic message.</para>
             /// 
             /// <b>Example:</b>
             /// <para>AQEAAAAAaKPfwjY0MzMyODRGLUZCQkQtNTA1RS04MUUxLTc5NTkzODk2MUIzMg==</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public string EncodedDiagnosticMessage { get; set; }
 
             /// <summary>
-            /// <para>NoPermissionType</para>
+            /// <para>The type of the cause for insufficient permissions.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ImplicitDeny</para>
@@ -96,24 +96,63 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         public DescribeOpenSearchTopologyResponseBodyData Data { get; set; }
         public class DescribeOpenSearchTopologyResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The node IDs.</para>
+            /// <para>The list of nodes that existed within the queried time range. This list includes only the node ID, role, and zone.</para>
             /// </summary>
-            [NameInMap("Nodes")]
+            [NameInMap("HistoryNodes")]
             [Validation(Required=false)]
-            public List<DescribeOpenSearchTopologyResponseBodyDataNodes> Nodes { get; set; }
-            public class DescribeOpenSearchTopologyResponseBodyDataNodes : TeaModel {
+            public List<DescribeOpenSearchTopologyResponseBodyDataHistoryNodes> HistoryNodes { get; set; }
+            public class DescribeOpenSearchTopologyResponseBodyDataHistoryNodes : TeaModel {
                 /// <summary>
-                /// <para>The zone.</para>
+                /// <para>The zone ID of the historical node.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>t1222576965886205</para>
+                /// <para>cn-beijing-f</para>
                 /// </summary>
                 [NameInMap("AvailabilityZone")]
                 [Validation(Required=false)]
                 public string AvailabilityZone { get; set; }
 
                 /// <summary>
-                /// <para>The total number of CPU cores in the cluster.</para>
+                /// <para>The logical ID of the historical node. The same node uses the same ID in both the current node list and the historical node list.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>pxs-os-s-0a1b2c3d4e</para>
+                /// </summary>
+                [NameInMap("NodeId")]
+                [Validation(Required=false)]
+                public string NodeId { get; set; }
+
+                /// <summary>
+                /// <para>The role of the historical node. A value of data indicates a data node, master indicates a master node, and dashboard indicates a dashboard node.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>data</para>
+                /// </summary>
+                [NameInMap("Role")]
+                [Validation(Required=false)]
+                public string Role { get; set; }
+
+            }
+
+            /// <summary>
+            /// <para>The list of current nodes.</para>
+            /// </summary>
+            [NameInMap("Nodes")]
+            [Validation(Required=false)]
+            public List<DescribeOpenSearchTopologyResponseBodyDataNodes> Nodes { get; set; }
+            public class DescribeOpenSearchTopologyResponseBodyDataNodes : TeaModel {
+                /// <summary>
+                /// <para>The zone ID of the node.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>cn-beijing-f</para>
+                /// </summary>
+                [NameInMap("AvailabilityZone")]
+                [Validation(Required=false)]
+                public string AvailabilityZone { get; set; }
+
+                /// <summary>
+                /// <para>The number of CPU cores of the node.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>4</para>
@@ -123,71 +162,67 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
                 public int? Cpu { get; set; }
 
                 /// <summary>
-                /// <para>The origin domain name that you configured in the DCDN console, including IPv4 addresses, IPv6 addresses, regular domain names, and OSS domain names.</para>
+                /// <para>The host address of the node.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para><a href="https://secnet-defense-vastip.oss-cn-hangzhou.aliyuncs.com">https://secnet-defense-vastip.oss-cn-hangzhou.aliyuncs.com</a></para>
+                /// <para>192.0.2.10</para>
                 /// </summary>
                 [NameInMap("Host")]
                 [Validation(Required=false)]
                 public string Host { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether the current node is the primary node.</para>
+                /// <para>Indicates whether the current node is the leader node.</para>
                 /// </summary>
                 [NameInMap("IsLeader")]
                 [Validation(Required=false)]
                 public bool? IsLeader { get; set; }
 
                 /// <summary>
-                /// <para>The configured memory size.</para>
+                /// <para>The memory capacity of the node, in GB.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>32</para>
+                /// <para>16</para>
                 /// </summary>
                 [NameInMap("MemoryGB")]
                 [Validation(Required=false)]
                 public int? MemoryGB { get; set; }
 
                 /// <summary>
-                /// <para>The node ID.</para>
+                /// <para>The logical ID of the node.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>pxc-c-jf0pivh2dt</para>
+                /// <para>pxs-os-s-0a1b2c3d4e</para>
                 /// </summary>
                 [NameInMap("NodeId")]
                 [Validation(Required=false)]
                 public string NodeId { get; set; }
 
                 /// <summary>
-                /// <para>The role of a node in the three-node RDS architecture. Valid values:</para>
-                /// <list type="bullet">
-                /// <item><description><b>leader</b>: primary node</description></item>
-                /// <item><description><b>follower</b>: secondary node</description></item>
-                /// <item><description><b>logger</b>: logger node</description></item>
-                /// </list>
+                /// <para>The name of the physical sub-instance to which the data node belongs. This parameter is returned only when the mapping between the data node and the sub-instance can be determined.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>polarx_cn</para>
+                /// <para>pxs-bjr1a2b3c4d5e6-s</para>
+                /// </summary>
+                [NameInMap("PhyInstanceName")]
+                [Validation(Required=false)]
+                public string PhyInstanceName { get; set; }
+
+                /// <summary>
+                /// <para>The role of the current node.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>data</para>
                 /// </summary>
                 [NameInMap("Role")]
                 [Validation(Required=false)]
                 public string Role { get; set; }
 
                 /// <summary>
-                /// <para>The node status. Valid values:</para>
-                /// <list type="bullet">
-                /// <item><description><b>0</b>: running</description></item>
-                /// <item><description><b>1</b>: creating</description></item>
-                /// <item><description><b>2</b>: abnormal</description></item>
-                /// <item><description><b>3</b>: expired</description></item>
-                /// <item><description><b>4</b>: releasing</description></item>
-                /// <item><description><b>5</b>: released</description></item>
-                /// <item><description><b>6</b>: locked</description></item>
-                /// </list>
+                /// <para>The current running status of the node.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>enabled</para>
+                /// <para>active</para>
                 /// </summary>
                 [NameInMap("Status")]
                 [Validation(Required=false)]
@@ -196,20 +231,17 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             }
 
             /// <summary>
-            /// <para>The configuration information of the Automatic storage scaling feature for instance storage.</para>
+            /// <para>The storage information of the instance.</para>
             /// </summary>
             [NameInMap("Storage")]
             [Validation(Required=false)]
             public DescribeOpenSearchTopologyResponseBodyDataStorage Storage { get; set; }
             public class DescribeOpenSearchTopologyResponseBodyDataStorage : TeaModel {
                 /// <summary>
-                /// <para>The number of secondary nodes in the primary zone.</para>
-                /// <remarks>
-                /// <para>The <b>ReplicaCount</b> and <b>SlaveReplicaCount</b> parameters apply only to cloud-native instances. If the instance uses a cluster architecture, these parameters indicate the number of secondary nodes in the primary and secondary zones for a <b>single shard</b>.</para>
-                /// </remarks>
+                /// <para>The number of replicas.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>1</para>
+                /// <para>2</para>
                 /// </summary>
                 [NameInMap("ReplicaCount")]
                 [Validation(Required=false)]
@@ -240,7 +272,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         }
 
         /// <summary>
-        /// <para>Id of the request</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>9B2F3840-5C98-475C-B269-2D5C3A31797C</para>

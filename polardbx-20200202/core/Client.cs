@@ -18083,11 +18083,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <remarks>
-        /// <list type="bullet">
-        /// <item><description>The SQL audit and analysis feature of PolarDB-X 2.0 is free of charge. However, Simple Log Service charges fees for storage space, read traffic, number of requests, data transformation, and data shipping. For more information about the SQL audit feature, see <a href="https://help.aliyun.com/document_detail/184619.html">Enable SQL audit and analysis</a>.</description></item>
-        /// </list>
-        /// </remarks>
+        /// <para>Queries the basic information, resource group, and node specifications of PolarDB-X Search instances.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -18138,11 +18134,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <remarks>
-        /// <list type="bullet">
-        /// <item><description>The SQL audit and analysis feature of PolarDB-X 2.0 is free of charge. However, Simple Log Service charges fees for storage space, read traffic, number of requests, data transformation, and data shipping. For more information about the SQL audit feature, see <a href="https://help.aliyun.com/document_detail/184619.html">Enable SQL audit and analysis</a>.</description></item>
-        /// </list>
-        /// </remarks>
+        /// <para>Queries the basic information, resource group, and node specifications of PolarDB-X Search instances.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -18193,11 +18185,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <remarks>
-        /// <list type="bullet">
-        /// <item><description>The SQL audit and analysis feature of PolarDB-X 2.0 is free of charge. However, Simple Log Service charges fees for storage space, read traffic, number of requests, data transformation, and data shipping. For more information about the SQL audit feature, see <a href="https://help.aliyun.com/document_detail/184619.html">Enable SQL audit and analysis</a>.</description></item>
-        /// </list>
-        /// </remarks>
+        /// <para>Queries the basic information, resource group, and node specifications of PolarDB-X Search instances.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -18220,11 +18208,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <remarks>
-        /// <list type="bullet">
-        /// <item><description>The SQL audit and analysis feature of PolarDB-X 2.0 is free of charge. However, Simple Log Service charges fees for storage space, read traffic, number of requests, data transformation, and data shipping. For more information about the SQL audit feature, see <a href="https://help.aliyun.com/document_detail/184619.html">Enable SQL audit and analysis</a>.</description></item>
-        /// </list>
-        /// </remarks>
+        /// <para>Queries the basic information, resource group, and node specifications of PolarDB-X Search instances.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -18723,11 +18707,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <list type="bullet">
-        /// <item><description>Binary log files are retained for 15 days by default.</description></item>
-        /// <item><description>The returned log list includes all log records whose end time is later than the query start time and whose start time is earlier than the query end time.</description></item>
-        /// <item><description>If DownloadLink is not NULL, you can use this URL to download the backup file. The URL is valid for two days after it is generated. Download the file before it expires.</description></item>
-        /// </list>
+        /// <para>Queries the current node and storage information of a PolarDB-X Search instance. To query historical nodes within a specified time range, specify both StartTime and EndTime.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -18748,9 +18728,17 @@ namespace AlibabaCloud.SDK.Polardbx20200202
             {
                 query["DBInstanceName"] = request.DBInstanceName;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EndTime))
+            {
+                query["EndTime"] = request.EndTime;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
             {
                 query["RegionId"] = request.RegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StartTime))
+            {
+                query["StartTime"] = request.StartTime;
             }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
@@ -18778,11 +18766,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <list type="bullet">
-        /// <item><description>Binary log files are retained for 15 days by default.</description></item>
-        /// <item><description>The returned log list includes all log records whose end time is later than the query start time and whose start time is earlier than the query end time.</description></item>
-        /// <item><description>If DownloadLink is not NULL, you can use this URL to download the backup file. The URL is valid for two days after it is generated. Download the file before it expires.</description></item>
-        /// </list>
+        /// <para>Queries the current node and storage information of a PolarDB-X Search instance. To query historical nodes within a specified time range, specify both StartTime and EndTime.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -18803,9 +18787,17 @@ namespace AlibabaCloud.SDK.Polardbx20200202
             {
                 query["DBInstanceName"] = request.DBInstanceName;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EndTime))
+            {
+                query["EndTime"] = request.EndTime;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
             {
                 query["RegionId"] = request.RegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StartTime))
+            {
+                query["StartTime"] = request.StartTime;
             }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
@@ -18833,11 +18825,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <list type="bullet">
-        /// <item><description>Binary log files are retained for 15 days by default.</description></item>
-        /// <item><description>The returned log list includes all log records whose end time is later than the query start time and whose start time is earlier than the query end time.</description></item>
-        /// <item><description>If DownloadLink is not NULL, you can use this URL to download the backup file. The URL is valid for two days after it is generated. Download the file before it expires.</description></item>
-        /// </list>
+        /// <para>Queries the current node and storage information of a PolarDB-X Search instance. To query historical nodes within a specified time range, specify both StartTime and EndTime.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -18860,11 +18848,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <list type="bullet">
-        /// <item><description>Binary log files are retained for 15 days by default.</description></item>
-        /// <item><description>The returned log list includes all log records whose end time is later than the query start time and whose start time is earlier than the query end time.</description></item>
-        /// <item><description>If DownloadLink is not NULL, you can use this URL to download the backup file. The URL is valid for two days after it is generated. Download the file before it expires.</description></item>
-        /// </list>
+        /// <para>Queries the current node and storage information of a PolarDB-X Search instance. To query historical nodes within a specified time range, specify both StartTime and EndTime.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -29463,7 +29447,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Adjusts the storage capacity quota, file count quota, maximum request rate, and maximum write bandwidth of a specified PXFS tenant. Parameters that are not passed remain unchanged.</para>
+        /// <para>Adjusts the storage capacity quota, file count quota, maximum request rate, and maximum write bandwidth for a specified PXFS tenant. Unspecified parameters retain their original values.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -29534,7 +29518,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Adjusts the storage capacity quota, file count quota, maximum request rate, and maximum write bandwidth of a specified PXFS tenant. Parameters that are not passed remain unchanged.</para>
+        /// <para>Adjusts the storage capacity quota, file count quota, maximum request rate, and maximum write bandwidth for a specified PXFS tenant. Unspecified parameters retain their original values.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -29605,7 +29589,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Adjusts the storage capacity quota, file count quota, maximum request rate, and maximum write bandwidth of a specified PXFS tenant. Parameters that are not passed remain unchanged.</para>
+        /// <para>Adjusts the storage capacity quota, file count quota, maximum request rate, and maximum write bandwidth for a specified PXFS tenant. Unspecified parameters retain their original values.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -29628,7 +29612,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Adjusts the storage capacity quota, file count quota, maximum request rate, and maximum write bandwidth of a specified PXFS tenant. Parameters that are not passed remain unchanged.</para>
+        /// <para>Adjusts the storage capacity quota, file count quota, maximum request rate, and maximum write bandwidth for a specified PXFS tenant. Unspecified parameters retain their original values.</para>
         /// </description>
         /// 
         /// <param name="request">

@@ -103,14 +103,10 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public DescribeOpenSearchInfoResponseBodyDataInstance Instance { get; set; }
             public class DescribeOpenSearchInfoResponseBodyDataInstance : TeaModel {
                 /// <summary>
-                /// <para>The billing method. Valid values:</para>
-                /// <list type="bullet">
-                /// <item><description><b>POSTPAY</b>: pay-as-you-go</description></item>
-                /// <item><description><b>PREPAY</b>: subscription</description></item>
-                /// </list>
+                /// <para>The billing method of the instance.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>PrePaid</para>
+                /// <para>PostPaid</para>
                 /// </summary>
                 [NameInMap("ChargeType")]
                 [Validation(Required=false)]
@@ -137,83 +133,84 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
                 public string CreateTime { get; set; }
 
                 /// <summary>
-                /// <para>The deployment mode. Valid values:</para>
-                /// <list type="bullet">
-                /// <item><description>multiple: multi-zone deployment</description></item>
-                /// <item><description>single: single-zone deployment</description></item>
-                /// </list>
+                /// <para>The zone deployment mode of the instance.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>NORMAL</para>
+                /// <para>single-az</para>
                 /// </summary>
                 [NameInMap("DeployMode")]
                 [Validation(Required=false)]
                 public string DeployMode { get; set; }
 
                 /// <summary>
-                /// <para>The DPI engine version. Default value: 2.0.</para>
+                /// <para>The engine version of the Search instance.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>anchashi</para>
+                /// <para>3.7</para>
                 /// </summary>
                 [NameInMap("EngineVersion")]
                 [Validation(Required=false)]
                 public string EngineVersion { get; set; }
 
                 /// <summary>
-                /// <para>The expiration time.</para>
+                /// <para>The expiration time of the instance.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>2026-01-27T16:00:00Z</para>
+                /// <para>2027-02-17T02:00:20Z</para>
                 /// </summary>
                 [NameInMap("ExpireTime")]
                 [Validation(Required=false)]
                 public string ExpireTime { get; set; }
 
                 /// <summary>
-                /// <para>The instance ID.</para>
+                /// <para>The ID of the Search instance.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>pxc-spsil01pww4hfz-mem</para>
+                /// <para>pxs-bjr1a2b3c4d5e6</para>
                 /// </summary>
                 [NameInMap("InstanceId")]
                 [Validation(Required=false)]
                 public string InstanceId { get; set; }
 
                 /// <summary>
-                /// <para>The instance name.</para>
+                /// <para>The name of the Search instance.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>pxc-bjr76v5uw7z4f5fs-cdc</para>
+                /// <para>search-demo</para>
                 /// </summary>
                 [NameInMap("InstanceName")]
                 [Validation(Required=false)]
                 public string InstanceName { get; set; }
 
                 /// <summary>
-                /// <para>The network type of the connection string. Valid values:</para>
-                /// <list type="bullet">
-                /// <item><description><b>Public</b>: public endpoint</description></item>
-                /// <item><description><b>Private</b>: private endpoint</description></item>
-                /// <item><description><b>Inner</b>: private endpoint (classic network)</description></item>
-                /// </list>
+                /// <para>The network type of the instance.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Private</para>
+                /// <para>VPC</para>
                 /// </summary>
                 [NameInMap("NetType")]
                 [Validation(Required=false)]
                 public string NetType { get; set; }
 
                 /// <summary>
-                /// <para>The region ID.</para>
+                /// <para>The region ID of the instance.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>ap-southeast-1</para>
+                /// <para>cn-beijing</para>
                 /// </summary>
                 [NameInMap("RegionId")]
                 [Validation(Required=false)]
                 public string RegionId { get; set; }
+
+                /// <summary>
+                /// <para>The ID of the resource group to which the Search instance belongs.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>rg-acfmw3k9q2hn7va</para>
+                /// </summary>
+                [NameInMap("ResourceGroupId")]
+                [Validation(Required=false)]
+                public string ResourceGroupId { get; set; }
 
                 /// <summary>
                 /// <para>The instance status.</para>
@@ -226,7 +223,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
                 public string Status { get; set; }
 
                 /// <summary>
-                /// <para>The last task update time in timestamp format.</para>
+                /// <para>The time when the instance was last updated.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2025-09-02T16:01:51Z</para>
@@ -285,7 +282,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
                 public int? CoordinatorNodeCpu { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether the coordinator node is enabled.</para>
+                /// <para>Specifies whether coordinator nodes are enabled.</para>
                 /// </summary>
                 [NameInMap("CoordinatorNodeEnabled")]
                 [Validation(Required=false)]
@@ -332,14 +329,10 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
                 public int? DataNodeMemoryGB { get; set; }
 
                 /// <summary>
-                /// <para>The master node type. Valid values:</para>
-                /// <list type="bullet">
-                /// <item><description><b>0</b>: The master node is a single node.</description></item>
-                /// <item><description><b>2</b>: The master node is of the Cluster Edition.</description></item>
-                /// </list>
+                /// <para>The number of dedicated master nodes.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>2</para>
+                /// <para>1</para>
                 /// </summary>
                 [NameInMap("MasterNodeCount")]
                 [Validation(Required=false)]
@@ -356,7 +349,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
                 public int? MasterNodeCpu { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether the dedicated master node is enabled.</para>
+                /// <para>Specifies whether dedicated master nodes are enabled.</para>
                 /// </summary>
                 [NameInMap("MasterNodeEnabled")]
                 [Validation(Required=false)]
@@ -373,10 +366,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
                 public int? MasterNodeMemoryGB { get; set; }
 
                 /// <summary>
-                /// <para>The number of secondary nodes in the primary zone.</para>
-                /// <remarks>
-                /// <para>The <b>ReplicaCount</b> and <b>SlaveReplicaCount</b> parameters apply only to cloud-native instances. If the instance uses a cluster architecture, these parameters indicate the number of secondary nodes per shard in the primary and secondary zones.</para>
-                /// </remarks>
+                /// <para>The number of replicas.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -410,7 +400,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         }
 
         /// <summary>
-        /// <para>Id of the request</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>173CA69A-3513-591D-8A09-C1EA37CBE2D9</para>
