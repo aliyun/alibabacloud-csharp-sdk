@@ -86,7 +86,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string CredentialMetadata { get; set; }
 
             /// <summary>
-            /// <para>The credential type. Valid values: apiKey (API key) and mcpHeader (MCP request header).</para>
+            /// <para>The credential type. Supported values are apiKey (API key) and mcpHeader (MCP request header).</para>
             /// 
             /// <b>Example:</b>
             /// <para>apiKey</para>
@@ -96,7 +96,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string CredentialType { get; set; }
 
             /// <summary>
-            /// <para>The credential description. The length cannot exceed 256 characters.</para>
+            /// <para>The credential description. The description can be up to 256 characters in length.</para>
             /// 
             /// <b>Example:</b>
             /// <para>API key used to call the model service in the production environment</para>
@@ -165,7 +165,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             }
 
             /// <summary>
-            /// <para>The applicable scope of the credential. ALL indicates the entire scope, and SPECIFIED indicates specified MCP services.</para>
+            /// <para>The applicable scope of the credential. ALL indicates all scopes, and SPECIFIED indicates specified MCP services.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ALL</para>
@@ -175,7 +175,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string ResourceScope { get; set; }
 
             /// <summary>
-            /// <para>The time of the last modification. The time is in UTC and follows the RFC 3339 format.</para>
+            /// <para>The last update time. The time is in UTC and follows the RFC 3339 format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-08-12T03:04:05Z</para>

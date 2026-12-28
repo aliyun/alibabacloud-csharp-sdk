@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The media download information returned when the request is successful, including the signed download URL, URL expiration time, and MIME type of the media file.</para>
+        /// <para>The media download information returned when the request is successful, including the signed download URL, the expiration time of the URL, and the MIME type of the media file.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
@@ -89,7 +89,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the download URL is successfully obtained. A value of true indicates success, and a value of false indicates failure.</para>
+        /// <para>Indicates whether the download URL is successfully obtained. true indicates success, and false indicates failure.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

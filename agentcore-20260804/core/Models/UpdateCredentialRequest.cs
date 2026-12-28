@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string CredentialMetadata { get; set; }
 
             /// <summary>
-            /// <para>The new description of the credential. The description can be up to 256 characters in length. If omitted, the original description is retained. You can update the description independently of the credential content or application scope.</para>
+            /// <para>The new credential description. The description can be up to 256 characters in length. If omitted, the original description is retained. You can update the description independently of the credential content or application scope.</para>
             /// 
             /// <b>Example:</b>
             /// <para>API key used to call the model service in the production environment</para>

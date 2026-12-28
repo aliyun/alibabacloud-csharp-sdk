@@ -37,13 +37,15 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string AccessScope { get; set; }
 
             /// <summary>
-            /// <para>The NAS storage mount configuration. Currently supports the AgenticFS type, which is used to mount file directories from access points to agent runtime instances. This is a list of AgenticFS directory mounts. The total number of AgenticFS and OSS mounts cannot exceed 10. If omitted or set to [] during creation, no mounts are configured. If omitted during an update, the existing mounts are retained. If set to [] during an update, the mounts are cleared. Null is not accepted.</para>
+            /// <para>The NAS storage mount configuration. Currently, only the AgenticFS type is supported, which is used to mount file directories from access points to agent runtime instances. This is a list of AgenticFS directory mounts. The total number of AgenticFS and OSS mounts cannot exceed 10. If omitted or set to an empty array [] during creation, no mounts are configured. If omitted during an update, the existing mounts are retained. If set to an empty array [] during an update, the mounts are cleared. Null values are not accepted.</para>
             /// </summary>
             [NameInMap("agenticFsMounts")]
             [Validation(Required=false)]
             public List<CreateManagedAgentRequestBodyAgenticFsMounts> AgenticFsMounts { get; set; }
             public class CreateManagedAgentRequestBodyAgenticFsMounts : TeaModel {
                 /// <summary>
+                /// <para>The ID of the NAS access point. This field is optional and must be provided in pairs with fileSystemId. It must correspond to the server and is used for display during editing and RAM authorization.</para>
+                /// 
                 /// <b>Example:</b>
                 /// <para>ap-0123456789abcdef0</para>
                 /// </summary>
@@ -52,6 +54,8 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string AccessPointId { get; set; }
 
                 /// <summary>
+                /// <para>The ID of the NAS file system. This field is optional and must be provided in pairs with accessPointId. It must correspond to the server and is used for display during editing and RAM authorization.</para>
+                /// 
                 /// <b>Example:</b>
                 /// <para>0123456789</para>
                 /// </summary>
@@ -60,7 +64,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string FileSystemId { get; set; }
 
                 /// <summary>
-                /// <para>The absolute mount path in the container, such as /data/train. Mount targets must not be duplicated or overlap in parent-child relationships, and must avoid platform-reserved directories.</para>
+                /// <para>The absolute mount path in the container, such as /data/train. Mount targets must not be duplicated or form parent-child overrides, and must avoid platform-reserved directories.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>/mnt/agenticfs/data</para>
@@ -70,7 +74,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string MountPath { get; set; }
 
                 /// <summary>
-                /// <para>The existing non-empty relative directory under the access point. This parameter is required for each mount item and validated by the backend. Root directories, absolute paths, and parent directory segments are not allowed.</para>
+                /// <para>The existing non-empty relative directory under the access point. This field is required and validated by the backend for each mount item. Root directories, absolute paths, and parent directory segments are not allowed.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>workspace/data</para>
@@ -80,7 +84,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string Path { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether the mount is read-only. If omitted, the default value is false. This does not represent a RAM role read-only policy.</para>
+                /// <para>Specifies whether to mount the directory in read-only mode. If omitted, the default value is false. This does not apply a read-only policy to the RAM role.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>false</para>
@@ -90,7 +94,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public bool? ReadOnly { get; set; }
 
                 /// <summary>
-                /// <para>The domain name of the access point. This parameter is required for each mount item and validated by the backend. It must not include the protocol, port, or path. Use the DomainName value from the NAS ListAccessPoints response.</para>
+                /// <para>The domain name of the access point. This field is required and validated by the backend for each mount item. Do not include the protocol, port, or path. Use the DomainName value from the NAS ListAccessPoints response.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>ap-0123456789abcdef0.0123456789-vlm36.cn-hangzhou.nas.aliyuncs.com</para>
@@ -122,7 +126,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public List<CreateManagedAgentRequestBodyContextConfigurationBindings> Bindings { get; set; }
                 public class CreateManagedAgentRequestBodyContextConfigurationBindings : TeaModel {
                     /// <summary>
-                    /// <para>The context resource ID in the current workspace.</para>
+                    /// <para>The ID of the context resource in the current workspace.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>kb-example</para>
@@ -159,14 +163,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             }
 
             /// <summary>
-            /// <para>The initial elastic policy of the default endpoint.</para>
+            /// <para>The initial elastic policy for the default endpoint.</para>
             /// </summary>
             [NameInMap("defaultEndpointElasticityPolicy")]
             [Validation(Required=false)]
             public CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicy DefaultEndpointElasticityPolicy { get; set; }
             public class CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicy : TeaModel {
                 /// <summary>
-                /// <para>The dynamic policy configuration.</para>
+                /// <para>The dynamic policy configurations.</para>
                 /// </summary>
                 [NameInMap("dynamicPolicy")]
                 [Validation(Required=false)]
@@ -183,14 +187,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public bool? Enabled { get; set; }
 
                     /// <summary>
-                    /// <para>The complete dynamic policy list.</para>
+                    /// <para>The complete list of dynamic policies.</para>
                     /// </summary>
                     [NameInMap("policies")]
                     [Validation(Required=false)]
                     public List<CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPolicies> Policies { get; set; }
                     public class CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPolicies : TeaModel {
                         /// <summary>
-                        /// <para>The validity end time.</para>
+                        /// <para>The end time of the validity period.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>2026-12-01T00:00:00</para>
@@ -230,7 +234,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                         public string Repeat { get; set; }
 
                         /// <summary>
-                        /// <para>The validity start time.</para>
+                        /// <para>The start time of the validity period.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>2026-11-01T00:00:00</para>
@@ -393,7 +397,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public List<CreateManagedAgentRequestBodyEnvironmentCredentialReferences> CredentialReferences { get; set; }
                 public class CreateManagedAgentRequestBodyEnvironmentCredentialReferences : TeaModel {
                     /// <summary>
-                    /// <para>The credential ID.</para>
+                    /// <para>The ID of the credential.</para>
                     /// <para>This parameter is required.</para>
                     /// 
                     /// <b>Example:</b>
@@ -453,7 +457,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public CreateManagedAgentRequestBodyHarnessConfiguration Configuration { get; set; }
                 public class CreateManagedAgentRequestBodyHarnessConfiguration : TeaModel {
                     /// <summary>
-                    /// <para>The ID of the account key record in the qodercli connector. You can query this ID by calling the ListConnectors operation. This is not the original key. If there is only one record, this parameter can be omitted. If there are multiple records, this parameter is required. Do not specify this parameter for qwenpaw.</para>
+                    /// <para>The ID of the account key record in the qodercli connector. You can query this ID by calling the ListConnectors operation. Do not use the original key. This field can be omitted if there is only one record, but must be specified if there are multiple records. Leave this field empty for qwenpaw.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>key-example</para>
@@ -463,7 +467,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public string ConnectorServiceAccountKey { get; set; }
 
                     /// <summary>
-                    /// <para>The name of the connector account bound to qodercli. Do not specify this parameter for qwenpaw.</para>
+                    /// <para>The name of the connector account bound to qodercli. Leave this field empty for qwenpaw.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>my-connector-key</para>
@@ -475,7 +479,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 }
 
                 /// <summary>
-                /// <para>The type of the runtime framework. This parameter is required when harness is provided. Valid values: qwenpaw and qodercli.</para>
+                /// <para>The type of the runtime framework. This field is required when the harness object is provided. Valid values are qwenpaw and qodercli.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>qodercli</para>
@@ -487,7 +491,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             }
 
             /// <summary>
-            /// <para>The optional human-in-the-loop (HITL) configuration. You can set <c>hitl.askUser.enabled</c> to specify whether to allow the agent to ask questions. Valid values: true and false. If <c>hitl</c> is omitted or set to null during creation, this configuration is not set and no default value is automatically populated.</para>
+            /// <para>The optional human-in-the-loop (HITL) configurations. You can set <c>hitl.askUser.enabled</c> to specify whether to allow the agent to ask questions. Valid values: true and false. If <c>hitl</c> is omitted or set to null during creation, this configuration is not set and no default value is automatically populated.</para>
             /// 
             /// <b>if can be null:</b>
             /// <c>true</c>
@@ -497,7 +501,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public CreateManagedAgentRequestBodyHitl Hitl { get; set; }
             public class CreateManagedAgentRequestBodyHitl : TeaModel {
                 /// <summary>
-                /// <para>The optional agent question configuration. An empty object or null is allowed. The default value of <c>enabled</c> is not automatically populated.</para>
+                /// <para>The optional agent question configurations. An empty object or null is allowed. The default value of <c>enabled</c> is not automatically populated.</para>
                 /// 
                 /// <b>if can be null:</b>
                 /// <c>true</c>
@@ -507,7 +511,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public CreateManagedAgentRequestBodyHitlAskUser AskUser { get; set; }
                 public class CreateManagedAgentRequestBodyHitlAskUser : TeaModel {
                     /// <summary>
-                    /// <para>Specifies whether to allow the agent to confirm details or collect required information through a form when executing a task. A value of true indicates that the feature is enabled. A value of false indicates that the feature is explicitly disabled. If the field is missing or set to null, it indicates that the feature is not specified, which is not equivalent to false.</para>
+                    /// <para>Specifies whether to allow the agent to confirm details or collect required information through a form when executing a task. A value of true indicates that the feature is enabled, and a value of false indicates that the feature is explicitly disabled. If the field is missing or set to null, it indicates that the feature is not specified, which is not equivalent to false.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>true</para>
@@ -534,7 +538,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string Instruction { get; set; }
 
             /// <summary>
-            /// <para>可选的记忆范围配置（memory.scope）。支持 mode（none | agent_identity | appflow | custom | custom_mapping）及 custom_mapping 下的 JSONPath 参数映射（mapping，消费 agentId/userId/teamId；sessionId 为预留字段，当前运行时不消费）；省略或传 null 时不设置该配置。</para>
+            /// <para>The optional memory scope configurations (<c>memory.scope</c>). Supported modes include <c>none</c>, <c>agent_identity</c>, <c>appflow</c>, <c>custom</c>, and <c>custom_mapping</c>. For <c>custom_mapping</c>, JSONPath parameter mapping is supported in the <c>mapping</c> field, which consumes <c>agentId</c>, <c>userId</c>, and <c>teamId</c>. <c>sessionId</c> is a reserved field and is not consumed by the current runtime. If this parameter is omitted or set to null, the configuration is not set.</para>
             /// 
             /// <b>if can be null:</b>
             /// <c>true</c>
@@ -544,7 +548,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public CreateManagedAgentRequestBodyMemory Memory { get; set; }
             public class CreateManagedAgentRequestBodyMemory : TeaModel {
                 /// <summary>
-                /// <para>托管智能体的记忆范围配置，投影输出到 agent.yaml 的 spec.memory.scope。</para>
+                /// <para>The memory scope configurations for the managed agent, which are projected to <c>spec.memory.scope</c> in <c>agent.yaml</c>.</para>
                 /// 
                 /// <b>if can be null:</b>
                 /// <c>true</c>
@@ -554,7 +558,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public CreateManagedAgentRequestBodyMemoryScope Scope { get; set; }
                 public class CreateManagedAgentRequestBodyMemoryScope : TeaModel {
                     /// <summary>
-                    /// <para>仅在 mode 为 custom_mapping 时有效（其他模式包括 custom 禁止传入）。通过单值 JSONPath 从请求体提取 agentId、userId、teamId（sessionId 为预留字段，当前运行时不消费，由系统自动管理）；省略、传 null 或 {} 时按 none 默认模式处理。</para>
+                    /// <para>This parameter is valid only when <c>mode</c> is set to <c>custom_mapping</c>. It is prohibited to pass this parameter in other modes, including <c>custom</c>. It extracts <c>agentId</c>, <c>userId</c>, and <c>teamId</c> from the request body by using a single-value JSONPath. <c>sessionId</c> is a reserved field, is not consumed by the current runtime, and is automatically managed by the system. If this parameter is omitted, set to null, or set to <c>{}</c>, the default <c>none</c> mode is used.</para>
                     /// 
                     /// <b>if can be null:</b>
                     /// <c>true</c>
@@ -564,7 +568,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public CreateManagedAgentRequestBodyMemoryScopeMapping Mapping { get; set; }
                     public class CreateManagedAgentRequestBodyMemoryScopeMapping : TeaModel {
                         /// <summary>
-                        /// <para>可选的单值 JSONPath（以 $ 开头，≤ 256 字节），用于从请求体提取记忆隔离的 agentId；未配置或未命中时省略。</para>
+                        /// <para>The optional single-value JSONPath that starts with <c>$</c> and is up to 256 bytes in length. It is used to extract the <c>agentId</c> for memory isolation from the request body. If it is not configured or does not match, it is omitted.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>$.forwardedProps.customer.agentId</para>
@@ -574,7 +578,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                         public string AgentId { get; set; }
 
                         /// <summary>
-                        /// <para>预留字段，当前运行时不消费（sessionId 由系统自动管理）。可选的单值 JSONPath（以 $ 开头，≤ 256 字节）；控制面校验格式并保留存储与返回，不投影到运行时配置。</para>
+                        /// <para>The reserved field that is not consumed by the current runtime. The <c>sessionId</c> is automatically managed by the system. This is an optional single-value JSONPath that starts with <c>$</c> and is up to 256 bytes in length. The control plane validates the format, retains the storage and return values, and does not project it to the runtime configurations.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>$.threadId</para>
@@ -584,7 +588,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                         public string SessionId { get; set; }
 
                         /// <summary>
-                        /// <para>可选的单值 JSONPath（以 $ 开头，≤ 256 字节），用于从请求体提取记忆隔离的 teamId；未配置或未命中时省略。</para>
+                        /// <para>The optional single-value JSONPath that starts with <c>$</c> and is up to 256 bytes in length. It is used to extract the <c>teamId</c> for memory isolation from the request body. If it is not configured or does not match, it is omitted.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>$.forwardedProps.customer.teamId</para>
@@ -594,7 +598,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                         public string TeamId { get; set; }
 
                         /// <summary>
-                        /// <para>可选的单值 JSONPath（以 $ 开头，≤ 256 字节），用于从请求体提取记忆隔离的 userId；未配置或未命中时省略。</para>
+                        /// <para>The optional single-value JSONPath that starts with <c>$</c> and is up to 256 bytes in length. It is used to extract the <c>userId</c> for memory isolation from the request body. If it is not configured or does not match, it is omitted.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>$.forwardedProps.customer.uid</para>
@@ -606,7 +610,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     }
 
                     /// <summary>
-                    /// <para>记忆范围策略模式，支持 none（默认模式）、agent_identity（用户认证）、appflow（IM 集成）、custom（显式传参）、custom_mapping（参数指定）。</para>
+                    /// <para>The memory scope policy mode. Valid values: <c>none</c> (default mode), <c>agent_identity</c> (user authentication), <c>appflow</c> (IM integration), <c>custom</c> (explicit parameter passing), and <c>custom_mapping</c> (parameter specification).</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>custom</para>
@@ -628,7 +632,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public CreateManagedAgentRequestBodyModel Model { get; set; }
             public class CreateManagedAgentRequestBodyModel : TeaModel {
                 /// <summary>
-                /// <para>For qwenpaw, use the workspace model connection ID. For qodercli, use the available model identifier returned by ListConnectorModels.</para>
+                /// <para>For qwenpaw, use the workspace model connection ID. For qodercli, use the available model identifier returned by the ListConnectorModels operation.</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -639,7 +643,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string ModelConnectionId { get; set; }
 
                 /// <summary>
-                /// <para>For qwenpaw, use the name of the upstream model created under the model connection. This parameter is required for qwenpaw. For qodercli, this parameter can be omitted.</para>
+                /// <para>For qwenpaw, use the name of the upstream model created under the model connection. This field is required for qwenpaw and can be omitted for qodercli.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>qwen-max</para>
@@ -649,7 +653,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string ModelName { get; set; }
 
                 /// <summary>
-                /// <para>The model token quota configuration. If this parameter is not provided, no quota is configured.</para>
+                /// <para>The model token quota configuration. If this field is not passed, no quota is configured.</para>
                 /// </summary>
                 [NameInMap("quota")]
                 [Validation(Required=false)]
@@ -666,7 +670,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public bool? Enabled { get; set; }
 
                     /// <summary>
-                    /// <para>The type of the quota limit. This parameter is required and validated by the backend when the quota is enabled. Valid value: token.</para>
+                    /// <para>The quota limit type. This field is required and validated by the backend when the quota is enabled. Fixed value: token.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>token</para>
@@ -676,7 +680,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public string LimitType { get; set; }
 
                     /// <summary>
-                    /// <para>The statistical period of the quota. This parameter is required and validated by the backend when the quota is enabled. Valid values: day (daily) and month (monthly).</para>
+                    /// <para>The statistical period for the quota. This field is required and validated by the backend when the quota is enabled. Valid values: day (daily) and month (monthly).</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>day</para>
@@ -686,7 +690,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public string PeriodType { get; set; }
 
                     /// <summary>
-                    /// <para>The maximum number of tokens that can be consumed in a single period. This parameter is required and validated by the backend when the quota is enabled. The value must be greater than 0.</para>
+                    /// <para>The maximum number of tokens allowed to be consumed in a single period. This field is required and validated by the backend when the quota is enabled. The value must be greater than 0.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1000000</para>
@@ -735,7 +739,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public CreateManagedAgentRequestBodyNetworkAccessInternet AccessInternet { get; set; }
                 public class CreateManagedAgentRequestBodyNetworkAccessInternet : TeaModel {
                     /// <summary>
-                    /// <para>Specifies whether to allow Internet access.</para>
+                    /// <para>Specifies whether to allow access to the Internet.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>false</para>
@@ -754,7 +758,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public CreateManagedAgentRequestBodyNetworkAccessVpc AccessVpc { get; set; }
                 public class CreateManagedAgentRequestBodyNetworkAccessVpc : TeaModel {
                     /// <summary>
-                    /// <para>Specifies whether to allow VPC access.</para>
+                    /// <para>Specifies whether to allow access to the VPC.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>true</para>
@@ -785,7 +789,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string BucketName { get; set; }
 
                 /// <summary>
-                /// <para>The absolute mount path in the container, such as /data/train. Mount targets must not be duplicated or overlap in parent-child relationships, and must avoid platform-reserved directories.</para>
+                /// <para>The absolute mount path in the container, such as /data/train. Mount targets must not be duplicated or form parent-child overrides, and must avoid platform-reserved directories.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>/mnt/oss/datasets</para>
@@ -805,7 +809,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string Path { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether to mount the directory as read-only. Default value: false.</para>
+                /// <para>Specifies whether to mount the directory in read-only mode. Default value: false.</para>
                 /// </summary>
                 [NameInMap("readOnly")]
                 [Validation(Required=false)]
@@ -831,7 +835,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string DefaultValue { get; set; }
 
                 /// <summary>
-                /// <para>The description of the variable.</para>
+                /// <para>The variable description.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>desc</para>
@@ -841,7 +845,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string Description { get; set; }
 
                 /// <summary>
-                /// <para>The name of the variable.</para>
+                /// <para>The variable name.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>brand</para>
@@ -869,7 +873,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public CreateManagedAgentRequestBodyRuntimeCompute Compute { get; set; }
                 public class CreateManagedAgentRequestBodyRuntimeCompute : TeaModel {
                     /// <summary>
-                    /// <para>The compute specification.</para>
+                    /// <para>The compute specifications.</para>
                     /// <para>This parameter is required.</para>
                     /// 
                     /// <b>Example:</b>
@@ -882,7 +886,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 }
 
                 /// <summary>
-                /// <para>The elasticity and session configuration. Omitted fields use default values. To retain the original policy during an update, submit the complete hpa or omit the entire runtime.</para>
+                /// <para>The elasticity and session configuration. Omitted fields use default values. To retain the original policy during an update, submit the complete hpa object or omit the entire runtime object.</para>
                 /// </summary>
                 [NameInMap("hpa")]
                 [Validation(Required=false)]
@@ -956,7 +960,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public string HeaderName { get; set; }
 
                     /// <summary>
-                    /// <para>The session policy type.</para>
+                    /// <para>The type of the session policy.</para>
                     /// <para>This parameter is required.</para>
                     /// 
                     /// <b>Example:</b>
@@ -989,7 +993,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string Name { get; set; }
 
                 /// <summary>
-                /// <para>The source type of the skill. Valid values: REFERENCE (references the AI Registry) and STATIC (statically provided with the package).</para>
+                /// <para>The source type of the skill. REFERENCE references an AI Registry asset, and STATIC is statically provided with the deployment artifact.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>REFERENCE</para>
@@ -999,7 +1003,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string SourceType { get; set; }
 
                 /// <summary>
-                /// <para>The skill version field for compatibility with legacy requests. For new requests, use sourceType and versionSelector. Do not submit this parameter in combination with sourceType.</para>
+                /// <para>The skill version field for backward compatibility with legacy requests. For new requests, use sourceType and versionSelector. Do not submit this field in combination with sourceType.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1.0.0</para>
@@ -1016,7 +1020,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public CreateManagedAgentRequestBodySkillsVersionSelector VersionSelector { get; set; }
                 public class CreateManagedAgentRequestBodySkillsVersionSelector : TeaModel {
                     /// <summary>
-                    /// <para>The type of the version selector. Valid values: LABEL (select by tag) and VERSION (select by specific version).</para>
+                    /// <para>The type of the version selector. LABEL selects by tag, and VERSION selects by specific version.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>LABEL</para>
@@ -1051,7 +1055,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Review the code</para>
+                /// <para>Please review the code</para>
                 /// </summary>
                 [NameInMap("instruction")]
                 [Validation(Required=false)]
@@ -1107,14 +1111,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public CreateManagedAgentRequestBodyTemplate Template { get; set; }
             public class CreateManagedAgentRequestBodyTemplate : TeaModel {
                 /// <summary>
-                /// <para>The AI registry template configuration.</para>
+                /// <para>The AI Registry template configuration.</para>
                 /// </summary>
                 [NameInMap("aiRegistry")]
                 [Validation(Required=false)]
                 public CreateManagedAgentRequestBodyTemplateAiRegistry AiRegistry { get; set; }
                 public class CreateManagedAgentRequestBodyTemplateAiRegistry : TeaModel {
                     /// <summary>
-                    /// <para>The name of the template in the AI registry.</para>
+                    /// <para>The name of the template in the AI Registry.</para>
                     /// <para>This parameter is required.</para>
                     /// 
                     /// <b>Example:</b>
@@ -1125,7 +1129,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public string Name { get; set; }
 
                     /// <summary>
-                    /// <para>The version of the template in the AI registry.</para>
+                    /// <para>The version of the template in the AI Registry.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1.0.0</para>
@@ -1146,7 +1150,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public List<CreateManagedAgentRequestBodyTools> Tools { get; set; }
             public class CreateManagedAgentRequestBodyTools : TeaModel {
                 /// <summary>
-                /// <para>The name of the tool.</para>
+                /// <para>The tool name.</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -1157,7 +1161,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string Name { get; set; }
 
                 /// <summary>
-                /// <para>The type of the tool.</para>
+                /// <para>The tool type.</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -1172,7 +1176,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         }
 
         /// <summary>
-        /// <para>The reserved query parameter. The backend currently does not provide idempotency guarantees for deduplication or restoring original acceptance results based on this identifier.</para>
+        /// <para>A reserved query parameter. The backend currently does not provide idempotency guarantees for deduplication or recovery of original acceptance results based on this identifier.</para>
         /// 
         /// <b>Example:</b>
         /// <para>client-token-1</para>

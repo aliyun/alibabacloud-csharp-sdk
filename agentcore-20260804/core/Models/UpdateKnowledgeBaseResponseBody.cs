@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public UpdateKnowledgeBaseResponseBodyData Data { get; set; }
         public class UpdateKnowledgeBaseResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>Indicates whether you can set asset tags and filter them by using the tags parameter of SearchKnowledgeBase.</para>
+            /// <para>Indicates whether asset tags can be configured and used for filtering through the tags parameter of SearchKnowledgeBase.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -39,7 +39,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             /// <term><b>Obsolete</b></term>
             /// 
             /// <summary>
-            /// <para>The valid configuration with parsed default values. This configuration affects only subsequently uploaded or explicitly reprocessed assets.</para>
+            /// <para>The valid configuration with parsed default values. Affects only subsequently newly uploaded or explicitly reprocessed assets.</para>
             /// </summary>
             [NameInMap("chunkConfiguration")]
             [Validation(Required=false)]
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public UpdateKnowledgeBaseResponseBodyDataChunkConfiguration ChunkConfiguration { get; set; }
             public class UpdateKnowledgeBaseResponseBodyDataChunkConfiguration : TeaModel {
                 /// <summary>
-                /// <para>The heading level used as chunk boundaries. This parameter is required when the strategy is set to BY_HEADING. Valid values: 1 to 6. Headings with a level less than or equal to this value are used as boundaries. Deeper headings are retained in the body text. Overlong sections fall back to paragraph or sentence chunking. Documents without headings fall back to intelligent chunking. This parameter is ignored for other strategies and is validated by the backend based on the strategy.</para>
+                /// <para>Required under BY_HEADING, with a range of 1 to 6. Headings at or above this level serve as boundaries. Deeper headings are retained in the body text. Overlong sections fall back to paragraph or sentence chunking. Documents without headings fall back to intelligent chunking. Ignored for other strategies and validated by the backend according to the strategy.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public int? HeadingLevel { get; set; }
 
                 /// <summary>
-                /// <para>The maximum number of characters in a chunk. Valid values: 1 to 6000. The length is measured in characters rather than tokens. If omitted, the server-side default value is used.</para>
+                /// <para>Ranges from 1 to 6000 characters, following the character length metric of EB, not the token count. If omitted, the server-side default value is used.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>512</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public int? MaxChunkSize { get; set; }
 
                 /// <summary>
-                /// <para>The number of overlapping characters between adjacent chunks. This parameter takes effect only when the strategy is set to BY_LENGTH. The unit is characters. Default value: 0. Valid values: 0 to a value less than the effective maxChunkSize, ensuring that the total length after overlapping does not exceed the maximum chunk size. This parameter is ignored for other strategies and is validated by the backend based on the strategy.</para>
+                /// <para>Applicable only to BY_LENGTH, in characters, with a default of 0. The valid value must be greater than or equal to 0 and less than the valid maxChunkSize, ensuring the total length after overlapping does not exceed the maximum chunk size. Ignored for other strategies and validated by the backend according to the strategy.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>40</para>
@@ -106,7 +106,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 }
 
                 /// <summary>
-                /// <para>The separator. This parameter is required and cannot be empty when the strategy is set to BY_SEPARATOR. The system matches the separator as a literal string without using regular expressions. This parameter is ignored for other strategies.</para>
+                /// <para>Required and non-empty under BY_SEPARATOR. Matches the literal string as a whole without using regular expressions. Ignored for other strategies.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>\n\n</para>
@@ -116,7 +116,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string Separator { get; set; }
 
                 /// <summary>
-                /// <para>The saved chunking strategy. AUTO indicates automatic chunking, and BY_SEPARATOR indicates chunking by separator. BY_LENGTH and BY_HEADING are returned only for backward compatibility with historical configurations. Only AUTO and BY_SEPARATOR are accepted when you create or update a configuration in the first phase.</para>
+                /// <para>Returns the saved chunking strategy. AUTO indicates automatic chunking, and BY_SEPARATOR indicates chunking by separator. BY_LENGTH and BY_HEADING are returned only for backward compatibility with historical configurations. Only AUTO and BY_SEPARATOR are accepted in phase 1 when creating or updating configurations.</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -139,7 +139,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string ConfigurationMode { get; set; }
 
             /// <summary>
-            /// <para>The time in ISO 8601 UTC format.</para>
+            /// <para>The creation time in ISO 8601 format in UTC.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-10-27T02:00:00Z</para>
@@ -164,7 +164,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             /// <term><b>Obsolete</b></term>
             /// 
             /// <summary>
-            /// <para>The actual vector dimensions that take effect. Default value: 1024. It cannot be modified after creation.</para>
+            /// <para>The vector dimensions that actually take effect. Default value: 1024. It cannot be modified after creation.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1024</para>
@@ -177,7 +177,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             /// <term><b>Obsolete</b></term>
             /// 
             /// <summary>
-            /// <para>The actual model name that takes effect. It cannot be modified after creation. Default value: text-embedding-v4.</para>
+            /// <para>The name of the model that actually takes effect. It cannot be modified after creation. Default value: text-embedding-v4.</para>
             /// 
             /// <b>Example:</b>
             /// <para>text-embedding-v4</para>
@@ -188,7 +188,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string EmbeddingModel { get; set; }
 
             /// <summary>
-            /// <para>The encryption configuration of the knowledge base. To query the real-time key usage status, call GetKnowledgeBase.</para>
+            /// <para>The encryption configuration of the knowledge base. To query the real-time key status, call GetKnowledgeBase.</para>
             /// </summary>
             [NameInMap("encryption")]
             [Validation(Required=false)]
@@ -205,7 +205,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string CoverageVersion { get; set; }
 
                 /// <summary>
-                /// <para>Returns AVAILABLE, ACCESS_DENIED, KEY_DISABLED, KEY_PENDING_DELETION, KEY_NOT_FOUND, or DEPENDENCY_UNAVAILABLE based on the current key usage probe. If real-time probing is not performed, PENDING_VERIFICATION is returned.</para>
+                /// <para>The key status returned by the current key probe. Valid values: AVAILABLE, ACCESS_DENIED, KEY_DISABLED, KEY_PENDING_DELETION, KEY_NOT_FOUND, and DEPENDENCY_UNAVAILABLE. If real-time probing is not performed, the value is PENDING_VERIFICATION.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>AVAILABLE</para>
@@ -215,7 +215,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string KeyStatus { get; set; }
 
                 /// <summary>
-                /// <para>Only the masked key ID used for identification is returned.</para>
+                /// <para>The masked key ID returned for identification purposes only.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>****b1c2d3</para>
@@ -225,7 +225,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string MaskedKeyId { get; set; }
 
                 /// <summary>
-                /// <para>NONE indicates that resource-level KMS encryption is not enabled. PLATFORM_MANAGED indicates platform-managed encryption. CUSTOMER_MANAGED indicates customer-managed keys.</para>
+                /// <para>Valid values: NONE indicates that resource-level KMS encryption is disabled, PLATFORM_MANAGED indicates platform-managed encryption, and CUSTOMER_MANAGED indicates customer-managed keys.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>CUSTOMER_MANAGED</para>
@@ -242,14 +242,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public bool? ProtectedProcessingEnabled { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether you can query the published version of the knowledge base through existing search endpoints. This is independent of the verification status of the physical encryption of index replicas.</para>
+                /// <para>Indicates whether you can query the published version of the knowledge base through the existing search endpoint. This is independent of the verification status of the physical encryption of the index replica.</para>
                 /// </summary>
                 [NameInMap("protectedSearchEnabled")]
                 [Validation(Required=false)]
                 public bool? ProtectedSearchEnabled { get; set; }
 
                 /// <summary>
-                /// <para>This field is omitted in NONE mode. UNVERIFIED indicates that the coverage is pending verification. ORIGINALS_ONLY indicates original files. ORIGINALS_AND_PROCESSING indicates original files and processed artifacts. OTS_BASE_TABLES_AND_OSS_BUCKET indicates the default encryption configuration for OTS base tables and OSS buckets.</para>
+                /// <para>This field is omitted in NONE mode. Valid values: UNVERIFIED indicates that the coverage is pending verification, ORIGINALS_ONLY indicates original files, ORIGINALS_AND_PROCESSING indicates original files and processed artifacts, and OTS_BASE_TABLES_AND_OSS_BUCKET indicates the default encryption configuration for OTS base tables and OSS buckets.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>ORIGINALS_ONLY</para>
@@ -271,7 +271,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string KnowledgeBaseId { get; set; }
 
             /// <summary>
-            /// <para>The masked error summary when a lifecycle operation fails.</para>
+            /// <para>The masked error summary returned when a lifecycle operation fails.</para>
             /// 
             /// <b>if can be null:</b>
             /// <c>true</c>
@@ -303,14 +303,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             }
 
             /// <summary>
-            /// <para>The metadata field definitions. They are determined during creation and cannot be modified afterward. They include configurations for constants or system variables.</para>
+            /// <para>The metadata field definition. It is determined upon creation and cannot be modified afterwards. It includes constant or system variable configurations.</para>
             /// </summary>
             [NameInMap("metadataSchema")]
             [Validation(Required=false)]
             public List<UpdateKnowledgeBaseResponseBodyDataMetadataSchema> MetadataSchema { get; set; }
             public class UpdateKnowledgeBaseResponseBodyDataMetadataSchema : TeaModel {
                 /// <summary>
-                /// <para>The name of the metadata field for the knowledge base within the workspace. It must be unique within the same schema and cannot use reserved system control field names.</para>
+                /// <para>The name of the metadata field for the knowledge base within the workspace. It must be unique within the same schema and cannot occupy system control fields.</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -321,7 +321,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string Name { get; set; }
 
                 /// <summary>
-                /// <para>The field type. Valid values: STRING, LONG, DOUBLE, BOOLEAN, and DATETIME. Uploaded and updated string values are parsed by the backend based on this type. Nested objects are not supported.</para>
+                /// <para>The type of the field. Valid values: STRING, LONG, DOUBLE, BOOLEAN, and DATETIME. Uploaded and updated string values are parsed by the backend based on this type. Nested objects are not accepted.</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -332,7 +332,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string Type { get; set; }
 
                 /// <summary>
-                /// <para>The fixed value or system variable name. The following variables are supported: DOCUMENT_NAME, FILE_TYPE, FILE_SIZE, DOCUMENT_UPLOAD_TIME, SOURCE_TYPE, SOURCE_URI, and SOURCE_MODIFIED_TIME. In this API operation, DOCUMENT_* refers to the original asset. The variable names are retained for EB compatibility.</para>
+                /// <para>The fixed value or system variable name. The following system variables are supported: DOCUMENT_NAME, FILE_TYPE, FILE_SIZE, DOCUMENT_UPLOAD_TIME, SOURCE_TYPE, SOURCE_URI, and SOURCE_MODIFIED_TIME. In this operation, DOCUMENT_* refers to the original asset, and the variable names are retained for EB compatibility.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>engineering</para>
@@ -342,7 +342,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string Value { get; set; }
 
                 /// <summary>
-                /// <para>The value mode. CONSTANT indicates a constant. If the value is not empty, a fixed value is used. If no value is configured, the value is assigned during upload. SYSTEM_VARIABLE indicates that the value is generated by the system and cannot be overridden by users. The value mode cannot be modified after the schema is created.</para>
+                /// <para>The value mode. Valid values: CONSTANT and SYSTEM_VARIABLE. CONSTANT indicates a constant. If the value is not empty, a fixed value is used. If no value is configured, the value is assigned during upload. SYSTEM_VARIABLE indicates that the value is generated by the system and cannot be overwritten. The value mode cannot be modified after the schema is created.</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -355,14 +355,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             }
 
             /// <summary>
-            /// <para>In intelligent mode, only the actually allowed file types (assetTypes) are returned. In custom mode, text configurations are returned through multimodal.text, and enabled image and video configurations are also returned. When creating a multimodal knowledge base, if any of embeddingModel, embeddingDimension, or chunkConfiguration is passed at the top level, the response also returns these three items at the top level. Updates do not change the return location.</para>
+            /// <para>In intelligent mode, only the multimodal switch enabled and the actually allowed file types assetTypes are returned. In custom mode, text configurations are returned through multimodal.text, and enabled image, audio, and video configurations are returned. When creating a knowledge base, if any of embeddingModel, embeddingDimension, or chunkConfiguration is passed at the top level, the response also returns these three items at the top level. Updates do not change the return location.</para>
             /// </summary>
             [NameInMap("multimodal")]
             [Validation(Required=false)]
             public UpdateKnowledgeBaseResponseBodyDataMultimodal Multimodal { get; set; }
             public class UpdateKnowledgeBaseResponseBodyDataMultimodal : TeaModel {
                 /// <summary>
-                /// <para>If omitted or an empty array is passed during creation, all four types (DOCUMENT, IMAGE, AUDIO, and VIDEO) are supported by default. If a non-empty array is passed, only the listed types can be uploaded, and duplicates are not allowed. Pass [&quot;DOCUMENT&quot;] to allow only documents, or [&quot;IMAGE&quot;] to allow only standalone images. When documents are allowed, not selecting IMAGE does not affect the extraction and retrieval of embedded images in documents. This setting does not restrict query inputs. The response returns the actual allowed upload types.</para>
+                /// <para>When multimodal is disabled, only DOCUMENT is allowed. When multimodal is enabled and this parameter is omitted or an empty array is passed, all four types (DOCUMENT, IMAGE, AUDIO, and VIDEO) are supported by default. If a non-empty array is passed, only the listed types can be uploaded, and duplicates are not allowed. Pass [&quot;DOCUMENT&quot;] to allow only documents, or [&quot;IMAGE&quot;] to allow only independent images. When multimodal is enabled and document upload is allowed, not selecting IMAGE does not affect the extraction and retrieval of embedded images in documents. This setting does not restrict query inputs. The response returns the actually allowed upload types.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>[&quot;IMAGE&quot;,&quot;VIDEO&quot;]</para>
@@ -372,7 +372,46 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public List<string> AssetTypes { get; set; }
 
                 /// <summary>
-                /// <para>Applies to embedded images in documents and standalone images. Omit the image field when using the default configurations.</para>
+                /// <para>Settings can be configured only when AUDIO upload is allowed. The text embedding model is used after audio transcription. Omit audio when using the default configurations.</para>
+                /// </summary>
+                [NameInMap("audio")]
+                [Validation(Required=false)]
+                public UpdateKnowledgeBaseResponseBodyDataMultimodalAudio Audio { get; set; }
+                public class UpdateKnowledgeBaseResponseBodyDataMultimodalAudio : TeaModel {
+                    /// <summary>
+                    /// <para>AUTO indicates automatic slicing based on voice content. FIXED_DURATION indicates slicing by fixed duration. Default value: AUTO.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>FIXED_DURATION</para>
+                    /// </summary>
+                    [NameInMap("chunkStrategy")]
+                    [Validation(Required=false)]
+                    public string ChunkStrategy { get; set; }
+
+                    /// <summary>
+                    /// <para>Valid values: an integer from 1 to 600. Unit: seconds. This parameter is required only when chunkStrategy is set to FIXED_DURATION. Do not specify this parameter for automatic chunking.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>6</para>
+                    /// </summary>
+                    [NameInMap("segmentSeconds")]
+                    [Validation(Required=false)]
+                    public int? SegmentSeconds { get; set; }
+
+                }
+
+                /// <summary>
+                /// <para>Default value: false. Only the document body is parsed, and images in the document are not extracted separately. If set to true, the processing and retrieval of document illustrations and independent media are supported. It cannot be modified after creation.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>false</para>
+                /// </summary>
+                [NameInMap("enabled")]
+                [Validation(Required=false)]
+                public bool? Enabled { get; set; }
+
+                /// <summary>
+                /// <para>Applies to embedded images in documents and independent images. Omit image when using the default configurations.</para>
                 /// </summary>
                 [NameInMap("image")]
                 [Validation(Required=false)]
@@ -399,7 +438,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public int? EmbeddingDimension { get; set; }
 
                     /// <summary>
-                    /// <para>The vector model shared by embedded images in documents and standalone images. If omitted, the model is selected based on the region of the knowledge base. Select a model available in the current region.</para>
+                    /// <para>The vector model shared by embedded images in documents and independent images. If omitted, the model is selected based on the region where the knowledge base is located. Select a model available in the current region.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>qwen3-vl-embedding</para>
@@ -425,7 +464,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public UpdateKnowledgeBaseResponseBodyDataMultimodalTextChunkConfiguration ChunkConfiguration { get; set; }
                     public class UpdateKnowledgeBaseResponseBodyDataMultimodalTextChunkConfiguration : TeaModel {
                         /// <summary>
-                        /// <para>The heading level used as chunk boundaries. This parameter takes effect only when the strategy is set to BY_HEADING. Valid values: 1 to 6. Headings with a level less than or equal to this value are used as chunk boundaries.</para>
+                        /// <para>Applicable only to BY_HEADING. The heading level ranges from 1 to 6. Headings with a level number less than or equal to this value serve as chunk boundaries.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>2</para>
@@ -435,7 +474,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                         public int? HeadingLevel { get; set; }
 
                         /// <summary>
-                        /// <para>The maximum number of characters in a chunk. Valid values: 1 to 6000. Default value: 512.</para>
+                        /// <para>The maximum number of characters per chunk ranges from 1 to 6000, with a default of 512.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>1024</para>
@@ -445,7 +484,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                         public int? MaxChunkSize { get; set; }
 
                         /// <summary>
-                        /// <para>The number of overlapping characters between adjacent chunks. This parameter takes effect only when the strategy is set to BY_LENGTH. Valid values: 0 to a value less than maxChunkSize. Default value: 0.</para>
+                        /// <para>Applicable only to BY_LENGTH. The number of overlapping characters between adjacent chunks. The value must be greater than or equal to 0 and less than maxChunkSize. Defaults to 0.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>40</para>
@@ -484,7 +523,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                         }
 
                         /// <summary>
-                        /// <para>The separator. This parameter is required and cannot be empty when the strategy is set to BY_SEPARATOR. The system matches the separator as a literal string without using regular expressions. This parameter is ignored for other strategies.</para>
+                        /// <para>Required and non-empty under BY_SEPARATOR. Matches the literal string as a whole without using regular expressions. Ignored for other strategies.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>\n\n</para>
@@ -494,7 +533,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                         public string Separator { get; set; }
 
                         /// <summary>
-                        /// <para>The chunking strategy. If omitted, the default value is AUTO, which chunks text automatically based on content. BY_SEPARATOR chunks text based on separators.</para>
+                        /// <para>Defaults to AUTO if omitted, which chunks content automatically. BY_SEPARATOR indicates chunking by separator.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>AUTO</para>
@@ -516,7 +555,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public int? EmbeddingDimension { get; set; }
 
                     /// <summary>
-                    /// <para>Optional in custom mode. If omitted, the default value is text-embedding-v4. Omit this field in intelligent mode. It cannot be modified after creation.</para>
+                    /// <para>Optional in custom mode. If omitted, the default value is text-embedding-v4. Omit this parameter in intelligent mode. It cannot be modified after creation.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>text-embedding-v4</para>
@@ -528,14 +567,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 }
 
                 /// <summary>
-                /// <para>Settings can be configured only when VIDEO upload is allowed. Omit the video field when using the default configurations.</para>
+                /// <para>Settings are available only when VIDEO uploads are allowed. Omit video when using the default configurations.</para>
                 /// </summary>
                 [NameInMap("video")]
                 [Validation(Required=false)]
                 public UpdateKnowledgeBaseResponseBodyDataMultimodalVideo Video { get; set; }
                 public class UpdateKnowledgeBaseResponseBodyDataMultimodalVideo : TeaModel {
                     /// <summary>
-                    /// <para>Default value: AUTO. Automatically chunks the video based on its content. When explicitly set to FIXED_DURATION, the video is chunked by a fixed duration, and the last chunk retains the remaining duration.</para>
+                    /// <para>Default value: AUTO, which automatically chunks the video based on its content. If you explicitly specify FIXED_DURATION, the video is chunked by a fixed duration, and the last chunk retains the remaining duration.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>AUTO</para>
@@ -555,7 +594,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public int? EmbeddingDimension { get; set; }
 
                     /// <summary>
-                    /// <para>The vector model used for video slice frames. If omitted, the model is selected based on the region of the knowledge base. Select a model available in the current region.</para>
+                    /// <para>The embedding model used for video chunk frames. If omitted, the model is selected based on the region of the knowledge base. Select a model available in the current region.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>qwen3-vl-embedding</para>
@@ -565,7 +604,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public string EmbeddingModel { get; set; }
 
                     /// <summary>
-                    /// <para>Required only when chunkStrategy is FIXED_DURATION. Valid values: an integer from 1 to 600, in seconds. Do not pass this parameter when automatic chunking is used.</para>
+                    /// <para>This parameter is required only when chunkStrategy is set to FIXED_DURATION. Valid values: an integer from 1 to 600. Unit: seconds. Do not specify this parameter for automatic chunking.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>6</para>
@@ -589,7 +628,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The region of the knowledge base. It matches the region of the associated workspace and is maintained by the server.</para>
+            /// <para>The region where the knowledge base resides. This is consistent with the workspace to which it belongs and is maintained by the server.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-hangzhou</para>
@@ -599,14 +638,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string RegionId { get; set; }
 
             /// <summary>
-            /// <para>The effective search configuration with platform defaults resolved. This configuration can be overridden by a single search request.</para>
+            /// <para>The effective search configuration with resolved platform default values. This configuration can be overridden by a single search request.</para>
             /// </summary>
             [NameInMap("searchConfiguration")]
             [Validation(Required=false)]
             public UpdateKnowledgeBaseResponseBodyDataSearchConfiguration SearchConfiguration { get; set; }
             public class UpdateKnowledgeBaseResponseBodyDataSearchConfiguration : TeaModel {
                 /// <summary>
-                /// <para>Specifies how to retrieve results: KEYWORD specifies keyword retrieval, VECTOR specifies AISearch, and HYBRID specifies hybrid retrieval. The request configuration takes precedence over the knowledge base configuration. If neither is configured, HYBRID is used.</para>
+                /// <para>Valid values: KEYWORD for keyword retrieve, VECTOR for AISearch, and HYBRID for hybrid retrieve. The request configuration takes precedence over the knowledge base configuration. If neither is configured, HYBRID is used.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>HYBRID</para>
@@ -616,7 +655,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string Mode { get; set; }
 
                 /// <summary>
-                /// <para>The fusion algorithm. RRF indicates reciprocal rank fusion, and WEIGHTED indicates weighted normalization fusion. This parameter takes effect only when the search mode is HYBRID. The default value is RRF.</para>
+                /// <para>The rank fusion algorithm. RRF indicates reciprocal rank fusion, and WEIGHTED indicates weighted normalization fusion. This parameter takes effect only in HYBRID mode. The default value is RRF.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>RRF</para>
@@ -626,7 +665,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string RankAlgorithm { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether reranking is enabled by default. This parameter applies to all three search modes. If explicitly specified in the request, the request parameter overrides this configuration. If neither is configured, the default value is false.</para>
+                /// <para>Specifies whether to enable reranking by default. This parameter applies to all three search modes. If explicitly specified in the request, it overrides this configuration. If neither is configured, the default value is false.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>false</para>
@@ -656,7 +695,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public int? RrfK { get; set; }
 
                 /// <summary>
-                /// <para>The default number of results to return. A maximum of 100 results can be returned. The request parameter takes precedence over the knowledge base configuration. If neither is configured, 10 is used. The actual number of returned results may be less than this value after filtering by permissions and published versions.</para>
+                /// <para>The default number of results to return. A maximum of 100 results can be returned. The request parameter takes precedence over the knowledge base configuration. If neither is configured, 10 is used. The actual number of results may be less than this value after filtering by permissions and published versions.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>20</para>
@@ -666,7 +705,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public int? TopK { get; set; }
 
                 /// <summary>
-                /// <para>The vector path weight for WEIGHTED. The default value is 0.7. The keyword path weight is 1 minus this value.</para>
+                /// <para>The vector path weight for WEIGHTED fusion. The default value is 0.7. The keyword path weight is 1 minus this value.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0.7</para>
@@ -678,7 +717,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             }
 
             /// <summary>
-            /// <para>You can call the GetKnowledgeBase and ListKnowledgeBases operations to query the creation progress. Creating indicates that the knowledge base is being created. Active indicates that the creation is successful. CreateFailed indicates that the creation failed. The deletion acceptance response may return Deleting, DeleteFailed, or Deleted. After a deletion is accepted, GetKnowledgeBase returns that the resource does not exist, ListKnowledgeBases no longer displays the resource, and the system continues to clean up the resource in the background. For the cause of a creation failure, see lastError.</para>
+            /// <para>You can call the GetKnowledgeBase and ListKnowledgeBases operations to query the creation progress. Creating indicates that the knowledge base is being created. Active indicates that the knowledge base is created. CreateFailed indicates that the creation failed. The deletion acceptance response may return Deleting, DeleteFailed, or Deleted. After a deletion request is accepted, GetKnowledgeBase returns that the resource does not exist, ListKnowledgeBases no longer displays the resource, and the system continues to clean up the resource in the background. For the cause of a creation failure, see lastError.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Active</para>
@@ -688,7 +727,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The read-only tenant ownership. It is resolved by Magic based on the trusted gateway call identity and bound during creation. It matches the tenant of the associated workspace. Client-specified or modified values are not accepted.</para>
+            /// <para>The read-only tenant ownership. It is parsed by Magic based on the trusted gateway call identity and bound during creation. It is consistent with the tenant of the workspace to which the resource belongs. Client-specified or modified values are not accepted.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1234567890123456</para>
@@ -698,7 +737,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string TenantId { get; set; }
 
             /// <summary>
-            /// <para>The time in ISO 8601 UTC format.</para>
+            /// <para>The creation time in ISO 8601 format in UTC.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-10-27T02:05:00Z</para>

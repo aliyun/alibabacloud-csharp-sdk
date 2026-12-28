@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>Contains only published results that the caller is authorized to access.</para>
+        /// <para>The published results that the caller has permission to access.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
         public SearchKnowledgeBaseResponseBodyData Data { get; set; }
         public class SearchKnowledgeBaseResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The final authorized and published candidates, which may be fewer than topK. Backend failures return an error rather than faking success with empty results.</para>
+            /// <para>The final authorized and published candidates. The number of candidates may be less than topK. If a backend failure occurs, an error is returned instead of a fake success with empty results.</para>
             /// </summary>
             [NameInMap("chunks")]
             [Validation(Required=false)]
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string AssetName { get; set; }
 
                 /// <summary>
-                /// <para>The 1-based logical sequence number within the published asset.</para>
+                /// <para>The logical sequence number starting from 1 within the published asset.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public int? ChunkSeq { get; set; }
 
                 /// <summary>
-                /// <para>An opaque token to be passed back as-is during updates. It is validated against the current published results at the beginning of the request, and an error is returned if it has expired. It does not track concurrently published new results after pure start-stop operations, and must not be parsed or generated manually.</para>
+                /// <para>The opaque token passed back as-is during updates. It is validated against the current published results at the beginning of the request, and an error is reported if it has expired. After a simple start-stop operation, it does not follow newly published concurrent results, and must not be parsed or generated manually.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>ct-0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef</para>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string ChunkToken { get; set; }
 
                 /// <summary>
-                /// <para>TEXT 表示正文，IMAGE 表示独立图片或文档中的图片，AUDIO 和 VIDEO 表示音视频片段。省略时按 TEXT 处理。</para>
+                /// <para>The type of the chunk. TEXT indicates body text, IMAGE indicates a standalone image or an image in a document, and AUDIO and VIDEO indicate audio and video segments. If omitted, it is processed as TEXT.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>IMAGE</para>
@@ -84,7 +84,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string ChunkType { get; set; }
 
                 /// <summary>
-                /// <para>The chunk content that has passed permission, enablement status, and published version validations.</para>
+                /// <para>The chunk content that has passed the permission, enablement status, and published version validations.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Welcome to the product</para>
@@ -94,7 +94,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string Content { get; set; }
 
                 /// <summary>
-                /// <para>OCR 为识别文字，CAPTION 为图注，OCR_AND_CAPTION 为两者合并，ASR 为转写，SUBTITLE 为字幕，MIXED 为多来源，NONE 为无文字。</para>
+                /// <para>The source of the text. Valid values: OCR for recognized text, CAPTION for image captions, OCR_AND_CAPTION for a combination of both, ASR for transcribed text, SUBTITLE for subtitles, MIXED for multiple sources, and NONE for no text.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>OCR</para>
@@ -104,7 +104,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string ContentSource { get; set; }
 
                 /// <summary>
-                /// <para>签名地址对应媒体文件的 MIME 类型。</para>
+                /// <para>The MIME type of the media file corresponding to the signed URL.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>video/mp4</para>
@@ -114,7 +114,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string ContentType { get; set; }
 
                 /// <summary>
-                /// <para>媒体签名地址过期的 UTC 时间。</para>
+                /// <para>The UTC time when the signed media URL expires.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2026-12-17T10:00:45Z</para>
@@ -124,7 +124,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string ExpiresAt { get; set; }
 
                 /// <summary>
-                /// <para>The file name that matches the published original file. It is not affected by changes to the asset display name.</para>
+                /// <para>The file name that matches the published original file, which is not affected by changes to the asset display name.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>guide.pdf</para>
@@ -134,14 +134,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string FileName { get; set; }
 
                 /// <summary>
-                /// <para>文档页码、段落、整图或音视频起止时间。</para>
+                /// <para>The location of the chunk, such as the document page number, paragraph, full image, or the start and end time of an audio or video segment.</para>
                 /// </summary>
                 [NameInMap("location")]
                 [Validation(Required=false)]
                 public SearchKnowledgeBaseResponseBodyDataChunksLocation Location { get; set; }
                 public class SearchKnowledgeBaseResponseBodyDataChunksLocation : TeaModel {
                     /// <summary>
-                    /// <para>相对于页面左上角，依次为左、上、右、下边界，无法定位时省略。</para>
+                    /// <para>The left, top, right, and bottom boundaries relative to the upper-left corner of the page. This field is omitted if the image cannot be located.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>[50,80,850,620]</para>
@@ -151,7 +151,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public List<int?> BoxPx { get; set; }
 
                     /// <summary>
-                    /// <para>相对原始媒体起点的毫秒数。</para>
+                    /// <para>The start time of the segment in milliseconds relative to the beginning of the original media.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>768000</para>
@@ -161,7 +161,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public long? EndMs { get; set; }
 
                     /// <summary>
-                    /// <para>图片在对应位置的序号，从 1 开始。</para>
+                    /// <para>The sequence number of the image at the corresponding location, starting from 1.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1</para>
@@ -171,7 +171,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public int? Figure { get; set; }
 
                     /// <summary>
-                    /// <para>page 表示页，slide 表示幻灯片，paragraph 表示段落，image 表示整图，time 表示时间区间。</para>
+                    /// <para>The location type, where page indicates a page, slide indicates a slide, paragraph indicates a paragraph, image indicates a full image, and time indicates a time interval.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>page</para>
@@ -181,7 +181,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public string Kind { get; set; }
 
                     /// <summary>
-                    /// <para>视觉检索命中视频画面的毫秒位置。</para>
+                    /// <para>The timestamp in milliseconds of the video frame matched by visual retrieval.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>754000</para>
@@ -191,7 +191,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public long? MatchedFrameMs { get; set; }
 
                     /// <summary>
-                    /// <para>从 1 开始，仅在 kind 为 page 时返回。</para>
+                    /// <para>The page number starting from 1. This field is returned only when kind is page.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>3</para>
@@ -201,7 +201,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public int? Page { get; set; }
 
                     /// <summary>
-                    /// <para>依次为宽和高，无法定位页面时省略。</para>
+                    /// <para>The width and height of the page in pixels. This field is omitted if the page cannot be located.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>[1200,1600]</para>
@@ -211,7 +211,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public List<int?> PageSizePx { get; set; }
 
                     /// <summary>
-                    /// <para>从 1 开始，仅在 kind 为 paragraph 时返回。</para>
+                    /// <para>The paragraph number starting from 1. This field is returned only when kind is paragraph.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>5</para>
@@ -221,7 +221,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public int? Paragraph { get; set; }
 
                     /// <summary>
-                    /// <para>从 1 开始，仅在 kind 为 slide 时返回。</para>
+                    /// <para>The slide number starting from 1. This field is returned only when kind is slide.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>2</para>
@@ -231,7 +231,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public int? Slide { get; set; }
 
                     /// <summary>
-                    /// <para>相对原始媒体起点的毫秒数。</para>
+                    /// <para>The start time of the segment in milliseconds relative to the beginning of the original media.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>750000</para>
@@ -243,7 +243,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 }
 
                 /// <summary>
-                /// <para>有效期 15 分钟。拥有目标知识库 agentcore:GetChunkMediaUrl 权限的用户可将此令牌原样传给 GetChunkMediaUrl，获取该切片的媒体签名地址。过期后请重新查询。</para>
+                /// <para>The token is valid for 15 minutes. Users with the agentcore:GetChunkMediaUrl permission on the target knowledge base can pass this token as-is to GetChunkMediaUrl to obtain the signed media URL for the chunk. Query again after the token expires.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>mt-example</para>
@@ -253,7 +253,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string MediaToken { get; set; }
 
                 /// <summary>
-                /// <para>URL 模式直返的媒体签名地址，有效期 15 分钟，以 expiresAt 为准。请勿持久保存或写入日志。</para>
+                /// <para>The signed media URL returned directly in URL mode. It is valid for 15 minutes, subject to the expiresAt field. Do not persist or log this URL.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para><a href="https://example.com/media/clip.mp4">https://example.com/media/clip.mp4</a></para>
@@ -263,7 +263,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string MediaUrl { get; set; }
 
                 /// <summary>
-                /// <para>The ranking score interpreted by scoreType. It is not guaranteed to be normalized and cannot be directly compared across different modes or queries.</para>
+                /// <para>The ranking score interpreted by scoreType. Normalization is not guaranteed, and scores cannot be directly compared across different modes or queries.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0.0325</para>
@@ -273,14 +273,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public double? Score { get; set; }
 
                 /// <summary>
-                /// <para>Retains the detailed normalized scores for the vector, keyword, fusion, and reranking stages. Stages not involved are not returned.</para>
+                /// <para>The detailed normalized scores for the vector, keyword, fusion, and reranking stages. Stages that are not involved are not returned.</para>
                 /// </summary>
                 [NameInMap("scores")]
                 [Validation(Required=false)]
                 public SearchKnowledgeBaseResponseBodyDataChunksScores Scores { get; set; }
                 public class SearchKnowledgeBaseResponseBodyDataChunksScores : TeaModel {
                     /// <summary>
-                    /// <para>The normalized score for the fusion stage. It is not returned if this stage is not involved.</para>
+                    /// <para>The normalized score of the fusion stage. This score is not returned if the stage is not involved.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>0.85</para>
@@ -290,7 +290,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public double? Fusion { get; set; }
 
                     /// <summary>
-                    /// <para>The normalized score for the keyword channel. It is not returned if this stage is not involved.</para>
+                    /// <para>The normalized score of the keyword channel. This score is not returned if the channel is not involved.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>0.8</para>
@@ -300,7 +300,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public double? Keyword { get; set; }
 
                     /// <summary>
-                    /// <para>The normalized score for the reranking stage. It is not returned if this stage is not involved.</para>
+                    /// <para>The normalized score of the reranking stage. This score is not returned if the stage is not involved.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>0.92</para>
@@ -310,7 +310,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public double? Rerank { get; set; }
 
                     /// <summary>
-                    /// <para>The normalized score for the vector channel. It is not returned if this stage is not involved.</para>
+                    /// <para>The normalized score of the vector channel. This field is not returned if the vector stage is not involved.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>0.9</para>
@@ -320,7 +320,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public double? Vector { get; set; }
 
                     /// <summary>
-                    /// <para>图文模型的视觉向量通道归一化分数，仅视觉向量命中时返回。</para>
+                    /// <para>The normalized score of the visual vector channel for the image-text model. This score is returned only when a visual vector match occurs.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>0.85</para>
@@ -332,7 +332,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 }
 
                 /// <summary>
-                /// <para>The source location, such as p.3 for PDF pages, s.2 for PPT slides, or a worksheet name. It is not returned if it cannot be mapped.</para>
+                /// <para>The source location, such as p.3 for a PDF page, s.2 for a PPT slide, or a worksheet name. This field is not returned if the location cannot be mapped.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>p.3</para>
@@ -342,7 +342,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string SourceLocation { get; set; }
 
                 /// <summary>
-                /// <para>The title hierarchy to which the matched chunk belongs. It is not returned if it cannot be located.</para>
+                /// <para>The title hierarchy to which the matched chunk belongs. This field is not returned if the hierarchy cannot be located.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Product Guide &gt; Configuration</para>
@@ -354,7 +354,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             }
 
             /// <summary>
-            /// <para>Specifies the actual final ranking stage: keyword, vector, rrf, weighted, or rerank. This does not replace the detailed scores.</para>
+            /// <para>The actual final ranking stage, which can be keyword, vector, rrf, weighted, or rerank. This does not replace the score details.</para>
             /// 
             /// <b>Example:</b>
             /// <para>rrf</para>
@@ -396,7 +396,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The request trace ID.</para>
+        /// <para>The request tracking ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>01A00000-0000-0000-0000-000000000001</para>

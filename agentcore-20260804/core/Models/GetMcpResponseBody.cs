@@ -44,21 +44,21 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public long? AppliedRevision { get; set; }
 
             /// <summary>
-            /// <para>The applied sources and tool selection.</para>
+            /// <para>The applied source and tool selection.</para>
             /// </summary>
             [NameInMap("appliedVirtualConfig")]
             [Validation(Required=false)]
             public GetMcpResponseBodyDataAppliedVirtualConfig AppliedVirtualConfig { get; set; }
             public class GetMcpResponseBodyDataAppliedVirtualConfig : TeaModel {
                 /// <summary>
-                /// <para>Required for virtual MCPs. Specify 1 to 10 different source MCPs.</para>
+                /// <para>The source MCPs selected by the virtual MCP.</para>
                 /// </summary>
                 [NameInMap("sources")]
                 [Validation(Required=false)]
                 public List<GetMcpResponseBodyDataAppliedVirtualConfigSources> Sources { get; set; }
                 public class GetMcpResponseBodyDataAppliedVirtualConfigSources : TeaModel {
                     /// <summary>
-                    /// <para>Required for virtual MCPs. The ID of the source MCP in the current workspace.</para>
+                    /// <para>Required for virtual MCP: the source MCP ID of the current workspace.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>mcp-server-source-1</para>
@@ -68,14 +68,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public string McpServerId { get; set; }
 
                     /// <summary>
-                    /// <para>Required for virtual MCPs. The manually selected tools. Specify at least one tool for each source, up to 100 tools across all sources.</para>
+                    /// <para>Required for virtual MCP: the manually selected tools. At least one tool must be selected per source, and up to 100 tools can be selected across all sources.</para>
                     /// </summary>
                     [NameInMap("tools")]
                     [Validation(Required=false)]
                     public List<GetMcpResponseBodyDataAppliedVirtualConfigSourcesTools> Tools { get; set; }
                     public class GetMcpResponseBodyDataAppliedVirtualConfigSourcesTools : TeaModel {
                         /// <summary>
-                        /// <para>Required for virtual MCPs. The definition digest obtained from the ListMcpTools operation or the validation result of the source MCP. The client passes this value back as is without calculating it. This value is used only to manually update the validation baseline and does not freeze the runtime schema.</para>
+                        /// <para>Required for virtual MCP: the SHA-256 definition digest returned by ListMcpTools or validation results.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</para>
@@ -85,7 +85,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                         public string ExpectedDigest { get; set; }
 
                         /// <summary>
-                        /// <para>Required for virtual MCPs. The name of the source tool.</para>
+                        /// <para>Required for virtual MCP: the source tool name.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>get-current-time</para>
@@ -101,21 +101,31 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             }
 
             /// <summary>
-            /// <para>The backend authentication configuration. enabled specifies whether the configuration is enabled. directProxy specifies the custom authentication header for the direct proxy. httpToMcp specifies the list of OpenAPI credentials for HTTP_TO_MCP.</para>
+            /// <para>The backend authentication configuration. The enabled field specifies whether authentication is enabled. directProxy specifies custom authentication headers for direct proxy. httpToMcp specifies the list of OpenAPI credentials for HTTP_TO_MCP.</para>
             /// </summary>
             [NameInMap("auth")]
             [Validation(Required=false)]
             public GetMcpResponseBodyDataAuth Auth { get; set; }
             public class GetMcpResponseBodyDataAuth : TeaModel {
                 /// <summary>
-                /// <para>The caller API key authentication configuration for the code-deployed MCP.</para>
+                /// <para>The authentication method for direct connection.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>OAUTH2</para>
+                /// </summary>
+                [NameInMap("authenticationType")]
+                [Validation(Required=false)]
+                public string AuthenticationType { get; set; }
+
+                /// <summary>
+                /// <para>The caller API Key authentication configuration for code deployment MCP.</para>
                 /// </summary>
                 [NameInMap("codePackage")]
                 [Validation(Required=false)]
                 public GetMcpResponseBodyDataAuthCodePackage CodePackage { get; set; }
                 public class GetMcpResponseBodyDataAuthCodePackage : TeaModel {
                     /// <summary>
-                    /// <para>The API key used to verify MCP callers.</para>
+                    /// <para>The API key used to authenticate the MCP caller.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>example-api-key</para>
@@ -125,7 +135,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public string ApiKey { get; set; }
 
                     /// <summary>
-                    /// <para>The name of the request header that carries the API key.</para>
+                    /// <para>The name of the request header that carries the API Key.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>X-API-Key</para>
@@ -137,7 +147,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 }
 
                 /// <summary>
-                /// <para>The authentication configuration for the direct proxy.</para>
+                /// <para>The authentication configuration for direct proxy.</para>
                 /// </summary>
                 [NameInMap("directProxy")]
                 [Validation(Required=false)]
@@ -173,7 +183,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public bool? Enabled { get; set; }
 
                 /// <summary>
-                /// <para>The list of authentication configurations for HTTP_TO_MCP.</para>
+                /// <para>The list of HTTP-to-MCP authentication configurations.</para>
                 /// </summary>
                 [NameInMap("httpToMcp")]
                 [Validation(Required=false)]
@@ -190,7 +200,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public string Credential { get; set; }
 
                     /// <summary>
-                    /// <para>The ID of the authentication scheme.</para>
+                    /// <para>The authentication scheme ID.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>mcp-1234567890abcdef</para>
@@ -231,10 +241,20 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
 
                 }
 
+                /// <summary>
+                /// <para>The ID of the OAuth2 credential.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>cred-123456789d3c4efbbc7db5677856744a</para>
+                /// </summary>
+                [NameInMap("oauth2CredentialId")]
+                [Validation(Required=false)]
+                public string Oauth2CredentialId { get; set; }
+
             }
 
             /// <summary>
-            /// <para>The saved legacy or modern backend policy, which is separate from the transport indicated by the protocol and does not indicate verification. This field is not saved for newly created CODE_PACKAGE. For historical CODE_PACKAGE, the existing value does not control Function Compute session affinity or gateway protocol. For the actual protocol, refer to OriginProbe.LastResult.ActualConfiguration.BackendMcpProtocol. This field returns null for historically unspecified values and HTTP_TO_MCP.</para>
+            /// <para>The backend MCP protocol strategy.</para>
             /// 
             /// <b>Example:</b>
             /// <para>modern</para>
@@ -261,7 +281,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public List<string> CustomTags { get; set; }
 
             /// <summary>
-            /// <para>The deployment configuration for code-deployed MCP.</para>
+            /// <para>The deployment configuration for the code-deployed MCP.</para>
             /// </summary>
             [NameInMap("deploymentConfig")]
             [Validation(Required=false)]
@@ -280,7 +300,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     /// <term><b>Obsolete</b></term>
                     /// 
                     /// <summary>
-                    /// <para>The ID of the AgentCore credential referenced when mode is set to CREDENTIAL.</para>
+                    /// <para>The AgentCore credential referenced when the mode is CREDENTIAL.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>credential-id</para>
@@ -303,7 +323,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     /// <term><b>Obsolete</b></term>
                     /// 
                     /// <summary>
-                    /// <para>The access control mode. ANONYMOUS indicates anonymous access, and CREDENTIAL indicates the use of AgentCore access credentials.</para>
+                    /// <para>The access control mode. ANONYMOUS indicates anonymous access. CREDENTIAL indicates the use of AgentCore access credentials.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>CREDENTIAL</para>
@@ -316,21 +336,21 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 }
 
                 /// <summary>
-                /// <para>The Agent identity configuration.</para>
+                /// <para>The agent identity configuration.</para>
                 /// </summary>
                 [NameInMap("agentIdentityConfiguration")]
                 [Validation(Required=false)]
                 public GetMcpResponseBodyDataDeploymentConfigAgentIdentityConfiguration AgentIdentityConfiguration { get; set; }
                 public class GetMcpResponseBodyDataDeploymentConfigAgentIdentityConfiguration : TeaModel {
                     /// <summary>
-                    /// <para>Specifies whether authorization is enabled.</para>
+                    /// <para>Specifies whether to enable authorization.</para>
                     /// </summary>
                     [NameInMap("authorizationEnabled")]
                     [Validation(Required=false)]
                     public bool? AuthorizationEnabled { get; set; }
 
                     /// <summary>
-                    /// <para>The ARN of the credential provider.</para>
+                    /// <para>The credential provider ARN.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>acs:agentidentity:cn-hangzhou:1234567890123456:provider/example</para>
@@ -340,7 +360,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public string CredentialProviderArn { get; set; }
 
                     /// <summary>
-                    /// <para>The type of the credential provider.</para>
+                    /// <para>The credential provider type.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>oauth2</para>
@@ -350,7 +370,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public string CredentialProviderType { get; set; }
 
                     /// <summary>
-                    /// <para>Specifies whether Agent identity is enabled.</para>
+                    /// <para>Specifies whether to enable agent identity.</para>
                     /// </summary>
                     [NameInMap("enabled")]
                     [Validation(Required=false)]
@@ -359,7 +379,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 }
 
                 /// <summary>
-                /// <para>The artifact type. Code indicates a ZIP code package, and Container indicates a custom container.</para>
+                /// <para>The artifact type. Code indicates a ZIP code package. Container indicates a custom container.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Code</para>
@@ -393,7 +413,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public List<string> Command { get; set; }
 
                     /// <summary>
-                    /// <para>The code package runtime. Valid values: python3.13, nodejs22, and java17.</para>
+                    /// <para>The runtime environment for the code package, such as python3.13, nodejs22, or java17.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>python3.13</para>
@@ -403,7 +423,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public string Language { get; set; }
 
                     /// <summary>
-                    /// <para>The name of the OSS bucket that belongs to the current Alibaba Cloud account, is in the same region as the workspace, and starts with agentcore-. This prefix matches the default oss:GetObject authorization scope of AliyunServiceRoleForAgentCore. This parameter must be provided together with ossObjectName and is mutually exclusive with codePackageToken. Explicitly specifying this parameter during an update triggers a new deployment generation. The value is returned as-is in queries, and the platform does not store a copy.</para>
+                    /// <para>The name of the customer-owned OSS bucket.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>agentcore-my-bucket-hz</para>
@@ -413,7 +433,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public string OssBucketName { get; set; }
 
                     /// <summary>
-                    /// <para>The relative object key of the ZIP code package in the customer-owned OSS bucket in the same region. The key must end with .zip and cannot start with / or . This parameter must be provided together with ossBucketName. Explicitly specifying this parameter during an update triggers a new deployment generation. The value is returned as-is in queries.</para>
+                    /// <para>The object key of the code package in the customer-owned OSS bucket.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>mcp/releases/server-v1.zip</para>
@@ -432,7 +452,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public GetMcpResponseBodyDataDeploymentConfigContainerConfiguration ContainerConfiguration { get; set; }
                 public class GetMcpResponseBodyDataDeploymentConfigContainerConfiguration : TeaModel {
                     /// <summary>
-                    /// <para>The ACR instance ID.</para>
+                    /// <para>The ID of the ACR instance.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>cri-example</para>
@@ -449,14 +469,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public List<string> Command { get; set; }
 
                     /// <summary>
-                    /// <para>The container entrypoint parameters.</para>
+                    /// <para>The entrypoint arguments for the container.</para>
                     /// </summary>
                     [NameInMap("entrypoint")]
                     [Validation(Required=false)]
                     public List<string> Entrypoint { get; set; }
 
                     /// <summary>
-                    /// <para>The container image URI.</para>
+                    /// <para>The address of the container image.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>registry.cn-hangzhou.aliyuncs.com/example/mcp:1.0.0</para>
@@ -466,7 +486,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public string Image { get; set; }
 
                     /// <summary>
-                    /// <para>The image registry type.</para>
+                    /// <para>The type of the image registry.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>ACR</para>
@@ -476,7 +496,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public string ImageRegistryType { get; set; }
 
                     /// <summary>
-                    /// <para>The MCP runtime mode. Custom containers must currently expose the standard MCP themselves. Set the value to SELF_HOSTED.</para>
+                    /// <para>The MCP runtime mode. Custom containers must currently expose the standard MCP themselves. The value is SELF_HOSTED.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>SELF_HOSTED</para>
@@ -486,21 +506,21 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public string McpRuntimeMode { get; set; }
 
                     /// <summary>
-                    /// <para>The custom image registry configuration. This configuration takes effect only when ImageRegistryType is set to CUSTOM. It is used to configure image pull authentication, TLS certificate verification, and the private network for image pulling.</para>
+                    /// <para>The configuration of the custom image registry.</para>
                     /// </summary>
                     [NameInMap("registryConfig")]
                     [Validation(Required=false)]
                     public GetMcpResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfig RegistryConfig { get; set; }
                     public class GetMcpResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfig : TeaModel {
                         /// <summary>
-                        /// <para>The image registry authentication configuration. Specify this field when the image registry requires username and password authentication.</para>
+                        /// <para>The authentication configuration for the image registry.</para>
                         /// </summary>
                         [NameInMap("authConfig")]
                         [Validation(Required=false)]
                         public GetMcpResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfigAuthConfig AuthConfig { get; set; }
                         public class GetMcpResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfigAuthConfig : TeaModel {
                             /// <summary>
-                            /// <para>The image registry password. The password is encrypted and stored on the server, and is not returned in query responses. Omit this field during updates to retain the existing password.</para>
+                            /// <para>The password for the image registry.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>example-password</para>
@@ -510,7 +530,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                             public string Password { get; set; }
 
                             /// <summary>
-                            /// <para>The image registry username.</para>
+                            /// <para>The username for the image registry.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>puller</para>
@@ -522,19 +542,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                         }
 
                         /// <summary>
-                        /// <para>The TLS certificate verification configuration for the image registry.</para>
+                        /// <para>The certificate configuration for the image registry.</para>
                         /// </summary>
                         [NameInMap("certConfig")]
                         [Validation(Required=false)]
                         public GetMcpResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfigCertConfig CertConfig { get; set; }
                         public class GetMcpResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfigCertConfig : TeaModel {
                             /// <summary>
-                            /// <para>Specifies whether to skip the verification of the image registry TLS certificate. Valid values:</para>
-                            /// <list type="bullet">
-                            /// <item><description>true: The verification is skipped.</description></item>
-                            /// <item><description>false: The verification is not skipped.
-                            /// Default value: false.</description></item>
-                            /// </list>
+                            /// <para>Specifies whether to skip certificate verification.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>false</para>
@@ -544,7 +559,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                             public bool? Insecure { get; set; }
 
                             /// <summary>
-                            /// <para>The Base64-encoded root CA certificate of the image registry, used to verify self-signed certificates.</para>
+                            /// <para>The root certificate.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>LS0tLS1CRUdJTi...</para>
@@ -556,14 +571,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                         }
 
                         /// <summary>
-                        /// <para>The network configuration for image pulling. Specify this field only when the image registry is accessible only within a VPC. Function Compute (FC) pulls images through this network.</para>
+                        /// <para>The network configuration for pulling images.</para>
                         /// </summary>
                         [NameInMap("networkConfig")]
                         [Validation(Required=false)]
                         public GetMcpResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfigNetworkConfig NetworkConfig { get; set; }
                         public class GetMcpResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfigNetworkConfig : TeaModel {
                             /// <summary>
-                            /// <para>The ID of the security group used to pull images.</para>
+                            /// <para>The ID of the security group.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>sg-example</para>
@@ -573,7 +588,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                             public string SecurityGroupId { get; set; }
 
                             /// <summary>
-                            /// <para>The ID of the vSwitch used to pull images.</para>
+                            /// <para>The ID of the vSwitch.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>vsw-example</para>
@@ -583,7 +598,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                             public string VSwitchId { get; set; }
 
                             /// <summary>
-                            /// <para>The ID of the VPC where the image registry is located.</para>
+                            /// <para>VPC ID</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>vpc-example</para>
@@ -597,7 +612,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     }
 
                     /// <summary>
-                    /// <para>The container source type. Currently fixed to CONTAINER_IMAGE.</para>
+                    /// <para>The container source type. Currently, this value is fixed as CONTAINER_IMAGE.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>CONTAINER_IMAGE</para>
@@ -616,14 +631,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public GetMcpResponseBodyDataDeploymentConfigHookConfiguration HookConfiguration { get; set; }
                 public class GetMcpResponseBodyDataDeploymentConfigHookConfiguration : TeaModel {
                     /// <summary>
-                    /// <para>The ordered list of hooks. The system executes the PRE_LIST_TOOLS, PRE_CALL_TOOL, POST_LIST_TOOLS, and POST_CALL_TOOL hooks in the array order.</para>
+                    /// <para>Executes the PRE_LIST_TOOLS, PRE_CALL_TOOL, POST_LIST_TOOLS, and POST_CALL_TOOL hooks in the order of the array.</para>
                     /// </summary>
                     [NameInMap("hooks")]
                     [Validation(Required=false)]
                     public List<GetMcpResponseBodyDataDeploymentConfigHookConfigurationHooks> Hooks { get; set; }
                     public class GetMcpResponseBodyDataDeploymentConfigHookConfigurationHooks : TeaModel {
                         /// <summary>
-                        /// <para>The API version of the hook.</para>
+                        /// <para>The hook API version.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>1.0</para>
@@ -633,24 +648,24 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                         public string ApiVersion { get; set; }
 
                         /// <summary>
-                        /// <para>The description of the hook.</para>
+                        /// <para>The hook description.</para>
                         /// 
                         /// <b>Example:</b>
-                        /// <para>Record MCP tool invoke</para>
+                        /// <para>Log MCP tool invocation</para>
                         /// </summary>
                         [NameInMap("description")]
                         [Validation(Required=false)]
                         public string Description { get; set; }
 
                         /// <summary>
-                        /// <para>Specifies whether the hook is enabled.</para>
+                        /// <para>Specifies whether to enable the hook.</para>
                         /// </summary>
                         [NameInMap("enabled")]
                         [Validation(Required=false)]
                         public bool? Enabled { get; set; }
 
                         /// <summary>
-                        /// <para>The event that triggers the hook.</para>
+                        /// <para>The hook event.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>PRE_CALL_TOOL</para>
@@ -660,14 +675,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                         public string Event { get; set; }
 
                         /// <summary>
-                        /// <para>The request headers of the hook.</para>
+                        /// <para>The hook request headers.</para>
                         /// </summary>
                         [NameInMap("headers")]
                         [Validation(Required=false)]
                         public Dictionary<string, string> Headers { get; set; }
 
                         /// <summary>
-                        /// <para>The timeout period of the hook, in milliseconds.</para>
+                        /// <para>The hook timeout in milliseconds.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>3000</para>
@@ -677,7 +692,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                         public int? Timeout { get; set; }
 
                         /// <summary>
-                        /// <para>The callback URL of the hook.</para>
+                        /// <para>The hook callback URL.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para><a href="https://example.com/mcp-hook">https://example.com/mcp-hook</a></para>
@@ -712,7 +727,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public bool? EnableRequestMetrics { get; set; }
 
                     /// <summary>
-                    /// <para>The Function Compute log splitting start rule.</para>
+                    /// <para>The start rule for Function Compute log splitting.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>DefaultRegex</para>
@@ -761,7 +776,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public string EndpointPath { get; set; }
 
                     /// <summary>
-                    /// <para>The number of concurrent sessions per instance. This value is currently fixed at 1.</para>
+                    /// <para>The maximum number of concurrent sessions per instance. Currently fixed at 1.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1</para>
@@ -771,7 +786,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public int? SessionConcurrencyPerInstance { get; set; }
 
                     /// <summary>
-                    /// <para>The session idle timeout in seconds. Default value: 1800.</para>
+                    /// <para>The session idle timeout, in seconds. Default value: 1800.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1800</para>
@@ -781,7 +796,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public int? SessionIdleTimeoutSeconds { get; set; }
 
                     /// <summary>
-                    /// <para>The maximum session lifetime in seconds. Default value: 21600.</para>
+                    /// <para>The maximum session lifetime, in seconds. Default value: 21600.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>21600</para>
@@ -791,7 +806,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public int? SessionMaxLifetimeSeconds { get; set; }
 
                     /// <summary>
-                    /// <para>Applies only to StreamableHTTP. The default value is STATEFUL upon creation. If omitted during an update, the original value is retained. STATELESS disables Function Compute session affinity, and the stdio gateway does not enable stateful mode. Native HTTP services must support stateless MCP.</para>
+                    /// <para>The session mode.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>STATEFUL</para>
@@ -810,7 +825,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public GetMcpResponseBodyDataDeploymentConfigNasConfiguration NasConfiguration { get; set; }
                 public class GetMcpResponseBodyDataDeploymentConfigNasConfiguration : TeaModel {
                     /// <summary>
-                    /// <para>The user group ID.</para>
+                    /// <para>The group ID.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1000</para>
@@ -844,7 +859,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                         public string MountDir { get; set; }
 
                         /// <summary>
-                        /// <para>The NAS service address.</para>
+                        /// <para>The NAS server address.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>example.cn-hangzhou.nas.aliyuncs.com</para>
@@ -885,7 +900,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public string NetworkMode { get; set; }
 
                     /// <summary>
-                    /// <para>The security group ID.</para>
+                    /// <para>The ID of the security group.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>sg-example</para>
@@ -938,7 +953,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                         public string BucketName { get; set; }
 
                         /// <summary>
-                        /// <para>The path in the OSS bucket.</para>
+                        /// <para>The OSS bucket path.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>/data</para>
@@ -948,7 +963,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                         public string BucketPath { get; set; }
 
                         /// <summary>
-                        /// <para>The OSS service endpoint.</para>
+                        /// <para>The OSS endpoint.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para><a href="https://oss-cn-hangzhou.aliyuncs.com">https://oss-cn-hangzhou.aliyuncs.com</a></para>
@@ -986,14 +1001,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public GetMcpResponseBodyDataDeploymentConfigParameterTransformConfiguration ParameterTransformConfiguration { get; set; }
                 public class GetMcpResponseBodyDataDeploymentConfigParameterTransformConfiguration : TeaModel {
                     /// <summary>
-                    /// <para>Specifies whether parameter transformation and result enhancement are enabled.</para>
+                    /// <para>Specifies whether to enable parameter transformation and result enhancement.</para>
                     /// </summary>
                     [NameInMap("enabled")]
                     [Validation(Required=false)]
                     public bool? Enabled { get; set; }
 
                     /// <summary>
-                    /// <para>The reserved reference to the parameter transformation and result enhancement rule set.</para>
+                    /// <para>The reserved reference for the parameter transformation and result enhancement rule set.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>rules-1</para>
@@ -1003,7 +1018,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public string RuleSetId { get; set; }
 
                     /// <summary>
-                    /// <para>The version of the transformation rule.</para>
+                    /// <para>The transformation rule version.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1.0</para>
@@ -1022,7 +1037,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public GetMcpResponseBodyDataDeploymentConfigProxyConfiguration ProxyConfiguration { get; set; }
                 public class GetMcpResponseBodyDataDeploymentConfigProxyConfiguration : TeaModel {
                     /// <summary>
-                    /// <para>Specifies whether the MCP proxy is enabled.</para>
+                    /// <para>Specifies whether to enable the MCP proxy.</para>
                     /// </summary>
                     [NameInMap("enabled")]
                     [Validation(Required=false)]
@@ -1038,7 +1053,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public GetMcpResponseBodyDataDeploymentConfigRuntimeConfiguration RuntimeConfiguration { get; set; }
                 public class GetMcpResponseBodyDataDeploymentConfigRuntimeConfiguration : TeaModel {
                     /// <summary>
-                    /// <para>The CPU specification, in cores. Default value: 0.25.</para>
+                    /// <para>The CPU size, in cores. Default value: 0.25.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>0.25</para>
@@ -1048,7 +1063,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public double? Cpu { get; set; }
 
                     /// <summary>
-                    /// <para>The temporary disk size, in MB. Valid values: 512 and 10240.</para>
+                    /// <para>The ephemeral disk size, in MB. Valid values: 512 and 10240.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>512</para>
@@ -1065,7 +1080,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public Dictionary<string, string> EnvironmentVariables { get; set; }
 
                     /// <summary>
-                    /// <para>The ARN of the RAM role used when user code accesses downstream Alibaba Cloud resources.</para>
+                    /// <para>The ARN of the RAM role used by user code to access downstream Alibaba Cloud resources.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>acs:ram::1234567890123456:role/agentcore-mcp-execution</para>
@@ -1085,7 +1100,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public int? InstanceConcurrency { get; set; }
 
                     /// <summary>
-                    /// <para>The memory specification, in MB. Default value: 512.</para>
+                    /// <para>The memory size, in MB. Default value: 512.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>512</para>
@@ -1122,14 +1137,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             /// <para>The description.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>A sample description used to illustrate the purpose of the resource</para>
+            /// <para>A sample description used to explain the purpose of the resource</para>
             /// </summary>
             [NameInMap("description")]
             [Validation(Required=false)]
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>The MCP endpoint that can be called by users or agents. It is empty before deployment is completed.</para>
+            /// <para>The MCP endpoint that can be called by users or agents. This field is empty before the deployment is completed.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="https://example.com/mcp">https://example.com/mcp</a></para>
@@ -1139,7 +1154,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string Endpoint { get; set; }
 
             /// <summary>
-            /// <para>The name of the Function Compute function corresponding to the CODE_PACKAGE MCP. This field is empty before the deployment is complete, and is also empty for other types.</para>
+            /// <para>The name of the Function Compute function corresponding to the CODE_PACKAGE MCP. This field is empty before deployment is complete or for other types.</para>
             /// 
             /// <b>Example:</b>
             /// <para>agentcore-mcp-example</para>
@@ -1149,14 +1164,37 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string FunctionName { get; set; }
 
             /// <summary>
-            /// <para>The validation progress, end time, failure cause, and tool details for the current target assembly. For batch submissions, the items field contains only the results for the current MCP. After a new assembly is saved, the old validation details are no longer returned.</para>
+            /// <para>The header pass-through configuration for direct connection MCP.</para>
+            /// </summary>
+            [NameInMap("headerPassthrough")]
+            [Validation(Required=false)]
+            public GetMcpResponseBodyDataHeaderPassthrough HeaderPassthrough { get; set; }
+            public class GetMcpResponseBodyDataHeaderPassthrough : TeaModel {
+                /// <summary>
+                /// <para>Specifies whether to enable request header pass-through for direct connection MCP. A value of true indicates that the request headers specified in headerNames are passed through. A value of false indicates that pass-through is disabled. This switch is independent of the backend authentication switch.</para>
+                /// </summary>
+                [NameInMap("enabled")]
+                [Validation(Required=false)]
+                public bool? Enabled { get; set; }
+
+                /// <summary>
+                /// <para>The names of the headers to be passed through.</para>
+                /// </summary>
+                [NameInMap("headerNames")]
+                [Validation(Required=false)]
+                public List<string> HeaderNames { get; set; }
+
+            }
+
+            /// <summary>
+            /// <para>The details of the last tool validation.</para>
             /// </summary>
             [NameInMap("lastValidation")]
             [Validation(Required=false)]
             public GetMcpResponseBodyDataLastValidation LastValidation { get; set; }
             public class GetMcpResponseBodyDataLastValidation : TeaModel {
                 /// <summary>
-                /// <para>The time when the validation was submitted, in UTC ISO 8601 format.</para>
+                /// <para>The submission time of the validation, in UTC ISO 8601 format.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2026-11-25T10:00:00Z</para>
@@ -1166,12 +1204,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string CreatedAt { get; set; }
 
                 /// <summary>
-                /// <para>Returned only when the status is FAILED. Valid values:</para>
-                /// <list type="bullet">
-                /// <item><description>Workspace.NotFound: The workspace no longer exists during execution.</description></item>
-                /// <item><description>ValidationFailed: An exception occurred during task execution.
-                /// Source MCP read failures are returned through items.sources.reasonCode, and the corresponding task status is PARTIAL_FAILED.</description></item>
-                /// </list>
+                /// <para>The reason code for the task failure.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>ValidationFailed</para>
@@ -1181,7 +1214,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string FailureCode { get; set; }
 
                 /// <summary>
-                /// <para>The secure reason description returned only when the status is FAILED. It does not contain internal exceptions, credentials, or upstream raw responses. When querying a failed task, the API itself still returns a success response. You must read data.status and this field to obtain the failure details.</para>
+                /// <para>The description of the reason for the task failure.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Failed to validate virtual MCP tools.</para>
@@ -1191,7 +1224,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string FailureMessage { get; set; }
 
                 /// <summary>
-                /// <para>Returned only when the status is COMPLETED, PARTIAL_FAILED, FAILED, or CANCELED. The time is in UTC ISO 8601 format. This field is not returned when the status is PENDING, RUNNING, or PAUSED.</para>
+                /// <para>The completion time of the validation, in UTC ISO 8601 format.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2026-11-25T10:00:05Z</para>
@@ -1201,14 +1234,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string FinishedAt { get; set; }
 
                 /// <summary>
-                /// <para>The itemized validation report for the selected tools. It does not automatically modify the selection or enumerate new unselected tools. New candidate tools are obtained through the ListMcpTools operation of the source MCP.</para>
+                /// <para>The itemized validation report. Tool selection is not modified.</para>
                 /// </summary>
                 [NameInMap("items")]
                 [Validation(Required=false)]
                 public List<GetMcpResponseBodyDataLastValidationItems> Items { get; set; }
                 public class GetMcpResponseBodyDataLastValidationItems : TeaModel {
                     /// <summary>
-                    /// <para>The virtual MCP revision number read by the server when the validation is submitted.</para>
+                    /// <para>The revision number checked in this validation.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>3</para>
@@ -1242,7 +1275,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                         public string CheckedAt { get; set; }
 
                         /// <summary>
-                        /// <para>The ID of the source MCP.</para>
+                        /// <para>The source MCP ID.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>mcp-server-source-1</para>
@@ -1252,7 +1285,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                         public string McpServerId { get; set; }
 
                         /// <summary>
-                        /// <para>The reason code indicating why the source is unreadable. A read failure is not treated as a tool deletion.</para>
+                        /// <para>The reason code for an unreadable source. Read failures are not treated as tool deletions.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>SourceUnavailable</para>
@@ -1262,7 +1295,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                         public string ReasonCode { get; set; }
 
                         /// <summary>
-                        /// <para>The read status of the source. Valid values: AVAILABLE and UNKNOWN.</para>
+                        /// <para>The read status of the source: AVAILABLE or UNKNOWN.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>AVAILABLE</para>
@@ -1279,14 +1312,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                         public List<GetMcpResponseBodyDataLastValidationItemsSourcesTools> Tools { get; set; }
                         public class GetMcpResponseBodyDataLastValidationItemsSourcesTools : TeaModel {
                             /// <summary>
-                            /// <para>The current definition. This field is not returned if the read fails or the tool does not exist.</para>
+                            /// <para>The current definition. This field is not returned if reading fails or the tool does not exist.</para>
                             /// </summary>
                             [NameInMap("currentDefinition")]
                             [Validation(Required=false)]
                             public GetMcpResponseBodyDataLastValidationItemsSourcesToolsCurrentDefinition CurrentDefinition { get; set; }
                             public class GetMcpResponseBodyDataLastValidationItemsSourcesToolsCurrentDefinition : TeaModel {
                                 /// <summary>
-                                /// <para>The JSON schema for input parameters.</para>
+                                /// <para>The JSON Schema for input parameters.</para>
                                 /// 
                                 /// <b>Example:</b>
                                 /// <para>{&quot;type&quot;:&quot;object&quot;,&quot;properties&quot;:{}}</para>
@@ -1296,7 +1329,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                                 public string InputSchema { get; set; }
 
                                 /// <summary>
-                                /// <para>The JSON schema for output results.</para>
+                                /// <para>The JSON Schema for output results.</para>
                                 /// 
                                 /// <b>Example:</b>
                                 /// <para>{&quot;type&quot;:&quot;object&quot;,&quot;properties&quot;:{&quot;time&quot;:{&quot;type&quot;:&quot;string&quot;}}}</para>
@@ -1348,7 +1381,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                             public string Name { get; set; }
 
                             /// <summary>
-                            /// <para>The digest saved at the time of selection.</para>
+                            /// <para>The digest saved when the tool was selected.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</para>
@@ -1358,7 +1391,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                             public string SavedDigest { get; set; }
 
                             /// <summary>
-                            /// <para>The status of the tool: UNCHANGED, CHANGED, REMOVED, or UNKNOWN. The status is compared with the digest baseline at the time of saving. CHANGED does not necessarily mean that the current schema of the gateway is out of sync. UNKNOWN indicates a read failure and must not be treated as a deletion.</para>
+                            /// <para>The tool status. Valid values: UNCHANGED, CHANGED, REMOVED, and UNKNOWN.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>UNCHANGED</para>
@@ -1372,7 +1405,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     }
 
                     /// <summary>
-                    /// <para>The ID of the checked virtual MCP, used to associate with the mcpIds in the request.</para>
+                    /// <para>The ID of the checked virtual MCP.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>mcp-server-virtual-1</para>
@@ -1384,17 +1417,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 }
 
                 /// <summary>
-                /// <para>The status of the validation task. Valid values:</para>
-                /// <list type="bullet">
-                /// <item><description>PENDING: Waiting to be executed.</description></item>
-                /// <item><description>RUNNING: Executing, including waiting for retries.</description></item>
-                /// <item><description>PAUSED: Paused and not yet finished.</description></item>
-                /// <item><description>COMPLETED: The check is finished, but CHANGED or REMOVED items may still exist.</description></item>
-                /// <item><description>PARTIAL_FAILED: UNKNOWN items exist, and all sources may be unreadable. Successful items are not guaranteed.</description></item>
-                /// <item><description>FAILED: The task execution failed.</description></item>
-                /// <item><description>CANCELED: The task is canceled.
-                /// The terminal states are COMPLETED, PARTIAL_FAILED, FAILED, and CANCELED. The internal SUCCESS state is mapped to COMPLETED or PARTIAL_FAILED and is not directly returned.</description></item>
-                /// </list>
+                /// <para>The status of the validation task.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>COMPLETED</para>
@@ -1416,7 +1439,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             }
 
             /// <summary>
-            /// <para>The ID of the last tool validation for the current target assembly.</para>
+            /// <para>The ID of the last tool validation.</para>
             /// 
             /// <b>Example:</b>
             /// <para>val-1234567890</para>
@@ -1433,7 +1456,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public GetMcpResponseBodyDataMarketSource MarketSource { get; set; }
             public class GetMcpResponseBodyDataMarketSource : TeaModel {
                 /// <summary>
-                /// <para>The ID of the MCP marketplace template.</para>
+                /// <para>The MCP marketplace template ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>market-1</para>
@@ -1445,7 +1468,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             }
 
             /// <summary>
-            /// <para>The server-side configuration of the MCP.</para>
+            /// <para>The MCP server configuration.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;type&quot;:&quot;object&quot;}</para>
@@ -1475,7 +1498,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The official usage tag, which is managed by the server.</para>
+            /// <para>The official usage tag managed by the server.</para>
             /// 
             /// <b>Example:</b>
             /// <para>KNOWLEDGE_BASE</para>
@@ -1485,21 +1508,21 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string OfficialTag { get; set; }
 
             /// <summary>
-            /// <para>Reuses the read-only progress of existing release tasks. It does not change the primary status of the resource and is empty when there is no historical operation information.</para>
+            /// <para>The publish operation progress.</para>
             /// </summary>
             [NameInMap("operation")]
             [Validation(Required=false)]
             public GetMcpResponseBodyDataOperation Operation { get; set; }
             public class GetMcpResponseBodyDataOperation : TeaModel {
                 /// <summary>
-                /// <para>The desensitized error of the current release operation. Gateway or formal link failures after the origin passes are expressed by this field.</para>
+                /// <para>The publish error.</para>
                 /// </summary>
                 [NameInMap("error")]
                 [Validation(Required=false)]
                 public GetMcpResponseBodyDataOperationError Error { get; set; }
                 public class GetMcpResponseBodyDataOperationError : TeaModel {
                     /// <summary>
-                    /// <para>Returns only bounded diagnostic codes and does not return the original error body from the origin.</para>
+                    /// <para>The diagnostic error code.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>PROBE_TIMEOUT</para>
@@ -1509,7 +1532,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public string Code { get; set; }
 
                     /// <summary>
-                    /// <para>The trimmed and desensitized necessary diagnostics, which do not include credentials or original responses.</para>
+                    /// <para>The diagnostic message.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>The probe deadline was exceeded.</para>
@@ -1519,14 +1542,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public string Message { get; set; }
 
                     /// <summary>
-                    /// <para>Indicates whether it is suitable to retry according to the restricted policy. It does not trigger automatic retries.</para>
+                    /// <para>Indicates whether the error is retryable.</para>
                     /// </summary>
                     [NameInMap("retryable")]
                     [Validation(Required=false)]
                     public bool? Retryable { get; set; }
 
                     /// <summary>
-                    /// <para>MAGIC, ROUTER, NETWORK, ORIGIN, or UNKNOWN. It is determined solely based on actual evidence.</para>
+                    /// <para>The error source.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>UNKNOWN</para>
@@ -1536,7 +1559,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public string Source { get; set; }
 
                     /// <summary>
-                    /// <para>The detection or release stage where the error occurred.</para>
+                    /// <para>The error stage.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>INITIALIZE</para>
@@ -1548,7 +1571,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 }
 
                 /// <summary>
-                /// <para>The identifier of the current or most recent release operation.</para>
+                /// <para>The publish operation ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>3541f1af-87cc-45d1-a28e-94ec5633b931</para>
@@ -1558,7 +1581,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string OperationId { get; set; }
 
                 /// <summary>
-                /// <para>Compute deployment, origin verification, summary saving, gateway release, ingress credential synchronization, formal link verification, or deployment submission. Old tasks retain their original stage semantics.</para>
+                /// <para>The publish stage.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>VALIDATE_ORIGIN</para>
@@ -1568,7 +1591,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string Stage { get; set; }
 
                 /// <summary>
-                /// <para>PENDING, RUNNING, SUCCEEDED, or FAILED.</para>
+                /// <para>The operation status.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>RUNNING</para>
@@ -1578,7 +1601,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string Status { get; set; }
 
                 /// <summary>
-                /// <para>Currently PUBLISH.</para>
+                /// <para>The operation type.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>PUBLISH</para>
@@ -1588,7 +1611,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string Type { get; set; }
 
                 /// <summary>
-                /// <para>The time in ISO 8601 UTC format.</para>
+                /// <para>The operation update time.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2026-11-19T08:30:00Z</para>
@@ -1600,7 +1623,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             }
 
             /// <summary>
-            /// <para>The ID of the most recent virtual MCP publishing task. You can use this ID to query and locate the results of the asynchronous publishing task.</para>
+            /// <para>The ID of the publish task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>task-1234567890</para>
@@ -1610,28 +1633,28 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string OperationTaskId { get; set; }
 
             /// <summary>
-            /// <para>Returns the minimal origin verification summary of the most recent task only for code deployment. It is empty for direct connection and HTTP to MCP. Queries do not trigger probing.</para>
+            /// <para>The origin server probe summary.</para>
             /// </summary>
             [NameInMap("originProbe")]
             [Validation(Required=false)]
             public GetMcpResponseBodyDataOriginProbe OriginProbe { get; set; }
             public class GetMcpResponseBodyDataOriginProbe : TeaModel {
                 /// <summary>
-                /// <para>Returned only for CODE_PACKAGE. It is cleared when a new task starts and is empty if no verification has been performed or if the old task did not perform verification. If a subsequent release fails, this summary is retained, which does not indicate real-time health or the active version status.</para>
+                /// <para>The latest origin server probe summary.</para>
                 /// </summary>
                 [NameInMap("lastResult")]
                 [Validation(Required=false)]
                 public GetMcpResponseBodyDataOriginProbeLastResult LastResult { get; set; }
                 public class GetMcpResponseBodyDataOriginProbeLastResult : TeaModel {
                     /// <summary>
-                    /// <para>The actual configuration confirmed by evidence in this verification. It is empty when no confirmed information is available and is not inferred from the expected configuration.</para>
+                    /// <para>The actual protocol combination.</para>
                     /// </summary>
                     [NameInMap("actualConfiguration")]
                     [Validation(Required=false)]
                     public GetMcpResponseBodyDataOriginProbeLastResultActualConfiguration ActualConfiguration { get; set; }
                     public class GetMcpResponseBodyDataOriginProbeLastResultActualConfiguration : TeaModel {
                         /// <summary>
-                        /// <para>The verified legacy or modern policy. It is empty when unconfirmed.</para>
+                        /// <para>The actual backend MCP protocol strategy.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>modern</para>
@@ -1641,7 +1664,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                         public string BackendMcpProtocol { get; set; }
 
                         /// <summary>
-                        /// <para>The verified SSE or StreamableHTTP. It is empty when unconfirmed.</para>
+                        /// <para>The actual MCP transport.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>StreamableHTTP</para>
@@ -1651,7 +1674,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                         public string Protocol { get; set; }
 
                         /// <summary>
-                        /// <para>The actual negotiated or selected and verified date version. It is empty when unconfirmed.</para>
+                        /// <para>The actual MCP protocol version.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>2025-03-26</para>
@@ -1661,7 +1684,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                         public string ProtocolVersion { get; set; }
 
                         /// <summary>
-                        /// <para>STATEFUL, STATELESS, or NOT_APPLICABLE. It is empty when unconfirmed.</para>
+                        /// <para>The actual session mode.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>STATELESS</para>
@@ -1673,14 +1696,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     }
 
                     /// <summary>
-                    /// <para>Empty upon success. It only saves the desensitized diagnostics required for this verification.</para>
+                    /// <para>The probe error.</para>
                     /// </summary>
                     [NameInMap("error")]
                     [Validation(Required=false)]
                     public GetMcpResponseBodyDataOriginProbeLastResultError Error { get; set; }
                     public class GetMcpResponseBodyDataOriginProbeLastResultError : TeaModel {
                         /// <summary>
-                        /// <para>Returns only bounded diagnostic codes and does not return the original error body from the origin.</para>
+                        /// <para>The diagnostic error code.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>PROBE_TIMEOUT</para>
@@ -1690,7 +1713,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                         public string Code { get; set; }
 
                         /// <summary>
-                        /// <para>The trimmed and desensitized necessary diagnostics, which do not include credentials or original responses.</para>
+                        /// <para>The diagnostic message.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>The probe deadline was exceeded.</para>
@@ -1700,14 +1723,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                         public string Message { get; set; }
 
                         /// <summary>
-                        /// <para>Indicates whether it is suitable to retry according to the restricted policy. It does not trigger automatic retries.</para>
+                        /// <para>Indicates whether the error is retryable.</para>
                         /// </summary>
                         [NameInMap("retryable")]
                         [Validation(Required=false)]
                         public bool? Retryable { get; set; }
 
                         /// <summary>
-                        /// <para>MAGIC, ROUTER, NETWORK, ORIGIN, or UNKNOWN. It is determined solely based on actual evidence.</para>
+                        /// <para>The error source.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>UNKNOWN</para>
@@ -1717,7 +1740,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                         public string Source { get; set; }
 
                         /// <summary>
-                        /// <para>The detection or release stage where the error occurred.</para>
+                        /// <para>The error stage.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>INITIALIZE</para>
@@ -1729,7 +1752,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     }
 
                     /// <summary>
-                    /// <para>The time of this origin verification, in ISO 8601 UTC format.</para>
+                    /// <para>The probe time.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>2026-11-19T08:30:00Z</para>
@@ -1739,7 +1762,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public string ProbedAt { get; set; }
 
                     /// <summary>
-                    /// <para>CONNECT, DISCOVER, INITIALIZE, SESSION_CHECK, CLEANUP, or COMPLETE.</para>
+                    /// <para>The probe stage.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>COMPLETE</para>
@@ -1749,7 +1772,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public string Stage { get; set; }
 
                     /// <summary>
-                    /// <para>SUCCESS or FAILED. The status is SUCCESS if the protocol and applicable session checks pass. Not declaring any capabilities does not affect the passing status.</para>
+                    /// <para>The probe result.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>SUCCESS</para>
@@ -1763,7 +1786,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             }
 
             /// <summary>
-            /// <para>The optional saved metadata for the origin MCP protocol date display, in YYYY-MM-DD format. It can be specified during creation and modified during updates. If omitted during an update, the current value is retained. This field only saves and displays information. It is not a software version, does not restrict the external gateway protocol, does not control backend requests, and does not indicate that real-time verification has passed. It returns null if omitted during creation and not updated, if historically missing, or for HTTP_TO_MCP. There is no default value.</para>
+            /// <para>The origin server MCP protocol date version.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2025-03-26</para>
@@ -1773,7 +1796,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string OriginProtocolVersion { get; set; }
 
             /// <summary>
-            /// <para>PUBLIC indicates public access. CONTROLLED indicates that access is controlled based on permission rules.</para>
+            /// <para>The access permission mode. PUBLIC indicates public access. CONTROLLED indicates that access is controlled based on permission rules.</para>
             /// 
             /// <b>Example:</b>
             /// <para>CONTROLLED</para>
@@ -1793,7 +1816,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string Protocol { get; set; }
 
             /// <summary>
-            /// <para>Read-only. Records the image URI and digest retrieved from Function Compute (FC) for the active deployment. The deployment still uses the tag specified in deploymentConfig.containerConfiguration.image. This field is not used as an input parameter for deployment. It is empty if the deployment is not yet active or the image digest has not been obtained.</para>
+            /// <para>The immutable address of the current active image.</para>
             /// 
             /// <b>Example:</b>
             /// <para>registry.example.com/mcp@sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef</para>
@@ -1843,7 +1866,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string StatusReason { get; set; }
 
             /// <summary>
-            /// <para>The security reason code for the virtual MCP publishing failure.</para>
+            /// <para>The reason code for the publish failure.</para>
             /// 
             /// <b>Example:</b>
             /// <para>PublishFailed</para>
@@ -1863,7 +1886,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string SwaggerConfig { get; set; }
 
             /// <summary>
-            /// <para>The template schema for the bound version of the usage MCP. This field is not returned for regular MCPs.</para>
+            /// <para>The template schema for the bound version of the usage MCP. This is not returned for regular MCPs.</para>
             /// </summary>
             [NameInMap("template")]
             [Validation(Required=false)]
@@ -1890,7 +1913,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string LatestTemplateVersion { get; set; }
 
                 /// <summary>
-                /// <para>The version of the template schema.</para>
+                /// <para>The template schema version.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1.0</para>
@@ -1900,7 +1923,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string SchemaVersion { get; set; }
 
                 /// <summary>
-                /// <para>The input schema of the template, represented as a JSON Schema string.</para>
+                /// <para>The template input schema, represented as a JSON Schema string.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>{&quot;type&quot;:&quot;object&quot;,&quot;properties&quot;:{&quot;addresses&quot;:{&quot;type&quot;:&quot;array&quot;,&quot;items&quot;:{&quot;type&quot;:&quot;string&quot;}}}}</para>
@@ -1910,7 +1933,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string TemplateInputSchema { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether an updated template version is available.</para>
+                /// <para>Indicates whether an updated template version is available.</para>
                 /// </summary>
                 [NameInMap("updateAvailable")]
                 [Validation(Required=false)]
@@ -1939,7 +1962,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string Type { get; set; }
 
             /// <summary>
-            /// <para>The last update time of the MCP, in ISO 8601 UTC format.</para>
+            /// <para>The time when the MCP was last updated, in ISO 8601 UTC format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-08-23T01:00:00Z</para>
@@ -1966,21 +1989,21 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public bool? UsageActive { get; set; }
 
             /// <summary>
-            /// <para>The target sources and tool selection.</para>
+            /// <para>The target source and tool selection.</para>
             /// </summary>
             [NameInMap("virtualConfig")]
             [Validation(Required=false)]
             public GetMcpResponseBodyDataVirtualConfig VirtualConfig { get; set; }
             public class GetMcpResponseBodyDataVirtualConfig : TeaModel {
                 /// <summary>
-                /// <para>Required for virtual MCPs. Specify 1 to 10 different source MCPs.</para>
+                /// <para>The source MCPs selected by the virtual MCP.</para>
                 /// </summary>
                 [NameInMap("sources")]
                 [Validation(Required=false)]
                 public List<GetMcpResponseBodyDataVirtualConfigSources> Sources { get; set; }
                 public class GetMcpResponseBodyDataVirtualConfigSources : TeaModel {
                     /// <summary>
-                    /// <para>Required for virtual MCPs. The ID of the source MCP in the current workspace.</para>
+                    /// <para>Required for virtual MCP: the source MCP ID of the current workspace.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>mcp-server-source-1</para>
@@ -1990,14 +2013,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public string McpServerId { get; set; }
 
                     /// <summary>
-                    /// <para>Required for virtual MCPs. The manually selected tools. Specify at least one tool for each source, up to 100 tools across all sources.</para>
+                    /// <para>Required for virtual MCP: the manually selected tools. At least one tool must be selected per source, and up to 100 tools can be selected across all sources.</para>
                     /// </summary>
                     [NameInMap("tools")]
                     [Validation(Required=false)]
                     public List<GetMcpResponseBodyDataVirtualConfigSourcesTools> Tools { get; set; }
                     public class GetMcpResponseBodyDataVirtualConfigSourcesTools : TeaModel {
                         /// <summary>
-                        /// <para>Required for virtual MCPs. The definition digest obtained from the ListMcpTools operation or the validation result of the source MCP. The client passes this value back as is without calculating it. This value is used only to manually update the validation baseline and does not freeze the runtime schema.</para>
+                        /// <para>Required for virtual MCP: the SHA-256 definition digest returned by ListMcpTools or validation results.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</para>
@@ -2007,7 +2030,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                         public string ExpectedDigest { get; set; }
 
                         /// <summary>
-                        /// <para>Required for virtual MCPs. The name of the source tool.</para>
+                        /// <para>Required for virtual MCP: the source tool name.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>get-current-time</para>

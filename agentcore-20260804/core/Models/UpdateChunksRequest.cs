@@ -18,7 +18,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public UpdateChunksRequestBody Body { get; set; }
         public class UpdateChunksRequestBody : TeaModel {
             /// <summary>
-            /// <para>The list of chunks. 1 to 100 items are supported, and chunkSeq must be unique. All tokens are validated and write targets are fixed based on the published results read at the start of the request.</para>
+            /// <para>1 to 100 items. chunkSeq must be unique. All tokens are validated and write targets are fixed based on the published results read at the start of the request.</para>
             /// <para>This parameter is required.</para>
             /// </summary>
             [NameInMap("chunks")]
@@ -26,7 +26,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public List<UpdateChunksRequestBodyChunks> Chunks { get; set; }
             public class UpdateChunksRequestBodyChunks : TeaModel {
                 /// <summary>
-                /// <para>The logical sequence number of the chunk within the asset, starting from 1. This number must be returned together with the chunkToken of the item.</para>
+                /// <para>The logical sequence number of the chunk within the asset, starting from 1. This number must be passed back together with the chunkToken of the item.</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public int? ChunkSeq { get; set; }
 
                 /// <summary>
-                /// <para>The chunk token returned by the query. Pass this value back as is. If the token has expired at the start of the request, Chunk.VersionConflict is returned.</para>
+                /// <para>The chunkToken returned by the query, passed back as is. If the token has expired at the start of the request, Chunk.VersionConflict is returned.</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -48,7 +48,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string ChunkToken { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether to enable the chunk. Valid values:</para>
+                /// <para>Specifies whether the chunk is enabled. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description>true: Enabled.</description></item>
                 /// <item><description>false: Disabled.

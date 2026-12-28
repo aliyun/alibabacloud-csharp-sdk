@@ -21,13 +21,13 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string MediaToken { get; set; }
 
         /// <summary>
-        /// <para>The media format to download. This parameter is optional. If specified, only one uppercase value is allowed.</para>
+        /// <para>The media variant to download. This parameter is optional. If specified, only one uppercase value is allowed.</para>
         /// <list type="bullet">
-        /// <item><description><c>IMAGE</c>: Applicable to image chunks. Returns an image by default.</description></item>
-        /// <item><description><c>CLIP</c>: Applicable to audio and video chunks. Returns an audio or video clip by default.</description></item>
-        /// <item><description><c>FRAME</c>: Applicable only to video chunks with representative frames. Returns a representative frame image, which may not correspond to the exact timestamp of the search hit.</description></item>
+        /// <item><description>IMAGE: Applies to image chunks and returns an image by default.</description></item>
+        /// <item><description>CLIP: Applies to audio and video chunks and returns an audio or video clip by default.</description></item>
+        /// <item><description>FRAME: Applies only to video chunks with representative frames and returns a representative frame image. The image may not correspond to the exact time point matched in the search.</description></item>
         /// </list>
-        /// <para>If the specified media format does not match the chunk type, or if no representative frame is available for the video clip when <c>FRAME</c> is requested, the operation returns <c>404 Resource.NotFound</c>.</para>
+        /// <para>If the specified media variant does not match the chunk type, or if a video clip has no available representative frame when FRAME is requested, the operation returns 404 Resource.NotFound.</para>
         /// 
         /// <b>Example:</b>
         /// <para>FRAME</para>

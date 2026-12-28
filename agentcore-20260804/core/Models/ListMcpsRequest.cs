@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string CustomTag { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to return the full configuration of the virtual MCP. Default value: false. If this parameter is set to false, only the revision number, status, source, and number of tools are returned. To obtain the full configuration, call GetMcp or explicitly set this parameter to true.</para>
+        /// <para>Specifies whether to return the full configuration of the virtual MCP.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string SearchType { get; set; }
 
         /// <summary>
-        /// <para>Filters the results by MCP type. If this parameter is not specified, all types are returned.</para>
+        /// <para>Filters the results by MCP type. If omitted, all types are returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>VIRTUAL</para>
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string Type { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the service is still subject to the official template usage constraints.</para>
+        /// <para>Specifies whether the service is still constrained by the official template usage.</para>
         /// </summary>
         [NameInMap("usageActive")]
         [Validation(Required=false)]
