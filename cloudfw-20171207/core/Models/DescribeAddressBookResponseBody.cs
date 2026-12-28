@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
 {
     public class DescribeAddressBookResponseBody : TeaModel {
         /// <summary>
-        /// <para>The list of address books.</para>
+        /// <para>The address books.</para>
         /// </summary>
         [NameInMap("Acls")]
         [Validation(Required=false)]
@@ -37,14 +37,14 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
             public string AckClusterConnectorName { get; set; }
 
             /// <summary>
-            /// <para>The list of pod labels in the ACK cluster.</para>
+            /// <para>The list of ACK cluster pod labels.</para>
             /// </summary>
             [NameInMap("AckLabels")]
             [Validation(Required=false)]
             public List<DescribeAddressBookResponseBodyAclsAckLabels> AckLabels { get; set; }
             public class DescribeAddressBookResponseBodyAclsAckLabels : TeaModel {
                 /// <summary>
-                /// <para>The key of the pod label in the ACK cluster.</para>
+                /// <para>The key of the ACK cluster pod label.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>app</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
                 public string Key { get; set; }
 
                 /// <summary>
-                /// <para>The value of the pod label in the ACK cluster.</para>
+                /// <para>The value of the ACK cluster pod label.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>storage-operator</para>
@@ -66,14 +66,38 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
             }
 
             /// <summary>
-            /// <para>The list of pod namespaces in the ACK cluster.</para>
+            /// <para>The list of ACK cluster pod namespaces.</para>
             /// </summary>
             [NameInMap("AckNamespaces")]
             [Validation(Required=false)]
             public List<string> AckNamespaces { get; set; }
 
             /// <summary>
-            /// <para>The address list of the address book.</para>
+            /// <para>The list of addresses in the address book.</para>
+            /// <para>When GroupType is <c>port</c>:</para>
+            /// <list type="bullet">
+            /// <item><description>Elements are uniformly formatted as <c>start port/end port</c>. A single port is returned as an identical range. For example, if you enter <c>443</c>, <c>443/443</c> is returned. If you enter <c>80</c>, <c>80/80</c> is returned, regardless of whether a range format was used during input.</description></item>
+            /// <item><description>Elements are returned in ascending order of start ports. <b>The order is not guaranteed to match the input order</b>. Multiple ranges with the same start port are returned adjacently, and their relative order is not guaranteed by the API.</description></item>
+            /// <item><description>Equivalent formats (such as <c>80</c> and <c>80/80</c>) are deduplicated, and only one entry is returned.</description></item>
+            /// </list>
+            /// <para>Input and readback comparison examples:</para>
+            /// <table>
+            /// <thead>
+            /// <tr>
+            /// <th>Input AddressList</th>
+            /// <th>Returned AddressList</th>
+            /// </tr>
+            /// </thead>
+            /// <tbody><tr>
+            /// <td><c>443,8100/8110</c></td>
+            /// <td><c>[&quot;443/443&quot;,&quot;8100/8110&quot;]</c></td>
+            /// </tr>
+            /// <tr>
+            /// <td><c>8100/8110,443,9,1000,80,80/80,80/90</c></td>
+            /// <td><c>[&quot;9/9&quot;,&quot;80/80&quot;,&quot;80/90&quot;,&quot;443/443&quot;,&quot;1000/1000&quot;,&quot;8100/8110&quot;]</c></td>
+            /// </tr>
+            /// </tbody></table>
+            /// <para>When comparing port sets, callers must use set semantics (ignore element order and normalize single ports to the <c>start/end</c> format before comparison). Do not rely on element order or original formats. Otherwise, differences may be detected even when the content remains unchanged.</para>
             /// </summary>
             [NameInMap("AddressList")]
             [Validation(Required=false)]
@@ -90,14 +114,14 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
             public int? AddressListCount { get; set; }
 
             /// <summary>
-            /// <para>The address list of the address book that includes descriptions for individual addresses.</para>
+            /// <para>The list of addresses with single address descriptions in the address book.</para>
             /// </summary>
             [NameInMap("Addresses")]
             [Validation(Required=false)]
             public List<DescribeAddressBookResponseBodyAclsAddresses> Addresses { get; set; }
             public class DescribeAddressBookResponseBodyAclsAddresses : TeaModel {
                 /// <summary>
-                /// <para>The address information of the address book.</para>
+                /// <para>The address information in the address book.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>192.168.0.1/32</para>
@@ -107,7 +131,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
                 public string Address { get; set; }
 
                 /// <summary>
-                /// <para>The description of the individual address.</para>
+                /// <para>The single address description.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Single Address Description</para>
@@ -119,7 +143,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
             }
 
             /// <summary>
-            /// <para>The list of member accounts for the asset address book.</para>
+            /// <para>The list of member accounts in the asset address book.</para>
             /// </summary>
             [NameInMap("AssetMemberUids")]
             [Validation(Required=false)]
@@ -133,7 +157,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
             public List<DescribeAddressBookResponseBodyAclsAssetRegionResourceTypes> AssetRegionResourceTypes { get; set; }
             public class DescribeAddressBookResponseBodyAclsAssetRegionResourceTypes : TeaModel {
                 /// <summary>
-                /// <para>The region ID of the asset.</para>
+                /// <para>The ID of the asset region.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>all</para>
@@ -157,7 +181,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
                     public DescribeAddressBookResponseBodyAclsAssetRegionResourceTypesResourceTypeIpv4 Ipv4 { get; set; }
                     public class DescribeAddressBookResponseBodyAclsAssetRegionResourceTypesResourceTypeIpv4 : TeaModel {
                         /// <summary>
-                        /// <para>The asset type: AIGatewayEIP.</para>
+                        /// <para>The AIGatewayEIP asset type.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>false</para>
@@ -167,7 +191,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
                         public bool? AiGatewayEIP { get; set; }
 
                         /// <summary>
-                        /// <para>The asset type: AlbEIP.</para>
+                        /// <para>The AlbEIP asset type.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>false</para>
@@ -177,7 +201,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
                         public bool? AlbEIP { get; set; }
 
                         /// <summary>
-                        /// <para>The asset type: ApigEIP.</para>
+                        /// <para>The ApigEIP asset type.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>false</para>
@@ -187,7 +211,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
                         public bool? ApiGatewayEIP { get; set; }
 
                         /// <summary>
-                        /// <para>The asset type: BastionHostEgressIP.</para>
+                        /// <para>The BastionHostEgressIP asset type.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>false</para>
@@ -197,7 +221,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
                         public bool? BastionHostEgressIP { get; set; }
 
                         /// <summary>
-                        /// <para>The asset type: BastionHostIP.</para>
+                        /// <para>The BastionHostIP asset type.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>false</para>
@@ -207,7 +231,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
                         public bool? BastionHostIP { get; set; }
 
                         /// <summary>
-                        /// <para>The asset type: BastionHostIngressIP.</para>
+                        /// <para>The BastionHostIngressIP asset type.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>false</para>
@@ -217,7 +241,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
                         public bool? BastionHostIngressIP { get; set; }
 
                         /// <summary>
-                        /// <para>The asset type: EIP.</para>
+                        /// <para>The EIP asset type.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>false</para>
@@ -227,7 +251,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
                         public bool? EIP { get; set; }
 
                         /// <summary>
-                        /// <para>The asset type: EcsEIP.</para>
+                        /// <para>The EcsEIP asset type.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>false</para>
@@ -237,7 +261,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
                         public bool? EcsEIP { get; set; }
 
                         /// <summary>
-                        /// <para>The asset type: EcsPublicIP.</para>
+                        /// <para>The EcsPublicIP asset type.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>false</para>
@@ -247,7 +271,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
                         public bool? EcsPublicIP { get; set; }
 
                         /// <summary>
-                        /// <para>The asset type: EniEIP.</para>
+                        /// <para>The EniEIP asset type.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>false</para>
@@ -257,7 +281,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
                         public bool? EniEIP { get; set; }
 
                         /// <summary>
-                        /// <para>The asset type: GaEIP.</para>
+                        /// <para>The GaEIP asset type.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>false</para>
@@ -267,7 +291,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
                         public bool? GaEIP { get; set; }
 
                         /// <summary>
-                        /// <para>The asset type: HAVIP.</para>
+                        /// <para>The HAVIP asset type.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>false</para>
@@ -277,7 +301,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
                         public bool? HAVIP { get; set; }
 
                         /// <summary>
-                        /// <para>The asset type: NatEIP.</para>
+                        /// <para>The NatEIP asset type.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>false</para>
@@ -287,7 +311,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
                         public bool? NatEIP { get; set; }
 
                         /// <summary>
-                        /// <para>The asset type: NatPublicIP.</para>
+                        /// <para>The NatPublicIP asset type.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>false</para>
@@ -297,7 +321,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
                         public bool? NatPublicIP { get; set; }
 
                         /// <summary>
-                        /// <para>The asset type: NlbEIP.</para>
+                        /// <para>The NlbEIP asset type.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>false</para>
@@ -307,7 +331,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
                         public bool? NlbEIP { get; set; }
 
                         /// <summary>
-                        /// <para>The asset type: SlbEIP.</para>
+                        /// <para>The SlbEIP asset type.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>true</para>
@@ -317,7 +341,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
                         public bool? SlbEIP { get; set; }
 
                         /// <summary>
-                        /// <para>The asset type: SlbPublicIP.</para>
+                        /// <para>The SlbPublicIP asset type.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>false</para>
@@ -336,7 +360,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
                     public DescribeAddressBookResponseBodyAclsAssetRegionResourceTypesResourceTypeIpv6 Ipv6 { get; set; }
                     public class DescribeAddressBookResponseBodyAclsAssetRegionResourceTypesResourceTypeIpv6 : TeaModel {
                         /// <summary>
-                        /// <para>The asset type: AIGatewayEIPv6.</para>
+                        /// <para>The AIGatewayEIPv6 asset type.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>false</para>
@@ -346,7 +370,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
                         public bool? AiGatewayEIPv6 { get; set; }
 
                         /// <summary>
-                        /// <para>The asset type: AlbIPv6.</para>
+                        /// <para>The AlbIPv6 asset type.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>false</para>
@@ -356,7 +380,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
                         public bool? AlbIPv6 { get; set; }
 
                         /// <summary>
-                        /// <para>The asset type: ApigEIPv6.</para>
+                        /// <para>The ApigEIPv6 asset type.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>false</para>
@@ -366,7 +390,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
                         public bool? ApiGatewayEIPv6 { get; set; }
 
                         /// <summary>
-                        /// <para>The asset type: EcsIPv6.</para>
+                        /// <para>The EcsIPv6 asset type.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>false</para>
@@ -376,7 +400,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
                         public bool? EcsIPv6 { get; set; }
 
                         /// <summary>
-                        /// <para>The asset type: EniEIPv6.</para>
+                        /// <para>The EniEIPv6 asset type.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>false</para>
@@ -386,7 +410,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
                         public bool? EniEIPv6 { get; set; }
 
                         /// <summary>
-                        /// <para>The asset type: GaEIPv6.</para>
+                        /// <para>The GaEIPv6 asset type.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>false</para>
@@ -396,7 +420,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
                         public bool? GaEIPv6 { get; set; }
 
                         /// <summary>
-                        /// <para>The asset type: NlbIPv6.</para>
+                        /// <para>The NlbIPv6 asset type.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>false</para>
@@ -406,7 +430,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
                         public bool? NlbIPv6 { get; set; }
 
                         /// <summary>
-                        /// <para>The asset type: SlbIPv6.</para>
+                        /// <para>The SlbIPv6 asset type.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>false</para>
@@ -422,11 +446,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
             }
 
             /// <summary>
-            /// <para>Indicates whether the public IP addresses of ECS instances that match new tags are automatically added to the address book. Valid values:</para>
-            /// <list type="bullet">
-            /// <item><description><b>0</b>: The public IP addresses are not automatically added.</description></item>
-            /// <item><description><b>1</b>: The public IP addresses are automatically added.</description></item>
-            /// </list>
+            /// <para>Specifies whether to automatically add the public IP addresses of ECS instances that match new tags to the address book. This includes newly purchased ECS instances with tags configured and ECS instances with modified tags.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -486,7 +506,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
             public int? ReferenceCount { get; set; }
 
             /// <summary>
-            /// <para>The region of the ACK cluster connector to which the address book belongs when GroupType is an ACK address book.</para>
+            /// <para>The region of the ACK cluster connector to which the address book belongs when GroupType is set to an ACK address book.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-beijing</para>
@@ -525,11 +545,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
             }
 
             /// <summary>
-            /// <para>The relationship between multiple ECS tags. Valid values:</para>
-            /// <list type="bullet">
-            /// <item><description><b>or</b>: The relationship between multiple tags is OR. The public IP address of an ECS instance that matches any tag is added to the address book.</description></item>
-            /// <item><description><b>and</b>: The relationship between multiple tags is AND. The public IP address of an ECS instance that matches all tags is added to the address book.</description></item>
-            /// </list>
+            /// <para>The relationship between multiple ECS tags.</para>
             /// 
             /// <b>Example:</b>
             /// <para>and</para>

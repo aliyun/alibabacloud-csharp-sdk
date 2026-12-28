@@ -52,13 +52,14 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
         public List<string> AckNamespaces { get; set; }
 
         /// <summary>
-        /// <para>The list of addresses in the address book. Separate multiple addresses with commas (,). Separate the address and description of an address element with a space. You must configure this parameter when GroupType is set to <b>ip</b>, <b>port</b>, or <b>domain</b>.</para>
+        /// <para>The list of addresses in the address book. Separate multiple addresses with commas (,). Separate the address and its description with a space in each address element. You must configure this parameter when GroupType is set to <b>ip</b>, <b>port</b>, or <b>domain</b>.</para>
         /// <list type="bullet">
-        /// <item><description><para>When GroupType is set to <b>ip</b>, enter IP addresses in the address list. Example: 1.2.XX.XX/32 Development CIDR block,10.0.0.X/24,1.2.XX.XX/24 Test CIDR block.</para>
+        /// <item><description><para>When GroupType is set to <b>ip</b>, enter IP addresses in the address list. Example: 1.2.XX.XX/32 Development CIDR block, 10.0.0.X/24, 1.2.XX.XX/24 Test CIDR block.</para>
         /// </description></item>
-        /// <item><description><para>When GroupType is set to <b>port</b>, enter ports or port ranges in the address list. Example: 80/80 HTTP port,100/200,3306 Database port.</para>
+        /// <item><description><para>When GroupType is set to <b>port</b>, enter ports or port ranges in the address list. Example: 80 HTTP port, 100/200, 3306 Database port.</para>
+        /// <para>A single port is equivalent to a port range with the same start and end port. <b>80</b> and <b>80/80</b> represent the same port. In Cover mode, duplicate or equivalent entries are deduplicated, and only one entry is retained. In Append mode, appending an existing equivalent port results in a duplicate error. Ports are uniformly stored in the <b>start port/end port</b> format. When queried, a single port is returned as an interval with the same start and end port. For example, if you enter <b>80</b>, DescribeAddressBook returns <b>80/80</b>.</para>
         /// </description></item>
-        /// <item><description><para>When GroupType is set to <b>domain</b>, enter domain names in the address list. Example: demo1.aliyun.com Test domain name,demo2.aliyun.com,<a href="http://www.aliyun.com">www.aliyun.com</a> Alibaba Cloud official website.</para>
+        /// <item><description><para>When GroupType is set to <b>domain</b>, enter domain names in the address list. Example: demo1.aliyun.com Test domain name, demo2.aliyun.com, <a href="http://www.aliyun.com">www.aliyun.com</a> Alibaba Cloud official website.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -287,7 +288,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
                 public ModifyAddressBookRequestAssetRegionResourceTypesResourceTypeIpv6 Ipv6 { get; set; }
                 public class ModifyAddressBookRequestAssetRegionResourceTypesResourceTypeIpv6 : TeaModel {
                     /// <summary>
-                    /// <para>The AIGatewayEIPv6 asset type.</para>
+                    /// <para>The asset type: AIGatewayEIPv6.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>false</para>
@@ -297,7 +298,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
                     public bool? AiGatewayEIPv6 { get; set; }
 
                     /// <summary>
-                    /// <para>The AlbIPv6 asset type.</para>
+                    /// <para>The asset type: AlbIPv6.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>false</para>
@@ -307,7 +308,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
                     public bool? AlbIPv6 { get; set; }
 
                     /// <summary>
-                    /// <para>The ApigEIPv6 asset type.</para>
+                    /// <para>The asset type: ApigEIPv6.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>false</para>
@@ -317,7 +318,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
                     public bool? ApiGatewayEIPv6 { get; set; }
 
                     /// <summary>
-                    /// <para>The EcsIPv6 asset type.</para>
+                    /// <para>The asset type: EcsIPv6.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>false</para>
@@ -327,7 +328,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
                     public bool? EcsIPv6 { get; set; }
 
                     /// <summary>
-                    /// <para>The EniEIPv6 asset type.</para>
+                    /// <para>The asset type: EniEIPv6.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>false</para>
@@ -337,7 +338,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
                     public bool? EniEIPv6 { get; set; }
 
                     /// <summary>
-                    /// <para>The GaEIPv6 asset type.</para>
+                    /// <para>The asset type: GaEIPv6.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>false</para>
@@ -347,7 +348,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
                     public bool? GaEIPv6 { get; set; }
 
                     /// <summary>
-                    /// <para>The NlbIPv6 asset type.</para>
+                    /// <para>The asset type: NlbIPv6.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>false</para>
@@ -357,7 +358,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
                     public bool? NlbIPv6 { get; set; }
 
                     /// <summary>
-                    /// <para>The SlbIPv6 asset type.</para>
+                    /// <para>The asset type: SlbIPv6.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>false</para>
@@ -373,7 +374,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
         }
 
         /// <summary>
-        /// <para>Specifies whether the public IP addresses of Elastic Compute Service (ECS) instances that match a new tag are automatically added to the address book.</para>
+        /// <para>Specifies whether the feature is enabled to automatically add the public IP addresses of Elastic Compute Service (ECS) instances that match new labels to the address book.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -404,7 +405,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The dry run mode.</para>
+        /// <para>Specifies whether to perform a dry run.</para>
         /// </summary>
         [NameInMap("DryRun")]
         [Validation(Required=false)]
@@ -448,8 +449,8 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
         /// <summary>
         /// <para>The modification mode.</para>
         /// <remarks>
-        /// <para>When GroupType is set to <b>ip</b>, <b>ipv6</b>, <b>port</b>, or <b>domain</b>, if you do not configure this parameter, the <b>Cover</b> mode is used by default to modify the address book.
-        /// <notice>When GroupType is set to <b>tag</b>, this parameter must be left empty.</notice></para>
+        /// <para>When GroupType is set to <b>ip</b>, <b>ipv6</b>, <b>port</b>, or <b>domain</b>, if this parameter is not configured, the <b>Cover</b> mode is used by default to modify the address book.
+        /// Notice: When GroupType is set to <b>tag</b>, this parameter must be left empty.</notice></para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

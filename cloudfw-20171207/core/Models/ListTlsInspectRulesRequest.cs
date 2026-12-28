@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
 {
     public class ListTlsInspectRulesRequest : TeaModel {
         /// <summary>
-        /// <para>The firewall association status of the TLS inspection policy. Valid values:</para>
+        /// <para>The association status of the firewall for the TLS inspection policy. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>associated</b>: Associated.</description></item>
         /// <item><description><b>unassociated</b>: Unassociated.</description></item>
@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
         public string AssociationStatus { get; set; }
 
         /// <summary>
-        /// <para>The page number for paging during a paged query. Default value: 1.</para>
+        /// <para>The page number for the paging query. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -34,7 +34,22 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
         public int? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>The Settings for paging in a paged query, specifying the number of entries to return on each page. Default value: 20, which indicates 20 entries per page. Maximum value: 50.</para>
+        /// <para>The TLS inspection mode. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description><b>offload</b>: TLS offload decryption inspection (default).</description></item>
+        /// <item><description><b>certOnly</b>: Certificate inspection only. Service traffic is not decrypted.</description></item>
+        /// </list>
+        /// 
+        /// <b>Example:</b>
+        /// <para>offload</para>
+        /// </summary>
+        [NameInMap("InspectMode")]
+        [Validation(Required=false)]
+        public string InspectMode { get; set; }
+
+        /// <summary>
+        /// <para>The settings for the number of entries to return per page in a paging query.</para>
+        /// <para>Default value: 20, which indicates 20 entries per page. Maximum value: 50.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>

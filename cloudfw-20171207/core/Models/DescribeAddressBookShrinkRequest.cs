@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
 {
     public class DescribeAddressBookShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The list of member accounts for the asset address book.</para>
+        /// <para>The list of member accounts in the asset address book.</para>
         /// </summary>
         [NameInMap("AssetMemberUids")]
         [Validation(Required=false)]
         public string AssetMemberUidsShrink { get; set; }
 
         /// <summary>
-        /// <para>Queries address books that contain the specified port. This parameter takes effect only when the <b>GroupType</b> parameter is set to <b>port</b>.</para>
+        /// <para>The port contained in the address books to query. This parameter takes effect only when the <b>GroupType</b> parameter is set to <b>port</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>80</para>
@@ -27,8 +27,8 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
         public string ContainPort { get; set; }
 
         /// <summary>
-        /// <para>The page number in a paged query.</para>
-        /// <para>Default value: 1, which indicates that the first page of data is returned.</para>
+        /// <para>The Settings for the page number of the current page during paging in a paged query.</para>
+        /// <para>Default value: 1. This value indicates that data on the first page is returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
         /// <summary>
         /// <para>The type of the address book.</para>
         /// <remarks>
-        /// <para>If you do not set this parameter, IP address books and ECS tag-based address books are queried.</para>
+        /// <para>If you do not specify this parameter, IP address books and ECS tag-based address books are queried.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -61,11 +61,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
         public string GroupUuid { get; set; }
 
         /// <summary>
-        /// <para>The language type for the address book description. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description><b>en</b>: English.</description></item>
-        /// <item><description><b>zh</b>: Chinese (default).</description></item>
-        /// </list>
+        /// <para>The language of the address book description.</para>
         /// 
         /// <b>Example:</b>
         /// <para>zh</para>
@@ -75,8 +71,8 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The number of address books on each page in a paged query.</para>
-        /// <para>Default value: 10, which indicates that each page contains 10 results. Maximum value: 50.</para>
+        /// <para>The Settings for the number of address books contained on each page during paging in a paged query.</para>
+        /// <para>Default value: 10. This value indicates that 10 results are returned on each page. Maximum value: 50.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -86,7 +82,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
         public string PageSize { get; set; }
 
         /// <summary>
-        /// <para>The search condition. Enter the address book information that you want to query.</para>
+        /// <para>The search condition. Enter the information about the address book that you want to query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>192.0.XX.XX</para>

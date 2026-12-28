@@ -89,7 +89,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
             public string CertVerifyMode { get; set; }
 
             /// <summary>
-            /// <para>The matching mode for the custom domain name list. Valid values: exclusion (excludes the domain names in the list and performs TLS decryption only for the remaining domain names) and inclusion (performs TLS decryption only for the domain names in the list). An empty list does not exclude any custom domain names in exclusion mode, and does not decrypt any domain names in inclusion mode.</para>
+            /// <para>The matching mode for the custom domain name list. Valid values: exclusion (excludes the domain names in the list and performs TLS offloading only for the remaining domain names) and inclusion (performs TLS offloading only for the domain names in the list). An empty list does not exclude any custom domain names in exclusion mode, and does not offload any domain names in inclusion mode.</para>
             /// 
             /// <b>Example:</b>
             /// <para>exclusion</para>
@@ -99,14 +99,34 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
             public string DomainMatchMode { get; set; }
 
             /// <summary>
-            /// <para>The list of custom domain names configured for the policy, which are included or excluded based on DomainMatchMode. A maximum of 1,000 domain names can be configured. An empty list indicates that no custom domain names are configured.</para>
+            /// <para>The list of custom domain names configured for the policy. The domain names are included or excluded based on DomainMatchMode. A maximum of 1,000 domain names can be configured. An empty list indicates that no custom domain names are configured.</para>
             /// </summary>
             [NameInMap("Domains")]
             [Validation(Required=false)]
             public List<string> Domains { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to add built-in domain names to the TLS decryption exclusion list. Valid values: true (excludes built-in domain names) and false (does not automatically exclude built-in domain names). This parameter takes effect only when DomainMatchMode is set to exclusion.</para>
+            /// <para>The handling method of the policy for TLS connections that use Encrypted Client Hello (ECH). Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description><b>block</b>: Blocks the connection.</description></item>
+            /// <item><description><b>bypass</b>: Allows the connection and skips TLS inspection.
+            /// When InspectMode is set to offload, only block is supported.</description></item>
+            /// </list>
+            /// 
+            /// <b>Example:</b>
+            /// <para>block</para>
+            /// </summary>
+            [NameInMap("EchAction")]
+            [Validation(Required=false)]
+            public string EchAction { get; set; }
+
+            /// <summary>
+            /// <para>Specifies whether to add built-in domain names to the TLS offloading exclusion list. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description><b>true</b>: Excludes built-in domain names.</description></item>
+            /// <item><description><b>false</b>: Does not automatically exclude built-in domain names.
+            /// This parameter takes effect only when DomainMatchMode is set to exclusion.</description></item>
+            /// </list>
             /// </summary>
             [NameInMap("ExcludeBuiltInDomains")]
             [Validation(Required=false)]
@@ -123,7 +143,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
             public long? HandshakeFailBypassTtl { get; set; }
 
             /// <summary>
-            /// <para>The handling method for TLS handshake failures of the policy. Valid values: securityFirst (prioritizes security and disconnects the session) and businessFirst (prioritizes business and does not perform TLS decryption for subsequent requests within the bypass validity period).</para>
+            /// <para>The handling method for TLS handshake failures of the policy. Valid values: securityFirst (prioritizes security and disconnects the session) and businessFirst (prioritizes business and skips TLS offloading for subsequent requests within the bypass validity period).</para>
             /// 
             /// <b>Example:</b>
             /// <para>businessFirst</para>
@@ -131,6 +151,20 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
             [NameInMap("HandshakeFailPolicy")]
             [Validation(Required=false)]
             public string HandshakeFailPolicy { get; set; }
+
+            /// <summary>
+            /// <para>The TLS inspection mode. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description><b>offload</b>: TLS offload decryption inspection.</description></item>
+            /// <item><description><b>certOnly</b>: Certificate inspection only. Service traffic is not decrypted.</description></item>
+            /// </list>
+            /// 
+            /// <b>Example:</b>
+            /// <para>offload</para>
+            /// </summary>
+            [NameInMap("InspectMode")]
+            [Validation(Required=false)]
+            public string InspectMode { get; set; }
 
             /// <summary>
             /// <para>The timestamp when the policy was modified.</para>
@@ -143,7 +177,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
             public long? ModifyTime { get; set; }
 
             /// <summary>
-            /// <para>The firewall product to which the TLS inspection policy belongs. Valid values: cfw (Cloud Firewall) and afw (Agent firewall).</para>
+            /// <para>The firewall product to which the TLS inspection policy belongs. Valid values: cfw (Cloud Firewall) and afw (Agent Firewall).</para>
             /// 
             /// <b>Example:</b>
             /// <para>cfw</para>
@@ -153,7 +187,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
             public string Product { get; set; }
 
             /// <summary>
-            /// <para>The verification mode for the consistency between the SNI and the server certificate of the policy. Valid values: disable (disables verification), enable (returns the SAN information in the certificate to the client when they are inconsistent), and strict (disconnects the session when they are inconsistent). The strict mode requires CertVerifyMode to be set to enable.</para>
+            /// <para>The verification mode for the consistency between the SNI and the server certificate of the policy. Valid values: disable (disables verification), enable (returns the SAN information in the certificate to the client when inconsistent), and strict (disconnects the session when inconsistent). The strict mode requires CertVerifyMode to be set to enable.</para>
             /// 
             /// <b>Example:</b>
             /// <para>strict</para>
@@ -170,7 +204,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
             public List<string> Source { get; set; }
 
             /// <summary>
-            /// <para>The number of TLS inspection policy quotas consumed by the current policy, which is the sum of the quotas consumed by each scope in the policy. The number of quotas consumed by a single scope = Number of source addresses (IP addresses) × Number of destination addresses (CIDR blocks) × Number of source port ranges × Number of destination port ranges.</para>
+            /// <para>The number of TLS inspection policy specifications consumed by the current policy. This value is the sum of the specifications consumed by each scope in the policy. The number of specifications consumed by a single scope = Number of source addresses (IP addresses) × Number of destination addresses (CIDR blocks) × Number of source port ranges × Number of destination port ranges.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>

@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
 {
     public class AddAddressBookShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the ACK cluster connector. You can obtain the value from the following operation:</para>
+        /// <para>The ID of the ACK cluster connector. You can obtain the value from the following API operation:</para>
         /// <list type="bullet">
-        /// <item><description><a href="~~DescribeAckClusterConnectors~~">DescribeAckClusterConnectors</a>: Queries the list of ACK cluster connectors.</description></item>
+        /// <item><description><a href="~~DescribeAckClusterConnectors~~">DescribeAckClusterConnectors</a>: Lists ACK cluster connectors.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -25,7 +25,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
         /// <summary>
         /// <para>The list of ACK cluster pod labels.</para>
         /// <remarks>
-        /// <para>A maximum of 10 labels are supported.</para>
+        /// <para>A maximum of 10 labels can be specified.</para>
         /// </remarks>
         /// </summary>
         [NameInMap("AckLabels")]
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
         /// <summary>
         /// <para>The list of ACK cluster pod namespaces.</para>
         /// <remarks>
-        /// <para>A maximum of 10 namespaces are supported.</para>
+        /// <para>A maximum of 10 namespaces can be specified.</para>
         /// </remarks>
         /// </summary>
         [NameInMap("AckNamespaces")]
@@ -65,16 +65,17 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
         public List<string> AckNamespaces { get; set; }
 
         /// <summary>
-        /// <para>The list of addresses in the address book. Separate multiple addresses with commas (,). For each address element, separate the address and the description with a space.</para>
+        /// <para>The list of addresses in the address book. Separate multiple addresses with commas (,). In each address element, separate the address and the description with a space.</para>
         /// <remarks>
         /// <para>This parameter is required when GroupType is set to <c>ip</c>, <c>port</c>, or <c>domain</c>.</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description><para>When GroupType is set to <c>ip</c>, enter IP addresses in the address list. Example: 192.0.XX.XX/32 Development CIDR block,10.0.0.X/24,192.0.XX.XX/24 Test CIDR block.</para>
+        /// <item><description><para>When GroupType is set to <c>ip</c>, enter IP addresses in the address list. Example: 192.0.XX.XX/32 Development CIDR block, 10.0.0.X/24, 192.0.XX.XX/24 Test CIDR block.</para>
         /// </description></item>
-        /// <item><description><para>When GroupType is set to <c>port</c>, enter ports or port ranges in the address list. Example: 80 HTTP port,100/200,3306 Database port.</para>
+        /// <item><description><para>When GroupType is set to <c>port</c>, enter ports or port ranges in the address list. Example: 80 HTTP port, 100/200, 3306 Database port.</para>
+        /// <para>A single port is equivalent to a port range with the same start and end ports. For example, <c>80</c> and <c>80/80</c> represent the same port. Duplicate or equivalent formats in the same request are deduplicated, and only one is retained. Ports are stored in the <c>Start port/End port</c> format. When you query a single port, a range with the same start and end ports is returned. For example, if you enter <c>80</c>, DescribeAddressBook returns <c>80/80</c>.</para>
         /// </description></item>
-        /// <item><description><para>When GroupType is set to <c>domain</c>, enter domain names in the address list. Example: example.com Test domain name,aliyundoc.com,<a href="http://www.aliyun.com">www.aliyun.com</a> Alibaba Cloud official website.</para>
+        /// <item><description><para>When GroupType is set to <c>domain</c>, enter domain names in the address list. Example: example.com Test domain name, aliyundoc.com, <a href="http://www.aliyun.com">www.aliyun.com</a> Alibaba Cloud official website.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -100,7 +101,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
         public string AssetRegionResourceTypesShrink { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the address book is automatically updated to include the public IP addresses of Elastic Compute Service (ECS) instances that match new labels.</para>
+        /// <para>Specifies whether it is set to automatically add the public IP addresses of Elastic Compute Service (ECS) instances that match a new label to the address book.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -195,7 +196,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
         }
 
         /// <summary>
-        /// <para>The relationship between multiple ECS tags to be matched.</para>
+        /// <para>The relationship among multiple ECS tags to be matched.</para>
         /// 
         /// <b>Example:</b>
         /// <para>and</para>

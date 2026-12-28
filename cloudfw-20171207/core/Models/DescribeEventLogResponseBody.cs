@@ -33,7 +33,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
             /// <item><description><b>SSH</b></description></item>
             /// <item><description><b>SSL</b></description></item>
             /// <item><description><b>VNC</b></description></item>
-            /// <item><description><b>ANY</b> (all application types)</description></item>
+            /// <item><description><b>ANY</b>: All application types.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -61,12 +61,12 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
             /// <item><description><b>3</b>: Brute-force attack.</description></item>
             /// <item><description><b>4</b>: Scan.</description></item>
             /// <item><description><b>5</b>: Other.</description></item>
-            /// <item><description><b>6</b>: Information leak.</description></item>
+            /// <item><description><b>6</b>: Information leakage.</description></item>
             /// <item><description><b>7</b>: DoS attack.</description></item>
             /// <item><description><b>8</b>: Overflow attack.</description></item>
             /// <item><description><b>9</b>: Web attack.</description></item>
             /// <item><description><b>10</b>: Trojan backdoor.</description></item>
-            /// <item><description><b>11</b>: Virus and worm.</description></item>
+            /// <item><description><b>11</b>: Virus or worm.</description></item>
             /// <item><description><b>12</b>: Mining behavior.</description></item>
             /// <item><description><b>13</b>: Reverse shell.</description></item>
             /// </list>
@@ -113,7 +113,37 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
             public int? DstPort { get; set; }
 
             /// <summary>
-            /// <para>The matched content.</para>
+            /// <para>The TLS handshake result. This parameter is returned only when LogType is set to tls. Valid values: bypass, alert, and failed.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>failed</para>
+            /// </summary>
+            [NameInMap("HandleMsg")]
+            [Validation(Required=false)]
+            public string HandleMsg { get; set; }
+
+            /// <summary>
+            /// <para>The TLS handshake result. This parameter is returned only when LogType is set to tls. Valid values: bypass, alert, and failed.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>failed</para>
+            /// </summary>
+            [NameInMap("HandleRes")]
+            [Validation(Required=false)]
+            public string HandleRes { get; set; }
+
+            /// <summary>
+            /// <para>The TLS handshake result. This parameter is returned only when LogType is set to tls. Valid values: bypass, alert, and failed.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>failed</para>
+            /// </summary>
+            [NameInMap("HandshakeMsg")]
+            [Validation(Required=false)]
+            public string HandshakeMsg { get; set; }
+
+            /// <summary>
+            /// <para>The hit content.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="http://www.example.com">www.example.com</a></para>
@@ -123,7 +153,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
             public string HitContent { get; set; }
 
             /// <summary>
-            /// <para>The match type.</para>
+            /// <para>The hit type.</para>
             /// 
             /// <b>Example:</b>
             /// <para>domain</para>
@@ -202,7 +232,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
             public long? RuleSource { get; set; }
 
             /// <summary>
-            /// <para>The Server Name Indication (SNI) used when the TLS connection is established.</para>
+            /// <para>The SNI used when the TLS connection is established.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="http://www.example.com">www.example.com</a></para>
@@ -262,7 +292,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
             public string SslErrorMsg { get; set; }
 
             /// <summary>
-            /// <para>The TLS handshake result. For example, success indicates that the handshake is successful.</para>
+            /// <para>The TLS handshake result. For example, success indicates a successful handshake.</para>
             /// 
             /// <b>Example:</b>
             /// <para>success</para>
@@ -302,11 +332,11 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
             public string Url { get; set; }
 
             /// <summary>
-            /// <para>The severity level of the intrusion prevention event. Valid values:</para>
+            /// <para>The security level of the intrusion prevention event. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>1</b>: Low.</description></item>
-            /// <item><description><b>2</b>: Medium.</description></item>
-            /// <item><description><b>3</b>: High.</description></item>
+            /// <item><description><b>1</b>: Low risk.</description></item>
+            /// <item><description><b>2</b>: Medium risk.</description></item>
+            /// <item><description><b>3</b>: High risk.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
