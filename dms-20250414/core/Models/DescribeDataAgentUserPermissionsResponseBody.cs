@@ -58,7 +58,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
                 public List<string> DeniedColumns { get; set; }
 
                 /// <summary>
-                /// <para>The row filter condition for this row and column permission. For example, <c>month=\&quot;b\&quot;</c> indicates filtering by the month field. An empty value indicates that no row filtering is performed.</para>
+                /// <para>The row filter condition for this row and column permission. For example, <c>month=\&quot;b\&quot;</c> indicates filtering by the month field. An empty value indicates that no row filtering is applied.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>month=&quot;b&quot;</para>

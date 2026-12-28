@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
         public List<ListAgenticSqlExecutionHistoriesResponseBodyData> Data { get; set; }
         public class ListAgenticSqlExecutionHistoriesResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The ID of the actor. User IDs start with usr_, and agent IDs start with agt_.</para>
+            /// <para>The ID of the executor. User IDs start with usr_, and agent IDs start with agt_.</para>
             /// 
             /// <b>Example:</b>
             /// <para>usr_10001</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
             public string ActorId { get; set; }
 
             /// <summary>
-            /// <para>The name of the actor.</para>
+            /// <para>The name of the executor.</para>
             /// 
             /// <b>Example:</b>
             /// <para>demo-user</para>
@@ -37,11 +37,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
             public string ActorName { get; set; }
 
             /// <summary>
-            /// <para>The type of the actor. Valid values:</para>
-            /// <list type="bullet">
-            /// <item><description>HUMAN: User.</description></item>
-            /// <item><description>AGENT: Agent.</description></item>
-            /// </list>
+            /// <para>The type of the executor. Valid values: HUMAN, which indicates a user, and AGENT, which indicates an agent.</para>
             /// 
             /// <b>Example:</b>
             /// <para>HUMAN</para>
@@ -91,7 +87,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
             public string ApiName { get; set; }
 
             /// <summary>
-            /// <para>The catalog UUID to which this execution belongs.</para>
+            /// <para>The catalog UUID to which the current execution belongs.</para>
             /// 
             /// <b>Example:</b>
             /// <para>mc-HZ-OfjcNc2z***</para>
@@ -101,7 +97,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
             public string CatalogUuid { get; set; }
 
             /// <summary>
-            /// <para>The IP address of the client that initiated the execution, excluding the port. This parameter is empty in workflow scenarios or when not recorded.</para>
+            /// <para>The IP address of the client that initiated the execution, excluding the port. This parameter is empty in workflow scenarios or when the IP address is not recorded.</para>
             /// 
             /// <b>Example:</b>
             /// <para>203.0.113.10</para>
@@ -131,7 +127,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
             public string DatabaseSearchName { get; set; }
 
             /// <summary>
-            /// <para>The database UUID to which this execution belongs.</para>
+            /// <para>The database UUID to which the current execution belongs.</para>
             /// 
             /// <b>Example:</b>
             /// <para>md-HZ-fp9K7r***</para>
@@ -141,7 +137,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
             public string DatabaseUuid { get; set; }
 
             /// <summary>
-            /// <para>The error message when the execution fails.</para>
+            /// <para>The error message returned when the execution fails.</para>
             /// 
             /// <b>Example:</b>
             /// <para>syntax error</para>
@@ -161,12 +157,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
             public string ExecutedSql { get; set; }
 
             /// <summary>
-            /// <para>The execution status. Valid values:</para>
-            /// <list type="bullet">
-            /// <item><description>SUCCESS: The execution succeeded.</description></item>
-            /// <item><description>FAILED: The execution failed.</description></item>
-            /// <item><description>BLOCKED: The execution was blocked or not actually executed.</description></item>
-            /// </list>
+            /// <para>The execution status. Valid values: SUCCESS, FAILED, and BLOCKED. A value of BLOCKED indicates that the execution was intercepted or not actually executed.</para>
             /// 
             /// <b>Example:</b>
             /// <para>SUCCESS</para>
@@ -174,6 +165,16 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
             [NameInMap("ExecutionStatus")]
             [Validation(Required=false)]
             public string ExecutionStatus { get; set; }
+
+            /// <summary>
+            /// <para>The network type of the client for the current execution. Valid values: public, private, and internal. This parameter is empty when the network type is not recorded or cannot be identified. It is not inferred from the client IP address.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>public</para>
+            /// </summary>
+            [NameInMap("NetworkType")]
+            [Validation(Required=false)]
+            public string NetworkType { get; set; }
 
             /// <summary>
             /// <para>The original SQL statement.</para>
@@ -186,7 +187,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
             public string OriginalSql { get; set; }
 
             /// <summary>
-            /// <para>The query ID of this execution.</para>
+            /// <para>The query ID of the current execution.</para>
             /// 
             /// <b>Example:</b>
             /// <para>trace-10001</para>
@@ -206,11 +207,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
             public long? ReturnedRows { get; set; }
 
             /// <summary>
-            /// <para>The execution scenario. Valid values:</para>
-            /// <list type="bullet">
-            /// <item><description>AGENT_QUERY: The agent directly executes the SQL statement.</description></item>
-            /// <item><description>WORKFLOW_QUERY: The SQL statement is asynchronously executed through a workflow.</description></item>
-            /// </list>
+            /// <para>The execution scenario. Valid values: AGENT_QUERY, which indicates that an agent directly executes the SQL statement, and WORKFLOW_QUERY, which indicates that the SQL statement is asynchronously executed through a workflow.</para>
             /// 
             /// <b>Example:</b>
             /// <para>AGENT_QUERY</para>
@@ -282,11 +279,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request is successful. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description>true: The request is successful.</description></item>
-        /// <item><description>false: The request fails.</description></item>
-        /// </list>
+        /// <para>Indicates whether the request is successful. Valid values: true and false.</para>
         /// </summary>
         [NameInMap("Success")]
         [Validation(Required=false)]

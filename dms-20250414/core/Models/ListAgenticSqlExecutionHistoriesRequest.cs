@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
 {
     public class ListAgenticSqlExecutionHistoriesRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the actor. User IDs start with usr_, and agent IDs start with agt_. If you do not specify this parameter, a user queries their own execution history and the execution history of their agents, while an agent queries only its own execution history. If you specify this parameter, exact match is applied, and the value must be the ID of the current user or an agent owned by the current user.</para>
+        /// <para>The ID of the executor. User IDs start with usr_, and agent IDs start with agt_. If you do not specify this parameter, a user queries their own executions and those of their agents, while an agent queries only its own executions. If you specify this parameter, exact matching is applied, and the value must be the ID of the current user or an agent owned by the current user.</para>
         /// 
         /// <b>Example:</b>
         /// <para>usr_10001</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
         public string ActorId { get; set; }
 
         /// <summary>
-        /// <para>The name of the actor for exact match.</para>
+        /// <para>The name of the executor for exact matching.</para>
         /// 
         /// <b>Example:</b>
         /// <para>demo-user</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
         public string ActorName { get; set; }
 
         /// <summary>
-        /// <para>The type of the actor for exact match. Valid values: HUMAN and AGENT.</para>
+        /// <para>The type of the executor for exact matching. Valid values: HUMAN and AGENT.</para>
         /// 
         /// <b>Example:</b>
         /// <para>HUMAN</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
         public string ActorType { get; set; }
 
         /// <summary>
-        /// <para>The catalog UUID for exact match. You can obtain it by calling ListAgenticCatalog or SearchAgenticCatalog.</para>
+        /// <para>The catalog UUID for exact matching. You can obtain this value by calling ListAgenticCatalog or SearchAgenticCatalog.</para>
         /// 
         /// <b>Example:</b>
         /// <para>mc-HZ-OfjcNc2z***</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
         public string CatalogUuid { get; set; }
 
         /// <summary>
-        /// <para>The database UUID for exact match. You can obtain it by calling ListAgenticDatabase or SearchAgenticDatabase.</para>
+        /// <para>The database UUID for exact matching. You can obtain this value by calling ListAgenticDatabase or SearchAgenticDatabase.</para>
         /// 
         /// <b>Example:</b>
         /// <para>md-HZ-fp9K7r***</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
         public string DatabaseUuid { get; set; }
 
         /// <summary>
-        /// <para>The end time of the query. Format: yyyy-MM-dd HH:mm:ss. If you do not specify this parameter, the default end time is the current time. If the format cannot be parsed or the end time is earlier than the start time, the request fails.</para>
+        /// <para>The end time of the query. Format: yyyy-MM-dd HH:mm:ss. If you do not specify this parameter, the default value is the current time. If the format cannot be parsed or the end time is earlier than the start time, the request fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2026-06-01 00:00:00</para>
@@ -80,12 +80,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
         public int? Page { get; set; }
 
         /// <summary>
-        /// <para>The execution scenario for exact match. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description>AGENT_QUERY: The agent directly executes the SQL statement.</description></item>
-        /// <item><description>WORKFLOW_QUERY: The SQL statement is asynchronously executed through a workflow.
-        /// If you do not specify this parameter, both scenarios are queried.</description></item>
-        /// </list>
+        /// <para>The execution scenario for exact matching. Valid values: AGENT_QUERY, which indicates that an agent directly executes the SQL statement, and WORKFLOW_QUERY, which indicates that the SQL statement is asynchronously executed through a workflow. If you do not specify this parameter, both scenarios are queried.</para>
         /// 
         /// <b>Example:</b>
         /// <para>AGENT_QUERY</para>
@@ -105,7 +100,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
         public int? Size { get; set; }
 
         /// <summary>
-        /// <para>The keyword for fuzzy matching against the original SQL statement.</para>
+        /// <para>The keyword for fuzzy matching based on the original SQL statement.</para>
         /// 
         /// <b>Example:</b>
         /// <para>SELECT</para>
@@ -115,7 +110,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
         public string SqlKeyword { get; set; }
 
         /// <summary>
-        /// <para>The SQL type for exact match.</para>
+        /// <para>The SQL type for exact matching.</para>
         /// 
         /// <b>Example:</b>
         /// <para>SELECT</para>

@@ -225,6 +225,14 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
 
         /// <summary>
         /// <b>Example:</b>
+        /// <para>1</para>
+        /// </summary>
+        [NameInMap("VersionNo")]
+        [Validation(Required=false)]
+        public string VersionNo { get; set; }
+
+        /// <summary>
+        /// <b>Example:</b>
         /// <para>vpc-example</para>
         /// </summary>
         [NameInMap("VpcId")]
