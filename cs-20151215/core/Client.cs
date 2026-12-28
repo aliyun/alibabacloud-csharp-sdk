@@ -5767,6 +5767,124 @@ namespace AlibabaCloud.SDK.CS20151215
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Deletes a specified session based on the session ID. After the session is deleted, it no longer appears in the session list.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteSessionRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteSessionResponse
+        /// </returns>
+        public DeleteSessionResponse DeleteSessionWithOptions(string SessionID, DeleteSessionRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DeleteSession",
+                Version = "2015-12-15",
+                Protocol = "HTTPS",
+                Pathname = "/intelligence/sessions/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(SessionID),
+                Method = "DELETE",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DeleteSessionResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes a specified session based on the session ID. After the session is deleted, it no longer appears in the session list.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteSessionRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteSessionResponse
+        /// </returns>
+        public async Task<DeleteSessionResponse> DeleteSessionWithOptionsAsync(string SessionID, DeleteSessionRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DeleteSession",
+                Version = "2015-12-15",
+                Protocol = "HTTPS",
+                Pathname = "/intelligence/sessions/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(SessionID),
+                Method = "DELETE",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DeleteSessionResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes a specified session based on the session ID. After the session is deleted, it no longer appears in the session list.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteSessionRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteSessionResponse
+        /// </returns>
+        public DeleteSessionResponse DeleteSession(string SessionID, DeleteSessionRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return DeleteSessionWithOptions(SessionID, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes a specified session based on the session ID. After the session is deleted, it no longer appears in the session list.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteSessionRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteSessionResponse
+        /// </returns>
+        public async Task<DeleteSessionResponse> DeleteSessionAsync(string SessionID, DeleteSessionRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await DeleteSessionWithOptionsAsync(SessionID, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Deletes an orchestration template that is no longer needed.</para>
         /// </summary>
         /// 
@@ -11263,6 +11381,262 @@ namespace AlibabaCloud.SDK.CS20151215
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             Dictionary<string, string> headers = new Dictionary<string, string>(){};
             return await DescribeResourcesDeleteProtectionWithOptionsAsync(ClusterId, ResourceType, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the session title, mode, context, and summary based on the session ID. To view historical messages, call DescribeSessionMessages.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeSessionRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeSessionResponse
+        /// </returns>
+        public DescribeSessionResponse DescribeSessionWithOptions(string SessionID, DescribeSessionRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DescribeSession",
+                Version = "2015-12-15",
+                Protocol = "HTTPS",
+                Pathname = "/intelligence/sessions/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(SessionID),
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DescribeSessionResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the session title, mode, context, and summary based on the session ID. To view historical messages, call DescribeSessionMessages.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeSessionRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeSessionResponse
+        /// </returns>
+        public async Task<DescribeSessionResponse> DescribeSessionWithOptionsAsync(string SessionID, DescribeSessionRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DescribeSession",
+                Version = "2015-12-15",
+                Protocol = "HTTPS",
+                Pathname = "/intelligence/sessions/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(SessionID),
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DescribeSessionResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the session title, mode, context, and summary based on the session ID. To view historical messages, call DescribeSessionMessages.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeSessionRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeSessionResponse
+        /// </returns>
+        public DescribeSessionResponse DescribeSession(string SessionID, DescribeSessionRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return DescribeSessionWithOptions(SessionID, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the session title, mode, context, and summary based on the session ID. To view historical messages, call DescribeSessionMessages.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeSessionRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeSessionResponse
+        /// </returns>
+        public async Task<DescribeSessionResponse> DescribeSessionAsync(string SessionID, DescribeSessionRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await DescribeSessionWithOptionsAsync(SessionID, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries historical messages by session ID. If max_results and next_token are not specified, all visible messages are returned. In a paging query, the most recent messages are returned first, and messages on each page are sorted in chronological order.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeSessionMessagesRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeSessionMessagesResponse
+        /// </returns>
+        public DescribeSessionMessagesResponse DescribeSessionMessagesWithOptions(string SessionID, DescribeSessionMessagesRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                query["max_results"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                query["next_token"] = request.NextToken;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DescribeSessionMessages",
+                Version = "2015-12-15",
+                Protocol = "HTTPS",
+                Pathname = "/intelligence/sessions/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(SessionID) + "/messages",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DescribeSessionMessagesResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries historical messages by session ID. If max_results and next_token are not specified, all visible messages are returned. In a paging query, the most recent messages are returned first, and messages on each page are sorted in chronological order.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeSessionMessagesRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeSessionMessagesResponse
+        /// </returns>
+        public async Task<DescribeSessionMessagesResponse> DescribeSessionMessagesWithOptionsAsync(string SessionID, DescribeSessionMessagesRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                query["max_results"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                query["next_token"] = request.NextToken;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DescribeSessionMessages",
+                Version = "2015-12-15",
+                Protocol = "HTTPS",
+                Pathname = "/intelligence/sessions/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(SessionID) + "/messages",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DescribeSessionMessagesResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries historical messages by session ID. If max_results and next_token are not specified, all visible messages are returned. In a paging query, the most recent messages are returned first, and messages on each page are sorted in chronological order.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeSessionMessagesRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeSessionMessagesResponse
+        /// </returns>
+        public DescribeSessionMessagesResponse DescribeSessionMessages(string SessionID, DescribeSessionMessagesRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return DescribeSessionMessagesWithOptions(SessionID, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries historical messages by session ID. If max_results and next_token are not specified, all visible messages are returned. In a paging query, the most recent messages are returned first, and messages on each page are sorted in chronological order.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeSessionMessagesRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeSessionMessagesResponse
+        /// </returns>
+        public async Task<DescribeSessionMessagesResponse> DescribeSessionMessagesAsync(string SessionID, DescribeSessionMessagesRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await DescribeSessionMessagesWithOptionsAsync(SessionID, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
