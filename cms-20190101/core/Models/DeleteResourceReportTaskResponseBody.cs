@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the deletion was successful. A value of <c>true</c> indicates that the deletion was successful, and a value of <c>false</c> indicates that the deletion failed.</para>
+        /// <para>Indicates whether the deletion is successful. A value of <c>true</c> indicates that the deletion is successful, and a value of <c>false</c> indicates that the deletion fails.</para>
         /// </summary>
         [NameInMap("Success")]
         [Validation(Required=false)]

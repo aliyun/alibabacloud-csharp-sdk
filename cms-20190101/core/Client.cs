@@ -90,6 +90,134 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Activates the corresponding alert notification method by using the site identifier and verification code.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ActiveContactChannelRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ActiveContactChannelResponse
+        /// </returns>
+        public ActiveContactChannelResponse ActiveContactChannelWithOptions(ActiveContactChannelRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ActiveCode))
+            {
+                query["ActiveCode"] = request.ActiveCode;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Channel))
+            {
+                query["Channel"] = request.Channel;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ActiveContactChannel",
+                Version = "2019-01-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ActiveContactChannelResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Activates the corresponding alert notification method by using the site identifier and verification code.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ActiveContactChannelRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ActiveContactChannelResponse
+        /// </returns>
+        public async Task<ActiveContactChannelResponse> ActiveContactChannelWithOptionsAsync(ActiveContactChannelRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ActiveCode))
+            {
+                query["ActiveCode"] = request.ActiveCode;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Channel))
+            {
+                query["Channel"] = request.Channel;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ActiveContactChannel",
+                Version = "2019-01-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ActiveContactChannelResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Activates the corresponding alert notification method by using the site identifier and verification code.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ActiveContactChannelRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ActiveContactChannelResponse
+        /// </returns>
+        public ActiveContactChannelResponse ActiveContactChannel(ActiveContactChannelRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return ActiveContactChannelWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Activates the corresponding alert notification method by using the site identifier and verification code.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ActiveContactChannelRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ActiveContactChannelResponse
+        /// </returns>
+        public async Task<ActiveContactChannelResponse> ActiveContactChannelAsync(ActiveContactChannelRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await ActiveContactChannelWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Attaches tags to a specified application group.</para>
         /// </summary>
         /// 
@@ -3986,7 +4114,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>用户在云监控注册其他云的AK信息</para>
+        /// <para>Registers third-party cloud access keys in CloudMonitor, creates an access record, and returns the record ID and desensitized key information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4052,7 +4180,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>用户在云监控注册其他云的AK信息</para>
+        /// <para>Registers third-party cloud access keys in CloudMonitor, creates an access record, and returns the record ID and desensitized key information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4118,7 +4246,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>用户在云监控注册其他云的AK信息</para>
+        /// <para>Registers third-party cloud access keys in CloudMonitor, creates an access record, and returns the record ID and desensitized key information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4136,7 +4264,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>用户在云监控注册其他云的AK信息</para>
+        /// <para>Registers third-party cloud access keys in CloudMonitor, creates an access record, and returns the record ID and desensitized key information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4362,6 +4490,126 @@ namespace AlibabaCloud.SDK.Cms20190101
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await CursorWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Dissociates an alert from a notification policy.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteAlertStrategyRelationRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteAlertStrategyRelationResponse
+        /// </returns>
+        public DeleteAlertStrategyRelationResponse DeleteAlertStrategyRelationWithOptions(DeleteAlertStrategyRelationRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AlertName))
+            {
+                query["AlertName"] = request.AlertName;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DeleteAlertStrategyRelation",
+                Version = "2019-01-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DeleteAlertStrategyRelationResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Dissociates an alert from a notification policy.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteAlertStrategyRelationRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteAlertStrategyRelationResponse
+        /// </returns>
+        public async Task<DeleteAlertStrategyRelationResponse> DeleteAlertStrategyRelationWithOptionsAsync(DeleteAlertStrategyRelationRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AlertName))
+            {
+                query["AlertName"] = request.AlertName;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DeleteAlertStrategyRelation",
+                Version = "2019-01-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DeleteAlertStrategyRelationResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Dissociates an alert from a notification policy.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteAlertStrategyRelationRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteAlertStrategyRelationResponse
+        /// </returns>
+        public DeleteAlertStrategyRelationResponse DeleteAlertStrategyRelation(DeleteAlertStrategyRelationRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return DeleteAlertStrategyRelationWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Dissociates an alert from a notification policy.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteAlertStrategyRelationRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteAlertStrategyRelationResponse
+        /// </returns>
+        public async Task<DeleteAlertStrategyRelationResponse> DeleteAlertStrategyRelationAsync(DeleteAlertStrategyRelationRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await DeleteAlertStrategyRelationWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -7562,7 +7810,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a specified resource report task by task UUID. The API rejects the deletion if the task is running or has succeeded.</para>
+        /// <para>Deletes a specified resource report task based on the task UUID. The API rejects the deletion if the task is running or has succeeded.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7604,7 +7852,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a specified resource report task by task UUID. The API rejects the deletion if the task is running or has succeeded.</para>
+        /// <para>Deletes a specified resource report task based on the task UUID. The API rejects the deletion if the task is running or has succeeded.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7646,7 +7894,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a specified resource report task by task UUID. The API rejects the deletion if the task is running or has succeeded.</para>
+        /// <para>Deletes a specified resource report task based on the task UUID. The API rejects the deletion if the task is running or has succeeded.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7664,7 +7912,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a specified resource report task by task UUID. The API rejects the deletion if the task is running or has succeeded.</para>
+        /// <para>Deletes a specified resource report task based on the task UUID. The API rejects the deletion if the task is running or has succeeded.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9154,6 +9402,126 @@ namespace AlibabaCloud.SDK.Cms20190101
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await DescribeAlertLogListWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries association records by alert rule name to retrieve the corresponding notification policy UUID.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeAlertStrategyRelationAttributeRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeAlertStrategyRelationAttributeResponse
+        /// </returns>
+        public DescribeAlertStrategyRelationAttributeResponse DescribeAlertStrategyRelationAttributeWithOptions(DescribeAlertStrategyRelationAttributeRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AlertName))
+            {
+                query["AlertName"] = request.AlertName;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DescribeAlertStrategyRelationAttribute",
+                Version = "2019-01-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DescribeAlertStrategyRelationAttributeResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries association records by alert rule name to retrieve the corresponding notification policy UUID.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeAlertStrategyRelationAttributeRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeAlertStrategyRelationAttributeResponse
+        /// </returns>
+        public async Task<DescribeAlertStrategyRelationAttributeResponse> DescribeAlertStrategyRelationAttributeWithOptionsAsync(DescribeAlertStrategyRelationAttributeRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AlertName))
+            {
+                query["AlertName"] = request.AlertName;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DescribeAlertStrategyRelationAttribute",
+                Version = "2019-01-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DescribeAlertStrategyRelationAttributeResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries association records by alert rule name to retrieve the corresponding notification policy UUID.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeAlertStrategyRelationAttributeRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeAlertStrategyRelationAttributeResponse
+        /// </returns>
+        public DescribeAlertStrategyRelationAttributeResponse DescribeAlertStrategyRelationAttribute(DescribeAlertStrategyRelationAttributeRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return DescribeAlertStrategyRelationAttributeWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries association records by alert rule name to retrieve the corresponding notification policy UUID.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeAlertStrategyRelationAttributeRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeAlertStrategyRelationAttributeResponse
+        /// </returns>
+        public async Task<DescribeAlertStrategyRelationAttributeResponse> DescribeAlertStrategyRelationAttributeAsync(DescribeAlertStrategyRelationAttributeRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await DescribeAlertStrategyRelationAttributeWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -12438,6 +12806,158 @@ namespace AlibabaCloud.SDK.Cms20190101
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await DescribeHybridMonitorTaskListWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Performs a paging query on instances protected by an intelligent protection task. You can filter the instances by task ID, instance ID, and protection type, and retrieve the protection status of each instance.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeIntelligentGuardTaskInstanceRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeIntelligentGuardTaskInstanceResponse
+        /// </returns>
+        public DescribeIntelligentGuardTaskInstanceResponse DescribeIntelligentGuardTaskInstanceWithOptions(DescribeIntelligentGuardTaskInstanceRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.GuardType))
+            {
+                query["GuardType"] = request.GuardType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceId))
+            {
+                query["InstanceId"] = request.InstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageNumber))
+            {
+                query["PageNumber"] = request.PageNumber;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
+            {
+                query["PageSize"] = request.PageSize;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TaskId))
+            {
+                query["TaskId"] = request.TaskId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DescribeIntelligentGuardTaskInstance",
+                Version = "2019-01-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DescribeIntelligentGuardTaskInstanceResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Performs a paging query on instances protected by an intelligent protection task. You can filter the instances by task ID, instance ID, and protection type, and retrieve the protection status of each instance.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeIntelligentGuardTaskInstanceRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeIntelligentGuardTaskInstanceResponse
+        /// </returns>
+        public async Task<DescribeIntelligentGuardTaskInstanceResponse> DescribeIntelligentGuardTaskInstanceWithOptionsAsync(DescribeIntelligentGuardTaskInstanceRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.GuardType))
+            {
+                query["GuardType"] = request.GuardType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceId))
+            {
+                query["InstanceId"] = request.InstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageNumber))
+            {
+                query["PageNumber"] = request.PageNumber;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
+            {
+                query["PageSize"] = request.PageSize;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TaskId))
+            {
+                query["TaskId"] = request.TaskId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DescribeIntelligentGuardTaskInstance",
+                Version = "2019-01-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DescribeIntelligentGuardTaskInstanceResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Performs a paging query on instances protected by an intelligent protection task. You can filter the instances by task ID, instance ID, and protection type, and retrieve the protection status of each instance.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeIntelligentGuardTaskInstanceRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeIntelligentGuardTaskInstanceResponse
+        /// </returns>
+        public DescribeIntelligentGuardTaskInstanceResponse DescribeIntelligentGuardTaskInstance(DescribeIntelligentGuardTaskInstanceRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return DescribeIntelligentGuardTaskInstanceWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Performs a paging query on instances protected by an intelligent protection task. You can filter the instances by task ID, instance ID, and protection type, and retrieve the protection status of each instance.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeIntelligentGuardTaskInstanceRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeIntelligentGuardTaskInstanceResponse
+        /// </returns>
+        public async Task<DescribeIntelligentGuardTaskInstanceResponse> DescribeIntelligentGuardTaskInstanceAsync(DescribeIntelligentGuardTaskInstanceRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await DescribeIntelligentGuardTaskInstanceWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -16910,6 +17430,150 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Lists alert policies.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeNotificationStrategyListRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeNotificationStrategyListResponse
+        /// </returns>
+        public DescribeNotificationStrategyListResponse DescribeNotificationStrategyListWithOptions(DescribeNotificationStrategyListRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Name))
+            {
+                query["Name"] = request.Name;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Page))
+            {
+                query["Page"] = request.Page;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
+            {
+                query["PageSize"] = request.PageSize;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Uuid))
+            {
+                query["Uuid"] = request.Uuid;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DescribeNotificationStrategyList",
+                Version = "2019-01-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DescribeNotificationStrategyListResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Lists alert policies.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeNotificationStrategyListRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeNotificationStrategyListResponse
+        /// </returns>
+        public async Task<DescribeNotificationStrategyListResponse> DescribeNotificationStrategyListWithOptionsAsync(DescribeNotificationStrategyListRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Name))
+            {
+                query["Name"] = request.Name;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Page))
+            {
+                query["Page"] = request.Page;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
+            {
+                query["PageSize"] = request.PageSize;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Uuid))
+            {
+                query["Uuid"] = request.Uuid;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DescribeNotificationStrategyList",
+                Version = "2019-01-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DescribeNotificationStrategyListResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Lists alert policies.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeNotificationStrategyListRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeNotificationStrategyListResponse
+        /// </returns>
+        public DescribeNotificationStrategyListResponse DescribeNotificationStrategyList(DescribeNotificationStrategyListRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return DescribeNotificationStrategyListWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Lists alert policies.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeNotificationStrategyListRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeNotificationStrategyListResponse
+        /// </returns>
+        public async Task<DescribeNotificationStrategyListResponse> DescribeNotificationStrategyListAsync(DescribeNotificationStrategyListRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await DescribeNotificationStrategyListWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Call the DescribeProductResourceTagKeyList operation to query all tag keys of cloud resources in a specified region.</para>
         /// </summary>
         /// 
@@ -21326,7 +21990,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>获取拨测使用的文件的上传URL</para>
+        /// <para>Retrieves the OSS pre-signed upload URL for a synthetic monitoring file and returns the file name generated by the server.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21372,7 +22036,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>获取拨测使用的文件的上传URL</para>
+        /// <para>Retrieves the OSS pre-signed upload URL for a synthetic monitoring file and returns the file name generated by the server.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21418,7 +22082,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>获取拨测使用的文件的上传URL</para>
+        /// <para>Retrieves the OSS pre-signed upload URL for a synthetic monitoring file and returns the file name generated by the server.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21436,7 +22100,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>获取拨测使用的文件的上传URL</para>
+        /// <para>Retrieves the OSS pre-signed upload URL for a synthetic monitoring file and returns the file name generated by the server.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -23610,6 +24274,134 @@ namespace AlibabaCloud.SDK.Cms20190101
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await OpenCmsServiceWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>upsert 报警通知策略关联</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// PutAlertStrategyRelationRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// PutAlertStrategyRelationResponse
+        /// </returns>
+        public PutAlertStrategyRelationResponse PutAlertStrategyRelationWithOptions(PutAlertStrategyRelationRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AlertName))
+            {
+                query["AlertName"] = request.AlertName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StrategyUuid))
+            {
+                query["StrategyUuid"] = request.StrategyUuid;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "PutAlertStrategyRelation",
+                Version = "2019-01-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<PutAlertStrategyRelationResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>upsert 报警通知策略关联</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// PutAlertStrategyRelationRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// PutAlertStrategyRelationResponse
+        /// </returns>
+        public async Task<PutAlertStrategyRelationResponse> PutAlertStrategyRelationWithOptionsAsync(PutAlertStrategyRelationRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AlertName))
+            {
+                query["AlertName"] = request.AlertName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StrategyUuid))
+            {
+                query["StrategyUuid"] = request.StrategyUuid;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "PutAlertStrategyRelation",
+                Version = "2019-01-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<PutAlertStrategyRelationResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>upsert 报警通知策略关联</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// PutAlertStrategyRelationRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// PutAlertStrategyRelationResponse
+        /// </returns>
+        public PutAlertStrategyRelationResponse PutAlertStrategyRelation(PutAlertStrategyRelationRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return PutAlertStrategyRelationWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>upsert 报警通知策略关联</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// PutAlertStrategyRelationRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// PutAlertStrategyRelationResponse
+        /// </returns>
+        public async Task<PutAlertStrategyRelationResponse> PutAlertStrategyRelationAsync(PutAlertStrategyRelationRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await PutAlertStrategyRelationWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -27206,7 +27998,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Checks and registers the uploaded CA certificate file for site monitoring after the upload is complete.</para>
+        /// <para>Checks and registers the uploaded CA certificate file for site monitoring after the file is uploaded.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -27252,7 +28044,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Checks and registers the uploaded CA certificate file for site monitoring after the upload is complete.</para>
+        /// <para>Checks and registers the uploaded CA certificate file for site monitoring after the file is uploaded.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -27298,7 +28090,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Checks and registers the uploaded CA certificate file for site monitoring after the upload is complete.</para>
+        /// <para>Checks and registers the uploaded CA certificate file for site monitoring after the file is uploaded.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -27316,7 +28108,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Checks and registers the uploaded CA certificate file for site monitoring after the upload is complete.</para>
+        /// <para>Checks and registers the uploaded CA certificate file for site monitoring after the file is uploaded.</para>
         /// </summary>
         /// 
         /// <param name="request">

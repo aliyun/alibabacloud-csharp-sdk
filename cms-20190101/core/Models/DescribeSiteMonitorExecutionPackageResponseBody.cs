@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
             public List<DescribeSiteMonitorExecutionPackageResponseBodyDataUrls> Urls { get; set; }
             public class DescribeSiteMonitorExecutionPackageResponseBodyDataUrls : TeaModel {
                 /// <summary>
-                /// <para>The download link for the packet capture file.</para>
+                /// <para>The download link for a packet capture file.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para><a href="https://packet-download.docs.example.com/site-monitor/execution.pcap">https://packet-download.docs.example.com/site-monitor/execution.pcap</a></para>
@@ -38,7 +38,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request, which is used to troubleshoot issues.</para>
+        /// <para>The ID of the request. You can use the ID to troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>A701C2B3-945D-472A-93CB-5EF617D890AB</para>
@@ -48,7 +48,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the API request was processed successfully. A value of true indicates success, and a value of false indicates failure. The download links for the packet capture files are returned in Data.Urls.</para>
+        /// <para>Indicates whether the request was processed successfully. A value of true indicates success, and a value of false indicates failure. The download links for the packet capture files are returned in Data.Urls.</para>
         /// </summary>
         [NameInMap("Success")]
         [Validation(Required=false)]

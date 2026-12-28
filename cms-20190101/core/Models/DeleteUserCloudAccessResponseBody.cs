@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
 {
     public class DeleteUserCloudAccessResponseBody : TeaModel {
         /// <summary>
-        /// <para>The business return code. <c>200</c> is returned if the deletion is successful.</para>
+        /// <para>The business return code. <c>200</c> is returned if the deletion succeeds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The operation result message. <c>success</c> is returned if the deletion is successful, and an error message is returned if the deletion fails.</para>
+        /// <para>The operation result message. <c>success</c> is returned if the deletion succeeds, and an error message is returned if the deletion fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>

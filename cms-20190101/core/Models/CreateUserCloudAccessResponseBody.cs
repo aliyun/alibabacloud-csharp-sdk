@@ -10,6 +10,8 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
 {
     public class CreateUserCloudAccessResponseBody : TeaModel {
         /// <summary>
+        /// <para>The business status code for this call. <c>200</c> indicates that the call succeeded.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>200</para>
         /// </summary>
@@ -17,19 +19,26 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         [Validation(Required=false)]
         public string Code { get; set; }
 
+        /// <summary>
+        /// <para>The third-party cloud access record returned after a successful call.</para>
+        /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public CreateUserCloudAccessResponseBodyData Data { get; set; }
         public class CreateUserCloudAccessResponseBodyData : TeaModel {
             /// <summary>
+            /// <para>The description provided when the access record was created.</para>
+            /// 
             /// <b>Example:</b>
-            /// <para>AWS 业务监控接入</para>
+            /// <para>AWS business monitoring access</para>
             /// </summary>
             [NameInMap("CloudAccessDesc")]
             [Validation(Required=false)]
             public string CloudAccessDesc { get; set; }
 
             /// <summary>
+            /// <para>The ID assigned by CloudMonitor to the new access record.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>uoo5ql3lmh1hnbditdlpsl3026</para>
             /// </summary>
@@ -38,6 +47,8 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
             public string CloudAccessId { get; set; }
 
             /// <summary>
+            /// <para>The desensitized display value of the third-party cloud AccessKey ID.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>AKI***LE</para>
             /// </summary>
@@ -46,6 +57,8 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
             public string CloudAccessKeyIdDigest { get; set; }
 
             /// <summary>
+            /// <para>The desensitized display value of the third-party cloud AccessKey Secret.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>wJa***EY</para>
             /// </summary>
@@ -54,6 +67,8 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
             public string CloudAccessSecretDigest { get; set; }
 
             /// <summary>
+            /// <para>The identifier of the third-party cloud vendor specified when the access record was created.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>aws</para>
             /// </summary>
@@ -62,6 +77,8 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
             public string CloudType { get; set; }
 
             /// <summary>
+            /// <para>The identifier of the third-party cloud user corresponding to this access record.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>123456</para>
             /// </summary>
@@ -70,6 +87,8 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
             public string CloudUserId { get; set; }
 
             /// <summary>
+            /// <para>The region ID of the Alibaba Cloud KMS master key used when the access record was created.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>cn-hangzhou</para>
             /// </summary>
@@ -78,6 +97,8 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
             public string KmsKeyRegion { get; set; }
 
             /// <summary>
+            /// <para>The desensitized value of the Alibaba Cloud KMS master key ID used when the access record was created.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>d20***fe930</para>
             /// </summary>
@@ -88,6 +109,8 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         }
 
         /// <summary>
+        /// <para>The result message for this call. <c>success</c> is returned if the call succeeds.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>success</para>
         /// </summary>
@@ -96,6 +119,8 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string Message { get; set; }
 
         /// <summary>
+        /// <para>Id of the request</para>
+        /// 
         /// <b>Example:</b>
         /// <para>f12ab3e8-76a9-4f2b-8c10-2d31ae479006</para>
         /// </summary>
@@ -104,6 +129,8 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string RequestId { get; set; }
 
         /// <summary>
+        /// <para>Indicates whether the call succeeded. <c>true</c> indicates success, and <c>false</c> indicates failure.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>true</para>
         /// </summary>

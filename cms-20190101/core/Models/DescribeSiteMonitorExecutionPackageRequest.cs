@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
 {
     public class DescribeSiteMonitorExecutionPackageRequest : TeaModel {
         /// <summary>
-        /// <para>The end time of the query interval, specified as a UNIX timestamp in milliseconds. If either StartTime or EndTime is not specified, the data from the last 10 minutes is queried.</para>
+        /// <para>The end time of the query time range, specified as a UNIX timestamp in milliseconds. If either StartTime or EndTime is not specified, the data of the last 10 minutes is queried.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1798011060000</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string ProbeIp { get; set; }
 
         /// <summary>
-        /// <para>The start time of the query interval, specified as a UNIX timestamp in milliseconds. If either StartTime or EndTime is not specified, the data from the last 10 minutes is queried.</para>
+        /// <para>The start time of the query time range, specified as a UNIX timestamp in milliseconds. If either StartTime or EndTime is not specified, the data of the last 10 minutes is queried.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1798011000000</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
 {
     public class ReportSyntheticFileUploadedResponseBody : TeaModel {
         /// <summary>
-        /// <para>The report result of the site monitoring CA certificate file. A value of <c>true</c> indicates that the uploaded file passed the check and was transferred and registered. A value of <c>false</c> indicates that the file check, transfer, or registration failed.</para>
+        /// <para>The report result of the CA certificate file for site monitoring. A value of <c>true</c> indicates that the uploaded file passed the check and was stored and registered. A value of <c>false</c> indicates that the file check, storage, or registration failed.</para>
         /// </summary>
         [NameInMap("FileReportResult")]
         [Validation(Required=false)]

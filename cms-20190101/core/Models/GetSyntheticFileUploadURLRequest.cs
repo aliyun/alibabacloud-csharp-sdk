@@ -10,6 +10,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
 {
     public class GetSyntheticFileUploadURLRequest : TeaModel {
         /// <summary>
+        /// <para>The original name of the file to be uploaded, which can include an extension.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -20,6 +21,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string FileName { get; set; }
 
         /// <summary>
+        /// <para>The type code of the file to be uploaded. The server recognizes <c>0</c> (<c>NOOP</c>), <c>1</c> (CA certificate), and <c>2</c> (user certificate).</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
