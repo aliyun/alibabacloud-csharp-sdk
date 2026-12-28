@@ -95,6 +95,60 @@ namespace AlibabaCloud.SDK.SfmMultiModalApp20250909.Models
             [Validation(Required=false)]
             public ListMmAppResponseBodyAppInfoListModelConfig ModelConfig { get; set; }
             public class ListMmAppResponseBodyAppInfoListModelConfig : TeaModel {
+                [NameInMap("AudioModel")]
+                [Validation(Required=false)]
+                public string AudioModel { get; set; }
+
+                [NameInMap("EnableIntentRecognize")]
+                [Validation(Required=false)]
+                public bool? EnableIntentRecognize { get; set; }
+
+                [NameInMap("EnableTransition")]
+                [Validation(Required=false)]
+                public bool? EnableTransition { get; set; }
+
+                [NameInMap("FunctionCalling")]
+                [Validation(Required=false)]
+                public List<ListMmAppResponseBodyAppInfoListModelConfigFunctionCalling> FunctionCalling { get; set; }
+                public class ListMmAppResponseBodyAppInfoListModelConfigFunctionCalling : TeaModel {
+                    [NameInMap("Function")]
+                    [Validation(Required=false)]
+                    public ListMmAppResponseBodyAppInfoListModelConfigFunctionCallingFunction Function { get; set; }
+                    public class ListMmAppResponseBodyAppInfoListModelConfigFunctionCallingFunction : TeaModel {
+                        [NameInMap("Description")]
+                        [Validation(Required=false)]
+                        public string Description { get; set; }
+
+                        [NameInMap("Name")]
+                        [Validation(Required=false)]
+                        public string Name { get; set; }
+
+                        [NameInMap("Parameters")]
+                        [Validation(Required=false)]
+                        public ListMmAppResponseBodyAppInfoListModelConfigFunctionCallingFunctionParameters Parameters { get; set; }
+                        public class ListMmAppResponseBodyAppInfoListModelConfigFunctionCallingFunctionParameters : TeaModel {
+                            [NameInMap("Properties")]
+                            [Validation(Required=false)]
+                            public Dictionary<string, AppInfoListModelConfigFunctionCallingFunctionParametersPropertiesValue> Properties { get; set; }
+
+                            [NameInMap("Required")]
+                            [Validation(Required=false)]
+                            public string Required { get; set; }
+
+                            [NameInMap("Type")]
+                            [Validation(Required=false)]
+                            public string Type { get; set; }
+
+                        }
+
+                    }
+
+                    [NameInMap("Type")]
+                    [Validation(Required=false)]
+                    public string Type { get; set; }
+
+                }
+
                 /// <summary>
                 /// <b>Example:</b>
                 /// <para>5</para>
@@ -102,6 +156,40 @@ namespace AlibabaCloud.SDK.SfmMultiModalApp20250909.Models
                 [NameInMap("HistoryLimit")]
                 [Validation(Required=false)]
                 public string HistoryLimit { get; set; }
+
+                [NameInMap("IntentOnlySwitch")]
+                [Validation(Required=false)]
+                public bool? IntentOnlySwitch { get; set; }
+
+                [NameInMap("Language")]
+                [Validation(Required=false)]
+                public string Language { get; set; }
+
+                [NameInMap("McpServers")]
+                [Validation(Required=false)]
+                public List<ListMmAppResponseBodyAppInfoListModelConfigMcpServers> McpServers { get; set; }
+                public class ListMmAppResponseBodyAppInfoListModelConfigMcpServers : TeaModel {
+                    [NameInMap("AllowedTools")]
+                    [Validation(Required=false)]
+                    public List<string> AllowedTools { get; set; }
+
+                    [NameInMap("Authorization")]
+                    [Validation(Required=false)]
+                    public string Authorization { get; set; }
+
+                    [NameInMap("Headers")]
+                    [Validation(Required=false)]
+                    public Dictionary<string, string> Headers { get; set; }
+
+                    [NameInMap("ServerLabel")]
+                    [Validation(Required=false)]
+                    public string ServerLabel { get; set; }
+
+                    [NameInMap("ServerUrl")]
+                    [Validation(Required=false)]
+                    public string ServerUrl { get; set; }
+
+                }
 
                 /// <summary>
                 /// <b>Example:</b>
@@ -111,9 +199,29 @@ namespace AlibabaCloud.SDK.SfmMultiModalApp20250909.Models
                 [Validation(Required=false)]
                 public string ModelType { get; set; }
 
+                [NameInMap("OpenFunctionCalling")]
+                [Validation(Required=false)]
+                public bool? OpenFunctionCalling { get; set; }
+
+                [NameInMap("OpenMcp")]
+                [Validation(Required=false)]
+                public bool? OpenMcp { get; set; }
+
+                [NameInMap("OpenMemory")]
+                [Validation(Required=false)]
+                public bool? OpenMemory { get; set; }
+
                 [NameInMap("OpenWebSearch")]
                 [Validation(Required=false)]
                 public bool? OpenWebSearch { get; set; }
+
+                [NameInMap("SearchModel")]
+                [Validation(Required=false)]
+                public string SearchModel { get; set; }
+
+                [NameInMap("SearchStrategy")]
+                [Validation(Required=false)]
+                public string SearchStrategy { get; set; }
 
                 /// <summary>
                 /// <b>Example:</b>
@@ -122,6 +230,50 @@ namespace AlibabaCloud.SDK.SfmMultiModalApp20250909.Models
                 [NameInMap("TextModal")]
                 [Validation(Required=false)]
                 public string TextModal { get; set; }
+
+                [NameInMap("UserPromptParams")]
+                [Validation(Required=false)]
+                public List<ListMmAppResponseBodyAppInfoListModelConfigUserPromptParams> UserPromptParams { get; set; }
+                public class ListMmAppResponseBodyAppInfoListModelConfigUserPromptParams : TeaModel {
+                    [NameInMap("DefaultValue")]
+                    [Validation(Required=false)]
+                    public string DefaultValue { get; set; }
+
+                    [NameInMap("Description")]
+                    [Validation(Required=false)]
+                    public string Description { get; set; }
+
+                    [NameInMap("Name")]
+                    [Validation(Required=false)]
+                    public string Name { get; set; }
+
+                    [NameInMap("Type")]
+                    [Validation(Required=false)]
+                    public string Type { get; set; }
+
+                }
+
+                [NameInMap("UserQueryParams")]
+                [Validation(Required=false)]
+                public List<ListMmAppResponseBodyAppInfoListModelConfigUserQueryParams> UserQueryParams { get; set; }
+                public class ListMmAppResponseBodyAppInfoListModelConfigUserQueryParams : TeaModel {
+                    [NameInMap("DefaultValue")]
+                    [Validation(Required=false)]
+                    public string DefaultValue { get; set; }
+
+                    [NameInMap("Description")]
+                    [Validation(Required=false)]
+                    public string Description { get; set; }
+
+                    [NameInMap("Name")]
+                    [Validation(Required=false)]
+                    public string Name { get; set; }
+
+                    [NameInMap("Type")]
+                    [Validation(Required=false)]
+                    public string Type { get; set; }
+
+                }
 
             }
 
