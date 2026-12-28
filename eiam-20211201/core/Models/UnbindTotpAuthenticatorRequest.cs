@@ -21,6 +21,16 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
         public string InstanceId { get; set; }
 
         /// <summary>
+        /// <para>The unique identifier of the OTP server. If this parameter is not specified, the default value is iauthn_totp (standard TOTP).</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>iauthn_totp</para>
+        /// </summary>
+        [NameInMap("TotpAuthenticatorId")]
+        [Validation(Required=false)]
+        public string TotpAuthenticatorId { get; set; }
+
+        /// <summary>
         /// <para>UserID</para>
         /// <para>This parameter is required.</para>
         /// 

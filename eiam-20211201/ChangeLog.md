@@ -1,3 +1,7 @@
+2026-12-28 Version: 2.1.8
+- Update API UnbindTotpAuthenticator: add request parameters TotpAuthenticatorId.
+
+
 2026-12-25 Version: 2.1.7
 - Update API CreateCloudPermissionTemplate: add request parameters RoleMaxSessionDurationSeconds.
 - Update API CreateCloudPermissionTemplate: add request parameters StsTokenDefaultDurationSeconds.

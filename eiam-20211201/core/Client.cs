@@ -46462,7 +46462,7 @@ namespace AlibabaCloud.SDK.Eiam20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disassociates the TOTP from a specified user.</para>
+        /// <para>Unbinds the TOTP of a specified user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -46482,6 +46482,10 @@ namespace AlibabaCloud.SDK.Eiam20211201
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceId))
             {
                 query["InstanceId"] = request.InstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TotpAuthenticatorId))
+            {
+                query["TotpAuthenticatorId"] = request.TotpAuthenticatorId;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UserId))
             {
@@ -46508,7 +46512,7 @@ namespace AlibabaCloud.SDK.Eiam20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disassociates the TOTP from a specified user.</para>
+        /// <para>Unbinds the TOTP of a specified user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -46528,6 +46532,10 @@ namespace AlibabaCloud.SDK.Eiam20211201
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceId))
             {
                 query["InstanceId"] = request.InstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TotpAuthenticatorId))
+            {
+                query["TotpAuthenticatorId"] = request.TotpAuthenticatorId;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UserId))
             {
@@ -46554,7 +46562,7 @@ namespace AlibabaCloud.SDK.Eiam20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disassociates the TOTP from a specified user.</para>
+        /// <para>Unbinds the TOTP of a specified user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -46572,7 +46580,7 @@ namespace AlibabaCloud.SDK.Eiam20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disassociates the TOTP from a specified user.</para>
+        /// <para>Unbinds the TOTP of a specified user.</para>
         /// </summary>
         /// 
         /// <param name="request">
