@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ada20260701.Models
 {
     public class LoadAgentSessionShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The client call identifier used to associate the current response. It does not provide idempotency guarantees.</para>
+        /// <para>The client call identifier used to associate the current response. It does not provide idempotence guarantees.</para>
         /// 
         /// <b>Example:</b>
         /// <para>request-001</para>

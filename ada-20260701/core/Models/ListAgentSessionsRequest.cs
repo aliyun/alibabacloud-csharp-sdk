@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ada20260701.Models
 {
     public class ListAgentSessionsRequest : TeaModel {
         /// <summary>
-        /// <para>The correlation identifier for this call. This identifier is echoed in the response and does not provide idempotency guarantees.</para>
+        /// <para>The correlation identifier for this call. It is echoed in the response and does not provide idempotency guarantees.</para>
         /// 
         /// <b>Example:</b>
         /// <para>request-001</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Ada20260701.Models
         public string Id { get; set; }
 
         /// <summary>
-        /// <para>The JSON-RPC protocol version. Set this parameter to 2.0.</para>
+        /// <para>The JSON-RPC protocol version. Set the value to <c>2.0</c>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2.0</para>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Ada20260701.Models
         public ListAgentSessionsRequestParams Params { get; set; }
         public class ListAgentSessionsRequestParams : TeaModel {
             /// <summary>
-            /// <para>Optional. Filters sessions by agent name. The maximum length is 64 characters.</para>
+            /// <para>Optional. Filters sessions by agent name. The maximum length is 64.</para>
             /// 
             /// <b>Example:</b>
             /// <para>review-agent-demo</para>
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.Ada20260701.Models
             public int? MaxResults { get; set; }
 
             /// <summary>
-            /// <para>The NextToken returned from the previous page. Do not pass this parameter on the first page. In the first phase, the default uses a native opaque cursor. Keep the same filter conditions and pass the token back as is.</para>
+            /// <para>The NextToken returned in the previous response. Do not specify this parameter for the first page. In Phase 1, native opaque cursors are used by default. Keep the same filter conditions and pass the token back unchanged.</para>
             /// 
             /// <b>Example:</b>
             /// <para>next-token-example</para>

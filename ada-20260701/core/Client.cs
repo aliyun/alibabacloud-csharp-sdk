@@ -42,6 +42,350 @@ namespace AlibabaCloud.SDK.Ada20260701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Saves the business identity mappings for employees in batches.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Saves or clears the business system user ID mappings for members under a specified data source permission integration in batches (used to bind execution RAM roles in MaxCompute or DLF scenarios), and automatically synchronizes the mappings incrementally to the managed identity mapping table of the target database.</description></item>
+        /// <item><description>The request must provide either <c>IntegrationId</c> or <c>ConnectorId</c>. If <c>UserSourceId</c> is omitted, the mappings are written to the default business identity system of the current database by default.</description></item>
+        /// <item><description><c>Bindings</c> supports 1 to 500 records per request. Each record must provide exactly one of <c>EmployeeId</c>, <c>Email</c>, or <c>PrincipalId</c> (none or multiple are not allowed). Different entries in the same batch can use different identification methods.</description></item>
+        /// <item><description>When using <c>EmployeeId</c> or <c>Email</c> for identification, <c>PrincipalType</c> can be omitted (defaults to <c>User</c>). When using <c>RamRole</c>, it can only be used with <c>PrincipalId</c> for identification.</description></item>
+        /// <item><description>The server performs identification and uniqueness checks on the entire batch of records before writing. If any entry fails identification or is ambiguous, the entire batch is rejected, and no partial writes occur.</description></item>
+        /// <item><description>Omitting <c>CustomerUserId</c> or passing an empty string for a record clears the binding relationship of the member in the target business identity system.</description></item>
+        /// </list>
+        /// <h2>Request example</h2>
+        /// <pre><code class="language-json">{
+        ///   &quot;IntegrationId&quot;: &quot;dpint_01j8example001&quot;,
+        ///   &quot;UserSourceId&quot;: &quot;dpus_01j8example001&quot;,
+        ///   &quot;Bindings&quot;: [
+        ///     {
+        ///       &quot;EmployeeId&quot;: &quot;084102&quot;,
+        ///       &quot;CustomerUserId&quot;: &quot;emp_001&quot;
+        ///     },
+        ///     {
+        ///       &quot;Email&quot;: &quot;lisi@example.com&quot;,
+        ///       &quot;CustomerUserId&quot;: &quot;emp_002&quot;
+        ///     },
+        ///     {
+        ///       &quot;PrincipalType&quot;: &quot;User&quot;,
+        ///       &quot;PrincipalId&quot;: &quot;ada-1000000000000003&quot;,
+        ///       &quot;CustomerUserId&quot;: &quot;&quot;
+        ///     }
+        ///   ]
+        /// }
+        /// </c></pre>
+        /// <h2>Normal response example</h2>
+        /// <pre><code class="language-json">{
+        ///   &quot;Success&quot;: true,
+        ///   &quot;UpdatedCount&quot;: 2,
+        ///   &quot;ClearedCount&quot;: 1,
+        ///   &quot;UnchangedCount&quot;: 0,
+        ///   &quot;SyncResult&quot;: {
+        ///     &quot;Synced&quot;: true,
+        ///     &quot;EngineUser&quot;: &quot;&quot;,
+        ///     &quot;Error&quot;: &quot;&quot;
+        ///   },
+        ///   &quot;RequestId&quot;: &quot;0A1B2C3D-4E5F-6789-ABCD-EF0123456789&quot;
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
+        /// <param name="tmpReq">
+        /// BatchSaveDataPermissionCustomerIdentitiesRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// BatchSaveDataPermissionCustomerIdentitiesResponse
+        /// </returns>
+        public BatchSaveDataPermissionCustomerIdentitiesResponse BatchSaveDataPermissionCustomerIdentitiesWithOptions(BatchSaveDataPermissionCustomerIdentitiesRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            BatchSaveDataPermissionCustomerIdentitiesShrinkRequest request = new BatchSaveDataPermissionCustomerIdentitiesShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Bindings))
+            {
+                request.BindingsShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Bindings, "Bindings", "json");
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BindingsShrink))
+            {
+                body["Bindings"] = request.BindingsShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ConnectorId))
+            {
+                body["ConnectorId"] = request.ConnectorId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IntegrationId))
+            {
+                body["IntegrationId"] = request.IntegrationId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UserSourceId))
+            {
+                body["UserSourceId"] = request.UserSourceId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "BatchSaveDataPermissionCustomerIdentities",
+                Version = "2026-07-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<BatchSaveDataPermissionCustomerIdentitiesResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Saves the business identity mappings for employees in batches.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Saves or clears the business system user ID mappings for members under a specified data source permission integration in batches (used to bind execution RAM roles in MaxCompute or DLF scenarios), and automatically synchronizes the mappings incrementally to the managed identity mapping table of the target database.</description></item>
+        /// <item><description>The request must provide either <c>IntegrationId</c> or <c>ConnectorId</c>. If <c>UserSourceId</c> is omitted, the mappings are written to the default business identity system of the current database by default.</description></item>
+        /// <item><description><c>Bindings</c> supports 1 to 500 records per request. Each record must provide exactly one of <c>EmployeeId</c>, <c>Email</c>, or <c>PrincipalId</c> (none or multiple are not allowed). Different entries in the same batch can use different identification methods.</description></item>
+        /// <item><description>When using <c>EmployeeId</c> or <c>Email</c> for identification, <c>PrincipalType</c> can be omitted (defaults to <c>User</c>). When using <c>RamRole</c>, it can only be used with <c>PrincipalId</c> for identification.</description></item>
+        /// <item><description>The server performs identification and uniqueness checks on the entire batch of records before writing. If any entry fails identification or is ambiguous, the entire batch is rejected, and no partial writes occur.</description></item>
+        /// <item><description>Omitting <c>CustomerUserId</c> or passing an empty string for a record clears the binding relationship of the member in the target business identity system.</description></item>
+        /// </list>
+        /// <h2>Request example</h2>
+        /// <pre><code class="language-json">{
+        ///   &quot;IntegrationId&quot;: &quot;dpint_01j8example001&quot;,
+        ///   &quot;UserSourceId&quot;: &quot;dpus_01j8example001&quot;,
+        ///   &quot;Bindings&quot;: [
+        ///     {
+        ///       &quot;EmployeeId&quot;: &quot;084102&quot;,
+        ///       &quot;CustomerUserId&quot;: &quot;emp_001&quot;
+        ///     },
+        ///     {
+        ///       &quot;Email&quot;: &quot;lisi@example.com&quot;,
+        ///       &quot;CustomerUserId&quot;: &quot;emp_002&quot;
+        ///     },
+        ///     {
+        ///       &quot;PrincipalType&quot;: &quot;User&quot;,
+        ///       &quot;PrincipalId&quot;: &quot;ada-1000000000000003&quot;,
+        ///       &quot;CustomerUserId&quot;: &quot;&quot;
+        ///     }
+        ///   ]
+        /// }
+        /// </c></pre>
+        /// <h2>Normal response example</h2>
+        /// <pre><code class="language-json">{
+        ///   &quot;Success&quot;: true,
+        ///   &quot;UpdatedCount&quot;: 2,
+        ///   &quot;ClearedCount&quot;: 1,
+        ///   &quot;UnchangedCount&quot;: 0,
+        ///   &quot;SyncResult&quot;: {
+        ///     &quot;Synced&quot;: true,
+        ///     &quot;EngineUser&quot;: &quot;&quot;,
+        ///     &quot;Error&quot;: &quot;&quot;
+        ///   },
+        ///   &quot;RequestId&quot;: &quot;0A1B2C3D-4E5F-6789-ABCD-EF0123456789&quot;
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
+        /// <param name="tmpReq">
+        /// BatchSaveDataPermissionCustomerIdentitiesRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// BatchSaveDataPermissionCustomerIdentitiesResponse
+        /// </returns>
+        public async Task<BatchSaveDataPermissionCustomerIdentitiesResponse> BatchSaveDataPermissionCustomerIdentitiesWithOptionsAsync(BatchSaveDataPermissionCustomerIdentitiesRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            BatchSaveDataPermissionCustomerIdentitiesShrinkRequest request = new BatchSaveDataPermissionCustomerIdentitiesShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Bindings))
+            {
+                request.BindingsShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Bindings, "Bindings", "json");
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BindingsShrink))
+            {
+                body["Bindings"] = request.BindingsShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ConnectorId))
+            {
+                body["ConnectorId"] = request.ConnectorId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IntegrationId))
+            {
+                body["IntegrationId"] = request.IntegrationId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UserSourceId))
+            {
+                body["UserSourceId"] = request.UserSourceId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "BatchSaveDataPermissionCustomerIdentities",
+                Version = "2026-07-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<BatchSaveDataPermissionCustomerIdentitiesResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Saves the business identity mappings for employees in batches.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Saves or clears the business system user ID mappings for members under a specified data source permission integration in batches (used to bind execution RAM roles in MaxCompute or DLF scenarios), and automatically synchronizes the mappings incrementally to the managed identity mapping table of the target database.</description></item>
+        /// <item><description>The request must provide either <c>IntegrationId</c> or <c>ConnectorId</c>. If <c>UserSourceId</c> is omitted, the mappings are written to the default business identity system of the current database by default.</description></item>
+        /// <item><description><c>Bindings</c> supports 1 to 500 records per request. Each record must provide exactly one of <c>EmployeeId</c>, <c>Email</c>, or <c>PrincipalId</c> (none or multiple are not allowed). Different entries in the same batch can use different identification methods.</description></item>
+        /// <item><description>When using <c>EmployeeId</c> or <c>Email</c> for identification, <c>PrincipalType</c> can be omitted (defaults to <c>User</c>). When using <c>RamRole</c>, it can only be used with <c>PrincipalId</c> for identification.</description></item>
+        /// <item><description>The server performs identification and uniqueness checks on the entire batch of records before writing. If any entry fails identification or is ambiguous, the entire batch is rejected, and no partial writes occur.</description></item>
+        /// <item><description>Omitting <c>CustomerUserId</c> or passing an empty string for a record clears the binding relationship of the member in the target business identity system.</description></item>
+        /// </list>
+        /// <h2>Request example</h2>
+        /// <pre><code class="language-json">{
+        ///   &quot;IntegrationId&quot;: &quot;dpint_01j8example001&quot;,
+        ///   &quot;UserSourceId&quot;: &quot;dpus_01j8example001&quot;,
+        ///   &quot;Bindings&quot;: [
+        ///     {
+        ///       &quot;EmployeeId&quot;: &quot;084102&quot;,
+        ///       &quot;CustomerUserId&quot;: &quot;emp_001&quot;
+        ///     },
+        ///     {
+        ///       &quot;Email&quot;: &quot;lisi@example.com&quot;,
+        ///       &quot;CustomerUserId&quot;: &quot;emp_002&quot;
+        ///     },
+        ///     {
+        ///       &quot;PrincipalType&quot;: &quot;User&quot;,
+        ///       &quot;PrincipalId&quot;: &quot;ada-1000000000000003&quot;,
+        ///       &quot;CustomerUserId&quot;: &quot;&quot;
+        ///     }
+        ///   ]
+        /// }
+        /// </c></pre>
+        /// <h2>Normal response example</h2>
+        /// <pre><code class="language-json">{
+        ///   &quot;Success&quot;: true,
+        ///   &quot;UpdatedCount&quot;: 2,
+        ///   &quot;ClearedCount&quot;: 1,
+        ///   &quot;UnchangedCount&quot;: 0,
+        ///   &quot;SyncResult&quot;: {
+        ///     &quot;Synced&quot;: true,
+        ///     &quot;EngineUser&quot;: &quot;&quot;,
+        ///     &quot;Error&quot;: &quot;&quot;
+        ///   },
+        ///   &quot;RequestId&quot;: &quot;0A1B2C3D-4E5F-6789-ABCD-EF0123456789&quot;
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// BatchSaveDataPermissionCustomerIdentitiesRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// BatchSaveDataPermissionCustomerIdentitiesResponse
+        /// </returns>
+        public BatchSaveDataPermissionCustomerIdentitiesResponse BatchSaveDataPermissionCustomerIdentities(BatchSaveDataPermissionCustomerIdentitiesRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return BatchSaveDataPermissionCustomerIdentitiesWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Saves the business identity mappings for employees in batches.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Saves or clears the business system user ID mappings for members under a specified data source permission integration in batches (used to bind execution RAM roles in MaxCompute or DLF scenarios), and automatically synchronizes the mappings incrementally to the managed identity mapping table of the target database.</description></item>
+        /// <item><description>The request must provide either <c>IntegrationId</c> or <c>ConnectorId</c>. If <c>UserSourceId</c> is omitted, the mappings are written to the default business identity system of the current database by default.</description></item>
+        /// <item><description><c>Bindings</c> supports 1 to 500 records per request. Each record must provide exactly one of <c>EmployeeId</c>, <c>Email</c>, or <c>PrincipalId</c> (none or multiple are not allowed). Different entries in the same batch can use different identification methods.</description></item>
+        /// <item><description>When using <c>EmployeeId</c> or <c>Email</c> for identification, <c>PrincipalType</c> can be omitted (defaults to <c>User</c>). When using <c>RamRole</c>, it can only be used with <c>PrincipalId</c> for identification.</description></item>
+        /// <item><description>The server performs identification and uniqueness checks on the entire batch of records before writing. If any entry fails identification or is ambiguous, the entire batch is rejected, and no partial writes occur.</description></item>
+        /// <item><description>Omitting <c>CustomerUserId</c> or passing an empty string for a record clears the binding relationship of the member in the target business identity system.</description></item>
+        /// </list>
+        /// <h2>Request example</h2>
+        /// <pre><code class="language-json">{
+        ///   &quot;IntegrationId&quot;: &quot;dpint_01j8example001&quot;,
+        ///   &quot;UserSourceId&quot;: &quot;dpus_01j8example001&quot;,
+        ///   &quot;Bindings&quot;: [
+        ///     {
+        ///       &quot;EmployeeId&quot;: &quot;084102&quot;,
+        ///       &quot;CustomerUserId&quot;: &quot;emp_001&quot;
+        ///     },
+        ///     {
+        ///       &quot;Email&quot;: &quot;lisi@example.com&quot;,
+        ///       &quot;CustomerUserId&quot;: &quot;emp_002&quot;
+        ///     },
+        ///     {
+        ///       &quot;PrincipalType&quot;: &quot;User&quot;,
+        ///       &quot;PrincipalId&quot;: &quot;ada-1000000000000003&quot;,
+        ///       &quot;CustomerUserId&quot;: &quot;&quot;
+        ///     }
+        ///   ]
+        /// }
+        /// </c></pre>
+        /// <h2>Normal response example</h2>
+        /// <pre><code class="language-json">{
+        ///   &quot;Success&quot;: true,
+        ///   &quot;UpdatedCount&quot;: 2,
+        ///   &quot;ClearedCount&quot;: 1,
+        ///   &quot;UnchangedCount&quot;: 0,
+        ///   &quot;SyncResult&quot;: {
+        ///     &quot;Synced&quot;: true,
+        ///     &quot;EngineUser&quot;: &quot;&quot;,
+        ///     &quot;Error&quot;: &quot;&quot;
+        ///   },
+        ///   &quot;RequestId&quot;: &quot;0A1B2C3D-4E5F-6789-ABCD-EF0123456789&quot;
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// BatchSaveDataPermissionCustomerIdentitiesRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// BatchSaveDataPermissionCustomerIdentitiesResponse
+        /// </returns>
+        public async Task<BatchSaveDataPermissionCustomerIdentitiesResponse> BatchSaveDataPermissionCustomerIdentitiesAsync(BatchSaveDataPermissionCustomerIdentitiesRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await BatchSaveDataPermissionCustomerIdentitiesWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Stops a session execution or cancels a specified turn.</para>
         /// </summary>
         /// 
@@ -2254,6 +2598,390 @@ namespace AlibabaCloud.SDK.Ada20260701
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await DeleteDashboardWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes authorization data for a permission granularity.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Deletes authorization data from the managed authorization table of a specified permission granularity. You can clear all authorization rows for specific users by specifying CustomerUserIds, or delete rows individually by specifying the exact composite key (CustomerUserId, Dimensions) in Rows.</description></item>
+        /// <item><description>You must provide at least one of CustomerUserIds and Rows, and you can provide both. A single request supports up to 1,000 user IDs and 1,000 exact deletion rows.</description></item>
+        /// <item><description>The delete operation is idempotent. If the records to be deleted do not exist, the operation returns a success response and the records are not counted in DeletedCount.</description></item>
+        /// <item><description>If the optional parameter IntegrationId is provided, the server additionally verifies the ownership relationship between GranularityId and the permission integration.</description></item>
+        /// </list>
+        /// <h2>Additional request parameter descriptions.</h2>
+        /// <h3>Rows[].Dimensions</h3>
+        /// <table>
+        /// <thead>
+        /// <tr>
+        /// <th>Name</th>
+        /// <th>Type</th>
+        /// <th>Description</th>
+        /// <th>Example</th>
+        /// </tr>
+        /// </thead>
+        /// <tbody><tr>
+        /// <td><c>&lt;Dimension code&gt;</c></td>
+        /// <td>any</td>
+        /// <td>Required. The key must correspond one-to-one with Slots[].Key in the permission granularity definition, and the value must match the target authorization row.</td>
+        /// <td><c>&quot;East China&quot;</c></td>
+        /// </tr>
+        /// </tbody></table>
+        /// <h2>Sample request</h2>
+        /// <pre><code class="language-json">{
+        ///   &quot;IntegrationId&quot;: &quot;dpint_01j8example001&quot;,
+        ///   &quot;GranularityId&quot;: &quot;dpgran_01j8example001&quot;,
+        ///   &quot;CustomerUserIds&quot;: [
+        ///     &quot;emp_002&quot;
+        ///   ],
+        ///   &quot;Rows&quot;: [
+        ///     {
+        ///       &quot;CustomerUserId&quot;: &quot;emp_001&quot;,
+        ///       &quot;Dimensions&quot;: {
+        ///         &quot;region_code&quot;: &quot;East China&quot;,
+        ///         &quot;brand_id&quot;: 1001
+        ///       }
+        ///     }
+        ///   ]
+        /// }
+        /// </c></pre>
+        /// <h2>Sample success response</h2>
+        /// <pre><code class="language-json">{
+        ///   &quot;Success&quot;: true,
+        ///   &quot;GranularityId&quot;: &quot;dpgran_01j8example001&quot;,
+        ///   &quot;DeletedCount&quot;: 2,
+        ///   &quot;TotalCount&quot;: 23,
+        ///   &quot;RequestId&quot;: &quot;0A1B2C3D-4E5F-6789-ABCD-EF0123456789&quot;
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
+        /// <param name="tmpReq">
+        /// DeleteDataPermissionGranularityRowsRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteDataPermissionGranularityRowsResponse
+        /// </returns>
+        public DeleteDataPermissionGranularityRowsResponse DeleteDataPermissionGranularityRowsWithOptions(DeleteDataPermissionGranularityRowsRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            DeleteDataPermissionGranularityRowsShrinkRequest request = new DeleteDataPermissionGranularityRowsShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.CustomerUserIds))
+            {
+                request.CustomerUserIdsShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.CustomerUserIds, "CustomerUserIds", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Rows))
+            {
+                request.RowsShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Rows, "Rows", "json");
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CustomerUserIdsShrink))
+            {
+                body["CustomerUserIds"] = request.CustomerUserIdsShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.GranularityId))
+            {
+                body["GranularityId"] = request.GranularityId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IntegrationId))
+            {
+                body["IntegrationId"] = request.IntegrationId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RowsShrink))
+            {
+                body["Rows"] = request.RowsShrink;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DeleteDataPermissionGranularityRows",
+                Version = "2026-07-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DeleteDataPermissionGranularityRowsResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes authorization data for a permission granularity.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Deletes authorization data from the managed authorization table of a specified permission granularity. You can clear all authorization rows for specific users by specifying CustomerUserIds, or delete rows individually by specifying the exact composite key (CustomerUserId, Dimensions) in Rows.</description></item>
+        /// <item><description>You must provide at least one of CustomerUserIds and Rows, and you can provide both. A single request supports up to 1,000 user IDs and 1,000 exact deletion rows.</description></item>
+        /// <item><description>The delete operation is idempotent. If the records to be deleted do not exist, the operation returns a success response and the records are not counted in DeletedCount.</description></item>
+        /// <item><description>If the optional parameter IntegrationId is provided, the server additionally verifies the ownership relationship between GranularityId and the permission integration.</description></item>
+        /// </list>
+        /// <h2>Additional request parameter descriptions.</h2>
+        /// <h3>Rows[].Dimensions</h3>
+        /// <table>
+        /// <thead>
+        /// <tr>
+        /// <th>Name</th>
+        /// <th>Type</th>
+        /// <th>Description</th>
+        /// <th>Example</th>
+        /// </tr>
+        /// </thead>
+        /// <tbody><tr>
+        /// <td><c>&lt;Dimension code&gt;</c></td>
+        /// <td>any</td>
+        /// <td>Required. The key must correspond one-to-one with Slots[].Key in the permission granularity definition, and the value must match the target authorization row.</td>
+        /// <td><c>&quot;East China&quot;</c></td>
+        /// </tr>
+        /// </tbody></table>
+        /// <h2>Sample request</h2>
+        /// <pre><code class="language-json">{
+        ///   &quot;IntegrationId&quot;: &quot;dpint_01j8example001&quot;,
+        ///   &quot;GranularityId&quot;: &quot;dpgran_01j8example001&quot;,
+        ///   &quot;CustomerUserIds&quot;: [
+        ///     &quot;emp_002&quot;
+        ///   ],
+        ///   &quot;Rows&quot;: [
+        ///     {
+        ///       &quot;CustomerUserId&quot;: &quot;emp_001&quot;,
+        ///       &quot;Dimensions&quot;: {
+        ///         &quot;region_code&quot;: &quot;East China&quot;,
+        ///         &quot;brand_id&quot;: 1001
+        ///       }
+        ///     }
+        ///   ]
+        /// }
+        /// </c></pre>
+        /// <h2>Sample success response</h2>
+        /// <pre><code class="language-json">{
+        ///   &quot;Success&quot;: true,
+        ///   &quot;GranularityId&quot;: &quot;dpgran_01j8example001&quot;,
+        ///   &quot;DeletedCount&quot;: 2,
+        ///   &quot;TotalCount&quot;: 23,
+        ///   &quot;RequestId&quot;: &quot;0A1B2C3D-4E5F-6789-ABCD-EF0123456789&quot;
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
+        /// <param name="tmpReq">
+        /// DeleteDataPermissionGranularityRowsRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteDataPermissionGranularityRowsResponse
+        /// </returns>
+        public async Task<DeleteDataPermissionGranularityRowsResponse> DeleteDataPermissionGranularityRowsWithOptionsAsync(DeleteDataPermissionGranularityRowsRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            DeleteDataPermissionGranularityRowsShrinkRequest request = new DeleteDataPermissionGranularityRowsShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.CustomerUserIds))
+            {
+                request.CustomerUserIdsShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.CustomerUserIds, "CustomerUserIds", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Rows))
+            {
+                request.RowsShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Rows, "Rows", "json");
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CustomerUserIdsShrink))
+            {
+                body["CustomerUserIds"] = request.CustomerUserIdsShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.GranularityId))
+            {
+                body["GranularityId"] = request.GranularityId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IntegrationId))
+            {
+                body["IntegrationId"] = request.IntegrationId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RowsShrink))
+            {
+                body["Rows"] = request.RowsShrink;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DeleteDataPermissionGranularityRows",
+                Version = "2026-07-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DeleteDataPermissionGranularityRowsResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes authorization data for a permission granularity.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Deletes authorization data from the managed authorization table of a specified permission granularity. You can clear all authorization rows for specific users by specifying CustomerUserIds, or delete rows individually by specifying the exact composite key (CustomerUserId, Dimensions) in Rows.</description></item>
+        /// <item><description>You must provide at least one of CustomerUserIds and Rows, and you can provide both. A single request supports up to 1,000 user IDs and 1,000 exact deletion rows.</description></item>
+        /// <item><description>The delete operation is idempotent. If the records to be deleted do not exist, the operation returns a success response and the records are not counted in DeletedCount.</description></item>
+        /// <item><description>If the optional parameter IntegrationId is provided, the server additionally verifies the ownership relationship between GranularityId and the permission integration.</description></item>
+        /// </list>
+        /// <h2>Additional request parameter descriptions.</h2>
+        /// <h3>Rows[].Dimensions</h3>
+        /// <table>
+        /// <thead>
+        /// <tr>
+        /// <th>Name</th>
+        /// <th>Type</th>
+        /// <th>Description</th>
+        /// <th>Example</th>
+        /// </tr>
+        /// </thead>
+        /// <tbody><tr>
+        /// <td><c>&lt;Dimension code&gt;</c></td>
+        /// <td>any</td>
+        /// <td>Required. The key must correspond one-to-one with Slots[].Key in the permission granularity definition, and the value must match the target authorization row.</td>
+        /// <td><c>&quot;East China&quot;</c></td>
+        /// </tr>
+        /// </tbody></table>
+        /// <h2>Sample request</h2>
+        /// <pre><code class="language-json">{
+        ///   &quot;IntegrationId&quot;: &quot;dpint_01j8example001&quot;,
+        ///   &quot;GranularityId&quot;: &quot;dpgran_01j8example001&quot;,
+        ///   &quot;CustomerUserIds&quot;: [
+        ///     &quot;emp_002&quot;
+        ///   ],
+        ///   &quot;Rows&quot;: [
+        ///     {
+        ///       &quot;CustomerUserId&quot;: &quot;emp_001&quot;,
+        ///       &quot;Dimensions&quot;: {
+        ///         &quot;region_code&quot;: &quot;East China&quot;,
+        ///         &quot;brand_id&quot;: 1001
+        ///       }
+        ///     }
+        ///   ]
+        /// }
+        /// </c></pre>
+        /// <h2>Sample success response</h2>
+        /// <pre><code class="language-json">{
+        ///   &quot;Success&quot;: true,
+        ///   &quot;GranularityId&quot;: &quot;dpgran_01j8example001&quot;,
+        ///   &quot;DeletedCount&quot;: 2,
+        ///   &quot;TotalCount&quot;: 23,
+        ///   &quot;RequestId&quot;: &quot;0A1B2C3D-4E5F-6789-ABCD-EF0123456789&quot;
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DeleteDataPermissionGranularityRowsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteDataPermissionGranularityRowsResponse
+        /// </returns>
+        public DeleteDataPermissionGranularityRowsResponse DeleteDataPermissionGranularityRows(DeleteDataPermissionGranularityRowsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return DeleteDataPermissionGranularityRowsWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes authorization data for a permission granularity.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Deletes authorization data from the managed authorization table of a specified permission granularity. You can clear all authorization rows for specific users by specifying CustomerUserIds, or delete rows individually by specifying the exact composite key (CustomerUserId, Dimensions) in Rows.</description></item>
+        /// <item><description>You must provide at least one of CustomerUserIds and Rows, and you can provide both. A single request supports up to 1,000 user IDs and 1,000 exact deletion rows.</description></item>
+        /// <item><description>The delete operation is idempotent. If the records to be deleted do not exist, the operation returns a success response and the records are not counted in DeletedCount.</description></item>
+        /// <item><description>If the optional parameter IntegrationId is provided, the server additionally verifies the ownership relationship between GranularityId and the permission integration.</description></item>
+        /// </list>
+        /// <h2>Additional request parameter descriptions.</h2>
+        /// <h3>Rows[].Dimensions</h3>
+        /// <table>
+        /// <thead>
+        /// <tr>
+        /// <th>Name</th>
+        /// <th>Type</th>
+        /// <th>Description</th>
+        /// <th>Example</th>
+        /// </tr>
+        /// </thead>
+        /// <tbody><tr>
+        /// <td><c>&lt;Dimension code&gt;</c></td>
+        /// <td>any</td>
+        /// <td>Required. The key must correspond one-to-one with Slots[].Key in the permission granularity definition, and the value must match the target authorization row.</td>
+        /// <td><c>&quot;East China&quot;</c></td>
+        /// </tr>
+        /// </tbody></table>
+        /// <h2>Sample request</h2>
+        /// <pre><code class="language-json">{
+        ///   &quot;IntegrationId&quot;: &quot;dpint_01j8example001&quot;,
+        ///   &quot;GranularityId&quot;: &quot;dpgran_01j8example001&quot;,
+        ///   &quot;CustomerUserIds&quot;: [
+        ///     &quot;emp_002&quot;
+        ///   ],
+        ///   &quot;Rows&quot;: [
+        ///     {
+        ///       &quot;CustomerUserId&quot;: &quot;emp_001&quot;,
+        ///       &quot;Dimensions&quot;: {
+        ///         &quot;region_code&quot;: &quot;East China&quot;,
+        ///         &quot;brand_id&quot;: 1001
+        ///       }
+        ///     }
+        ///   ]
+        /// }
+        /// </c></pre>
+        /// <h2>Sample success response</h2>
+        /// <pre><code class="language-json">{
+        ///   &quot;Success&quot;: true,
+        ///   &quot;GranularityId&quot;: &quot;dpgran_01j8example001&quot;,
+        ///   &quot;DeletedCount&quot;: 2,
+        ///   &quot;TotalCount&quot;: 23,
+        ///   &quot;RequestId&quot;: &quot;0A1B2C3D-4E5F-6789-ABCD-EF0123456789&quot;
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DeleteDataPermissionGranularityRowsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteDataPermissionGranularityRowsResponse
+        /// </returns>
+        public async Task<DeleteDataPermissionGranularityRowsResponse> DeleteDataPermissionGranularityRowsAsync(DeleteDataPermissionGranularityRowsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await DeleteDataPermissionGranularityRowsWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -4482,14 +5210,14 @@ namespace AlibabaCloud.SDK.Ada20260701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the session summary by paging for the caller to select or resume existing sessions.</para>
+        /// <para>Performs a paging query for session summaries, which the caller can invoke to select or resume existing sessions.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can filter sessions by agent name. Omit Params.NextToken on the first page. When querying subsequent pages, keep the filter conditions and page size unchanged, and pass the JsonRpcResponse.Result.NextToken returned from the previous page as is to Params.NextToken. Pagination ends when the token is not returned or is empty.
-        /// The list returns session summaries such as session ID, title, and time, but does not provide the final state of turn execution. After selecting a session, you can use GetAgentSession to query details or LoadAgentSession to load history.
-        /// Params in the request, and JsonRpcResponse and Result in the response are explicit objects. The pagination field MaxResults is of type integer<int32>, and NextToken is of type string. SessionList retains the any type. For session summary fields, see the supplementary description.</para>
+        /// <para>You can filter sessions by agent name. Omit <c>Params.NextToken</c> for the first page. To continue querying, keep the filter conditions and page size unchanged, and pass the <c>JsonRpcResponse.Result.NextToken</c> returned from the previous page as is to <c>Params.NextToken</c>. Pagination ends when it is not returned or is empty.
+        /// The list returns session summaries such as session ID, title, and time, but does not provide the final state of turn execution. After selecting a session, you can use <c>GetAgentSession</c> to query details or <c>LoadAgentSession</c> to load history.
+        /// <c>Params</c> in the request, and <c>JsonRpcResponse</c> and <c>Result</c> in the response are explicit objects. The pagination field <c>MaxResults</c> is of the <c>integer&lt;int32&gt;</c> type, and <c>NextToken</c> is of the <c>string</c> type. <c>SessionList</c> retains the <c>any</c> type. For session summary fields, see the supplementary description.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -4545,14 +5273,14 @@ namespace AlibabaCloud.SDK.Ada20260701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the session summary by paging for the caller to select or resume existing sessions.</para>
+        /// <para>Performs a paging query for session summaries, which the caller can invoke to select or resume existing sessions.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can filter sessions by agent name. Omit Params.NextToken on the first page. When querying subsequent pages, keep the filter conditions and page size unchanged, and pass the JsonRpcResponse.Result.NextToken returned from the previous page as is to Params.NextToken. Pagination ends when the token is not returned or is empty.
-        /// The list returns session summaries such as session ID, title, and time, but does not provide the final state of turn execution. After selecting a session, you can use GetAgentSession to query details or LoadAgentSession to load history.
-        /// Params in the request, and JsonRpcResponse and Result in the response are explicit objects. The pagination field MaxResults is of type integer<int32>, and NextToken is of type string. SessionList retains the any type. For session summary fields, see the supplementary description.</para>
+        /// <para>You can filter sessions by agent name. Omit <c>Params.NextToken</c> for the first page. To continue querying, keep the filter conditions and page size unchanged, and pass the <c>JsonRpcResponse.Result.NextToken</c> returned from the previous page as is to <c>Params.NextToken</c>. Pagination ends when it is not returned or is empty.
+        /// The list returns session summaries such as session ID, title, and time, but does not provide the final state of turn execution. After selecting a session, you can use <c>GetAgentSession</c> to query details or <c>LoadAgentSession</c> to load history.
+        /// <c>Params</c> in the request, and <c>JsonRpcResponse</c> and <c>Result</c> in the response are explicit objects. The pagination field <c>MaxResults</c> is of the <c>integer&lt;int32&gt;</c> type, and <c>NextToken</c> is of the <c>string</c> type. <c>SessionList</c> retains the <c>any</c> type. For session summary fields, see the supplementary description.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -4608,14 +5336,14 @@ namespace AlibabaCloud.SDK.Ada20260701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the session summary by paging for the caller to select or resume existing sessions.</para>
+        /// <para>Performs a paging query for session summaries, which the caller can invoke to select or resume existing sessions.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can filter sessions by agent name. Omit Params.NextToken on the first page. When querying subsequent pages, keep the filter conditions and page size unchanged, and pass the JsonRpcResponse.Result.NextToken returned from the previous page as is to Params.NextToken. Pagination ends when the token is not returned or is empty.
-        /// The list returns session summaries such as session ID, title, and time, but does not provide the final state of turn execution. After selecting a session, you can use GetAgentSession to query details or LoadAgentSession to load history.
-        /// Params in the request, and JsonRpcResponse and Result in the response are explicit objects. The pagination field MaxResults is of type integer<int32>, and NextToken is of type string. SessionList retains the any type. For session summary fields, see the supplementary description.</para>
+        /// <para>You can filter sessions by agent name. Omit <c>Params.NextToken</c> for the first page. To continue querying, keep the filter conditions and page size unchanged, and pass the <c>JsonRpcResponse.Result.NextToken</c> returned from the previous page as is to <c>Params.NextToken</c>. Pagination ends when it is not returned or is empty.
+        /// The list returns session summaries such as session ID, title, and time, but does not provide the final state of turn execution. After selecting a session, you can use <c>GetAgentSession</c> to query details or <c>LoadAgentSession</c> to load history.
+        /// <c>Params</c> in the request, and <c>JsonRpcResponse</c> and <c>Result</c> in the response are explicit objects. The pagination field <c>MaxResults</c> is of the <c>integer&lt;int32&gt;</c> type, and <c>NextToken</c> is of the <c>string</c> type. <c>SessionList</c> retains the <c>any</c> type. For session summary fields, see the supplementary description.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4633,14 +5361,14 @@ namespace AlibabaCloud.SDK.Ada20260701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the session summary by paging for the caller to select or resume existing sessions.</para>
+        /// <para>Performs a paging query for session summaries, which the caller can invoke to select or resume existing sessions.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can filter sessions by agent name. Omit Params.NextToken on the first page. When querying subsequent pages, keep the filter conditions and page size unchanged, and pass the JsonRpcResponse.Result.NextToken returned from the previous page as is to Params.NextToken. Pagination ends when the token is not returned or is empty.
-        /// The list returns session summaries such as session ID, title, and time, but does not provide the final state of turn execution. After selecting a session, you can use GetAgentSession to query details or LoadAgentSession to load history.
-        /// Params in the request, and JsonRpcResponse and Result in the response are explicit objects. The pagination field MaxResults is of type integer<int32>, and NextToken is of type string. SessionList retains the any type. For session summary fields, see the supplementary description.</para>
+        /// <para>You can filter sessions by agent name. Omit <c>Params.NextToken</c> for the first page. To continue querying, keep the filter conditions and page size unchanged, and pass the <c>JsonRpcResponse.Result.NextToken</c> returned from the previous page as is to <c>Params.NextToken</c>. Pagination ends when it is not returned or is empty.
+        /// The list returns session summaries such as session ID, title, and time, but does not provide the final state of turn execution. After selecting a session, you can use <c>GetAgentSession</c> to query details or <c>LoadAgentSession</c> to load history.
+        /// <c>Params</c> in the request, and <c>JsonRpcResponse</c> and <c>Result</c> in the response are explicit objects. The pagination field <c>MaxResults</c> is of the <c>integer&lt;int32&gt;</c> type, and <c>NextToken</c> is of the <c>string</c> type. <c>SessionList</c> retains the <c>any</c> type. For session summary fields, see the supplementary description.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5242,6 +5970,866 @@ namespace AlibabaCloud.SDK.Ada20260701
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await ListDashboardsWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the employee business identity mapping list.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Performs a paged query to retrieve the mapping records and statistical summary of members (including platform users and RAM roles) and business system user IDs under a specified data source permission integration.</description></item>
+        /// <item><description>You must specify either IntegrationId or ConnectorId in the request. If UserSourceId is omitted, the default business identity system of the current database is queried.</description></item>
+        /// <item><description>Supports combined filtering by organization group (GroupId), attach status (MappingStatus), and keyword (Keyword). The results also expose the associated employee ID (EmployeeId) and corporate mailbox (Email) of the members through synchronization to facilitate automated reconciliation.</description></item>
+        /// <item><description>When paging, pass the NextToken returned from the previous page and keep the other filter conditions unchanged. An empty character string for the returned NextToken indicates the last page.</description></item>
+        /// </list>
+        /// <h2>Request example</h2>
+        /// <pre><code class="language-json">{
+        ///   &quot;IntegrationId&quot;: &quot;dpint_01j8example001&quot;,
+        ///   &quot;UserSourceId&quot;: &quot;dpus_01j8example001&quot;,
+        ///   &quot;MappingStatus&quot;: &quot;mapped&quot;,
+        ///   &quot;MaxResults&quot;: 20
+        /// }
+        /// </c></pre>
+        /// <h2>Successful response example</h2>
+        /// <pre><code class="language-json">{
+        ///   &quot;Items&quot;: [
+        ///     {
+        ///       &quot;PrincipalType&quot;: &quot;User&quot;,
+        ///       &quot;PrincipalId&quot;: &quot;ada-1000000000000001&quot;,
+        ///       &quot;DisplayName&quot;: &quot;Zhang San&quot;,
+        ///       &quot;EmployeeId&quot;: &quot;084102&quot;,
+        ///       &quot;Email&quot;: &quot;zhangsan@example.com&quot;,
+        ///       &quot;DepartmentNames&quot;: [
+        ///         &quot;East China Sales Department&quot;,
+        ///         &quot;Retail Operations Group&quot;
+        ///       ],
+        ///       &quot;EngineUser&quot;: &quot;ada_u_01j8example001&quot;,
+        ///       &quot;UserSourceId&quot;: &quot;dpus_01j8example001&quot;,
+        ///       &quot;CustomerUserId&quot;: &quot;emp_001&quot;,
+        ///       &quot;UserSourceBindings&quot;: [
+        ///         {
+        ///           &quot;UserSourceId&quot;: &quot;dpus_01j8example001&quot;,
+        ///           &quot;UserSourceName&quot;: &quot;Retail ERP Account System&quot;,
+        ///           &quot;CustomerUserId&quot;: &quot;emp_001&quot;,
+        ///           &quot;Revision&quot;: 3
+        ///         }
+        ///       ],
+        ///       &quot;AuthorizedTableCount&quot;: 5,
+        ///       &quot;Revision&quot;: 3
+        ///     }
+        ///   ],
+        ///   &quot;Summary&quot;: {
+        ///     &quot;TotalCount&quot;: 120,
+        ///     &quot;MappedCount&quot;: 98,
+        ///     &quot;UnmappedCount&quot;: 22
+        ///   },
+        ///   &quot;MaxResults&quot;: 20,
+        ///   &quot;NextToken&quot;: &quot;&quot;,
+        ///   &quot;RequestId&quot;: &quot;0A1B2C3D-4E5F-6789-ABCD-EF0123456789&quot;
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListDataPermissionCustomerIdentitiesRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListDataPermissionCustomerIdentitiesResponse
+        /// </returns>
+        public ListDataPermissionCustomerIdentitiesResponse ListDataPermissionCustomerIdentitiesWithOptions(ListDataPermissionCustomerIdentitiesRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ConnectorId))
+            {
+                query["ConnectorId"] = request.ConnectorId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.GroupId))
+            {
+                query["GroupId"] = request.GroupId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IntegrationId))
+            {
+                query["IntegrationId"] = request.IntegrationId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Keyword))
+            {
+                query["Keyword"] = request.Keyword;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MappingStatus))
+            {
+                query["MappingStatus"] = request.MappingStatus;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                query["MaxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                query["NextToken"] = request.NextToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UserSourceId))
+            {
+                query["UserSourceId"] = request.UserSourceId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListDataPermissionCustomerIdentities",
+                Version = "2026-07-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListDataPermissionCustomerIdentitiesResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the employee business identity mapping list.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Performs a paged query to retrieve the mapping records and statistical summary of members (including platform users and RAM roles) and business system user IDs under a specified data source permission integration.</description></item>
+        /// <item><description>You must specify either IntegrationId or ConnectorId in the request. If UserSourceId is omitted, the default business identity system of the current database is queried.</description></item>
+        /// <item><description>Supports combined filtering by organization group (GroupId), attach status (MappingStatus), and keyword (Keyword). The results also expose the associated employee ID (EmployeeId) and corporate mailbox (Email) of the members through synchronization to facilitate automated reconciliation.</description></item>
+        /// <item><description>When paging, pass the NextToken returned from the previous page and keep the other filter conditions unchanged. An empty character string for the returned NextToken indicates the last page.</description></item>
+        /// </list>
+        /// <h2>Request example</h2>
+        /// <pre><code class="language-json">{
+        ///   &quot;IntegrationId&quot;: &quot;dpint_01j8example001&quot;,
+        ///   &quot;UserSourceId&quot;: &quot;dpus_01j8example001&quot;,
+        ///   &quot;MappingStatus&quot;: &quot;mapped&quot;,
+        ///   &quot;MaxResults&quot;: 20
+        /// }
+        /// </c></pre>
+        /// <h2>Successful response example</h2>
+        /// <pre><code class="language-json">{
+        ///   &quot;Items&quot;: [
+        ///     {
+        ///       &quot;PrincipalType&quot;: &quot;User&quot;,
+        ///       &quot;PrincipalId&quot;: &quot;ada-1000000000000001&quot;,
+        ///       &quot;DisplayName&quot;: &quot;Zhang San&quot;,
+        ///       &quot;EmployeeId&quot;: &quot;084102&quot;,
+        ///       &quot;Email&quot;: &quot;zhangsan@example.com&quot;,
+        ///       &quot;DepartmentNames&quot;: [
+        ///         &quot;East China Sales Department&quot;,
+        ///         &quot;Retail Operations Group&quot;
+        ///       ],
+        ///       &quot;EngineUser&quot;: &quot;ada_u_01j8example001&quot;,
+        ///       &quot;UserSourceId&quot;: &quot;dpus_01j8example001&quot;,
+        ///       &quot;CustomerUserId&quot;: &quot;emp_001&quot;,
+        ///       &quot;UserSourceBindings&quot;: [
+        ///         {
+        ///           &quot;UserSourceId&quot;: &quot;dpus_01j8example001&quot;,
+        ///           &quot;UserSourceName&quot;: &quot;Retail ERP Account System&quot;,
+        ///           &quot;CustomerUserId&quot;: &quot;emp_001&quot;,
+        ///           &quot;Revision&quot;: 3
+        ///         }
+        ///       ],
+        ///       &quot;AuthorizedTableCount&quot;: 5,
+        ///       &quot;Revision&quot;: 3
+        ///     }
+        ///   ],
+        ///   &quot;Summary&quot;: {
+        ///     &quot;TotalCount&quot;: 120,
+        ///     &quot;MappedCount&quot;: 98,
+        ///     &quot;UnmappedCount&quot;: 22
+        ///   },
+        ///   &quot;MaxResults&quot;: 20,
+        ///   &quot;NextToken&quot;: &quot;&quot;,
+        ///   &quot;RequestId&quot;: &quot;0A1B2C3D-4E5F-6789-ABCD-EF0123456789&quot;
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListDataPermissionCustomerIdentitiesRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListDataPermissionCustomerIdentitiesResponse
+        /// </returns>
+        public async Task<ListDataPermissionCustomerIdentitiesResponse> ListDataPermissionCustomerIdentitiesWithOptionsAsync(ListDataPermissionCustomerIdentitiesRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ConnectorId))
+            {
+                query["ConnectorId"] = request.ConnectorId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.GroupId))
+            {
+                query["GroupId"] = request.GroupId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IntegrationId))
+            {
+                query["IntegrationId"] = request.IntegrationId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Keyword))
+            {
+                query["Keyword"] = request.Keyword;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MappingStatus))
+            {
+                query["MappingStatus"] = request.MappingStatus;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                query["MaxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                query["NextToken"] = request.NextToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UserSourceId))
+            {
+                query["UserSourceId"] = request.UserSourceId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListDataPermissionCustomerIdentities",
+                Version = "2026-07-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListDataPermissionCustomerIdentitiesResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the employee business identity mapping list.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Performs a paged query to retrieve the mapping records and statistical summary of members (including platform users and RAM roles) and business system user IDs under a specified data source permission integration.</description></item>
+        /// <item><description>You must specify either IntegrationId or ConnectorId in the request. If UserSourceId is omitted, the default business identity system of the current database is queried.</description></item>
+        /// <item><description>Supports combined filtering by organization group (GroupId), attach status (MappingStatus), and keyword (Keyword). The results also expose the associated employee ID (EmployeeId) and corporate mailbox (Email) of the members through synchronization to facilitate automated reconciliation.</description></item>
+        /// <item><description>When paging, pass the NextToken returned from the previous page and keep the other filter conditions unchanged. An empty character string for the returned NextToken indicates the last page.</description></item>
+        /// </list>
+        /// <h2>Request example</h2>
+        /// <pre><code class="language-json">{
+        ///   &quot;IntegrationId&quot;: &quot;dpint_01j8example001&quot;,
+        ///   &quot;UserSourceId&quot;: &quot;dpus_01j8example001&quot;,
+        ///   &quot;MappingStatus&quot;: &quot;mapped&quot;,
+        ///   &quot;MaxResults&quot;: 20
+        /// }
+        /// </c></pre>
+        /// <h2>Successful response example</h2>
+        /// <pre><code class="language-json">{
+        ///   &quot;Items&quot;: [
+        ///     {
+        ///       &quot;PrincipalType&quot;: &quot;User&quot;,
+        ///       &quot;PrincipalId&quot;: &quot;ada-1000000000000001&quot;,
+        ///       &quot;DisplayName&quot;: &quot;Zhang San&quot;,
+        ///       &quot;EmployeeId&quot;: &quot;084102&quot;,
+        ///       &quot;Email&quot;: &quot;zhangsan@example.com&quot;,
+        ///       &quot;DepartmentNames&quot;: [
+        ///         &quot;East China Sales Department&quot;,
+        ///         &quot;Retail Operations Group&quot;
+        ///       ],
+        ///       &quot;EngineUser&quot;: &quot;ada_u_01j8example001&quot;,
+        ///       &quot;UserSourceId&quot;: &quot;dpus_01j8example001&quot;,
+        ///       &quot;CustomerUserId&quot;: &quot;emp_001&quot;,
+        ///       &quot;UserSourceBindings&quot;: [
+        ///         {
+        ///           &quot;UserSourceId&quot;: &quot;dpus_01j8example001&quot;,
+        ///           &quot;UserSourceName&quot;: &quot;Retail ERP Account System&quot;,
+        ///           &quot;CustomerUserId&quot;: &quot;emp_001&quot;,
+        ///           &quot;Revision&quot;: 3
+        ///         }
+        ///       ],
+        ///       &quot;AuthorizedTableCount&quot;: 5,
+        ///       &quot;Revision&quot;: 3
+        ///     }
+        ///   ],
+        ///   &quot;Summary&quot;: {
+        ///     &quot;TotalCount&quot;: 120,
+        ///     &quot;MappedCount&quot;: 98,
+        ///     &quot;UnmappedCount&quot;: 22
+        ///   },
+        ///   &quot;MaxResults&quot;: 20,
+        ///   &quot;NextToken&quot;: &quot;&quot;,
+        ///   &quot;RequestId&quot;: &quot;0A1B2C3D-4E5F-6789-ABCD-EF0123456789&quot;
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListDataPermissionCustomerIdentitiesRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListDataPermissionCustomerIdentitiesResponse
+        /// </returns>
+        public ListDataPermissionCustomerIdentitiesResponse ListDataPermissionCustomerIdentities(ListDataPermissionCustomerIdentitiesRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return ListDataPermissionCustomerIdentitiesWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the employee business identity mapping list.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Performs a paged query to retrieve the mapping records and statistical summary of members (including platform users and RAM roles) and business system user IDs under a specified data source permission integration.</description></item>
+        /// <item><description>You must specify either IntegrationId or ConnectorId in the request. If UserSourceId is omitted, the default business identity system of the current database is queried.</description></item>
+        /// <item><description>Supports combined filtering by organization group (GroupId), attach status (MappingStatus), and keyword (Keyword). The results also expose the associated employee ID (EmployeeId) and corporate mailbox (Email) of the members through synchronization to facilitate automated reconciliation.</description></item>
+        /// <item><description>When paging, pass the NextToken returned from the previous page and keep the other filter conditions unchanged. An empty character string for the returned NextToken indicates the last page.</description></item>
+        /// </list>
+        /// <h2>Request example</h2>
+        /// <pre><code class="language-json">{
+        ///   &quot;IntegrationId&quot;: &quot;dpint_01j8example001&quot;,
+        ///   &quot;UserSourceId&quot;: &quot;dpus_01j8example001&quot;,
+        ///   &quot;MappingStatus&quot;: &quot;mapped&quot;,
+        ///   &quot;MaxResults&quot;: 20
+        /// }
+        /// </c></pre>
+        /// <h2>Successful response example</h2>
+        /// <pre><code class="language-json">{
+        ///   &quot;Items&quot;: [
+        ///     {
+        ///       &quot;PrincipalType&quot;: &quot;User&quot;,
+        ///       &quot;PrincipalId&quot;: &quot;ada-1000000000000001&quot;,
+        ///       &quot;DisplayName&quot;: &quot;Zhang San&quot;,
+        ///       &quot;EmployeeId&quot;: &quot;084102&quot;,
+        ///       &quot;Email&quot;: &quot;zhangsan@example.com&quot;,
+        ///       &quot;DepartmentNames&quot;: [
+        ///         &quot;East China Sales Department&quot;,
+        ///         &quot;Retail Operations Group&quot;
+        ///       ],
+        ///       &quot;EngineUser&quot;: &quot;ada_u_01j8example001&quot;,
+        ///       &quot;UserSourceId&quot;: &quot;dpus_01j8example001&quot;,
+        ///       &quot;CustomerUserId&quot;: &quot;emp_001&quot;,
+        ///       &quot;UserSourceBindings&quot;: [
+        ///         {
+        ///           &quot;UserSourceId&quot;: &quot;dpus_01j8example001&quot;,
+        ///           &quot;UserSourceName&quot;: &quot;Retail ERP Account System&quot;,
+        ///           &quot;CustomerUserId&quot;: &quot;emp_001&quot;,
+        ///           &quot;Revision&quot;: 3
+        ///         }
+        ///       ],
+        ///       &quot;AuthorizedTableCount&quot;: 5,
+        ///       &quot;Revision&quot;: 3
+        ///     }
+        ///   ],
+        ///   &quot;Summary&quot;: {
+        ///     &quot;TotalCount&quot;: 120,
+        ///     &quot;MappedCount&quot;: 98,
+        ///     &quot;UnmappedCount&quot;: 22
+        ///   },
+        ///   &quot;MaxResults&quot;: 20,
+        ///   &quot;NextToken&quot;: &quot;&quot;,
+        ///   &quot;RequestId&quot;: &quot;0A1B2C3D-4E5F-6789-ABCD-EF0123456789&quot;
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListDataPermissionCustomerIdentitiesRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListDataPermissionCustomerIdentitiesResponse
+        /// </returns>
+        public async Task<ListDataPermissionCustomerIdentitiesResponse> ListDataPermissionCustomerIdentitiesAsync(ListDataPermissionCustomerIdentitiesRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await ListDataPermissionCustomerIdentitiesWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the authorization data list for a permission granularity.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Performs a paged query to retrieve the authorization data details for a specified permission granularity in the managed authorization table of the destination database, and returns the permission dimension definitions (<c>Slots</c>), managed table name (<c>ManagedTableName</c>), and total row count (<c>TotalCount</c>) for the granularity.</description></item>
+        /// <item><description>Supports exact filtering by <c>CustomerUserId</c> or fuzzy search by <c>Keyword</c> across business system user IDs, dimension values, and remarks.</description></item>
+        /// <item><description>When paginating, pass the <c>NextToken</c> returned from the previous page and keep the filter conditions unchanged. An empty string for <c>NextToken</c> indicates that the last page is reached.</description></item>
+        /// </list>
+        /// <h2>Additional response parameter descriptions</h2>
+        /// <h3><c>Rows[].Dimensions</c></h3>
+        /// <table>
+        /// <thead>
+        /// <tr>
+        /// <th>Name</th>
+        /// <th>Type</th>
+        /// <th>Description</th>
+        /// <th>Example</th>
+        /// </tr>
+        /// </thead>
+        /// <tbody><tr>
+        /// <td><c>&lt;Dimension code&gt;</c></td>
+        /// <td>any</td>
+        /// <td>The key corresponds one-to-one with <c>Slots[].Key</c> of the current granularity. The value is text (<c>DataType=text</c>, which can be <c>*</c> when <c>AllowWildcard=true</c> is enabled) or a 64-bit integer (<c>DataType=bigint</c>).</td>
+        /// <td><c>&quot;East China&quot;</c></td>
+        /// </tr>
+        /// </tbody></table>
+        /// <h2>Request example</h2>
+        /// <pre><code class="language-json">{
+        ///   &quot;GranularityId&quot;: &quot;dpgran_01j8example001&quot;,
+        ///   &quot;CustomerUserId&quot;: &quot;emp_001&quot;,
+        ///   &quot;MaxResults&quot;: 20
+        /// }
+        /// </c></pre>
+        /// <h2>Sample success response</h2>
+        /// <pre><code class="language-json">{
+        ///   &quot;GranularityId&quot;: &quot;dpgran_01j8example001&quot;,
+        ///   &quot;ManagedTableName&quot;: &quot;ada_security.perm_dpgran_01j8example001&quot;,
+        ///   &quot;Slots&quot;: [
+        ///     {
+        ///       &quot;Key&quot;: &quot;region_code&quot;,
+        ///       &quot;Label&quot;: &quot;Sales region&quot;,
+        ///       &quot;DataType&quot;: &quot;text&quot;,
+        ///       &quot;AllowWildcard&quot;: true
+        ///     },
+        ///     {
+        ///       &quot;Key&quot;: &quot;brand_id&quot;,
+        ///       &quot;Label&quot;: &quot;Brand ID&quot;,
+        ///       &quot;DataType&quot;: &quot;bigint&quot;,
+        ///       &quot;AllowWildcard&quot;: false
+        ///     }
+        ///   ],
+        ///   &quot;Rows&quot;: [
+        ///     {
+        ///       &quot;CustomerUserId&quot;: &quot;emp_001&quot;,
+        ///       &quot;MatchedPrincipals&quot;: [
+        ///         {
+        ///           &quot;PrincipalType&quot;: &quot;User&quot;,
+        ///           &quot;PrincipalId&quot;: &quot;ada-1000000000000001&quot;,
+        ///           &quot;DisplayName&quot;: &quot;Zhang San&quot;
+        ///         }
+        ///       ],
+        ///       &quot;Dimensions&quot;: {
+        ///         &quot;region_code&quot;: &quot;East China&quot;,
+        ///         &quot;brand_id&quot;: 1001
+        ///       },
+        ///       &quot;Remark&quot;: &quot;Store authorization for the East China region&quot;,
+        ///       &quot;LastRequestId&quot;: &quot;0A1B2C3D-4E5F-6789-ABCD-EF0123456789&quot;,
+        ///       &quot;UpdatedAtMs&quot;: 1788332400000
+        ///     }
+        ///   ],
+        ///   &quot;TotalCount&quot;: 1,
+        ///   &quot;MaxResults&quot;: 20,
+        ///   &quot;NextToken&quot;: &quot;&quot;,
+        ///   &quot;RequestId&quot;: &quot;0A1B2C3D-4E5F-6789-ABCD-EF0123456789&quot;
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListDataPermissionGranularityRowsRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListDataPermissionGranularityRowsResponse
+        /// </returns>
+        public ListDataPermissionGranularityRowsResponse ListDataPermissionGranularityRowsWithOptions(ListDataPermissionGranularityRowsRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CustomerUserId))
+            {
+                query["CustomerUserId"] = request.CustomerUserId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.GranularityId))
+            {
+                query["GranularityId"] = request.GranularityId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Keyword))
+            {
+                query["Keyword"] = request.Keyword;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                query["MaxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                query["NextToken"] = request.NextToken;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListDataPermissionGranularityRows",
+                Version = "2026-07-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListDataPermissionGranularityRowsResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the authorization data list for a permission granularity.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Performs a paged query to retrieve the authorization data details for a specified permission granularity in the managed authorization table of the destination database, and returns the permission dimension definitions (<c>Slots</c>), managed table name (<c>ManagedTableName</c>), and total row count (<c>TotalCount</c>) for the granularity.</description></item>
+        /// <item><description>Supports exact filtering by <c>CustomerUserId</c> or fuzzy search by <c>Keyword</c> across business system user IDs, dimension values, and remarks.</description></item>
+        /// <item><description>When paginating, pass the <c>NextToken</c> returned from the previous page and keep the filter conditions unchanged. An empty string for <c>NextToken</c> indicates that the last page is reached.</description></item>
+        /// </list>
+        /// <h2>Additional response parameter descriptions</h2>
+        /// <h3><c>Rows[].Dimensions</c></h3>
+        /// <table>
+        /// <thead>
+        /// <tr>
+        /// <th>Name</th>
+        /// <th>Type</th>
+        /// <th>Description</th>
+        /// <th>Example</th>
+        /// </tr>
+        /// </thead>
+        /// <tbody><tr>
+        /// <td><c>&lt;Dimension code&gt;</c></td>
+        /// <td>any</td>
+        /// <td>The key corresponds one-to-one with <c>Slots[].Key</c> of the current granularity. The value is text (<c>DataType=text</c>, which can be <c>*</c> when <c>AllowWildcard=true</c> is enabled) or a 64-bit integer (<c>DataType=bigint</c>).</td>
+        /// <td><c>&quot;East China&quot;</c></td>
+        /// </tr>
+        /// </tbody></table>
+        /// <h2>Request example</h2>
+        /// <pre><code class="language-json">{
+        ///   &quot;GranularityId&quot;: &quot;dpgran_01j8example001&quot;,
+        ///   &quot;CustomerUserId&quot;: &quot;emp_001&quot;,
+        ///   &quot;MaxResults&quot;: 20
+        /// }
+        /// </c></pre>
+        /// <h2>Sample success response</h2>
+        /// <pre><code class="language-json">{
+        ///   &quot;GranularityId&quot;: &quot;dpgran_01j8example001&quot;,
+        ///   &quot;ManagedTableName&quot;: &quot;ada_security.perm_dpgran_01j8example001&quot;,
+        ///   &quot;Slots&quot;: [
+        ///     {
+        ///       &quot;Key&quot;: &quot;region_code&quot;,
+        ///       &quot;Label&quot;: &quot;Sales region&quot;,
+        ///       &quot;DataType&quot;: &quot;text&quot;,
+        ///       &quot;AllowWildcard&quot;: true
+        ///     },
+        ///     {
+        ///       &quot;Key&quot;: &quot;brand_id&quot;,
+        ///       &quot;Label&quot;: &quot;Brand ID&quot;,
+        ///       &quot;DataType&quot;: &quot;bigint&quot;,
+        ///       &quot;AllowWildcard&quot;: false
+        ///     }
+        ///   ],
+        ///   &quot;Rows&quot;: [
+        ///     {
+        ///       &quot;CustomerUserId&quot;: &quot;emp_001&quot;,
+        ///       &quot;MatchedPrincipals&quot;: [
+        ///         {
+        ///           &quot;PrincipalType&quot;: &quot;User&quot;,
+        ///           &quot;PrincipalId&quot;: &quot;ada-1000000000000001&quot;,
+        ///           &quot;DisplayName&quot;: &quot;Zhang San&quot;
+        ///         }
+        ///       ],
+        ///       &quot;Dimensions&quot;: {
+        ///         &quot;region_code&quot;: &quot;East China&quot;,
+        ///         &quot;brand_id&quot;: 1001
+        ///       },
+        ///       &quot;Remark&quot;: &quot;Store authorization for the East China region&quot;,
+        ///       &quot;LastRequestId&quot;: &quot;0A1B2C3D-4E5F-6789-ABCD-EF0123456789&quot;,
+        ///       &quot;UpdatedAtMs&quot;: 1788332400000
+        ///     }
+        ///   ],
+        ///   &quot;TotalCount&quot;: 1,
+        ///   &quot;MaxResults&quot;: 20,
+        ///   &quot;NextToken&quot;: &quot;&quot;,
+        ///   &quot;RequestId&quot;: &quot;0A1B2C3D-4E5F-6789-ABCD-EF0123456789&quot;
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListDataPermissionGranularityRowsRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListDataPermissionGranularityRowsResponse
+        /// </returns>
+        public async Task<ListDataPermissionGranularityRowsResponse> ListDataPermissionGranularityRowsWithOptionsAsync(ListDataPermissionGranularityRowsRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CustomerUserId))
+            {
+                query["CustomerUserId"] = request.CustomerUserId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.GranularityId))
+            {
+                query["GranularityId"] = request.GranularityId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Keyword))
+            {
+                query["Keyword"] = request.Keyword;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                query["MaxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                query["NextToken"] = request.NextToken;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListDataPermissionGranularityRows",
+                Version = "2026-07-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListDataPermissionGranularityRowsResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the authorization data list for a permission granularity.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Performs a paged query to retrieve the authorization data details for a specified permission granularity in the managed authorization table of the destination database, and returns the permission dimension definitions (<c>Slots</c>), managed table name (<c>ManagedTableName</c>), and total row count (<c>TotalCount</c>) for the granularity.</description></item>
+        /// <item><description>Supports exact filtering by <c>CustomerUserId</c> or fuzzy search by <c>Keyword</c> across business system user IDs, dimension values, and remarks.</description></item>
+        /// <item><description>When paginating, pass the <c>NextToken</c> returned from the previous page and keep the filter conditions unchanged. An empty string for <c>NextToken</c> indicates that the last page is reached.</description></item>
+        /// </list>
+        /// <h2>Additional response parameter descriptions</h2>
+        /// <h3><c>Rows[].Dimensions</c></h3>
+        /// <table>
+        /// <thead>
+        /// <tr>
+        /// <th>Name</th>
+        /// <th>Type</th>
+        /// <th>Description</th>
+        /// <th>Example</th>
+        /// </tr>
+        /// </thead>
+        /// <tbody><tr>
+        /// <td><c>&lt;Dimension code&gt;</c></td>
+        /// <td>any</td>
+        /// <td>The key corresponds one-to-one with <c>Slots[].Key</c> of the current granularity. The value is text (<c>DataType=text</c>, which can be <c>*</c> when <c>AllowWildcard=true</c> is enabled) or a 64-bit integer (<c>DataType=bigint</c>).</td>
+        /// <td><c>&quot;East China&quot;</c></td>
+        /// </tr>
+        /// </tbody></table>
+        /// <h2>Request example</h2>
+        /// <pre><code class="language-json">{
+        ///   &quot;GranularityId&quot;: &quot;dpgran_01j8example001&quot;,
+        ///   &quot;CustomerUserId&quot;: &quot;emp_001&quot;,
+        ///   &quot;MaxResults&quot;: 20
+        /// }
+        /// </c></pre>
+        /// <h2>Sample success response</h2>
+        /// <pre><code class="language-json">{
+        ///   &quot;GranularityId&quot;: &quot;dpgran_01j8example001&quot;,
+        ///   &quot;ManagedTableName&quot;: &quot;ada_security.perm_dpgran_01j8example001&quot;,
+        ///   &quot;Slots&quot;: [
+        ///     {
+        ///       &quot;Key&quot;: &quot;region_code&quot;,
+        ///       &quot;Label&quot;: &quot;Sales region&quot;,
+        ///       &quot;DataType&quot;: &quot;text&quot;,
+        ///       &quot;AllowWildcard&quot;: true
+        ///     },
+        ///     {
+        ///       &quot;Key&quot;: &quot;brand_id&quot;,
+        ///       &quot;Label&quot;: &quot;Brand ID&quot;,
+        ///       &quot;DataType&quot;: &quot;bigint&quot;,
+        ///       &quot;AllowWildcard&quot;: false
+        ///     }
+        ///   ],
+        ///   &quot;Rows&quot;: [
+        ///     {
+        ///       &quot;CustomerUserId&quot;: &quot;emp_001&quot;,
+        ///       &quot;MatchedPrincipals&quot;: [
+        ///         {
+        ///           &quot;PrincipalType&quot;: &quot;User&quot;,
+        ///           &quot;PrincipalId&quot;: &quot;ada-1000000000000001&quot;,
+        ///           &quot;DisplayName&quot;: &quot;Zhang San&quot;
+        ///         }
+        ///       ],
+        ///       &quot;Dimensions&quot;: {
+        ///         &quot;region_code&quot;: &quot;East China&quot;,
+        ///         &quot;brand_id&quot;: 1001
+        ///       },
+        ///       &quot;Remark&quot;: &quot;Store authorization for the East China region&quot;,
+        ///       &quot;LastRequestId&quot;: &quot;0A1B2C3D-4E5F-6789-ABCD-EF0123456789&quot;,
+        ///       &quot;UpdatedAtMs&quot;: 1788332400000
+        ///     }
+        ///   ],
+        ///   &quot;TotalCount&quot;: 1,
+        ///   &quot;MaxResults&quot;: 20,
+        ///   &quot;NextToken&quot;: &quot;&quot;,
+        ///   &quot;RequestId&quot;: &quot;0A1B2C3D-4E5F-6789-ABCD-EF0123456789&quot;
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListDataPermissionGranularityRowsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListDataPermissionGranularityRowsResponse
+        /// </returns>
+        public ListDataPermissionGranularityRowsResponse ListDataPermissionGranularityRows(ListDataPermissionGranularityRowsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return ListDataPermissionGranularityRowsWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the authorization data list for a permission granularity.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Performs a paged query to retrieve the authorization data details for a specified permission granularity in the managed authorization table of the destination database, and returns the permission dimension definitions (<c>Slots</c>), managed table name (<c>ManagedTableName</c>), and total row count (<c>TotalCount</c>) for the granularity.</description></item>
+        /// <item><description>Supports exact filtering by <c>CustomerUserId</c> or fuzzy search by <c>Keyword</c> across business system user IDs, dimension values, and remarks.</description></item>
+        /// <item><description>When paginating, pass the <c>NextToken</c> returned from the previous page and keep the filter conditions unchanged. An empty string for <c>NextToken</c> indicates that the last page is reached.</description></item>
+        /// </list>
+        /// <h2>Additional response parameter descriptions</h2>
+        /// <h3><c>Rows[].Dimensions</c></h3>
+        /// <table>
+        /// <thead>
+        /// <tr>
+        /// <th>Name</th>
+        /// <th>Type</th>
+        /// <th>Description</th>
+        /// <th>Example</th>
+        /// </tr>
+        /// </thead>
+        /// <tbody><tr>
+        /// <td><c>&lt;Dimension code&gt;</c></td>
+        /// <td>any</td>
+        /// <td>The key corresponds one-to-one with <c>Slots[].Key</c> of the current granularity. The value is text (<c>DataType=text</c>, which can be <c>*</c> when <c>AllowWildcard=true</c> is enabled) or a 64-bit integer (<c>DataType=bigint</c>).</td>
+        /// <td><c>&quot;East China&quot;</c></td>
+        /// </tr>
+        /// </tbody></table>
+        /// <h2>Request example</h2>
+        /// <pre><code class="language-json">{
+        ///   &quot;GranularityId&quot;: &quot;dpgran_01j8example001&quot;,
+        ///   &quot;CustomerUserId&quot;: &quot;emp_001&quot;,
+        ///   &quot;MaxResults&quot;: 20
+        /// }
+        /// </c></pre>
+        /// <h2>Sample success response</h2>
+        /// <pre><code class="language-json">{
+        ///   &quot;GranularityId&quot;: &quot;dpgran_01j8example001&quot;,
+        ///   &quot;ManagedTableName&quot;: &quot;ada_security.perm_dpgran_01j8example001&quot;,
+        ///   &quot;Slots&quot;: [
+        ///     {
+        ///       &quot;Key&quot;: &quot;region_code&quot;,
+        ///       &quot;Label&quot;: &quot;Sales region&quot;,
+        ///       &quot;DataType&quot;: &quot;text&quot;,
+        ///       &quot;AllowWildcard&quot;: true
+        ///     },
+        ///     {
+        ///       &quot;Key&quot;: &quot;brand_id&quot;,
+        ///       &quot;Label&quot;: &quot;Brand ID&quot;,
+        ///       &quot;DataType&quot;: &quot;bigint&quot;,
+        ///       &quot;AllowWildcard&quot;: false
+        ///     }
+        ///   ],
+        ///   &quot;Rows&quot;: [
+        ///     {
+        ///       &quot;CustomerUserId&quot;: &quot;emp_001&quot;,
+        ///       &quot;MatchedPrincipals&quot;: [
+        ///         {
+        ///           &quot;PrincipalType&quot;: &quot;User&quot;,
+        ///           &quot;PrincipalId&quot;: &quot;ada-1000000000000001&quot;,
+        ///           &quot;DisplayName&quot;: &quot;Zhang San&quot;
+        ///         }
+        ///       ],
+        ///       &quot;Dimensions&quot;: {
+        ///         &quot;region_code&quot;: &quot;East China&quot;,
+        ///         &quot;brand_id&quot;: 1001
+        ///       },
+        ///       &quot;Remark&quot;: &quot;Store authorization for the East China region&quot;,
+        ///       &quot;LastRequestId&quot;: &quot;0A1B2C3D-4E5F-6789-ABCD-EF0123456789&quot;,
+        ///       &quot;UpdatedAtMs&quot;: 1788332400000
+        ///     }
+        ///   ],
+        ///   &quot;TotalCount&quot;: 1,
+        ///   &quot;MaxResults&quot;: 20,
+        ///   &quot;NextToken&quot;: &quot;&quot;,
+        ///   &quot;RequestId&quot;: &quot;0A1B2C3D-4E5F-6789-ABCD-EF0123456789&quot;
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListDataPermissionGranularityRowsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListDataPermissionGranularityRowsResponse
+        /// </returns>
+        public async Task<ListDataPermissionGranularityRowsResponse> ListDataPermissionGranularityRowsAsync(ListDataPermissionGranularityRowsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await ListDataPermissionGranularityRowsWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -5901,7 +7489,7 @@ namespace AlibabaCloud.SDK.Ada20260701
         /// <description>
         /// <list type="bullet">
         /// <item><description>A standard load requires only the session ID. It returns the configuration, history, and output to be continuously received. The response is SSE, not a standard JSON message list.</description></item>
-        /// <item><description>When resuming from a stream interruption, pass back the actually received cursor, event epoch, and turn ID. History and incremental data may be returned simultaneously. Existing pages should be rebuilt or deduplicated based on the confirmed cursor. Do not directly append all returned data.</description></item>
+        /// <item><description>When resuming from a disconnection, pass back the actually received cursor, event epoch, and turn ID. History and increments may be returned simultaneously. Existing pages should be rebuilt or deduplicated based on the confirmed cursor. Do not directly append all returned data.</description></item>
         /// <item><description>During the load process, you may receive pending approvals or questions again. Use the interaction notification that is still valid for this session to call ReplyAgentSession.</description></item>
         /// <item><description>For an idle session, <c>stopReason=end_turn</c> may only indicate the end of the current load. It cannot be used to determine the success of a previously interrupted turn. You must associate it with the actual desired state of the target turn. If it cannot be determined, keep the result for verification.</description></item>
         /// </list>
@@ -5967,7 +7555,7 @@ namespace AlibabaCloud.SDK.Ada20260701
         /// <description>
         /// <list type="bullet">
         /// <item><description>A standard load requires only the session ID. It returns the configuration, history, and output to be continuously received. The response is SSE, not a standard JSON message list.</description></item>
-        /// <item><description>When resuming from a stream interruption, pass back the actually received cursor, event epoch, and turn ID. History and incremental data may be returned simultaneously. Existing pages should be rebuilt or deduplicated based on the confirmed cursor. Do not directly append all returned data.</description></item>
+        /// <item><description>When resuming from a disconnection, pass back the actually received cursor, event epoch, and turn ID. History and increments may be returned simultaneously. Existing pages should be rebuilt or deduplicated based on the confirmed cursor. Do not directly append all returned data.</description></item>
         /// <item><description>During the load process, you may receive pending approvals or questions again. Use the interaction notification that is still valid for this session to call ReplyAgentSession.</description></item>
         /// <item><description>For an idle session, <c>stopReason=end_turn</c> may only indicate the end of the current load. It cannot be used to determine the success of a previously interrupted turn. You must associate it with the actual desired state of the target turn. If it cannot be determined, keep the result for verification.</description></item>
         /// </list>
@@ -6033,7 +7621,7 @@ namespace AlibabaCloud.SDK.Ada20260701
         /// <description>
         /// <list type="bullet">
         /// <item><description>A standard load requires only the session ID. It returns the configuration, history, and output to be continuously received. The response is SSE, not a standard JSON message list.</description></item>
-        /// <item><description>When resuming from a stream interruption, pass back the actually received cursor, event epoch, and turn ID. History and incremental data may be returned simultaneously. Existing pages should be rebuilt or deduplicated based on the confirmed cursor. Do not directly append all returned data.</description></item>
+        /// <item><description>When resuming from a disconnection, pass back the actually received cursor, event epoch, and turn ID. History and increments may be returned simultaneously. Existing pages should be rebuilt or deduplicated based on the confirmed cursor. Do not directly append all returned data.</description></item>
         /// <item><description>During the load process, you may receive pending approvals or questions again. Use the interaction notification that is still valid for this session to call ReplyAgentSession.</description></item>
         /// <item><description>For an idle session, <c>stopReason=end_turn</c> may only indicate the end of the current load. It cannot be used to determine the success of a previously interrupted turn. You must associate it with the actual desired state of the target turn. If it cannot be determined, keep the result for verification.</description></item>
         /// </list>
@@ -6061,7 +7649,7 @@ namespace AlibabaCloud.SDK.Ada20260701
         /// <description>
         /// <list type="bullet">
         /// <item><description>A standard load requires only the session ID. It returns the configuration, history, and output to be continuously received. The response is SSE, not a standard JSON message list.</description></item>
-        /// <item><description>When resuming from a stream interruption, pass back the actually received cursor, event epoch, and turn ID. History and incremental data may be returned simultaneously. Existing pages should be rebuilt or deduplicated based on the confirmed cursor. Do not directly append all returned data.</description></item>
+        /// <item><description>When resuming from a disconnection, pass back the actually received cursor, event epoch, and turn ID. History and increments may be returned simultaneously. Existing pages should be rebuilt or deduplicated based on the confirmed cursor. Do not directly append all returned data.</description></item>
         /// <item><description>During the load process, you may receive pending approvals or questions again. Use the interaction notification that is still valid for this session to call ReplyAgentSession.</description></item>
         /// <item><description>For an idle session, <c>stopReason=end_turn</c> may only indicate the end of the current load. It cannot be used to determine the success of a previously interrupted turn. You must associate it with the actual desired state of the target turn. If it cannot be determined, keep the result for verification.</description></item>
         /// </list>
@@ -6089,8 +7677,8 @@ namespace AlibabaCloud.SDK.Ada20260701
         /// <description>
         /// <list type="bullet">
         /// <item><description>Pass the session ID returned by CreateAgentSession to Params.sessionId and place the user text in Params.prompt.</description></item>
-        /// <item><description>When an execution or pending interaction is already in progress, the default call path rejects new prompts. After receiving an approval or Q&amp;A notification, submit your choice or answer through ReplyAgentSession before continuing to read the original stream.</description></item>
-        /// <item><description>A connection interruption does not cancel the execution. If the result is unknown, call LoadAgentSession to resume reading. Submitting duplicate prompts may generate new messages, and duplicate Id values are not deduplicated.</description></item>
+        /// <item><description>If an execution or pending interaction is already in progress, the default call path rejects new prompts. After receiving an approval or Q&amp;A notification, submit the selection or answer through ReplyAgentSession before you continue reading the original stream.</description></item>
+        /// <item><description>A connection interruption does not cancel the execution. If the result is unknown, call LoadAgentSession to resume reading. Submitting a prompt repeatedly may generate new messages. Duplicate Id values are not deduplicated.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -6154,8 +7742,8 @@ namespace AlibabaCloud.SDK.Ada20260701
         /// <description>
         /// <list type="bullet">
         /// <item><description>Pass the session ID returned by CreateAgentSession to Params.sessionId and place the user text in Params.prompt.</description></item>
-        /// <item><description>When an execution or pending interaction is already in progress, the default call path rejects new prompts. After receiving an approval or Q&amp;A notification, submit your choice or answer through ReplyAgentSession before continuing to read the original stream.</description></item>
-        /// <item><description>A connection interruption does not cancel the execution. If the result is unknown, call LoadAgentSession to resume reading. Submitting duplicate prompts may generate new messages, and duplicate Id values are not deduplicated.</description></item>
+        /// <item><description>If an execution or pending interaction is already in progress, the default call path rejects new prompts. After receiving an approval or Q&amp;A notification, submit the selection or answer through ReplyAgentSession before you continue reading the original stream.</description></item>
+        /// <item><description>A connection interruption does not cancel the execution. If the result is unknown, call LoadAgentSession to resume reading. Submitting a prompt repeatedly may generate new messages. Duplicate Id values are not deduplicated.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -6219,8 +7807,8 @@ namespace AlibabaCloud.SDK.Ada20260701
         /// <description>
         /// <list type="bullet">
         /// <item><description>Pass the session ID returned by CreateAgentSession to Params.sessionId and place the user text in Params.prompt.</description></item>
-        /// <item><description>When an execution or pending interaction is already in progress, the default call path rejects new prompts. After receiving an approval or Q&amp;A notification, submit your choice or answer through ReplyAgentSession before continuing to read the original stream.</description></item>
-        /// <item><description>A connection interruption does not cancel the execution. If the result is unknown, call LoadAgentSession to resume reading. Submitting duplicate prompts may generate new messages, and duplicate Id values are not deduplicated.</description></item>
+        /// <item><description>If an execution or pending interaction is already in progress, the default call path rejects new prompts. After receiving an approval or Q&amp;A notification, submit the selection or answer through ReplyAgentSession before you continue reading the original stream.</description></item>
+        /// <item><description>A connection interruption does not cancel the execution. If the result is unknown, call LoadAgentSession to resume reading. Submitting a prompt repeatedly may generate new messages. Duplicate Id values are not deduplicated.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -6246,8 +7834,8 @@ namespace AlibabaCloud.SDK.Ada20260701
         /// <description>
         /// <list type="bullet">
         /// <item><description>Pass the session ID returned by CreateAgentSession to Params.sessionId and place the user text in Params.prompt.</description></item>
-        /// <item><description>When an execution or pending interaction is already in progress, the default call path rejects new prompts. After receiving an approval or Q&amp;A notification, submit your choice or answer through ReplyAgentSession before continuing to read the original stream.</description></item>
-        /// <item><description>A connection interruption does not cancel the execution. If the result is unknown, call LoadAgentSession to resume reading. Submitting duplicate prompts may generate new messages, and duplicate Id values are not deduplicated.</description></item>
+        /// <item><description>If an execution or pending interaction is already in progress, the default call path rejects new prompts. After receiving an approval or Q&amp;A notification, submit the selection or answer through ReplyAgentSession before you continue reading the original stream.</description></item>
+        /// <item><description>A connection interruption does not cancel the execution. If the result is unknown, call LoadAgentSession to resume reading. Submitting a prompt repeatedly may generate new messages. Duplicate Id values are not deduplicated.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -6442,6 +8030,414 @@ namespace AlibabaCloud.SDK.Ada20260701
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await PublishDashboardVersionWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Overwrites the authorization data for a user at a specified permission granularity.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Overwrites all authorization data for a specified business system user ID (<c>CustomerUserId</c>) at the permission granularity with the target full set. This is applicable to scenarios such as employee transfers, permission changes, or permission revocation upon resignation.</description></item>
+        /// <item><description><c>Rows</c> supports 0 to 2,000 rows per request. Passing an empty array <c>[]</c> clears all authorization data for the user at this permission granularity.</description></item>
+        /// <item><description>The <c>Dimensions</c> of each row must contain all dimension codes defined for the permission granularity, and the value types and wildcard configurations must meet the granularity definition. If any row fails validation, the entire overwrite operation is rejected, and the original authorization data remains unchanged.</description></item>
+        /// <item><description>If the optional parameter <c>IntegrationId</c> is provided, the server additionally verifies the ownership relationship between <c>GranularityId</c> and the permission integration.</description></item>
+        /// </list>
+        /// <h2>Additional request parameter descriptions.</h2>
+        /// <h3><c>Rows[].Dimensions</c></h3>
+        /// <table>
+        /// <thead>
+        /// <tr>
+        /// <th>Name</th>
+        /// <th>Type</th>
+        /// <th>Description</th>
+        /// <th>Example</th>
+        /// </tr>
+        /// </thead>
+        /// <tbody><tr>
+        /// <td><c>&lt;Dimension code&gt;</c></td>
+        /// <td>any</td>
+        /// <td>Required. The key must correspond one-to-one with <c>Slots[].Key</c> in the permission granularity definition. For <c>text</c> dimensions, pass a non-empty string (pass <c>*</c> when wildcards are enabled). For <c>bigint</c> dimensions, pass a 64-bit integer.</td>
+        /// <td><c>&quot;East China&quot;</c></td>
+        /// </tr>
+        /// </tbody></table>
+        /// <h2>Sample request</h2>
+        /// <pre><code class="language-json">{
+        ///   &quot;IntegrationId&quot;: &quot;dpint_01j8example001&quot;,
+        ///   &quot;GranularityId&quot;: &quot;dpgran_01j8example001&quot;,
+        ///   &quot;CustomerUserId&quot;: &quot;emp_001&quot;,
+        ///   &quot;Rows&quot;: [
+        ///     {
+        ///       &quot;Dimensions&quot;: {
+        ///         &quot;region_code&quot;: &quot;East China&quot;,
+        ///         &quot;brand_id&quot;: 1001
+        ///       },
+        ///       &quot;Remark&quot;: &quot;All brands in East China region&quot;
+        ///     },
+        ///     {
+        ///       &quot;Dimensions&quot;: {
+        ///         &quot;region_code&quot;: &quot;South China&quot;,
+        ///         &quot;brand_id&quot;: 1002
+        ///       },
+        ///       &quot;Remark&quot;: &quot;South China region collaboration&quot;
+        ///     }
+        ///   ]
+        /// }
+        /// </c></pre>
+        /// <h2>Sample success response</h2>
+        /// <pre><code class="language-json">{
+        ///   &quot;Success&quot;: true,
+        ///   &quot;GranularityId&quot;: &quot;dpgran_01j8example001&quot;,
+        ///   &quot;CustomerUserId&quot;: &quot;emp_001&quot;,
+        ///   &quot;PreviousRowCount&quot;: 1,
+        ///   &quot;CurrentRowCount&quot;: 2,
+        ///   &quot;AddedCount&quot;: 1,
+        ///   &quot;RemovedCount&quot;: 0,
+        ///   &quot;RequestId&quot;: &quot;0A1B2C3D-4E5F-6789-ABCD-EF0123456789&quot;
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
+        /// <param name="tmpReq">
+        /// ReplaceDataPermissionUserGranularityRowsRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ReplaceDataPermissionUserGranularityRowsResponse
+        /// </returns>
+        public ReplaceDataPermissionUserGranularityRowsResponse ReplaceDataPermissionUserGranularityRowsWithOptions(ReplaceDataPermissionUserGranularityRowsRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            ReplaceDataPermissionUserGranularityRowsShrinkRequest request = new ReplaceDataPermissionUserGranularityRowsShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Rows))
+            {
+                request.RowsShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Rows, "Rows", "json");
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CustomerUserId))
+            {
+                body["CustomerUserId"] = request.CustomerUserId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.GranularityId))
+            {
+                body["GranularityId"] = request.GranularityId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IntegrationId))
+            {
+                body["IntegrationId"] = request.IntegrationId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RowsShrink))
+            {
+                body["Rows"] = request.RowsShrink;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ReplaceDataPermissionUserGranularityRows",
+                Version = "2026-07-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ReplaceDataPermissionUserGranularityRowsResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Overwrites the authorization data for a user at a specified permission granularity.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Overwrites all authorization data for a specified business system user ID (<c>CustomerUserId</c>) at the permission granularity with the target full set. This is applicable to scenarios such as employee transfers, permission changes, or permission revocation upon resignation.</description></item>
+        /// <item><description><c>Rows</c> supports 0 to 2,000 rows per request. Passing an empty array <c>[]</c> clears all authorization data for the user at this permission granularity.</description></item>
+        /// <item><description>The <c>Dimensions</c> of each row must contain all dimension codes defined for the permission granularity, and the value types and wildcard configurations must meet the granularity definition. If any row fails validation, the entire overwrite operation is rejected, and the original authorization data remains unchanged.</description></item>
+        /// <item><description>If the optional parameter <c>IntegrationId</c> is provided, the server additionally verifies the ownership relationship between <c>GranularityId</c> and the permission integration.</description></item>
+        /// </list>
+        /// <h2>Additional request parameter descriptions.</h2>
+        /// <h3><c>Rows[].Dimensions</c></h3>
+        /// <table>
+        /// <thead>
+        /// <tr>
+        /// <th>Name</th>
+        /// <th>Type</th>
+        /// <th>Description</th>
+        /// <th>Example</th>
+        /// </tr>
+        /// </thead>
+        /// <tbody><tr>
+        /// <td><c>&lt;Dimension code&gt;</c></td>
+        /// <td>any</td>
+        /// <td>Required. The key must correspond one-to-one with <c>Slots[].Key</c> in the permission granularity definition. For <c>text</c> dimensions, pass a non-empty string (pass <c>*</c> when wildcards are enabled). For <c>bigint</c> dimensions, pass a 64-bit integer.</td>
+        /// <td><c>&quot;East China&quot;</c></td>
+        /// </tr>
+        /// </tbody></table>
+        /// <h2>Sample request</h2>
+        /// <pre><code class="language-json">{
+        ///   &quot;IntegrationId&quot;: &quot;dpint_01j8example001&quot;,
+        ///   &quot;GranularityId&quot;: &quot;dpgran_01j8example001&quot;,
+        ///   &quot;CustomerUserId&quot;: &quot;emp_001&quot;,
+        ///   &quot;Rows&quot;: [
+        ///     {
+        ///       &quot;Dimensions&quot;: {
+        ///         &quot;region_code&quot;: &quot;East China&quot;,
+        ///         &quot;brand_id&quot;: 1001
+        ///       },
+        ///       &quot;Remark&quot;: &quot;All brands in East China region&quot;
+        ///     },
+        ///     {
+        ///       &quot;Dimensions&quot;: {
+        ///         &quot;region_code&quot;: &quot;South China&quot;,
+        ///         &quot;brand_id&quot;: 1002
+        ///       },
+        ///       &quot;Remark&quot;: &quot;South China region collaboration&quot;
+        ///     }
+        ///   ]
+        /// }
+        /// </c></pre>
+        /// <h2>Sample success response</h2>
+        /// <pre><code class="language-json">{
+        ///   &quot;Success&quot;: true,
+        ///   &quot;GranularityId&quot;: &quot;dpgran_01j8example001&quot;,
+        ///   &quot;CustomerUserId&quot;: &quot;emp_001&quot;,
+        ///   &quot;PreviousRowCount&quot;: 1,
+        ///   &quot;CurrentRowCount&quot;: 2,
+        ///   &quot;AddedCount&quot;: 1,
+        ///   &quot;RemovedCount&quot;: 0,
+        ///   &quot;RequestId&quot;: &quot;0A1B2C3D-4E5F-6789-ABCD-EF0123456789&quot;
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
+        /// <param name="tmpReq">
+        /// ReplaceDataPermissionUserGranularityRowsRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ReplaceDataPermissionUserGranularityRowsResponse
+        /// </returns>
+        public async Task<ReplaceDataPermissionUserGranularityRowsResponse> ReplaceDataPermissionUserGranularityRowsWithOptionsAsync(ReplaceDataPermissionUserGranularityRowsRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            ReplaceDataPermissionUserGranularityRowsShrinkRequest request = new ReplaceDataPermissionUserGranularityRowsShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Rows))
+            {
+                request.RowsShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Rows, "Rows", "json");
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CustomerUserId))
+            {
+                body["CustomerUserId"] = request.CustomerUserId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.GranularityId))
+            {
+                body["GranularityId"] = request.GranularityId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IntegrationId))
+            {
+                body["IntegrationId"] = request.IntegrationId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RowsShrink))
+            {
+                body["Rows"] = request.RowsShrink;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ReplaceDataPermissionUserGranularityRows",
+                Version = "2026-07-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ReplaceDataPermissionUserGranularityRowsResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Overwrites the authorization data for a user at a specified permission granularity.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Overwrites all authorization data for a specified business system user ID (<c>CustomerUserId</c>) at the permission granularity with the target full set. This is applicable to scenarios such as employee transfers, permission changes, or permission revocation upon resignation.</description></item>
+        /// <item><description><c>Rows</c> supports 0 to 2,000 rows per request. Passing an empty array <c>[]</c> clears all authorization data for the user at this permission granularity.</description></item>
+        /// <item><description>The <c>Dimensions</c> of each row must contain all dimension codes defined for the permission granularity, and the value types and wildcard configurations must meet the granularity definition. If any row fails validation, the entire overwrite operation is rejected, and the original authorization data remains unchanged.</description></item>
+        /// <item><description>If the optional parameter <c>IntegrationId</c> is provided, the server additionally verifies the ownership relationship between <c>GranularityId</c> and the permission integration.</description></item>
+        /// </list>
+        /// <h2>Additional request parameter descriptions.</h2>
+        /// <h3><c>Rows[].Dimensions</c></h3>
+        /// <table>
+        /// <thead>
+        /// <tr>
+        /// <th>Name</th>
+        /// <th>Type</th>
+        /// <th>Description</th>
+        /// <th>Example</th>
+        /// </tr>
+        /// </thead>
+        /// <tbody><tr>
+        /// <td><c>&lt;Dimension code&gt;</c></td>
+        /// <td>any</td>
+        /// <td>Required. The key must correspond one-to-one with <c>Slots[].Key</c> in the permission granularity definition. For <c>text</c> dimensions, pass a non-empty string (pass <c>*</c> when wildcards are enabled). For <c>bigint</c> dimensions, pass a 64-bit integer.</td>
+        /// <td><c>&quot;East China&quot;</c></td>
+        /// </tr>
+        /// </tbody></table>
+        /// <h2>Sample request</h2>
+        /// <pre><code class="language-json">{
+        ///   &quot;IntegrationId&quot;: &quot;dpint_01j8example001&quot;,
+        ///   &quot;GranularityId&quot;: &quot;dpgran_01j8example001&quot;,
+        ///   &quot;CustomerUserId&quot;: &quot;emp_001&quot;,
+        ///   &quot;Rows&quot;: [
+        ///     {
+        ///       &quot;Dimensions&quot;: {
+        ///         &quot;region_code&quot;: &quot;East China&quot;,
+        ///         &quot;brand_id&quot;: 1001
+        ///       },
+        ///       &quot;Remark&quot;: &quot;All brands in East China region&quot;
+        ///     },
+        ///     {
+        ///       &quot;Dimensions&quot;: {
+        ///         &quot;region_code&quot;: &quot;South China&quot;,
+        ///         &quot;brand_id&quot;: 1002
+        ///       },
+        ///       &quot;Remark&quot;: &quot;South China region collaboration&quot;
+        ///     }
+        ///   ]
+        /// }
+        /// </c></pre>
+        /// <h2>Sample success response</h2>
+        /// <pre><code class="language-json">{
+        ///   &quot;Success&quot;: true,
+        ///   &quot;GranularityId&quot;: &quot;dpgran_01j8example001&quot;,
+        ///   &quot;CustomerUserId&quot;: &quot;emp_001&quot;,
+        ///   &quot;PreviousRowCount&quot;: 1,
+        ///   &quot;CurrentRowCount&quot;: 2,
+        ///   &quot;AddedCount&quot;: 1,
+        ///   &quot;RemovedCount&quot;: 0,
+        ///   &quot;RequestId&quot;: &quot;0A1B2C3D-4E5F-6789-ABCD-EF0123456789&quot;
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ReplaceDataPermissionUserGranularityRowsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ReplaceDataPermissionUserGranularityRowsResponse
+        /// </returns>
+        public ReplaceDataPermissionUserGranularityRowsResponse ReplaceDataPermissionUserGranularityRows(ReplaceDataPermissionUserGranularityRowsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return ReplaceDataPermissionUserGranularityRowsWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Overwrites the authorization data for a user at a specified permission granularity.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Overwrites all authorization data for a specified business system user ID (<c>CustomerUserId</c>) at the permission granularity with the target full set. This is applicable to scenarios such as employee transfers, permission changes, or permission revocation upon resignation.</description></item>
+        /// <item><description><c>Rows</c> supports 0 to 2,000 rows per request. Passing an empty array <c>[]</c> clears all authorization data for the user at this permission granularity.</description></item>
+        /// <item><description>The <c>Dimensions</c> of each row must contain all dimension codes defined for the permission granularity, and the value types and wildcard configurations must meet the granularity definition. If any row fails validation, the entire overwrite operation is rejected, and the original authorization data remains unchanged.</description></item>
+        /// <item><description>If the optional parameter <c>IntegrationId</c> is provided, the server additionally verifies the ownership relationship between <c>GranularityId</c> and the permission integration.</description></item>
+        /// </list>
+        /// <h2>Additional request parameter descriptions.</h2>
+        /// <h3><c>Rows[].Dimensions</c></h3>
+        /// <table>
+        /// <thead>
+        /// <tr>
+        /// <th>Name</th>
+        /// <th>Type</th>
+        /// <th>Description</th>
+        /// <th>Example</th>
+        /// </tr>
+        /// </thead>
+        /// <tbody><tr>
+        /// <td><c>&lt;Dimension code&gt;</c></td>
+        /// <td>any</td>
+        /// <td>Required. The key must correspond one-to-one with <c>Slots[].Key</c> in the permission granularity definition. For <c>text</c> dimensions, pass a non-empty string (pass <c>*</c> when wildcards are enabled). For <c>bigint</c> dimensions, pass a 64-bit integer.</td>
+        /// <td><c>&quot;East China&quot;</c></td>
+        /// </tr>
+        /// </tbody></table>
+        /// <h2>Sample request</h2>
+        /// <pre><code class="language-json">{
+        ///   &quot;IntegrationId&quot;: &quot;dpint_01j8example001&quot;,
+        ///   &quot;GranularityId&quot;: &quot;dpgran_01j8example001&quot;,
+        ///   &quot;CustomerUserId&quot;: &quot;emp_001&quot;,
+        ///   &quot;Rows&quot;: [
+        ///     {
+        ///       &quot;Dimensions&quot;: {
+        ///         &quot;region_code&quot;: &quot;East China&quot;,
+        ///         &quot;brand_id&quot;: 1001
+        ///       },
+        ///       &quot;Remark&quot;: &quot;All brands in East China region&quot;
+        ///     },
+        ///     {
+        ///       &quot;Dimensions&quot;: {
+        ///         &quot;region_code&quot;: &quot;South China&quot;,
+        ///         &quot;brand_id&quot;: 1002
+        ///       },
+        ///       &quot;Remark&quot;: &quot;South China region collaboration&quot;
+        ///     }
+        ///   ]
+        /// }
+        /// </c></pre>
+        /// <h2>Sample success response</h2>
+        /// <pre><code class="language-json">{
+        ///   &quot;Success&quot;: true,
+        ///   &quot;GranularityId&quot;: &quot;dpgran_01j8example001&quot;,
+        ///   &quot;CustomerUserId&quot;: &quot;emp_001&quot;,
+        ///   &quot;PreviousRowCount&quot;: 1,
+        ///   &quot;CurrentRowCount&quot;: 2,
+        ///   &quot;AddedCount&quot;: 1,
+        ///   &quot;RemovedCount&quot;: 0,
+        ///   &quot;RequestId&quot;: &quot;0A1B2C3D-4E5F-6789-ABCD-EF0123456789&quot;
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ReplaceDataPermissionUserGranularityRowsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ReplaceDataPermissionUserGranularityRowsResponse
+        /// </returns>
+        public async Task<ReplaceDataPermissionUserGranularityRowsResponse> ReplaceDataPermissionUserGranularityRowsAsync(ReplaceDataPermissionUserGranularityRowsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await ReplaceDataPermissionUserGranularityRowsWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -8098,6 +10094,398 @@ namespace AlibabaCloud.SDK.Ada20260701
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await UpdateSkillWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Incrementally writes authorization data for a permission granularity.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Incrementally inserts or updates authorization data rows in the managed authorization table for a specified permission granularity. The write operation is idempotent based on the composite key of <c>CustomerUserId</c> and all permission dimension values.</description></item>
+        /// <item><description>The <c>Rows</c> parameter supports 1 to 1,000 rows per request. The <c>Dimensions</c> field in each row must contain all dimension codes defined for the permission granularity, and the value types must match the dimension definitions. Pass a string for <c>text</c> dimensions and a 64-bit integer for <c>bigint</c> dimensions. You can pass <c>*</c> only for <c>text</c> dimensions where <c>AllowWildcard</c> is set to <c>true</c>.</description></item>
+        /// <item><description>If the optional <c>IntegrationId</c> parameter is provided, the server additionally verifies the ownership relationship between the <c>GranularityId</c> and the permission integration.</description></item>
+        /// <item><description>If any row has a missing dimension, a type mismatch, or a <c>*</c> value for a dimension where wildcards are not enabled, the entire batch request returns a parameter error and no data is written to the database.</description></item>
+        /// </list>
+        /// <h2>Additional request parameter descriptions.</h2>
+        /// <h3><c>Rows[].Dimensions</c></h3>
+        /// <table>
+        /// <thead>
+        /// <tr>
+        /// <th>Name</th>
+        /// <th>Type</th>
+        /// <th>Description</th>
+        /// <th>Example</th>
+        /// </tr>
+        /// </thead>
+        /// <tbody><tr>
+        /// <td><c>&lt;Dimension code&gt;</c></td>
+        /// <td>any</td>
+        /// <td>Required. The key must correspond one-to-one with <c>Slots[].Key</c> in the permission granularity definition. Pass a non-empty string for <c>text</c> dimensions (you can pass <c>*</c> if wildcards are enabled) and a 64-bit integer for <c>bigint</c> dimensions.</td>
+        /// <td><c>&quot;East China&quot;</c></td>
+        /// </tr>
+        /// </tbody></table>
+        /// <h2>Request example</h2>
+        /// <pre><code class="language-json">{
+        ///   &quot;IntegrationId&quot;: &quot;dpint_01j8example001&quot;,
+        ///   &quot;GranularityId&quot;: &quot;dpgran_01j8example001&quot;,
+        ///   &quot;Rows&quot;: [
+        ///     {
+        ///       &quot;CustomerUserId&quot;: &quot;emp_001&quot;,
+        ///       &quot;Dimensions&quot;: {
+        ///         &quot;region_code&quot;: &quot;East China&quot;,
+        ///         &quot;brand_id&quot;: 1001
+        ///       },
+        ///       &quot;Remark&quot;: &quot;Store authorization for the East China region&quot;
+        ///     },
+        ///     {
+        ///       &quot;CustomerUserId&quot;: &quot;emp_002&quot;,
+        ///       &quot;Dimensions&quot;: {
+        ///         &quot;region_code&quot;: &quot;*&quot;,
+        ///         &quot;brand_id&quot;: 1002
+        ///       },
+        ///       &quot;Remark&quot;: &quot;Brand manager for all regions&quot;
+        ///     }
+        ///   ]
+        /// }
+        /// </c></pre>
+        /// <h2>Success response example</h2>
+        /// <pre><code class="language-json">{
+        ///   &quot;Success&quot;: true,
+        ///   &quot;GranularityId&quot;: &quot;dpgran_01j8example001&quot;,
+        ///   &quot;UpsertedCount&quot;: 2,
+        ///   &quot;TotalCount&quot;: 25,
+        ///   &quot;RequestId&quot;: &quot;0A1B2C3D-4E5F-6789-ABCD-EF0123456789&quot;
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
+        /// <param name="tmpReq">
+        /// UpsertDataPermissionGranularityRowsRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpsertDataPermissionGranularityRowsResponse
+        /// </returns>
+        public UpsertDataPermissionGranularityRowsResponse UpsertDataPermissionGranularityRowsWithOptions(UpsertDataPermissionGranularityRowsRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            UpsertDataPermissionGranularityRowsShrinkRequest request = new UpsertDataPermissionGranularityRowsShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Rows))
+            {
+                request.RowsShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Rows, "Rows", "json");
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.GranularityId))
+            {
+                body["GranularityId"] = request.GranularityId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IntegrationId))
+            {
+                body["IntegrationId"] = request.IntegrationId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RowsShrink))
+            {
+                body["Rows"] = request.RowsShrink;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "UpsertDataPermissionGranularityRows",
+                Version = "2026-07-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<UpsertDataPermissionGranularityRowsResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Incrementally writes authorization data for a permission granularity.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Incrementally inserts or updates authorization data rows in the managed authorization table for a specified permission granularity. The write operation is idempotent based on the composite key of <c>CustomerUserId</c> and all permission dimension values.</description></item>
+        /// <item><description>The <c>Rows</c> parameter supports 1 to 1,000 rows per request. The <c>Dimensions</c> field in each row must contain all dimension codes defined for the permission granularity, and the value types must match the dimension definitions. Pass a string for <c>text</c> dimensions and a 64-bit integer for <c>bigint</c> dimensions. You can pass <c>*</c> only for <c>text</c> dimensions where <c>AllowWildcard</c> is set to <c>true</c>.</description></item>
+        /// <item><description>If the optional <c>IntegrationId</c> parameter is provided, the server additionally verifies the ownership relationship between the <c>GranularityId</c> and the permission integration.</description></item>
+        /// <item><description>If any row has a missing dimension, a type mismatch, or a <c>*</c> value for a dimension where wildcards are not enabled, the entire batch request returns a parameter error and no data is written to the database.</description></item>
+        /// </list>
+        /// <h2>Additional request parameter descriptions.</h2>
+        /// <h3><c>Rows[].Dimensions</c></h3>
+        /// <table>
+        /// <thead>
+        /// <tr>
+        /// <th>Name</th>
+        /// <th>Type</th>
+        /// <th>Description</th>
+        /// <th>Example</th>
+        /// </tr>
+        /// </thead>
+        /// <tbody><tr>
+        /// <td><c>&lt;Dimension code&gt;</c></td>
+        /// <td>any</td>
+        /// <td>Required. The key must correspond one-to-one with <c>Slots[].Key</c> in the permission granularity definition. Pass a non-empty string for <c>text</c> dimensions (you can pass <c>*</c> if wildcards are enabled) and a 64-bit integer for <c>bigint</c> dimensions.</td>
+        /// <td><c>&quot;East China&quot;</c></td>
+        /// </tr>
+        /// </tbody></table>
+        /// <h2>Request example</h2>
+        /// <pre><code class="language-json">{
+        ///   &quot;IntegrationId&quot;: &quot;dpint_01j8example001&quot;,
+        ///   &quot;GranularityId&quot;: &quot;dpgran_01j8example001&quot;,
+        ///   &quot;Rows&quot;: [
+        ///     {
+        ///       &quot;CustomerUserId&quot;: &quot;emp_001&quot;,
+        ///       &quot;Dimensions&quot;: {
+        ///         &quot;region_code&quot;: &quot;East China&quot;,
+        ///         &quot;brand_id&quot;: 1001
+        ///       },
+        ///       &quot;Remark&quot;: &quot;Store authorization for the East China region&quot;
+        ///     },
+        ///     {
+        ///       &quot;CustomerUserId&quot;: &quot;emp_002&quot;,
+        ///       &quot;Dimensions&quot;: {
+        ///         &quot;region_code&quot;: &quot;*&quot;,
+        ///         &quot;brand_id&quot;: 1002
+        ///       },
+        ///       &quot;Remark&quot;: &quot;Brand manager for all regions&quot;
+        ///     }
+        ///   ]
+        /// }
+        /// </c></pre>
+        /// <h2>Success response example</h2>
+        /// <pre><code class="language-json">{
+        ///   &quot;Success&quot;: true,
+        ///   &quot;GranularityId&quot;: &quot;dpgran_01j8example001&quot;,
+        ///   &quot;UpsertedCount&quot;: 2,
+        ///   &quot;TotalCount&quot;: 25,
+        ///   &quot;RequestId&quot;: &quot;0A1B2C3D-4E5F-6789-ABCD-EF0123456789&quot;
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
+        /// <param name="tmpReq">
+        /// UpsertDataPermissionGranularityRowsRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpsertDataPermissionGranularityRowsResponse
+        /// </returns>
+        public async Task<UpsertDataPermissionGranularityRowsResponse> UpsertDataPermissionGranularityRowsWithOptionsAsync(UpsertDataPermissionGranularityRowsRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            UpsertDataPermissionGranularityRowsShrinkRequest request = new UpsertDataPermissionGranularityRowsShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Rows))
+            {
+                request.RowsShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Rows, "Rows", "json");
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.GranularityId))
+            {
+                body["GranularityId"] = request.GranularityId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IntegrationId))
+            {
+                body["IntegrationId"] = request.IntegrationId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RowsShrink))
+            {
+                body["Rows"] = request.RowsShrink;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "UpsertDataPermissionGranularityRows",
+                Version = "2026-07-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<UpsertDataPermissionGranularityRowsResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Incrementally writes authorization data for a permission granularity.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Incrementally inserts or updates authorization data rows in the managed authorization table for a specified permission granularity. The write operation is idempotent based on the composite key of <c>CustomerUserId</c> and all permission dimension values.</description></item>
+        /// <item><description>The <c>Rows</c> parameter supports 1 to 1,000 rows per request. The <c>Dimensions</c> field in each row must contain all dimension codes defined for the permission granularity, and the value types must match the dimension definitions. Pass a string for <c>text</c> dimensions and a 64-bit integer for <c>bigint</c> dimensions. You can pass <c>*</c> only for <c>text</c> dimensions where <c>AllowWildcard</c> is set to <c>true</c>.</description></item>
+        /// <item><description>If the optional <c>IntegrationId</c> parameter is provided, the server additionally verifies the ownership relationship between the <c>GranularityId</c> and the permission integration.</description></item>
+        /// <item><description>If any row has a missing dimension, a type mismatch, or a <c>*</c> value for a dimension where wildcards are not enabled, the entire batch request returns a parameter error and no data is written to the database.</description></item>
+        /// </list>
+        /// <h2>Additional request parameter descriptions.</h2>
+        /// <h3><c>Rows[].Dimensions</c></h3>
+        /// <table>
+        /// <thead>
+        /// <tr>
+        /// <th>Name</th>
+        /// <th>Type</th>
+        /// <th>Description</th>
+        /// <th>Example</th>
+        /// </tr>
+        /// </thead>
+        /// <tbody><tr>
+        /// <td><c>&lt;Dimension code&gt;</c></td>
+        /// <td>any</td>
+        /// <td>Required. The key must correspond one-to-one with <c>Slots[].Key</c> in the permission granularity definition. Pass a non-empty string for <c>text</c> dimensions (you can pass <c>*</c> if wildcards are enabled) and a 64-bit integer for <c>bigint</c> dimensions.</td>
+        /// <td><c>&quot;East China&quot;</c></td>
+        /// </tr>
+        /// </tbody></table>
+        /// <h2>Request example</h2>
+        /// <pre><code class="language-json">{
+        ///   &quot;IntegrationId&quot;: &quot;dpint_01j8example001&quot;,
+        ///   &quot;GranularityId&quot;: &quot;dpgran_01j8example001&quot;,
+        ///   &quot;Rows&quot;: [
+        ///     {
+        ///       &quot;CustomerUserId&quot;: &quot;emp_001&quot;,
+        ///       &quot;Dimensions&quot;: {
+        ///         &quot;region_code&quot;: &quot;East China&quot;,
+        ///         &quot;brand_id&quot;: 1001
+        ///       },
+        ///       &quot;Remark&quot;: &quot;Store authorization for the East China region&quot;
+        ///     },
+        ///     {
+        ///       &quot;CustomerUserId&quot;: &quot;emp_002&quot;,
+        ///       &quot;Dimensions&quot;: {
+        ///         &quot;region_code&quot;: &quot;*&quot;,
+        ///         &quot;brand_id&quot;: 1002
+        ///       },
+        ///       &quot;Remark&quot;: &quot;Brand manager for all regions&quot;
+        ///     }
+        ///   ]
+        /// }
+        /// </c></pre>
+        /// <h2>Success response example</h2>
+        /// <pre><code class="language-json">{
+        ///   &quot;Success&quot;: true,
+        ///   &quot;GranularityId&quot;: &quot;dpgran_01j8example001&quot;,
+        ///   &quot;UpsertedCount&quot;: 2,
+        ///   &quot;TotalCount&quot;: 25,
+        ///   &quot;RequestId&quot;: &quot;0A1B2C3D-4E5F-6789-ABCD-EF0123456789&quot;
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// UpsertDataPermissionGranularityRowsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpsertDataPermissionGranularityRowsResponse
+        /// </returns>
+        public UpsertDataPermissionGranularityRowsResponse UpsertDataPermissionGranularityRows(UpsertDataPermissionGranularityRowsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return UpsertDataPermissionGranularityRowsWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Incrementally writes authorization data for a permission granularity.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Incrementally inserts or updates authorization data rows in the managed authorization table for a specified permission granularity. The write operation is idempotent based on the composite key of <c>CustomerUserId</c> and all permission dimension values.</description></item>
+        /// <item><description>The <c>Rows</c> parameter supports 1 to 1,000 rows per request. The <c>Dimensions</c> field in each row must contain all dimension codes defined for the permission granularity, and the value types must match the dimension definitions. Pass a string for <c>text</c> dimensions and a 64-bit integer for <c>bigint</c> dimensions. You can pass <c>*</c> only for <c>text</c> dimensions where <c>AllowWildcard</c> is set to <c>true</c>.</description></item>
+        /// <item><description>If the optional <c>IntegrationId</c> parameter is provided, the server additionally verifies the ownership relationship between the <c>GranularityId</c> and the permission integration.</description></item>
+        /// <item><description>If any row has a missing dimension, a type mismatch, or a <c>*</c> value for a dimension where wildcards are not enabled, the entire batch request returns a parameter error and no data is written to the database.</description></item>
+        /// </list>
+        /// <h2>Additional request parameter descriptions.</h2>
+        /// <h3><c>Rows[].Dimensions</c></h3>
+        /// <table>
+        /// <thead>
+        /// <tr>
+        /// <th>Name</th>
+        /// <th>Type</th>
+        /// <th>Description</th>
+        /// <th>Example</th>
+        /// </tr>
+        /// </thead>
+        /// <tbody><tr>
+        /// <td><c>&lt;Dimension code&gt;</c></td>
+        /// <td>any</td>
+        /// <td>Required. The key must correspond one-to-one with <c>Slots[].Key</c> in the permission granularity definition. Pass a non-empty string for <c>text</c> dimensions (you can pass <c>*</c> if wildcards are enabled) and a 64-bit integer for <c>bigint</c> dimensions.</td>
+        /// <td><c>&quot;East China&quot;</c></td>
+        /// </tr>
+        /// </tbody></table>
+        /// <h2>Request example</h2>
+        /// <pre><code class="language-json">{
+        ///   &quot;IntegrationId&quot;: &quot;dpint_01j8example001&quot;,
+        ///   &quot;GranularityId&quot;: &quot;dpgran_01j8example001&quot;,
+        ///   &quot;Rows&quot;: [
+        ///     {
+        ///       &quot;CustomerUserId&quot;: &quot;emp_001&quot;,
+        ///       &quot;Dimensions&quot;: {
+        ///         &quot;region_code&quot;: &quot;East China&quot;,
+        ///         &quot;brand_id&quot;: 1001
+        ///       },
+        ///       &quot;Remark&quot;: &quot;Store authorization for the East China region&quot;
+        ///     },
+        ///     {
+        ///       &quot;CustomerUserId&quot;: &quot;emp_002&quot;,
+        ///       &quot;Dimensions&quot;: {
+        ///         &quot;region_code&quot;: &quot;*&quot;,
+        ///         &quot;brand_id&quot;: 1002
+        ///       },
+        ///       &quot;Remark&quot;: &quot;Brand manager for all regions&quot;
+        ///     }
+        ///   ]
+        /// }
+        /// </c></pre>
+        /// <h2>Success response example</h2>
+        /// <pre><code class="language-json">{
+        ///   &quot;Success&quot;: true,
+        ///   &quot;GranularityId&quot;: &quot;dpgran_01j8example001&quot;,
+        ///   &quot;UpsertedCount&quot;: 2,
+        ///   &quot;TotalCount&quot;: 25,
+        ///   &quot;RequestId&quot;: &quot;0A1B2C3D-4E5F-6789-ABCD-EF0123456789&quot;
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// UpsertDataPermissionGranularityRowsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpsertDataPermissionGranularityRowsResponse
+        /// </returns>
+        public async Task<UpsertDataPermissionGranularityRowsResponse> UpsertDataPermissionGranularityRowsAsync(UpsertDataPermissionGranularityRowsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await UpsertDataPermissionGranularityRowsWithOptionsAsync(request, runtime);
         }
 
     }

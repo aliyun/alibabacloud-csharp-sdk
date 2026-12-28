@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Ada20260701.Models
         public ListAgentSessionsResponseBodyJsonRpcResponse JsonRpcResponse { get; set; }
         public class ListAgentSessionsResponseBodyJsonRpcResponse : TeaModel {
             /// <summary>
-            /// <para>The Id from the request, echoed as is.</para>
+            /// <para>The Id in the request, echoed as is.</para>
             /// 
             /// <b>Example:</b>
             /// <para>request-001</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Ada20260701.Models
             public string Jsonrpc { get; set; }
 
             /// <summary>
-            /// <para>The paginated result.</para>
+            /// <para>The paged result.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;MaxResults&quot;:20,&quot;NextToken&quot;:&quot;next-token-example&quot;,&quot;SessionList&quot;:[{&quot;sessionId&quot;:&quot;0123456789abcdef0123456789abcdef&quot;}]}</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Ada20260701.Models
                 public int? MaxResults { get; set; }
 
                 /// <summary>
-                /// <para>The credential for querying the next page. Pass this value as is to Params.NextToken. Pagination ends when this value is not returned or is empty.</para>
+                /// <para>The token for querying the next page. Pass it as is to Params.NextToken. Pagination ends when it is not returned or is empty.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>next-token-example</para>
@@ -84,7 +84,7 @@ namespace AlibabaCloud.SDK.Ada20260701.Models
         }
 
         /// <summary>
-        /// <para>The server-side request ID used to troubleshoot this call.</para>
+        /// <para>The server-side request ID. It is used to troubleshoot this call.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0A1B2C3D-4E5F-6789-ABCD-EF0123456789</para>

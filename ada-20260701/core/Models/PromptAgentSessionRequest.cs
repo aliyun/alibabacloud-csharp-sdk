@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Ada20260701.Models
         public string Jsonrpc { get; set; }
 
         /// <summary>
-        /// <para>The structure of the business parameters. For core nested fields, refer to the supplementary instructions.</para>
+        /// <para>The business parameter structure. For core nested fields, see the supplementary description.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

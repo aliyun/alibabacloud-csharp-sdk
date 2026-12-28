@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Ada20260701.Models
         public object Params { get; set; }
 
         /// <summary>
-        /// <para>The request diagnostic identifier. This identifier is not guaranteed to be included in every frame. You should also retain the diagnostic information in the response headers.</para>
+        /// <para>The request diagnostic identifier. This field is not guaranteed to be included in every frame. You should also retain the diagnostic information in the response headers.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0A1B2C3D-4E5F-6789-ABCD-EF0123456789</para>
