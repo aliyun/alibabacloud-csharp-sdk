@@ -14,22 +14,22 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public ReplaceSystemDiskRequestSystemDisk SystemDisk { get; set; }
         public class ReplaceSystemDiskRequestSystemDisk : TeaModel {
             /// <summary>
-            /// <para>The new capacity of the system disk. Unit: GiB. Valid values:</para>
+            /// <para>The new size of the system disk. Unit: GiB. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>basic disk: Max{20, size of the image specified by the ImageId parameter} to 500.</description></item>
-            /// <item><description>ESSD:<list type="bullet">
+            /// <item><description>Basic disks: Max{20, size of the image specified by the ImageId parameter} to 500.</description></item>
+            /// <item><description>Enterprise SSDs:<list type="bullet">
             /// <item><description>PL0: Max{1, size of the image specified by the ImageId parameter} to 2048.</description></item>
             /// <item><description>PL1: Max{20, size of the image specified by the ImageId parameter} to 2048.</description></item>
             /// <item><description>PL2: Max{461, size of the image specified by the ImageId parameter} to 2048.</description></item>
             /// <item><description>PL3: Max{1261, size of the image specified by the ImageId parameter} to 2048.</description></item>
             /// </list>
             /// </description></item>
-            /// <item><description>ESSD AutoPL disk: Max{1, size of the image specified by the ImageId parameter} to 2048.</description></item>
+            /// <item><description>ESSD AutoPL disks: Max{1, size of the image specified by the ImageId parameter} to 2048.</description></item>
             /// <item><description>Other disks: Max{20, size of the image specified by the ImageId parameter} to 2048.</description></item>
             /// </list>
             /// <para>Default value: Max{40, size of the image specified by the ImageId parameter}.</para>
             /// <remarks>
-            /// <para>You are charged extra for the disk capacity that exceeds <c>Max{20, Capacity of the system disk before replacement}</c>.</para>
+            /// <para>You are charged extra for the disk capacity that exceeds <c>Max{20, capacity of the system disk before replacement}</c>.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -99,7 +99,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         }
 
         /// <summary>
-        /// <para>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must make sure that the value is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">Ensure idempotence</a>.</para>
+        /// <para>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The <b>ClientToken</b> parameter supports only ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">Ensure idempotence</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>123e4567-e89b-12d3-a456-426655440000</para>
@@ -110,7 +110,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
 
         /// <summary>
         /// <remarks>
-        /// <para><b>[Deprecated]</b> This parameter is deprecated. To improve compatibility, we recommend that you use <c>ImageId</c>.</para>
+        /// <para><b>[Deprecated]</b> To improve compatibility, we recommend that you use <c>ImageId</c>.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -133,16 +133,16 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public string EncryptAlgorithm { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to encrypt the cloud disk. Valid values:</para>
+        /// <para>Specifies whether to encrypt the disk. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>true: Yes.</para>
+        /// <item><description><para>true: Encrypts the disk.</para>
         /// </description></item>
-        /// <item><description><para>false: No.</para>
+        /// <item><description><para>false: Does not encrypt the disk.</para>
         /// </description></item>
         /// </list>
         /// <para>Default value: false.</para>
         /// <remarks>
-        /// <para>Notice: When you use a shared encrypted image to create a cloud disk based on an encrypted snapshot, you must set the Encrypted request parameter of the cloud disk to true. This ensures that the created cloud disk uses the key of the account that shares the image.</para>
+        /// <para>Notice: When you use a shared encrypted image to create a disk based on an encrypted snapshot, you must set the Encrypted request parameter of the disk to true. This ensures that the created disk uses the key of the account that shares the image.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -163,9 +163,9 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public string ImageId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the instance.</para>
+        /// <para>The ID of the target instance.</para>
         /// <remarks>
-        /// <para>Before you initiate the request, make sure that the instance status of the target instance is <c>Stopped</c>.</para>
+        /// <para>Before you initiate the request, make sure that the target instance is in the <c>Stopped</c> state.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -187,9 +187,9 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public string KMSKeyId { get; set; }
 
         /// <summary>
-        /// <para>The name of the SSH key pair. </para>
+        /// <para>The name of the key pair. </para>
         /// <remarks>
-        /// <para>This parameter is applicable only to Linux ECS instances. You can bind an SSH key pair to the ECS instance as a logon credential. After you bind an SSH key pair, the username and password logon method is disabled.</para>
+        /// <para>This parameter takes effect only on Linux ECS instances. You can bind an SSH key pair to the ECS instance as the logon credential. After you use an SSH key pair, the username and password logon method is disabled.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -208,13 +208,13 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to reset the logon password of the ECS instance. The password must be 8 to 30 characters in length and must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. Valid special characters include:</para>
+        /// <para>The password used to reset the logon credentials of the ECS instance. The password must be 8 to 30 characters in length and must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. The following special characters are supported:</para>
         /// <pre><c>()`~!@#$%^&amp;*-_+=|{}[]:;\&quot;&lt;&gt;,.?/
         /// </c></pre>
         /// <para>For Windows instances, the password cannot start with a forward slash (/).</para>
-        /// <para>Default value: The password remains unchanged.</para>
+        /// <para>Default value: The original password is retained.</para>
         /// <remarks>
-        /// <para>If you specify the <c>Password</c> parameter, use HTTPS to send the request to prevent password leaks.</para>
+        /// <para>If you specify the Password parameter, send the request over HTTPS to prevent password leaks.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -228,7 +228,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <para>Specifies whether to use the preset password of the image.</para>
         /// <para>Default value: false.</para>
         /// <remarks>
-        /// <para>When you use this parameter, the Password parameter must be empty. You must also ensure that the image you use has a preset password.</para>
+        /// <para>If you specify this parameter, you must leave the Password parameter empty. You must also ensure that the specified image has a preset password.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -261,9 +261,9 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <summary>
         /// <para>Specifies whether to use Security Center for free after the system disk is replaced. Valid values: </para>
         /// <list type="bullet">
-        /// <item><description><para>Active: Uses Security Center. This value is applicable only to public images.</para>
+        /// <item><description><para>Active: Uses Security Center. This value is supported only for public images.</para>
         /// </description></item>
-        /// <item><description><para>Deactive: Does not use Security Center. This value is applicable to all images.</para>
+        /// <item><description><para>Deactive: Does not use Security Center. This value is supported for all images.</para>
         /// </description></item>
         /// </list>
         /// <para>Default value: Deactive.</para>
