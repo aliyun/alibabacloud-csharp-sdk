@@ -20,31 +20,57 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The response data.</para>
+        /// <para>The returned results.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
         public List<ListAvailableZonesResponseBodyData> Data { get; set; }
         public class ListAvailableZonesResponseBodyData : TeaModel {
+            /// <term><b>Obsolete</b></term>
+            /// 
             /// <summary>
-            /// <para>The creation time, in the YYYY-MM-DD HH:mm:ss format.</para>
+            /// <para>The creation time. The format is YYYY-MM-DD HH:mm:ss.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2022-08-01 20:05:50</para>
             /// </summary>
             [NameInMap("createTime")]
             [Validation(Required=false)]
+            [Obsolete]
             public string CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The update time, in the YYYY-MM-DD HH:mm:ss format.</para>
+            /// <para>The creation timestamp.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>1794468483908</para>
+            /// </summary>
+            [NameInMap("createTimestamp")]
+            [Validation(Required=false)]
+            public long? CreateTimestamp { get; set; }
+
+            /// <term><b>Obsolete</b></term>
+            /// 
+            /// <summary>
+            /// <para>The update time. The format is YYYY-MM-DD HH:mm:ss.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2022-08-01 20:05:50</para>
             /// </summary>
             [NameInMap("updateTime")]
             [Validation(Required=false)]
+            [Obsolete]
             public string UpdateTime { get; set; }
+
+            /// <summary>
+            /// <para>The update timestamp.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>1794468483908</para>
+            /// </summary>
+            [NameInMap("updateTimestamp")]
+            [Validation(Required=false)]
+            public long? UpdateTimestamp { get; set; }
 
             /// <summary>
             /// <para>The zone ID.</para>
@@ -119,7 +145,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

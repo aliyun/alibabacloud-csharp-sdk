@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The return result.</para>
+        /// <para>The returned results.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
@@ -33,15 +33,28 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
             [Validation(Required=false)]
             public List<ListTopicsResponseBodyDataList> List { get; set; }
             public class ListTopicsResponseBodyDataList : TeaModel {
+                /// <term><b>Obsolete</b></term>
+                /// 
                 /// <summary>
-                /// <para>The creation time in YYYY-MM-DD HH:mm:ss format.</para>
+                /// <para>The creation time of the topic. The time is in the YYYY-MM-DD HH:mm:ss format.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2022-08-01 20:05:50</para>
                 /// </summary>
                 [NameInMap("createTime")]
                 [Validation(Required=false)]
+                [Obsolete]
                 public string CreateTime { get; set; }
+
+                /// <summary>
+                /// <para>The creation timestamp.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>1794464955947</para>
+                /// </summary>
+                [NameInMap("createTimestamp")]
+                [Validation(Required=false)]
+                public long? CreateTimestamp { get; set; }
 
                 /// <summary>
                 /// <para>The instance ID.</para>
@@ -54,7 +67,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                 public string InstanceId { get; set; }
 
                 /// <summary>
-                /// <para>The expiration time of a lite topic, in minutes.</para>
+                /// <para>The expiration time of the lite topic. Unit: minutes.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>20</para>
@@ -64,7 +77,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                 public long? LiteTopicExpiration { get; set; }
 
                 /// <summary>
-                /// <para>The maximum TPS for sending messages.</para>
+                /// <para>The maximum transactions per second (TPS) for sending messages.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1000</para>
@@ -74,7 +87,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                 public long? MaxSendTps { get; set; }
 
                 /// <summary>
-                /// <para>The message type of the topic.</para>
+                /// <para>The message types of the topics.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>NORMAL</para>
@@ -84,7 +97,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                 public string MessageType { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the region to which the instance belongs.</para>
+                /// <para>The region ID of the instance.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>cn-hangzhou</para>
@@ -94,7 +107,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                 public string RegionId { get; set; }
 
                 /// <summary>
-                /// <para>The remarks for the topic.</para>
+                /// <para>The remark of the topic.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>This is the remark for test.</para>
@@ -114,7 +127,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                 public string Status { get; set; }
 
                 /// <summary>
-                /// <para>The topic name.</para>
+                /// <para>The name of the topic.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>topic_test</para>
@@ -123,15 +136,28 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                 [Validation(Required=false)]
                 public string TopicName { get; set; }
 
+                /// <term><b>Obsolete</b></term>
+                /// 
                 /// <summary>
-                /// <para>The last modification time of the topic in YYYY-MM-DD HH:mm:ss format.</para>
+                /// <para>The last update time of the topic. The time is in the YYYY-MM-DD HH:mm:ss format.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2022-08-01 20:05:50</para>
                 /// </summary>
                 [NameInMap("updateTime")]
                 [Validation(Required=false)]
+                [Obsolete]
                 public string UpdateTime { get; set; }
+
+                /// <summary>
+                /// <para>The update timestamp.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>1794464955947</para>
+                /// </summary>
+                [NameInMap("updateTimestamp")]
+                [Validation(Required=false)]
+                public long? UpdateTimestamp { get; set; }
 
             }
 
@@ -208,7 +234,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The request ID. Each request has a unique ID that can be used to troubleshoot and locate issues.</para>
+        /// <para>The request ID. Each request has a unique ID, which can be used for troubleshooting.</para>
         /// 
         /// <b>Example:</b>
         /// <para>AF9A8B10-C426-530F-A0DD-96320B39****</para>
@@ -218,7 +244,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the operation was successful.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

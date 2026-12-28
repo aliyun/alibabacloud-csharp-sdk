@@ -33,15 +33,28 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
             [Validation(Required=false)]
             public List<ListTracesResponseBodyDataList> List { get; set; }
             public class ListTracesResponseBodyDataList : TeaModel {
+                /// <term><b>Obsolete</b></term>
+                /// 
                 /// <summary>
-                /// <para>The time when the message was generated, in YYYY-MM-DD HH:mm:ss format.</para>
+                /// <para>The time when the message was generated. Format: YYYY-MM-DD HH:mm:ss.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2023-03-22 12:17:08</para>
                 /// </summary>
                 [NameInMap("bornTime")]
                 [Validation(Required=false)]
+                [Obsolete]
                 public string BornTime { get; set; }
+
+                /// <summary>
+                /// <para>The time when the message was generated.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>1794462191973</para>
+                /// </summary>
+                [NameInMap("bornTimestamp")]
+                [Validation(Required=false)]
+                public long? BornTimestamp { get; set; }
 
                 /// <summary>
                 /// <para>The instance ID.</para>
@@ -64,7 +77,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                 public string MessageId { get; set; }
 
                 /// <summary>
-                /// <para>The message key.</para>
+                /// <para>The message keys.</para>
                 /// </summary>
                 [NameInMap("messageKeys")]
                 [Validation(Required=false)]
@@ -74,7 +87,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                 /// <para>The list of tags.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>xx</para>
+                /// <para>demo-tag</para>
                 /// </summary>
                 [NameInMap("messageTag")]
                 [Validation(Required=false)]
@@ -113,7 +126,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
             public long? PageNumber { get; set; }
 
             /// <summary>
-            /// <para>The page size.</para>
+            /// <para>The number of entries per page.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -185,7 +198,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

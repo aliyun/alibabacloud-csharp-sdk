@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
 {
     public class ListMigrationOperationsRequest : TeaModel {
         /// <summary>
-        /// <para>The business status of the operation.</para>
+        /// <para>The operation business status.</para>
         /// </summary>
         [NameInMap("businessStatus")]
         [Validation(Required=false)]
@@ -20,12 +20,12 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
         /// <para>The filter conditions for the query.</para>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>Supports filtering based on the operationKey, which is the topic name.</description></item>
+        /// <item><description>Supports filtering by operationKey, which is the topic name.</description></item>
         /// </list>
         /// </remarks>
         /// 
         /// <b>Example:</b>
-        /// <para>xx</para>
+        /// <para>normal-topic-1</para>
         /// </summary>
         [NameInMap("filter")]
         [Validation(Required=false)]
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
         public string OperationType { get; set; }
 
         /// <summary>
-        /// <para>The page number.</para>
+        /// <para>The page number of the returned results.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -71,7 +71,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page.</para>
+        /// <para>The number of entries to return per page.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

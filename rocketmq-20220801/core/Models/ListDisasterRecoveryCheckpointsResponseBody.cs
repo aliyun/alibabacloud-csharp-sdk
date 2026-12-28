@@ -44,6 +44,16 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                 public long? CheckpointId { get; set; }
 
                 /// <summary>
+                /// <para>The creation timestamp.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>1797324922000</para>
+                /// </summary>
+                [NameInMap("createTimestamp")]
+                [Validation(Required=false)]
+                public long? CreateTimestamp { get; set; }
+
+                /// <summary>
                 /// <para>The ID of the backup mapping.</para>
                 /// 
                 /// <b>Example:</b>
@@ -101,7 +111,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                     public string InstanceId { get; set; }
 
                     /// <summary>
-                    /// <para>The instance type.</para>
+                    /// <para>The instance type. Valid values:</para>
                     /// <list type="bullet">
                     /// <item><description>ALIYUN_ROCKETMQ: Alibaba Cloud instance.</description></item>
                     /// <item><description>EXTERNAL_ROCKETMQ: External instance, open-source instance, or open-source cluster.</description></item>
@@ -193,7 +203,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                     public string InstanceId { get; set; }
 
                     /// <summary>
-                    /// <para>The instance type.</para>
+                    /// <para>The instance type. Valid values:</para>
                     /// <list type="bullet">
                     /// <item><description>ALIYUN_ROCKETMQ: Alibaba Cloud instance.</description></item>
                     /// <item><description>EXTERNAL_ROCKETMQ: External instance, open-source instance, or open-source cluster.</description></item>
@@ -256,6 +266,16 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                     public string TopicName { get; set; }
 
                 }
+
+                /// <summary>
+                /// <para>The update timestamp.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>1797324955000</para>
+                /// </summary>
+                [NameInMap("updateTimestamp")]
+                [Validation(Required=false)]
+                public long? UpdateTimestamp { get; set; }
 
             }
 
@@ -342,7 +362,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

@@ -20,21 +20,34 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The returned data.</para>
+        /// <para>The response data.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
         public List<ListRegionsResponseBodyData> Data { get; set; }
         public class ListRegionsResponseBodyData : TeaModel {
+            /// <term><b>Obsolete</b></term>
+            /// 
             /// <summary>
-            /// <para>The creation time, in the format of YYYY-MM-DD HH:mm:ss.</para>
+            /// <para>The creation time. The format is YYYY-MM-DD HH:mm:ss.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2022-08-01 20:05:50</para>
             /// </summary>
             [NameInMap("createTime")]
             [Validation(Required=false)]
+            [Obsolete]
             public string CreateTime { get; set; }
+
+            /// <summary>
+            /// <para>The creation timestamp.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>1794468399909</para>
+            /// </summary>
+            [NameInMap("createTimestamp")]
+            [Validation(Required=false)]
+            public long? CreateTimestamp { get; set; }
 
             /// <summary>
             /// <para>The region ID, such as cn-hangzhou.</para>
@@ -47,7 +60,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
             public string RegionId { get; set; }
 
             /// <summary>
-            /// <para>The Chinese name of the region, such as Hangzhou.</para>
+            /// <para>The region name in Chinese, such as Hangzhou.</para>
             /// 
             /// <b>Example:</b>
             /// <para>杭州</para>
@@ -57,7 +70,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
             public string RegionName { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether RocketMQ V4 is activated.</para>
+            /// <para>Indicates whether Message Queue for Apache RocketMQ version 4.0 is supported.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -67,7 +80,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
             public bool? SupportRocketmqV4 { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether RocketMQ V5 is activated.</para>
+            /// <para>Indicates whether Message Queue for Apache RocketMQ version 5.0 is supported.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -87,7 +100,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                 /// <para>The tag code.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>xx</para>
+                /// <para>SUPPORT_ROCKETMQ_V5</para>
                 /// </summary>
                 [NameInMap("tagCode")]
                 [Validation(Required=false)]
@@ -105,15 +118,28 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
 
             }
 
+            /// <term><b>Obsolete</b></term>
+            /// 
             /// <summary>
-            /// <para>The update time, in the format of YYYY-MM-DD HH:mm:ss.</para>
+            /// <para>The update time. The format is YYYY-MM-DD HH:mm:ss.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2022-08-01 20:05:50</para>
             /// </summary>
             [NameInMap("updateTime")]
             [Validation(Required=false)]
+            [Obsolete]
             public string UpdateTime { get; set; }
+
+            /// <summary>
+            /// <para>The creation timestamp.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>1794468399909</para>
+            /// </summary>
+            [NameInMap("updateTimestamp")]
+            [Validation(Required=false)]
+            public long? UpdateTimestamp { get; set; }
 
         }
 

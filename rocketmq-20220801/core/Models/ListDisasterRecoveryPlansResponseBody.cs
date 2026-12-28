@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
 {
     public class ListDisasterRecoveryPlansResponseBody : TeaModel {
         /// <summary>
-        /// <para>The access denied details. This field is returned only when access is denied due to insufficient RAM permissions.</para>
+        /// <para>The access denial details, returned only when user access is denied due to insufficient RAM permissions.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxx</para>
+        /// <para>{&quot;AuthAction&quot;:&quot;rocketmq:ListDisasterRecoveryPlans&quot;,&quot;AuthPrincipalType&quot;:&quot;SubUser&quot;,&quot;NoPermissionType&quot;:&quot;ImplicitDeny&quot;,&quot;PolicyType&quot;:&quot;AccountLevelIdentityBasedPolicy&quot;}</para>
         /// </summary>
         [NameInMap("accessDeniedDetail")]
         [Validation(Required=false)]
@@ -37,14 +37,14 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
         public ListDisasterRecoveryPlansResponseBodyData Data { get; set; }
         public class ListDisasterRecoveryPlansResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The paged data.</para>
+            /// <para>The paginated data.</para>
             /// </summary>
             [NameInMap("list")]
             [Validation(Required=false)]
             public List<ListDisasterRecoveryPlansResponseBodyDataList> List { get; set; }
             public class ListDisasterRecoveryPlansResponseBodyDataList : TeaModel {
                 /// <summary>
-                /// <para>Specifies whether automatic synchronization of the consumer offset is enabled.</para>
+                /// <para>Indicates whether automatic synchronization of consumer offsets is enabled.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -53,15 +53,28 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                 [Validation(Required=false)]
                 public bool? AutoSyncCheckpoint { get; set; }
 
+                /// <term><b>Obsolete</b></term>
+                /// 
                 /// <summary>
-                /// <para>The creation time, in YYYY-MM-DD HH:mm:ss format.</para>
+                /// <para>The creation time. The format is YYYY-MM-DD HH:mm:ss.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2022-08-01 20:05:50</para>
                 /// </summary>
                 [NameInMap("createTime")]
                 [Validation(Required=false)]
+                [Obsolete]
                 public string CreateTime { get; set; }
+
+                /// <summary>
+                /// <para>The creation timestamp.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>1794467620888</para>
+                /// </summary>
+                [NameInMap("createTimestamp")]
+                [Validation(Required=false)]
+                public long? CreateTimestamp { get; set; }
 
                 /// <summary>
                 /// <para>The extended information.</para>
@@ -71,7 +84,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                 public Dictionary<string, string> ExtInfo { get; set; }
 
                 /// <summary>
-                /// <para>The instances participating in the backup plan.</para>
+                /// <para>The instances involved in the backup plan.</para>
                 /// </summary>
                 [NameInMap("instances")]
                 [Validation(Required=false)]
@@ -88,7 +101,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                     public string AuthType { get; set; }
 
                     /// <summary>
-                    /// <para>The consumer group ID, used to pull messages from the source instance.</para>
+                    /// <para>The consumer group ID, which is used to pull messages from the source instance.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>GID_xxx</para>
@@ -98,10 +111,10 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                     public string ConsumerGroupId { get; set; }
 
                     /// <summary>
-                    /// <para>The endpoint address.</para>
+                    /// <para>The endpoint URL.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>xxx</para>
+                    /// <para>rmq-cn-20p36ja4m0y-vpc.cn-hangzhou.rmq.aliyuncs.com:8080</para>
                     /// </summary>
                     [NameInMap("endpointUrl")]
                     [Validation(Required=false)]
@@ -138,7 +151,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                     public string InstanceType { get; set; }
 
                     /// <summary>
-                    /// <para>The message properties.</para>
+                    /// <para>The message property.</para>
                     /// </summary>
                     [NameInMap("messageProperty")]
                     [Validation(Required=false)]
@@ -177,17 +190,17 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                     public string NetworkType { get; set; }
 
                     /// <summary>
-                    /// <para>The authentication password.</para>
+                    /// <para>The password for authentication.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>xxx</para>
+                    /// <para>Demo@123456</para>
                     /// </summary>
                     [NameInMap("password")]
                     [Validation(Required=false)]
                     public string Password { get; set; }
 
                     /// <summary>
-                    /// <para>The region where the instance resides.</para>
+                    /// <para>The region ID of the instance.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>cn-hangzhou</para>
@@ -207,10 +220,10 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                     public string SecurityGroupId { get; set; }
 
                     /// <summary>
-                    /// <para>The authentication username.</para>
+                    /// <para>The username for authentication.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>xxx</para>
+                    /// <para>demouser</para>
                     /// </summary>
                     [NameInMap("username")]
                     [Validation(Required=false)]
@@ -242,7 +255,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                 /// <para>The plan description.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>xxx</para>
+                /// <para>This is a sample plan</para>
                 /// </summary>
                 [NameInMap("planDesc")]
                 [Validation(Required=false)]
@@ -262,7 +275,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                 /// <para>The plan name.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>xxx</para>
+                /// <para>demo-plan</para>
                 /// </summary>
                 [NameInMap("planName")]
                 [Validation(Required=false)]
@@ -271,9 +284,9 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                 /// <summary>
                 /// <para>The plan status. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>CREATED: created.</description></item>
-                /// <item><description>RUNNING: running.</description></item>
-                /// <item><description>DELETED: deleted.</description></item>
+                /// <item><description>CREATED: Created.</description></item>
+                /// <item><description>RUNNING: Running.</description></item>
+                /// <item><description>DELETED: Deleted.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -286,8 +299,8 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                 /// <summary>
                 /// <para>The plan type. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>ACTIVE_PASSIVE: one-way backup.</description></item>
-                /// <item><description>ACTIVE_ACTIVE: two-way backup.</description></item>
+                /// <item><description>ACTIVE_PASSIVE: One-way backup.</description></item>
+                /// <item><description>ACTIVE_ACTIVE: Two-way backup.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -307,15 +320,28 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                 [Validation(Required=false)]
                 public bool? SyncCheckpointEnabled { get; set; }
 
+                /// <term><b>Obsolete</b></term>
+                /// 
                 /// <summary>
-                /// <para>The modification time, in YYYY-MM-DD HH:mm:ss format.</para>
+                /// <para>The update time. The format is YYYY-MM-DD HH:mm:ss.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2022-08-01 20:05:50</para>
                 /// </summary>
                 [NameInMap("updateTime")]
                 [Validation(Required=false)]
+                [Obsolete]
                 public string UpdateTime { get; set; }
+
+                /// <summary>
+                /// <para>The update timestamp.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>1794467620888</para>
+                /// </summary>
+                [NameInMap("updateTimestamp")]
+                [Validation(Required=false)]
+                public long? UpdateTimestamp { get; set; }
 
             }
 
@@ -340,7 +366,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
             public long? PageSize { get; set; }
 
             /// <summary>
-            /// <para>The scroll ID for the request. The system generates this value automatically. You must include this value in subsequent paginated requests to continue pagination.</para>
+            /// <para>The scroll ID for the request. This ID is automatically generated by the system. You must include this ID in subsequent pagination requests to continue pagination.</para>
             /// 
             /// <b>Example:</b>
             /// <para>B13D0B07-F24B-4790-88D8-D47A38063D00</para>
@@ -350,7 +376,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
             public string ScrollId { get; set; }
 
             /// <summary>
-            /// <para>The total number of records.</para>
+            /// <para>The total number of entries.</para>
             /// 
             /// <b>Example:</b>
             /// <para>28</para>
@@ -395,7 +421,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
         /// <para>The error message.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxx</para>
+        /// <para>Sample error: Access denied</para>
         /// </summary>
         [NameInMap("message")]
         [Validation(Required=false)]
@@ -412,7 +438,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>True</para>

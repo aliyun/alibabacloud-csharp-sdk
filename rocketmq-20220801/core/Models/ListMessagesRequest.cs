@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
 {
     public class ListMessagesRequest : TeaModel {
         /// <summary>
-        /// <para>The end time of the query time range. Format: YYYY-MM-DD HH:mm:ss.</para>
+        /// <para>The end time of the query time range, in the YYYY-MM-DD HH:mm:ss format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2024-09-09 09:00:00</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The page size. The maximum number of results to return per page.</para>
+        /// <para>The page size, which specifies the maximum number of entries to return per page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -70,8 +70,8 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The scroll ID for the request.</para>
-        /// <para>You do not need to specify this parameter for the first page request. For subsequent page requests, specify this parameter based on the value returned from the first page.</para>
+        /// <para>The scroll ID of the request.</para>
+        /// <para>This parameter is not required for the first page. For subsequent pagination requests, include this parameter obtained from the response of the first page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>B13D0B07-F24B-4790-88D8-D47A38063D00</para>
@@ -81,7 +81,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
         public string ScrollId { get; set; }
 
         /// <summary>
-        /// <para>The start time of the query time range. Format: YYYY-MM-DD HH:mm:ss.</para>
+        /// <para>The start time of the query time range, in the YYYY-MM-DD HH:mm:ss format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2024-09-09 08:00:00</para>

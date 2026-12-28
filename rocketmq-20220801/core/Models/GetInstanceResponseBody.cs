@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The response data.</para>
+        /// <para>The result.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
             public GetInstanceResponseBodyDataAccountInfo AccountInfo { get; set; }
             public class GetInstanceResponseBodyDataAccountInfo : TeaModel {
                 /// <summary>
-                /// <para>The username of the instance. When using public network access, you must configure the username and password of the instance in the SDK code to authenticate.</para>
+                /// <para>The username of the instance. When you use public network access, you must configure the username and password of the instance in the SDK code to authenticate and perform identity verification.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>6W0xz2uPfiwp****</para>
@@ -55,7 +55,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                 /// <term><b>Obsolete</b></term>
                 /// 
                 /// <summary>
-                /// <para>The authentication type of the instance. <b>[Deprecated]</b> We recommend that you use the aclTypes field.</para>
+                /// <para>The authentication type of the instance. <b>[Deprecated]</b> Use the aclTypes field instead.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>default</para>
@@ -73,7 +73,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                 public List<string> AclTypes { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether authentication-free access over the internal network is enabled.</para>
+                /// <para>Specifies whether authentication is exempted for access over the internal network.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -105,7 +105,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
             public int? AutoRenewPeriod { get; set; }
 
             /// <summary>
-            /// <para>The business ID (BID) of the sales channel for the commodity.</para>
+            /// <para>The BID of the sales channel.</para>
             /// 
             /// <b>Example:</b>
             /// <para>26842</para>
@@ -115,7 +115,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
             public string Bid { get; set; }
 
             /// <summary>
-            /// <para>The commodity code of the instance. For example, the commodity code of an MSMQ message queue for RocketMQ 5.x series instance is similar to ons_rmqsub_public_cn.</para>
+            /// <para>The commodity code of the MSMQ RocketMQ 5.x series instance, such as ons_rmqsub_public_cn.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ons_rmqsub_public_cn</para>
@@ -124,6 +124,8 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
             [Validation(Required=false)]
             public string CommodityCode { get; set; }
 
+            /// <term><b>Obsolete</b></term>
+            /// 
             /// <summary>
             /// <para>The time when the instance was created. The time is in the YYYY-MM-DD HH:mm:ss format.</para>
             /// 
@@ -132,8 +134,21 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
             /// </summary>
             [NameInMap("createTime")]
             [Validation(Required=false)]
+            [Obsolete]
             public string CreateTime { get; set; }
 
+            /// <summary>
+            /// <para>The creation time.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>1794462716968</para>
+            /// </summary>
+            [NameInMap("createTimestamp")]
+            [Validation(Required=false)]
+            public long? CreateTimestamp { get; set; }
+
+            /// <term><b>Obsolete</b></term>
+            /// 
             /// <summary>
             /// <para>The expiration time of the instance. The time is in the YYYY-MM-DD HH:mm:ss format.</para>
             /// 
@@ -142,7 +157,18 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
             /// </summary>
             [NameInMap("expireTime")]
             [Validation(Required=false)]
+            [Obsolete]
             public string ExpireTime { get; set; }
+
+            /// <summary>
+            /// <para>The time when the instance expires.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>1794462716968</para>
+            /// </summary>
+            [NameInMap("expireTimestamp")]
+            [Validation(Required=false)]
+            public long? ExpireTimestamp { get; set; }
 
             /// <term><b>Obsolete</b></term>
             /// 
@@ -165,7 +191,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                 public string AclType { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether to enable the burstable elastic capability beyond the instance specifications.</para>
+                /// <para>Specifies whether to enable the burstable elastic capability beyond the specifications.</para>
                 /// <para>This parameter takes effect only when the supportAutoScaling parameter is set to enable, which indicates that the instance supports the elastic capability.</para>
                 /// 
                 /// <b>Example:</b>
@@ -197,7 +223,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
 
                 /// <summary>
                 /// <para>Specifies whether public network access is enabled.</para>
-                /// <para>By default, the instance supports VPC access. If public network access is enabled, the message queue charges fees for public network downstream bandwidth. For billing information, see <a href="https://help.aliyun.com/document_detail/427240.html">Public network access fees</a>.</para>
+                /// <para>By default, the instance supports VPC access. If public network access is enabled, MSMQ queue RocketMQ Edition charges fees for public network downstream bandwidth. For more information about billing, see <a href="https://help.aliyun.com/document_detail/427240.html">Public network access fees</a>.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>enable</para>
@@ -209,7 +235,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                 /// <summary>
                 /// <para>The message retention period. Unit: hours.</para>
                 /// <para>For the valid values, see <a href="https://help.aliyun.com/document_detail/440347.html">Limits</a> &gt; Resource quotas &gt; Message retention period.</para>
-                /// <para>The log broker of the message queue is fully serverless and elastic. You are charged based on the actual storage space used. You can control the storage capacity by adjusting the message retention period. For more information, see <a href="https://help.aliyun.com/document_detail/427238.html">Storage fees</a>.</para>
+                /// <para>The MSMQ queue RocketMQ Edition log broker is fully serverless and elastic, and charges fees based on the actual storage space used. You can adjust the message retention period to control the storage capacity. For more information, see <a href="https://help.aliyun.com/document_detail/427238.html">Storage fees</a>.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>72</para>
@@ -219,7 +245,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                 public int? MessageRetentionTime { get; set; }
 
                 /// <summary>
-                /// <para>The message processing specification. For the maximum TPS for sending and receiving messages, see <a href="https://help.aliyun.com/document_detail/444715.html">Instance specifications</a>.</para>
+                /// <para>The message processing specification. For the upper limit of TPS for sending and receiving messages, see <a href="https://help.aliyun.com/document_detail/444715.html">Instance specifications</a>.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>rmq.s2.2xlarge</para>
@@ -239,8 +265,8 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                 public float? SendReceiveRatio { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether the instance is capable of enabling the burstable elastic capability beyond the base specifications.</para>
-                /// <para>After you enable the burstable elastic capability, the message queue allows the instance to exceed the base TPS limit within a certain range. You are charged additional fees for the TPS that exceeds the base specifications. For billing information, see <a href="https://help.aliyun.com/document_detail/427237.html">Computing capability fees</a>.</para>
+                /// <para>Specifies whether the instance supports the burstable elastic capability beyond the specifications.</para>
+                /// <para>After the burstable elastic capability is enabled, MSMQ queue RocketMQ allows the instance to exceed the baseline TPS limit within a certain range. Additional fees are charged for the TPS that exceeds the baseline limit. For more information about billing, see <a href="https://help.aliyun.com/document_detail/427237.html">Computing power fees</a>.</para>
                 /// <remarks>
                 /// <para>Only instances of specific specifications support the burstable elastic capability. For more information about the supported instances, see <a href="https://help.aliyun.com/document_detail/444715.html">Instance specifications</a>.</para>
                 /// </remarks>
@@ -253,6 +279,26 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                 public bool? SupportAutoScaling { get; set; }
 
             }
+
+            /// <summary>
+            /// <para>The timestamp when the version ends.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>1797411322000</para>
+            /// </summary>
+            [NameInMap("gmtEndTimestamp")]
+            [Validation(Required=false)]
+            public long? GmtEndTimestamp { get; set; }
+
+            /// <summary>
+            /// <para>The timestamp when the version starts.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>1797324922000</para>
+            /// </summary>
+            [NameInMap("gmtStartTimestamp")]
+            [Validation(Required=false)]
+            public long? GmtStartTimestamp { get; set; }
 
             /// <summary>
             /// <para>The number of consumer groups.</para>
@@ -302,7 +348,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                 public double? FreeCount { get; set; }
 
                 /// <summary>
-                /// <para>The name of the instance quota.</para>
+                /// <para>The quota name of the instance.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>TOPIC_COUNT</para>
@@ -348,7 +394,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                 public List<GetInstanceResponseBodyDataNetworkInfoEndpoints> Endpoints { get; set; }
                 public class GetInstanceResponseBodyDataNetworkInfoEndpoints : TeaModel {
                     /// <summary>
-                    /// <para>The associated PrivateLink endpoint instance.</para>
+                    /// <para>The associated PrivateLink endpoint.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>ep-bpxxx</para>
@@ -380,8 +426,8 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                     /// <summary>
                     /// <para>The IP address whitelist for public network access. Only Internet endpoints support IP address whitelists. VPC endpoints do not support this feature.</para>
                     /// <list type="bullet">
-                    /// <item><description>If you do not configure an IP address whitelist, all CIDR blocks are allowed to access the MSMQ message queue for RocketMQ server over the Internet by default.</description></item>
-                    /// <item><description>If you configure an IP address whitelist, only the IP addresses in the whitelist are allowed to access the MSMQ message queue for RocketMQ server over the Internet.</description></item>
+                    /// <item><description>If you do not configure an IP address whitelist, all CIDR blocks are allowed to access the MSMQ RocketMQ server over the Internet by default.</description></item>
+                    /// <item><description>If you configure an IP address whitelist, only the IP addresses in the whitelist are allowed to access the MSMQ RocketMQ server over the Internet.</description></item>
                     /// </list>
                     /// <para>This field is deprecated. Use the internetInfo.ipWhitelist field instead.</para>
                     /// </summary>
@@ -420,7 +466,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
 
                     /// <summary>
                     /// <para>Specifies whether public network access is enabled.</para>
-                    /// <para>By default, the instance supports VPC access. If public network access is enabled, the message queue charges fees for public network downstream bandwidth. For billing information, see <a href="https://help.aliyun.com/document_detail/427240.html">Public network access fees</a>.</para>
+                    /// <para>By default, the instance supports VPC access. If public network access is enabled, MSMQ queue RocketMQ Edition charges fees for public network downstream bandwidth. For more information about billing, see <a href="https://help.aliyun.com/document_detail/427240.html">Public network access fees</a>.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>enable</para>
@@ -432,8 +478,8 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                     /// <summary>
                     /// <para>The IP address whitelist for public network access.</para>
                     /// <list type="bullet">
-                    /// <item><description>If you do not configure an IP address whitelist, all CIDR blocks are allowed to access the message queue server over the public network by default.</description></item>
-                    /// <item><description>If you configure an IP address whitelist, only the IP addresses in the whitelist are allowed to access the message queue server over the public network.</description></item>
+                    /// <item><description>If you do not configure an IP address whitelist, all CIDR blocks are allowed to access the MSMQ queue RocketMQ Edition server over the public network by default.</description></item>
+                    /// <item><description>If you configure an IP address whitelist, only the IP addresses in the whitelist are allowed to access the MSMQ queue RocketMQ Edition server over the public network.</description></item>
                     /// </list>
                     /// </summary>
                     [NameInMap("ipWhitelist")]
@@ -463,7 +509,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                     /// 
                     /// <summary>
                     /// <para>The ID of the vSwitch with which the instance is associated.</para>
-                    /// <para><notice>This field is deprecated. Use the vSwitches field instead. For compatibility purposes, this field currently returns only one vSwitch.</notice></para>
+                    /// <para><notice>This field is deprecated. Use the vSwitches field instead. For compatibility, this field currently returns only one vSwitch.</notice></para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>vsw-uf6gwtbn6etadpvz7****</para>
@@ -474,7 +520,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                     public string VSwitchId { get; set; }
 
                     /// <summary>
-                    /// <para>The list of vSwitches.</para>
+                    /// <para>The vSwitch list.</para>
                     /// </summary>
                     [NameInMap("vSwitches")]
                     [Validation(Required=false)]
@@ -544,7 +590,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                 public bool? AdaptiveElasticity { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether to enable the lossless burstable elastic capability beyond the instance specifications.</para>
+                /// <para>Specifies whether to enable the lossless burstable elastic capability beyond the specifications.</para>
                 /// <para>This parameter takes effect only when the supportAutoScaling parameter is set to enable, which indicates that the instance supports the elastic capability.</para>
                 /// 
                 /// <b>Example:</b>
@@ -565,7 +611,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                 public string CapacityType { get; set; }
 
                 /// <summary>
-                /// <para>The CPU architecture. This parameter is supported only by non-serverless instances, including subscription and pay-as-you-go instances. Among them, only Professional Edition and Platinum Edition instances support Hygon.</para>
+                /// <para>The CPU architecture. This parameter is supported only by non-serverless instances, including subscription and pay-as-you-go instances. Among these instances, only Professional Edition and Platinum Edition instances support Hygon.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>general</para>
@@ -585,7 +631,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                 public string DrReplicationMode { get; set; }
 
                 /// <summary>
-                /// <para>The maximum interval for scheduled messages. Unit: seconds.</para>
+                /// <para>The maximum interval for scheduled messages, in seconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>3456000</para>
@@ -597,7 +643,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                 /// <summary>
                 /// <para>The message retention period. Unit: hours.</para>
                 /// <para>For the valid values, see <a href="https://help.aliyun.com/document_detail/440347.html">Limits</a> &gt; Resource quotas &gt; Message retention period.</para>
-                /// <para>The log broker of the message queue is fully serverless and elastic. You are charged based on the actual storage space used. You can control the storage capacity by adjusting the message retention period. For more information, see <a href="https://help.aliyun.com/document_detail/427238.html">Storage fees</a>.</para>
+                /// <para>The MSMQ queue RocketMQ Edition log broker is fully serverless and elastic, and charges fees based on the actual storage space used. You can adjust the message retention period to control the storage capacity. For more information, see <a href="https://help.aliyun.com/document_detail/427238.html">Storage fees</a>.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>72</para>
@@ -607,7 +653,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                 public int? MessageRetentionTime { get; set; }
 
                 /// <summary>
-                /// <para>The message processing specification. For the maximum TPS for sending and receiving messages, see <a href="https://help.aliyun.com/document_detail/444715.html">Instance specifications</a>.</para>
+                /// <para>The message processing specification. For the upper limit of TPS for sending and receiving messages, see <a href="https://help.aliyun.com/document_detail/444715.html">Instance specifications</a>.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>rmq.s2.2xlarge</para>
@@ -657,10 +703,10 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                 public string StorageSecretKey { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether burstable elasticity beyond the defined specifications is supported.</para>
-                /// <para>After you enable the burstable elasticity feature, Message Queue for Apache RocketMQ allows the instance to exceed the TPS limit of the basic specifications within a specific range. You are charged extra fees for the elastic specifications that exceed the basic specifications. For more information about billing, see <a href="https://help.aliyun.com/document_detail/427237.html">Computing power fees</a>.</para>
+                /// <para>Specifies whether burstable elastic scaling beyond the base specifications is supported.</para>
+                /// <para>After you enable the burstable elastic scaling feature, the MSMQ for RocketMQ queue allows the instance to exceed the TPS limit of the base specifications within a specific range. You are charged additional fees for the burstable capacity that exceeds the base specifications. For more information about billing, see <a href="https://help.aliyun.com/document_detail/427237.html">Computing power fees</a>.</para>
                 /// <remarks>
-                /// <para>Only instances of specific specifications support the burstable elastic specification feature. For more information about the supported instances, see <a href="https://help.aliyun.com/document_detail/444715.html">Instance specifications</a>.</para>
+                /// <para>Only instances of specific specifications support the burstable elastic scaling feature. For more information about the supported instances, see <a href="https://help.aliyun.com/document_detail/444715.html">Instance specifications</a>.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -671,14 +717,14 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                 public bool? SupportAutoScaling { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether the message trace feature is enabled. Valid values:</para>
+                /// <para>Specifies whether the message trace feature is enabled.</para>
                 /// <list type="bullet">
                 /// <item><description>true: The message trace feature is enabled.</description></item>
                 /// <item><description>false: The message trace feature is disabled.</description></item>
                 /// </list>
                 /// <para>&lt;props=&quot;intl&quot;&gt;This parameter does not take effect. The instance supports the message trace feature by default regardless of whether this parameter is enabled.
-                /// &lt;props=&quot;china&quot;&gt;This parameter takes effect only for serverless instances. If you enable the message trace feature, you are charged message trace fees. For more information about billing, see <a href="https://help.aliyun.com/document_detail/2586280.html">Billing of serverless instances</a>.</para>
-                /// <para>&lt;props=&quot;china&quot;&gt;This parameter does not take effect for pay-as-you-go and subscription instances. The instances support the message trace feature by default regardless of whether this parameter is enabled.</para>
+                /// &lt;props=&quot;china&quot;&gt;This parameter takes effect only for serverless instances. If you enable the message trace feature, you are charged for message traces. For more information about billing, see <a href="https://help.aliyun.com/document_detail/2586280.html">Billing of serverless instances</a>.</para>
+                /// <para>&lt;props=&quot;china&quot;&gt;This parameter does not take effect for pay-as-you-go and subscription instances. These instances support the message trace feature by default regardless of whether this parameter is enabled.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -699,6 +745,8 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
             [Validation(Required=false)]
             public string RegionId { get; set; }
 
+            /// <term><b>Obsolete</b></term>
+            /// 
             /// <summary>
             /// <para>The release time of the instance. The time is in the YYYY-MM-DD HH:mm:ss format.</para>
             /// 
@@ -707,10 +755,21 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
             /// </summary>
             [NameInMap("releaseTime")]
             [Validation(Required=false)]
+            [Obsolete]
             public string ReleaseTime { get; set; }
 
             /// <summary>
-            /// <para>The remarks of the instance.</para>
+            /// <para>The time when the instance was released.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>1794462716968</para>
+            /// </summary>
+            [NameInMap("releaseTimestamp")]
+            [Validation(Required=false)]
+            public long? ReleaseTimestamp { get; set; }
+
+            /// <summary>
+            /// <para>The remark of the instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>This is remark for instance.</para>
@@ -720,7 +779,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
             public string Remark { get; set; }
 
             /// <summary>
-            /// <para>The ID of the resource group.</para>
+            /// <para>The resource group ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>rg-acfm3tmjruyribi</para>
@@ -740,7 +799,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
             public string SeriesCode { get; set; }
 
             /// <summary>
-            /// <para>The service encoding of the instance. The service encoding of MSMQ message queue for RocketMQ is rmq.</para>
+            /// <para>The service code of the instance. The service code for MSMQ RocketMQ is rmq.</para>
             /// 
             /// <b>Example:</b>
             /// <para>rmq</para>
@@ -759,7 +818,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                 /// <term><b>Obsolete</b></term>
                 /// 
                 /// <summary>
-                /// <para>The upgrade time window. Format: HH:mm-HH:mm.</para>
+                /// <para>The upgrade time window, in the HH:mm-HH:mm format.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>02:00-06:00</para>
@@ -791,6 +850,8 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
 
             }
 
+            /// <term><b>Obsolete</b></term>
+            /// 
             /// <summary>
             /// <para>The start time of the instance. The time is in the YYYY-MM-DD HH:mm:ss format.</para>
             /// 
@@ -799,7 +860,18 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
             /// </summary>
             [NameInMap("startTime")]
             [Validation(Required=false)]
+            [Obsolete]
             public string StartTime { get; set; }
+
+            /// <summary>
+            /// <para>The time when the instance was started.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>1794462716968</para>
+            /// </summary>
+            [NameInMap("startTimestamp")]
+            [Validation(Required=false)]
+            public long? StartTimestamp { get; set; }
 
             /// <summary>
             /// <para>The instance status.</para>
@@ -860,6 +932,8 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
             [Validation(Required=false)]
             public long? TopicCount { get; set; }
 
+            /// <term><b>Obsolete</b></term>
+            /// 
             /// <summary>
             /// <para>The time when the instance was last updated. The time is in the YYYY-MM-DD HH:mm:ss format.</para>
             /// 
@@ -868,10 +942,21 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
             /// </summary>
             [NameInMap("updateTime")]
             [Validation(Required=false)]
+            [Obsolete]
             public string UpdateTime { get; set; }
 
             /// <summary>
-            /// <para>The ID of the user to whom the instance belongs.</para>
+            /// <para>The time when the instance was updated.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>1794462716968</para>
+            /// </summary>
+            [NameInMap("updateTimestamp")]
+            [Validation(Required=false)]
+            public long? UpdateTimestamp { get; set; }
+
+            /// <summary>
+            /// <para>The ID of the user to which the instance belongs.</para>
             /// 
             /// <b>Example:</b>
             /// <para>111111111111111</para>
@@ -933,7 +1018,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the execution is successful.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
 {
     public class ListDisasterRecoveryItemsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The details of the access denial. This parameter is returned only when the request is denied because of insufficient RAM permissions.</para>
+        /// <para>The details of the access denial. This field is returned only when user access is denied due to lack of RAM permissions.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxx</para>
+        /// <para>{&quot;AuthAction&quot;:&quot;rocketmq:ListDisasterRecoveryItems&quot;,&quot;AuthPrincipalType&quot;:&quot;SubUser&quot;,&quot;NoPermissionType&quot;:&quot;ImplicitDeny&quot;,&quot;PolicyType&quot;:&quot;AccountLevelIdentityBasedPolicy&quot;}</para>
         /// </summary>
         [NameInMap("accessDeniedDetail")]
         [Validation(Required=false)]
@@ -37,21 +37,34 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
         public ListDisasterRecoveryItemsResponseBodyData Data { get; set; }
         public class ListDisasterRecoveryItemsResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The paged data.</para>
+            /// <para>The paginated data.</para>
             /// </summary>
             [NameInMap("list")]
             [Validation(Required=false)]
             public List<ListDisasterRecoveryItemsResponseBodyDataList> List { get; set; }
             public class ListDisasterRecoveryItemsResponseBodyDataList : TeaModel {
+                /// <term><b>Obsolete</b></term>
+                /// 
                 /// <summary>
-                /// <para>The creation time, in the format of YYYY-MM-DD HH:mm:ss.</para>
+                /// <para>The creation time. The time is in the YYYY-MM-DD HH:mm:ss format.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2024-09-20 03:38:28</para>
                 /// </summary>
                 [NameInMap("createTime")]
                 [Validation(Required=false)]
+                [Obsolete]
                 public string CreateTime { get; set; }
+
+                /// <summary>
+                /// <para>The creation timestamp.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>1798428574158</para>
+                /// </summary>
+                [NameInMap("createTimestamp")]
+                [Validation(Required=false)]
+                public long? CreateTimestamp { get; set; }
 
                 /// <summary>
                 /// <para>The extended information.</para>
@@ -71,13 +84,13 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                 public long? ItemId { get; set; }
 
                 /// <summary>
-                /// <para>The backup mapping status. Valid values:</para>
+                /// <para>The status of the backup mapping. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>CREATING: Being created.</description></item>
-                /// <item><description>CHANGING: Being modified.</description></item>
-                /// <item><description>RUNNING: Running.</description></item>
-                /// <item><description>MANUAL_STOPPED: Manually stopped.</description></item>
-                /// <item><description>OVERDUE_STOPPED: Stopped due to overdue payment.</description></item>
+                /// <item><description>CREATING: The mapping is being created.</description></item>
+                /// <item><description>CHANGING: The mapping is being changed.</description></item>
+                /// <item><description>RUNNING: The mapping is running.</description></item>
+                /// <item><description>MANUAL_STOPPED: The mapping is manually stopped.</description></item>
+                /// <item><description>OVERDUE_STOPPED: The mapping is stopped due to an overdue payment.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -88,7 +101,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                 public string ItemStatus { get; set; }
 
                 /// <summary>
-                /// <para>The mapping ID.</para>
+                /// <para>The ID of the mapping.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1300000016</para>
@@ -107,7 +120,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                     /// <term><b>Obsolete</b></term>
                     /// 
                     /// <summary>
-                    /// <para>The consumer group ID.</para>
+                    /// <para>The ID of the consumer group.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>group-test</para>
@@ -118,8 +131,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                     public string ConsumerGroupId { get; set; }
 
                     /// <summary>
-                    /// <para>The ordering of messages delivered to the target instance.</para>
-                    /// <para>The parameter has the following valid values:</para>
+                    /// <para>The delivery order of messages to the target instance. Valid values of the parameter:</para>
                     /// <list type="bullet">
                     /// <item><description>Concurrently: Concurrent delivery.</description></item>
                     /// <item><description>Orderly: Ordered delivery.</description></item>
@@ -143,7 +155,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                     public string InstanceId { get; set; }
 
                     /// <summary>
-                    /// <para>The instance type.</para>
+                    /// <para>The type of the instance.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>ALIYUN_ROCKETMQ</para>
@@ -163,7 +175,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                     public string RegionId { get; set; }
 
                     /// <summary>
-                    /// <para>The topic name.</para>
+                    /// <para>The name of the topic.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>topic-test</para>
@@ -174,15 +186,28 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
 
                 }
 
+                /// <term><b>Obsolete</b></term>
+                /// 
                 /// <summary>
-                /// <para>The update time, in the format of YYYY-MM-DD HH:mm:ss.</para>
+                /// <para>The update time. The time is in the YYYY-MM-DD HH:mm:ss format.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2024-10-04 02:19:44</para>
                 /// </summary>
                 [NameInMap("updateTime")]
                 [Validation(Required=false)]
+                [Obsolete]
                 public string UpdateTime { get; set; }
+
+                /// <summary>
+                /// <para>The update timestamp.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>1798428574158</para>
+                /// </summary>
+                [NameInMap("updateTimestamp")]
+                [Validation(Required=false)]
+                public long? UpdateTimestamp { get; set; }
 
             }
 
@@ -197,7 +222,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
             public long? PageNumber { get; set; }
 
             /// <summary>
-            /// <para>The page size.</para>
+            /// <para>The number of entries per page.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -207,7 +232,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
             public long? PageSize { get; set; }
 
             /// <summary>
-            /// <para>The scroll ID of the request. This value is automatically generated by the system. Include this value in subsequent paged requests to continue pagination.</para>
+            /// <para>The scroll ID. This ID is automatically generated by the system. You must include this ID in subsequent pagination requests to continue pagination.</para>
             /// 
             /// <b>Example:</b>
             /// <para>B13D0B07-F24B-4790-88D8-D47A38063D00</para>
@@ -217,7 +242,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
             public string ScrollId { get; set; }
 
             /// <summary>
-            /// <para>The total number of records.</para>
+            /// <para>The total number of entries.</para>
             /// 
             /// <b>Example:</b>
             /// <para>49</para>
@@ -262,7 +287,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
         /// <para>The error message.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxx</para>
+        /// <para>Sample error: Access denied</para>
         /// </summary>
         [NameInMap("message")]
         [Validation(Required=false)]
@@ -279,7 +304,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

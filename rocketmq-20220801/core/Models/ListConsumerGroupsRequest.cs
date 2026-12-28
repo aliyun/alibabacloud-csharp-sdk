@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
 {
     public class ListConsumerGroupsRequest : TeaModel {
         /// <summary>
-        /// <para>The filter condition for the query. If you do not specify this parameter, all consumer groups under the specified instance are queried.</para>
+        /// <para>The filter condition for the query. If this parameter is not specified, all consumer groups of the specified instance are queried.</para>
         /// 
         /// <b>Example:</b>
         /// <para>CID-TEST</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
         public string Filter { get; set; }
 
         /// <summary>
-        /// <para>The paging page number. Specifies which page of results to return.</para>
+        /// <para>The page number of the returned results.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -30,8 +30,8 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The paging size. The maximum number of results to return per page.</para>
-        /// <para>Valid values: [10,100].</para>
+        /// <para>The number of entries per page.</para>
+        /// <para>Valid values: 10 to 100.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>

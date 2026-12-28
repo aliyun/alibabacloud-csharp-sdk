@@ -39,7 +39,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
             /// <summary>
             /// <para>Specifies whether automatic synchronization of consumer offsets is enabled.</para>
             /// <remarks>
-            /// <para>This parameter takes effect only when consumer offset synchronization is enabled. That is, the <c>syncCheckpointEnabled</c> field is set to true.</para>
+            /// <para>This parameter takes effect only when consumer offset synchronization is enabled, which means the <c>syncCheckpointEnabled</c> field is set to true.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -49,15 +49,28 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
             [Validation(Required=false)]
             public bool? AutoSyncCheckpoint { get; set; }
 
+            /// <term><b>Obsolete</b></term>
+            /// 
             /// <summary>
-            /// <para>The creation time. The time is in the YYYY-MM-DD HH:mm:ss format.</para>
+            /// <para>The creation time. The format is YYYY-MM-DD HH:mm:ss.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2022-08-01 20:05:50</para>
             /// </summary>
             [NameInMap("createTime")]
             [Validation(Required=false)]
+            [Obsolete]
             public string CreateTime { get; set; }
+
+            /// <summary>
+            /// <para>The creation timestamp.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>1794467522889</para>
+            /// </summary>
+            [NameInMap("createTimestamp")]
+            [Validation(Required=false)]
+            public long? CreateTimestamp { get; set; }
 
             /// <summary>
             /// <para>The extended information.</para>
@@ -134,7 +147,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                 public string InstanceType { get; set; }
 
                 /// <summary>
-                /// <para>The message filtering property.</para>
+                /// <para>The message filtering properties.</para>
                 /// </summary>
                 [NameInMap("messageProperty")]
                 [Validation(Required=false)]
@@ -267,9 +280,9 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
             /// <summary>
             /// <para>The status of the plan. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>CREATED: Created.</description></item>
-            /// <item><description>RUNNING: Running.</description></item>
-            /// <item><description>DELETED: Deleted.</description></item>
+            /// <item><description>CREATED: created.</description></item>
+            /// <item><description>RUNNING: running.</description></item>
+            /// <item><description>DELETED: deleted.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -282,8 +295,8 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
             /// <summary>
             /// <para>The type of the plan. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>ACTIVE_PASSIVE: One-way backup.</description></item>
-            /// <item><description>ACTIVE_ACTIVE: Two-way backup.</description></item>
+            /// <item><description>ACTIVE_PASSIVE: one-way backup.</description></item>
+            /// <item><description>ACTIVE_ACTIVE: two-way backup.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -303,15 +316,28 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
             [Validation(Required=false)]
             public bool? SyncCheckpointEnabled { get; set; }
 
+            /// <term><b>Obsolete</b></term>
+            /// 
             /// <summary>
-            /// <para>The update time. The time is in the YYYY-MM-DD HH:mm:ss format.</para>
+            /// <para>The update time. The format is YYYY-MM-DD HH:mm:ss.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2022-08-01 20:05:50</para>
             /// </summary>
             [NameInMap("updateTime")]
             [Validation(Required=false)]
+            [Obsolete]
             public string UpdateTime { get; set; }
+
+            /// <summary>
+            /// <para>The update timestamp.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>1794467522889</para>
+            /// </summary>
+            [NameInMap("updateTimestamp")]
+            [Validation(Required=false)]
+            public long? UpdateTimestamp { get; set; }
 
         }
 

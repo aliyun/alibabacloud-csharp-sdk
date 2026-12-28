@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
             public int? BodySize { get; set; }
 
             /// <summary>
-            /// <para>The host from which the message originated.</para>
+            /// <para>The host where the message was generated.</para>
             /// 
             /// <b>Example:</b>
             /// <para>xxx.xx.xxx.xx</para>
@@ -56,15 +56,28 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
             [Validation(Required=false)]
             public string BornHost { get; set; }
 
+            /// <term><b>Obsolete</b></term>
+            /// 
             /// <summary>
-            /// <para>The time when the message was generated, in YYYY-MM-DD HH:mm:ss format.</para>
+            /// <para>The time when the message was generated, in the YYYY-MM-DD HH:mm:ss format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2023-03-22 12:17:08</para>
             /// </summary>
             [NameInMap("bornTime")]
             [Validation(Required=false)]
+            [Obsolete]
             public string BornTime { get; set; }
+
+            /// <summary>
+            /// <para>The timestamp when the message was generated.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>1794461882000</para>
+            /// </summary>
+            [NameInMap("bornTimestamp")]
+            [Validation(Required=false)]
+            public long? BornTimestamp { get; set; }
 
             /// <summary>
             /// <para>The instance ID.</para>
@@ -87,10 +100,10 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
             public string LiteTopicName { get; set; }
 
             /// <summary>
-            /// <para>The former sharding key. This field applies only to ordered messages.</para>
+            /// <para>The previous sharding key, which is unique to ordered messages.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>xx</para>
+            /// <para>demo-group</para>
             /// </summary>
             [NameInMap("messageGroup")]
             [Validation(Required=false)]
@@ -107,17 +120,17 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
             public string MessageId { get; set; }
 
             /// <summary>
-            /// <para>The message key.</para>
+            /// <para>The message keys.</para>
             /// </summary>
             [NameInMap("messageKeys")]
             [Validation(Required=false)]
             public List<string> MessageKeys { get; set; }
 
             /// <summary>
-            /// <para>The tag list.</para>
+            /// <para>The message tag.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>xx</para>
+            /// <para>demo-tag</para>
             /// </summary>
             [NameInMap("messageTag")]
             [Validation(Required=false)]
@@ -154,7 +167,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
             public string RegionId { get; set; }
 
             /// <summary>
-            /// <para>The log broker host where the message is stored.</para>
+            /// <para>The host of the log broker.</para>
             /// 
             /// <b>Example:</b>
             /// <para>xxx.xx.xxx.xx</para>
@@ -163,15 +176,28 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
             [Validation(Required=false)]
             public string StoreHost { get; set; }
 
+            /// <term><b>Obsolete</b></term>
+            /// 
             /// <summary>
-            /// <para>The time when the message was stored in the log broker, in YYYY-MM-DD HH:mm:ss format.</para>
+            /// <para>The time when the message is stored in the log broker, in the YYYY-MM-DD HH:mm:ss format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2023-03-22 12:17:08</para>
             /// </summary>
             [NameInMap("storeTime")]
             [Validation(Required=false)]
+            [Obsolete]
             public string StoreTime { get; set; }
+
+            /// <summary>
+            /// <para>The timestamp when the message is stored in the log broker.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>1794461882000</para>
+            /// </summary>
+            [NameInMap("storeTimestamp")]
+            [Validation(Required=false)]
+            public long? StoreTimestamp { get; set; }
 
             /// <summary>
             /// <para>The default system properties.</para>
@@ -250,7 +276,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

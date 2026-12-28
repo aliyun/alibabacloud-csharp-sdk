@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
 {
     public class ListTopicsShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The filter condition for the query. If not specified, all topics in the instance are returned.</para>
+        /// <para>The filter condition for the query. If this parameter is not specified, all topics of the instance are queried.</para>
         /// 
         /// <b>Example:</b>
         /// <para>topic_test</para>
@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
         public string Filter { get; set; }
 
         /// <summary>
-        /// <para>The message type of the topic.</para>
+        /// <para>The message types of the topics.</para>
         /// </summary>
         [NameInMap("messageTypes")]
         [Validation(Required=false)]
         public string MessageTypesShrink { get; set; }
 
         /// <summary>
-        /// <para>The page number of the results to return.</para>
+        /// <para>The page number of the returned results.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -37,10 +37,10 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of results to display per page.</para>
+        /// <para>The number of entries to return on each page.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>3</para>
+        /// <para>10</para>
         /// </summary>
         [NameInMap("pageSize")]
         [Validation(Required=false)]

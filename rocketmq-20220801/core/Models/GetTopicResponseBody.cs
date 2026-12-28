@@ -26,15 +26,28 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
         [Validation(Required=false)]
         public GetTopicResponseBodyData Data { get; set; }
         public class GetTopicResponseBodyData : TeaModel {
+            /// <term><b>Obsolete</b></term>
+            /// 
             /// <summary>
-            /// <para>The time when the topic was created, in YYYY-MM-DD HH:mm:ss format.</para>
+            /// <para>The time when the topic was created. The time is in the YYYY-MM-DD HH:mm:ss format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2022-08-01 20:05:50</para>
             /// </summary>
             [NameInMap("createTime")]
             [Validation(Required=false)]
+            [Obsolete]
             public string CreateTime { get; set; }
+
+            /// <summary>
+            /// <para>The time when the topic was created.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>1794464884946</para>
+            /// </summary>
+            [NameInMap("createTimestamp")]
+            [Validation(Required=false)]
+            public long? CreateTimestamp { get; set; }
 
             /// <summary>
             /// <para>The ID of the instance to which the topic belongs.</para>
@@ -57,7 +70,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
             public long? LiteTopicExpiration { get; set; }
 
             /// <summary>
-            /// <para>The maximum TPS for sending messages.</para>
+            /// <para>The maximum transactions per second (TPS) for sending messages.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1000</para>
@@ -67,14 +80,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
             public long? MaxSendTps { get; set; }
 
             /// <summary>
-            /// <para>The message type of the topic. Valid values:</para>
-            /// <list type="bullet">
-            /// <item><description>TRANSACTION: transactional message</description></item>
-            /// <item><description>FIFO: ordered message</description></item>
-            /// <item><description>DELAY: scheduled message or delayed message</description></item>
-            /// <item><description>LITE: lightweight topic message</description></item>
-            /// <item><description>NORMAL: normal message</description></item>
-            /// </list>
+            /// <para>The message type of the topic.</para>
             /// 
             /// <b>Example:</b>
             /// <para>NORMAL</para>
@@ -84,7 +90,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
             public string MessageType { get; set; }
 
             /// <summary>
-            /// <para>The maximum message priority allowed for the topic. Valid values: 0 to 9. A higher value indicates a higher priority.</para>
+            /// <para>The maximum message priority allowed for the topic. Valid values: 0 to 9. A larger value indicates a higher priority.</para>
             /// 
             /// <b>Example:</b>
             /// <para>9</para>
@@ -116,8 +122,8 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
             /// <summary>
             /// <para>The status of the topic. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>RUNNING: running</description></item>
-            /// <item><description>CREATING: creating</description></item>
+            /// <item><description>RUNNING: The topic is running.</description></item>
+            /// <item><description>CREATING: The topic is being created.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -128,7 +134,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The topic name.</para>
+            /// <para>The name of the topic.</para>
             /// 
             /// <b>Example:</b>
             /// <para>topic_test</para>
@@ -137,15 +143,28 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
             [Validation(Required=false)]
             public string TopicName { get; set; }
 
+            /// <term><b>Obsolete</b></term>
+            /// 
             /// <summary>
-            /// <para>The last time the topic was modified, in YYYY-MM-DD HH:mm:ss format.</para>
+            /// <para>The time when the topic was last updated. The time is in the YYYY-MM-DD HH:mm:ss format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2022-08-01 20:05:50</para>
             /// </summary>
             [NameInMap("updateTime")]
             [Validation(Required=false)]
+            [Obsolete]
             public string UpdateTime { get; set; }
+
+            /// <summary>
+            /// <para>The time when the topic was last updated.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>1794464884946</para>
+            /// </summary>
+            [NameInMap("updateTimestamp")]
+            [Validation(Required=false)]
+            public long? UpdateTimestamp { get; set; }
 
         }
 
@@ -190,7 +209,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The request ID. Each request has a unique ID that you can use to troubleshoot and locate issues.</para>
+        /// <para>The request ID. Each request ID is unique and can be used for troubleshooting.</para>
         /// 
         /// <b>Example:</b>
         /// <para>AF9A8B10-C426-530F-A0DD-96320B39****</para>
@@ -200,7 +219,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the operation was successful.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

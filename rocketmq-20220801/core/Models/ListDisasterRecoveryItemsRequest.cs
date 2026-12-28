@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
 {
     public class ListDisasterRecoveryItemsRequest : TeaModel {
         /// <summary>
-        /// <para>The filter condition. Filters by topicName.</para>
+        /// <para>The filter condition used to filter results by topic name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>topic_test</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
         public string Filter { get; set; }
 
         /// <summary>
-        /// <para>The page number of the results to return.</para>
+        /// <para>The page number of the returned results.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of results to return per page.</para>
+        /// <para>The number of entries to return per page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The topic name.</para>
+        /// <para>The name of the topic.</para>
         /// 
         /// <b>Example:</b>
         /// <para>topic-test284</para>

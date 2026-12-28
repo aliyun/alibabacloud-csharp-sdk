@@ -13,7 +13,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
         /// <para>The filter conditions for the query.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xx</para>
+        /// <para>demo-migration</para>
         /// </summary>
         [NameInMap("filter")]
         [Validation(Required=false)]

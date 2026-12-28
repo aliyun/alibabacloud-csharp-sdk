@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
 {
     public class ListDisasterRecoveryPlansRequest : TeaModel {
         /// <summary>
-        /// <para>The filter condition. Filters backup plans by backup name or backup description.</para>
+        /// <para>The filter conditions used to filter backup plans by backup name or backup description.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxx</para>
+        /// <para>demo-plan</para>
         /// </summary>
         [NameInMap("filter")]
         [Validation(Required=false)]
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The page number of the page to return.</para>
+        /// <para>The page number.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries to return on each page.</para>
+        /// <para>The number of entries to return on each page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>

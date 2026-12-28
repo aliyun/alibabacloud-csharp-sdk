@@ -20,21 +20,21 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The response result.</para>
+        /// <para>The response data.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
         public ListInstancesResponseBodyData Data { get; set; }
         public class ListInstancesResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The paged data.</para>
+            /// <para>The paginated data.</para>
             /// </summary>
             [NameInMap("list")]
             [Validation(Required=false)]
             public List<ListInstancesResponseBodyDataList> List { get; set; }
             public class ListInstancesResponseBodyDataList : TeaModel {
                 /// <summary>
-                /// <para>The commodity code of the ApsaraMQ for RocketMQ 5.x series instance, such as ons_rmqsub_public_cn.</para>
+                /// <para>The commodity code of the MSMQ queue RocketMQ 5.x series instance, such as ons_rmqsub_public_cn.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>ons_rmqsub_public_cn</para>
@@ -43,25 +43,71 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                 [Validation(Required=false)]
                 public string CommodityCode { get; set; }
 
+                /// <term><b>Obsolete</b></term>
+                /// 
                 /// <summary>
-                /// <para>The time when the instance version was last updated, in YYYY-MM-DD HH:mm:ss format.</para>
+                /// <para>The time when the instance version was updated. The format is YYYY-MM-DD HH:mm:ss.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2022-08-01 00:00:00</para>
                 /// </summary>
                 [NameInMap("createTime")]
                 [Validation(Required=false)]
+                [Obsolete]
                 public string CreateTime { get; set; }
 
                 /// <summary>
-                /// <para>The time when the instance expires, in YYYY-MM-DD HH:mm:ss format.</para>
+                /// <para>The creation timestamp.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>1794463060974</para>
+                /// </summary>
+                [NameInMap("createTimestamp")]
+                [Validation(Required=false)]
+                public long? CreateTimestamp { get; set; }
+
+                /// <term><b>Obsolete</b></term>
+                /// 
+                /// <summary>
+                /// <para>The time when the instance expires. The format is YYYY-MM-DD HH:mm:ss.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2022-09-01 00:00:00</para>
                 /// </summary>
                 [NameInMap("expireTime")]
                 [Validation(Required=false)]
+                [Obsolete]
                 public string ExpireTime { get; set; }
+
+                /// <summary>
+                /// <para>The time when the instance expires.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>1794463060974</para>
+                /// </summary>
+                [NameInMap("expireTimestamp")]
+                [Validation(Required=false)]
+                public long? ExpireTimestamp { get; set; }
+
+                /// <summary>
+                /// <para>The version end timestamp.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>1797411322000</para>
+                /// </summary>
+                [NameInMap("gmtEndTimestamp")]
+                [Validation(Required=false)]
+                public long? GmtEndTimestamp { get; set; }
+
+                /// <summary>
+                /// <para>The version start timestamp.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>1797324922000</para>
+                /// </summary>
+                [NameInMap("gmtStartTimestamp")]
+                [Validation(Required=false)]
+                public long? GmtStartTimestamp { get; set; }
 
                 /// <summary>
                 /// <para>The number of consumer groups created in the instance.</para>
@@ -96,8 +142,8 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                 /// <summary>
                 /// <para>The billing method of the instance. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>PayAsYouGo: pay-as-you-go (postpaid).</description></item>
-                /// <item><description>Subscription: subscription (prepaid).</description></item>
+                /// <item><description>PayAsYouGo: Pay-as-you-go.</description></item>
+                /// <item><description>Subscription: Subscription.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -115,10 +161,10 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                 public ListInstancesResponseBodyDataListProductInfo ProductInfo { get; set; }
                 public class ListInstancesResponseBodyDataListProductInfo : TeaModel {
                     /// <summary>
-                    /// <para>The capacity mode. Valid values:</para>
+                    /// <para>The capacity pattern. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description>provisioned: reserved capacity with elastic scaling.</description></item>
-                    /// <item><description>ondemand: pay-as-you-go.</description></item>
+                    /// <item><description>provisioned: Provisioned and elastic.</description></item>
+                    /// <item><description>ondemand: Pay-as-you-go.</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -129,14 +175,14 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                     public string CapacityType { get; set; }
 
                     /// <summary>
-                    /// <para>Specifies whether the message trace feature is enabled.</para>
+                    /// <para>Specifies whether the message trace feature is enabled. Valid values:</para>
                     /// <list type="bullet">
                     /// <item><description>true: The message trace feature is enabled.</description></item>
                     /// <item><description>false: The message trace feature is disabled.</description></item>
                     /// </list>
-                    /// <para>&lt;props=&quot;intl&quot;&gt;This parameter does not take effect. Regardless of whether this parameter is enabled, the instance supports the message trace feature by default.
-                    /// &lt;props=&quot;china&quot;&gt;This parameter takes effect only for Serverless instances. If the message trace feature is enabled, message trace fees are incurred. For more information about billing, see <a href="https://help.aliyun.com/document_detail/2586280.html">Serverless billing description</a>.</para>
-                    /// <para>&lt;props=&quot;china&quot;&gt;For pay-as-you-go and subscription instances, this parameter does not take effect. Regardless of whether this parameter is enabled, the message trace feature is supported by default.</para>
+                    /// <para>&lt;props=&quot;intl&quot;&gt;This parameter does not take effect. The instance supports the message trace feature by default regardless of the parameter value.
+                    /// &lt;props=&quot;china&quot;&gt;This parameter takes effect only for serverless instances. If the message trace feature is enabled, message trace fees are incurred. For more information about billing, see <a href="https://help.aliyun.com/document_detail/2586280.html">Serverless billing</a>.</para>
+                    /// <para>&lt;props=&quot;china&quot;&gt;This parameter does not take effect for pay-as-you-go and subscription instances. These instances support the message trace feature by default regardless of the parameter value.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>true</para>
@@ -157,18 +203,31 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                 [Validation(Required=false)]
                 public string RegionId { get; set; }
 
+                /// <term><b>Obsolete</b></term>
+                /// 
                 /// <summary>
-                /// <para>The time when the instance was released, in YYYY-MM-DD HH:mm:ss format.</para>
+                /// <para>The time when the instance is released. The format is YYYY-MM-DD HH:mm:ss.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2022-09-07 00:00:00</para>
                 /// </summary>
                 [NameInMap("releaseTime")]
                 [Validation(Required=false)]
+                [Obsolete]
                 public string ReleaseTime { get; set; }
 
                 /// <summary>
-                /// <para>The remarks for the instance.</para>
+                /// <para>The instance release time.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>1794463060974</para>
+                /// </summary>
+                [NameInMap("releaseTimestamp")]
+                [Validation(Required=false)]
+                public long? ReleaseTimestamp { get; set; }
+
+                /// <summary>
+                /// <para>The remarks of the instance.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>This is remark for instance.</para>
@@ -194,7 +253,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                 /// <item><description>ultimate: Platinum Edition.</description></item>
                 /// <item><description>professional: Professional Edition.</description></item>
                 /// <item><description>shared: Shared Edition.</description></item>
-                /// <item><description>dedicated: Dedicated Edition.</description></item>
+                /// <item><description>dedicated: Exclusive Edition.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -205,7 +264,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                 public string SeriesCode { get; set; }
 
                 /// <summary>
-                /// <para>The service code of the instance. The service code for ApsaraMQ for RocketMQ is rmq.</para>
+                /// <para>The service encoding of the instance. The service encoding for MSMQ queue RocketMQ is rmq.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>rmq</para>
@@ -214,15 +273,28 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                 [Validation(Required=false)]
                 public string ServiceCode { get; set; }
 
+                /// <term><b>Obsolete</b></term>
+                /// 
                 /// <summary>
-                /// <para>The time when the instance was created, in YYYY-MM-DD HH:mm:ss format.</para>
+                /// <para>The time when the instance was created. The format is YYYY-MM-DD HH:mm:ss.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2022-08-01 00:00:00</para>
                 /// </summary>
                 [NameInMap("startTime")]
                 [Validation(Required=false)]
+                [Obsolete]
                 public string StartTime { get; set; }
+
+                /// <summary>
+                /// <para>The instance start time.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>1794463060974</para>
+                /// </summary>
+                [NameInMap("startTimestamp")]
+                [Validation(Required=false)]
+                public long? StartTimestamp { get; set; }
 
                 /// <summary>
                 /// <para>The instance status. Valid values:</para>
@@ -244,9 +316,9 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                 /// <summary>
                 /// <para>The sub-series code of the instance. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>cluster_ha: cluster high-availability edition.</description></item>
-                /// <item><description>single_node: single-node edition.</description></item>
-                /// <item><description>serverless: serverless edition.</description></item>
+                /// <item><description>cluster_ha: Cluster High-availability Edition.</description></item>
+                /// <item><description>single_node: Single-node Edition.</description></item>
+                /// <item><description>serverless: Serverless Edition.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -257,7 +329,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                 public string SubSeriesCode { get; set; }
 
                 /// <summary>
-                /// <para>The resource tag list.</para>
+                /// <para>The list of resource tags.</para>
                 /// </summary>
                 [NameInMap("tags")]
                 [Validation(Required=false)]
@@ -295,18 +367,31 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                 [Validation(Required=false)]
                 public long? TopicCount { get; set; }
 
+                /// <term><b>Obsolete</b></term>
+                /// 
                 /// <summary>
-                /// <para>The time when the instance was last modified, in YYYY-MM-DD HH:mm:ss format.</para>
+                /// <para>The time when the instance was last modified. The format is YYYY-MM-DD HH:mm:ss.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2022-08-02 00:00:00</para>
                 /// </summary>
                 [NameInMap("updateTime")]
                 [Validation(Required=false)]
+                [Obsolete]
                 public string UpdateTime { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the user to whom the instance belongs.</para>
+                /// <para>The modification timestamp.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>1794463060974</para>
+                /// </summary>
+                [NameInMap("updateTimestamp")]
+                [Validation(Required=false)]
+                public long? UpdateTimestamp { get; set; }
+
+                /// <summary>
+                /// <para>The ID of the user who owns the instance.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>6W0xz2uPfiwp****</para>
@@ -390,7 +475,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The request ID. Each request has a unique ID that you can use to troubleshoot and locate issues.</para>
+        /// <para>The request ID. Each request ID is unique and can be used for troubleshooting and issue resolution.</para>
         /// 
         /// <b>Example:</b>
         /// <para>84445A20-2B50-5306-A3C0-AF99FC1833C6</para>
@@ -400,7 +485,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the operation was successful.</para>
+        /// <para>Indicates whether the operation is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

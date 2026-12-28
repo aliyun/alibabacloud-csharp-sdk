@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The returned data.</para>
+        /// <para>The response data.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
@@ -43,6 +43,8 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                 [Validation(Required=false)]
                 public string BusinessStatus { get; set; }
 
+                /// <term><b>Obsolete</b></term>
+                /// 
                 /// <summary>
                 /// <para>The creation time. The format is YYYY-MM-DD HH:mm:ss.</para>
                 /// 
@@ -51,10 +53,21 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                 /// </summary>
                 [NameInMap("createTime")]
                 [Validation(Required=false)]
+                [Obsolete]
                 public string CreateTime { get; set; }
 
                 /// <summary>
-                /// <para>The migration ID.</para>
+                /// <para>The creation time.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>1794465989911</para>
+                /// </summary>
+                [NameInMap("createTimestamp")]
+                [Validation(Required=false)]
+                public long? CreateTimestamp { get; set; }
+
+                /// <summary>
+                /// <para>The ID of the migration.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -64,7 +77,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                 public long? MigrationId { get; set; }
 
                 /// <summary>
-                /// <para>The migration operation ID.</para>
+                /// <para>The ID of the migration operation.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>183</para>
@@ -156,7 +169,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                 public string OperationType { get; set; }
 
                 /// <summary>
-                /// <para>The migration stage type.</para>
+                /// <para>The type of the migration stage.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>MIGRATE_MESSAGE</para>
@@ -165,6 +178,8 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                 [Validation(Required=false)]
                 public string StageType { get; set; }
 
+                /// <term><b>Obsolete</b></term>
+                /// 
                 /// <summary>
                 /// <para>The update time. The format is YYYY-MM-DD HH:mm:ss.</para>
                 /// 
@@ -173,7 +188,18 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                 /// </summary>
                 [NameInMap("updateTime")]
                 [Validation(Required=false)]
+                [Obsolete]
                 public string UpdateTime { get; set; }
+
+                /// <summary>
+                /// <para>The creation time.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>1794465989911</para>
+                /// </summary>
+                [NameInMap("updateTimestamp")]
+                [Validation(Required=false)]
+                public long? UpdateTimestamp { get; set; }
 
             }
 
@@ -188,7 +214,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
             public long? PageNumber { get; set; }
 
             /// <summary>
-            /// <para>The page size.</para>
+            /// <para>The number of entries per page.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>

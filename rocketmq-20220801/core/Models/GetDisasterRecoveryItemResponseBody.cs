@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
 {
     public class GetDisasterRecoveryItemResponseBody : TeaModel {
         /// <summary>
-        /// <para>The details of the access denial. This parameter is returned only when the user is denied access due to lack of RAM permissions.</para>
+        /// <para>The details of the access denial. This parameter is returned only when user access is denied because the RAM user does not have the required permissions.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;AuthAction&quot;:&quot;rocketmq:GetDisasterRecoveryItem&quot;,&quot;AuthPrincipalType&quot;:&quot;SubUser&quot;,&quot;NoPermissionType&quot;:&quot;ImplicitDeny&quot;,&quot;PolicyType&quot;:&quot;AccountLevelIdentityBasedPolicy&quot;}</para>
@@ -36,6 +36,8 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
         [Validation(Required=false)]
         public GetDisasterRecoveryItemResponseBodyData Data { get; set; }
         public class GetDisasterRecoveryItemResponseBodyData : TeaModel {
+            /// <term><b>Obsolete</b></term>
+            /// 
             /// <summary>
             /// <para>The creation time. The format is YYYY-MM-DD HH:mm:ss.</para>
             /// 
@@ -44,7 +46,18 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
             /// </summary>
             [NameInMap("createTime")]
             [Validation(Required=false)]
+            [Obsolete]
             public string CreateTime { get; set; }
+
+            /// <summary>
+            /// <para>The creation time.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>1794467698888</para>
+            /// </summary>
+            [NameInMap("createTimestamp")]
+            [Validation(Required=false)]
+            public long? CreateTimestamp { get; set; }
 
             /// <summary>
             /// <para>The extended information.</para>
@@ -54,7 +67,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
             public Dictionary<string, string> ExtInfo { get; set; }
 
             /// <summary>
-            /// <para>The ID of the backup plan.</para>
+            /// <para>The backup plan ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>100070284</para>
@@ -66,11 +79,11 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
             /// <summary>
             /// <para>The backup mapping status. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>CREATING: The mapping is being created.</description></item>
-            /// <item><description>CHANGING: The mapping is being changed.</description></item>
-            /// <item><description>RUNNING: The mapping is running.</description></item>
-            /// <item><description>MANUAL_STOPPED: The mapping is manually stopped.</description></item>
-            /// <item><description>OVERDUE_STOPPED: The mapping is stopped due to an overdue payment.</description></item>
+            /// <item><description>CREATING: Creating.</description></item>
+            /// <item><description>CHANGING: Changing.</description></item>
+            /// <item><description>RUNNING: Running.</description></item>
+            /// <item><description>MANUAL_STOPPED: Manually stopped.</description></item>
+            /// <item><description>OVERDUE_STOPPED: Stopped due to overdue payment.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -111,7 +124,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                 public string ConsumerGroupId { get; set; }
 
                 /// <summary>
-                /// <para>The order in which messages are delivered to the target instance. Valid values for this parameter:</para>
+                /// <para>The order in which messages are delivered to the target instance. Valid values of the parameter:</para>
                 /// <list type="bullet">
                 /// <item><description>Concurrently: Concurrent delivery.</description></item>
                 /// <item><description>Orderly: Ordered delivery.</description></item>
@@ -166,6 +179,8 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
 
             }
 
+            /// <term><b>Obsolete</b></term>
+            /// 
             /// <summary>
             /// <para>The update time. The format is YYYY-MM-DD HH:mm:ss.</para>
             /// 
@@ -174,7 +189,18 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
             /// </summary>
             [NameInMap("updateTime")]
             [Validation(Required=false)]
+            [Obsolete]
             public string UpdateTime { get; set; }
+
+            /// <summary>
+            /// <para>The creation time.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>1794467698888</para>
+            /// </summary>
+            [NameInMap("updateTimestamp")]
+            [Validation(Required=false)]
+            public long? UpdateTimestamp { get; set; }
 
         }
 
