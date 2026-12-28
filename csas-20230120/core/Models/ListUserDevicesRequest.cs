@@ -17,21 +17,21 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
         public List<string> AppStatuses { get; set; }
 
         /// <summary>
-        /// <para>The client versions.</para>
+        /// <para>The collection of client versions.</para>
         /// </summary>
         [NameInMap("AppVersions")]
         [Validation(Required=false)]
         public List<string> AppVersions { get; set; }
 
         /// <summary>
-        /// <para>The passwordless logon statuses of user endpoint devices.</para>
+        /// <para>Filters user terminal devices by auto-login status.</para>
         /// </summary>
         [NameInMap("AutoLoginStatuses")]
         [Validation(Required=false)]
         public List<string> AutoLoginStatuses { get; set; }
 
         /// <summary>
-        /// <para>The page number of the current page for paging. Valid values: 1 to 10000.</para>
+        /// <para>The page number of the current page displayed in a paging query. Valid values: 1 to 10000.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
         public long? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>The department to which the user belongs. The value must be 1 to 128 characters in length, and can contain Chinese characters, uppercase and lowercase letters, digits, periods (.), commas (,), semicolons (;), hyphens (-), underscores (_), forward slashes (/), at signs (@), and spaces.</para>
+        /// <para>The department to which the user belongs. The name must be 1 to 128 characters in length, and can contain Chinese characters, uppercase and lowercase letters, digits, periods (.), commas (,), semicolons (;), hyphens (-), underscores (_), forward slashes (/), at signs (@), and spaces.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Test Department</para>
@@ -52,10 +52,10 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
         public string Department { get; set; }
 
         /// <summary>
-        /// <para>The ownership of the endpoint device. Valid values:</para>
+        /// <para>The ownership of the terminal device. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>Personal</b>: Personal device.</description></item>
-        /// <item><description><b>Company</b>: Corporate device.</description></item>
+        /// <item><description><b>Company</b>: Company device.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -66,7 +66,7 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
         public string DeviceBelong { get; set; }
 
         /// <summary>
-        /// <para>The device group ID.</para>
+        /// <para>The ID of the device group.</para>
         /// 
         /// <b>Example:</b>
         /// <para>device-group-5191cf830a5e****</para>
@@ -76,28 +76,28 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
         public string DeviceGroupId { get; set; }
 
         /// <summary>
-        /// <para>The endpoint device statuses.</para>
+        /// <para>The terminal device statuses.</para>
         /// </summary>
         [NameInMap("DeviceStatuses")]
         [Validation(Required=false)]
         public List<string> DeviceStatuses { get; set; }
 
         /// <summary>
-        /// <para>The endpoint device IDs.</para>
+        /// <para>The IDs of the terminal devices.</para>
         /// </summary>
         [NameInMap("DeviceTags")]
         [Validation(Required=false)]
         public List<string> DeviceTags { get; set; }
 
         /// <summary>
-        /// <para>The operating system types of the endpoint devices.</para>
+        /// <para>The operating system types of the terminal devices.</para>
         /// </summary>
         [NameInMap("DeviceTypes")]
         [Validation(Required=false)]
         public List<string> DeviceTypes { get; set; }
 
         /// <summary>
-        /// <para>Filters user endpoint devices by disk encryption status. You can select multiple statuses, which are evaluated with an OR logical operator. If you select Unencrypted, the result includes user endpoint devices that have not reported their disk encryption status.</para>
+        /// <para>Filters user terminal devices by disk encryption status. You can select multiple statuses, which are evaluated with an OR logical operator. If you select Unencrypted, the result includes user terminal devices that have not reported their disk encryption status.</para>
         /// </summary>
         [NameInMap("DiskEncryptStatuses")]
         [Validation(Required=false)]
@@ -111,7 +111,7 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
         public List<string> DlpStatuses { get; set; }
 
         /// <summary>
-        /// <para>The name of the endpoint device. The value must be 1 to 128 characters in length, and can contain Chinese characters, uppercase and lowercase letters, digits, periods (.), commas (,), semicolons (;), hyphens (-), underscores (<em>), forward slashes (/), at signs (@), and spaces. If you enter only an underscore (</em>), the system also queries all endpoint devices whose names contain 4-byte UTF-8 characters.</para>
+        /// <para>The name of the terminal device. The name must be 1 to 128 characters in length, and can contain Chinese characters, uppercase and lowercase letters, digits, periods (.), commas (,), semicolons (;), hyphens (-), underscores (<em>), forward slashes (/), at signs (@), and spaces. If you enter only an underscore (</em>), the system also queries all terminal devices whose names contain 4-byte UTF-8 characters.</para>
         /// 
         /// <b>Example:</b>
         /// <para>win10-64bit</para>
@@ -128,7 +128,7 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
         public List<string> IaStatuses { get; set; }
 
         /// <summary>
-        /// <para>The internal IP address of the endpoint device.</para>
+        /// <para>The internal IP address of the terminal device.</para>
         /// 
         /// <b>Example:</b>
         /// <para>192.168.XX.XX</para>
@@ -138,7 +138,7 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
         public string InnerIp { get; set; }
 
         /// <summary>
-        /// <para>The MAC address of the endpoint device.</para>
+        /// <para>The MAC address of the terminal device.</para>
         /// 
         /// <b>Example:</b>
         /// <para>00:16:XX:XX:7c:46</para>
@@ -162,7 +162,7 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
         public List<string> PaStatuses { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page for paging. Valid values: 1 to 500.</para>
+        /// <para>The number of entries to return on each page in a paging query. Valid values: 1 to 500.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -175,8 +175,8 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
         /// <summary>
         /// <para>The user ID. You can obtain the value from the following operations:</para>
         /// <list type="bullet">
-        /// <item><description><a href="~~GetUserDevice~~">GetUserDevice</a>: Queries the details of a user endpoint device.</description></item>
-        /// <item><description><a href="~~ListUserDevices~~">ListUserDevices</a>: Queries user endpoint devices in batches.</description></item>
+        /// <item><description><a href="~~GetUserDevice~~">GetUserDevice</a>: Queries the details of a user terminal device.</description></item>
+        /// <item><description><a href="~~ListUserDevices~~">ListUserDevices</a>: Lists user terminal devices.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -189,8 +189,8 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
         /// <summary>
         /// <para>Specifies whether sharing is enabled for the device. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: Enabled.</description></item>
-        /// <item><description><b>false</b>: Disabled.</description></item>
+        /// <item><description><b>true</b>: Sharing is enabled.</description></item>
+        /// <item><description><b>false</b>: Sharing is disabled.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -221,7 +221,7 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
         public string SnSystem { get; set; }
 
         /// <summary>
-        /// <para>The sort parameter. Valid values:</para>
+        /// <para>The sorting parameter. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>Username</b>: Sorts by Username in ascending order.</description></item>
         /// <item><description><b>AppVersion</b>: Sorts by AppVersion in descending order.</description></item>
@@ -237,7 +237,14 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
         public string SortBy { get; set; }
 
         /// <summary>
-        /// <para>The username. The value must be 1 to 128 characters in length, and can contain Chinese characters, uppercase and lowercase letters, digits, periods (.), underscores (_), hyphens (-), asterisks (*), at signs (@), and spaces.</para>
+        /// <para>Filters user terminal devices by network access control configuration status. You can specify up to two statuses, and each status can be specified only once. If you do not specify any status or specify both statuses, user terminal devices are not filtered by network access control status.</para>
+        /// </summary>
+        [NameInMap("TunnelStatuses")]
+        [Validation(Required=false)]
+        public List<string> TunnelStatuses { get; set; }
+
+        /// <summary>
+        /// <para>The username. The name must be 1 to 128 characters in length, and can contain Chinese characters, uppercase and lowercase letters, digits, periods (.), underscores (_), hyphens (-), asterisks (*), at signs (@), and spaces.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Mr. Wang</para>
@@ -247,10 +254,10 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
         public string Username { get; set; }
 
         /// <summary>
-        /// <para>The name of the office zone.</para>
+        /// <para>The name of the workspace.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Test Office Zone</para>
+        /// <para>Test workspace</para>
         /// </summary>
         [NameInMap("Workshop")]
         [Validation(Required=false)]

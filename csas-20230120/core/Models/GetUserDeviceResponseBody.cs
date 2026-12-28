@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
         public GetUserDeviceResponseBodyDevice Device { get; set; }
         public class GetUserDeviceResponseBodyDevice : TeaModel {
             /// <summary>
-            /// <para>The client status. Valid values:</para>
+            /// <para>The status of the client. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>Online</b>: Online.</description></item>
             /// <item><description><b>Offline</b>: Offline.</description></item>
@@ -43,9 +43,9 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             /// <summary>
             /// <para>The passwordless logon status of the device. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>Enabled: Active.</description></item>
-            /// <item><description>Disabled: Inactive.</description></item>
-            /// <item><description>Unprovisioned: Not enabled.</description></item>
+            /// <item><description><b>Enabled</b>: Enabled.</description></item>
+            /// <item><description><b>Disabled</b>: Disabled.</description></item>
+            /// <item><description><b>Unprovisioned</b>: Unprovisioned.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -189,7 +189,7 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             /// <para>The department to which the user belongs.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Test Department</para>
+            /// <para>Testing Department</para>
             /// </summary>
             [NameInMap("Department")]
             [Validation(Required=false)]
@@ -226,7 +226,7 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             /// <item><description><b>Offline</b>: Offline.</description></item>
             /// <item><description><b>LongTermOffline</b>: Long-term offline.</description></item>
             /// <item><description><b>Locked</b>: Locked.</description></item>
-            /// <item><description><b>Lost</b>: Reported as lost.</description></item>
+            /// <item><description><b>Lost</b>: Lost.</description></item>
             /// <item><description><b>Unbound</b>: Unbound.</description></item>
             /// </list>
             /// 
@@ -286,7 +286,7 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             public string Disk { get; set; }
 
             /// <summary>
-            /// <para>The available disk space. Unit: GB.</para>
+            /// <para>The available disk space, in GB.</para>
             /// 
             /// <b>Example:</b>
             /// <para>200</para>
@@ -296,7 +296,7 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             public int? DiskAvailable { get; set; }
 
             /// <summary>
-            /// <para>The disk encryption status of the endpoint device. Valid values: Unsupported (encryption not supported), Unencrypted (not encrypted), Encrypting (encrypting), Encrypted (encrypted), and EncryptFailed (encryption failed). If the status is not reported, null, or unknown, Unencrypted is returned.</para>
+            /// <para>The disk encryption status of the endpoint device. Valid values: Unsupported (encryption is not supported), Unencrypted (not encrypted), Encrypting (encrypting), Encrypted (encrypted), and EncryptFailed (encryption failed). Unreported, null, and unknown statuses are uniformly returned as Unencrypted.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Unsupported</para>
@@ -306,7 +306,7 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             public string DiskEncryptStatus { get; set; }
 
             /// <summary>
-            /// <para>The reason why disk encryption failed or is not supported on the endpoint device. This reason is returned only when DiskEncryptStatus is Unsupported or EncryptFailed. For other statuses, an empty string is returned. Maximum length: 512 characters.</para>
+            /// <para>The reason why disk encryption failed or is not supported on the user terminal device. This reason is returned only when DiskEncryptStatus is Unsupported or EncryptFailed. An empty string is returned for other statuses. Maximum length: 512 characters.</para>
             /// 
             /// <b>Example:</b>
             /// <para>The current operating system version does not support BitLocker</para>
@@ -316,7 +316,7 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             public string DiskEncryptStatusReason { get; set; }
 
             /// <summary>
-            /// <para>The used disk space. Unit: GB.</para>
+            /// <para>The used disk space, in GB.</para>
             /// 
             /// <b>Example:</b>
             /// <para>103</para>
@@ -329,9 +329,9 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             /// <para>The office data protection status. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>Enabled</b>: Enabled.</description></item>
-            /// <item><description><b>Disabled</b>: Shutdown.</description></item>
+            /// <item><description><b>Disabled</b>: Disabled.</description></item>
             /// <item><description><b>Unprovisioned</b>: Unprovisioned.</description></item>
-            /// <item><description><b>Unauthorized</b>: No authorization.</description></item>
+            /// <item><description><b>Unauthorized</b>: Unauthorized.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -354,6 +354,59 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             [NameInMap("EdrStatus")]
             [Validation(Required=false)]
             public string EdrStatus { get; set; }
+
+            /// <summary>
+            /// <para>The list of graphics adapters for the user terminal device. Each element represents a graphics adapter. This field may not be returned if graphics adapter information is not reported.</para>
+            /// </summary>
+            [NameInMap("GraphicsAdapterInfo")]
+            [Validation(Required=false)]
+            public List<GetUserDeviceResponseBodyDeviceGraphicsAdapterInfo> GraphicsAdapterInfo { get; set; }
+            public class GetUserDeviceResponseBodyDeviceGraphicsAdapterInfo : TeaModel {
+                /// <summary>
+                /// <para>The version number of the graphics adapter driver.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>32.0.15.6603</para>
+                /// </summary>
+                [NameInMap("DriverVersion")]
+                [Validation(Required=false)]
+                public string DriverVersion { get; set; }
+
+                /// <summary>
+                /// <para>The video memory capacity or memory sharing method of the graphics adapter. For example, 8 GB indicates a video memory capacity of 8 GB, shared indicates shared memory, and unified indicates unified memory.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>8 GB</para>
+                /// </summary>
+                [NameInMap("Memory")]
+                [Validation(Required=false)]
+                public string Memory { get; set; }
+
+                /// <summary>
+                /// <para>The model of the graphics adapter.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>NVIDIA GeForce RTX 4060 Laptop GPU</para>
+                /// </summary>
+                [NameInMap("Name")]
+                [Validation(Required=false)]
+                public string Name { get; set; }
+
+                /// <summary>
+                /// <para>The type of the graphics adapter. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description><b>integrated</b>: Integrated graphics.</description></item>
+                /// <item><description><b>discrete</b>: Discrete graphics.</description></item>
+                /// </list>
+                /// 
+                /// <b>Example:</b>
+                /// <para>discrete</para>
+                /// </summary>
+                [NameInMap("Type")]
+                [Validation(Required=false)]
+                public string Type { get; set; }
+
+            }
 
             /// <summary>
             /// <para>The collection of historical users of the endpoint device.</para>
@@ -385,7 +438,7 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             }
 
             /// <summary>
-            /// <para>The hostname of the endpoint device.</para>
+            /// <para>The name of the endpoint device.</para>
             /// 
             /// <b>Example:</b>
             /// <para>win10-64bit</para>
@@ -420,7 +473,7 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             public string InnerIP { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether the endpoint is joined to an Active Directory (AD) domain.</para>
+            /// <para>Indicates whether the terminal is joined to an Active Directory (AD) domain.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -440,14 +493,14 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             public string Mac { get; set; }
 
             /// <summary>
-            /// <para>The collection of matched device group IDs.</para>
+            /// <para>The IDs of the matched device groups.</para>
             /// </summary>
             [NameInMap("MatchDeviceGroupIds")]
             [Validation(Required=false)]
             public List<string> MatchDeviceGroupIds { get; set; }
 
             /// <summary>
-            /// <para>The memory capacity of the endpoint. Unit: GB.</para>
+            /// <para>The memory capacity of the endpoint device. Unit: GB.</para>
             /// 
             /// <b>Example:</b>
             /// <para>16</para>
@@ -472,12 +525,42 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             public string NacStatus { get; set; }
 
             /// <summary>
-            /// <para>The list of network interfaces on the endpoint.</para>
+            /// <para>The list of network interfaces of the endpoint device.</para>
             /// </summary>
             [NameInMap("NetInterfaceInfo")]
             [Validation(Required=false)]
             public List<GetUserDeviceResponseBodyDeviceNetInterfaceInfo> NetInterfaceInfo { get; set; }
             public class GetUserDeviceResponseBodyDeviceNetInterfaceInfo : TeaModel {
+                /// <summary>
+                /// <para>The IPv4 address of the network interface.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>192.168.XX.XX</para>
+                /// </summary>
+                [NameInMap("IP")]
+                [Validation(Required=false)]
+                public string IP { get; set; }
+
+                /// <summary>
+                /// <para>The alias of the network interface in Windows.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>Ethernet</para>
+                /// </summary>
+                [NameInMap("InterfaceName")]
+                [Validation(Required=false)]
+                public string InterfaceName { get; set; }
+
+                /// <summary>
+                /// <para>Indicates whether the network adapter is the primary network adapter. A value of true indicates that the network adapter is the primary network adapter, and a value of false indicates that it is not. If this field is not returned, you cannot determine whether the network adapter is the primary network adapter.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>true</para>
+                /// </summary>
+                [NameInMap("IsPrimary")]
+                [Validation(Required=false)]
+                public bool? IsPrimary { get; set; }
+
                 /// <summary>
                 /// <para>The MAC address of the network interface.</para>
                 /// 
@@ -489,7 +572,17 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
                 public string Mac { get; set; }
 
                 /// <summary>
-                /// <para>The name of the network interface. Windows returns the device description of the network interface, while macOS and Linux return the network interface name.</para>
+                /// <para>The model of the NIC in macOS or Linux.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>Intel Ethernet Controller I225-V</para>
+                /// </summary>
+                [NameInMap("Model")]
+                [Validation(Required=false)]
+                public string Model { get; set; }
+
+                /// <summary>
+                /// <para>The name of the network interface. Windows returns the device description of the NIC, while macOS and Linux return the network interface name.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>eth0</para>
@@ -497,6 +590,35 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
                 [NameInMap("Name")]
                 [Validation(Required=false)]
                 public string Name { get; set; }
+
+                /// <summary>
+                /// <para>The connection status of the network adapter. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description><b>connected</b>: Connected.</description></item>
+                /// <item><description><b>disconnected</b>: Disconnected.</description></item>
+                /// </list>
+                /// 
+                /// <b>Example:</b>
+                /// <para>connected</para>
+                /// </summary>
+                [NameInMap("Status")]
+                [Validation(Required=false)]
+                public string Status { get; set; }
+
+                /// <summary>
+                /// <para>The type of the network interface. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description><b>wired</b>: Wired NIC.</description></item>
+                /// <item><description><b>wifi</b>: Wireless NIC.</description></item>
+                /// <item><description><b>virtual</b>: Virtual NIC.</description></item>
+                /// </list>
+                /// 
+                /// <b>Example:</b>
+                /// <para>wired</para>
+                /// </summary>
+                [NameInMap("Type")]
+                [Validation(Required=false)]
+                public string Type { get; set; }
 
             }
 
@@ -516,7 +638,7 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             public string PaStatus { get; set; }
 
             /// <summary>
-            /// <para>The list of running processes on the endpoint.</para>
+            /// <para>The list of processes running on the terminal.</para>
             /// </summary>
             [NameInMap("Processes")]
             [Validation(Required=false)]
@@ -543,7 +665,7 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
                 public string Description { get; set; }
 
                 /// <summary>
-                /// <para>The memory usage of the process. Unit: MB.</para>
+                /// <para>The memory usage of the process, in MB.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>233</para>
@@ -605,10 +727,10 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             public string SaseUserId { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether sharing is enabled for the device. Valid values:</para>
+            /// <para>Indicates whether sharing is enabled for the device. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>true</b>: Sharing is enabled.</description></item>
-            /// <item><description><b>false</b>: Sharing is disabled.</description></item>
+            /// <item><description><b>true</b>: Enabled.</description></item>
+            /// <item><description><b>false</b>: Disabled.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -639,7 +761,7 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             public string SnBios { get; set; }
 
             /// <summary>
-            /// <para>The serial number of the disk drive.</para>
+            /// <para>The serial number of the hard disk.</para>
             /// 
             /// <b>Example:</b>
             /// <para>WD-WXR1A99A****</para>
@@ -669,7 +791,7 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             public string SnSystem { get; set; }
 
             /// <summary>
-            /// <para>The logon IP address of the endpoint.</para>
+            /// <para>The logon IP address of the endpoint device.</para>
             /// 
             /// <b>Example:</b>
             /// <para>106.14.XX.XX</para>
@@ -679,7 +801,7 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             public string SrcIP { get; set; }
 
             /// <summary>
-            /// <para>The timestamp when the endpoint process information was collected.</para>
+            /// <para>The timestamp when the terminal process information was collected.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1775096714</para>
@@ -689,7 +811,31 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             public long? TerminalInfoCollectTime { get; set; }
 
             /// <summary>
-            /// <para>The last online time of the endpoint. Format: YYYY-MM-DD HH:mm:ss.</para>
+            /// <para>The expiration time for temporarily disabling network access control, represented as a UNIX timestamp in seconds. A value of 0 is returned if temporary disablement is not configured, is enabled in advance, or has expired.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>0</para>
+            /// </summary>
+            [NameInMap("TunnelDisabledUntil")]
+            [Validation(Required=false)]
+            public long? TunnelDisabledUntil { get; set; }
+
+            /// <summary>
+            /// <para>The network access control configuration status of the user terminal device. This field only reflects the configuration and cannot be used to determine the actual connection status of the client. Network access control applies only to Windows, macOS, and Linux clients, and does not affect mobile devices. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description><b>Enabled</b>: Enabled. The terminal connects according to the original policy.</description></item>
+            /// <item><description><b>Disabled</b>: Temporarily disabled. It will be automatically enabled after expiration.</description></item>
+            /// </list>
+            /// 
+            /// <b>Example:</b>
+            /// <para>Enabled</para>
+            /// </summary>
+            [NameInMap("TunnelStatus")]
+            [Validation(Required=false)]
+            public string TunnelStatus { get; set; }
+
+            /// <summary>
+            /// <para>The last online time of the endpoint device. Format: YYYY-MM-DD HH:mm:ss.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2023-08-24 19:04:42</para>

@@ -14999,7 +14999,7 @@ namespace AlibabaCloud.SDK.Csas20230120
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of user terminal devices under the current Alibaba Cloud account.</para>
+        /// <para>Queries the details of user terminal devices in the current Alibaba Cloud account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15037,7 +15037,7 @@ namespace AlibabaCloud.SDK.Csas20230120
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of user terminal devices under the current Alibaba Cloud account.</para>
+        /// <para>Queries the details of user terminal devices in the current Alibaba Cloud account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15075,7 +15075,7 @@ namespace AlibabaCloud.SDK.Csas20230120
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of user terminal devices under the current Alibaba Cloud account.</para>
+        /// <para>Queries the details of user terminal devices in the current Alibaba Cloud account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15093,7 +15093,7 @@ namespace AlibabaCloud.SDK.Csas20230120
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of user terminal devices under the current Alibaba Cloud account.</para>
+        /// <para>Queries the details of user terminal devices in the current Alibaba Cloud account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -23307,7 +23307,7 @@ namespace AlibabaCloud.SDK.Csas20230120
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of user endpoint devices under the current Alibaba Cloud account.</para>
+        /// <para>Queries the user terminal devices within the current Alibaba Cloud account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -23420,6 +23420,10 @@ namespace AlibabaCloud.SDK.Csas20230120
             {
                 query["SortBy"] = request.SortBy;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TunnelStatuses))
+            {
+                query["TunnelStatuses"] = request.TunnelStatuses;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Username))
             {
                 query["Username"] = request.Username;
@@ -23449,7 +23453,7 @@ namespace AlibabaCloud.SDK.Csas20230120
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of user endpoint devices under the current Alibaba Cloud account.</para>
+        /// <para>Queries the user terminal devices within the current Alibaba Cloud account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -23562,6 +23566,10 @@ namespace AlibabaCloud.SDK.Csas20230120
             {
                 query["SortBy"] = request.SortBy;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TunnelStatuses))
+            {
+                query["TunnelStatuses"] = request.TunnelStatuses;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Username))
             {
                 query["Username"] = request.Username;
@@ -23591,7 +23599,7 @@ namespace AlibabaCloud.SDK.Csas20230120
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of user endpoint devices under the current Alibaba Cloud account.</para>
+        /// <para>Queries the user terminal devices within the current Alibaba Cloud account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -23609,7 +23617,7 @@ namespace AlibabaCloud.SDK.Csas20230120
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of user endpoint devices under the current Alibaba Cloud account.</para>
+        /// <para>Queries the user terminal devices within the current Alibaba Cloud account.</para>
         /// </summary>
         /// 
         /// <param name="request">
