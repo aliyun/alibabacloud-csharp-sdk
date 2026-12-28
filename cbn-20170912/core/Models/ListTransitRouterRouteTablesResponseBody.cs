@@ -22,7 +22,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
         /// <summary>
         /// <para>The token for the next query. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>If <b>NextToken</b> is empty, no next query is to be sent.</description></item>
+        /// <item><description>If <b>NextToken</b> is empty, no subsequent query is available.</description></item>
         /// <item><description>If <b>NextToken</b> returns a value, the value is the token for the next query.</description></item>
         /// </list>
         /// 
@@ -62,7 +62,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
         public class ListTransitRouterRouteTablesResponseBodyTransitRouterRouteTables : TeaModel {
             /// <summary>
             /// <para>The time when the route table was created.</para>
-            /// <para>The time is displayed in ISO 8601 standard format in UTC. Format: YYYY-MM-DDThh:mmZ.</para>
+            /// <para>The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mmZ format. The time is displayed in UTC.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2021-03-15T09:39Z</para>
@@ -82,7 +82,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
             public string RegionId { get; set; }
 
             /// <summary>
-            /// <para>The route table feature options.</para>
+            /// <para>The route table options.</para>
             /// </summary>
             [NameInMap("RouteTableOptions")]
             [Validation(Required=false)]
@@ -91,7 +91,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
                 /// <summary>
                 /// <para>The multi-region equal-cost multi-path (ECMP) routing feature. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>disable</b>: disables multi-region ECMP routing. After you disable this feature, if routes with the same prefix are learned from different regions and have the same route attributes, the transit router with the smallest region ID (in alphabetical order) is preferred as the next hop. This changes the traffic latency and the bandwidth consumed between regions. Make sure that you fully evaluate the impact before you disable this feature.</description></item>
+                /// <item><description><b>disable</b>: disables multi-region ECMP routing. After you disable this feature, if routes with the same prefix are learned from different regions and have the same route attributes, the transit router with the smallest region ID (sorted alphabetically) is preferred as the next hop. This changes the traffic latency and the bandwidth consumed between regions. Make sure that you fully evaluate the impact before you disable this feature.</description></item>
                 /// <item><description><b>enable</b>: enables multi-region ECMP routing. After you enable this feature, if routes with the same prefix are learned from different regions and have the same route attributes, ECMP routing is formed. This changes the traffic latency and the bandwidth consumed between regions. Make sure that you fully evaluate the impact before you enable this feature.</description></item>
                 /// </list>
                 /// 
@@ -134,7 +134,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
             }
 
             /// <summary>
-            /// <para>The instance ID of the transit router, which is used to forward routing information.</para>
+            /// <para>The instance ID of the transit router, which provides forward routing capabilities.</para>
             /// 
             /// <b>Example:</b>
             /// <para>tr-8vb8bie2koduo5awz****</para>
@@ -154,7 +154,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
             public string TransitRouterRouteTableDescription { get; set; }
 
             /// <summary>
-            /// <para>The route table ID.</para>
+            /// <para>The ID of the route table.</para>
             /// 
             /// <b>Example:</b>
             /// <para>vtb-bp1dudbh2d5na6b50****</para>

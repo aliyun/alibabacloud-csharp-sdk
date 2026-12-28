@@ -1371,10 +1371,10 @@ namespace AlibabaCloud.SDK.Cbn20170912
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The AssociateTransitRouterPolicyTable operation is asynchronous. The system first returns an association ID for the policy route table, but the association is not yet complete and the creation task is still running in the background. You can call the DescribeTransitRouterPolicyTableAssociations operation to query the status of the policy route table association.</para>
+        /// <para>The AssociateTransitRouterPolicyTable operation is asynchronous. The system first returns a policy route table association ID, but the association is not yet complete and the background creation task is still in progress. You can call the DescribeTransitRouterPolicyTableAssociations operation to query the status of the policy route table association.</para>
         /// <list type="bullet">
-        /// <item><description>If the policy route table association is in the Associating state, the association is being created. In this state, you can only perform query operations.</description></item>
-        /// <item><description>If the policy route table association is in the Active state, the association is created.</description></item>
+        /// <item><description>When the policy route table association is in the Associating state, the association is being created. In this state, you can only perform query operations and cannot perform other operations.</description></item>
+        /// <item><description>When the policy route table association is in the Active state, the association is complete.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1434,10 +1434,10 @@ namespace AlibabaCloud.SDK.Cbn20170912
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The AssociateTransitRouterPolicyTable operation is asynchronous. The system first returns an association ID for the policy route table, but the association is not yet complete and the creation task is still running in the background. You can call the DescribeTransitRouterPolicyTableAssociations operation to query the status of the policy route table association.</para>
+        /// <para>The AssociateTransitRouterPolicyTable operation is asynchronous. The system first returns a policy route table association ID, but the association is not yet complete and the background creation task is still in progress. You can call the DescribeTransitRouterPolicyTableAssociations operation to query the status of the policy route table association.</para>
         /// <list type="bullet">
-        /// <item><description>If the policy route table association is in the Associating state, the association is being created. In this state, you can only perform query operations.</description></item>
-        /// <item><description>If the policy route table association is in the Active state, the association is created.</description></item>
+        /// <item><description>When the policy route table association is in the Associating state, the association is being created. In this state, you can only perform query operations and cannot perform other operations.</description></item>
+        /// <item><description>When the policy route table association is in the Active state, the association is complete.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1497,10 +1497,10 @@ namespace AlibabaCloud.SDK.Cbn20170912
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The AssociateTransitRouterPolicyTable operation is asynchronous. The system first returns an association ID for the policy route table, but the association is not yet complete and the creation task is still running in the background. You can call the DescribeTransitRouterPolicyTableAssociations operation to query the status of the policy route table association.</para>
+        /// <para>The AssociateTransitRouterPolicyTable operation is asynchronous. The system first returns a policy route table association ID, but the association is not yet complete and the background creation task is still in progress. You can call the DescribeTransitRouterPolicyTableAssociations operation to query the status of the policy route table association.</para>
         /// <list type="bullet">
-        /// <item><description>If the policy route table association is in the Associating state, the association is being created. In this state, you can only perform query operations.</description></item>
-        /// <item><description>If the policy route table association is in the Active state, the association is created.</description></item>
+        /// <item><description>When the policy route table association is in the Associating state, the association is being created. In this state, you can only perform query operations and cannot perform other operations.</description></item>
+        /// <item><description>When the policy route table association is in the Active state, the association is complete.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1524,10 +1524,10 @@ namespace AlibabaCloud.SDK.Cbn20170912
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The AssociateTransitRouterPolicyTable operation is asynchronous. The system first returns an association ID for the policy route table, but the association is not yet complete and the creation task is still running in the background. You can call the DescribeTransitRouterPolicyTableAssociations operation to query the status of the policy route table association.</para>
+        /// <para>The AssociateTransitRouterPolicyTable operation is asynchronous. The system first returns a policy route table association ID, but the association is not yet complete and the background creation task is still in progress. You can call the DescribeTransitRouterPolicyTableAssociations operation to query the status of the policy route table association.</para>
         /// <list type="bullet">
-        /// <item><description>If the policy route table association is in the Associating state, the association is being created. In this state, you can only perform query operations.</description></item>
-        /// <item><description>If the policy route table association is in the Active state, the association is created.</description></item>
+        /// <item><description>When the policy route table association is in the Associating state, the association is being created. In this state, you can only perform query operations and cannot perform other operations.</description></item>
+        /// <item><description>When the policy route table association is in the Active state, the association is complete.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3450,16 +3450,16 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a route map for Cloud Enterprise Network (CEN) to filter route information and customize network connectivity management on Alibaba Cloud.</para>
+        /// <para>Creates a route map to filter route information and customize network connectivity on Alibaba Cloud.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Route maps are sorted by priority. A smaller priority value indicates a higher priority. Each route map is a collection of conditional statements and execution statements. When a policy is executed, routing starts matching conditional statements from the policy with the highest priority. For routing that meets all match conditions, the policy will permit or deny the routing based on the policy action. Modifying the route property is supported for permitted routing. For routing that does not meet all match conditions, the system permits the routing to pass by default. For more information, see <a href="https://help.aliyun.com/document_detail/124157.html">Route map overview</a>.
-        /// The <c>CreateCenRouteMap</c> operation is asynchronous. After you invoke this operation, the system returns a route map ID, but the route map is not immediately created. The creation node is still running in the background. You can invoke the <c>DescribeCenRouteMaps</c> operation to query the status of the route map.</para>
+        /// <para>Routing policies are sorted by priority. A smaller priority value indicates a higher priority. Each routing policy is a collection of conditional statements and execution statements. When a routing policy is executed, routing is matched against the conditional statements of the routing policy with the highest priority first. For routing that meets all match conditions, the routing policy will allow or deny the routing based on the configured action. You can modify the property of allowed routing. For routing that does not meet all match conditions, the system allows it by default. For more information, see <a href="https://help.aliyun.com/document_detail/124157.html">Routing policy overview</a>.
+        /// The CreateCenRouteMap operation is asynchronous. The system returns a routing policy ID before the routing policy is created, and the creation node continues in the background. You can invoke the DescribeCenRouteMaps operation to query the status of the routing policy.</para>
         /// <list type="bullet">
-        /// <item><description>If the route map is in the <b>Creating</b> state, the route map is being created. In this state, you can only execute query operations.</description></item>
-        /// <item><description>If the route map is in the <b>Active</b> state, the route map is created.</description></item>
+        /// <item><description>If the routing policy is in the <b>Creating</b> state, the routing policy is being created. In this state, you can only execute query operations.</description></item>
+        /// <item><description>If the routing policy is in the <b>Active</b> state, the routing policy is created.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3634,16 +3634,16 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a route map for Cloud Enterprise Network (CEN) to filter route information and customize network connectivity management on Alibaba Cloud.</para>
+        /// <para>Creates a route map to filter route information and customize network connectivity on Alibaba Cloud.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Route maps are sorted by priority. A smaller priority value indicates a higher priority. Each route map is a collection of conditional statements and execution statements. When a policy is executed, routing starts matching conditional statements from the policy with the highest priority. For routing that meets all match conditions, the policy will permit or deny the routing based on the policy action. Modifying the route property is supported for permitted routing. For routing that does not meet all match conditions, the system permits the routing to pass by default. For more information, see <a href="https://help.aliyun.com/document_detail/124157.html">Route map overview</a>.
-        /// The <c>CreateCenRouteMap</c> operation is asynchronous. After you invoke this operation, the system returns a route map ID, but the route map is not immediately created. The creation node is still running in the background. You can invoke the <c>DescribeCenRouteMaps</c> operation to query the status of the route map.</para>
+        /// <para>Routing policies are sorted by priority. A smaller priority value indicates a higher priority. Each routing policy is a collection of conditional statements and execution statements. When a routing policy is executed, routing is matched against the conditional statements of the routing policy with the highest priority first. For routing that meets all match conditions, the routing policy will allow or deny the routing based on the configured action. You can modify the property of allowed routing. For routing that does not meet all match conditions, the system allows it by default. For more information, see <a href="https://help.aliyun.com/document_detail/124157.html">Routing policy overview</a>.
+        /// The CreateCenRouteMap operation is asynchronous. The system returns a routing policy ID before the routing policy is created, and the creation node continues in the background. You can invoke the DescribeCenRouteMaps operation to query the status of the routing policy.</para>
         /// <list type="bullet">
-        /// <item><description>If the route map is in the <b>Creating</b> state, the route map is being created. In this state, you can only execute query operations.</description></item>
-        /// <item><description>If the route map is in the <b>Active</b> state, the route map is created.</description></item>
+        /// <item><description>If the routing policy is in the <b>Creating</b> state, the routing policy is being created. In this state, you can only execute query operations.</description></item>
+        /// <item><description>If the routing policy is in the <b>Active</b> state, the routing policy is created.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3818,16 +3818,16 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a route map for Cloud Enterprise Network (CEN) to filter route information and customize network connectivity management on Alibaba Cloud.</para>
+        /// <para>Creates a route map to filter route information and customize network connectivity on Alibaba Cloud.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Route maps are sorted by priority. A smaller priority value indicates a higher priority. Each route map is a collection of conditional statements and execution statements. When a policy is executed, routing starts matching conditional statements from the policy with the highest priority. For routing that meets all match conditions, the policy will permit or deny the routing based on the policy action. Modifying the route property is supported for permitted routing. For routing that does not meet all match conditions, the system permits the routing to pass by default. For more information, see <a href="https://help.aliyun.com/document_detail/124157.html">Route map overview</a>.
-        /// The <c>CreateCenRouteMap</c> operation is asynchronous. After you invoke this operation, the system returns a route map ID, but the route map is not immediately created. The creation node is still running in the background. You can invoke the <c>DescribeCenRouteMaps</c> operation to query the status of the route map.</para>
+        /// <para>Routing policies are sorted by priority. A smaller priority value indicates a higher priority. Each routing policy is a collection of conditional statements and execution statements. When a routing policy is executed, routing is matched against the conditional statements of the routing policy with the highest priority first. For routing that meets all match conditions, the routing policy will allow or deny the routing based on the configured action. You can modify the property of allowed routing. For routing that does not meet all match conditions, the system allows it by default. For more information, see <a href="https://help.aliyun.com/document_detail/124157.html">Routing policy overview</a>.
+        /// The CreateCenRouteMap operation is asynchronous. The system returns a routing policy ID before the routing policy is created, and the creation node continues in the background. You can invoke the DescribeCenRouteMaps operation to query the status of the routing policy.</para>
         /// <list type="bullet">
-        /// <item><description>If the route map is in the <b>Creating</b> state, the route map is being created. In this state, you can only execute query operations.</description></item>
-        /// <item><description>If the route map is in the <b>Active</b> state, the route map is created.</description></item>
+        /// <item><description>If the routing policy is in the <b>Creating</b> state, the routing policy is being created. In this state, you can only execute query operations.</description></item>
+        /// <item><description>If the routing policy is in the <b>Active</b> state, the routing policy is created.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3846,16 +3846,16 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a route map for Cloud Enterprise Network (CEN) to filter route information and customize network connectivity management on Alibaba Cloud.</para>
+        /// <para>Creates a route map to filter route information and customize network connectivity on Alibaba Cloud.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Route maps are sorted by priority. A smaller priority value indicates a higher priority. Each route map is a collection of conditional statements and execution statements. When a policy is executed, routing starts matching conditional statements from the policy with the highest priority. For routing that meets all match conditions, the policy will permit or deny the routing based on the policy action. Modifying the route property is supported for permitted routing. For routing that does not meet all match conditions, the system permits the routing to pass by default. For more information, see <a href="https://help.aliyun.com/document_detail/124157.html">Route map overview</a>.
-        /// The <c>CreateCenRouteMap</c> operation is asynchronous. After you invoke this operation, the system returns a route map ID, but the route map is not immediately created. The creation node is still running in the background. You can invoke the <c>DescribeCenRouteMaps</c> operation to query the status of the route map.</para>
+        /// <para>Routing policies are sorted by priority. A smaller priority value indicates a higher priority. Each routing policy is a collection of conditional statements and execution statements. When a routing policy is executed, routing is matched against the conditional statements of the routing policy with the highest priority first. For routing that meets all match conditions, the routing policy will allow or deny the routing based on the configured action. You can modify the property of allowed routing. For routing that does not meet all match conditions, the system allows it by default. For more information, see <a href="https://help.aliyun.com/document_detail/124157.html">Routing policy overview</a>.
+        /// The CreateCenRouteMap operation is asynchronous. The system returns a routing policy ID before the routing policy is created, and the creation node continues in the background. You can invoke the DescribeCenRouteMaps operation to query the status of the routing policy.</para>
         /// <list type="bullet">
-        /// <item><description>If the route map is in the <b>Creating</b> state, the route map is being created. In this state, you can only execute query operations.</description></item>
-        /// <item><description>If the route map is in the <b>Active</b> state, the route map is created.</description></item>
+        /// <item><description>If the routing policy is in the <b>Creating</b> state, the routing policy is being created. In this state, you can only execute query operations.</description></item>
+        /// <item><description>If the routing policy is in the <b>Active</b> state, the routing policy is created.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4239,7 +4239,7 @@ namespace AlibabaCloud.SDK.Cbn20170912
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The <c>CreateRouteMap</c> operation is asynchronous. The system returns a route map ID before the route map is created, and the creation task continues in the background. You can call the <c>ListRouteMaps</c> operation to query the status of the route map.</para>
+        /// <para>The <c>CreateRouteMap</c> operation is asynchronous. The system returns a route map ID, but the route map is not yet created. The creation task is still running in the background. You can call the <c>ListRouteMaps</c> operation to query the status of the route map.</para>
         /// <list type="bullet">
         /// <item><description>If the route map is in the <b>Creating</b> state, the route map is being created. In this state, you can only perform query operations.</description></item>
         /// <item><description>If the route map is in the <b>Active</b> state, the route map is created.</description></item>
@@ -4318,7 +4318,7 @@ namespace AlibabaCloud.SDK.Cbn20170912
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The <c>CreateRouteMap</c> operation is asynchronous. The system returns a route map ID before the route map is created, and the creation task continues in the background. You can call the <c>ListRouteMaps</c> operation to query the status of the route map.</para>
+        /// <para>The <c>CreateRouteMap</c> operation is asynchronous. The system returns a route map ID, but the route map is not yet created. The creation task is still running in the background. You can call the <c>ListRouteMaps</c> operation to query the status of the route map.</para>
         /// <list type="bullet">
         /// <item><description>If the route map is in the <b>Creating</b> state, the route map is being created. In this state, you can only perform query operations.</description></item>
         /// <item><description>If the route map is in the <b>Active</b> state, the route map is created.</description></item>
@@ -4397,7 +4397,7 @@ namespace AlibabaCloud.SDK.Cbn20170912
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The <c>CreateRouteMap</c> operation is asynchronous. The system returns a route map ID before the route map is created, and the creation task continues in the background. You can call the <c>ListRouteMaps</c> operation to query the status of the route map.</para>
+        /// <para>The <c>CreateRouteMap</c> operation is asynchronous. The system returns a route map ID, but the route map is not yet created. The creation task is still running in the background. You can call the <c>ListRouteMaps</c> operation to query the status of the route map.</para>
         /// <list type="bullet">
         /// <item><description>If the route map is in the <b>Creating</b> state, the route map is being created. In this state, you can only perform query operations.</description></item>
         /// <item><description>If the route map is in the <b>Active</b> state, the route map is created.</description></item>
@@ -4424,7 +4424,7 @@ namespace AlibabaCloud.SDK.Cbn20170912
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The <c>CreateRouteMap</c> operation is asynchronous. The system returns a route map ID before the route map is created, and the creation task continues in the background. You can call the <c>ListRouteMaps</c> operation to query the status of the route map.</para>
+        /// <para>The <c>CreateRouteMap</c> operation is asynchronous. The system returns a route map ID, but the route map is not yet created. The creation task is still running in the background. You can call the <c>ListRouteMaps</c> operation to query the status of the route map.</para>
         /// <list type="bullet">
         /// <item><description>If the route map is in the <b>Creating</b> state, the route map is being created. In this state, you can only perform query operations.</description></item>
         /// <item><description>If the route map is in the <b>Active</b> state, the route map is created.</description></item>
@@ -4453,11 +4453,11 @@ namespace AlibabaCloud.SDK.Cbn20170912
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>RouteMapId is a required parameter that specifies the route map to which the new rule belongs.</description></item>
-        /// <item><description>Priority is a required parameter. A smaller value indicates a higher priority. Rules within the same route map cannot have duplicate priorities.</description></item>
+        /// <item><description>RouteMapId is a required parameter used to specify the route map to which the new rule belongs.</description></item>
+        /// <item><description>Priority is a required parameter. A smaller value indicates a higher priority. Rule priorities within the same route map must be unique.</description></item>
         /// <item><description>Name and Description are optional parameters used to identify the rule and describe its purpose.</description></item>
-        /// <item><description>MatchConditions defines the match conditions for the rule, and SetActions defines the actions to be performed when a route meets all match conditions. Both are passed as JSON strings.</description></item>
-        /// <item><description>DryRun is an optional parameter used to perform a dry run of the request without actually creating the route map rule.</description></item>
+        /// <item><description>MatchConditions is used to define the match conditions of the rule, and SetActions is used to define the actions to be performed after a route meets all match conditions. Both are passed as JSON strings.</description></item>
+        /// <item><description>DryRun is an optional parameter used to precheck the request without actually creating the route map rule.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4545,11 +4545,11 @@ namespace AlibabaCloud.SDK.Cbn20170912
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>RouteMapId is a required parameter that specifies the route map to which the new rule belongs.</description></item>
-        /// <item><description>Priority is a required parameter. A smaller value indicates a higher priority. Rules within the same route map cannot have duplicate priorities.</description></item>
+        /// <item><description>RouteMapId is a required parameter used to specify the route map to which the new rule belongs.</description></item>
+        /// <item><description>Priority is a required parameter. A smaller value indicates a higher priority. Rule priorities within the same route map must be unique.</description></item>
         /// <item><description>Name and Description are optional parameters used to identify the rule and describe its purpose.</description></item>
-        /// <item><description>MatchConditions defines the match conditions for the rule, and SetActions defines the actions to be performed when a route meets all match conditions. Both are passed as JSON strings.</description></item>
-        /// <item><description>DryRun is an optional parameter used to perform a dry run of the request without actually creating the route map rule.</description></item>
+        /// <item><description>MatchConditions is used to define the match conditions of the rule, and SetActions is used to define the actions to be performed after a route meets all match conditions. Both are passed as JSON strings.</description></item>
+        /// <item><description>DryRun is an optional parameter used to precheck the request without actually creating the route map rule.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4637,11 +4637,11 @@ namespace AlibabaCloud.SDK.Cbn20170912
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>RouteMapId is a required parameter that specifies the route map to which the new rule belongs.</description></item>
-        /// <item><description>Priority is a required parameter. A smaller value indicates a higher priority. Rules within the same route map cannot have duplicate priorities.</description></item>
+        /// <item><description>RouteMapId is a required parameter used to specify the route map to which the new rule belongs.</description></item>
+        /// <item><description>Priority is a required parameter. A smaller value indicates a higher priority. Rule priorities within the same route map must be unique.</description></item>
         /// <item><description>Name and Description are optional parameters used to identify the rule and describe its purpose.</description></item>
-        /// <item><description>MatchConditions defines the match conditions for the rule, and SetActions defines the actions to be performed when a route meets all match conditions. Both are passed as JSON strings.</description></item>
-        /// <item><description>DryRun is an optional parameter used to perform a dry run of the request without actually creating the route map rule.</description></item>
+        /// <item><description>MatchConditions is used to define the match conditions of the rule, and SetActions is used to define the actions to be performed after a route meets all match conditions. Both are passed as JSON strings.</description></item>
+        /// <item><description>DryRun is an optional parameter used to precheck the request without actually creating the route map rule.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4667,11 +4667,11 @@ namespace AlibabaCloud.SDK.Cbn20170912
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>RouteMapId is a required parameter that specifies the route map to which the new rule belongs.</description></item>
-        /// <item><description>Priority is a required parameter. A smaller value indicates a higher priority. Rules within the same route map cannot have duplicate priorities.</description></item>
+        /// <item><description>RouteMapId is a required parameter used to specify the route map to which the new rule belongs.</description></item>
+        /// <item><description>Priority is a required parameter. A smaller value indicates a higher priority. Rule priorities within the same route map must be unique.</description></item>
         /// <item><description>Name and Description are optional parameters used to identify the rule and describe its purpose.</description></item>
-        /// <item><description>MatchConditions defines the match conditions for the rule, and SetActions defines the actions to be performed when a route meets all match conditions. Both are passed as JSON strings.</description></item>
-        /// <item><description>DryRun is an optional parameter used to perform a dry run of the request without actually creating the route map rule.</description></item>
+        /// <item><description>MatchConditions is used to define the match conditions of the rule, and SetActions is used to define the actions to be performed after a route meets all match conditions. Both are passed as JSON strings.</description></item>
+        /// <item><description>DryRun is an optional parameter used to precheck the request without actually creating the route map rule.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -5762,33 +5762,33 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an Express Connect Router (ECR) connection to connect an ECR network instance to a transit router in the same region.</para>
+        /// <para>Connects an Express Connect Router (ECR) network instance to a transit router in the same region.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
         /// <item><description>Only Enterprise Edition transit routers support ECR connections.</description></item>
-        /// <item><description>You can create an ECR connection on an Enterprise Edition transit router in one of the following ways: <list type="bullet">
+        /// <item><description>You can create an ECR connection on an Enterprise Edition transit router by using one of the following methods: <list type="bullet">
         /// <item><description>If you have already created an Enterprise Edition transit router in the target region, you can create an ECR connection by specifying <b>EcrId</b>, <b>RegionId</b>, and <b>TransitRouterId</b>. </description></item>
-        /// <item><description>If you do not have an Enterprise Edition transit router in the target region, you can create an ECR connection by specifying <b>EcrId</b>, <b>CenId</b>, and <b>RegionId</b>. During the creation of the ECR connection, the system performs automatic creation of an Enterprise Edition transit router.</description></item>
+        /// <item><description>If you have not created an Enterprise Edition transit router in the target region, you can create an ECR connection by specifying <b>EcrId</b>, <b>CenId</b>, and <b>RegionId</b>. The system automatically creates an Enterprise Edition transit router when the ECR connection is created.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>The CreateTransitRouterEcrAttachment operation is asynchronous. The system first returns an ECR connection ID, but the ECR connection is not fully created and the creation node is still running in the background. You can invoke the ListTransitRouterEcrAttachments operation to query the status of the ECR connection. <list type="bullet">
-        /// <item><description>If the ECR connection is in the <b>Attaching</b> state, the ECR connection is being created. In this state, you can only query the ECR connection and cannot execute other operations. </description></item>
+        /// <item><description>CreateTransitRouterEcrAttachment is an asynchronous operation. The system returns an ECR connection ID, but the ECR connection is not yet created and the creation task is still running in the background. You can call the ListTransitRouterEcrAttachments operation to query the status of the ECR connection. <list type="bullet">
+        /// <item><description>If the ECR connection is in the <b>Attaching</b> state, the ECR connection is being created. In this state, you can only query the ECR connection and cannot perform other operations. </description></item>
         /// <item><description>If the ECR connection is in the <b>Attached</b> state, the ECR connection is created.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>After an ECR connection is created, the ECR connection does not establish routing learning or associated forwarding relationships with any Enterprise Edition transit router routing tables by default. 
-        /// After the ECR connection establishes a <a href="https://help.aliyun.com/document_detail/468300.html">routing learning relationship</a> with an Enterprise Edition transit router routing table, the system automatically propagates routing from the ECR instance to the Enterprise Edition transit router routing table.</description></item>
-        /// <item><description>After an ECR connection is created, the system automatically propagates routing from the associated Enterprise Edition transit router routing table to the routing table of the ECR instance.</description></item>
+        /// <item><description>After an ECR connection is created, the ECR connection does not establish route learning or route table associations with any Enterprise Edition transit router route tables by default. 
+        /// After the ECR connection establishes a <a href="https://help.aliyun.com/document_detail/468300.html">route learning relationship</a> with an Enterprise Edition transit router route table, the system automatically propagates the routes of the ECR instance to the Enterprise Edition transit router route table.</description></item>
+        /// <item><description>After an ECR connection is created, the system automatically propagates the routes in the Enterprise Edition transit router route table associated with the ECR connection to the route table of the ECR instance.</description></item>
         /// </list>
         /// <h3>Before you begin</h3>
         /// <list type="bullet">
         /// <item><description>The Alibaba Cloud account to which the Enterprise Edition transit router belongs and the Alibaba Cloud account to which the ECR instance belongs must belong to the same enterprise. </description></item>
-        /// <item><description>Enterprise Edition transit routers support connections to ECR instances within the same account or across accounts. Before you create a cross-account ECR connection, obtain authorization for the cross-account ECR instance. For more information, see <a href="https://help.aliyun.com/document_detail/181553.html">Grant permissions on cross-account network instances</a>.</description></item>
-        /// <item><description><b>Before you invoke this operation to create an ECR connection, invoke the <a href="https://help.aliyun.com/document_detail/2712082.html">CreateExpressConnectRouterAssociation</a> operation to associate the ECR instance with the Enterprise Edition transit router instance.</b>
-        /// <b>When you invoke the DeleteTransitRouterEcrAttachment operation to force delete an ECR connection, the system also deletes the association between the ECR instance and the Enterprise Edition transit router instance. You do not need to delete the association separately.</b></description></item>
+        /// <item><description>Enterprise Edition transit routers support connections to ECR instances within the same account and across accounts. Before you create a cross-account ECR connection, obtain authorization for the cross-account ECR instance. For more information, see <a href="https://help.aliyun.com/document_detail/181553.html">Cross-account authorization for network instances</a>.</description></item>
+        /// <item><description><b>Before you call this operation to create an ECR connection, call the <a href="https://help.aliyun.com/document_detail/2712082.html">CreateExpressConnectRouterAssociation</a> operation to associate the ECR instance with the Enterprise Edition transit router instance.</b>
+        /// <b>When you call the DeleteTransitRouterEcrAttachment operation to force delete an ECR connection, the system also deletes the association between the ECR instance and the Enterprise Edition transit router instance. You do not need to delete it separately.</b></description></item>
         /// </list>
         /// </description>
         /// 
@@ -5883,33 +5883,33 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an Express Connect Router (ECR) connection to connect an ECR network instance to a transit router in the same region.</para>
+        /// <para>Connects an Express Connect Router (ECR) network instance to a transit router in the same region.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
         /// <item><description>Only Enterprise Edition transit routers support ECR connections.</description></item>
-        /// <item><description>You can create an ECR connection on an Enterprise Edition transit router in one of the following ways: <list type="bullet">
+        /// <item><description>You can create an ECR connection on an Enterprise Edition transit router by using one of the following methods: <list type="bullet">
         /// <item><description>If you have already created an Enterprise Edition transit router in the target region, you can create an ECR connection by specifying <b>EcrId</b>, <b>RegionId</b>, and <b>TransitRouterId</b>. </description></item>
-        /// <item><description>If you do not have an Enterprise Edition transit router in the target region, you can create an ECR connection by specifying <b>EcrId</b>, <b>CenId</b>, and <b>RegionId</b>. During the creation of the ECR connection, the system performs automatic creation of an Enterprise Edition transit router.</description></item>
+        /// <item><description>If you have not created an Enterprise Edition transit router in the target region, you can create an ECR connection by specifying <b>EcrId</b>, <b>CenId</b>, and <b>RegionId</b>. The system automatically creates an Enterprise Edition transit router when the ECR connection is created.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>The CreateTransitRouterEcrAttachment operation is asynchronous. The system first returns an ECR connection ID, but the ECR connection is not fully created and the creation node is still running in the background. You can invoke the ListTransitRouterEcrAttachments operation to query the status of the ECR connection. <list type="bullet">
-        /// <item><description>If the ECR connection is in the <b>Attaching</b> state, the ECR connection is being created. In this state, you can only query the ECR connection and cannot execute other operations. </description></item>
+        /// <item><description>CreateTransitRouterEcrAttachment is an asynchronous operation. The system returns an ECR connection ID, but the ECR connection is not yet created and the creation task is still running in the background. You can call the ListTransitRouterEcrAttachments operation to query the status of the ECR connection. <list type="bullet">
+        /// <item><description>If the ECR connection is in the <b>Attaching</b> state, the ECR connection is being created. In this state, you can only query the ECR connection and cannot perform other operations. </description></item>
         /// <item><description>If the ECR connection is in the <b>Attached</b> state, the ECR connection is created.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>After an ECR connection is created, the ECR connection does not establish routing learning or associated forwarding relationships with any Enterprise Edition transit router routing tables by default. 
-        /// After the ECR connection establishes a <a href="https://help.aliyun.com/document_detail/468300.html">routing learning relationship</a> with an Enterprise Edition transit router routing table, the system automatically propagates routing from the ECR instance to the Enterprise Edition transit router routing table.</description></item>
-        /// <item><description>After an ECR connection is created, the system automatically propagates routing from the associated Enterprise Edition transit router routing table to the routing table of the ECR instance.</description></item>
+        /// <item><description>After an ECR connection is created, the ECR connection does not establish route learning or route table associations with any Enterprise Edition transit router route tables by default. 
+        /// After the ECR connection establishes a <a href="https://help.aliyun.com/document_detail/468300.html">route learning relationship</a> with an Enterprise Edition transit router route table, the system automatically propagates the routes of the ECR instance to the Enterprise Edition transit router route table.</description></item>
+        /// <item><description>After an ECR connection is created, the system automatically propagates the routes in the Enterprise Edition transit router route table associated with the ECR connection to the route table of the ECR instance.</description></item>
         /// </list>
         /// <h3>Before you begin</h3>
         /// <list type="bullet">
         /// <item><description>The Alibaba Cloud account to which the Enterprise Edition transit router belongs and the Alibaba Cloud account to which the ECR instance belongs must belong to the same enterprise. </description></item>
-        /// <item><description>Enterprise Edition transit routers support connections to ECR instances within the same account or across accounts. Before you create a cross-account ECR connection, obtain authorization for the cross-account ECR instance. For more information, see <a href="https://help.aliyun.com/document_detail/181553.html">Grant permissions on cross-account network instances</a>.</description></item>
-        /// <item><description><b>Before you invoke this operation to create an ECR connection, invoke the <a href="https://help.aliyun.com/document_detail/2712082.html">CreateExpressConnectRouterAssociation</a> operation to associate the ECR instance with the Enterprise Edition transit router instance.</b>
-        /// <b>When you invoke the DeleteTransitRouterEcrAttachment operation to force delete an ECR connection, the system also deletes the association between the ECR instance and the Enterprise Edition transit router instance. You do not need to delete the association separately.</b></description></item>
+        /// <item><description>Enterprise Edition transit routers support connections to ECR instances within the same account and across accounts. Before you create a cross-account ECR connection, obtain authorization for the cross-account ECR instance. For more information, see <a href="https://help.aliyun.com/document_detail/181553.html">Cross-account authorization for network instances</a>.</description></item>
+        /// <item><description><b>Before you call this operation to create an ECR connection, call the <a href="https://help.aliyun.com/document_detail/2712082.html">CreateExpressConnectRouterAssociation</a> operation to associate the ECR instance with the Enterprise Edition transit router instance.</b>
+        /// <b>When you call the DeleteTransitRouterEcrAttachment operation to force delete an ECR connection, the system also deletes the association between the ECR instance and the Enterprise Edition transit router instance. You do not need to delete it separately.</b></description></item>
         /// </list>
         /// </description>
         /// 
@@ -6004,33 +6004,33 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an Express Connect Router (ECR) connection to connect an ECR network instance to a transit router in the same region.</para>
+        /// <para>Connects an Express Connect Router (ECR) network instance to a transit router in the same region.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
         /// <item><description>Only Enterprise Edition transit routers support ECR connections.</description></item>
-        /// <item><description>You can create an ECR connection on an Enterprise Edition transit router in one of the following ways: <list type="bullet">
+        /// <item><description>You can create an ECR connection on an Enterprise Edition transit router by using one of the following methods: <list type="bullet">
         /// <item><description>If you have already created an Enterprise Edition transit router in the target region, you can create an ECR connection by specifying <b>EcrId</b>, <b>RegionId</b>, and <b>TransitRouterId</b>. </description></item>
-        /// <item><description>If you do not have an Enterprise Edition transit router in the target region, you can create an ECR connection by specifying <b>EcrId</b>, <b>CenId</b>, and <b>RegionId</b>. During the creation of the ECR connection, the system performs automatic creation of an Enterprise Edition transit router.</description></item>
+        /// <item><description>If you have not created an Enterprise Edition transit router in the target region, you can create an ECR connection by specifying <b>EcrId</b>, <b>CenId</b>, and <b>RegionId</b>. The system automatically creates an Enterprise Edition transit router when the ECR connection is created.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>The CreateTransitRouterEcrAttachment operation is asynchronous. The system first returns an ECR connection ID, but the ECR connection is not fully created and the creation node is still running in the background. You can invoke the ListTransitRouterEcrAttachments operation to query the status of the ECR connection. <list type="bullet">
-        /// <item><description>If the ECR connection is in the <b>Attaching</b> state, the ECR connection is being created. In this state, you can only query the ECR connection and cannot execute other operations. </description></item>
+        /// <item><description>CreateTransitRouterEcrAttachment is an asynchronous operation. The system returns an ECR connection ID, but the ECR connection is not yet created and the creation task is still running in the background. You can call the ListTransitRouterEcrAttachments operation to query the status of the ECR connection. <list type="bullet">
+        /// <item><description>If the ECR connection is in the <b>Attaching</b> state, the ECR connection is being created. In this state, you can only query the ECR connection and cannot perform other operations. </description></item>
         /// <item><description>If the ECR connection is in the <b>Attached</b> state, the ECR connection is created.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>After an ECR connection is created, the ECR connection does not establish routing learning or associated forwarding relationships with any Enterprise Edition transit router routing tables by default. 
-        /// After the ECR connection establishes a <a href="https://help.aliyun.com/document_detail/468300.html">routing learning relationship</a> with an Enterprise Edition transit router routing table, the system automatically propagates routing from the ECR instance to the Enterprise Edition transit router routing table.</description></item>
-        /// <item><description>After an ECR connection is created, the system automatically propagates routing from the associated Enterprise Edition transit router routing table to the routing table of the ECR instance.</description></item>
+        /// <item><description>After an ECR connection is created, the ECR connection does not establish route learning or route table associations with any Enterprise Edition transit router route tables by default. 
+        /// After the ECR connection establishes a <a href="https://help.aliyun.com/document_detail/468300.html">route learning relationship</a> with an Enterprise Edition transit router route table, the system automatically propagates the routes of the ECR instance to the Enterprise Edition transit router route table.</description></item>
+        /// <item><description>After an ECR connection is created, the system automatically propagates the routes in the Enterprise Edition transit router route table associated with the ECR connection to the route table of the ECR instance.</description></item>
         /// </list>
         /// <h3>Before you begin</h3>
         /// <list type="bullet">
         /// <item><description>The Alibaba Cloud account to which the Enterprise Edition transit router belongs and the Alibaba Cloud account to which the ECR instance belongs must belong to the same enterprise. </description></item>
-        /// <item><description>Enterprise Edition transit routers support connections to ECR instances within the same account or across accounts. Before you create a cross-account ECR connection, obtain authorization for the cross-account ECR instance. For more information, see <a href="https://help.aliyun.com/document_detail/181553.html">Grant permissions on cross-account network instances</a>.</description></item>
-        /// <item><description><b>Before you invoke this operation to create an ECR connection, invoke the <a href="https://help.aliyun.com/document_detail/2712082.html">CreateExpressConnectRouterAssociation</a> operation to associate the ECR instance with the Enterprise Edition transit router instance.</b>
-        /// <b>When you invoke the DeleteTransitRouterEcrAttachment operation to force delete an ECR connection, the system also deletes the association between the ECR instance and the Enterprise Edition transit router instance. You do not need to delete the association separately.</b></description></item>
+        /// <item><description>Enterprise Edition transit routers support connections to ECR instances within the same account and across accounts. Before you create a cross-account ECR connection, obtain authorization for the cross-account ECR instance. For more information, see <a href="https://help.aliyun.com/document_detail/181553.html">Cross-account authorization for network instances</a>.</description></item>
+        /// <item><description><b>Before you call this operation to create an ECR connection, call the <a href="https://help.aliyun.com/document_detail/2712082.html">CreateExpressConnectRouterAssociation</a> operation to associate the ECR instance with the Enterprise Edition transit router instance.</b>
+        /// <b>When you call the DeleteTransitRouterEcrAttachment operation to force delete an ECR connection, the system also deletes the association between the ECR instance and the Enterprise Edition transit router instance. You do not need to delete it separately.</b></description></item>
         /// </list>
         /// </description>
         /// 
@@ -6049,33 +6049,33 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an Express Connect Router (ECR) connection to connect an ECR network instance to a transit router in the same region.</para>
+        /// <para>Connects an Express Connect Router (ECR) network instance to a transit router in the same region.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
         /// <item><description>Only Enterprise Edition transit routers support ECR connections.</description></item>
-        /// <item><description>You can create an ECR connection on an Enterprise Edition transit router in one of the following ways: <list type="bullet">
+        /// <item><description>You can create an ECR connection on an Enterprise Edition transit router by using one of the following methods: <list type="bullet">
         /// <item><description>If you have already created an Enterprise Edition transit router in the target region, you can create an ECR connection by specifying <b>EcrId</b>, <b>RegionId</b>, and <b>TransitRouterId</b>. </description></item>
-        /// <item><description>If you do not have an Enterprise Edition transit router in the target region, you can create an ECR connection by specifying <b>EcrId</b>, <b>CenId</b>, and <b>RegionId</b>. During the creation of the ECR connection, the system performs automatic creation of an Enterprise Edition transit router.</description></item>
+        /// <item><description>If you have not created an Enterprise Edition transit router in the target region, you can create an ECR connection by specifying <b>EcrId</b>, <b>CenId</b>, and <b>RegionId</b>. The system automatically creates an Enterprise Edition transit router when the ECR connection is created.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>The CreateTransitRouterEcrAttachment operation is asynchronous. The system first returns an ECR connection ID, but the ECR connection is not fully created and the creation node is still running in the background. You can invoke the ListTransitRouterEcrAttachments operation to query the status of the ECR connection. <list type="bullet">
-        /// <item><description>If the ECR connection is in the <b>Attaching</b> state, the ECR connection is being created. In this state, you can only query the ECR connection and cannot execute other operations. </description></item>
+        /// <item><description>CreateTransitRouterEcrAttachment is an asynchronous operation. The system returns an ECR connection ID, but the ECR connection is not yet created and the creation task is still running in the background. You can call the ListTransitRouterEcrAttachments operation to query the status of the ECR connection. <list type="bullet">
+        /// <item><description>If the ECR connection is in the <b>Attaching</b> state, the ECR connection is being created. In this state, you can only query the ECR connection and cannot perform other operations. </description></item>
         /// <item><description>If the ECR connection is in the <b>Attached</b> state, the ECR connection is created.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>After an ECR connection is created, the ECR connection does not establish routing learning or associated forwarding relationships with any Enterprise Edition transit router routing tables by default. 
-        /// After the ECR connection establishes a <a href="https://help.aliyun.com/document_detail/468300.html">routing learning relationship</a> with an Enterprise Edition transit router routing table, the system automatically propagates routing from the ECR instance to the Enterprise Edition transit router routing table.</description></item>
-        /// <item><description>After an ECR connection is created, the system automatically propagates routing from the associated Enterprise Edition transit router routing table to the routing table of the ECR instance.</description></item>
+        /// <item><description>After an ECR connection is created, the ECR connection does not establish route learning or route table associations with any Enterprise Edition transit router route tables by default. 
+        /// After the ECR connection establishes a <a href="https://help.aliyun.com/document_detail/468300.html">route learning relationship</a> with an Enterprise Edition transit router route table, the system automatically propagates the routes of the ECR instance to the Enterprise Edition transit router route table.</description></item>
+        /// <item><description>After an ECR connection is created, the system automatically propagates the routes in the Enterprise Edition transit router route table associated with the ECR connection to the route table of the ECR instance.</description></item>
         /// </list>
         /// <h3>Before you begin</h3>
         /// <list type="bullet">
         /// <item><description>The Alibaba Cloud account to which the Enterprise Edition transit router belongs and the Alibaba Cloud account to which the ECR instance belongs must belong to the same enterprise. </description></item>
-        /// <item><description>Enterprise Edition transit routers support connections to ECR instances within the same account or across accounts. Before you create a cross-account ECR connection, obtain authorization for the cross-account ECR instance. For more information, see <a href="https://help.aliyun.com/document_detail/181553.html">Grant permissions on cross-account network instances</a>.</description></item>
-        /// <item><description><b>Before you invoke this operation to create an ECR connection, invoke the <a href="https://help.aliyun.com/document_detail/2712082.html">CreateExpressConnectRouterAssociation</a> operation to associate the ECR instance with the Enterprise Edition transit router instance.</b>
-        /// <b>When you invoke the DeleteTransitRouterEcrAttachment operation to force delete an ECR connection, the system also deletes the association between the ECR instance and the Enterprise Edition transit router instance. You do not need to delete the association separately.</b></description></item>
+        /// <item><description>Enterprise Edition transit routers support connections to ECR instances within the same account and across accounts. Before you create a cross-account ECR connection, obtain authorization for the cross-account ECR instance. For more information, see <a href="https://help.aliyun.com/document_detail/181553.html">Cross-account authorization for network instances</a>.</description></item>
+        /// <item><description><b>Before you call this operation to create an ECR connection, call the <a href="https://help.aliyun.com/document_detail/2712082.html">CreateExpressConnectRouterAssociation</a> operation to associate the ECR instance with the Enterprise Edition transit router instance.</b>
+        /// <b>When you call the DeleteTransitRouterEcrAttachment operation to force delete an ECR connection, the system also deletes the association between the ECR instance and the Enterprise Edition transit router instance. You do not need to delete it separately.</b></description></item>
         /// </list>
         /// </description>
         /// 
@@ -6350,22 +6350,22 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>After network instances (VPCs, VBRs, and IPsec connections) are connected to a transit router, you must create an inter-region connection between transit routers to enable communication between network instances in different regions. You can call the CreateTransitRouterPeerAttachment operation to create an inter-region connection for an Enterprise Edition transit router instance.</para>
+        /// <para>After network instances (VPCs, VBRs, and IPsec connections) are connected to a transit router, to enable communication between network instances in different regions, you must create a cross-region connection under the transit router to which the network instances are connected. You can call the CreateTransitRouterPeerAttachment operation to create a cross-region connection for an Enterprise Edition transit router instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Enterprise Edition transit routers support the following two bandwidth allocation methods:<list type="bullet">
-        /// <item><description><b>Allocate from bandwidth package</b>:
-        /// To use this method, you must first purchase a bandwidth package and allocate bandwidth from the bandwidth package to the inter-region connection. For more information about how to purchase a bandwidth package, see <a href="https://help.aliyun.com/document_detail/65919.html">CreateCenBandwidthPackage</a>.</description></item>
+        /// <item><description>An Enterprise Edition transit router supports the following bandwidth allocation methods:<list type="bullet">
+        /// <item><description><b>Allocate from a bandwidth plan</b>:
+        /// To use this method, you must first purchase a bandwidth plan and allocate bandwidth to the cross-region connection from the bandwidth plan. For more information about how to purchase a bandwidth plan, see <a href="https://help.aliyun.com/document_detail/65919.html">CreateCenBandwidthPackage</a>.</description></item>
         /// <item><description><b>Pay-by-data-transfer</b>:
-        /// To use this method, you must set a bandwidth limit for the inter-region connection. The system charges you based on the actual traffic of the inter-region connection. For more information about billing, see <a href="https://help.aliyun.com/document_detail/337827.html">Inter-region data transfer</a>.</description></item>
+        /// To use this method, you must set a bandwidth limit for the cross-inter-region connection. You are billed based on the actual data transfer of the cross-inter-region connection. For more information about billing, see <a href="https://help.aliyun.com/document_detail/337827.html">Cross-region data transfer</a>.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><b>CreateTransitRouterPeerAttachment</b> is an asynchronous operation. After you send a request, the system returns an inter-region connection ID, but the inter-region connection is not yet created. The creation task still runs in the background. You can call the <b>ListTransitRouterPeerAttachments</b> operation to query the status of the inter-region connection.<list type="bullet">
-        /// <item><description>If the inter-region connection is in the <b>Attaching</b> state, the inter-region connection is being created. In this state, you can only query the inter-region connection but cannot perform other operations on it.</description></item>
-        /// <item><description>If the inter-region connection is in the <b>Attached</b> state, the inter-region connection is created.</description></item>
+        /// <item><description>The <b>CreateTransitRouterPeerAttachment</b> operation is asynchronous. The system returns a cross-inter-region connection ID, but the connection is not fully created and the creation task is still running in the background. You can call the <b>ListTransitRouterPeerAttachments</b> operation to query the status of the cross-inter-region connection.<list type="bullet">
+        /// <item><description>When the cross-region connection is in the <b>Attaching</b> state, inter-region connection is being created. In this state, you can only query inter-region connection and cannot perform other operations.</description></item>
+        /// <item><description>When the cross-region connection is in the <b>Attached</b> state, inter-region connection is created.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -6482,22 +6482,22 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>After network instances (VPCs, VBRs, and IPsec connections) are connected to a transit router, you must create an inter-region connection between transit routers to enable communication between network instances in different regions. You can call the CreateTransitRouterPeerAttachment operation to create an inter-region connection for an Enterprise Edition transit router instance.</para>
+        /// <para>After network instances (VPCs, VBRs, and IPsec connections) are connected to a transit router, to enable communication between network instances in different regions, you must create a cross-region connection under the transit router to which the network instances are connected. You can call the CreateTransitRouterPeerAttachment operation to create a cross-region connection for an Enterprise Edition transit router instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Enterprise Edition transit routers support the following two bandwidth allocation methods:<list type="bullet">
-        /// <item><description><b>Allocate from bandwidth package</b>:
-        /// To use this method, you must first purchase a bandwidth package and allocate bandwidth from the bandwidth package to the inter-region connection. For more information about how to purchase a bandwidth package, see <a href="https://help.aliyun.com/document_detail/65919.html">CreateCenBandwidthPackage</a>.</description></item>
+        /// <item><description>An Enterprise Edition transit router supports the following bandwidth allocation methods:<list type="bullet">
+        /// <item><description><b>Allocate from a bandwidth plan</b>:
+        /// To use this method, you must first purchase a bandwidth plan and allocate bandwidth to the cross-region connection from the bandwidth plan. For more information about how to purchase a bandwidth plan, see <a href="https://help.aliyun.com/document_detail/65919.html">CreateCenBandwidthPackage</a>.</description></item>
         /// <item><description><b>Pay-by-data-transfer</b>:
-        /// To use this method, you must set a bandwidth limit for the inter-region connection. The system charges you based on the actual traffic of the inter-region connection. For more information about billing, see <a href="https://help.aliyun.com/document_detail/337827.html">Inter-region data transfer</a>.</description></item>
+        /// To use this method, you must set a bandwidth limit for the cross-inter-region connection. You are billed based on the actual data transfer of the cross-inter-region connection. For more information about billing, see <a href="https://help.aliyun.com/document_detail/337827.html">Cross-region data transfer</a>.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><b>CreateTransitRouterPeerAttachment</b> is an asynchronous operation. After you send a request, the system returns an inter-region connection ID, but the inter-region connection is not yet created. The creation task still runs in the background. You can call the <b>ListTransitRouterPeerAttachments</b> operation to query the status of the inter-region connection.<list type="bullet">
-        /// <item><description>If the inter-region connection is in the <b>Attaching</b> state, the inter-region connection is being created. In this state, you can only query the inter-region connection but cannot perform other operations on it.</description></item>
-        /// <item><description>If the inter-region connection is in the <b>Attached</b> state, the inter-region connection is created.</description></item>
+        /// <item><description>The <b>CreateTransitRouterPeerAttachment</b> operation is asynchronous. The system returns a cross-inter-region connection ID, but the connection is not fully created and the creation task is still running in the background. You can call the <b>ListTransitRouterPeerAttachments</b> operation to query the status of the cross-inter-region connection.<list type="bullet">
+        /// <item><description>When the cross-region connection is in the <b>Attaching</b> state, inter-region connection is being created. In this state, you can only query inter-region connection and cannot perform other operations.</description></item>
+        /// <item><description>When the cross-region connection is in the <b>Attached</b> state, inter-region connection is created.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -6614,22 +6614,22 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>After network instances (VPCs, VBRs, and IPsec connections) are connected to a transit router, you must create an inter-region connection between transit routers to enable communication between network instances in different regions. You can call the CreateTransitRouterPeerAttachment operation to create an inter-region connection for an Enterprise Edition transit router instance.</para>
+        /// <para>After network instances (VPCs, VBRs, and IPsec connections) are connected to a transit router, to enable communication between network instances in different regions, you must create a cross-region connection under the transit router to which the network instances are connected. You can call the CreateTransitRouterPeerAttachment operation to create a cross-region connection for an Enterprise Edition transit router instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Enterprise Edition transit routers support the following two bandwidth allocation methods:<list type="bullet">
-        /// <item><description><b>Allocate from bandwidth package</b>:
-        /// To use this method, you must first purchase a bandwidth package and allocate bandwidth from the bandwidth package to the inter-region connection. For more information about how to purchase a bandwidth package, see <a href="https://help.aliyun.com/document_detail/65919.html">CreateCenBandwidthPackage</a>.</description></item>
+        /// <item><description>An Enterprise Edition transit router supports the following bandwidth allocation methods:<list type="bullet">
+        /// <item><description><b>Allocate from a bandwidth plan</b>:
+        /// To use this method, you must first purchase a bandwidth plan and allocate bandwidth to the cross-region connection from the bandwidth plan. For more information about how to purchase a bandwidth plan, see <a href="https://help.aliyun.com/document_detail/65919.html">CreateCenBandwidthPackage</a>.</description></item>
         /// <item><description><b>Pay-by-data-transfer</b>:
-        /// To use this method, you must set a bandwidth limit for the inter-region connection. The system charges you based on the actual traffic of the inter-region connection. For more information about billing, see <a href="https://help.aliyun.com/document_detail/337827.html">Inter-region data transfer</a>.</description></item>
+        /// To use this method, you must set a bandwidth limit for the cross-inter-region connection. You are billed based on the actual data transfer of the cross-inter-region connection. For more information about billing, see <a href="https://help.aliyun.com/document_detail/337827.html">Cross-region data transfer</a>.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><b>CreateTransitRouterPeerAttachment</b> is an asynchronous operation. After you send a request, the system returns an inter-region connection ID, but the inter-region connection is not yet created. The creation task still runs in the background. You can call the <b>ListTransitRouterPeerAttachments</b> operation to query the status of the inter-region connection.<list type="bullet">
-        /// <item><description>If the inter-region connection is in the <b>Attaching</b> state, the inter-region connection is being created. In this state, you can only query the inter-region connection but cannot perform other operations on it.</description></item>
-        /// <item><description>If the inter-region connection is in the <b>Attached</b> state, the inter-region connection is created.</description></item>
+        /// <item><description>The <b>CreateTransitRouterPeerAttachment</b> operation is asynchronous. The system returns a cross-inter-region connection ID, but the connection is not fully created and the creation task is still running in the background. You can call the <b>ListTransitRouterPeerAttachments</b> operation to query the status of the cross-inter-region connection.<list type="bullet">
+        /// <item><description>When the cross-region connection is in the <b>Attaching</b> state, inter-region connection is being created. In this state, you can only query inter-region connection and cannot perform other operations.</description></item>
+        /// <item><description>When the cross-region connection is in the <b>Attached</b> state, inter-region connection is created.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -6650,22 +6650,22 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>After network instances (VPCs, VBRs, and IPsec connections) are connected to a transit router, you must create an inter-region connection between transit routers to enable communication between network instances in different regions. You can call the CreateTransitRouterPeerAttachment operation to create an inter-region connection for an Enterprise Edition transit router instance.</para>
+        /// <para>After network instances (VPCs, VBRs, and IPsec connections) are connected to a transit router, to enable communication between network instances in different regions, you must create a cross-region connection under the transit router to which the network instances are connected. You can call the CreateTransitRouterPeerAttachment operation to create a cross-region connection for an Enterprise Edition transit router instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Enterprise Edition transit routers support the following two bandwidth allocation methods:<list type="bullet">
-        /// <item><description><b>Allocate from bandwidth package</b>:
-        /// To use this method, you must first purchase a bandwidth package and allocate bandwidth from the bandwidth package to the inter-region connection. For more information about how to purchase a bandwidth package, see <a href="https://help.aliyun.com/document_detail/65919.html">CreateCenBandwidthPackage</a>.</description></item>
+        /// <item><description>An Enterprise Edition transit router supports the following bandwidth allocation methods:<list type="bullet">
+        /// <item><description><b>Allocate from a bandwidth plan</b>:
+        /// To use this method, you must first purchase a bandwidth plan and allocate bandwidth to the cross-region connection from the bandwidth plan. For more information about how to purchase a bandwidth plan, see <a href="https://help.aliyun.com/document_detail/65919.html">CreateCenBandwidthPackage</a>.</description></item>
         /// <item><description><b>Pay-by-data-transfer</b>:
-        /// To use this method, you must set a bandwidth limit for the inter-region connection. The system charges you based on the actual traffic of the inter-region connection. For more information about billing, see <a href="https://help.aliyun.com/document_detail/337827.html">Inter-region data transfer</a>.</description></item>
+        /// To use this method, you must set a bandwidth limit for the cross-inter-region connection. You are billed based on the actual data transfer of the cross-inter-region connection. For more information about billing, see <a href="https://help.aliyun.com/document_detail/337827.html">Cross-region data transfer</a>.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><b>CreateTransitRouterPeerAttachment</b> is an asynchronous operation. After you send a request, the system returns an inter-region connection ID, but the inter-region connection is not yet created. The creation task still runs in the background. You can call the <b>ListTransitRouterPeerAttachments</b> operation to query the status of the inter-region connection.<list type="bullet">
-        /// <item><description>If the inter-region connection is in the <b>Attaching</b> state, the inter-region connection is being created. In this state, you can only query the inter-region connection but cannot perform other operations on it.</description></item>
-        /// <item><description>If the inter-region connection is in the <b>Attached</b> state, the inter-region connection is created.</description></item>
+        /// <item><description>The <b>CreateTransitRouterPeerAttachment</b> operation is asynchronous. The system returns a cross-inter-region connection ID, but the connection is not fully created and the creation task is still running in the background. You can call the <b>ListTransitRouterPeerAttachments</b> operation to query the status of the cross-inter-region connection.<list type="bullet">
+        /// <item><description>When the cross-region connection is in the <b>Attaching</b> state, inter-region connection is being created. In this state, you can only query inter-region connection and cannot perform other operations.</description></item>
+        /// <item><description>When the cross-region connection is in the <b>Attached</b> state, inter-region connection is created.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -6686,12 +6686,12 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a policy-based routing rule in the policy route table of an Enterprise Edition transit router.</para>
+        /// <para>Adds a policy-based route entry to a policy-based route table of an Enterprise Edition transit router.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The <b>CreateTransitRouterPolicyBasedRoute</b> operation is asynchronous. After you call this operation, the system returns a route entry ID, but the route entry is not completely created and the creation task is still running in the background. You can call the <b>DescribeTransitRouterPolicyBasedRoutes</b> operation to query the status of the route entry. </para>
+        /// <para>The <b>CreateTransitRouterPolicyBasedRoute</b> API operation is asynchronous. The system returns a route entry ID before the route entry is created, and the creation task continues in the background. You can call the <b>DescribeTransitRouterPolicyBasedRoutes</b> API operation to query the status of the route entry. </para>
         /// <list type="bullet">
         /// <item><description>If the route entry is in the <b>Creating</b> state, the route entry is being created. In this state, you can only query the route entry and cannot perform other operations.</description></item>
         /// <item><description>If the route entry is in the <b>Active</b> state, the route entry is created.</description></item>
@@ -6789,12 +6789,12 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a policy-based routing rule in the policy route table of an Enterprise Edition transit router.</para>
+        /// <para>Adds a policy-based route entry to a policy-based route table of an Enterprise Edition transit router.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The <b>CreateTransitRouterPolicyBasedRoute</b> operation is asynchronous. After you call this operation, the system returns a route entry ID, but the route entry is not completely created and the creation task is still running in the background. You can call the <b>DescribeTransitRouterPolicyBasedRoutes</b> operation to query the status of the route entry. </para>
+        /// <para>The <b>CreateTransitRouterPolicyBasedRoute</b> API operation is asynchronous. The system returns a route entry ID before the route entry is created, and the creation task continues in the background. You can call the <b>DescribeTransitRouterPolicyBasedRoutes</b> API operation to query the status of the route entry. </para>
         /// <list type="bullet">
         /// <item><description>If the route entry is in the <b>Creating</b> state, the route entry is being created. In this state, you can only query the route entry and cannot perform other operations.</description></item>
         /// <item><description>If the route entry is in the <b>Active</b> state, the route entry is created.</description></item>
@@ -6892,12 +6892,12 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a policy-based routing rule in the policy route table of an Enterprise Edition transit router.</para>
+        /// <para>Adds a policy-based route entry to a policy-based route table of an Enterprise Edition transit router.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The <b>CreateTransitRouterPolicyBasedRoute</b> operation is asynchronous. After you call this operation, the system returns a route entry ID, but the route entry is not completely created and the creation task is still running in the background. You can call the <b>DescribeTransitRouterPolicyBasedRoutes</b> operation to query the status of the route entry. </para>
+        /// <para>The <b>CreateTransitRouterPolicyBasedRoute</b> API operation is asynchronous. The system returns a route entry ID before the route entry is created, and the creation task continues in the background. You can call the <b>DescribeTransitRouterPolicyBasedRoutes</b> API operation to query the status of the route entry. </para>
         /// <list type="bullet">
         /// <item><description>If the route entry is in the <b>Creating</b> state, the route entry is being created. In this state, you can only query the route entry and cannot perform other operations.</description></item>
         /// <item><description>If the route entry is in the <b>Active</b> state, the route entry is created.</description></item>
@@ -6919,12 +6919,12 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a policy-based routing rule in the policy route table of an Enterprise Edition transit router.</para>
+        /// <para>Adds a policy-based route entry to a policy-based route table of an Enterprise Edition transit router.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The <b>CreateTransitRouterPolicyBasedRoute</b> operation is asynchronous. After you call this operation, the system returns a route entry ID, but the route entry is not completely created and the creation task is still running in the background. You can call the <b>DescribeTransitRouterPolicyBasedRoutes</b> operation to query the status of the route entry. </para>
+        /// <para>The <b>CreateTransitRouterPolicyBasedRoute</b> API operation is asynchronous. The system returns a route entry ID before the route entry is created, and the creation task continues in the background. You can call the <b>DescribeTransitRouterPolicyBasedRoutes</b> API operation to query the status of the route entry. </para>
         /// <list type="bullet">
         /// <item><description>If the route entry is in the <b>Creating</b> state, the route entry is being created. In this state, you can only query the route entry and cannot perform other operations.</description></item>
         /// <item><description>If the route entry is in the <b>Active</b> state, the route entry is created.</description></item>
@@ -6952,10 +6952,10 @@ namespace AlibabaCloud.SDK.Cbn20170912
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Currently, only Enterprise Edition transit routers support the creation of policy route tables. For information about the regions and zones supported by Enterprise Edition transit routers, see <a href="https://help.aliyun.com/document_detail/181681.html">What is Cloud Enterprise Network?</a>.</description></item>
-        /// <item><description>The <b>CreateTransitRouterPolicyTable</b> API operation is asynchronous. After you call this operation, the system returns a policy route table ID, but the policy route table is not yet created and the creation task is still running in the background. You can call the <b>DescribeTransitRouterPolicyTables</b> operation to query the status of the policy route table.<list type="bullet">
-        /// <item><description>If the policy route table is in the <b>Creating</b> state, the policy route table is being created. In this state, you can only perform query operations.</description></item>
-        /// <item><description>If the policy route table is in the <b>Active</b> state, the policy route table is created.</description></item>
+        /// <item><description>Only Enterprise Edition transit routers support the creation of policy route tables. For information about the regions and zones supported by Enterprise Edition transit routers, see <a href="https://help.aliyun.com/document_detail/181681.html">What is Cloud Enterprise Network?</a>.</description></item>
+        /// <item><description>The <b>CreateTransitRouterPolicyTable</b> operation is asynchronous. After you call this operation, the system returns a policy route table ID, but the policy route table is not yet created and the creation task is still running in the background. You can call the <b>DescribeTransitRouterPolicyTables</b> operation to query the status of the policy route table.<list type="bullet">
+        /// <item><description>If the policy route table is in the <b>Creating</b> state, it indicates that the policy route table is being created. In this state, you can only perform query operations.</description></item>
+        /// <item><description>If the policy route table is in the <b>Active</b> state, it indicates that the policy route table is created.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -7026,10 +7026,10 @@ namespace AlibabaCloud.SDK.Cbn20170912
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Currently, only Enterprise Edition transit routers support the creation of policy route tables. For information about the regions and zones supported by Enterprise Edition transit routers, see <a href="https://help.aliyun.com/document_detail/181681.html">What is Cloud Enterprise Network?</a>.</description></item>
-        /// <item><description>The <b>CreateTransitRouterPolicyTable</b> API operation is asynchronous. After you call this operation, the system returns a policy route table ID, but the policy route table is not yet created and the creation task is still running in the background. You can call the <b>DescribeTransitRouterPolicyTables</b> operation to query the status of the policy route table.<list type="bullet">
-        /// <item><description>If the policy route table is in the <b>Creating</b> state, the policy route table is being created. In this state, you can only perform query operations.</description></item>
-        /// <item><description>If the policy route table is in the <b>Active</b> state, the policy route table is created.</description></item>
+        /// <item><description>Only Enterprise Edition transit routers support the creation of policy route tables. For information about the regions and zones supported by Enterprise Edition transit routers, see <a href="https://help.aliyun.com/document_detail/181681.html">What is Cloud Enterprise Network?</a>.</description></item>
+        /// <item><description>The <b>CreateTransitRouterPolicyTable</b> operation is asynchronous. After you call this operation, the system returns a policy route table ID, but the policy route table is not yet created and the creation task is still running in the background. You can call the <b>DescribeTransitRouterPolicyTables</b> operation to query the status of the policy route table.<list type="bullet">
+        /// <item><description>If the policy route table is in the <b>Creating</b> state, it indicates that the policy route table is being created. In this state, you can only perform query operations.</description></item>
+        /// <item><description>If the policy route table is in the <b>Active</b> state, it indicates that the policy route table is created.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -7100,10 +7100,10 @@ namespace AlibabaCloud.SDK.Cbn20170912
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Currently, only Enterprise Edition transit routers support the creation of policy route tables. For information about the regions and zones supported by Enterprise Edition transit routers, see <a href="https://help.aliyun.com/document_detail/181681.html">What is Cloud Enterprise Network?</a>.</description></item>
-        /// <item><description>The <b>CreateTransitRouterPolicyTable</b> API operation is asynchronous. After you call this operation, the system returns a policy route table ID, but the policy route table is not yet created and the creation task is still running in the background. You can call the <b>DescribeTransitRouterPolicyTables</b> operation to query the status of the policy route table.<list type="bullet">
-        /// <item><description>If the policy route table is in the <b>Creating</b> state, the policy route table is being created. In this state, you can only perform query operations.</description></item>
-        /// <item><description>If the policy route table is in the <b>Active</b> state, the policy route table is created.</description></item>
+        /// <item><description>Only Enterprise Edition transit routers support the creation of policy route tables. For information about the regions and zones supported by Enterprise Edition transit routers, see <a href="https://help.aliyun.com/document_detail/181681.html">What is Cloud Enterprise Network?</a>.</description></item>
+        /// <item><description>The <b>CreateTransitRouterPolicyTable</b> operation is asynchronous. After you call this operation, the system returns a policy route table ID, but the policy route table is not yet created and the creation task is still running in the background. You can call the <b>DescribeTransitRouterPolicyTables</b> operation to query the status of the policy route table.<list type="bullet">
+        /// <item><description>If the policy route table is in the <b>Creating</b> state, it indicates that the policy route table is being created. In this state, you can only perform query operations.</description></item>
+        /// <item><description>If the policy route table is in the <b>Active</b> state, it indicates that the policy route table is created.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -7130,10 +7130,10 @@ namespace AlibabaCloud.SDK.Cbn20170912
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Currently, only Enterprise Edition transit routers support the creation of policy route tables. For information about the regions and zones supported by Enterprise Edition transit routers, see <a href="https://help.aliyun.com/document_detail/181681.html">What is Cloud Enterprise Network?</a>.</description></item>
-        /// <item><description>The <b>CreateTransitRouterPolicyTable</b> API operation is asynchronous. After you call this operation, the system returns a policy route table ID, but the policy route table is not yet created and the creation task is still running in the background. You can call the <b>DescribeTransitRouterPolicyTables</b> operation to query the status of the policy route table.<list type="bullet">
-        /// <item><description>If the policy route table is in the <b>Creating</b> state, the policy route table is being created. In this state, you can only perform query operations.</description></item>
-        /// <item><description>If the policy route table is in the <b>Active</b> state, the policy route table is created.</description></item>
+        /// <item><description>Only Enterprise Edition transit routers support the creation of policy route tables. For information about the regions and zones supported by Enterprise Edition transit routers, see <a href="https://help.aliyun.com/document_detail/181681.html">What is Cloud Enterprise Network?</a>.</description></item>
+        /// <item><description>The <b>CreateTransitRouterPolicyTable</b> operation is asynchronous. After you call this operation, the system returns a policy route table ID, but the policy route table is not yet created and the creation task is still running in the background. You can call the <b>DescribeTransitRouterPolicyTables</b> operation to query the status of the policy route table.<list type="bullet">
+        /// <item><description>If the policy route table is in the <b>Creating</b> state, it indicates that the policy route table is being created. In this state, you can only perform query operations.</description></item>
+        /// <item><description>If the policy route table is in the <b>Active</b> state, it indicates that the policy route table is created.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -7161,9 +7161,9 @@ namespace AlibabaCloud.SDK.Cbn20170912
         /// <description>
         /// <para>Before you associate a prefix list with an Enterprise Edition transit router route table, make sure that the following conditions are met:</para>
         /// <list type="bullet">
-        /// <item><description>You have learned about the limits and routing compatibility information of prefix lists. For more information, see <a href="https://help.aliyun.com/document_detail/445605.html">Prefix lists</a>.</description></item>
-        /// <item><description>You have created a prefix list. For more information, see <a href="https://help.aliyun.com/document_detail/437367.html">CreateVpcPrefixList</a>.</description></item>
-        /// <item><description>If you want to associate a cross-account prefix list with an Enterprise Edition transit router route table, make sure that the prefix list has been shared with the Alibaba Cloud account that owns the Enterprise Edition transit router route table. For more information about how to share a prefix list, see <a href="https://help.aliyun.com/document_detail/160622.html">Overview of resource sharing</a> and <a href="https://help.aliyun.com/document_detail/193445.html">API reference (Resource Sharing)</a>.</description></item>
+        /// <item><description>You understand the usage limits and routing compatibility of prefix lists. For more information, see <a href="https://help.aliyun.com/document_detail/445605.html">Prefix lists</a>.</description></item>
+        /// <item><description>A prefix list is created. For more information, see <a href="https://help.aliyun.com/document_detail/437367.html">CreateVpcPrefixList</a>.</description></item>
+        /// <item><description>If the Enterprise Edition transit router route table needs to be associated with a cross-account prefix list, make sure that the prefix list to be associated is shared with the Alibaba Cloud account to which the transit router route table belongs. For more information about how to share a prefix list, see <a href="https://help.aliyun.com/document_detail/160622.html">Resource Sharing overview</a> and <a href="https://help.aliyun.com/document_detail/193445.html">Resource Sharing API reference</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -7261,9 +7261,9 @@ namespace AlibabaCloud.SDK.Cbn20170912
         /// <description>
         /// <para>Before you associate a prefix list with an Enterprise Edition transit router route table, make sure that the following conditions are met:</para>
         /// <list type="bullet">
-        /// <item><description>You have learned about the limits and routing compatibility information of prefix lists. For more information, see <a href="https://help.aliyun.com/document_detail/445605.html">Prefix lists</a>.</description></item>
-        /// <item><description>You have created a prefix list. For more information, see <a href="https://help.aliyun.com/document_detail/437367.html">CreateVpcPrefixList</a>.</description></item>
-        /// <item><description>If you want to associate a cross-account prefix list with an Enterprise Edition transit router route table, make sure that the prefix list has been shared with the Alibaba Cloud account that owns the Enterprise Edition transit router route table. For more information about how to share a prefix list, see <a href="https://help.aliyun.com/document_detail/160622.html">Overview of resource sharing</a> and <a href="https://help.aliyun.com/document_detail/193445.html">API reference (Resource Sharing)</a>.</description></item>
+        /// <item><description>You understand the usage limits and routing compatibility of prefix lists. For more information, see <a href="https://help.aliyun.com/document_detail/445605.html">Prefix lists</a>.</description></item>
+        /// <item><description>A prefix list is created. For more information, see <a href="https://help.aliyun.com/document_detail/437367.html">CreateVpcPrefixList</a>.</description></item>
+        /// <item><description>If the Enterprise Edition transit router route table needs to be associated with a cross-account prefix list, make sure that the prefix list to be associated is shared with the Alibaba Cloud account to which the transit router route table belongs. For more information about how to share a prefix list, see <a href="https://help.aliyun.com/document_detail/160622.html">Resource Sharing overview</a> and <a href="https://help.aliyun.com/document_detail/193445.html">Resource Sharing API reference</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -7361,9 +7361,9 @@ namespace AlibabaCloud.SDK.Cbn20170912
         /// <description>
         /// <para>Before you associate a prefix list with an Enterprise Edition transit router route table, make sure that the following conditions are met:</para>
         /// <list type="bullet">
-        /// <item><description>You have learned about the limits and routing compatibility information of prefix lists. For more information, see <a href="https://help.aliyun.com/document_detail/445605.html">Prefix lists</a>.</description></item>
-        /// <item><description>You have created a prefix list. For more information, see <a href="https://help.aliyun.com/document_detail/437367.html">CreateVpcPrefixList</a>.</description></item>
-        /// <item><description>If you want to associate a cross-account prefix list with an Enterprise Edition transit router route table, make sure that the prefix list has been shared with the Alibaba Cloud account that owns the Enterprise Edition transit router route table. For more information about how to share a prefix list, see <a href="https://help.aliyun.com/document_detail/160622.html">Overview of resource sharing</a> and <a href="https://help.aliyun.com/document_detail/193445.html">API reference (Resource Sharing)</a>.</description></item>
+        /// <item><description>You understand the usage limits and routing compatibility of prefix lists. For more information, see <a href="https://help.aliyun.com/document_detail/445605.html">Prefix lists</a>.</description></item>
+        /// <item><description>A prefix list is created. For more information, see <a href="https://help.aliyun.com/document_detail/437367.html">CreateVpcPrefixList</a>.</description></item>
+        /// <item><description>If the Enterprise Edition transit router route table needs to be associated with a cross-account prefix list, make sure that the prefix list to be associated is shared with the Alibaba Cloud account to which the transit router route table belongs. For more information about how to share a prefix list, see <a href="https://help.aliyun.com/document_detail/160622.html">Resource Sharing overview</a> and <a href="https://help.aliyun.com/document_detail/193445.html">Resource Sharing API reference</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -7389,9 +7389,9 @@ namespace AlibabaCloud.SDK.Cbn20170912
         /// <description>
         /// <para>Before you associate a prefix list with an Enterprise Edition transit router route table, make sure that the following conditions are met:</para>
         /// <list type="bullet">
-        /// <item><description>You have learned about the limits and routing compatibility information of prefix lists. For more information, see <a href="https://help.aliyun.com/document_detail/445605.html">Prefix lists</a>.</description></item>
-        /// <item><description>You have created a prefix list. For more information, see <a href="https://help.aliyun.com/document_detail/437367.html">CreateVpcPrefixList</a>.</description></item>
-        /// <item><description>If you want to associate a cross-account prefix list with an Enterprise Edition transit router route table, make sure that the prefix list has been shared with the Alibaba Cloud account that owns the Enterprise Edition transit router route table. For more information about how to share a prefix list, see <a href="https://help.aliyun.com/document_detail/160622.html">Overview of resource sharing</a> and <a href="https://help.aliyun.com/document_detail/193445.html">API reference (Resource Sharing)</a>.</description></item>
+        /// <item><description>You understand the usage limits and routing compatibility of prefix lists. For more information, see <a href="https://help.aliyun.com/document_detail/445605.html">Prefix lists</a>.</description></item>
+        /// <item><description>A prefix list is created. For more information, see <a href="https://help.aliyun.com/document_detail/437367.html">CreateVpcPrefixList</a>.</description></item>
+        /// <item><description>If the Enterprise Edition transit router route table needs to be associated with a cross-account prefix list, make sure that the prefix list to be associated is shared with the Alibaba Cloud account to which the transit router route table belongs. For more information about how to share a prefix list, see <a href="https://help.aliyun.com/document_detail/160622.html">Resource Sharing overview</a> and <a href="https://help.aliyun.com/document_detail/193445.html">Resource Sharing API reference</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -7902,7 +7902,7 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a VBR connection on an Enterprise Edition transit router. You can invoke the CreateTransitRouterVbrAttachment operation to connect a virtual border router (VBR) network instance to a transit router instance that can forward and perform routing in the same region. After the connection is established, the transit router enables private network peering.</para>
+        /// <para>You can invoke the CreateTransitRouterVbrAttachment operation to connect a virtual border router (VBR) network instance to a transit router instance in the same region. After the connection is established, the transit router can forward traffic and perform routing to enable private network peering.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -7910,17 +7910,17 @@ namespace AlibabaCloud.SDK.Cbn20170912
         /// <list type="bullet">
         /// <item><description>For information about the regions and zones supported by Enterprise Edition transit routers, see <a href="https://help.aliyun.com/document_detail/181681.html">What is Cloud Enterprise Network?</a>.</description></item>
         /// <item><description>You can create a VBR connection on an Enterprise Edition transit router by using one of the following methods:<list type="bullet">
-        /// <item><description>If you have already created an Enterprise Edition transit router instance that can forward and perform routing in the target region, you can create a VBR connection by specifying <b>VbrId</b>, <b>RegionId</b>, and <b>TransitRouterId</b>.</description></item>
-        /// <item><description>If you have not created an Enterprise Edition transit router instance in the target region, you can create a VBR connection by specifying <b>VbrId</b>, <b>CenId</b>, and <b>RegionId</b>. The system performs automatic creation of an Enterprise Edition transit router instance that can forward and perform routing when the VBR connection is created.</description></item>
+        /// <item><description>If you have already created an Enterprise Edition transit router instance in the target region, you can create a VBR connection by specifying <b>VbrId</b>, <b>RegionId</b>, and <b>TransitRouterId</b>. The transit router instance will forward traffic and handle routing.</description></item>
+        /// <item><description>If you do not have an Enterprise Edition transit router instance in the target region, you can create a VBR connection by specifying <b>VbrId</b>, <b>CenId</b>, and <b>RegionId</b>. When creating the VBR connection, the system performs automatic creation of an Enterprise Edition transit router instance for you, which will forward traffic and handle routing.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><b>CreateTransitRouterVbrAttachment</b> is an asynchronous operation. The system returns a VBR connection ID, but the VBR connection is not yet created and the creation task is still running in the background. You can call <b>ListTransitRouterVbrAttachments</b> to query the status of the VBR connection.<list type="bullet">
-        /// <item><description>If the VBR connection is in the <b>Attaching</b> state, the VBR connection is being created. In this state, you can only query the VBR connection and cannot perform other operations.</description></item>
-        /// <item><description>If the VBR connection is in the <b>Attached</b> state, the VBR connection is created.</description></item>
+        /// <item><description>The <b>CreateTransitRouterVbrAttachment</b> operation is asynchronous. The system first returns a VBR connection ID, but the VBR connection is not yet created and the creation task is still running in the background. You can call the <b>ListTransitRouterVbrAttachments</b> operation to query the status of the VBR connection.<list type="bullet">
+        /// <item><description>When the VBR connection is in the <b>Attaching</b> state, the VBR connection is being created. In this state, you can only query the VBR connection and cannot perform other operations.</description></item>
+        /// <item><description>When the VBR connection is in the <b>Attached</b> state, the VBR connection is created.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>The Alibaba Cloud account to which the transit router belongs and the Alibaba Cloud account to which the VBR belongs must belong to the same enterprise.</description></item>
-        /// <item><description>Transit routers support connecting VBRs within the same account and across accounts. Before creating a cross-account VBR connection, obtain authorization for the cross-account VBR. For more information, see <a href="https://help.aliyun.com/document_detail/181553.html">Grant permissions on cross-account network instances</a>.</description></item>
+        /// <item><description>The Alibaba Cloud account that owns the transit router and the Alibaba Cloud account that owns the VBR must belong to the same enterprise.</description></item>
+        /// <item><description>Transit routers support connections to VBRs within the same account and across accounts. Before you create a cross-account VBR connection, you must obtain authorization for the cross-account VBR. For more information, see <a href="https://help.aliyun.com/document_detail/181553.html">Grant permissions on cross-account network instances</a>.</description></item>
         /// <item><description>After a VBR connection is created, the VBR connection does not establish route learning or associated forwarding relationships with any transit router route tables by default.</description></item>
         /// </list>
         /// </description>
@@ -8020,7 +8020,7 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a VBR connection on an Enterprise Edition transit router. You can invoke the CreateTransitRouterVbrAttachment operation to connect a virtual border router (VBR) network instance to a transit router instance that can forward and perform routing in the same region. After the connection is established, the transit router enables private network peering.</para>
+        /// <para>You can invoke the CreateTransitRouterVbrAttachment operation to connect a virtual border router (VBR) network instance to a transit router instance in the same region. After the connection is established, the transit router can forward traffic and perform routing to enable private network peering.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -8028,17 +8028,17 @@ namespace AlibabaCloud.SDK.Cbn20170912
         /// <list type="bullet">
         /// <item><description>For information about the regions and zones supported by Enterprise Edition transit routers, see <a href="https://help.aliyun.com/document_detail/181681.html">What is Cloud Enterprise Network?</a>.</description></item>
         /// <item><description>You can create a VBR connection on an Enterprise Edition transit router by using one of the following methods:<list type="bullet">
-        /// <item><description>If you have already created an Enterprise Edition transit router instance that can forward and perform routing in the target region, you can create a VBR connection by specifying <b>VbrId</b>, <b>RegionId</b>, and <b>TransitRouterId</b>.</description></item>
-        /// <item><description>If you have not created an Enterprise Edition transit router instance in the target region, you can create a VBR connection by specifying <b>VbrId</b>, <b>CenId</b>, and <b>RegionId</b>. The system performs automatic creation of an Enterprise Edition transit router instance that can forward and perform routing when the VBR connection is created.</description></item>
+        /// <item><description>If you have already created an Enterprise Edition transit router instance in the target region, you can create a VBR connection by specifying <b>VbrId</b>, <b>RegionId</b>, and <b>TransitRouterId</b>. The transit router instance will forward traffic and handle routing.</description></item>
+        /// <item><description>If you do not have an Enterprise Edition transit router instance in the target region, you can create a VBR connection by specifying <b>VbrId</b>, <b>CenId</b>, and <b>RegionId</b>. When creating the VBR connection, the system performs automatic creation of an Enterprise Edition transit router instance for you, which will forward traffic and handle routing.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><b>CreateTransitRouterVbrAttachment</b> is an asynchronous operation. The system returns a VBR connection ID, but the VBR connection is not yet created and the creation task is still running in the background. You can call <b>ListTransitRouterVbrAttachments</b> to query the status of the VBR connection.<list type="bullet">
-        /// <item><description>If the VBR connection is in the <b>Attaching</b> state, the VBR connection is being created. In this state, you can only query the VBR connection and cannot perform other operations.</description></item>
-        /// <item><description>If the VBR connection is in the <b>Attached</b> state, the VBR connection is created.</description></item>
+        /// <item><description>The <b>CreateTransitRouterVbrAttachment</b> operation is asynchronous. The system first returns a VBR connection ID, but the VBR connection is not yet created and the creation task is still running in the background. You can call the <b>ListTransitRouterVbrAttachments</b> operation to query the status of the VBR connection.<list type="bullet">
+        /// <item><description>When the VBR connection is in the <b>Attaching</b> state, the VBR connection is being created. In this state, you can only query the VBR connection and cannot perform other operations.</description></item>
+        /// <item><description>When the VBR connection is in the <b>Attached</b> state, the VBR connection is created.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>The Alibaba Cloud account to which the transit router belongs and the Alibaba Cloud account to which the VBR belongs must belong to the same enterprise.</description></item>
-        /// <item><description>Transit routers support connecting VBRs within the same account and across accounts. Before creating a cross-account VBR connection, obtain authorization for the cross-account VBR. For more information, see <a href="https://help.aliyun.com/document_detail/181553.html">Grant permissions on cross-account network instances</a>.</description></item>
+        /// <item><description>The Alibaba Cloud account that owns the transit router and the Alibaba Cloud account that owns the VBR must belong to the same enterprise.</description></item>
+        /// <item><description>Transit routers support connections to VBRs within the same account and across accounts. Before you create a cross-account VBR connection, you must obtain authorization for the cross-account VBR. For more information, see <a href="https://help.aliyun.com/document_detail/181553.html">Grant permissions on cross-account network instances</a>.</description></item>
         /// <item><description>After a VBR connection is created, the VBR connection does not establish route learning or associated forwarding relationships with any transit router route tables by default.</description></item>
         /// </list>
         /// </description>
@@ -8138,7 +8138,7 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a VBR connection on an Enterprise Edition transit router. You can invoke the CreateTransitRouterVbrAttachment operation to connect a virtual border router (VBR) network instance to a transit router instance that can forward and perform routing in the same region. After the connection is established, the transit router enables private network peering.</para>
+        /// <para>You can invoke the CreateTransitRouterVbrAttachment operation to connect a virtual border router (VBR) network instance to a transit router instance in the same region. After the connection is established, the transit router can forward traffic and perform routing to enable private network peering.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -8146,17 +8146,17 @@ namespace AlibabaCloud.SDK.Cbn20170912
         /// <list type="bullet">
         /// <item><description>For information about the regions and zones supported by Enterprise Edition transit routers, see <a href="https://help.aliyun.com/document_detail/181681.html">What is Cloud Enterprise Network?</a>.</description></item>
         /// <item><description>You can create a VBR connection on an Enterprise Edition transit router by using one of the following methods:<list type="bullet">
-        /// <item><description>If you have already created an Enterprise Edition transit router instance that can forward and perform routing in the target region, you can create a VBR connection by specifying <b>VbrId</b>, <b>RegionId</b>, and <b>TransitRouterId</b>.</description></item>
-        /// <item><description>If you have not created an Enterprise Edition transit router instance in the target region, you can create a VBR connection by specifying <b>VbrId</b>, <b>CenId</b>, and <b>RegionId</b>. The system performs automatic creation of an Enterprise Edition transit router instance that can forward and perform routing when the VBR connection is created.</description></item>
+        /// <item><description>If you have already created an Enterprise Edition transit router instance in the target region, you can create a VBR connection by specifying <b>VbrId</b>, <b>RegionId</b>, and <b>TransitRouterId</b>. The transit router instance will forward traffic and handle routing.</description></item>
+        /// <item><description>If you do not have an Enterprise Edition transit router instance in the target region, you can create a VBR connection by specifying <b>VbrId</b>, <b>CenId</b>, and <b>RegionId</b>. When creating the VBR connection, the system performs automatic creation of an Enterprise Edition transit router instance for you, which will forward traffic and handle routing.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><b>CreateTransitRouterVbrAttachment</b> is an asynchronous operation. The system returns a VBR connection ID, but the VBR connection is not yet created and the creation task is still running in the background. You can call <b>ListTransitRouterVbrAttachments</b> to query the status of the VBR connection.<list type="bullet">
-        /// <item><description>If the VBR connection is in the <b>Attaching</b> state, the VBR connection is being created. In this state, you can only query the VBR connection and cannot perform other operations.</description></item>
-        /// <item><description>If the VBR connection is in the <b>Attached</b> state, the VBR connection is created.</description></item>
+        /// <item><description>The <b>CreateTransitRouterVbrAttachment</b> operation is asynchronous. The system first returns a VBR connection ID, but the VBR connection is not yet created and the creation task is still running in the background. You can call the <b>ListTransitRouterVbrAttachments</b> operation to query the status of the VBR connection.<list type="bullet">
+        /// <item><description>When the VBR connection is in the <b>Attaching</b> state, the VBR connection is being created. In this state, you can only query the VBR connection and cannot perform other operations.</description></item>
+        /// <item><description>When the VBR connection is in the <b>Attached</b> state, the VBR connection is created.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>The Alibaba Cloud account to which the transit router belongs and the Alibaba Cloud account to which the VBR belongs must belong to the same enterprise.</description></item>
-        /// <item><description>Transit routers support connecting VBRs within the same account and across accounts. Before creating a cross-account VBR connection, obtain authorization for the cross-account VBR. For more information, see <a href="https://help.aliyun.com/document_detail/181553.html">Grant permissions on cross-account network instances</a>.</description></item>
+        /// <item><description>The Alibaba Cloud account that owns the transit router and the Alibaba Cloud account that owns the VBR must belong to the same enterprise.</description></item>
+        /// <item><description>Transit routers support connections to VBRs within the same account and across accounts. Before you create a cross-account VBR connection, you must obtain authorization for the cross-account VBR. For more information, see <a href="https://help.aliyun.com/document_detail/181553.html">Grant permissions on cross-account network instances</a>.</description></item>
         /// <item><description>After a VBR connection is created, the VBR connection does not establish route learning or associated forwarding relationships with any transit router route tables by default.</description></item>
         /// </list>
         /// </description>
@@ -8176,7 +8176,7 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a VBR connection on an Enterprise Edition transit router. You can invoke the CreateTransitRouterVbrAttachment operation to connect a virtual border router (VBR) network instance to a transit router instance that can forward and perform routing in the same region. After the connection is established, the transit router enables private network peering.</para>
+        /// <para>You can invoke the CreateTransitRouterVbrAttachment operation to connect a virtual border router (VBR) network instance to a transit router instance in the same region. After the connection is established, the transit router can forward traffic and perform routing to enable private network peering.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -8184,17 +8184,17 @@ namespace AlibabaCloud.SDK.Cbn20170912
         /// <list type="bullet">
         /// <item><description>For information about the regions and zones supported by Enterprise Edition transit routers, see <a href="https://help.aliyun.com/document_detail/181681.html">What is Cloud Enterprise Network?</a>.</description></item>
         /// <item><description>You can create a VBR connection on an Enterprise Edition transit router by using one of the following methods:<list type="bullet">
-        /// <item><description>If you have already created an Enterprise Edition transit router instance that can forward and perform routing in the target region, you can create a VBR connection by specifying <b>VbrId</b>, <b>RegionId</b>, and <b>TransitRouterId</b>.</description></item>
-        /// <item><description>If you have not created an Enterprise Edition transit router instance in the target region, you can create a VBR connection by specifying <b>VbrId</b>, <b>CenId</b>, and <b>RegionId</b>. The system performs automatic creation of an Enterprise Edition transit router instance that can forward and perform routing when the VBR connection is created.</description></item>
+        /// <item><description>If you have already created an Enterprise Edition transit router instance in the target region, you can create a VBR connection by specifying <b>VbrId</b>, <b>RegionId</b>, and <b>TransitRouterId</b>. The transit router instance will forward traffic and handle routing.</description></item>
+        /// <item><description>If you do not have an Enterprise Edition transit router instance in the target region, you can create a VBR connection by specifying <b>VbrId</b>, <b>CenId</b>, and <b>RegionId</b>. When creating the VBR connection, the system performs automatic creation of an Enterprise Edition transit router instance for you, which will forward traffic and handle routing.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><b>CreateTransitRouterVbrAttachment</b> is an asynchronous operation. The system returns a VBR connection ID, but the VBR connection is not yet created and the creation task is still running in the background. You can call <b>ListTransitRouterVbrAttachments</b> to query the status of the VBR connection.<list type="bullet">
-        /// <item><description>If the VBR connection is in the <b>Attaching</b> state, the VBR connection is being created. In this state, you can only query the VBR connection and cannot perform other operations.</description></item>
-        /// <item><description>If the VBR connection is in the <b>Attached</b> state, the VBR connection is created.</description></item>
+        /// <item><description>The <b>CreateTransitRouterVbrAttachment</b> operation is asynchronous. The system first returns a VBR connection ID, but the VBR connection is not yet created and the creation task is still running in the background. You can call the <b>ListTransitRouterVbrAttachments</b> operation to query the status of the VBR connection.<list type="bullet">
+        /// <item><description>When the VBR connection is in the <b>Attaching</b> state, the VBR connection is being created. In this state, you can only query the VBR connection and cannot perform other operations.</description></item>
+        /// <item><description>When the VBR connection is in the <b>Attached</b> state, the VBR connection is created.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>The Alibaba Cloud account to which the transit router belongs and the Alibaba Cloud account to which the VBR belongs must belong to the same enterprise.</description></item>
-        /// <item><description>Transit routers support connecting VBRs within the same account and across accounts. Before creating a cross-account VBR connection, obtain authorization for the cross-account VBR. For more information, see <a href="https://help.aliyun.com/document_detail/181553.html">Grant permissions on cross-account network instances</a>.</description></item>
+        /// <item><description>The Alibaba Cloud account that owns the transit router and the Alibaba Cloud account that owns the VBR must belong to the same enterprise.</description></item>
+        /// <item><description>Transit routers support connections to VBRs within the same account and across accounts. Before you create a cross-account VBR connection, you must obtain authorization for the cross-account VBR. For more information, see <a href="https://help.aliyun.com/document_detail/181553.html">Grant permissions on cross-account network instances</a>.</description></item>
         /// <item><description>After a VBR connection is created, the VBR connection does not establish route learning or associated forwarding relationships with any transit router route tables by default.</description></item>
         /// </list>
         /// </description>
@@ -8214,30 +8214,30 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calls the CreateTransitRouterVpcAttachment operation to attach a Virtual Private Cloud (VPC) instance to an Enterprise Edition transit router instance to enable private network peering. After the attachment is created, the transit router instance helps you implement private network connectivity through forwarding and routing.</para>
+        /// <para>Connects a virtual private cloud (VPC) instance to a transit router instance. After the connection is established, the transit router instance helps you implement private network peering.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>You can create a VPC attachment for an Enterprise Edition transit router in two ways:<list type="bullet">
-        /// <item><description>If you have already created an Enterprise Edition transit router instance in the target region, specify <b>VpcId</b>, <b>ZoneMappings.N.VSwitchId</b>, <b>ZoneMappings.N.ZoneId</b>, <b>TransitRouterId</b>, and <b>RegionId</b> to create the VPC attachment.</description></item>
-        /// <item><description>If you have not created an Enterprise Edition transit router instance in the target region, specify <b>VpcId</b>, <b>ZoneMappings.N.VSwitchId</b>, <b>ZoneMappings.N.ZoneId</b>, <b>CenId</b>, and <b>RegionId</b> to create the VPC attachment. The system uses automatic creation to create an Enterprise Edition transit router instance when you create the VPC attachment.</description></item>
+        /// <item><description>You can create a VPC connection on an Enterprise Edition transit router by using one of the following methods:<list type="bullet">
+        /// <item><description>If you have already created an Enterprise Edition transit router instance in the target region, you can create a VPC connection by specifying <b>VpcId</b>, <b>ZoneMappings.N.VSwitchId</b>, <b>ZoneMappings.N.ZoneId</b>, <b>TransitRouterId</b>, and <b>RegionId</b>.</description></item>
+        /// <item><description>If you do not have an Enterprise Edition transit router instance in the target region, you can create a VPC connection by specifying <b>VpcId</b>, <b>ZoneMappings.N.VSwitchId</b>, <b>ZoneMappings.N.ZoneId</b>, <b>CenId</b>, and <b>RegionId</b>. The system automatically creates an Enterprise Edition transit router instance when you create the VPC connection.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><b>CreateTransitRouterVpcAttachment</b> is an asynchronous operation. The system returns a VPC attachment ID before the VPC attachment is created. The creation task runs in the background. Call <a href="https://help.aliyun.com/document_detail/261222.html">ListTransitRouterVpcAttachments</a> to query the status of the VPC attachment.<list type="bullet">
-        /// <item><description>When the VPC attachment is in the <b>Attaching</b> state, the VPC attachment is being created. In this state, you can only query the VPC attachment and cannot execute other operations.</description></item>
-        /// <item><description>When the VPC attachment is in the <b>Attached</b> state, the VPC attachment is created.</description></item>
+        /// <item><description>The <b>CreateTransitRouterVpcAttachment</b> operation is asynchronous. After you call the operation, the system returns a VPC connection ID, but the VPC connection is not immediately created and the creation task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/261222.html">ListTransitRouterVpcAttachments</a> operation to query the status of the VPC connection.<list type="bullet">
+        /// <item><description>If the VPC connection is in the <b>Attaching</b> state, the VPC connection is being created. In this state, you can only query the VPC connection and cannot perform other operations.</description></item>
+        /// <item><description>If the VPC connection is in the <b>Attached</b> state, the VPC connection is created.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>After a VPC attachment is created, it does not associate with any transit router route table for route learning relationships or forwarding relationships by default.</description></item>
+        /// <item><description>After a VPC connection is created, it does not establish route learning or associated forwarding relationships with any transit router route tables by default.</description></item>
         /// </list>
         /// <h3>Before you begin</h3>
-        /// <para>Before you call this operation to create a VPC attachment, make sure that the following requirements are met:</para>
+        /// <para>Before you call this operation to create a VPC connection, make sure that the following conditions are met:</para>
         /// <list type="bullet">
-        /// <item><description>The VPC instance has at least one vSwitch instance with at least one available IP address in a zone supported by the Enterprise Edition transit router. For information about the regions and zones supported by Enterprise Edition transit routers, see <a href="https://help.aliyun.com/document_detail/181681.html">Regions and zones supported by Enterprise Edition transit routers</a>.</description></item>
-        /// <item><description>If you want to attach a VPC-connected instance that belongs to a different account, obtain cross-account authorization first. For more information, see <a href="https://help.aliyun.com/document_detail/181553.html">Cross-account VPC-connected instance authorization</a>.</description></item>
-        /// <item><description>Creating a VPC attachment incurs fees. Make sure that you understand the billing rules. For more information, see <a href="https://help.aliyun.com/document_detail/189836.html">Billing</a>.</description></item>
+        /// <item><description>The VPC has at least one vSwitch in a zone supported by the Enterprise Edition transit router, and the vSwitch has at least one idle IP address. For more information about the regions and zones supported by the Enterprise Edition transit router, see <a href="https://help.aliyun.com/document_detail/181681.html">Regions and zones supported by Enterprise Edition transit routers</a>.</description></item>
+        /// <item><description>If you want to connect a VPC-connected instance that belongs to another Alibaba Cloud account, you must first obtain cross-account authorization for the VPC-connected instance. For more information, see <a href="https://help.aliyun.com/document_detail/181553.html">Cross-account VPC-connected instance authorization</a>.</description></item>
+        /// <item><description>You are charged after a VPC connection is created. Make sure that you understand the billing rules. For more information, see <a href="https://help.aliyun.com/document_detail/189836.html">Billing overview</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -8362,30 +8362,30 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calls the CreateTransitRouterVpcAttachment operation to attach a Virtual Private Cloud (VPC) instance to an Enterprise Edition transit router instance to enable private network peering. After the attachment is created, the transit router instance helps you implement private network connectivity through forwarding and routing.</para>
+        /// <para>Connects a virtual private cloud (VPC) instance to a transit router instance. After the connection is established, the transit router instance helps you implement private network peering.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>You can create a VPC attachment for an Enterprise Edition transit router in two ways:<list type="bullet">
-        /// <item><description>If you have already created an Enterprise Edition transit router instance in the target region, specify <b>VpcId</b>, <b>ZoneMappings.N.VSwitchId</b>, <b>ZoneMappings.N.ZoneId</b>, <b>TransitRouterId</b>, and <b>RegionId</b> to create the VPC attachment.</description></item>
-        /// <item><description>If you have not created an Enterprise Edition transit router instance in the target region, specify <b>VpcId</b>, <b>ZoneMappings.N.VSwitchId</b>, <b>ZoneMappings.N.ZoneId</b>, <b>CenId</b>, and <b>RegionId</b> to create the VPC attachment. The system uses automatic creation to create an Enterprise Edition transit router instance when you create the VPC attachment.</description></item>
+        /// <item><description>You can create a VPC connection on an Enterprise Edition transit router by using one of the following methods:<list type="bullet">
+        /// <item><description>If you have already created an Enterprise Edition transit router instance in the target region, you can create a VPC connection by specifying <b>VpcId</b>, <b>ZoneMappings.N.VSwitchId</b>, <b>ZoneMappings.N.ZoneId</b>, <b>TransitRouterId</b>, and <b>RegionId</b>.</description></item>
+        /// <item><description>If you do not have an Enterprise Edition transit router instance in the target region, you can create a VPC connection by specifying <b>VpcId</b>, <b>ZoneMappings.N.VSwitchId</b>, <b>ZoneMappings.N.ZoneId</b>, <b>CenId</b>, and <b>RegionId</b>. The system automatically creates an Enterprise Edition transit router instance when you create the VPC connection.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><b>CreateTransitRouterVpcAttachment</b> is an asynchronous operation. The system returns a VPC attachment ID before the VPC attachment is created. The creation task runs in the background. Call <a href="https://help.aliyun.com/document_detail/261222.html">ListTransitRouterVpcAttachments</a> to query the status of the VPC attachment.<list type="bullet">
-        /// <item><description>When the VPC attachment is in the <b>Attaching</b> state, the VPC attachment is being created. In this state, you can only query the VPC attachment and cannot execute other operations.</description></item>
-        /// <item><description>When the VPC attachment is in the <b>Attached</b> state, the VPC attachment is created.</description></item>
+        /// <item><description>The <b>CreateTransitRouterVpcAttachment</b> operation is asynchronous. After you call the operation, the system returns a VPC connection ID, but the VPC connection is not immediately created and the creation task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/261222.html">ListTransitRouterVpcAttachments</a> operation to query the status of the VPC connection.<list type="bullet">
+        /// <item><description>If the VPC connection is in the <b>Attaching</b> state, the VPC connection is being created. In this state, you can only query the VPC connection and cannot perform other operations.</description></item>
+        /// <item><description>If the VPC connection is in the <b>Attached</b> state, the VPC connection is created.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>After a VPC attachment is created, it does not associate with any transit router route table for route learning relationships or forwarding relationships by default.</description></item>
+        /// <item><description>After a VPC connection is created, it does not establish route learning or associated forwarding relationships with any transit router route tables by default.</description></item>
         /// </list>
         /// <h3>Before you begin</h3>
-        /// <para>Before you call this operation to create a VPC attachment, make sure that the following requirements are met:</para>
+        /// <para>Before you call this operation to create a VPC connection, make sure that the following conditions are met:</para>
         /// <list type="bullet">
-        /// <item><description>The VPC instance has at least one vSwitch instance with at least one available IP address in a zone supported by the Enterprise Edition transit router. For information about the regions and zones supported by Enterprise Edition transit routers, see <a href="https://help.aliyun.com/document_detail/181681.html">Regions and zones supported by Enterprise Edition transit routers</a>.</description></item>
-        /// <item><description>If you want to attach a VPC-connected instance that belongs to a different account, obtain cross-account authorization first. For more information, see <a href="https://help.aliyun.com/document_detail/181553.html">Cross-account VPC-connected instance authorization</a>.</description></item>
-        /// <item><description>Creating a VPC attachment incurs fees. Make sure that you understand the billing rules. For more information, see <a href="https://help.aliyun.com/document_detail/189836.html">Billing</a>.</description></item>
+        /// <item><description>The VPC has at least one vSwitch in a zone supported by the Enterprise Edition transit router, and the vSwitch has at least one idle IP address. For more information about the regions and zones supported by the Enterprise Edition transit router, see <a href="https://help.aliyun.com/document_detail/181681.html">Regions and zones supported by Enterprise Edition transit routers</a>.</description></item>
+        /// <item><description>If you want to connect a VPC-connected instance that belongs to another Alibaba Cloud account, you must first obtain cross-account authorization for the VPC-connected instance. For more information, see <a href="https://help.aliyun.com/document_detail/181553.html">Cross-account VPC-connected instance authorization</a>.</description></item>
+        /// <item><description>You are charged after a VPC connection is created. Make sure that you understand the billing rules. For more information, see <a href="https://help.aliyun.com/document_detail/189836.html">Billing overview</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -8510,30 +8510,30 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calls the CreateTransitRouterVpcAttachment operation to attach a Virtual Private Cloud (VPC) instance to an Enterprise Edition transit router instance to enable private network peering. After the attachment is created, the transit router instance helps you implement private network connectivity through forwarding and routing.</para>
+        /// <para>Connects a virtual private cloud (VPC) instance to a transit router instance. After the connection is established, the transit router instance helps you implement private network peering.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>You can create a VPC attachment for an Enterprise Edition transit router in two ways:<list type="bullet">
-        /// <item><description>If you have already created an Enterprise Edition transit router instance in the target region, specify <b>VpcId</b>, <b>ZoneMappings.N.VSwitchId</b>, <b>ZoneMappings.N.ZoneId</b>, <b>TransitRouterId</b>, and <b>RegionId</b> to create the VPC attachment.</description></item>
-        /// <item><description>If you have not created an Enterprise Edition transit router instance in the target region, specify <b>VpcId</b>, <b>ZoneMappings.N.VSwitchId</b>, <b>ZoneMappings.N.ZoneId</b>, <b>CenId</b>, and <b>RegionId</b> to create the VPC attachment. The system uses automatic creation to create an Enterprise Edition transit router instance when you create the VPC attachment.</description></item>
+        /// <item><description>You can create a VPC connection on an Enterprise Edition transit router by using one of the following methods:<list type="bullet">
+        /// <item><description>If you have already created an Enterprise Edition transit router instance in the target region, you can create a VPC connection by specifying <b>VpcId</b>, <b>ZoneMappings.N.VSwitchId</b>, <b>ZoneMappings.N.ZoneId</b>, <b>TransitRouterId</b>, and <b>RegionId</b>.</description></item>
+        /// <item><description>If you do not have an Enterprise Edition transit router instance in the target region, you can create a VPC connection by specifying <b>VpcId</b>, <b>ZoneMappings.N.VSwitchId</b>, <b>ZoneMappings.N.ZoneId</b>, <b>CenId</b>, and <b>RegionId</b>. The system automatically creates an Enterprise Edition transit router instance when you create the VPC connection.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><b>CreateTransitRouterVpcAttachment</b> is an asynchronous operation. The system returns a VPC attachment ID before the VPC attachment is created. The creation task runs in the background. Call <a href="https://help.aliyun.com/document_detail/261222.html">ListTransitRouterVpcAttachments</a> to query the status of the VPC attachment.<list type="bullet">
-        /// <item><description>When the VPC attachment is in the <b>Attaching</b> state, the VPC attachment is being created. In this state, you can only query the VPC attachment and cannot execute other operations.</description></item>
-        /// <item><description>When the VPC attachment is in the <b>Attached</b> state, the VPC attachment is created.</description></item>
+        /// <item><description>The <b>CreateTransitRouterVpcAttachment</b> operation is asynchronous. After you call the operation, the system returns a VPC connection ID, but the VPC connection is not immediately created and the creation task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/261222.html">ListTransitRouterVpcAttachments</a> operation to query the status of the VPC connection.<list type="bullet">
+        /// <item><description>If the VPC connection is in the <b>Attaching</b> state, the VPC connection is being created. In this state, you can only query the VPC connection and cannot perform other operations.</description></item>
+        /// <item><description>If the VPC connection is in the <b>Attached</b> state, the VPC connection is created.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>After a VPC attachment is created, it does not associate with any transit router route table for route learning relationships or forwarding relationships by default.</description></item>
+        /// <item><description>After a VPC connection is created, it does not establish route learning or associated forwarding relationships with any transit router route tables by default.</description></item>
         /// </list>
         /// <h3>Before you begin</h3>
-        /// <para>Before you call this operation to create a VPC attachment, make sure that the following requirements are met:</para>
+        /// <para>Before you call this operation to create a VPC connection, make sure that the following conditions are met:</para>
         /// <list type="bullet">
-        /// <item><description>The VPC instance has at least one vSwitch instance with at least one available IP address in a zone supported by the Enterprise Edition transit router. For information about the regions and zones supported by Enterprise Edition transit routers, see <a href="https://help.aliyun.com/document_detail/181681.html">Regions and zones supported by Enterprise Edition transit routers</a>.</description></item>
-        /// <item><description>If you want to attach a VPC-connected instance that belongs to a different account, obtain cross-account authorization first. For more information, see <a href="https://help.aliyun.com/document_detail/181553.html">Cross-account VPC-connected instance authorization</a>.</description></item>
-        /// <item><description>Creating a VPC attachment incurs fees. Make sure that you understand the billing rules. For more information, see <a href="https://help.aliyun.com/document_detail/189836.html">Billing</a>.</description></item>
+        /// <item><description>The VPC has at least one vSwitch in a zone supported by the Enterprise Edition transit router, and the vSwitch has at least one idle IP address. For more information about the regions and zones supported by the Enterprise Edition transit router, see <a href="https://help.aliyun.com/document_detail/181681.html">Regions and zones supported by Enterprise Edition transit routers</a>.</description></item>
+        /// <item><description>If you want to connect a VPC-connected instance that belongs to another Alibaba Cloud account, you must first obtain cross-account authorization for the VPC-connected instance. For more information, see <a href="https://help.aliyun.com/document_detail/181553.html">Cross-account VPC-connected instance authorization</a>.</description></item>
+        /// <item><description>You are charged after a VPC connection is created. Make sure that you understand the billing rules. For more information, see <a href="https://help.aliyun.com/document_detail/189836.html">Billing overview</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -8552,30 +8552,30 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calls the CreateTransitRouterVpcAttachment operation to attach a Virtual Private Cloud (VPC) instance to an Enterprise Edition transit router instance to enable private network peering. After the attachment is created, the transit router instance helps you implement private network connectivity through forwarding and routing.</para>
+        /// <para>Connects a virtual private cloud (VPC) instance to a transit router instance. After the connection is established, the transit router instance helps you implement private network peering.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>You can create a VPC attachment for an Enterprise Edition transit router in two ways:<list type="bullet">
-        /// <item><description>If you have already created an Enterprise Edition transit router instance in the target region, specify <b>VpcId</b>, <b>ZoneMappings.N.VSwitchId</b>, <b>ZoneMappings.N.ZoneId</b>, <b>TransitRouterId</b>, and <b>RegionId</b> to create the VPC attachment.</description></item>
-        /// <item><description>If you have not created an Enterprise Edition transit router instance in the target region, specify <b>VpcId</b>, <b>ZoneMappings.N.VSwitchId</b>, <b>ZoneMappings.N.ZoneId</b>, <b>CenId</b>, and <b>RegionId</b> to create the VPC attachment. The system uses automatic creation to create an Enterprise Edition transit router instance when you create the VPC attachment.</description></item>
+        /// <item><description>You can create a VPC connection on an Enterprise Edition transit router by using one of the following methods:<list type="bullet">
+        /// <item><description>If you have already created an Enterprise Edition transit router instance in the target region, you can create a VPC connection by specifying <b>VpcId</b>, <b>ZoneMappings.N.VSwitchId</b>, <b>ZoneMappings.N.ZoneId</b>, <b>TransitRouterId</b>, and <b>RegionId</b>.</description></item>
+        /// <item><description>If you do not have an Enterprise Edition transit router instance in the target region, you can create a VPC connection by specifying <b>VpcId</b>, <b>ZoneMappings.N.VSwitchId</b>, <b>ZoneMappings.N.ZoneId</b>, <b>CenId</b>, and <b>RegionId</b>. The system automatically creates an Enterprise Edition transit router instance when you create the VPC connection.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><b>CreateTransitRouterVpcAttachment</b> is an asynchronous operation. The system returns a VPC attachment ID before the VPC attachment is created. The creation task runs in the background. Call <a href="https://help.aliyun.com/document_detail/261222.html">ListTransitRouterVpcAttachments</a> to query the status of the VPC attachment.<list type="bullet">
-        /// <item><description>When the VPC attachment is in the <b>Attaching</b> state, the VPC attachment is being created. In this state, you can only query the VPC attachment and cannot execute other operations.</description></item>
-        /// <item><description>When the VPC attachment is in the <b>Attached</b> state, the VPC attachment is created.</description></item>
+        /// <item><description>The <b>CreateTransitRouterVpcAttachment</b> operation is asynchronous. After you call the operation, the system returns a VPC connection ID, but the VPC connection is not immediately created and the creation task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/261222.html">ListTransitRouterVpcAttachments</a> operation to query the status of the VPC connection.<list type="bullet">
+        /// <item><description>If the VPC connection is in the <b>Attaching</b> state, the VPC connection is being created. In this state, you can only query the VPC connection and cannot perform other operations.</description></item>
+        /// <item><description>If the VPC connection is in the <b>Attached</b> state, the VPC connection is created.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>After a VPC attachment is created, it does not associate with any transit router route table for route learning relationships or forwarding relationships by default.</description></item>
+        /// <item><description>After a VPC connection is created, it does not establish route learning or associated forwarding relationships with any transit router route tables by default.</description></item>
         /// </list>
         /// <h3>Before you begin</h3>
-        /// <para>Before you call this operation to create a VPC attachment, make sure that the following requirements are met:</para>
+        /// <para>Before you call this operation to create a VPC connection, make sure that the following conditions are met:</para>
         /// <list type="bullet">
-        /// <item><description>The VPC instance has at least one vSwitch instance with at least one available IP address in a zone supported by the Enterprise Edition transit router. For information about the regions and zones supported by Enterprise Edition transit routers, see <a href="https://help.aliyun.com/document_detail/181681.html">Regions and zones supported by Enterprise Edition transit routers</a>.</description></item>
-        /// <item><description>If you want to attach a VPC-connected instance that belongs to a different account, obtain cross-account authorization first. For more information, see <a href="https://help.aliyun.com/document_detail/181553.html">Cross-account VPC-connected instance authorization</a>.</description></item>
-        /// <item><description>Creating a VPC attachment incurs fees. Make sure that you understand the billing rules. For more information, see <a href="https://help.aliyun.com/document_detail/189836.html">Billing</a>.</description></item>
+        /// <item><description>The VPC has at least one vSwitch in a zone supported by the Enterprise Edition transit router, and the vSwitch has at least one idle IP address. For more information about the regions and zones supported by the Enterprise Edition transit router, see <a href="https://help.aliyun.com/document_detail/181681.html">Regions and zones supported by Enterprise Edition transit routers</a>.</description></item>
+        /// <item><description>If you want to connect a VPC-connected instance that belongs to another Alibaba Cloud account, you must first obtain cross-account authorization for the VPC-connected instance. For more information, see <a href="https://help.aliyun.com/document_detail/181553.html">Cross-account VPC-connected instance authorization</a>.</description></item>
+        /// <item><description>You are charged after a VPC connection is created. Make sure that you understand the billing rules. For more information, see <a href="https://help.aliyun.com/document_detail/189836.html">Billing overview</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -8594,20 +8594,20 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Transit routers support connections to IPsec connections of VPN gateways. An on-premises data center can directly connect to a transit router through an IPsec connection, and then communicate with other networks through the transit router. Calls the CreateTransitRouterVpnAttachment operation to create a VPN connection.</para>
+        /// <para>Creates a VPN connection. Transit routers support IPsec connections to VPN gateways. You can connect an on-premises data center directly to a transit router through an IPsec connection and use the transit router to establish network connectivity with other networks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>After a VPN connection is created, the VPN connection does not establish route learning or association forwarding relationships with any transit router route table by default.</description></item>
-        /// <item><description>When you call the <c>CreateTransitRouterVpnAttachment</c> operation, if you specify values for the <b>CenId</b> and <b>RegionId</b> parameters, you do not need to specify the <b>TransitRouterId</b> parameter. If you specify values for the <b>TransitRouterId</b> and <b>RegionId</b> parameters, you do not need to specify the <b>CenId</b> parameter.</description></item>
+        /// <item><description>After a VPN connection is created, the VPN connection does not establish route learning or associated forwarding relationships with any transit router route tables by default.</description></item>
+        /// <item><description>When you call the <c>CreateTransitRouterVpnAttachment</c> operation, if you specify the <b>CenId</b> and <b>RegionId</b> parameters, you do not need to specify the <b>TransitRouterId</b> parameter. If you specify the <b>TransitRouterId</b> and <b>RegionId</b> parameters, you do not need to specify the <b>CenId</b> parameter.</description></item>
         /// </list>
         /// <h3>Before you begin</h3>
         /// <list type="bullet">
-        /// <item><description>Before you create a VPN connection, make sure that you have created an IPsec connection in the region where the transit router instance resides and that the IPsec connection is not bindeded to any resource. For more information, see <a href="https://help.aliyun.com/document_detail/442455.html">CreateVpnAttachment</a>.</description></item>
-        /// <item><description>If the transit router instance needs to connect to an IPsec connection that belongs to a different Alibaba Cloud account, make sure that the IPsec connection has been authorized to the transit router instance. For more information, see <a href="https://help.aliyun.com/document_detail/417520.html">GrantInstanceToTransitRouter</a>.</description></item>
-        /// <item><description>Before you create a VPN connection, make sure that you have configured the TR CIDR block for the transit router. For more information, see <a href="https://help.aliyun.com/document_detail/468230.html">CreateTransitRouterCidr</a>.</description></item>
+        /// <item><description>Before you create a VPN connection, make sure that you have created an IPsec connection in the region where the transit router is deployed and that the IPsec connection is not associated with any resources. For more information, see <a href="https://api.aliyun.com/document/Vpc/2016-04-28/CreateVpnAttachment">CreateVpnAttachment</a>.</description></item>
+        /// <item><description>If the transit router needs to connect to an IPsec connection that belongs to a different Alibaba Cloud account, make sure that the IPsec connection is authorized to the transit router. For more information, see <a href="https://help.aliyun.com/document_detail/417520.html">GrantInstanceToTransitRouter</a>.</description></item>
+        /// <item><description>Before you create a VPN connection, make sure that you have configured the CIDR block of the transit router. For more information, see <a href="https://help.aliyun.com/document_detail/468230.html">CreateTransitRouterCidr</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -8714,20 +8714,20 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Transit routers support connections to IPsec connections of VPN gateways. An on-premises data center can directly connect to a transit router through an IPsec connection, and then communicate with other networks through the transit router. Calls the CreateTransitRouterVpnAttachment operation to create a VPN connection.</para>
+        /// <para>Creates a VPN connection. Transit routers support IPsec connections to VPN gateways. You can connect an on-premises data center directly to a transit router through an IPsec connection and use the transit router to establish network connectivity with other networks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>After a VPN connection is created, the VPN connection does not establish route learning or association forwarding relationships with any transit router route table by default.</description></item>
-        /// <item><description>When you call the <c>CreateTransitRouterVpnAttachment</c> operation, if you specify values for the <b>CenId</b> and <b>RegionId</b> parameters, you do not need to specify the <b>TransitRouterId</b> parameter. If you specify values for the <b>TransitRouterId</b> and <b>RegionId</b> parameters, you do not need to specify the <b>CenId</b> parameter.</description></item>
+        /// <item><description>After a VPN connection is created, the VPN connection does not establish route learning or associated forwarding relationships with any transit router route tables by default.</description></item>
+        /// <item><description>When you call the <c>CreateTransitRouterVpnAttachment</c> operation, if you specify the <b>CenId</b> and <b>RegionId</b> parameters, you do not need to specify the <b>TransitRouterId</b> parameter. If you specify the <b>TransitRouterId</b> and <b>RegionId</b> parameters, you do not need to specify the <b>CenId</b> parameter.</description></item>
         /// </list>
         /// <h3>Before you begin</h3>
         /// <list type="bullet">
-        /// <item><description>Before you create a VPN connection, make sure that you have created an IPsec connection in the region where the transit router instance resides and that the IPsec connection is not bindeded to any resource. For more information, see <a href="https://help.aliyun.com/document_detail/442455.html">CreateVpnAttachment</a>.</description></item>
-        /// <item><description>If the transit router instance needs to connect to an IPsec connection that belongs to a different Alibaba Cloud account, make sure that the IPsec connection has been authorized to the transit router instance. For more information, see <a href="https://help.aliyun.com/document_detail/417520.html">GrantInstanceToTransitRouter</a>.</description></item>
-        /// <item><description>Before you create a VPN connection, make sure that you have configured the TR CIDR block for the transit router. For more information, see <a href="https://help.aliyun.com/document_detail/468230.html">CreateTransitRouterCidr</a>.</description></item>
+        /// <item><description>Before you create a VPN connection, make sure that you have created an IPsec connection in the region where the transit router is deployed and that the IPsec connection is not associated with any resources. For more information, see <a href="https://api.aliyun.com/document/Vpc/2016-04-28/CreateVpnAttachment">CreateVpnAttachment</a>.</description></item>
+        /// <item><description>If the transit router needs to connect to an IPsec connection that belongs to a different Alibaba Cloud account, make sure that the IPsec connection is authorized to the transit router. For more information, see <a href="https://help.aliyun.com/document_detail/417520.html">GrantInstanceToTransitRouter</a>.</description></item>
+        /// <item><description>Before you create a VPN connection, make sure that you have configured the CIDR block of the transit router. For more information, see <a href="https://help.aliyun.com/document_detail/468230.html">CreateTransitRouterCidr</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -8834,20 +8834,20 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Transit routers support connections to IPsec connections of VPN gateways. An on-premises data center can directly connect to a transit router through an IPsec connection, and then communicate with other networks through the transit router. Calls the CreateTransitRouterVpnAttachment operation to create a VPN connection.</para>
+        /// <para>Creates a VPN connection. Transit routers support IPsec connections to VPN gateways. You can connect an on-premises data center directly to a transit router through an IPsec connection and use the transit router to establish network connectivity with other networks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>After a VPN connection is created, the VPN connection does not establish route learning or association forwarding relationships with any transit router route table by default.</description></item>
-        /// <item><description>When you call the <c>CreateTransitRouterVpnAttachment</c> operation, if you specify values for the <b>CenId</b> and <b>RegionId</b> parameters, you do not need to specify the <b>TransitRouterId</b> parameter. If you specify values for the <b>TransitRouterId</b> and <b>RegionId</b> parameters, you do not need to specify the <b>CenId</b> parameter.</description></item>
+        /// <item><description>After a VPN connection is created, the VPN connection does not establish route learning or associated forwarding relationships with any transit router route tables by default.</description></item>
+        /// <item><description>When you call the <c>CreateTransitRouterVpnAttachment</c> operation, if you specify the <b>CenId</b> and <b>RegionId</b> parameters, you do not need to specify the <b>TransitRouterId</b> parameter. If you specify the <b>TransitRouterId</b> and <b>RegionId</b> parameters, you do not need to specify the <b>CenId</b> parameter.</description></item>
         /// </list>
         /// <h3>Before you begin</h3>
         /// <list type="bullet">
-        /// <item><description>Before you create a VPN connection, make sure that you have created an IPsec connection in the region where the transit router instance resides and that the IPsec connection is not bindeded to any resource. For more information, see <a href="https://help.aliyun.com/document_detail/442455.html">CreateVpnAttachment</a>.</description></item>
-        /// <item><description>If the transit router instance needs to connect to an IPsec connection that belongs to a different Alibaba Cloud account, make sure that the IPsec connection has been authorized to the transit router instance. For more information, see <a href="https://help.aliyun.com/document_detail/417520.html">GrantInstanceToTransitRouter</a>.</description></item>
-        /// <item><description>Before you create a VPN connection, make sure that you have configured the TR CIDR block for the transit router. For more information, see <a href="https://help.aliyun.com/document_detail/468230.html">CreateTransitRouterCidr</a>.</description></item>
+        /// <item><description>Before you create a VPN connection, make sure that you have created an IPsec connection in the region where the transit router is deployed and that the IPsec connection is not associated with any resources. For more information, see <a href="https://api.aliyun.com/document/Vpc/2016-04-28/CreateVpnAttachment">CreateVpnAttachment</a>.</description></item>
+        /// <item><description>If the transit router needs to connect to an IPsec connection that belongs to a different Alibaba Cloud account, make sure that the IPsec connection is authorized to the transit router. For more information, see <a href="https://help.aliyun.com/document_detail/417520.html">GrantInstanceToTransitRouter</a>.</description></item>
+        /// <item><description>Before you create a VPN connection, make sure that you have configured the CIDR block of the transit router. For more information, see <a href="https://help.aliyun.com/document_detail/468230.html">CreateTransitRouterCidr</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -8866,20 +8866,20 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Transit routers support connections to IPsec connections of VPN gateways. An on-premises data center can directly connect to a transit router through an IPsec connection, and then communicate with other networks through the transit router. Calls the CreateTransitRouterVpnAttachment operation to create a VPN connection.</para>
+        /// <para>Creates a VPN connection. Transit routers support IPsec connections to VPN gateways. You can connect an on-premises data center directly to a transit router through an IPsec connection and use the transit router to establish network connectivity with other networks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>After a VPN connection is created, the VPN connection does not establish route learning or association forwarding relationships with any transit router route table by default.</description></item>
-        /// <item><description>When you call the <c>CreateTransitRouterVpnAttachment</c> operation, if you specify values for the <b>CenId</b> and <b>RegionId</b> parameters, you do not need to specify the <b>TransitRouterId</b> parameter. If you specify values for the <b>TransitRouterId</b> and <b>RegionId</b> parameters, you do not need to specify the <b>CenId</b> parameter.</description></item>
+        /// <item><description>After a VPN connection is created, the VPN connection does not establish route learning or associated forwarding relationships with any transit router route tables by default.</description></item>
+        /// <item><description>When you call the <c>CreateTransitRouterVpnAttachment</c> operation, if you specify the <b>CenId</b> and <b>RegionId</b> parameters, you do not need to specify the <b>TransitRouterId</b> parameter. If you specify the <b>TransitRouterId</b> and <b>RegionId</b> parameters, you do not need to specify the <b>CenId</b> parameter.</description></item>
         /// </list>
         /// <h3>Before you begin</h3>
         /// <list type="bullet">
-        /// <item><description>Before you create a VPN connection, make sure that you have created an IPsec connection in the region where the transit router instance resides and that the IPsec connection is not bindeded to any resource. For more information, see <a href="https://help.aliyun.com/document_detail/442455.html">CreateVpnAttachment</a>.</description></item>
-        /// <item><description>If the transit router instance needs to connect to an IPsec connection that belongs to a different Alibaba Cloud account, make sure that the IPsec connection has been authorized to the transit router instance. For more information, see <a href="https://help.aliyun.com/document_detail/417520.html">GrantInstanceToTransitRouter</a>.</description></item>
-        /// <item><description>Before you create a VPN connection, make sure that you have configured the TR CIDR block for the transit router. For more information, see <a href="https://help.aliyun.com/document_detail/468230.html">CreateTransitRouterCidr</a>.</description></item>
+        /// <item><description>Before you create a VPN connection, make sure that you have created an IPsec connection in the region where the transit router is deployed and that the IPsec connection is not associated with any resources. For more information, see <a href="https://api.aliyun.com/document/Vpc/2016-04-28/CreateVpnAttachment">CreateVpnAttachment</a>.</description></item>
+        /// <item><description>If the transit router needs to connect to an IPsec connection that belongs to a different Alibaba Cloud account, make sure that the IPsec connection is authorized to the transit router. For more information, see <a href="https://help.aliyun.com/document_detail/417520.html">GrantInstanceToTransitRouter</a>.</description></item>
+        /// <item><description>Before you create a VPN connection, make sure that you have configured the CIDR block of the transit router. For more information, see <a href="https://help.aliyun.com/document_detail/468230.html">CreateTransitRouterCidr</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -9115,26 +9115,26 @@ namespace AlibabaCloud.SDK.Cbn20170912
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><em>DeleteCen</em>* is an asynchronous operation. After you send a request, the system returns a <b>RequestId</b>, but the CEN instance is not yet deleted. The deletion task continues to run in the background. You can call the <b>DescribeCens</b> operation to query the status of the CEN instance. </para>
+        /// <para>The <b>DeleteCen</b> operation is asynchronous. The system returns a <b>RequestId</b>, but the Cloud Enterprise Network (CEN) instance is not immediately deleted. The deletion task continues to run in the background. You can call the <b>DescribeCens</b> operation to query the status of the CEN instance. </para>
         /// <list type="bullet">
-        /// <item><description>If the CEN instance is in the <b>Deleting</b> state, the CEN instance is being deleted. In this state, you can only query the CEN instance. You cannot perform other operations on it.</description></item>
-        /// <item><description>If the CEN instance cannot be found, the CEN instance is deleted.</description></item>
+        /// <item><description>If the CEN instance is in the <b>Deleting</b> state, the instance is being deleted. In this state, you can only query the instance and cannot perform other operations.</description></item>
+        /// <item><description>If the specified CEN instance cannot be queried, the instance is deleted.</description></item>
         /// </list>
         /// <h3>Before you begin</h3>
-        /// <para>Before you delete a CEN instance, make sure that no bandwidth plans exist under the CEN instance, and that no network instance connections or custom route tables exist under the transit routers of the CEN instance:</para>
+        /// <para>Before you delete a CEN instance, make sure that no bandwidth plans are associated with the CEN instance, and no network instance connections or custom route tables exist on the transit routers of the CEN instance:</para>
         /// <list type="bullet">
-        /// <item><description>To delete network instance connections, see:<list type="bullet">
+        /// <item><description>To delete network instance connections, refer to:<list type="bullet">
         /// <item><description><a href="https://help.aliyun.com/document_detail/261220.html">DeleteTransitRouterVpcAttachment</a></description></item>
         /// <item><description><a href="https://help.aliyun.com/document_detail/261223.html">DeleteTransitRouterVbrAttachment</a></description></item>
-        /// <item><description><a href="https://help.aliyun.com/document_detail/443992.html">DeleteTransitRouterVpnAttachment</a></description></item>
+        /// <item><description><a href="https://api.aliyun.com/document/Cbn/2017-09-12/DeleteTransitRouterVpnAttachment">DeleteTransitRouterVpnAttachment</a></description></item>
         /// <item><description><a href="https://help.aliyun.com/document_detail/261227.html">DeleteTransitRouterPeerAttachment</a><remarks>
-        /// <para>To delete network instance connections under a Basic Edition transit router, see <a href="https://help.aliyun.com/document_detail/65915.html">DetachCenChildInstance</a>.</para>
+        /// <para>To delete a network instance connection on a Basic Edition transit router, refer to <a href="https://help.aliyun.com/document_detail/65915.html">DetachCenChildInstance</a>.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>To delete custom route tables of an Enterprise Edition transit router, see <a href="https://help.aliyun.com/document_detail/261235.html">DeleteTransitRouterRouteTable</a>.</description></item>
-        /// <item><description>To disassociate a bandwidth plan from a CEN instance, see <a href="https://help.aliyun.com/document_detail/65935.html">UnassociateCenBandwidthPackage</a>.</description></item>
+        /// <item><description>To delete a custom route table on an Enterprise Edition transit router, refer to <a href="https://help.aliyun.com/document_detail/261235.html">DeleteTransitRouterRouteTable</a>.</description></item>
+        /// <item><description>To disassociate a bandwidth plan from a CEN instance, refer to <a href="https://help.aliyun.com/document_detail/65935.html">UnassociateCenBandwidthPackage</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -9198,26 +9198,26 @@ namespace AlibabaCloud.SDK.Cbn20170912
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><em>DeleteCen</em>* is an asynchronous operation. After you send a request, the system returns a <b>RequestId</b>, but the CEN instance is not yet deleted. The deletion task continues to run in the background. You can call the <b>DescribeCens</b> operation to query the status of the CEN instance. </para>
+        /// <para>The <b>DeleteCen</b> operation is asynchronous. The system returns a <b>RequestId</b>, but the Cloud Enterprise Network (CEN) instance is not immediately deleted. The deletion task continues to run in the background. You can call the <b>DescribeCens</b> operation to query the status of the CEN instance. </para>
         /// <list type="bullet">
-        /// <item><description>If the CEN instance is in the <b>Deleting</b> state, the CEN instance is being deleted. In this state, you can only query the CEN instance. You cannot perform other operations on it.</description></item>
-        /// <item><description>If the CEN instance cannot be found, the CEN instance is deleted.</description></item>
+        /// <item><description>If the CEN instance is in the <b>Deleting</b> state, the instance is being deleted. In this state, you can only query the instance and cannot perform other operations.</description></item>
+        /// <item><description>If the specified CEN instance cannot be queried, the instance is deleted.</description></item>
         /// </list>
         /// <h3>Before you begin</h3>
-        /// <para>Before you delete a CEN instance, make sure that no bandwidth plans exist under the CEN instance, and that no network instance connections or custom route tables exist under the transit routers of the CEN instance:</para>
+        /// <para>Before you delete a CEN instance, make sure that no bandwidth plans are associated with the CEN instance, and no network instance connections or custom route tables exist on the transit routers of the CEN instance:</para>
         /// <list type="bullet">
-        /// <item><description>To delete network instance connections, see:<list type="bullet">
+        /// <item><description>To delete network instance connections, refer to:<list type="bullet">
         /// <item><description><a href="https://help.aliyun.com/document_detail/261220.html">DeleteTransitRouterVpcAttachment</a></description></item>
         /// <item><description><a href="https://help.aliyun.com/document_detail/261223.html">DeleteTransitRouterVbrAttachment</a></description></item>
-        /// <item><description><a href="https://help.aliyun.com/document_detail/443992.html">DeleteTransitRouterVpnAttachment</a></description></item>
+        /// <item><description><a href="https://api.aliyun.com/document/Cbn/2017-09-12/DeleteTransitRouterVpnAttachment">DeleteTransitRouterVpnAttachment</a></description></item>
         /// <item><description><a href="https://help.aliyun.com/document_detail/261227.html">DeleteTransitRouterPeerAttachment</a><remarks>
-        /// <para>To delete network instance connections under a Basic Edition transit router, see <a href="https://help.aliyun.com/document_detail/65915.html">DetachCenChildInstance</a>.</para>
+        /// <para>To delete a network instance connection on a Basic Edition transit router, refer to <a href="https://help.aliyun.com/document_detail/65915.html">DetachCenChildInstance</a>.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>To delete custom route tables of an Enterprise Edition transit router, see <a href="https://help.aliyun.com/document_detail/261235.html">DeleteTransitRouterRouteTable</a>.</description></item>
-        /// <item><description>To disassociate a bandwidth plan from a CEN instance, see <a href="https://help.aliyun.com/document_detail/65935.html">UnassociateCenBandwidthPackage</a>.</description></item>
+        /// <item><description>To delete a custom route table on an Enterprise Edition transit router, refer to <a href="https://help.aliyun.com/document_detail/261235.html">DeleteTransitRouterRouteTable</a>.</description></item>
+        /// <item><description>To disassociate a bandwidth plan from a CEN instance, refer to <a href="https://help.aliyun.com/document_detail/65935.html">UnassociateCenBandwidthPackage</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -9281,26 +9281,26 @@ namespace AlibabaCloud.SDK.Cbn20170912
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><em>DeleteCen</em>* is an asynchronous operation. After you send a request, the system returns a <b>RequestId</b>, but the CEN instance is not yet deleted. The deletion task continues to run in the background. You can call the <b>DescribeCens</b> operation to query the status of the CEN instance. </para>
+        /// <para>The <b>DeleteCen</b> operation is asynchronous. The system returns a <b>RequestId</b>, but the Cloud Enterprise Network (CEN) instance is not immediately deleted. The deletion task continues to run in the background. You can call the <b>DescribeCens</b> operation to query the status of the CEN instance. </para>
         /// <list type="bullet">
-        /// <item><description>If the CEN instance is in the <b>Deleting</b> state, the CEN instance is being deleted. In this state, you can only query the CEN instance. You cannot perform other operations on it.</description></item>
-        /// <item><description>If the CEN instance cannot be found, the CEN instance is deleted.</description></item>
+        /// <item><description>If the CEN instance is in the <b>Deleting</b> state, the instance is being deleted. In this state, you can only query the instance and cannot perform other operations.</description></item>
+        /// <item><description>If the specified CEN instance cannot be queried, the instance is deleted.</description></item>
         /// </list>
         /// <h3>Before you begin</h3>
-        /// <para>Before you delete a CEN instance, make sure that no bandwidth plans exist under the CEN instance, and that no network instance connections or custom route tables exist under the transit routers of the CEN instance:</para>
+        /// <para>Before you delete a CEN instance, make sure that no bandwidth plans are associated with the CEN instance, and no network instance connections or custom route tables exist on the transit routers of the CEN instance:</para>
         /// <list type="bullet">
-        /// <item><description>To delete network instance connections, see:<list type="bullet">
+        /// <item><description>To delete network instance connections, refer to:<list type="bullet">
         /// <item><description><a href="https://help.aliyun.com/document_detail/261220.html">DeleteTransitRouterVpcAttachment</a></description></item>
         /// <item><description><a href="https://help.aliyun.com/document_detail/261223.html">DeleteTransitRouterVbrAttachment</a></description></item>
-        /// <item><description><a href="https://help.aliyun.com/document_detail/443992.html">DeleteTransitRouterVpnAttachment</a></description></item>
+        /// <item><description><a href="https://api.aliyun.com/document/Cbn/2017-09-12/DeleteTransitRouterVpnAttachment">DeleteTransitRouterVpnAttachment</a></description></item>
         /// <item><description><a href="https://help.aliyun.com/document_detail/261227.html">DeleteTransitRouterPeerAttachment</a><remarks>
-        /// <para>To delete network instance connections under a Basic Edition transit router, see <a href="https://help.aliyun.com/document_detail/65915.html">DetachCenChildInstance</a>.</para>
+        /// <para>To delete a network instance connection on a Basic Edition transit router, refer to <a href="https://help.aliyun.com/document_detail/65915.html">DetachCenChildInstance</a>.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>To delete custom route tables of an Enterprise Edition transit router, see <a href="https://help.aliyun.com/document_detail/261235.html">DeleteTransitRouterRouteTable</a>.</description></item>
-        /// <item><description>To disassociate a bandwidth plan from a CEN instance, see <a href="https://help.aliyun.com/document_detail/65935.html">UnassociateCenBandwidthPackage</a>.</description></item>
+        /// <item><description>To delete a custom route table on an Enterprise Edition transit router, refer to <a href="https://help.aliyun.com/document_detail/261235.html">DeleteTransitRouterRouteTable</a>.</description></item>
+        /// <item><description>To disassociate a bandwidth plan from a CEN instance, refer to <a href="https://help.aliyun.com/document_detail/65935.html">UnassociateCenBandwidthPackage</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -9324,26 +9324,26 @@ namespace AlibabaCloud.SDK.Cbn20170912
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><em>DeleteCen</em>* is an asynchronous operation. After you send a request, the system returns a <b>RequestId</b>, but the CEN instance is not yet deleted. The deletion task continues to run in the background. You can call the <b>DescribeCens</b> operation to query the status of the CEN instance. </para>
+        /// <para>The <b>DeleteCen</b> operation is asynchronous. The system returns a <b>RequestId</b>, but the Cloud Enterprise Network (CEN) instance is not immediately deleted. The deletion task continues to run in the background. You can call the <b>DescribeCens</b> operation to query the status of the CEN instance. </para>
         /// <list type="bullet">
-        /// <item><description>If the CEN instance is in the <b>Deleting</b> state, the CEN instance is being deleted. In this state, you can only query the CEN instance. You cannot perform other operations on it.</description></item>
-        /// <item><description>If the CEN instance cannot be found, the CEN instance is deleted.</description></item>
+        /// <item><description>If the CEN instance is in the <b>Deleting</b> state, the instance is being deleted. In this state, you can only query the instance and cannot perform other operations.</description></item>
+        /// <item><description>If the specified CEN instance cannot be queried, the instance is deleted.</description></item>
         /// </list>
         /// <h3>Before you begin</h3>
-        /// <para>Before you delete a CEN instance, make sure that no bandwidth plans exist under the CEN instance, and that no network instance connections or custom route tables exist under the transit routers of the CEN instance:</para>
+        /// <para>Before you delete a CEN instance, make sure that no bandwidth plans are associated with the CEN instance, and no network instance connections or custom route tables exist on the transit routers of the CEN instance:</para>
         /// <list type="bullet">
-        /// <item><description>To delete network instance connections, see:<list type="bullet">
+        /// <item><description>To delete network instance connections, refer to:<list type="bullet">
         /// <item><description><a href="https://help.aliyun.com/document_detail/261220.html">DeleteTransitRouterVpcAttachment</a></description></item>
         /// <item><description><a href="https://help.aliyun.com/document_detail/261223.html">DeleteTransitRouterVbrAttachment</a></description></item>
-        /// <item><description><a href="https://help.aliyun.com/document_detail/443992.html">DeleteTransitRouterVpnAttachment</a></description></item>
+        /// <item><description><a href="https://api.aliyun.com/document/Cbn/2017-09-12/DeleteTransitRouterVpnAttachment">DeleteTransitRouterVpnAttachment</a></description></item>
         /// <item><description><a href="https://help.aliyun.com/document_detail/261227.html">DeleteTransitRouterPeerAttachment</a><remarks>
-        /// <para>To delete network instance connections under a Basic Edition transit router, see <a href="https://help.aliyun.com/document_detail/65915.html">DetachCenChildInstance</a>.</para>
+        /// <para>To delete a network instance connection on a Basic Edition transit router, refer to <a href="https://help.aliyun.com/document_detail/65915.html">DetachCenChildInstance</a>.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>To delete custom route tables of an Enterprise Edition transit router, see <a href="https://help.aliyun.com/document_detail/261235.html">DeleteTransitRouterRouteTable</a>.</description></item>
-        /// <item><description>To disassociate a bandwidth plan from a CEN instance, see <a href="https://help.aliyun.com/document_detail/65935.html">UnassociateCenBandwidthPackage</a>.</description></item>
+        /// <item><description>To delete a custom route table on an Enterprise Edition transit router, refer to <a href="https://help.aliyun.com/document_detail/261235.html">DeleteTransitRouterRouteTable</a>.</description></item>
+        /// <item><description>To disassociate a bandwidth plan from a CEN instance, refer to <a href="https://help.aliyun.com/document_detail/65935.html">UnassociateCenBandwidthPackage</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -10030,16 +10030,16 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a traffic scheduling policy by calling the DeleteCenInterRegionTrafficQosPolicy operation.</para>
+        /// <para>Deletes a traffic scheduling policy.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before you delete a traffic scheduling policy, you must delete all queues except the default queue from the traffic scheduling policy. For more information, see <a href="https://help.aliyun.com/document_detail/419062.html">DeleteCenInterRegionTrafficQosQueue</a>.</description></item>
-        /// <item><description><b>DeleteCenInterRegionTrafficQosPolicy</b> is an asynchronous operation. After you send a request, the system returns a <b>RequestId</b> but the traffic scheduling policy is not yet deleted. The deletion task runs in the background. You can call the <b>ListCenInterRegionTrafficQosPolicies</b> operation to query the status of the traffic scheduling policy. <list type="bullet">
-        /// <item><description>If the traffic scheduling policy is in the <b>Deleting</b> state, the traffic scheduling policy is being deleted. In this state, you can only query the traffic scheduling policy but cannot perform other operations on it.</description></item>
-        /// <item><description>If the traffic scheduling policy cannot be found, the traffic scheduling policy is deleted.</description></item>
+        /// <item><description>Before deleting a traffic scheduling policy, delete all queues under the policy except the default queue. For more information, see <a href="https://help.aliyun.com/document_detail/419062.html">DeleteCenInterRegionTrafficQosQueue</a>.</description></item>
+        /// <item><description>The <b>DeleteCenInterRegionTrafficQosPolicy</b> operation is asynchronous. After you send the request, the system returns a <b>RequestId</b>, but the traffic scheduling policy is not immediately deleted. The deletion task is still running in the background. You can call the <b>ListCenInterRegionTrafficQosPolicies</b> operation to query the status of the traffic scheduling policy. <list type="bullet">
+        /// <item><description>If the traffic scheduling policy is in the <b>Deleting</b> state, the policy is being deleted. In this state, you can only query the policy and cannot perform other operations.</description></item>
+        /// <item><description>If the specified traffic scheduling policy cannot be queried, the policy is deleted.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -10108,16 +10108,16 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a traffic scheduling policy by calling the DeleteCenInterRegionTrafficQosPolicy operation.</para>
+        /// <para>Deletes a traffic scheduling policy.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before you delete a traffic scheduling policy, you must delete all queues except the default queue from the traffic scheduling policy. For more information, see <a href="https://help.aliyun.com/document_detail/419062.html">DeleteCenInterRegionTrafficQosQueue</a>.</description></item>
-        /// <item><description><b>DeleteCenInterRegionTrafficQosPolicy</b> is an asynchronous operation. After you send a request, the system returns a <b>RequestId</b> but the traffic scheduling policy is not yet deleted. The deletion task runs in the background. You can call the <b>ListCenInterRegionTrafficQosPolicies</b> operation to query the status of the traffic scheduling policy. <list type="bullet">
-        /// <item><description>If the traffic scheduling policy is in the <b>Deleting</b> state, the traffic scheduling policy is being deleted. In this state, you can only query the traffic scheduling policy but cannot perform other operations on it.</description></item>
-        /// <item><description>If the traffic scheduling policy cannot be found, the traffic scheduling policy is deleted.</description></item>
+        /// <item><description>Before deleting a traffic scheduling policy, delete all queues under the policy except the default queue. For more information, see <a href="https://help.aliyun.com/document_detail/419062.html">DeleteCenInterRegionTrafficQosQueue</a>.</description></item>
+        /// <item><description>The <b>DeleteCenInterRegionTrafficQosPolicy</b> operation is asynchronous. After you send the request, the system returns a <b>RequestId</b>, but the traffic scheduling policy is not immediately deleted. The deletion task is still running in the background. You can call the <b>ListCenInterRegionTrafficQosPolicies</b> operation to query the status of the traffic scheduling policy. <list type="bullet">
+        /// <item><description>If the traffic scheduling policy is in the <b>Deleting</b> state, the policy is being deleted. In this state, you can only query the policy and cannot perform other operations.</description></item>
+        /// <item><description>If the specified traffic scheduling policy cannot be queried, the policy is deleted.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -10186,16 +10186,16 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a traffic scheduling policy by calling the DeleteCenInterRegionTrafficQosPolicy operation.</para>
+        /// <para>Deletes a traffic scheduling policy.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before you delete a traffic scheduling policy, you must delete all queues except the default queue from the traffic scheduling policy. For more information, see <a href="https://help.aliyun.com/document_detail/419062.html">DeleteCenInterRegionTrafficQosQueue</a>.</description></item>
-        /// <item><description><b>DeleteCenInterRegionTrafficQosPolicy</b> is an asynchronous operation. After you send a request, the system returns a <b>RequestId</b> but the traffic scheduling policy is not yet deleted. The deletion task runs in the background. You can call the <b>ListCenInterRegionTrafficQosPolicies</b> operation to query the status of the traffic scheduling policy. <list type="bullet">
-        /// <item><description>If the traffic scheduling policy is in the <b>Deleting</b> state, the traffic scheduling policy is being deleted. In this state, you can only query the traffic scheduling policy but cannot perform other operations on it.</description></item>
-        /// <item><description>If the traffic scheduling policy cannot be found, the traffic scheduling policy is deleted.</description></item>
+        /// <item><description>Before deleting a traffic scheduling policy, delete all queues under the policy except the default queue. For more information, see <a href="https://help.aliyun.com/document_detail/419062.html">DeleteCenInterRegionTrafficQosQueue</a>.</description></item>
+        /// <item><description>The <b>DeleteCenInterRegionTrafficQosPolicy</b> operation is asynchronous. After you send the request, the system returns a <b>RequestId</b>, but the traffic scheduling policy is not immediately deleted. The deletion task is still running in the background. You can call the <b>ListCenInterRegionTrafficQosPolicies</b> operation to query the status of the traffic scheduling policy. <list type="bullet">
+        /// <item><description>If the traffic scheduling policy is in the <b>Deleting</b> state, the policy is being deleted. In this state, you can only query the policy and cannot perform other operations.</description></item>
+        /// <item><description>If the specified traffic scheduling policy cannot be queried, the policy is deleted.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -10216,16 +10216,16 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a traffic scheduling policy by calling the DeleteCenInterRegionTrafficQosPolicy operation.</para>
+        /// <para>Deletes a traffic scheduling policy.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before you delete a traffic scheduling policy, you must delete all queues except the default queue from the traffic scheduling policy. For more information, see <a href="https://help.aliyun.com/document_detail/419062.html">DeleteCenInterRegionTrafficQosQueue</a>.</description></item>
-        /// <item><description><b>DeleteCenInterRegionTrafficQosPolicy</b> is an asynchronous operation. After you send a request, the system returns a <b>RequestId</b> but the traffic scheduling policy is not yet deleted. The deletion task runs in the background. You can call the <b>ListCenInterRegionTrafficQosPolicies</b> operation to query the status of the traffic scheduling policy. <list type="bullet">
-        /// <item><description>If the traffic scheduling policy is in the <b>Deleting</b> state, the traffic scheduling policy is being deleted. In this state, you can only query the traffic scheduling policy but cannot perform other operations on it.</description></item>
-        /// <item><description>If the traffic scheduling policy cannot be found, the traffic scheduling policy is deleted.</description></item>
+        /// <item><description>Before deleting a traffic scheduling policy, delete all queues under the policy except the default queue. For more information, see <a href="https://help.aliyun.com/document_detail/419062.html">DeleteCenInterRegionTrafficQosQueue</a>.</description></item>
+        /// <item><description>The <b>DeleteCenInterRegionTrafficQosPolicy</b> operation is asynchronous. After you send the request, the system returns a <b>RequestId</b>, but the traffic scheduling policy is not immediately deleted. The deletion task is still running in the background. You can call the <b>ListCenInterRegionTrafficQosPolicies</b> operation to query the status of the traffic scheduling policy. <list type="bullet">
+        /// <item><description>If the traffic scheduling policy is in the <b>Deleting</b> state, the policy is being deleted. In this state, you can only query the policy and cannot perform other operations.</description></item>
+        /// <item><description>If the specified traffic scheduling policy cannot be queried, the policy is deleted.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -10246,14 +10246,14 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a queue from a traffic scheduling policy by calling the DeleteCenInterRegionTrafficQosQueue operation.</para>
+        /// <para>Deletes a queue from a traffic scheduling policy.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
         /// <item><description>The default queue cannot be deleted.</description></item>
-        /// <item><description><b>DeleteCenInterRegionTrafficQosQueue</b> is an asynchronous operation. After you send a request, the system returns a <b>RequestId</b> but the queue is not yet deleted because the deletion task is still running in the background. You can call the <b>ListCenInterRegionTrafficQosPolicies</b> operation to query the queue information. If the specified queue cannot be found, the queue is deleted.</description></item>
+        /// <item><description>The <b>DeleteCenInterRegionTrafficQosQueue</b> operation is asynchronous. The system returns a <b>RequestId</b> before the queue is deleted, and the deletion task continues in the background. You can call the <b>ListCenInterRegionTrafficQosPolicies</b> operation to query the queue information. If the specified queue cannot be found, the queue is deleted.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -10320,14 +10320,14 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a queue from a traffic scheduling policy by calling the DeleteCenInterRegionTrafficQosQueue operation.</para>
+        /// <para>Deletes a queue from a traffic scheduling policy.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
         /// <item><description>The default queue cannot be deleted.</description></item>
-        /// <item><description><b>DeleteCenInterRegionTrafficQosQueue</b> is an asynchronous operation. After you send a request, the system returns a <b>RequestId</b> but the queue is not yet deleted because the deletion task is still running in the background. You can call the <b>ListCenInterRegionTrafficQosPolicies</b> operation to query the queue information. If the specified queue cannot be found, the queue is deleted.</description></item>
+        /// <item><description>The <b>DeleteCenInterRegionTrafficQosQueue</b> operation is asynchronous. The system returns a <b>RequestId</b> before the queue is deleted, and the deletion task continues in the background. You can call the <b>ListCenInterRegionTrafficQosPolicies</b> operation to query the queue information. If the specified queue cannot be found, the queue is deleted.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -10394,14 +10394,14 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a queue from a traffic scheduling policy by calling the DeleteCenInterRegionTrafficQosQueue operation.</para>
+        /// <para>Deletes a queue from a traffic scheduling policy.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
         /// <item><description>The default queue cannot be deleted.</description></item>
-        /// <item><description><b>DeleteCenInterRegionTrafficQosQueue</b> is an asynchronous operation. After you send a request, the system returns a <b>RequestId</b> but the queue is not yet deleted because the deletion task is still running in the background. You can call the <b>ListCenInterRegionTrafficQosPolicies</b> operation to query the queue information. If the specified queue cannot be found, the queue is deleted.</description></item>
+        /// <item><description>The <b>DeleteCenInterRegionTrafficQosQueue</b> operation is asynchronous. The system returns a <b>RequestId</b> before the queue is deleted, and the deletion task continues in the background. You can call the <b>ListCenInterRegionTrafficQosPolicies</b> operation to query the queue information. If the specified queue cannot be found, the queue is deleted.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -10420,14 +10420,14 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a queue from a traffic scheduling policy by calling the DeleteCenInterRegionTrafficQosQueue operation.</para>
+        /// <para>Deletes a queue from a traffic scheduling policy.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
         /// <item><description>The default queue cannot be deleted.</description></item>
-        /// <item><description><b>DeleteCenInterRegionTrafficQosQueue</b> is an asynchronous operation. After you send a request, the system returns a <b>RequestId</b> but the queue is not yet deleted because the deletion task is still running in the background. You can call the <b>ListCenInterRegionTrafficQosPolicies</b> operation to query the queue information. If the specified queue cannot be found, the queue is deleted.</description></item>
+        /// <item><description>The <b>DeleteCenInterRegionTrafficQosQueue</b> operation is asynchronous. The system returns a <b>RequestId</b> before the queue is deleted, and the deletion task continues in the background. You can call the <b>ListCenInterRegionTrafficQosPolicies</b> operation to query the queue information. If the specified queue cannot be found, the queue is deleted.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -10867,12 +10867,12 @@ namespace AlibabaCloud.SDK.Cbn20170912
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>If the route map to be deleted is still associated with any resources, this operation fails.
-        /// If route map rules exist under the route map, this operation is not supported.
-        /// The <c>DeleteRouteMap</c> operation is asynchronous. The system first returns a <b>RequestId</b>, but the route map is not completely deleted. The deletion task is still running in the background. You can call the <c>ListRouteMaps</c> operation to query the status of the route map.</para>
+        /// <para>This operation fails if the route map to be deleted is still associated with any resources.
+        /// This operation is not supported if the route map contains route map rules.
+        /// The <c>DeleteRouteMap</c> operation is asynchronous. The system returns a <b>RequestId</b>, but the route map is not completely deleted. The deletion task continues in the background. You can call the <c>ListRouteMaps</c> operation to query the status of the route map.</para>
         /// <list type="bullet">
-        /// <item><description>When the route map is in the <b>Deleting</b> state, it indicates that the route map is being deleted. In this state, you can only perform query operations and cannot perform other operations.</description></item>
-        /// <item><description>When the route map cannot be queried by calling the <c>ListRouteMaps</c> operation, it indicates that the route map is completely deleted.</description></item>
+        /// <item><description>If the route map is in the <b>Deleting</b> state, the route map is being deleted. In this state, you can only perform query operations.</description></item>
+        /// <item><description>If the route map cannot be queried by calling the <c>ListRouteMaps</c> operation, the route map is completely deleted.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -10928,12 +10928,12 @@ namespace AlibabaCloud.SDK.Cbn20170912
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>If the route map to be deleted is still associated with any resources, this operation fails.
-        /// If route map rules exist under the route map, this operation is not supported.
-        /// The <c>DeleteRouteMap</c> operation is asynchronous. The system first returns a <b>RequestId</b>, but the route map is not completely deleted. The deletion task is still running in the background. You can call the <c>ListRouteMaps</c> operation to query the status of the route map.</para>
+        /// <para>This operation fails if the route map to be deleted is still associated with any resources.
+        /// This operation is not supported if the route map contains route map rules.
+        /// The <c>DeleteRouteMap</c> operation is asynchronous. The system returns a <b>RequestId</b>, but the route map is not completely deleted. The deletion task continues in the background. You can call the <c>ListRouteMaps</c> operation to query the status of the route map.</para>
         /// <list type="bullet">
-        /// <item><description>When the route map is in the <b>Deleting</b> state, it indicates that the route map is being deleted. In this state, you can only perform query operations and cannot perform other operations.</description></item>
-        /// <item><description>When the route map cannot be queried by calling the <c>ListRouteMaps</c> operation, it indicates that the route map is completely deleted.</description></item>
+        /// <item><description>If the route map is in the <b>Deleting</b> state, the route map is being deleted. In this state, you can only perform query operations.</description></item>
+        /// <item><description>If the route map cannot be queried by calling the <c>ListRouteMaps</c> operation, the route map is completely deleted.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -10989,12 +10989,12 @@ namespace AlibabaCloud.SDK.Cbn20170912
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>If the route map to be deleted is still associated with any resources, this operation fails.
-        /// If route map rules exist under the route map, this operation is not supported.
-        /// The <c>DeleteRouteMap</c> operation is asynchronous. The system first returns a <b>RequestId</b>, but the route map is not completely deleted. The deletion task is still running in the background. You can call the <c>ListRouteMaps</c> operation to query the status of the route map.</para>
+        /// <para>This operation fails if the route map to be deleted is still associated with any resources.
+        /// This operation is not supported if the route map contains route map rules.
+        /// The <c>DeleteRouteMap</c> operation is asynchronous. The system returns a <b>RequestId</b>, but the route map is not completely deleted. The deletion task continues in the background. You can call the <c>ListRouteMaps</c> operation to query the status of the route map.</para>
         /// <list type="bullet">
-        /// <item><description>When the route map is in the <b>Deleting</b> state, it indicates that the route map is being deleted. In this state, you can only perform query operations and cannot perform other operations.</description></item>
-        /// <item><description>When the route map cannot be queried by calling the <c>ListRouteMaps</c> operation, it indicates that the route map is completely deleted.</description></item>
+        /// <item><description>If the route map is in the <b>Deleting</b> state, the route map is being deleted. In this state, you can only perform query operations.</description></item>
+        /// <item><description>If the route map cannot be queried by calling the <c>ListRouteMaps</c> operation, the route map is completely deleted.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -11018,12 +11018,12 @@ namespace AlibabaCloud.SDK.Cbn20170912
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>If the route map to be deleted is still associated with any resources, this operation fails.
-        /// If route map rules exist under the route map, this operation is not supported.
-        /// The <c>DeleteRouteMap</c> operation is asynchronous. The system first returns a <b>RequestId</b>, but the route map is not completely deleted. The deletion task is still running in the background. You can call the <c>ListRouteMaps</c> operation to query the status of the route map.</para>
+        /// <para>This operation fails if the route map to be deleted is still associated with any resources.
+        /// This operation is not supported if the route map contains route map rules.
+        /// The <c>DeleteRouteMap</c> operation is asynchronous. The system returns a <b>RequestId</b>, but the route map is not completely deleted. The deletion task continues in the background. You can call the <c>ListRouteMaps</c> operation to query the status of the route map.</para>
         /// <list type="bullet">
-        /// <item><description>When the route map is in the <b>Deleting</b> state, it indicates that the route map is being deleted. In this state, you can only perform query operations and cannot perform other operations.</description></item>
-        /// <item><description>When the route map cannot be queried by calling the <c>ListRouteMaps</c> operation, it indicates that the route map is completely deleted.</description></item>
+        /// <item><description>If the route map is in the <b>Deleting</b> state, the route map is being deleted. In this state, you can only perform query operations.</description></item>
+        /// <item><description>If the route map cannot be queried by calling the <c>ListRouteMaps</c> operation, the route map is completely deleted.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -11214,15 +11214,15 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call the DeleteRouteServiceInCen operation to delete the configuration of an Alibaba Cloud service from a Basic Edition transit router.</para>
+        /// <para>Deletes the cloud service configuration for a Basic Edition transit router.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><em>DeleteRouteServiceInCen</em>* is an asynchronous operation. After you send a request, the system returns a <b>RequestId</b>, but the operation continues in the background. The system returns a request ID even if you specify an invalid parameter. In this case, the Alibaba Cloud service configuration is not deleted. You can call the <b>DescribeRouteServicesInCen</b> operation to query the status of the Alibaba Cloud service.</para>
+        /// <para><em>DeleteRouteServiceInCen</em>* is an asynchronous operation. The system returns a <b>RequestId</b> before the cloud service configuration is deleted, and the deletion task continues to run in the background. If you specify invalid parameter values, the system still returns a RequestId, but the cloud service configuration is not deleted. You can call the <b>DescribeRouteServicesInCen</b> operation to query the status of the cloud service. </para>
         /// <list type="bullet">
-        /// <item><description>If the Alibaba Cloud service is in the <b>Deleting</b> state, you can only query its configuration. You cannot perform other operations.</description></item>
-        /// <item><description>If the specified Alibaba Cloud service configuration is not found, the configuration has been deleted.</description></item>
+        /// <item><description>If the cloud service is in the <b>Deleting</b> state, the cloud service configuration is being deleted. In this state, you can only query the cloud service configuration and cannot perform other operations.</description></item>
+        /// <item><description>If the specified cloud service configuration cannot be found, the cloud service configuration is deleted.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -11297,15 +11297,15 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call the DeleteRouteServiceInCen operation to delete the configuration of an Alibaba Cloud service from a Basic Edition transit router.</para>
+        /// <para>Deletes the cloud service configuration for a Basic Edition transit router.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><em>DeleteRouteServiceInCen</em>* is an asynchronous operation. After you send a request, the system returns a <b>RequestId</b>, but the operation continues in the background. The system returns a request ID even if you specify an invalid parameter. In this case, the Alibaba Cloud service configuration is not deleted. You can call the <b>DescribeRouteServicesInCen</b> operation to query the status of the Alibaba Cloud service.</para>
+        /// <para><em>DeleteRouteServiceInCen</em>* is an asynchronous operation. The system returns a <b>RequestId</b> before the cloud service configuration is deleted, and the deletion task continues to run in the background. If you specify invalid parameter values, the system still returns a RequestId, but the cloud service configuration is not deleted. You can call the <b>DescribeRouteServicesInCen</b> operation to query the status of the cloud service. </para>
         /// <list type="bullet">
-        /// <item><description>If the Alibaba Cloud service is in the <b>Deleting</b> state, you can only query its configuration. You cannot perform other operations.</description></item>
-        /// <item><description>If the specified Alibaba Cloud service configuration is not found, the configuration has been deleted.</description></item>
+        /// <item><description>If the cloud service is in the <b>Deleting</b> state, the cloud service configuration is being deleted. In this state, you can only query the cloud service configuration and cannot perform other operations.</description></item>
+        /// <item><description>If the specified cloud service configuration cannot be found, the cloud service configuration is deleted.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -11380,15 +11380,15 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call the DeleteRouteServiceInCen operation to delete the configuration of an Alibaba Cloud service from a Basic Edition transit router.</para>
+        /// <para>Deletes the cloud service configuration for a Basic Edition transit router.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><em>DeleteRouteServiceInCen</em>* is an asynchronous operation. After you send a request, the system returns a <b>RequestId</b>, but the operation continues in the background. The system returns a request ID even if you specify an invalid parameter. In this case, the Alibaba Cloud service configuration is not deleted. You can call the <b>DescribeRouteServicesInCen</b> operation to query the status of the Alibaba Cloud service.</para>
+        /// <para><em>DeleteRouteServiceInCen</em>* is an asynchronous operation. The system returns a <b>RequestId</b> before the cloud service configuration is deleted, and the deletion task continues to run in the background. If you specify invalid parameter values, the system still returns a RequestId, but the cloud service configuration is not deleted. You can call the <b>DescribeRouteServicesInCen</b> operation to query the status of the cloud service. </para>
         /// <list type="bullet">
-        /// <item><description>If the Alibaba Cloud service is in the <b>Deleting</b> state, you can only query its configuration. You cannot perform other operations.</description></item>
-        /// <item><description>If the specified Alibaba Cloud service configuration is not found, the configuration has been deleted.</description></item>
+        /// <item><description>If the cloud service is in the <b>Deleting</b> state, the cloud service configuration is being deleted. In this state, you can only query the cloud service configuration and cannot perform other operations.</description></item>
+        /// <item><description>If the specified cloud service configuration cannot be found, the cloud service configuration is deleted.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -11407,15 +11407,15 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call the DeleteRouteServiceInCen operation to delete the configuration of an Alibaba Cloud service from a Basic Edition transit router.</para>
+        /// <para>Deletes the cloud service configuration for a Basic Edition transit router.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><em>DeleteRouteServiceInCen</em>* is an asynchronous operation. After you send a request, the system returns a <b>RequestId</b>, but the operation continues in the background. The system returns a request ID even if you specify an invalid parameter. In this case, the Alibaba Cloud service configuration is not deleted. You can call the <b>DescribeRouteServicesInCen</b> operation to query the status of the Alibaba Cloud service.</para>
+        /// <para><em>DeleteRouteServiceInCen</em>* is an asynchronous operation. The system returns a <b>RequestId</b> before the cloud service configuration is deleted, and the deletion task continues to run in the background. If you specify invalid parameter values, the system still returns a RequestId, but the cloud service configuration is not deleted. You can call the <b>DescribeRouteServicesInCen</b> operation to query the status of the cloud service. </para>
         /// <list type="bullet">
-        /// <item><description>If the Alibaba Cloud service is in the <b>Deleting</b> state, you can only query its configuration. You cannot perform other operations.</description></item>
-        /// <item><description>If the specified Alibaba Cloud service configuration is not found, the configuration has been deleted.</description></item>
+        /// <item><description>If the cloud service is in the <b>Deleting</b> state, the cloud service configuration is being deleted. In this state, you can only query the cloud service configuration and cannot perform other operations.</description></item>
+        /// <item><description>If the specified cloud service configuration cannot be found, the cloud service configuration is deleted.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -13004,9 +13004,9 @@ namespace AlibabaCloud.SDK.Cbn20170912
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>The <b>DeleteTransitRouterPolicyBasedRoute</b> operation is asynchronous. After you call this operation, the system returns a <b>RequestId</b>, but the policy-based routing rule is not immediately deleted. The deletion task runs in the background. You can call the <b>DescribeTransitRouterPolicyBasedRoutes</b> operation to query the status of the policy-based routing rule. <list type="bullet">
-        /// <item><description>If the policy-based routing rule is in the <b>Deleting</b> state, the rule is being deleted. In this state, you can only query the rule and cannot perform other operations.</description></item>
-        /// <item><description>If the specified policy-based routing rule cannot be queried, the rule is deleted.</description></item>
+        /// <item><description>The <b>DeleteTransitRouterPolicyBasedRoute</b> operation is asynchronous. After you call this operation, the system returns a <b>RequestId</b>, but the policy-based routing rule is not immediately deleted. The deletion task is still running in the background. You can call the <b>DescribeTransitRouterPolicyBasedRoutes</b> operation to query the status of the policy-based routing rule. <list type="bullet">
+        /// <item><description>If the policy-based routing rule is in the <b>Deleting</b> state, it is being deleted. In this state, you can only query the policy-based routing rule and cannot perform other operations.</description></item>
+        /// <item><description>If the specified policy-based routing rule cannot be queried, it is deleted.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -13065,9 +13065,9 @@ namespace AlibabaCloud.SDK.Cbn20170912
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>The <b>DeleteTransitRouterPolicyBasedRoute</b> operation is asynchronous. After you call this operation, the system returns a <b>RequestId</b>, but the policy-based routing rule is not immediately deleted. The deletion task runs in the background. You can call the <b>DescribeTransitRouterPolicyBasedRoutes</b> operation to query the status of the policy-based routing rule. <list type="bullet">
-        /// <item><description>If the policy-based routing rule is in the <b>Deleting</b> state, the rule is being deleted. In this state, you can only query the rule and cannot perform other operations.</description></item>
-        /// <item><description>If the specified policy-based routing rule cannot be queried, the rule is deleted.</description></item>
+        /// <item><description>The <b>DeleteTransitRouterPolicyBasedRoute</b> operation is asynchronous. After you call this operation, the system returns a <b>RequestId</b>, but the policy-based routing rule is not immediately deleted. The deletion task is still running in the background. You can call the <b>DescribeTransitRouterPolicyBasedRoutes</b> operation to query the status of the policy-based routing rule. <list type="bullet">
+        /// <item><description>If the policy-based routing rule is in the <b>Deleting</b> state, it is being deleted. In this state, you can only query the policy-based routing rule and cannot perform other operations.</description></item>
+        /// <item><description>If the specified policy-based routing rule cannot be queried, it is deleted.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -13126,9 +13126,9 @@ namespace AlibabaCloud.SDK.Cbn20170912
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>The <b>DeleteTransitRouterPolicyBasedRoute</b> operation is asynchronous. After you call this operation, the system returns a <b>RequestId</b>, but the policy-based routing rule is not immediately deleted. The deletion task runs in the background. You can call the <b>DescribeTransitRouterPolicyBasedRoutes</b> operation to query the status of the policy-based routing rule. <list type="bullet">
-        /// <item><description>If the policy-based routing rule is in the <b>Deleting</b> state, the rule is being deleted. In this state, you can only query the rule and cannot perform other operations.</description></item>
-        /// <item><description>If the specified policy-based routing rule cannot be queried, the rule is deleted.</description></item>
+        /// <item><description>The <b>DeleteTransitRouterPolicyBasedRoute</b> operation is asynchronous. After you call this operation, the system returns a <b>RequestId</b>, but the policy-based routing rule is not immediately deleted. The deletion task is still running in the background. You can call the <b>DescribeTransitRouterPolicyBasedRoutes</b> operation to query the status of the policy-based routing rule. <list type="bullet">
+        /// <item><description>If the policy-based routing rule is in the <b>Deleting</b> state, it is being deleted. In this state, you can only query the policy-based routing rule and cannot perform other operations.</description></item>
+        /// <item><description>If the specified policy-based routing rule cannot be queried, it is deleted.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -13155,9 +13155,9 @@ namespace AlibabaCloud.SDK.Cbn20170912
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>The <b>DeleteTransitRouterPolicyBasedRoute</b> operation is asynchronous. After you call this operation, the system returns a <b>RequestId</b>, but the policy-based routing rule is not immediately deleted. The deletion task runs in the background. You can call the <b>DescribeTransitRouterPolicyBasedRoutes</b> operation to query the status of the policy-based routing rule. <list type="bullet">
-        /// <item><description>If the policy-based routing rule is in the <b>Deleting</b> state, the rule is being deleted. In this state, you can only query the rule and cannot perform other operations.</description></item>
-        /// <item><description>If the specified policy-based routing rule cannot be queried, the rule is deleted.</description></item>
+        /// <item><description>The <b>DeleteTransitRouterPolicyBasedRoute</b> operation is asynchronous. After you call this operation, the system returns a <b>RequestId</b>, but the policy-based routing rule is not immediately deleted. The deletion task is still running in the background. You can call the <b>DescribeTransitRouterPolicyBasedRoutes</b> operation to query the status of the policy-based routing rule. <list type="bullet">
+        /// <item><description>If the policy-based routing rule is in the <b>Deleting</b> state, it is being deleted. In this state, you can only query the policy-based routing rule and cannot perform other operations.</description></item>
+        /// <item><description>If the specified policy-based routing rule cannot be queried, it is deleted.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -13178,15 +13178,15 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes the policy route table of an Enterprise Edition transit router.</para>
+        /// <para>Deletes a policy route table of an Enterprise Edition transit router.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>The <b>DeleteTransitRouterPolicyTable</b> operation is asynchronous. After you send the request, the system returns a <b>RequestId</b>, but the policy route table is not immediately deleted. The deletion task continues to run in the background. You can call the <b>DescribeTransitRouterPolicyTables</b> operation to query the status of the policy route table. <list type="bullet">
-        /// <item><description>If the policy route table is in the Deleting state, it is being deleted. In this state, you can only query the policy route table and cannot perform other operations on it.</description></item>
-        /// <item><description>If the specified policy route table cannot be queried, it is deleted.</description></item>
+        /// <item><description>The <b>DeleteTransitRouterPolicyTable</b> operation is asynchronous. After you call this operation, the system returns a <b>RequestId</b>, but the policy route table is not immediately deleted. The deletion task runs in the background. You can call the <b>DescribeTransitRouterPolicyTables</b> operation to query the status of the policy route table. <list type="bullet">
+        /// <item><description>If the policy route table is in the Deleting state, the policy route table is being deleted. In this state, you can only query the policy route table and cannot perform other operations.</description></item>
+        /// <item><description>If the specified policy route table cannot be found, the policy route table is deleted.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -13239,15 +13239,15 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes the policy route table of an Enterprise Edition transit router.</para>
+        /// <para>Deletes a policy route table of an Enterprise Edition transit router.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>The <b>DeleteTransitRouterPolicyTable</b> operation is asynchronous. After you send the request, the system returns a <b>RequestId</b>, but the policy route table is not immediately deleted. The deletion task continues to run in the background. You can call the <b>DescribeTransitRouterPolicyTables</b> operation to query the status of the policy route table. <list type="bullet">
-        /// <item><description>If the policy route table is in the Deleting state, it is being deleted. In this state, you can only query the policy route table and cannot perform other operations on it.</description></item>
-        /// <item><description>If the specified policy route table cannot be queried, it is deleted.</description></item>
+        /// <item><description>The <b>DeleteTransitRouterPolicyTable</b> operation is asynchronous. After you call this operation, the system returns a <b>RequestId</b>, but the policy route table is not immediately deleted. The deletion task runs in the background. You can call the <b>DescribeTransitRouterPolicyTables</b> operation to query the status of the policy route table. <list type="bullet">
+        /// <item><description>If the policy route table is in the Deleting state, the policy route table is being deleted. In this state, you can only query the policy route table and cannot perform other operations.</description></item>
+        /// <item><description>If the specified policy route table cannot be found, the policy route table is deleted.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -13300,15 +13300,15 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes the policy route table of an Enterprise Edition transit router.</para>
+        /// <para>Deletes a policy route table of an Enterprise Edition transit router.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>The <b>DeleteTransitRouterPolicyTable</b> operation is asynchronous. After you send the request, the system returns a <b>RequestId</b>, but the policy route table is not immediately deleted. The deletion task continues to run in the background. You can call the <b>DescribeTransitRouterPolicyTables</b> operation to query the status of the policy route table. <list type="bullet">
-        /// <item><description>If the policy route table is in the Deleting state, it is being deleted. In this state, you can only query the policy route table and cannot perform other operations on it.</description></item>
-        /// <item><description>If the specified policy route table cannot be queried, it is deleted.</description></item>
+        /// <item><description>The <b>DeleteTransitRouterPolicyTable</b> operation is asynchronous. After you call this operation, the system returns a <b>RequestId</b>, but the policy route table is not immediately deleted. The deletion task runs in the background. You can call the <b>DescribeTransitRouterPolicyTables</b> operation to query the status of the policy route table. <list type="bullet">
+        /// <item><description>If the policy route table is in the Deleting state, the policy route table is being deleted. In this state, you can only query the policy route table and cannot perform other operations.</description></item>
+        /// <item><description>If the specified policy route table cannot be found, the policy route table is deleted.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -13329,15 +13329,15 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes the policy route table of an Enterprise Edition transit router.</para>
+        /// <para>Deletes a policy route table of an Enterprise Edition transit router.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>The <b>DeleteTransitRouterPolicyTable</b> operation is asynchronous. After you send the request, the system returns a <b>RequestId</b>, but the policy route table is not immediately deleted. The deletion task continues to run in the background. You can call the <b>DescribeTransitRouterPolicyTables</b> operation to query the status of the policy route table. <list type="bullet">
-        /// <item><description>If the policy route table is in the Deleting state, it is being deleted. In this state, you can only query the policy route table and cannot perform other operations on it.</description></item>
-        /// <item><description>If the specified policy route table cannot be queried, it is deleted.</description></item>
+        /// <item><description>The <b>DeleteTransitRouterPolicyTable</b> operation is asynchronous. After you call this operation, the system returns a <b>RequestId</b>, but the policy route table is not immediately deleted. The deletion task runs in the background. You can call the <b>DescribeTransitRouterPolicyTables</b> operation to query the status of the policy route table. <list type="bullet">
+        /// <item><description>If the policy route table is in the Deleting state, the policy route table is being deleted. In this state, you can only query the policy route table and cannot perform other operations.</description></item>
+        /// <item><description>If the specified policy route table cannot be found, the policy route table is deleted.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -14095,11 +14095,11 @@ namespace AlibabaCloud.SDK.Cbn20170912
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><em>DeleteTransitRouterVbrAttachment</em>* is an asynchronous operation. After you send a request, the system returns a <b>RequestId</b> but the VBR connection is not yet deleted. The deletion task continues to run in the background. You can call <b>ListTransitRouterVbrAttachments</b> to query the status of the VBR connection. </para>
+        /// <para><em>DeleteTransitRouterVbrAttachment</em>* is an asynchronous operation. The system returns a <b>RequestId</b>, but the VBR connection is not immediately deleted. The deletion task continues in the background. You can call <b>ListTransitRouterVbrAttachments</b> to query the status of the VBR connection. </para>
         /// <list type="bullet">
-        /// <item><description>If the VBR connection is in the <b>Detaching</b> state, the VBR connection is being deleted. In this state, you can only query the VBR connection but cannot perform other operations on it.</description></item>
-        /// <item><description>If the specified VBR connection cannot be found, the VBR connection is deleted.
-        /// When calling the DeleteTransitRouterVbrAttachment operation, make sure that the parameter values you specify are correct. If you specify incorrect parameter values, the system still returns a RequestId but does not delete the VBR connection from the Enterprise Edition transit router.</description></item>
+        /// <item><description>If the VBR connection is in the <b>Detaching</b> state, the VBR connection is being deleted. In this state, you can only query the VBR connection and cannot perform other operations.</description></item>
+        /// <item><description>If the specified VBR connection cannot be queried, the VBR connection is deleted.
+        /// Make sure that the input parameters are correct when you call the DeleteTransitRouterVbrAttachment operation. If the parameters are incorrect, the system still returns a RequestId, but the VBR connection is not deleted from the Enterprise Edition transit router.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -14175,11 +14175,11 @@ namespace AlibabaCloud.SDK.Cbn20170912
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><em>DeleteTransitRouterVbrAttachment</em>* is an asynchronous operation. After you send a request, the system returns a <b>RequestId</b> but the VBR connection is not yet deleted. The deletion task continues to run in the background. You can call <b>ListTransitRouterVbrAttachments</b> to query the status of the VBR connection. </para>
+        /// <para><em>DeleteTransitRouterVbrAttachment</em>* is an asynchronous operation. The system returns a <b>RequestId</b>, but the VBR connection is not immediately deleted. The deletion task continues in the background. You can call <b>ListTransitRouterVbrAttachments</b> to query the status of the VBR connection. </para>
         /// <list type="bullet">
-        /// <item><description>If the VBR connection is in the <b>Detaching</b> state, the VBR connection is being deleted. In this state, you can only query the VBR connection but cannot perform other operations on it.</description></item>
-        /// <item><description>If the specified VBR connection cannot be found, the VBR connection is deleted.
-        /// When calling the DeleteTransitRouterVbrAttachment operation, make sure that the parameter values you specify are correct. If you specify incorrect parameter values, the system still returns a RequestId but does not delete the VBR connection from the Enterprise Edition transit router.</description></item>
+        /// <item><description>If the VBR connection is in the <b>Detaching</b> state, the VBR connection is being deleted. In this state, you can only query the VBR connection and cannot perform other operations.</description></item>
+        /// <item><description>If the specified VBR connection cannot be queried, the VBR connection is deleted.
+        /// Make sure that the input parameters are correct when you call the DeleteTransitRouterVbrAttachment operation. If the parameters are incorrect, the system still returns a RequestId, but the VBR connection is not deleted from the Enterprise Edition transit router.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -14255,11 +14255,11 @@ namespace AlibabaCloud.SDK.Cbn20170912
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><em>DeleteTransitRouterVbrAttachment</em>* is an asynchronous operation. After you send a request, the system returns a <b>RequestId</b> but the VBR connection is not yet deleted. The deletion task continues to run in the background. You can call <b>ListTransitRouterVbrAttachments</b> to query the status of the VBR connection. </para>
+        /// <para><em>DeleteTransitRouterVbrAttachment</em>* is an asynchronous operation. The system returns a <b>RequestId</b>, but the VBR connection is not immediately deleted. The deletion task continues in the background. You can call <b>ListTransitRouterVbrAttachments</b> to query the status of the VBR connection. </para>
         /// <list type="bullet">
-        /// <item><description>If the VBR connection is in the <b>Detaching</b> state, the VBR connection is being deleted. In this state, you can only query the VBR connection but cannot perform other operations on it.</description></item>
-        /// <item><description>If the specified VBR connection cannot be found, the VBR connection is deleted.
-        /// When calling the DeleteTransitRouterVbrAttachment operation, make sure that the parameter values you specify are correct. If you specify incorrect parameter values, the system still returns a RequestId but does not delete the VBR connection from the Enterprise Edition transit router.</description></item>
+        /// <item><description>If the VBR connection is in the <b>Detaching</b> state, the VBR connection is being deleted. In this state, you can only query the VBR connection and cannot perform other operations.</description></item>
+        /// <item><description>If the specified VBR connection cannot be queried, the VBR connection is deleted.
+        /// Make sure that the input parameters are correct when you call the DeleteTransitRouterVbrAttachment operation. If the parameters are incorrect, the system still returns a RequestId, but the VBR connection is not deleted from the Enterprise Edition transit router.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -14283,11 +14283,11 @@ namespace AlibabaCloud.SDK.Cbn20170912
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><em>DeleteTransitRouterVbrAttachment</em>* is an asynchronous operation. After you send a request, the system returns a <b>RequestId</b> but the VBR connection is not yet deleted. The deletion task continues to run in the background. You can call <b>ListTransitRouterVbrAttachments</b> to query the status of the VBR connection. </para>
+        /// <para><em>DeleteTransitRouterVbrAttachment</em>* is an asynchronous operation. The system returns a <b>RequestId</b>, but the VBR connection is not immediately deleted. The deletion task continues in the background. You can call <b>ListTransitRouterVbrAttachments</b> to query the status of the VBR connection. </para>
         /// <list type="bullet">
-        /// <item><description>If the VBR connection is in the <b>Detaching</b> state, the VBR connection is being deleted. In this state, you can only query the VBR connection but cannot perform other operations on it.</description></item>
-        /// <item><description>If the specified VBR connection cannot be found, the VBR connection is deleted.
-        /// When calling the DeleteTransitRouterVbrAttachment operation, make sure that the parameter values you specify are correct. If you specify incorrect parameter values, the system still returns a RequestId but does not delete the VBR connection from the Enterprise Edition transit router.</description></item>
+        /// <item><description>If the VBR connection is in the <b>Detaching</b> state, the VBR connection is being deleted. In this state, you can only query the VBR connection and cannot perform other operations.</description></item>
+        /// <item><description>If the specified VBR connection cannot be queried, the VBR connection is deleted.
+        /// Make sure that the input parameters are correct when you call the DeleteTransitRouterVbrAttachment operation. If the parameters are incorrect, the system still returns a RequestId, but the VBR connection is not deleted from the Enterprise Edition transit router.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -14530,8 +14530,13 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>删除VPN连接</para>
+        /// <para>Deletes a VPN connection.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Make sure that the parameter values are correct when you call the <b>DeleteTransitRouterVpnAttachment</b> operation. If you specify invalid parameters, the operation still returns a <b>RequestId</b>, but the VPN connection is not deleted.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// DeleteTransitRouterVpnAttachmentRequest
@@ -14600,8 +14605,13 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>删除VPN连接</para>
+        /// <para>Deletes a VPN connection.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Make sure that the parameter values are correct when you call the <b>DeleteTransitRouterVpnAttachment</b> operation. If you specify invalid parameters, the operation still returns a <b>RequestId</b>, but the VPN connection is not deleted.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// DeleteTransitRouterVpnAttachmentRequest
@@ -14670,8 +14680,13 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>删除VPN连接</para>
+        /// <para>Deletes a VPN connection.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Make sure that the parameter values are correct when you call the <b>DeleteTransitRouterVpnAttachment</b> operation. If you specify invalid parameters, the operation still returns a <b>RequestId</b>, but the VPN connection is not deleted.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// DeleteTransitRouterVpnAttachmentRequest
@@ -14688,8 +14703,13 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>删除VPN连接</para>
+        /// <para>Deletes a VPN connection.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Make sure that the parameter values are correct when you call the <b>DeleteTransitRouterVpnAttachment</b> operation. If you specify invalid parameters, the operation still returns a <b>RequestId</b>, but the VPN connection is not deleted.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// DeleteTransitRouterVpnAttachmentRequest
@@ -17242,7 +17262,7 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the status, IPv6 status, and list of associated bandwidth plans for Cloud Enterprise Network (CEN) instances under the current Alibaba Cloud account.</para>
+        /// <para>Queries the status, IPv6 enablement status, and associated bandwidth plans of Cloud Enterprise Network (CEN) instances under the current Alibaba Cloud account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17316,7 +17336,7 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the status, IPv6 status, and list of associated bandwidth plans for Cloud Enterprise Network (CEN) instances under the current Alibaba Cloud account.</para>
+        /// <para>Queries the status, IPv6 enablement status, and associated bandwidth plans of Cloud Enterprise Network (CEN) instances under the current Alibaba Cloud account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17390,7 +17410,7 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the status, IPv6 status, and list of associated bandwidth plans for Cloud Enterprise Network (CEN) instances under the current Alibaba Cloud account.</para>
+        /// <para>Queries the status, IPv6 enablement status, and associated bandwidth plans of Cloud Enterprise Network (CEN) instances under the current Alibaba Cloud account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17408,7 +17428,7 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the status, IPv6 status, and list of associated bandwidth plans for Cloud Enterprise Network (CEN) instances under the current Alibaba Cloud account.</para>
+        /// <para>Queries the status, IPv6 enablement status, and associated bandwidth plans of Cloud Enterprise Network (CEN) instances under the current Alibaba Cloud account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17426,12 +17446,12 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the regions that support network instances loaded to Cloud Enterprise Network (CEN).</para>
+        /// <para>Queries the regions where Cloud Enterprise Network (CEN) supports attaching network instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>CEN supports different regions for different network instance types. You can specify the ProductType parameter to query the regions supported by CEN for a specific network instance type. If you do not specify the ProductType parameter, the system queries the regions supported by CEN for all network instance types by default.</para>
+        /// <para>The regions supported by CEN vary based on the network instance type. You can specify the ProductType parameter to query the regions supported by CEN for a specific network instance type. If you do not specify the ProductType parameter, the system queries the regions supported by CEN for all network instance types by default.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -17493,12 +17513,12 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the regions that support network instances loaded to Cloud Enterprise Network (CEN).</para>
+        /// <para>Queries the regions where Cloud Enterprise Network (CEN) supports attaching network instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>CEN supports different regions for different network instance types. You can specify the ProductType parameter to query the regions supported by CEN for a specific network instance type. If you do not specify the ProductType parameter, the system queries the regions supported by CEN for all network instance types by default.</para>
+        /// <para>The regions supported by CEN vary based on the network instance type. You can specify the ProductType parameter to query the regions supported by CEN for a specific network instance type. If you do not specify the ProductType parameter, the system queries the regions supported by CEN for all network instance types by default.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -17560,12 +17580,12 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the regions that support network instances loaded to Cloud Enterprise Network (CEN).</para>
+        /// <para>Queries the regions where Cloud Enterprise Network (CEN) supports attaching network instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>CEN supports different regions for different network instance types. You can specify the ProductType parameter to query the regions supported by CEN for a specific network instance type. If you do not specify the ProductType parameter, the system queries the regions supported by CEN for all network instance types by default.</para>
+        /// <para>The regions supported by CEN vary based on the network instance type. You can specify the ProductType parameter to query the regions supported by CEN for a specific network instance type. If you do not specify the ProductType parameter, the system queries the regions supported by CEN for all network instance types by default.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -17583,12 +17603,12 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the regions that support network instances loaded to Cloud Enterprise Network (CEN).</para>
+        /// <para>Queries the regions where Cloud Enterprise Network (CEN) supports attaching network instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>CEN supports different regions for different network instance types. You can specify the ProductType parameter to query the regions supported by CEN for a specific network instance type. If you do not specify the ProductType parameter, the system queries the regions supported by CEN for all network instance types by default.</para>
+        /// <para>The regions supported by CEN vary based on the network instance type. You can specify the ProductType parameter to query the regions supported by CEN for a specific network instance type. If you do not specify the ProductType parameter, the system queries the regions supported by CEN for all network instance types by default.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -18650,7 +18670,7 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invokes the DescribeRouteConflict operation to query the routing information about route entry conflicts in a network instance.</para>
+        /// <para>Queries the information about conflicting route entries in a network instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18732,7 +18752,7 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invokes the DescribeRouteConflict operation to query the routing information about route entry conflicts in a network instance.</para>
+        /// <para>Queries the information about conflicting route entries in a network instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18814,7 +18834,7 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invokes the DescribeRouteConflict operation to query the routing information about route entry conflicts in a network instance.</para>
+        /// <para>Queries the information about conflicting route entries in a network instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18832,7 +18852,7 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invokes the DescribeRouteConflict operation to query the routing information about route entry conflicts in a network instance.</para>
+        /// <para>Queries the information about conflicting route entries in a network instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19550,7 +19570,7 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the policy-based route rules in the policy route table of an Enterprise Edition transit router.</para>
+        /// <para>Queries the information about policy-based route rules in the policy route table of an Enterprise Edition transit router.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19604,7 +19624,7 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the policy-based route rules in the policy route table of an Enterprise Edition transit router.</para>
+        /// <para>Queries the information about policy-based route rules in the policy route table of an Enterprise Edition transit router.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19658,7 +19678,7 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the policy-based route rules in the policy route table of an Enterprise Edition transit router.</para>
+        /// <para>Queries the information about policy-based route rules in the policy route table of an Enterprise Edition transit router.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19676,7 +19696,7 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the policy-based route rules in the policy route table of an Enterprise Edition transit router.</para>
+        /// <para>Queries the information about policy-based route rules in the policy route table of an Enterprise Edition transit router.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19987,7 +20007,7 @@ namespace AlibabaCloud.SDK.Cbn20170912
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The <b>DetachCenChildInstance</b> operation supports detaching only specified network instances from Basic Edition transit routers.</para>
+        /// <para>The <b>DetachCenChildInstance</b> operation only supports detaching specified network instances from Basic Edition transit routers.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -20070,7 +20090,7 @@ namespace AlibabaCloud.SDK.Cbn20170912
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The <b>DetachCenChildInstance</b> operation supports detaching only specified network instances from Basic Edition transit routers.</para>
+        /// <para>The <b>DetachCenChildInstance</b> operation only supports detaching specified network instances from Basic Edition transit routers.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -20153,7 +20173,7 @@ namespace AlibabaCloud.SDK.Cbn20170912
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The <b>DetachCenChildInstance</b> operation supports detaching only specified network instances from Basic Edition transit routers.</para>
+        /// <para>The <b>DetachCenChildInstance</b> operation only supports detaching specified network instances from Basic Edition transit routers.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -20176,7 +20196,7 @@ namespace AlibabaCloud.SDK.Cbn20170912
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The <b>DetachCenChildInstance</b> operation supports detaching only specified network instances from Basic Edition transit routers.</para>
+        /// <para>The <b>DetachCenChildInstance</b> operation only supports detaching specified network instances from Basic Edition transit routers.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -20838,15 +20858,15 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disassociates a network instance connection from a transit router policy table.</para>
+        /// <para>Disassociates a transit router policy table association.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The <b>DisassociateTransitRouterPolicyTable</b> operation is asynchronous. After you invoke this operation, the system returns a request ID, but the deletion node is still running in the background. You can invoke the <b>DescribeTransitRouterPolicyTableAssociations</b> operation to query the status of the policy routing table association.</para>
+        /// <para>The <b>DisassociateTransitRouterPolicyTable</b> operation is asynchronous. The system first returns a request ID, but the transit router policy routing table association is not completely deleted. The background deletion node continues to run. You can invoke the <b>DescribeTransitRouterPolicyTableAssociations</b> operation to query the status of the transit router policy routing table association.</para>
         /// <list type="bullet">
-        /// <item><description>When the policy routing table association is in the <b>Dissociating</b> state, the association is being deleted. In this state, you can only execute query operations and cannot execute other operations.</description></item>
-        /// <item><description>If the <b>DescribeTransitRouterPolicyTableAssociations</b> operation does not return the association between the network instance connection and the policy routing table, the association is successfully dissociated.</description></item>
+        /// <item><description>When the transit router policy routing table association is in the <b>Dissociating</b> state, the association is being deleted. In this state, you can only execute query operations and cannot execute other operations.</description></item>
+        /// <item><description>If the <b>DescribeTransitRouterPolicyTableAssociations</b> operation cannot query the association between the network instance connection and the transit router policy routing table, the association is successfully dissociated.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -20897,15 +20917,15 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disassociates a network instance connection from a transit router policy table.</para>
+        /// <para>Disassociates a transit router policy table association.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The <b>DisassociateTransitRouterPolicyTable</b> operation is asynchronous. After you invoke this operation, the system returns a request ID, but the deletion node is still running in the background. You can invoke the <b>DescribeTransitRouterPolicyTableAssociations</b> operation to query the status of the policy routing table association.</para>
+        /// <para>The <b>DisassociateTransitRouterPolicyTable</b> operation is asynchronous. The system first returns a request ID, but the transit router policy routing table association is not completely deleted. The background deletion node continues to run. You can invoke the <b>DescribeTransitRouterPolicyTableAssociations</b> operation to query the status of the transit router policy routing table association.</para>
         /// <list type="bullet">
-        /// <item><description>When the policy routing table association is in the <b>Dissociating</b> state, the association is being deleted. In this state, you can only execute query operations and cannot execute other operations.</description></item>
-        /// <item><description>If the <b>DescribeTransitRouterPolicyTableAssociations</b> operation does not return the association between the network instance connection and the policy routing table, the association is successfully dissociated.</description></item>
+        /// <item><description>When the transit router policy routing table association is in the <b>Dissociating</b> state, the association is being deleted. In this state, you can only execute query operations and cannot execute other operations.</description></item>
+        /// <item><description>If the <b>DescribeTransitRouterPolicyTableAssociations</b> operation cannot query the association between the network instance connection and the transit router policy routing table, the association is successfully dissociated.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -20956,15 +20976,15 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disassociates a network instance connection from a transit router policy table.</para>
+        /// <para>Disassociates a transit router policy table association.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The <b>DisassociateTransitRouterPolicyTable</b> operation is asynchronous. After you invoke this operation, the system returns a request ID, but the deletion node is still running in the background. You can invoke the <b>DescribeTransitRouterPolicyTableAssociations</b> operation to query the status of the policy routing table association.</para>
+        /// <para>The <b>DisassociateTransitRouterPolicyTable</b> operation is asynchronous. The system first returns a request ID, but the transit router policy routing table association is not completely deleted. The background deletion node continues to run. You can invoke the <b>DescribeTransitRouterPolicyTableAssociations</b> operation to query the status of the transit router policy routing table association.</para>
         /// <list type="bullet">
-        /// <item><description>When the policy routing table association is in the <b>Dissociating</b> state, the association is being deleted. In this state, you can only execute query operations and cannot execute other operations.</description></item>
-        /// <item><description>If the <b>DescribeTransitRouterPolicyTableAssociations</b> operation does not return the association between the network instance connection and the policy routing table, the association is successfully dissociated.</description></item>
+        /// <item><description>When the transit router policy routing table association is in the <b>Dissociating</b> state, the association is being deleted. In this state, you can only execute query operations and cannot execute other operations.</description></item>
+        /// <item><description>If the <b>DescribeTransitRouterPolicyTableAssociations</b> operation cannot query the association between the network instance connection and the transit router policy routing table, the association is successfully dissociated.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -20983,15 +21003,15 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disassociates a network instance connection from a transit router policy table.</para>
+        /// <para>Disassociates a transit router policy table association.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The <b>DisassociateTransitRouterPolicyTable</b> operation is asynchronous. After you invoke this operation, the system returns a request ID, but the deletion node is still running in the background. You can invoke the <b>DescribeTransitRouterPolicyTableAssociations</b> operation to query the status of the policy routing table association.</para>
+        /// <para>The <b>DisassociateTransitRouterPolicyTable</b> operation is asynchronous. The system first returns a request ID, but the transit router policy routing table association is not completely deleted. The background deletion node continues to run. You can invoke the <b>DescribeTransitRouterPolicyTableAssociations</b> operation to query the status of the transit router policy routing table association.</para>
         /// <list type="bullet">
-        /// <item><description>When the policy routing table association is in the <b>Dissociating</b> state, the association is being deleted. In this state, you can only execute query operations and cannot execute other operations.</description></item>
-        /// <item><description>If the <b>DescribeTransitRouterPolicyTableAssociations</b> operation does not return the association between the network instance connection and the policy routing table, the association is successfully dissociated.</description></item>
+        /// <item><description>When the transit router policy routing table association is in the <b>Dissociating</b> state, the association is being deleted. In this state, you can only execute query operations and cannot execute other operations.</description></item>
+        /// <item><description>If the <b>DescribeTransitRouterPolicyTableAssociations</b> operation cannot query the association between the network instance connection and the transit router policy routing table, the association is successfully dissociated.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -22214,7 +22234,7 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries information about traffic scheduling policies by calling the ListCenInterRegionTrafficQosPolicies operation.</para>
+        /// <para>Queries the information about traffic scheduling policies.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -22222,9 +22242,9 @@ namespace AlibabaCloud.SDK.Cbn20170912
         /// <para>When you call the <b>ListCenInterRegionTrafficQosPolicies</b> operation:</para>
         /// <list type="bullet">
         /// <item><description>Specify at least one of the <b>TransitRouterId</b> and <b>TrafficQosPolicyId</b> parameters.</description></item>
-        /// <item><description>If you do not specify a traffic scheduling policy ID (that is, you do not specify the <b>TrafficQosPolicyId</b> parameter), the operation returns only the traffic scheduling policy information based on the values of the <b>TransitRouterId</b>, <b>TransitRouterAttachmentId</b>, <b>TrafficQosPolicyName</b>, and <b>TrafficQosPolicyDescription</b> parameters. The queue information under the traffic scheduling policy is not returned (that is, the response does not include the <b>TrafficQosQueues</b> field).</description></item>
-        /// <item><description>If you specify a traffic scheduling policy ID (that is, you specify the <b>TrafficQosPolicyId</b> parameter), the operation returns the traffic scheduling policy information and the queue information under the traffic scheduling policy (that is, the response includes the <b>TrafficQosQueues</b> field). If the <b>TrafficQosQueues</b> field is an empty array, only the default queue exists under the traffic scheduling policy.</description></item>
-        /// <item><description>Make sure that the parameter values you specify are correct. If you specify incorrect parameter values, the operation still returns a RequestId but does not return traffic scheduling policy information.</description></item>
+        /// <item><description>If you do not specify a traffic scheduling policy ID (that is, you do not specify the <b>TrafficQosPolicyId</b> parameter), the operation returns only the information about the traffic scheduling policies based on the <b>TransitRouterId</b>, <b>TransitRouterAttachmentId</b>, <b>TrafficQosPolicyName</b>, and <b>TrafficQosPolicyDescription</b> parameters. It does not query the information about the queues under the traffic scheduling policies (that is, the response does not include the <b>TrafficQosQueues</b> field).</description></item>
+        /// <item><description>If you specify a traffic scheduling policy ID (that is, you specify the <b>TrafficQosPolicyId</b> parameter), the operation returns the information about the traffic scheduling policy and the queues under the policy (that is, the response includes the <b>TrafficQosQueues</b> field). If the <b>TrafficQosQueues</b> field is an empty array, it indicates that only the default queue exists under the current traffic scheduling policy.</description></item>
+        /// <item><description>Make sure that the parameter values you specify are valid. If you specify invalid parameter values, the operation still returns a RequestId, but does not return the information about the traffic scheduling policies.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -22307,7 +22327,7 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries information about traffic scheduling policies by calling the ListCenInterRegionTrafficQosPolicies operation.</para>
+        /// <para>Queries the information about traffic scheduling policies.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -22315,9 +22335,9 @@ namespace AlibabaCloud.SDK.Cbn20170912
         /// <para>When you call the <b>ListCenInterRegionTrafficQosPolicies</b> operation:</para>
         /// <list type="bullet">
         /// <item><description>Specify at least one of the <b>TransitRouterId</b> and <b>TrafficQosPolicyId</b> parameters.</description></item>
-        /// <item><description>If you do not specify a traffic scheduling policy ID (that is, you do not specify the <b>TrafficQosPolicyId</b> parameter), the operation returns only the traffic scheduling policy information based on the values of the <b>TransitRouterId</b>, <b>TransitRouterAttachmentId</b>, <b>TrafficQosPolicyName</b>, and <b>TrafficQosPolicyDescription</b> parameters. The queue information under the traffic scheduling policy is not returned (that is, the response does not include the <b>TrafficQosQueues</b> field).</description></item>
-        /// <item><description>If you specify a traffic scheduling policy ID (that is, you specify the <b>TrafficQosPolicyId</b> parameter), the operation returns the traffic scheduling policy information and the queue information under the traffic scheduling policy (that is, the response includes the <b>TrafficQosQueues</b> field). If the <b>TrafficQosQueues</b> field is an empty array, only the default queue exists under the traffic scheduling policy.</description></item>
-        /// <item><description>Make sure that the parameter values you specify are correct. If you specify incorrect parameter values, the operation still returns a RequestId but does not return traffic scheduling policy information.</description></item>
+        /// <item><description>If you do not specify a traffic scheduling policy ID (that is, you do not specify the <b>TrafficQosPolicyId</b> parameter), the operation returns only the information about the traffic scheduling policies based on the <b>TransitRouterId</b>, <b>TransitRouterAttachmentId</b>, <b>TrafficQosPolicyName</b>, and <b>TrafficQosPolicyDescription</b> parameters. It does not query the information about the queues under the traffic scheduling policies (that is, the response does not include the <b>TrafficQosQueues</b> field).</description></item>
+        /// <item><description>If you specify a traffic scheduling policy ID (that is, you specify the <b>TrafficQosPolicyId</b> parameter), the operation returns the information about the traffic scheduling policy and the queues under the policy (that is, the response includes the <b>TrafficQosQueues</b> field). If the <b>TrafficQosQueues</b> field is an empty array, it indicates that only the default queue exists under the current traffic scheduling policy.</description></item>
+        /// <item><description>Make sure that the parameter values you specify are valid. If you specify invalid parameter values, the operation still returns a RequestId, but does not return the information about the traffic scheduling policies.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -22400,7 +22420,7 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries information about traffic scheduling policies by calling the ListCenInterRegionTrafficQosPolicies operation.</para>
+        /// <para>Queries the information about traffic scheduling policies.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -22408,9 +22428,9 @@ namespace AlibabaCloud.SDK.Cbn20170912
         /// <para>When you call the <b>ListCenInterRegionTrafficQosPolicies</b> operation:</para>
         /// <list type="bullet">
         /// <item><description>Specify at least one of the <b>TransitRouterId</b> and <b>TrafficQosPolicyId</b> parameters.</description></item>
-        /// <item><description>If you do not specify a traffic scheduling policy ID (that is, you do not specify the <b>TrafficQosPolicyId</b> parameter), the operation returns only the traffic scheduling policy information based on the values of the <b>TransitRouterId</b>, <b>TransitRouterAttachmentId</b>, <b>TrafficQosPolicyName</b>, and <b>TrafficQosPolicyDescription</b> parameters. The queue information under the traffic scheduling policy is not returned (that is, the response does not include the <b>TrafficQosQueues</b> field).</description></item>
-        /// <item><description>If you specify a traffic scheduling policy ID (that is, you specify the <b>TrafficQosPolicyId</b> parameter), the operation returns the traffic scheduling policy information and the queue information under the traffic scheduling policy (that is, the response includes the <b>TrafficQosQueues</b> field). If the <b>TrafficQosQueues</b> field is an empty array, only the default queue exists under the traffic scheduling policy.</description></item>
-        /// <item><description>Make sure that the parameter values you specify are correct. If you specify incorrect parameter values, the operation still returns a RequestId but does not return traffic scheduling policy information.</description></item>
+        /// <item><description>If you do not specify a traffic scheduling policy ID (that is, you do not specify the <b>TrafficQosPolicyId</b> parameter), the operation returns only the information about the traffic scheduling policies based on the <b>TransitRouterId</b>, <b>TransitRouterAttachmentId</b>, <b>TrafficQosPolicyName</b>, and <b>TrafficQosPolicyDescription</b> parameters. It does not query the information about the queues under the traffic scheduling policies (that is, the response does not include the <b>TrafficQosQueues</b> field).</description></item>
+        /// <item><description>If you specify a traffic scheduling policy ID (that is, you specify the <b>TrafficQosPolicyId</b> parameter), the operation returns the information about the traffic scheduling policy and the queues under the policy (that is, the response includes the <b>TrafficQosQueues</b> field). If the <b>TrafficQosQueues</b> field is an empty array, it indicates that only the default queue exists under the current traffic scheduling policy.</description></item>
+        /// <item><description>Make sure that the parameter values you specify are valid. If you specify invalid parameter values, the operation still returns a RequestId, but does not return the information about the traffic scheduling policies.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -22429,7 +22449,7 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries information about traffic scheduling policies by calling the ListCenInterRegionTrafficQosPolicies operation.</para>
+        /// <para>Queries the information about traffic scheduling policies.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -22437,9 +22457,9 @@ namespace AlibabaCloud.SDK.Cbn20170912
         /// <para>When you call the <b>ListCenInterRegionTrafficQosPolicies</b> operation:</para>
         /// <list type="bullet">
         /// <item><description>Specify at least one of the <b>TransitRouterId</b> and <b>TrafficQosPolicyId</b> parameters.</description></item>
-        /// <item><description>If you do not specify a traffic scheduling policy ID (that is, you do not specify the <b>TrafficQosPolicyId</b> parameter), the operation returns only the traffic scheduling policy information based on the values of the <b>TransitRouterId</b>, <b>TransitRouterAttachmentId</b>, <b>TrafficQosPolicyName</b>, and <b>TrafficQosPolicyDescription</b> parameters. The queue information under the traffic scheduling policy is not returned (that is, the response does not include the <b>TrafficQosQueues</b> field).</description></item>
-        /// <item><description>If you specify a traffic scheduling policy ID (that is, you specify the <b>TrafficQosPolicyId</b> parameter), the operation returns the traffic scheduling policy information and the queue information under the traffic scheduling policy (that is, the response includes the <b>TrafficQosQueues</b> field). If the <b>TrafficQosQueues</b> field is an empty array, only the default queue exists under the traffic scheduling policy.</description></item>
-        /// <item><description>Make sure that the parameter values you specify are correct. If you specify incorrect parameter values, the operation still returns a RequestId but does not return traffic scheduling policy information.</description></item>
+        /// <item><description>If you do not specify a traffic scheduling policy ID (that is, you do not specify the <b>TrafficQosPolicyId</b> parameter), the operation returns only the information about the traffic scheduling policies based on the <b>TransitRouterId</b>, <b>TransitRouterAttachmentId</b>, <b>TrafficQosPolicyName</b>, and <b>TrafficQosPolicyDescription</b> parameters. It does not query the information about the queues under the traffic scheduling policies (that is, the response does not include the <b>TrafficQosQueues</b> field).</description></item>
+        /// <item><description>If you specify a traffic scheduling policy ID (that is, you specify the <b>TrafficQosPolicyId</b> parameter), the operation returns the information about the traffic scheduling policy and the queues under the policy (that is, the response includes the <b>TrafficQosQueues</b> field). If the <b>TrafficQosQueues</b> field is an empty array, it indicates that only the default queue exists under the current traffic scheduling policy.</description></item>
+        /// <item><description>Make sure that the parameter values you specify are valid. If you specify invalid parameter values, the operation still returns a RequestId, but does not return the information about the traffic scheduling policies.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -22458,13 +22478,13 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries information about traffic scheduling policy queues by calling the ListCenInterRegionTrafficQosQueues operation.</para>
+        /// <para>Queries information about traffic scheduling policy queues.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>When you call this operation, specify at least one of the following parameters: <b>TransitRouterId</b>, <b>TrafficQosPolicyId</b>, or <b>TrafficQosQueueId</b>.
-        /// Make sure that the parameter values you specify are correct. If you specify incorrect parameter values, the system returns a <b>RequestId</b> but does not return information about traffic scheduling policies.</para>
+        /// <para>When you call this operation, make sure that you specify at least one of the <b>TransitRouterId</b>, <b>TrafficQosPolicyId</b>, and <b>TrafficQosQueueId</b> parameters.
+        /// When you call this operation, make sure that the specified parameter values are correct. If you specify invalid parameter values, the operation still returns a <b>RequestId</b>, but does not return the information about the traffic scheduling policy.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -22554,13 +22574,13 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries information about traffic scheduling policy queues by calling the ListCenInterRegionTrafficQosQueues operation.</para>
+        /// <para>Queries information about traffic scheduling policy queues.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>When you call this operation, specify at least one of the following parameters: <b>TransitRouterId</b>, <b>TrafficQosPolicyId</b>, or <b>TrafficQosQueueId</b>.
-        /// Make sure that the parameter values you specify are correct. If you specify incorrect parameter values, the system returns a <b>RequestId</b> but does not return information about traffic scheduling policies.</para>
+        /// <para>When you call this operation, make sure that you specify at least one of the <b>TransitRouterId</b>, <b>TrafficQosPolicyId</b>, and <b>TrafficQosQueueId</b> parameters.
+        /// When you call this operation, make sure that the specified parameter values are correct. If you specify invalid parameter values, the operation still returns a <b>RequestId</b>, but does not return the information about the traffic scheduling policy.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -22650,13 +22670,13 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries information about traffic scheduling policy queues by calling the ListCenInterRegionTrafficQosQueues operation.</para>
+        /// <para>Queries information about traffic scheduling policy queues.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>When you call this operation, specify at least one of the following parameters: <b>TransitRouterId</b>, <b>TrafficQosPolicyId</b>, or <b>TrafficQosQueueId</b>.
-        /// Make sure that the parameter values you specify are correct. If you specify incorrect parameter values, the system returns a <b>RequestId</b> but does not return information about traffic scheduling policies.</para>
+        /// <para>When you call this operation, make sure that you specify at least one of the <b>TransitRouterId</b>, <b>TrafficQosPolicyId</b>, and <b>TrafficQosQueueId</b> parameters.
+        /// When you call this operation, make sure that the specified parameter values are correct. If you specify invalid parameter values, the operation still returns a <b>RequestId</b>, but does not return the information about the traffic scheduling policy.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -22674,13 +22694,13 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries information about traffic scheduling policy queues by calling the ListCenInterRegionTrafficQosQueues operation.</para>
+        /// <para>Queries information about traffic scheduling policy queues.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>When you call this operation, specify at least one of the following parameters: <b>TransitRouterId</b>, <b>TrafficQosPolicyId</b>, or <b>TrafficQosQueueId</b>.
-        /// Make sure that the parameter values you specify are correct. If you specify incorrect parameter values, the system returns a <b>RequestId</b> but does not return information about traffic scheduling policies.</para>
+        /// <para>When you call this operation, make sure that you specify at least one of the <b>TransitRouterId</b>, <b>TrafficQosPolicyId</b>, and <b>TrafficQosQueueId</b> parameters.
+        /// When you call this operation, make sure that the specified parameter values are correct. If you specify invalid parameter values, the operation still returns a <b>RequestId</b>, but does not return the information about the traffic scheduling policy.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -23153,11 +23173,11 @@ namespace AlibabaCloud.SDK.Cbn20170912
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>RouteMapId: specifies the route map to which the rules to be queried belong.</description></item>
-        /// <item><description>RouteMapRuleIds: the list of rule IDs to query. This parameter and filter conditions can be used together for matching, and the relationship is OR.</description></item>
+        /// <item><description>RouteMapId: specifies the ID of the route map whose rules you want to query.</description></item>
+        /// <item><description>RouteMapRuleIds: the list of rule IDs to query. You can use this parameter together with filter conditions. The logical relationship between them is OR.</description></item>
         /// <item><description>Filter: the filter conditions. You can filter by attributes such as direction. Supported filter conditions include Status and Direction.</description></item>
         /// <item><description>DryRun: specifies whether to enable the dry run mode. Default value: false.
-        /// You must specify at least one of RouteMapId and RouteMapRuleIds. If both are provided, a joint query is performed based on these two parameters. If only RouteMapId is provided, all rules under the route map are returned. If only RouteMapRuleIds is provided, the details of these rules are returned.</description></item>
+        /// You must specify at least one of RouteMapId and RouteMapRuleIds. If you specify both, the system performs a joint query based on the two parameters. If you specify only RouteMapId, all rules under the route map are returned. If you specify only RouteMapRuleIds, the details of the specified rules are returned.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -23231,11 +23251,11 @@ namespace AlibabaCloud.SDK.Cbn20170912
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>RouteMapId: specifies the route map to which the rules to be queried belong.</description></item>
-        /// <item><description>RouteMapRuleIds: the list of rule IDs to query. This parameter and filter conditions can be used together for matching, and the relationship is OR.</description></item>
+        /// <item><description>RouteMapId: specifies the ID of the route map whose rules you want to query.</description></item>
+        /// <item><description>RouteMapRuleIds: the list of rule IDs to query. You can use this parameter together with filter conditions. The logical relationship between them is OR.</description></item>
         /// <item><description>Filter: the filter conditions. You can filter by attributes such as direction. Supported filter conditions include Status and Direction.</description></item>
         /// <item><description>DryRun: specifies whether to enable the dry run mode. Default value: false.
-        /// You must specify at least one of RouteMapId and RouteMapRuleIds. If both are provided, a joint query is performed based on these two parameters. If only RouteMapId is provided, all rules under the route map are returned. If only RouteMapRuleIds is provided, the details of these rules are returned.</description></item>
+        /// You must specify at least one of RouteMapId and RouteMapRuleIds. If you specify both, the system performs a joint query based on the two parameters. If you specify only RouteMapId, all rules under the route map are returned. If you specify only RouteMapRuleIds, the details of the specified rules are returned.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -23309,11 +23329,11 @@ namespace AlibabaCloud.SDK.Cbn20170912
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>RouteMapId: specifies the route map to which the rules to be queried belong.</description></item>
-        /// <item><description>RouteMapRuleIds: the list of rule IDs to query. This parameter and filter conditions can be used together for matching, and the relationship is OR.</description></item>
+        /// <item><description>RouteMapId: specifies the ID of the route map whose rules you want to query.</description></item>
+        /// <item><description>RouteMapRuleIds: the list of rule IDs to query. You can use this parameter together with filter conditions. The logical relationship between them is OR.</description></item>
         /// <item><description>Filter: the filter conditions. You can filter by attributes such as direction. Supported filter conditions include Status and Direction.</description></item>
         /// <item><description>DryRun: specifies whether to enable the dry run mode. Default value: false.
-        /// You must specify at least one of RouteMapId and RouteMapRuleIds. If both are provided, a joint query is performed based on these two parameters. If only RouteMapId is provided, all rules under the route map are returned. If only RouteMapRuleIds is provided, the details of these rules are returned.</description></item>
+        /// You must specify at least one of RouteMapId and RouteMapRuleIds. If you specify both, the system performs a joint query based on the two parameters. If you specify only RouteMapId, all rules under the route map are returned. If you specify only RouteMapRuleIds, the details of the specified rules are returned.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -23339,11 +23359,11 @@ namespace AlibabaCloud.SDK.Cbn20170912
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>RouteMapId: specifies the route map to which the rules to be queried belong.</description></item>
-        /// <item><description>RouteMapRuleIds: the list of rule IDs to query. This parameter and filter conditions can be used together for matching, and the relationship is OR.</description></item>
+        /// <item><description>RouteMapId: specifies the ID of the route map whose rules you want to query.</description></item>
+        /// <item><description>RouteMapRuleIds: the list of rule IDs to query. You can use this parameter together with filter conditions. The logical relationship between them is OR.</description></item>
         /// <item><description>Filter: the filter conditions. You can filter by attributes such as direction. Supported filter conditions include Status and Direction.</description></item>
         /// <item><description>DryRun: specifies whether to enable the dry run mode. Default value: false.
-        /// You must specify at least one of RouteMapId and RouteMapRuleIds. If both are provided, a joint query is performed based on these two parameters. If only RouteMapId is provided, all rules under the route map are returned. If only RouteMapRuleIds is provided, the details of these rules are returned.</description></item>
+        /// You must specify at least one of RouteMapId and RouteMapRuleIds. If you specify both, the system performs a joint query based on the two parameters. If you specify only RouteMapId, all rules under the route map are returned. If you specify only RouteMapRuleIds, the details of the specified rules are returned.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -23369,12 +23389,12 @@ namespace AlibabaCloud.SDK.Cbn20170912
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description><b>RouteMapIds</b>: Optional. The IDs of the route maps to query. If you do not specify this parameter, all route maps are queried.</description></item>
+        /// <item><description><b>RouteMapIds</b>: Optional. The list of IDs of one or more route maps to query. If you do not specify this parameter, all route maps are queried by default.</description></item>
         /// <item><description><b>Filter</b>: Optional. The filter conditions used to filter route maps based on specific attributes such as name and direction.</description></item>
         /// <item><description><b>ResourceGroupId</b>: Optional. The ID of the resource group used to further filter the results.</description></item>
-        /// <item><description><b>DryRun</b>: Optional. Specifies whether to perform a dry run.</description></item>
-        /// <item><description><b>MaxResults</b> and <b>NextToken</b>: The pagination parameters used to control the number of returned results and retrieve the next page.
-        /// Note: If you specify both RouteMapIds and Filter, the logical OR operator is used. A route map that meets either condition is returned.</description></item>
+        /// <item><description><b>DryRun</b>: Optional. Specifies whether to precheck the request without actually performing the operation.</description></item>
+        /// <item><description><b>MaxResults</b> and <b>NextToken</b>: Pagination parameters used to control the number of returned results and obtain the next page of data.
+        /// Note: When both RouteMapIds and Filter are used, they have an OR relationship. A route map is returned if it meets either condition.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -23448,12 +23468,12 @@ namespace AlibabaCloud.SDK.Cbn20170912
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description><b>RouteMapIds</b>: Optional. The IDs of the route maps to query. If you do not specify this parameter, all route maps are queried.</description></item>
+        /// <item><description><b>RouteMapIds</b>: Optional. The list of IDs of one or more route maps to query. If you do not specify this parameter, all route maps are queried by default.</description></item>
         /// <item><description><b>Filter</b>: Optional. The filter conditions used to filter route maps based on specific attributes such as name and direction.</description></item>
         /// <item><description><b>ResourceGroupId</b>: Optional. The ID of the resource group used to further filter the results.</description></item>
-        /// <item><description><b>DryRun</b>: Optional. Specifies whether to perform a dry run.</description></item>
-        /// <item><description><b>MaxResults</b> and <b>NextToken</b>: The pagination parameters used to control the number of returned results and retrieve the next page.
-        /// Note: If you specify both RouteMapIds and Filter, the logical OR operator is used. A route map that meets either condition is returned.</description></item>
+        /// <item><description><b>DryRun</b>: Optional. Specifies whether to precheck the request without actually performing the operation.</description></item>
+        /// <item><description><b>MaxResults</b> and <b>NextToken</b>: Pagination parameters used to control the number of returned results and obtain the next page of data.
+        /// Note: When both RouteMapIds and Filter are used, they have an OR relationship. A route map is returned if it meets either condition.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -23527,12 +23547,12 @@ namespace AlibabaCloud.SDK.Cbn20170912
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description><b>RouteMapIds</b>: Optional. The IDs of the route maps to query. If you do not specify this parameter, all route maps are queried.</description></item>
+        /// <item><description><b>RouteMapIds</b>: Optional. The list of IDs of one or more route maps to query. If you do not specify this parameter, all route maps are queried by default.</description></item>
         /// <item><description><b>Filter</b>: Optional. The filter conditions used to filter route maps based on specific attributes such as name and direction.</description></item>
         /// <item><description><b>ResourceGroupId</b>: Optional. The ID of the resource group used to further filter the results.</description></item>
-        /// <item><description><b>DryRun</b>: Optional. Specifies whether to perform a dry run.</description></item>
-        /// <item><description><b>MaxResults</b> and <b>NextToken</b>: The pagination parameters used to control the number of returned results and retrieve the next page.
-        /// Note: If you specify both RouteMapIds and Filter, the logical OR operator is used. A route map that meets either condition is returned.</description></item>
+        /// <item><description><b>DryRun</b>: Optional. Specifies whether to precheck the request without actually performing the operation.</description></item>
+        /// <item><description><b>MaxResults</b> and <b>NextToken</b>: Pagination parameters used to control the number of returned results and obtain the next page of data.
+        /// Note: When both RouteMapIds and Filter are used, they have an OR relationship. A route map is returned if it meets either condition.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -23558,12 +23578,12 @@ namespace AlibabaCloud.SDK.Cbn20170912
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description><b>RouteMapIds</b>: Optional. The IDs of the route maps to query. If you do not specify this parameter, all route maps are queried.</description></item>
+        /// <item><description><b>RouteMapIds</b>: Optional. The list of IDs of one or more route maps to query. If you do not specify this parameter, all route maps are queried by default.</description></item>
         /// <item><description><b>Filter</b>: Optional. The filter conditions used to filter route maps based on specific attributes such as name and direction.</description></item>
         /// <item><description><b>ResourceGroupId</b>: Optional. The ID of the resource group used to further filter the results.</description></item>
-        /// <item><description><b>DryRun</b>: Optional. Specifies whether to perform a dry run.</description></item>
-        /// <item><description><b>MaxResults</b> and <b>NextToken</b>: The pagination parameters used to control the number of returned results and retrieve the next page.
-        /// Note: If you specify both RouteMapIds and Filter, the logical OR operator is used. A route map that meets either condition is returned.</description></item>
+        /// <item><description><b>DryRun</b>: Optional. Specifies whether to precheck the request without actually performing the operation.</description></item>
+        /// <item><description><b>MaxResults</b> and <b>NextToken</b>: Pagination parameters used to control the number of returned results and obtain the next page of data.
+        /// Note: When both RouteMapIds and Filter are used, they have an OR relationship. A route map is returned if it meets either condition.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -23582,18 +23602,18 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the tags associated with Cloud Enterprise Network (CEN) instances.</para>
+        /// <para>Queries the tags attached to Cloud Enterprise Network (CEN) instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>When you call the ListTagResources operation, you must specify at least one of the <b>ResourceId.N</b> and <b>Tag.N.Key</b> request parameters:</para>
         /// <list type="bullet">
-        /// <item><description>If you specify only <b>ResourceId.N</b>, the system queries the tags associated with the specified CEN instances.</description></item>
-        /// <item><description>If you specify only <b>Tag.N.Key</b>, the system queries all CEN instances associated with the specified tag key.</description></item>
-        /// <item><description>If you specify both <b>ResourceId.N</b> and <b>Tag.N.Key</b>, the system queries the specified tags associated with the specified CEN instances.<list type="bullet">
+        /// <item><description>If you specify only <b>ResourceId.N</b>, the system queries the tags attached to the specified resources.</description></item>
+        /// <item><description>If you specify only <b>Tag.N.Key</b>, the system queries all resources to which the specified tag key is attached.</description></item>
+        /// <item><description>If you specify both <b>ResourceId.N</b> and <b>Tag.N.Key</b>, the system queries the specified tags attached to the specified resources.<list type="bullet">
         /// <item><description>Make sure that the values of <b>ResourceId.N</b> and <b>Tag.N.Key</b> correspond to each other. Otherwise, an empty result is returned.</description></item>
-        /// <item><description>If you specify multiple tag keys, the logical <b>AND</b> relation is applied to the tag keys.</description></item>
+        /// <item><description>If you specify multiple tag keys, the tag keys are evaluated by using the <b>AND</b> logical operator.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -23674,18 +23694,18 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the tags associated with Cloud Enterprise Network (CEN) instances.</para>
+        /// <para>Queries the tags attached to Cloud Enterprise Network (CEN) instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>When you call the ListTagResources operation, you must specify at least one of the <b>ResourceId.N</b> and <b>Tag.N.Key</b> request parameters:</para>
         /// <list type="bullet">
-        /// <item><description>If you specify only <b>ResourceId.N</b>, the system queries the tags associated with the specified CEN instances.</description></item>
-        /// <item><description>If you specify only <b>Tag.N.Key</b>, the system queries all CEN instances associated with the specified tag key.</description></item>
-        /// <item><description>If you specify both <b>ResourceId.N</b> and <b>Tag.N.Key</b>, the system queries the specified tags associated with the specified CEN instances.<list type="bullet">
+        /// <item><description>If you specify only <b>ResourceId.N</b>, the system queries the tags attached to the specified resources.</description></item>
+        /// <item><description>If you specify only <b>Tag.N.Key</b>, the system queries all resources to which the specified tag key is attached.</description></item>
+        /// <item><description>If you specify both <b>ResourceId.N</b> and <b>Tag.N.Key</b>, the system queries the specified tags attached to the specified resources.<list type="bullet">
         /// <item><description>Make sure that the values of <b>ResourceId.N</b> and <b>Tag.N.Key</b> correspond to each other. Otherwise, an empty result is returned.</description></item>
-        /// <item><description>If you specify multiple tag keys, the logical <b>AND</b> relation is applied to the tag keys.</description></item>
+        /// <item><description>If you specify multiple tag keys, the tag keys are evaluated by using the <b>AND</b> logical operator.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -23766,18 +23786,18 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the tags associated with Cloud Enterprise Network (CEN) instances.</para>
+        /// <para>Queries the tags attached to Cloud Enterprise Network (CEN) instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>When you call the ListTagResources operation, you must specify at least one of the <b>ResourceId.N</b> and <b>Tag.N.Key</b> request parameters:</para>
         /// <list type="bullet">
-        /// <item><description>If you specify only <b>ResourceId.N</b>, the system queries the tags associated with the specified CEN instances.</description></item>
-        /// <item><description>If you specify only <b>Tag.N.Key</b>, the system queries all CEN instances associated with the specified tag key.</description></item>
-        /// <item><description>If you specify both <b>ResourceId.N</b> and <b>Tag.N.Key</b>, the system queries the specified tags associated with the specified CEN instances.<list type="bullet">
+        /// <item><description>If you specify only <b>ResourceId.N</b>, the system queries the tags attached to the specified resources.</description></item>
+        /// <item><description>If you specify only <b>Tag.N.Key</b>, the system queries all resources to which the specified tag key is attached.</description></item>
+        /// <item><description>If you specify both <b>ResourceId.N</b> and <b>Tag.N.Key</b>, the system queries the specified tags attached to the specified resources.<list type="bullet">
         /// <item><description>Make sure that the values of <b>ResourceId.N</b> and <b>Tag.N.Key</b> correspond to each other. Otherwise, an empty result is returned.</description></item>
-        /// <item><description>If you specify multiple tag keys, the logical <b>AND</b> relation is applied to the tag keys.</description></item>
+        /// <item><description>If you specify multiple tag keys, the tag keys are evaluated by using the <b>AND</b> logical operator.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -23798,18 +23818,18 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the tags associated with Cloud Enterprise Network (CEN) instances.</para>
+        /// <para>Queries the tags attached to Cloud Enterprise Network (CEN) instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>When you call the ListTagResources operation, you must specify at least one of the <b>ResourceId.N</b> and <b>Tag.N.Key</b> request parameters:</para>
         /// <list type="bullet">
-        /// <item><description>If you specify only <b>ResourceId.N</b>, the system queries the tags associated with the specified CEN instances.</description></item>
-        /// <item><description>If you specify only <b>Tag.N.Key</b>, the system queries all CEN instances associated with the specified tag key.</description></item>
-        /// <item><description>If you specify both <b>ResourceId.N</b> and <b>Tag.N.Key</b>, the system queries the specified tags associated with the specified CEN instances.<list type="bullet">
+        /// <item><description>If you specify only <b>ResourceId.N</b>, the system queries the tags attached to the specified resources.</description></item>
+        /// <item><description>If you specify only <b>Tag.N.Key</b>, the system queries all resources to which the specified tag key is attached.</description></item>
+        /// <item><description>If you specify both <b>ResourceId.N</b> and <b>Tag.N.Key</b>, the system queries the specified tags attached to the specified resources.<list type="bullet">
         /// <item><description>Make sure that the values of <b>ResourceId.N</b> and <b>Tag.N.Key</b> correspond to each other. Otherwise, an empty result is returned.</description></item>
-        /// <item><description>If you specify multiple tag keys, the logical <b>AND</b> relation is applied to the tag keys.</description></item>
+        /// <item><description>If you specify multiple tag keys, the tag keys are evaluated by using the <b>AND</b> logical operator.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -23830,7 +23850,7 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries details about traffic marking policies, such as the status and priority of the traffic marking policies.</para>
+        /// <para>Queries the details of traffic marking policies, such as the status and priority.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -23838,8 +23858,8 @@ namespace AlibabaCloud.SDK.Cbn20170912
         /// <para>When you call the <b>ListTrafficMarkingPolicies</b> operation:</para>
         /// <list type="bullet">
         /// <item><description>You must specify at least one of the <b>TransitRouterId</b> and <b>TrafficMarkingPolicyId</b> parameters.</description></item>
-        /// <item><description>If you do not specify a traffic marking policy ID (that is, you do not specify a value for the <b>TrafficMarkingPolicyId</b> parameter), the operation returns only the traffic marking policy information based on the values of the <b>TransitRouterId</b>, <b>TrafficMarkingPolicyName</b>, and <b>TrafficMarkingPolicyDescription</b> parameters. The traffic classification rule information under the traffic marking policy is not returned (that is, the response does not contain the <b>TrafficMatchRules</b> field).</description></item>
-        /// <item><description>If you specify a traffic marking policy ID (that is, you specify a value for the <b>TrafficMarkingPolicyId</b> parameter), the operation returns the traffic marking policy information and the traffic classification rule information under the traffic marking policy (that is, the response contains the <b>TrafficMatchRules</b> field).
+        /// <item><description>If you do not specify the traffic marking policy ID (the <b>TrafficMarkingPolicyId</b> parameter), the operation returns only the information about the traffic marking policies based on the <b>TransitRouterId</b>, <b>TrafficMarkingPolicyName</b>, and <b>TrafficMarkingPolicyDescription</b> parameters. The information about the traffic classification rules under the traffic marking policies (the <b>TrafficMatchRules</b> field) is not returned.</description></item>
+        /// <item><description>If you specify the traffic marking policy ID (the <b>TrafficMarkingPolicyId</b> parameter), the operation returns the information about the specified traffic marking policy and the traffic classification rules under the policy (the <b>TrafficMatchRules</b> field).
         /// If the <b>TrafficMatchRules</b> field is an empty array, no traffic classification rules exist under the current traffic marking policy.</description></item>
         /// </list>
         /// </description>
@@ -23919,7 +23939,7 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries details about traffic marking policies, such as the status and priority of the traffic marking policies.</para>
+        /// <para>Queries the details of traffic marking policies, such as the status and priority.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -23927,8 +23947,8 @@ namespace AlibabaCloud.SDK.Cbn20170912
         /// <para>When you call the <b>ListTrafficMarkingPolicies</b> operation:</para>
         /// <list type="bullet">
         /// <item><description>You must specify at least one of the <b>TransitRouterId</b> and <b>TrafficMarkingPolicyId</b> parameters.</description></item>
-        /// <item><description>If you do not specify a traffic marking policy ID (that is, you do not specify a value for the <b>TrafficMarkingPolicyId</b> parameter), the operation returns only the traffic marking policy information based on the values of the <b>TransitRouterId</b>, <b>TrafficMarkingPolicyName</b>, and <b>TrafficMarkingPolicyDescription</b> parameters. The traffic classification rule information under the traffic marking policy is not returned (that is, the response does not contain the <b>TrafficMatchRules</b> field).</description></item>
-        /// <item><description>If you specify a traffic marking policy ID (that is, you specify a value for the <b>TrafficMarkingPolicyId</b> parameter), the operation returns the traffic marking policy information and the traffic classification rule information under the traffic marking policy (that is, the response contains the <b>TrafficMatchRules</b> field).
+        /// <item><description>If you do not specify the traffic marking policy ID (the <b>TrafficMarkingPolicyId</b> parameter), the operation returns only the information about the traffic marking policies based on the <b>TransitRouterId</b>, <b>TrafficMarkingPolicyName</b>, and <b>TrafficMarkingPolicyDescription</b> parameters. The information about the traffic classification rules under the traffic marking policies (the <b>TrafficMatchRules</b> field) is not returned.</description></item>
+        /// <item><description>If you specify the traffic marking policy ID (the <b>TrafficMarkingPolicyId</b> parameter), the operation returns the information about the specified traffic marking policy and the traffic classification rules under the policy (the <b>TrafficMatchRules</b> field).
         /// If the <b>TrafficMatchRules</b> field is an empty array, no traffic classification rules exist under the current traffic marking policy.</description></item>
         /// </list>
         /// </description>
@@ -24008,7 +24028,7 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries details about traffic marking policies, such as the status and priority of the traffic marking policies.</para>
+        /// <para>Queries the details of traffic marking policies, such as the status and priority.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -24016,8 +24036,8 @@ namespace AlibabaCloud.SDK.Cbn20170912
         /// <para>When you call the <b>ListTrafficMarkingPolicies</b> operation:</para>
         /// <list type="bullet">
         /// <item><description>You must specify at least one of the <b>TransitRouterId</b> and <b>TrafficMarkingPolicyId</b> parameters.</description></item>
-        /// <item><description>If you do not specify a traffic marking policy ID (that is, you do not specify a value for the <b>TrafficMarkingPolicyId</b> parameter), the operation returns only the traffic marking policy information based on the values of the <b>TransitRouterId</b>, <b>TrafficMarkingPolicyName</b>, and <b>TrafficMarkingPolicyDescription</b> parameters. The traffic classification rule information under the traffic marking policy is not returned (that is, the response does not contain the <b>TrafficMatchRules</b> field).</description></item>
-        /// <item><description>If you specify a traffic marking policy ID (that is, you specify a value for the <b>TrafficMarkingPolicyId</b> parameter), the operation returns the traffic marking policy information and the traffic classification rule information under the traffic marking policy (that is, the response contains the <b>TrafficMatchRules</b> field).
+        /// <item><description>If you do not specify the traffic marking policy ID (the <b>TrafficMarkingPolicyId</b> parameter), the operation returns only the information about the traffic marking policies based on the <b>TransitRouterId</b>, <b>TrafficMarkingPolicyName</b>, and <b>TrafficMarkingPolicyDescription</b> parameters. The information about the traffic classification rules under the traffic marking policies (the <b>TrafficMatchRules</b> field) is not returned.</description></item>
+        /// <item><description>If you specify the traffic marking policy ID (the <b>TrafficMarkingPolicyId</b> parameter), the operation returns the information about the specified traffic marking policy and the traffic classification rules under the policy (the <b>TrafficMatchRules</b> field).
         /// If the <b>TrafficMatchRules</b> field is an empty array, no traffic classification rules exist under the current traffic marking policy.</description></item>
         /// </list>
         /// </description>
@@ -24037,7 +24057,7 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries details about traffic marking policies, such as the status and priority of the traffic marking policies.</para>
+        /// <para>Queries the details of traffic marking policies, such as the status and priority.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -24045,8 +24065,8 @@ namespace AlibabaCloud.SDK.Cbn20170912
         /// <para>When you call the <b>ListTrafficMarkingPolicies</b> operation:</para>
         /// <list type="bullet">
         /// <item><description>You must specify at least one of the <b>TransitRouterId</b> and <b>TrafficMarkingPolicyId</b> parameters.</description></item>
-        /// <item><description>If you do not specify a traffic marking policy ID (that is, you do not specify a value for the <b>TrafficMarkingPolicyId</b> parameter), the operation returns only the traffic marking policy information based on the values of the <b>TransitRouterId</b>, <b>TrafficMarkingPolicyName</b>, and <b>TrafficMarkingPolicyDescription</b> parameters. The traffic classification rule information under the traffic marking policy is not returned (that is, the response does not contain the <b>TrafficMatchRules</b> field).</description></item>
-        /// <item><description>If you specify a traffic marking policy ID (that is, you specify a value for the <b>TrafficMarkingPolicyId</b> parameter), the operation returns the traffic marking policy information and the traffic classification rule information under the traffic marking policy (that is, the response contains the <b>TrafficMatchRules</b> field).
+        /// <item><description>If you do not specify the traffic marking policy ID (the <b>TrafficMarkingPolicyId</b> parameter), the operation returns only the information about the traffic marking policies based on the <b>TransitRouterId</b>, <b>TrafficMarkingPolicyName</b>, and <b>TrafficMarkingPolicyDescription</b> parameters. The information about the traffic classification rules under the traffic marking policies (the <b>TrafficMatchRules</b> field) is not returned.</description></item>
+        /// <item><description>If you specify the traffic marking policy ID (the <b>TrafficMarkingPolicyId</b> parameter), the operation returns the information about the specified traffic marking policy and the traffic classification rules under the policy (the <b>TrafficMatchRules</b> field).
         /// If the <b>TrafficMatchRules</b> field is an empty array, no traffic classification rules exist under the current traffic marking policy.</description></item>
         /// </list>
         /// </description>
@@ -25949,8 +25969,8 @@ namespace AlibabaCloud.SDK.Cbn20170912
         /// <description>
         /// <para>You can query the information about inter-region connections under an Enterprise Edition transit router in the following two ways:</para>
         /// <list type="bullet">
-        /// <item><description>Query the information about all inter-region connections under the Enterprise Edition transit router by using instance ID of the Enterprise Edition transit router.</description></item>
-        /// <item><description>Query the information about all inter-region connections under the Enterprise Edition transit router by using instance ID of the Cloud Enterprise Network (CEN) instance and the region ID of the Enterprise Edition transit router.</description></item>
+        /// <item><description>Query the information about all inter-region connections under the Enterprise Edition transit router by using instance ID of the transit router.</description></item>
+        /// <item><description>Query the information about all inter-region connections under the Enterprise Edition transit router by using instance ID of the Cloud Enterprise Network (CEN) instance and the region ID of the transit router.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -26040,8 +26060,8 @@ namespace AlibabaCloud.SDK.Cbn20170912
         /// <description>
         /// <para>You can query the information about inter-region connections under an Enterprise Edition transit router in the following two ways:</para>
         /// <list type="bullet">
-        /// <item><description>Query the information about all inter-region connections under the Enterprise Edition transit router by using instance ID of the Enterprise Edition transit router.</description></item>
-        /// <item><description>Query the information about all inter-region connections under the Enterprise Edition transit router by using instance ID of the Cloud Enterprise Network (CEN) instance and the region ID of the Enterprise Edition transit router.</description></item>
+        /// <item><description>Query the information about all inter-region connections under the Enterprise Edition transit router by using instance ID of the transit router.</description></item>
+        /// <item><description>Query the information about all inter-region connections under the Enterprise Edition transit router by using instance ID of the Cloud Enterprise Network (CEN) instance and the region ID of the transit router.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -26131,8 +26151,8 @@ namespace AlibabaCloud.SDK.Cbn20170912
         /// <description>
         /// <para>You can query the information about inter-region connections under an Enterprise Edition transit router in the following two ways:</para>
         /// <list type="bullet">
-        /// <item><description>Query the information about all inter-region connections under the Enterprise Edition transit router by using instance ID of the Enterprise Edition transit router.</description></item>
-        /// <item><description>Query the information about all inter-region connections under the Enterprise Edition transit router by using instance ID of the Cloud Enterprise Network (CEN) instance and the region ID of the Enterprise Edition transit router.</description></item>
+        /// <item><description>Query the information about all inter-region connections under the Enterprise Edition transit router by using instance ID of the transit router.</description></item>
+        /// <item><description>Query the information about all inter-region connections under the Enterprise Edition transit router by using instance ID of the Cloud Enterprise Network (CEN) instance and the region ID of the transit router.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -26158,8 +26178,8 @@ namespace AlibabaCloud.SDK.Cbn20170912
         /// <description>
         /// <para>You can query the information about inter-region connections under an Enterprise Edition transit router in the following two ways:</para>
         /// <list type="bullet">
-        /// <item><description>Query the information about all inter-region connections under the Enterprise Edition transit router by using instance ID of the Enterprise Edition transit router.</description></item>
-        /// <item><description>Query the information about all inter-region connections under the Enterprise Edition transit router by using instance ID of the Cloud Enterprise Network (CEN) instance and the region ID of the Enterprise Edition transit router.</description></item>
+        /// <item><description>Query the information about all inter-region connections under the Enterprise Edition transit router by using instance ID of the transit router.</description></item>
+        /// <item><description>Query the information about all inter-region connections under the Enterprise Edition transit router by using instance ID of the Cloud Enterprise Network (CEN) instance and the region ID of the transit router.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -26410,7 +26430,7 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of the route entry in the routing table of an Enterprise Edition forwarding router.</para>
+        /// <para>Queries the details of route entries in the route table of an Enterprise Edition transit router.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -26528,7 +26548,7 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of the route entry in the routing table of an Enterprise Edition forwarding router.</para>
+        /// <para>Queries the details of route entries in the route table of an Enterprise Edition transit router.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -26646,7 +26666,7 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of the route entry in the routing table of an Enterprise Edition forwarding router.</para>
+        /// <para>Queries the details of route entries in the route table of an Enterprise Edition transit router.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -26664,7 +26684,7 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of the route entry in the routing table of an Enterprise Edition forwarding router.</para>
+        /// <para>Queries the details of route entries in the route table of an Enterprise Edition transit router.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -27146,7 +27166,7 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of the route tables of an Enterprise Edition transit router.</para>
+        /// <para>Queries the details of route tables of an Enterprise Edition transit router.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -27236,7 +27256,7 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of the route tables of an Enterprise Edition transit router.</para>
+        /// <para>Queries the details of route tables of an Enterprise Edition transit router.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -27326,7 +27346,7 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of the route tables of an Enterprise Edition transit router.</para>
+        /// <para>Queries the details of route tables of an Enterprise Edition transit router.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -27344,7 +27364,7 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of the route tables of an Enterprise Edition transit router.</para>
+        /// <para>Queries the details of route tables of an Enterprise Edition transit router.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -27362,16 +27382,16 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the connection information of virtual border routers (VBRs) under an Enterprise Edition transit router, including the total number of entries, connection status, connection IDs, and payers of network instances.</para>
+        /// <para>Queries the connection information of virtual border router (VBR) connections under an Enterprise Edition transit router, including the total number of entries, connection status, connection ID, and payer of the network instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can query information about virtual border router (VBR) connections on an Enterprise Edition transit router in the following ways:</para>
+        /// <para>You can query the forward and routing information about VBR connections under an Enterprise Edition transit router in the following three ways:</para>
         /// <list type="bullet">
-        /// <item><description>Query information about all VBR connections on an Enterprise Edition transit router by specifying the transit router instance ID.</description></item>
-        /// <item><description>Query information about all VBR connections on an Enterprise Edition transit router by specifying the Cloud Enterprise Network (CEN) instance ID and the region ID of the transit router instance.</description></item>
-        /// <item><description>Query information about a VBR connection by specifying only the TransitRouterAttachmentId parameter.</description></item>
+        /// <item><description>Query the information about all VBR connections under the instance by using the Enterprise Edition transit router instance ID.</description></item>
+        /// <item><description>Query the information about all VBR connections under the instance by using the Cloud Enterprise Network (CEN) instance ID and the region ID of the Enterprise Edition transit router instance.</description></item>
+        /// <item><description>You can perform a parameter query by using only the TransitRouterAttachmentId to query VBR connection information.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -27454,16 +27474,16 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the connection information of virtual border routers (VBRs) under an Enterprise Edition transit router, including the total number of entries, connection status, connection IDs, and payers of network instances.</para>
+        /// <para>Queries the connection information of virtual border router (VBR) connections under an Enterprise Edition transit router, including the total number of entries, connection status, connection ID, and payer of the network instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can query information about virtual border router (VBR) connections on an Enterprise Edition transit router in the following ways:</para>
+        /// <para>You can query the forward and routing information about VBR connections under an Enterprise Edition transit router in the following three ways:</para>
         /// <list type="bullet">
-        /// <item><description>Query information about all VBR connections on an Enterprise Edition transit router by specifying the transit router instance ID.</description></item>
-        /// <item><description>Query information about all VBR connections on an Enterprise Edition transit router by specifying the Cloud Enterprise Network (CEN) instance ID and the region ID of the transit router instance.</description></item>
-        /// <item><description>Query information about a VBR connection by specifying only the TransitRouterAttachmentId parameter.</description></item>
+        /// <item><description>Query the information about all VBR connections under the instance by using the Enterprise Edition transit router instance ID.</description></item>
+        /// <item><description>Query the information about all VBR connections under the instance by using the Cloud Enterprise Network (CEN) instance ID and the region ID of the Enterprise Edition transit router instance.</description></item>
+        /// <item><description>You can perform a parameter query by using only the TransitRouterAttachmentId to query VBR connection information.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -27546,16 +27566,16 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the connection information of virtual border routers (VBRs) under an Enterprise Edition transit router, including the total number of entries, connection status, connection IDs, and payers of network instances.</para>
+        /// <para>Queries the connection information of virtual border router (VBR) connections under an Enterprise Edition transit router, including the total number of entries, connection status, connection ID, and payer of the network instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can query information about virtual border router (VBR) connections on an Enterprise Edition transit router in the following ways:</para>
+        /// <para>You can query the forward and routing information about VBR connections under an Enterprise Edition transit router in the following three ways:</para>
         /// <list type="bullet">
-        /// <item><description>Query information about all VBR connections on an Enterprise Edition transit router by specifying the transit router instance ID.</description></item>
-        /// <item><description>Query information about all VBR connections on an Enterprise Edition transit router by specifying the Cloud Enterprise Network (CEN) instance ID and the region ID of the transit router instance.</description></item>
-        /// <item><description>Query information about a VBR connection by specifying only the TransitRouterAttachmentId parameter.</description></item>
+        /// <item><description>Query the information about all VBR connections under the instance by using the Enterprise Edition transit router instance ID.</description></item>
+        /// <item><description>Query the information about all VBR connections under the instance by using the Cloud Enterprise Network (CEN) instance ID and the region ID of the Enterprise Edition transit router instance.</description></item>
+        /// <item><description>You can perform a parameter query by using only the TransitRouterAttachmentId to query VBR connection information.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -27574,16 +27594,16 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the connection information of virtual border routers (VBRs) under an Enterprise Edition transit router, including the total number of entries, connection status, connection IDs, and payers of network instances.</para>
+        /// <para>Queries the connection information of virtual border router (VBR) connections under an Enterprise Edition transit router, including the total number of entries, connection status, connection ID, and payer of the network instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can query information about virtual border router (VBR) connections on an Enterprise Edition transit router in the following ways:</para>
+        /// <para>You can query the forward and routing information about VBR connections under an Enterprise Edition transit router in the following three ways:</para>
         /// <list type="bullet">
-        /// <item><description>Query information about all VBR connections on an Enterprise Edition transit router by specifying the transit router instance ID.</description></item>
-        /// <item><description>Query information about all VBR connections on an Enterprise Edition transit router by specifying the Cloud Enterprise Network (CEN) instance ID and the region ID of the transit router instance.</description></item>
-        /// <item><description>Query information about a VBR connection by specifying only the TransitRouterAttachmentId parameter.</description></item>
+        /// <item><description>Query the information about all VBR connections under the instance by using the Enterprise Edition transit router instance ID.</description></item>
+        /// <item><description>Query the information about all VBR connections under the instance by using the Cloud Enterprise Network (CEN) instance ID and the region ID of the Enterprise Edition transit router instance.</description></item>
+        /// <item><description>You can perform a parameter query by using only the TransitRouterAttachmentId to query VBR connection information.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -27602,16 +27622,16 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries information about Virtual Private Cloud (VPC) connections under an Enterprise Edition transit router, including the status, billing type, zone information, and associated vSwitch and network interface controller (NIC) details of VPC connections that are active for forwarding and routing traffic.</para>
+        /// <para>Invokes the ListTransitRouterVpcAttachments operation to query the status, billing method, and active zone information of virtual private cloud (VPC) connections under an Enterprise Edition transit router (forward routing), as well as the vSwitches and elastic network interfaces (ENIs) (network interface controller (NIC)) associated with the VPC-connected instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can query information about VPC connections under an Enterprise Edition transit router in the following three ways:</para>
+        /// <para>You can query VPC connections under an Enterprise Edition transit router in the following three ways:</para>
         /// <list type="bullet">
-        /// <item><description>Query information about all VPC connections under an Enterprise Edition transit router instance by specifying the transit router instance ID.</description></item>
-        /// <item><description>Query information about all VPC connections under an Enterprise Edition transit router instance by specifying the Cloud Enterprise Network (CEN) instance ID and the region ID of the Enterprise Edition transit router instance.</description></item>
-        /// <item><description>Query information about all VPC connections in a region by specifying the region ID of the Enterprise Edition transit router instance.</description></item>
+        /// <item><description>Query all VPC connections under the Enterprise Edition transit router by using the transit router instance ID.</description></item>
+        /// <item><description>Query all VPC connections under the Enterprise Edition transit router by using the Cloud Enterprise Network (CEN) instance ID and the region ID of the transit router.</description></item>
+        /// <item><description>Query all VPC connections in a region by using the region ID of the transit router.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -27706,16 +27726,16 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries information about Virtual Private Cloud (VPC) connections under an Enterprise Edition transit router, including the status, billing type, zone information, and associated vSwitch and network interface controller (NIC) details of VPC connections that are active for forwarding and routing traffic.</para>
+        /// <para>Invokes the ListTransitRouterVpcAttachments operation to query the status, billing method, and active zone information of virtual private cloud (VPC) connections under an Enterprise Edition transit router (forward routing), as well as the vSwitches and elastic network interfaces (ENIs) (network interface controller (NIC)) associated with the VPC-connected instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can query information about VPC connections under an Enterprise Edition transit router in the following three ways:</para>
+        /// <para>You can query VPC connections under an Enterprise Edition transit router in the following three ways:</para>
         /// <list type="bullet">
-        /// <item><description>Query information about all VPC connections under an Enterprise Edition transit router instance by specifying the transit router instance ID.</description></item>
-        /// <item><description>Query information about all VPC connections under an Enterprise Edition transit router instance by specifying the Cloud Enterprise Network (CEN) instance ID and the region ID of the Enterprise Edition transit router instance.</description></item>
-        /// <item><description>Query information about all VPC connections in a region by specifying the region ID of the Enterprise Edition transit router instance.</description></item>
+        /// <item><description>Query all VPC connections under the Enterprise Edition transit router by using the transit router instance ID.</description></item>
+        /// <item><description>Query all VPC connections under the Enterprise Edition transit router by using the Cloud Enterprise Network (CEN) instance ID and the region ID of the transit router.</description></item>
+        /// <item><description>Query all VPC connections in a region by using the region ID of the transit router.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -27810,16 +27830,16 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries information about Virtual Private Cloud (VPC) connections under an Enterprise Edition transit router, including the status, billing type, zone information, and associated vSwitch and network interface controller (NIC) details of VPC connections that are active for forwarding and routing traffic.</para>
+        /// <para>Invokes the ListTransitRouterVpcAttachments operation to query the status, billing method, and active zone information of virtual private cloud (VPC) connections under an Enterprise Edition transit router (forward routing), as well as the vSwitches and elastic network interfaces (ENIs) (network interface controller (NIC)) associated with the VPC-connected instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can query information about VPC connections under an Enterprise Edition transit router in the following three ways:</para>
+        /// <para>You can query VPC connections under an Enterprise Edition transit router in the following three ways:</para>
         /// <list type="bullet">
-        /// <item><description>Query information about all VPC connections under an Enterprise Edition transit router instance by specifying the transit router instance ID.</description></item>
-        /// <item><description>Query information about all VPC connections under an Enterprise Edition transit router instance by specifying the Cloud Enterprise Network (CEN) instance ID and the region ID of the Enterprise Edition transit router instance.</description></item>
-        /// <item><description>Query information about all VPC connections in a region by specifying the region ID of the Enterprise Edition transit router instance.</description></item>
+        /// <item><description>Query all VPC connections under the Enterprise Edition transit router by using the transit router instance ID.</description></item>
+        /// <item><description>Query all VPC connections under the Enterprise Edition transit router by using the Cloud Enterprise Network (CEN) instance ID and the region ID of the transit router.</description></item>
+        /// <item><description>Query all VPC connections in a region by using the region ID of the transit router.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -27838,16 +27858,16 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries information about Virtual Private Cloud (VPC) connections under an Enterprise Edition transit router, including the status, billing type, zone information, and associated vSwitch and network interface controller (NIC) details of VPC connections that are active for forwarding and routing traffic.</para>
+        /// <para>Invokes the ListTransitRouterVpcAttachments operation to query the status, billing method, and active zone information of virtual private cloud (VPC) connections under an Enterprise Edition transit router (forward routing), as well as the vSwitches and elastic network interfaces (ENIs) (network interface controller (NIC)) associated with the VPC-connected instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can query information about VPC connections under an Enterprise Edition transit router in the following three ways:</para>
+        /// <para>You can query VPC connections under an Enterprise Edition transit router in the following three ways:</para>
         /// <list type="bullet">
-        /// <item><description>Query information about all VPC connections under an Enterprise Edition transit router instance by specifying the transit router instance ID.</description></item>
-        /// <item><description>Query information about all VPC connections under an Enterprise Edition transit router instance by specifying the Cloud Enterprise Network (CEN) instance ID and the region ID of the Enterprise Edition transit router instance.</description></item>
-        /// <item><description>Query information about all VPC connections in a region by specifying the region ID of the Enterprise Edition transit router instance.</description></item>
+        /// <item><description>Query all VPC connections under the Enterprise Edition transit router by using the transit router instance ID.</description></item>
+        /// <item><description>Query all VPC connections under the Enterprise Edition transit router by using the Cloud Enterprise Network (CEN) instance ID and the region ID of the transit router.</description></item>
+        /// <item><description>Query all VPC connections in a region by using the region ID of the transit router.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -27866,8 +27886,19 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询转发路由器下vpn连接的详情</para>
+        /// <para>Queries the status, IPsec connection ID, billing method, and other information about VPN connections.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>When you call the ListTransitRouterVpnAttachments operation, the following three query methods are supported:</para>
+        /// <list type="bullet">
+        /// <item><description>If you specify only <b>TransitRouterAttachmentId</b>, the information about the specified VPN connection is queried.</description></item>
+        /// <item><description>If you specify only <b>TransitRouterId</b>, the information about all VPN connections associated with the transit router is queried.</description></item>
+        /// <item><description>If you specify <b>CenId</b> and <b>RegionId</b>, the information about VPN connections in the specified region of the Cloud Enterprise Network (CEN) instance is queried.
+        /// Make sure that the parameter values you specify are valid when you call the <b>ListTransitRouterVpnAttachments</b> operation. If you specify invalid parameter values, the operation still returns information such as <b>RequestId</b>, but the information about the target VPN connections is not returned.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// ListTransitRouterVpnAttachmentsRequest
@@ -27948,8 +27979,19 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询转发路由器下vpn连接的详情</para>
+        /// <para>Queries the status, IPsec connection ID, billing method, and other information about VPN connections.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>When you call the ListTransitRouterVpnAttachments operation, the following three query methods are supported:</para>
+        /// <list type="bullet">
+        /// <item><description>If you specify only <b>TransitRouterAttachmentId</b>, the information about the specified VPN connection is queried.</description></item>
+        /// <item><description>If you specify only <b>TransitRouterId</b>, the information about all VPN connections associated with the transit router is queried.</description></item>
+        /// <item><description>If you specify <b>CenId</b> and <b>RegionId</b>, the information about VPN connections in the specified region of the Cloud Enterprise Network (CEN) instance is queried.
+        /// Make sure that the parameter values you specify are valid when you call the <b>ListTransitRouterVpnAttachments</b> operation. If you specify invalid parameter values, the operation still returns information such as <b>RequestId</b>, but the information about the target VPN connections is not returned.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// ListTransitRouterVpnAttachmentsRequest
@@ -28030,8 +28072,19 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询转发路由器下vpn连接的详情</para>
+        /// <para>Queries the status, IPsec connection ID, billing method, and other information about VPN connections.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>When you call the ListTransitRouterVpnAttachments operation, the following three query methods are supported:</para>
+        /// <list type="bullet">
+        /// <item><description>If you specify only <b>TransitRouterAttachmentId</b>, the information about the specified VPN connection is queried.</description></item>
+        /// <item><description>If you specify only <b>TransitRouterId</b>, the information about all VPN connections associated with the transit router is queried.</description></item>
+        /// <item><description>If you specify <b>CenId</b> and <b>RegionId</b>, the information about VPN connections in the specified region of the Cloud Enterprise Network (CEN) instance is queried.
+        /// Make sure that the parameter values you specify are valid when you call the <b>ListTransitRouterVpnAttachments</b> operation. If you specify invalid parameter values, the operation still returns information such as <b>RequestId</b>, but the information about the target VPN connections is not returned.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// ListTransitRouterVpnAttachmentsRequest
@@ -28048,8 +28101,19 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询转发路由器下vpn连接的详情</para>
+        /// <para>Queries the status, IPsec connection ID, billing method, and other information about VPN connections.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>When you call the ListTransitRouterVpnAttachments operation, the following three query methods are supported:</para>
+        /// <list type="bullet">
+        /// <item><description>If you specify only <b>TransitRouterAttachmentId</b>, the information about the specified VPN connection is queried.</description></item>
+        /// <item><description>If you specify only <b>TransitRouterId</b>, the information about all VPN connections associated with the transit router is queried.</description></item>
+        /// <item><description>If you specify <b>CenId</b> and <b>RegionId</b>, the information about VPN connections in the specified region of the Cloud Enterprise Network (CEN) instance is queried.
+        /// Make sure that the parameter values you specify are valid when you call the <b>ListTransitRouterVpnAttachments</b> operation. If you specify invalid parameter values, the operation still returns information such as <b>RequestId</b>, but the information about the target VPN connections is not returned.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// ListTransitRouterVpnAttachmentsRequest
@@ -28330,6 +28394,230 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Queries the transit router connections of a specified VPC to view the transit routers to which the VPC is connected, along with the ID and status of each connection.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Invoke this operation to query the details of transit router connections associated with a specified VPC. Transit routers forward routing traffic between networks. When making a request, you must specify the region ID (RegionId) of the transit router and the VPC instance ID (ResourceId). You can use Status and TrInstanceId to filter connections.
+        /// This operation supports paging. In a paged query, MaxResults specifies the maximum number of entries to return per page. For the first query, you can omit NextToken or pass an empty character string. If NextToken in the response is not empty, pass it as is in the next request. An empty character string indicates that the query is complete.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListVpcRelatedTransitRouterAttachmentsRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListVpcRelatedTransitRouterAttachmentsResponse
+        /// </returns>
+        public ListVpcRelatedTransitRouterAttachmentsResponse ListVpcRelatedTransitRouterAttachmentsWithOptions(ListVpcRelatedTransitRouterAttachmentsRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                query["MaxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                query["NextToken"] = request.NextToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OwnerAccount))
+            {
+                query["OwnerAccount"] = request.OwnerAccount;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OwnerId))
+            {
+                query["OwnerId"] = request.OwnerId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceId))
+            {
+                query["ResourceId"] = request.ResourceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceOwnerAccount))
+            {
+                query["ResourceOwnerAccount"] = request.ResourceOwnerAccount;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceOwnerId))
+            {
+                query["ResourceOwnerId"] = request.ResourceOwnerId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Status))
+            {
+                query["Status"] = request.Status;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TrInstanceId))
+            {
+                query["TrInstanceId"] = request.TrInstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TransitRouterAttachmentId))
+            {
+                query["TransitRouterAttachmentId"] = request.TransitRouterAttachmentId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListVpcRelatedTransitRouterAttachments",
+                Version = "2017-09-12",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListVpcRelatedTransitRouterAttachmentsResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the transit router connections of a specified VPC to view the transit routers to which the VPC is connected, along with the ID and status of each connection.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Invoke this operation to query the details of transit router connections associated with a specified VPC. Transit routers forward routing traffic between networks. When making a request, you must specify the region ID (RegionId) of the transit router and the VPC instance ID (ResourceId). You can use Status and TrInstanceId to filter connections.
+        /// This operation supports paging. In a paged query, MaxResults specifies the maximum number of entries to return per page. For the first query, you can omit NextToken or pass an empty character string. If NextToken in the response is not empty, pass it as is in the next request. An empty character string indicates that the query is complete.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListVpcRelatedTransitRouterAttachmentsRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListVpcRelatedTransitRouterAttachmentsResponse
+        /// </returns>
+        public async Task<ListVpcRelatedTransitRouterAttachmentsResponse> ListVpcRelatedTransitRouterAttachmentsWithOptionsAsync(ListVpcRelatedTransitRouterAttachmentsRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                query["MaxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                query["NextToken"] = request.NextToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OwnerAccount))
+            {
+                query["OwnerAccount"] = request.OwnerAccount;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OwnerId))
+            {
+                query["OwnerId"] = request.OwnerId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceId))
+            {
+                query["ResourceId"] = request.ResourceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceOwnerAccount))
+            {
+                query["ResourceOwnerAccount"] = request.ResourceOwnerAccount;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceOwnerId))
+            {
+                query["ResourceOwnerId"] = request.ResourceOwnerId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Status))
+            {
+                query["Status"] = request.Status;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TrInstanceId))
+            {
+                query["TrInstanceId"] = request.TrInstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TransitRouterAttachmentId))
+            {
+                query["TransitRouterAttachmentId"] = request.TransitRouterAttachmentId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListVpcRelatedTransitRouterAttachments",
+                Version = "2017-09-12",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListVpcRelatedTransitRouterAttachmentsResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the transit router connections of a specified VPC to view the transit routers to which the VPC is connected, along with the ID and status of each connection.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Invoke this operation to query the details of transit router connections associated with a specified VPC. Transit routers forward routing traffic between networks. When making a request, you must specify the region ID (RegionId) of the transit router and the VPC instance ID (ResourceId). You can use Status and TrInstanceId to filter connections.
+        /// This operation supports paging. In a paged query, MaxResults specifies the maximum number of entries to return per page. For the first query, you can omit NextToken or pass an empty character string. If NextToken in the response is not empty, pass it as is in the next request. An empty character string indicates that the query is complete.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListVpcRelatedTransitRouterAttachmentsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListVpcRelatedTransitRouterAttachmentsResponse
+        /// </returns>
+        public ListVpcRelatedTransitRouterAttachmentsResponse ListVpcRelatedTransitRouterAttachments(ListVpcRelatedTransitRouterAttachmentsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return ListVpcRelatedTransitRouterAttachmentsWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the transit router connections of a specified VPC to view the transit routers to which the VPC is connected, along with the ID and status of each connection.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Invoke this operation to query the details of transit router connections associated with a specified VPC. Transit routers forward routing traffic between networks. When making a request, you must specify the region ID (RegionId) of the transit router and the VPC instance ID (ResourceId). You can use Status and TrInstanceId to filter connections.
+        /// This operation supports paging. In a paged query, MaxResults specifies the maximum number of entries to return per page. For the first query, you can omit NextToken or pass an empty character string. If NextToken in the response is not empty, pass it as is in the next request. An empty character string indicates that the query is complete.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListVpcRelatedTransitRouterAttachmentsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListVpcRelatedTransitRouterAttachmentsResponse
+        /// </returns>
+        public async Task<ListVpcRelatedTransitRouterAttachmentsResponse> ListVpcRelatedTransitRouterAttachmentsAsync(ListVpcRelatedTransitRouterAttachmentsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await ListVpcRelatedTransitRouterAttachmentsWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Modifies the name and description of a Cloud Enterprise Network (CEN) instance.</para>
         /// </summary>
         /// 
@@ -28542,7 +28830,7 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the name and description of a bandwidth plan instance by calling the ModifyCenBandwidthPackageAttribute operation.</para>
+        /// <para>Modifies the name and description of a bandwidth plan instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -28608,7 +28896,7 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the name and description of a bandwidth plan instance by calling the ModifyCenBandwidthPackageAttribute operation.</para>
+        /// <para>Modifies the name and description of a bandwidth plan instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -28674,7 +28962,7 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the name and description of a bandwidth plan instance by calling the ModifyCenBandwidthPackageAttribute operation.</para>
+        /// <para>Modifies the name and description of a bandwidth plan instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -28692,7 +28980,7 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the name and description of a bandwidth plan instance by calling the ModifyCenBandwidthPackageAttribute operation.</para>
+        /// <para>Modifies the name and description of a bandwidth plan instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -28870,15 +29158,15 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies a routing policy by calling the ModifyCenRouteMap operation.</para>
+        /// <para>Modifies a route map.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The <c>ModifyCenRouteMap</c> operation is asynchronous. After you send a request, the system returns a <b>RequestId</b> but the routing policy has not been modified yet. The modification task runs in the background. You can call the <c>DescribeCenRouteMaps</c> operation to query the status of the routing policy.</para>
+        /// <para>The <c>ModifyCenRouteMap</c> operation is asynchronous. The system returns a <b>RequestId</b>, but the route map is not immediately modified. The modification task continues to run in the background. You can call the <c>DescribeCenRouteMaps</c> operation to query the status of the route map.</para>
         /// <list type="bullet">
-        /// <item><description>If the routing policy is in the <b>Modifying</b> state, the routing policy is being modified. In this state, you can only perform query operations.</description></item>
-        /// <item><description>If the routing policy is in the <b>Active</b> state, the routing policy has been modified.</description></item>
+        /// <item><description>If the route map is in the <b>Modifying</b> state, the route map is being modified. In this state, you can only perform query operations.</description></item>
+        /// <item><description>If the route map is in the <b>Active</b> state, the route map is modified.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -29049,15 +29337,15 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies a routing policy by calling the ModifyCenRouteMap operation.</para>
+        /// <para>Modifies a route map.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The <c>ModifyCenRouteMap</c> operation is asynchronous. After you send a request, the system returns a <b>RequestId</b> but the routing policy has not been modified yet. The modification task runs in the background. You can call the <c>DescribeCenRouteMaps</c> operation to query the status of the routing policy.</para>
+        /// <para>The <c>ModifyCenRouteMap</c> operation is asynchronous. The system returns a <b>RequestId</b>, but the route map is not immediately modified. The modification task continues to run in the background. You can call the <c>DescribeCenRouteMaps</c> operation to query the status of the route map.</para>
         /// <list type="bullet">
-        /// <item><description>If the routing policy is in the <b>Modifying</b> state, the routing policy is being modified. In this state, you can only perform query operations.</description></item>
-        /// <item><description>If the routing policy is in the <b>Active</b> state, the routing policy has been modified.</description></item>
+        /// <item><description>If the route map is in the <b>Modifying</b> state, the route map is being modified. In this state, you can only perform query operations.</description></item>
+        /// <item><description>If the route map is in the <b>Active</b> state, the route map is modified.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -29228,15 +29516,15 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies a routing policy by calling the ModifyCenRouteMap operation.</para>
+        /// <para>Modifies a route map.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The <c>ModifyCenRouteMap</c> operation is asynchronous. After you send a request, the system returns a <b>RequestId</b> but the routing policy has not been modified yet. The modification task runs in the background. You can call the <c>DescribeCenRouteMaps</c> operation to query the status of the routing policy.</para>
+        /// <para>The <c>ModifyCenRouteMap</c> operation is asynchronous. The system returns a <b>RequestId</b>, but the route map is not immediately modified. The modification task continues to run in the background. You can call the <c>DescribeCenRouteMaps</c> operation to query the status of the route map.</para>
         /// <list type="bullet">
-        /// <item><description>If the routing policy is in the <b>Modifying</b> state, the routing policy is being modified. In this state, you can only perform query operations.</description></item>
-        /// <item><description>If the routing policy is in the <b>Active</b> state, the routing policy has been modified.</description></item>
+        /// <item><description>If the route map is in the <b>Modifying</b> state, the route map is being modified. In this state, you can only perform query operations.</description></item>
+        /// <item><description>If the route map is in the <b>Active</b> state, the route map is modified.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -29255,15 +29543,15 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies a routing policy by calling the ModifyCenRouteMap operation.</para>
+        /// <para>Modifies a route map.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The <c>ModifyCenRouteMap</c> operation is asynchronous. After you send a request, the system returns a <b>RequestId</b> but the routing policy has not been modified yet. The modification task runs in the background. You can call the <c>DescribeCenRouteMaps</c> operation to query the status of the routing policy.</para>
+        /// <para>The <c>ModifyCenRouteMap</c> operation is asynchronous. The system returns a <b>RequestId</b>, but the route map is not immediately modified. The modification task continues to run in the background. You can call the <c>DescribeCenRouteMaps</c> operation to query the status of the route map.</para>
         /// <list type="bullet">
-        /// <item><description>If the routing policy is in the <b>Modifying</b> state, the routing policy is being modified. In this state, you can only perform query operations.</description></item>
-        /// <item><description>If the routing policy is in the <b>Active</b> state, the routing policy has been modified.</description></item>
+        /// <item><description>If the route map is in the <b>Modifying</b> state, the route map is being modified. In this state, you can only perform query operations.</description></item>
+        /// <item><description>If the route map is in the <b>Active</b> state, the route map is modified.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -29287,10 +29575,10 @@ namespace AlibabaCloud.SDK.Cbn20170912
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The <c>ModifyFlowLogAttribute</c> operation is asynchronous. After you call this operation, the system returns a <b>RequestId</b>, but the modification has not been completed. The modification continues in the background. You can call the <c>DescribeFlowlogs</c> operation to query the status of the flow log.</para>
+        /// <para>The ModifyFlowLogAttribute operation is asynchronous. The system returns a <b>RequestId</b>, but the modification is not complete and continues in the background. You can call the DescribeFlowlogs operation to query the status of the flow log.</para>
         /// <list type="bullet">
-        /// <item><description>If the flow log is in the <b>Modifying</b> state, the flow log is being modified. In this state, you can only perform query operations.</description></item>
-        /// <item><description>If the flow log is in the <b>Active</b> state, the flow log has been modified.</description></item>
+        /// <item><description>When the flow log is in the <b>Modifying</b> state, it is being modified. In this state, you can only perform query operations.</description></item>
+        /// <item><description>When the flow log is in the <b>Active</b> state, the modification is complete.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -29378,10 +29666,10 @@ namespace AlibabaCloud.SDK.Cbn20170912
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The <c>ModifyFlowLogAttribute</c> operation is asynchronous. After you call this operation, the system returns a <b>RequestId</b>, but the modification has not been completed. The modification continues in the background. You can call the <c>DescribeFlowlogs</c> operation to query the status of the flow log.</para>
+        /// <para>The ModifyFlowLogAttribute operation is asynchronous. The system returns a <b>RequestId</b>, but the modification is not complete and continues in the background. You can call the DescribeFlowlogs operation to query the status of the flow log.</para>
         /// <list type="bullet">
-        /// <item><description>If the flow log is in the <b>Modifying</b> state, the flow log is being modified. In this state, you can only perform query operations.</description></item>
-        /// <item><description>If the flow log is in the <b>Active</b> state, the flow log has been modified.</description></item>
+        /// <item><description>When the flow log is in the <b>Modifying</b> state, it is being modified. In this state, you can only perform query operations.</description></item>
+        /// <item><description>When the flow log is in the <b>Active</b> state, the modification is complete.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -29469,10 +29757,10 @@ namespace AlibabaCloud.SDK.Cbn20170912
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The <c>ModifyFlowLogAttribute</c> operation is asynchronous. After you call this operation, the system returns a <b>RequestId</b>, but the modification has not been completed. The modification continues in the background. You can call the <c>DescribeFlowlogs</c> operation to query the status of the flow log.</para>
+        /// <para>The ModifyFlowLogAttribute operation is asynchronous. The system returns a <b>RequestId</b>, but the modification is not complete and continues in the background. You can call the DescribeFlowlogs operation to query the status of the flow log.</para>
         /// <list type="bullet">
-        /// <item><description>If the flow log is in the <b>Modifying</b> state, the flow log is being modified. In this state, you can only perform query operations.</description></item>
-        /// <item><description>If the flow log is in the <b>Active</b> state, the flow log has been modified.</description></item>
+        /// <item><description>When the flow log is in the <b>Modifying</b> state, it is being modified. In this state, you can only perform query operations.</description></item>
+        /// <item><description>When the flow log is in the <b>Active</b> state, the modification is complete.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -29496,10 +29784,10 @@ namespace AlibabaCloud.SDK.Cbn20170912
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The <c>ModifyFlowLogAttribute</c> operation is asynchronous. After you call this operation, the system returns a <b>RequestId</b>, but the modification has not been completed. The modification continues in the background. You can call the <c>DescribeFlowlogs</c> operation to query the status of the flow log.</para>
+        /// <para>The ModifyFlowLogAttribute operation is asynchronous. The system returns a <b>RequestId</b>, but the modification is not complete and continues in the background. You can call the DescribeFlowlogs operation to query the status of the flow log.</para>
         /// <list type="bullet">
-        /// <item><description>If the flow log is in the <b>Modifying</b> state, the flow log is being modified. In this state, you can only perform query operations.</description></item>
-        /// <item><description>If the flow log is in the <b>Active</b> state, the flow log has been modified.</description></item>
+        /// <item><description>When the flow log is in the <b>Modifying</b> state, it is being modified. In this state, you can only perform query operations.</description></item>
+        /// <item><description>When the flow log is in the <b>Active</b> state, the modification is complete.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -32812,10 +33100,10 @@ namespace AlibabaCloud.SDK.Cbn20170912
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Only network instance connections under an Enterprise Edition transit router support changing the associated transit router route table.</description></item>
-        /// <item><description><b>ReplaceTransitRouterRouteTableAssociation</b> is an asynchronous operation. After you send a request, the system returns a <b>RequestId</b>, but the transit router route table associated with the network instance connection has not been replaced yet. The replacement task is still running in the background. You can call <b>ListTransitRouterRouteTableAssociations</b> to query the association forwarding status between the network instance connection and the new transit router route table.<list type="bullet">
-        /// <item><description>If the association forwarding status is <b>Replacing</b>, the network instance connection is changing the associated transit router route table. In this state, you can only query the association forwarding relationship between the network instance connection and the transit router route table. You cannot perform other operations.</description></item>
-        /// <item><description>If the association forwarding status is <b>Active</b>, the network instance connection has successfully changed the associated transit router route table.</description></item>
+        /// <item><description>Only network instance connections on Enterprise Edition transit routers support changing the associated transit router route table.</description></item>
+        /// <item><description>The <b>ReplaceTransitRouterRouteTableAssociation</b> operation is asynchronous. After you call the operation, the system returns a <b>RequestId</b>, but the transit router route table associated with the network instance connection is not immediately changed. The system runs a background task to change the association. You can call the <b>ListTransitRouterRouteTableAssociations</b> operation to query the association status between the network instance connection and the new transit router route table.<list type="bullet">
+        /// <item><description>If the association status is <b>Replacing</b>, the transit router route table associated with the network instance connection is being changed. In this state, you can only query the association between the network instance connection and the transit router route table. You cannot perform other operations.</description></item>
+        /// <item><description>If the association status is <b>Active</b>, the transit router route table associated with the network instance connection is successfully changed.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -32894,10 +33182,10 @@ namespace AlibabaCloud.SDK.Cbn20170912
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Only network instance connections under an Enterprise Edition transit router support changing the associated transit router route table.</description></item>
-        /// <item><description><b>ReplaceTransitRouterRouteTableAssociation</b> is an asynchronous operation. After you send a request, the system returns a <b>RequestId</b>, but the transit router route table associated with the network instance connection has not been replaced yet. The replacement task is still running in the background. You can call <b>ListTransitRouterRouteTableAssociations</b> to query the association forwarding status between the network instance connection and the new transit router route table.<list type="bullet">
-        /// <item><description>If the association forwarding status is <b>Replacing</b>, the network instance connection is changing the associated transit router route table. In this state, you can only query the association forwarding relationship between the network instance connection and the transit router route table. You cannot perform other operations.</description></item>
-        /// <item><description>If the association forwarding status is <b>Active</b>, the network instance connection has successfully changed the associated transit router route table.</description></item>
+        /// <item><description>Only network instance connections on Enterprise Edition transit routers support changing the associated transit router route table.</description></item>
+        /// <item><description>The <b>ReplaceTransitRouterRouteTableAssociation</b> operation is asynchronous. After you call the operation, the system returns a <b>RequestId</b>, but the transit router route table associated with the network instance connection is not immediately changed. The system runs a background task to change the association. You can call the <b>ListTransitRouterRouteTableAssociations</b> operation to query the association status between the network instance connection and the new transit router route table.<list type="bullet">
+        /// <item><description>If the association status is <b>Replacing</b>, the transit router route table associated with the network instance connection is being changed. In this state, you can only query the association between the network instance connection and the transit router route table. You cannot perform other operations.</description></item>
+        /// <item><description>If the association status is <b>Active</b>, the transit router route table associated with the network instance connection is successfully changed.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -32976,10 +33264,10 @@ namespace AlibabaCloud.SDK.Cbn20170912
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Only network instance connections under an Enterprise Edition transit router support changing the associated transit router route table.</description></item>
-        /// <item><description><b>ReplaceTransitRouterRouteTableAssociation</b> is an asynchronous operation. After you send a request, the system returns a <b>RequestId</b>, but the transit router route table associated with the network instance connection has not been replaced yet. The replacement task is still running in the background. You can call <b>ListTransitRouterRouteTableAssociations</b> to query the association forwarding status between the network instance connection and the new transit router route table.<list type="bullet">
-        /// <item><description>If the association forwarding status is <b>Replacing</b>, the network instance connection is changing the associated transit router route table. In this state, you can only query the association forwarding relationship between the network instance connection and the transit router route table. You cannot perform other operations.</description></item>
-        /// <item><description>If the association forwarding status is <b>Active</b>, the network instance connection has successfully changed the associated transit router route table.</description></item>
+        /// <item><description>Only network instance connections on Enterprise Edition transit routers support changing the associated transit router route table.</description></item>
+        /// <item><description>The <b>ReplaceTransitRouterRouteTableAssociation</b> operation is asynchronous. After you call the operation, the system returns a <b>RequestId</b>, but the transit router route table associated with the network instance connection is not immediately changed. The system runs a background task to change the association. You can call the <b>ListTransitRouterRouteTableAssociations</b> operation to query the association status between the network instance connection and the new transit router route table.<list type="bullet">
+        /// <item><description>If the association status is <b>Replacing</b>, the transit router route table associated with the network instance connection is being changed. In this state, you can only query the association between the network instance connection and the transit router route table. You cannot perform other operations.</description></item>
+        /// <item><description>If the association status is <b>Active</b>, the transit router route table associated with the network instance connection is successfully changed.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -33006,10 +33294,10 @@ namespace AlibabaCloud.SDK.Cbn20170912
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Only network instance connections under an Enterprise Edition transit router support changing the associated transit router route table.</description></item>
-        /// <item><description><b>ReplaceTransitRouterRouteTableAssociation</b> is an asynchronous operation. After you send a request, the system returns a <b>RequestId</b>, but the transit router route table associated with the network instance connection has not been replaced yet. The replacement task is still running in the background. You can call <b>ListTransitRouterRouteTableAssociations</b> to query the association forwarding status between the network instance connection and the new transit router route table.<list type="bullet">
-        /// <item><description>If the association forwarding status is <b>Replacing</b>, the network instance connection is changing the associated transit router route table. In this state, you can only query the association forwarding relationship between the network instance connection and the transit router route table. You cannot perform other operations.</description></item>
-        /// <item><description>If the association forwarding status is <b>Active</b>, the network instance connection has successfully changed the associated transit router route table.</description></item>
+        /// <item><description>Only network instance connections on Enterprise Edition transit routers support changing the associated transit router route table.</description></item>
+        /// <item><description>The <b>ReplaceTransitRouterRouteTableAssociation</b> operation is asynchronous. After you call the operation, the system returns a <b>RequestId</b>, but the transit router route table associated with the network instance connection is not immediately changed. The system runs a background task to change the association. You can call the <b>ListTransitRouterRouteTableAssociations</b> operation to query the association status between the network instance connection and the new transit router route table.<list type="bullet">
+        /// <item><description>If the association status is <b>Replacing</b>, the transit router route table associated with the network instance connection is being changed. In this state, you can only query the association between the network instance connection and the transit router route table. You cannot perform other operations.</description></item>
+        /// <item><description>If the association status is <b>Active</b>, the transit router route table associated with the network instance connection is successfully changed.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -33030,27 +33318,27 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures a cloud service and adds configurations for an on-premises network to access the cloud service by calling the ResolveAndRouteServiceInCen operation.</para>
+        /// <para>Configures a cloud service to add access configurations for an on-premises network.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Cloud services refer to Alibaba Cloud products that provide services by using the cloud service CIDR block 100.64.0.0/10, such as Object Storage Service (OSS), Simple Log Service (SLS), and Data Transmission Service (DTS). If your on-premises network needs to access cloud services, you must load the virtual border router (VBR) instance that handles routing or the Cloud Connect Network (CCN) instance associated with the on-premises network to a Cloud Enterprise Network (CEN) instance. You must also load a VPC-connected instance in the region where the cloud services are deployed to the CEN instance. After the instances are loaded, your on-premises network can access the VPC-connected instance in the region where the cloud services are deployed through the CEN instance, and then access the cloud services through the VPC-connected instance.</para>
+        /// <para>Cloud services refer to Alibaba Cloud services that use the 100.64.0.0/10 CIDR block, such as Object Storage Service (OSS), Simple Log Service (SLS), and Data Transmission Service (DTS). If your on-premises network needs to access a cloud service, you must load the virtual border routing device (VBR) instance or Cloud Connect Network (CCN) instance associated with the on-premises network to a Cloud Enterprise Network (CEN) instance, and load a VPC-connected instance in the region where the cloud service is deployed to the CEN instance. After the instances are loaded, your on-premises network can access the VPC-connected instance in the region of the cloud service through the CEN instance, and then access the cloud service through the VPC-connected instance.</para>
         /// <list type="bullet">
-        /// <item><description>Limits: This operation is applicable only to Basic Edition transit routers that forward traffic. An on-premises network associated with a VBR instance can access only cloud services in the same region through the CEN instance.
-        ///   For example, if the cloud services are deployed in the China (Beijing) region, only the on-premises networks associated with VBR instances in the China (Beijing) region can access the cloud services.</description></item>
-        /// <item><description>The <b>ResolveAndRouteServiceInCen</b> operation is asynchronous. After you invoke this operation, the system returns a <b>RequestId</b>, but the cloud service configurations are not completely added. The addition task is still running in the background. You can invoke the <b>DescribeRouteServicesInCen</b> operation to query the status of the cloud services. <list type="bullet">
-        /// <item><description>If the cloud services are in the <b>Creating</b> state, the cloud service configurations are being added. In this state, you can only execute query operations on the cloud service configurations and cannot execute other operations.</description></item>
-        /// <item><description>If the cloud services are in the <b>Active</b> state, the cloud service configurations are added.</description></item>
-        /// <item><description>If the cloud services are in the <b>Failed</b> state, the cloud service configurations fail to be added.</description></item>
+        /// <item><description>Limits: This operation is applicable only to Basic Edition transit routers. An on-premises network associated with a VBR instance can access only cloud services in the same region through the CEN instance.
+        ///   For example, if the cloud service is deployed in the China (Beijing) region, only the on-premises networks associated with VBR instances in the China (Beijing) region can access the cloud service.</description></item>
+        /// <item><description>The <b>ResolveAndRouteServiceInCen</b> operation is asynchronous. After you invoke this operation, the system returns a <b>RequestId</b>, but the cloud service configuration is not yet added. The system continues to process the addition node in the background. You can invoke the <b>DescribeRouteServicesInCen</b> operation to query the status of the cloud service. <list type="bullet">
+        /// <item><description>If the cloud service is in the <b>Creating</b> state, the cloud service configuration is being added. In this state, you can only execute query operations on the cloud service configuration and cannot execute other operations.</description></item>
+        /// <item><description>If the cloud service is in the <b>Active</b> state, the cloud service configuration is added.</description></item>
+        /// <item><description>If the cloud service is in the <b>Failed</b> state, the cloud service configuration fails to be added.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
         /// <h3>Before you begin</h3>
         /// <para>Before you invoke the ResolveAndRouteServiceInCen operation, make sure that the following conditions are met:</para>
         /// <list type="bullet">
-        /// <item><description>The VBR or CCN instance that has network connectivity to your on-premises network is loaded to the CEN instance.</description></item>
-        /// <item><description>A VPC-connected instance in the region where the cloud services are deployed is loaded to the CEN instance. For more information, see <a href="https://help.aliyun.com/document_detail/65902.html">AttachCenChildInstance</a>.</description></item>
+        /// <item><description>The VBR or CCN instance with network connectivity to your on-premises network is loaded to the CEN instance.</description></item>
+        /// <item><description>A VPC-connected instance in the region where the cloud service is deployed is loaded to the CEN instance. For more information, see <a href="https://help.aliyun.com/document_detail/65902.html">AttachCenChildInstance</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -33133,27 +33421,27 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures a cloud service and adds configurations for an on-premises network to access the cloud service by calling the ResolveAndRouteServiceInCen operation.</para>
+        /// <para>Configures a cloud service to add access configurations for an on-premises network.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Cloud services refer to Alibaba Cloud products that provide services by using the cloud service CIDR block 100.64.0.0/10, such as Object Storage Service (OSS), Simple Log Service (SLS), and Data Transmission Service (DTS). If your on-premises network needs to access cloud services, you must load the virtual border router (VBR) instance that handles routing or the Cloud Connect Network (CCN) instance associated with the on-premises network to a Cloud Enterprise Network (CEN) instance. You must also load a VPC-connected instance in the region where the cloud services are deployed to the CEN instance. After the instances are loaded, your on-premises network can access the VPC-connected instance in the region where the cloud services are deployed through the CEN instance, and then access the cloud services through the VPC-connected instance.</para>
+        /// <para>Cloud services refer to Alibaba Cloud services that use the 100.64.0.0/10 CIDR block, such as Object Storage Service (OSS), Simple Log Service (SLS), and Data Transmission Service (DTS). If your on-premises network needs to access a cloud service, you must load the virtual border routing device (VBR) instance or Cloud Connect Network (CCN) instance associated with the on-premises network to a Cloud Enterprise Network (CEN) instance, and load a VPC-connected instance in the region where the cloud service is deployed to the CEN instance. After the instances are loaded, your on-premises network can access the VPC-connected instance in the region of the cloud service through the CEN instance, and then access the cloud service through the VPC-connected instance.</para>
         /// <list type="bullet">
-        /// <item><description>Limits: This operation is applicable only to Basic Edition transit routers that forward traffic. An on-premises network associated with a VBR instance can access only cloud services in the same region through the CEN instance.
-        ///   For example, if the cloud services are deployed in the China (Beijing) region, only the on-premises networks associated with VBR instances in the China (Beijing) region can access the cloud services.</description></item>
-        /// <item><description>The <b>ResolveAndRouteServiceInCen</b> operation is asynchronous. After you invoke this operation, the system returns a <b>RequestId</b>, but the cloud service configurations are not completely added. The addition task is still running in the background. You can invoke the <b>DescribeRouteServicesInCen</b> operation to query the status of the cloud services. <list type="bullet">
-        /// <item><description>If the cloud services are in the <b>Creating</b> state, the cloud service configurations are being added. In this state, you can only execute query operations on the cloud service configurations and cannot execute other operations.</description></item>
-        /// <item><description>If the cloud services are in the <b>Active</b> state, the cloud service configurations are added.</description></item>
-        /// <item><description>If the cloud services are in the <b>Failed</b> state, the cloud service configurations fail to be added.</description></item>
+        /// <item><description>Limits: This operation is applicable only to Basic Edition transit routers. An on-premises network associated with a VBR instance can access only cloud services in the same region through the CEN instance.
+        ///   For example, if the cloud service is deployed in the China (Beijing) region, only the on-premises networks associated with VBR instances in the China (Beijing) region can access the cloud service.</description></item>
+        /// <item><description>The <b>ResolveAndRouteServiceInCen</b> operation is asynchronous. After you invoke this operation, the system returns a <b>RequestId</b>, but the cloud service configuration is not yet added. The system continues to process the addition node in the background. You can invoke the <b>DescribeRouteServicesInCen</b> operation to query the status of the cloud service. <list type="bullet">
+        /// <item><description>If the cloud service is in the <b>Creating</b> state, the cloud service configuration is being added. In this state, you can only execute query operations on the cloud service configuration and cannot execute other operations.</description></item>
+        /// <item><description>If the cloud service is in the <b>Active</b> state, the cloud service configuration is added.</description></item>
+        /// <item><description>If the cloud service is in the <b>Failed</b> state, the cloud service configuration fails to be added.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
         /// <h3>Before you begin</h3>
         /// <para>Before you invoke the ResolveAndRouteServiceInCen operation, make sure that the following conditions are met:</para>
         /// <list type="bullet">
-        /// <item><description>The VBR or CCN instance that has network connectivity to your on-premises network is loaded to the CEN instance.</description></item>
-        /// <item><description>A VPC-connected instance in the region where the cloud services are deployed is loaded to the CEN instance. For more information, see <a href="https://help.aliyun.com/document_detail/65902.html">AttachCenChildInstance</a>.</description></item>
+        /// <item><description>The VBR or CCN instance with network connectivity to your on-premises network is loaded to the CEN instance.</description></item>
+        /// <item><description>A VPC-connected instance in the region where the cloud service is deployed is loaded to the CEN instance. For more information, see <a href="https://help.aliyun.com/document_detail/65902.html">AttachCenChildInstance</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -33236,27 +33524,27 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures a cloud service and adds configurations for an on-premises network to access the cloud service by calling the ResolveAndRouteServiceInCen operation.</para>
+        /// <para>Configures a cloud service to add access configurations for an on-premises network.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Cloud services refer to Alibaba Cloud products that provide services by using the cloud service CIDR block 100.64.0.0/10, such as Object Storage Service (OSS), Simple Log Service (SLS), and Data Transmission Service (DTS). If your on-premises network needs to access cloud services, you must load the virtual border router (VBR) instance that handles routing or the Cloud Connect Network (CCN) instance associated with the on-premises network to a Cloud Enterprise Network (CEN) instance. You must also load a VPC-connected instance in the region where the cloud services are deployed to the CEN instance. After the instances are loaded, your on-premises network can access the VPC-connected instance in the region where the cloud services are deployed through the CEN instance, and then access the cloud services through the VPC-connected instance.</para>
+        /// <para>Cloud services refer to Alibaba Cloud services that use the 100.64.0.0/10 CIDR block, such as Object Storage Service (OSS), Simple Log Service (SLS), and Data Transmission Service (DTS). If your on-premises network needs to access a cloud service, you must load the virtual border routing device (VBR) instance or Cloud Connect Network (CCN) instance associated with the on-premises network to a Cloud Enterprise Network (CEN) instance, and load a VPC-connected instance in the region where the cloud service is deployed to the CEN instance. After the instances are loaded, your on-premises network can access the VPC-connected instance in the region of the cloud service through the CEN instance, and then access the cloud service through the VPC-connected instance.</para>
         /// <list type="bullet">
-        /// <item><description>Limits: This operation is applicable only to Basic Edition transit routers that forward traffic. An on-premises network associated with a VBR instance can access only cloud services in the same region through the CEN instance.
-        ///   For example, if the cloud services are deployed in the China (Beijing) region, only the on-premises networks associated with VBR instances in the China (Beijing) region can access the cloud services.</description></item>
-        /// <item><description>The <b>ResolveAndRouteServiceInCen</b> operation is asynchronous. After you invoke this operation, the system returns a <b>RequestId</b>, but the cloud service configurations are not completely added. The addition task is still running in the background. You can invoke the <b>DescribeRouteServicesInCen</b> operation to query the status of the cloud services. <list type="bullet">
-        /// <item><description>If the cloud services are in the <b>Creating</b> state, the cloud service configurations are being added. In this state, you can only execute query operations on the cloud service configurations and cannot execute other operations.</description></item>
-        /// <item><description>If the cloud services are in the <b>Active</b> state, the cloud service configurations are added.</description></item>
-        /// <item><description>If the cloud services are in the <b>Failed</b> state, the cloud service configurations fail to be added.</description></item>
+        /// <item><description>Limits: This operation is applicable only to Basic Edition transit routers. An on-premises network associated with a VBR instance can access only cloud services in the same region through the CEN instance.
+        ///   For example, if the cloud service is deployed in the China (Beijing) region, only the on-premises networks associated with VBR instances in the China (Beijing) region can access the cloud service.</description></item>
+        /// <item><description>The <b>ResolveAndRouteServiceInCen</b> operation is asynchronous. After you invoke this operation, the system returns a <b>RequestId</b>, but the cloud service configuration is not yet added. The system continues to process the addition node in the background. You can invoke the <b>DescribeRouteServicesInCen</b> operation to query the status of the cloud service. <list type="bullet">
+        /// <item><description>If the cloud service is in the <b>Creating</b> state, the cloud service configuration is being added. In this state, you can only execute query operations on the cloud service configuration and cannot execute other operations.</description></item>
+        /// <item><description>If the cloud service is in the <b>Active</b> state, the cloud service configuration is added.</description></item>
+        /// <item><description>If the cloud service is in the <b>Failed</b> state, the cloud service configuration fails to be added.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
         /// <h3>Before you begin</h3>
         /// <para>Before you invoke the ResolveAndRouteServiceInCen operation, make sure that the following conditions are met:</para>
         /// <list type="bullet">
-        /// <item><description>The VBR or CCN instance that has network connectivity to your on-premises network is loaded to the CEN instance.</description></item>
-        /// <item><description>A VPC-connected instance in the region where the cloud services are deployed is loaded to the CEN instance. For more information, see <a href="https://help.aliyun.com/document_detail/65902.html">AttachCenChildInstance</a>.</description></item>
+        /// <item><description>The VBR or CCN instance with network connectivity to your on-premises network is loaded to the CEN instance.</description></item>
+        /// <item><description>A VPC-connected instance in the region where the cloud service is deployed is loaded to the CEN instance. For more information, see <a href="https://help.aliyun.com/document_detail/65902.html">AttachCenChildInstance</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -33275,27 +33563,27 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures a cloud service and adds configurations for an on-premises network to access the cloud service by calling the ResolveAndRouteServiceInCen operation.</para>
+        /// <para>Configures a cloud service to add access configurations for an on-premises network.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Cloud services refer to Alibaba Cloud products that provide services by using the cloud service CIDR block 100.64.0.0/10, such as Object Storage Service (OSS), Simple Log Service (SLS), and Data Transmission Service (DTS). If your on-premises network needs to access cloud services, you must load the virtual border router (VBR) instance that handles routing or the Cloud Connect Network (CCN) instance associated with the on-premises network to a Cloud Enterprise Network (CEN) instance. You must also load a VPC-connected instance in the region where the cloud services are deployed to the CEN instance. After the instances are loaded, your on-premises network can access the VPC-connected instance in the region where the cloud services are deployed through the CEN instance, and then access the cloud services through the VPC-connected instance.</para>
+        /// <para>Cloud services refer to Alibaba Cloud services that use the 100.64.0.0/10 CIDR block, such as Object Storage Service (OSS), Simple Log Service (SLS), and Data Transmission Service (DTS). If your on-premises network needs to access a cloud service, you must load the virtual border routing device (VBR) instance or Cloud Connect Network (CCN) instance associated with the on-premises network to a Cloud Enterprise Network (CEN) instance, and load a VPC-connected instance in the region where the cloud service is deployed to the CEN instance. After the instances are loaded, your on-premises network can access the VPC-connected instance in the region of the cloud service through the CEN instance, and then access the cloud service through the VPC-connected instance.</para>
         /// <list type="bullet">
-        /// <item><description>Limits: This operation is applicable only to Basic Edition transit routers that forward traffic. An on-premises network associated with a VBR instance can access only cloud services in the same region through the CEN instance.
-        ///   For example, if the cloud services are deployed in the China (Beijing) region, only the on-premises networks associated with VBR instances in the China (Beijing) region can access the cloud services.</description></item>
-        /// <item><description>The <b>ResolveAndRouteServiceInCen</b> operation is asynchronous. After you invoke this operation, the system returns a <b>RequestId</b>, but the cloud service configurations are not completely added. The addition task is still running in the background. You can invoke the <b>DescribeRouteServicesInCen</b> operation to query the status of the cloud services. <list type="bullet">
-        /// <item><description>If the cloud services are in the <b>Creating</b> state, the cloud service configurations are being added. In this state, you can only execute query operations on the cloud service configurations and cannot execute other operations.</description></item>
-        /// <item><description>If the cloud services are in the <b>Active</b> state, the cloud service configurations are added.</description></item>
-        /// <item><description>If the cloud services are in the <b>Failed</b> state, the cloud service configurations fail to be added.</description></item>
+        /// <item><description>Limits: This operation is applicable only to Basic Edition transit routers. An on-premises network associated with a VBR instance can access only cloud services in the same region through the CEN instance.
+        ///   For example, if the cloud service is deployed in the China (Beijing) region, only the on-premises networks associated with VBR instances in the China (Beijing) region can access the cloud service.</description></item>
+        /// <item><description>The <b>ResolveAndRouteServiceInCen</b> operation is asynchronous. After you invoke this operation, the system returns a <b>RequestId</b>, but the cloud service configuration is not yet added. The system continues to process the addition node in the background. You can invoke the <b>DescribeRouteServicesInCen</b> operation to query the status of the cloud service. <list type="bullet">
+        /// <item><description>If the cloud service is in the <b>Creating</b> state, the cloud service configuration is being added. In this state, you can only execute query operations on the cloud service configuration and cannot execute other operations.</description></item>
+        /// <item><description>If the cloud service is in the <b>Active</b> state, the cloud service configuration is added.</description></item>
+        /// <item><description>If the cloud service is in the <b>Failed</b> state, the cloud service configuration fails to be added.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
         /// <h3>Before you begin</h3>
         /// <para>Before you invoke the ResolveAndRouteServiceInCen operation, make sure that the following conditions are met:</para>
         /// <list type="bullet">
-        /// <item><description>The VBR or CCN instance that has network connectivity to your on-premises network is loaded to the CEN instance.</description></item>
-        /// <item><description>A VPC-connected instance in the region where the cloud services are deployed is loaded to the CEN instance. For more information, see <a href="https://help.aliyun.com/document_detail/65902.html">AttachCenChildInstance</a>.</description></item>
+        /// <item><description>The VBR or CCN instance with network connectivity to your on-premises network is loaded to the CEN instance.</description></item>
+        /// <item><description>A VPC-connected instance in the region where the cloud service is deployed is loaded to the CEN instance. For more information, see <a href="https://help.aliyun.com/document_detail/65902.html">AttachCenChildInstance</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -33314,21 +33602,21 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Revokes the permissions that allow a transit router to connect to a cross-account network instance.</para>
+        /// <para>Revokes the permissions for a transit router to connect to a cross-account network instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The <c>RevokeInstanceFromTransitRouter</c> operation only supports revoking the permissions that allow a transit router to connect to cross-account Virtual Private Cloud (VPC) instances, Virtual Border Router (VBR) instances, IPsec connections, and Express Connect Router (ECR) instances.
-        /// To revoke the permissions that allow a transit router to connect to a cross-account Cloud Connect Network (CCN) instance, call the <a href="https://help.aliyun.com/document_detail/126142.html">RevokeInstanceFromCbn</a> operation.</para>
+        /// <para>The <c>RevokeInstanceFromTransitRouter</c> operation only supports revoking the permissions for a transit router to connect to cross-account virtual private cloud (VPC) instances, virtual border router (VBR) instances, IPsec connections, and Express Connect Router (ECR) instances.
+        /// To revoke the permissions for a transit router to connect to a cross-account Cloud Connect Network (CCN) instance, call the <a href="https://help.aliyun.com/document_detail/126142.html">RevokeInstanceFromCbn</a> operation.</para>
         /// <h3>Before you begin</h3>
-        /// <para>Before you call the <c>RevokeInstanceFromTransitRouter</c> operation, make sure that the connection between the transit router and the VPC-connected instance is deleted.</para>
+        /// <para>Before you call the <c>RevokeInstanceFromTransitRouter</c> operation, make sure that the VPC-connected instance is detached from the transit router.</para>
         /// <list type="bullet">
-        /// <item><description>To delete the connection between an Enterprise Edition transit router and a VPC instance, see <a href="https://help.aliyun.com/document_detail/261220.html">DeleteTransitRouterVpcAttachment</a>.</description></item>
-        /// <item><description>To delete the connection between an Enterprise Edition transit router and a VBR instance, see <a href="https://help.aliyun.com/document_detail/261223.html">DeleteTransitRouterVbrAttachment</a>.</description></item>
-        /// <item><description>To delete the connection between an Enterprise Edition transit router and an IPsec connection, see <a href="https://help.aliyun.com/document_detail/443992.html">DeleteTransitRouterVpnAttachment</a>.</description></item>
-        /// <item><description>To delete the connection between an Enterprise Edition transit router and an ECR instance, see <a href="https://help.aliyun.com/document_detail/443992.html">DeleteTransitRouterEcrAttachment</a>.</description></item>
-        /// <item><description>To delete the connection between a Basic Edition transit router and a VPC-connected instance, see <a href="https://help.aliyun.com/document_detail/65915.html">DetachCenChildInstance</a>.</description></item>
+        /// <item><description>To detach a VPC instance from an Enterprise Edition transit router, see <a href="https://help.aliyun.com/document_detail/261220.html">DeleteTransitRouterVpcAttachment</a>.</description></item>
+        /// <item><description>To detach a VBR instance from an Enterprise Edition transit router, see <a href="https://help.aliyun.com/document_detail/261223.html">DeleteTransitRouterVbrAttachment</a>.</description></item>
+        /// <item><description>To detach an IPsec connection from an Enterprise Edition transit router, see <a href="https://api.aliyun.com/document/Cbn/2017-09-12/DeleteTransitRouterVpnAttachment">DeleteTransitRouterVpnAttachment</a>.</description></item>
+        /// <item><description>To detach an ECR instance from an Enterprise Edition transit router, see <a href="https://help.aliyun.com/document_detail/2715447.html">DeleteTransitRouterEcrAttachment</a>.</description></item>
+        /// <item><description>To detach a VPC-connected instance from a Basic Edition transit router, see <a href="https://help.aliyun.com/document_detail/65915.html">DetachCenChildInstance</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -33403,21 +33691,21 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Revokes the permissions that allow a transit router to connect to a cross-account network instance.</para>
+        /// <para>Revokes the permissions for a transit router to connect to a cross-account network instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The <c>RevokeInstanceFromTransitRouter</c> operation only supports revoking the permissions that allow a transit router to connect to cross-account Virtual Private Cloud (VPC) instances, Virtual Border Router (VBR) instances, IPsec connections, and Express Connect Router (ECR) instances.
-        /// To revoke the permissions that allow a transit router to connect to a cross-account Cloud Connect Network (CCN) instance, call the <a href="https://help.aliyun.com/document_detail/126142.html">RevokeInstanceFromCbn</a> operation.</para>
+        /// <para>The <c>RevokeInstanceFromTransitRouter</c> operation only supports revoking the permissions for a transit router to connect to cross-account virtual private cloud (VPC) instances, virtual border router (VBR) instances, IPsec connections, and Express Connect Router (ECR) instances.
+        /// To revoke the permissions for a transit router to connect to a cross-account Cloud Connect Network (CCN) instance, call the <a href="https://help.aliyun.com/document_detail/126142.html">RevokeInstanceFromCbn</a> operation.</para>
         /// <h3>Before you begin</h3>
-        /// <para>Before you call the <c>RevokeInstanceFromTransitRouter</c> operation, make sure that the connection between the transit router and the VPC-connected instance is deleted.</para>
+        /// <para>Before you call the <c>RevokeInstanceFromTransitRouter</c> operation, make sure that the VPC-connected instance is detached from the transit router.</para>
         /// <list type="bullet">
-        /// <item><description>To delete the connection between an Enterprise Edition transit router and a VPC instance, see <a href="https://help.aliyun.com/document_detail/261220.html">DeleteTransitRouterVpcAttachment</a>.</description></item>
-        /// <item><description>To delete the connection between an Enterprise Edition transit router and a VBR instance, see <a href="https://help.aliyun.com/document_detail/261223.html">DeleteTransitRouterVbrAttachment</a>.</description></item>
-        /// <item><description>To delete the connection between an Enterprise Edition transit router and an IPsec connection, see <a href="https://help.aliyun.com/document_detail/443992.html">DeleteTransitRouterVpnAttachment</a>.</description></item>
-        /// <item><description>To delete the connection between an Enterprise Edition transit router and an ECR instance, see <a href="https://help.aliyun.com/document_detail/443992.html">DeleteTransitRouterEcrAttachment</a>.</description></item>
-        /// <item><description>To delete the connection between a Basic Edition transit router and a VPC-connected instance, see <a href="https://help.aliyun.com/document_detail/65915.html">DetachCenChildInstance</a>.</description></item>
+        /// <item><description>To detach a VPC instance from an Enterprise Edition transit router, see <a href="https://help.aliyun.com/document_detail/261220.html">DeleteTransitRouterVpcAttachment</a>.</description></item>
+        /// <item><description>To detach a VBR instance from an Enterprise Edition transit router, see <a href="https://help.aliyun.com/document_detail/261223.html">DeleteTransitRouterVbrAttachment</a>.</description></item>
+        /// <item><description>To detach an IPsec connection from an Enterprise Edition transit router, see <a href="https://api.aliyun.com/document/Cbn/2017-09-12/DeleteTransitRouterVpnAttachment">DeleteTransitRouterVpnAttachment</a>.</description></item>
+        /// <item><description>To detach an ECR instance from an Enterprise Edition transit router, see <a href="https://help.aliyun.com/document_detail/2715447.html">DeleteTransitRouterEcrAttachment</a>.</description></item>
+        /// <item><description>To detach a VPC-connected instance from a Basic Edition transit router, see <a href="https://help.aliyun.com/document_detail/65915.html">DetachCenChildInstance</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -33492,21 +33780,21 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Revokes the permissions that allow a transit router to connect to a cross-account network instance.</para>
+        /// <para>Revokes the permissions for a transit router to connect to a cross-account network instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The <c>RevokeInstanceFromTransitRouter</c> operation only supports revoking the permissions that allow a transit router to connect to cross-account Virtual Private Cloud (VPC) instances, Virtual Border Router (VBR) instances, IPsec connections, and Express Connect Router (ECR) instances.
-        /// To revoke the permissions that allow a transit router to connect to a cross-account Cloud Connect Network (CCN) instance, call the <a href="https://help.aliyun.com/document_detail/126142.html">RevokeInstanceFromCbn</a> operation.</para>
+        /// <para>The <c>RevokeInstanceFromTransitRouter</c> operation only supports revoking the permissions for a transit router to connect to cross-account virtual private cloud (VPC) instances, virtual border router (VBR) instances, IPsec connections, and Express Connect Router (ECR) instances.
+        /// To revoke the permissions for a transit router to connect to a cross-account Cloud Connect Network (CCN) instance, call the <a href="https://help.aliyun.com/document_detail/126142.html">RevokeInstanceFromCbn</a> operation.</para>
         /// <h3>Before you begin</h3>
-        /// <para>Before you call the <c>RevokeInstanceFromTransitRouter</c> operation, make sure that the connection between the transit router and the VPC-connected instance is deleted.</para>
+        /// <para>Before you call the <c>RevokeInstanceFromTransitRouter</c> operation, make sure that the VPC-connected instance is detached from the transit router.</para>
         /// <list type="bullet">
-        /// <item><description>To delete the connection between an Enterprise Edition transit router and a VPC instance, see <a href="https://help.aliyun.com/document_detail/261220.html">DeleteTransitRouterVpcAttachment</a>.</description></item>
-        /// <item><description>To delete the connection between an Enterprise Edition transit router and a VBR instance, see <a href="https://help.aliyun.com/document_detail/261223.html">DeleteTransitRouterVbrAttachment</a>.</description></item>
-        /// <item><description>To delete the connection between an Enterprise Edition transit router and an IPsec connection, see <a href="https://help.aliyun.com/document_detail/443992.html">DeleteTransitRouterVpnAttachment</a>.</description></item>
-        /// <item><description>To delete the connection between an Enterprise Edition transit router and an ECR instance, see <a href="https://help.aliyun.com/document_detail/443992.html">DeleteTransitRouterEcrAttachment</a>.</description></item>
-        /// <item><description>To delete the connection between a Basic Edition transit router and a VPC-connected instance, see <a href="https://help.aliyun.com/document_detail/65915.html">DetachCenChildInstance</a>.</description></item>
+        /// <item><description>To detach a VPC instance from an Enterprise Edition transit router, see <a href="https://help.aliyun.com/document_detail/261220.html">DeleteTransitRouterVpcAttachment</a>.</description></item>
+        /// <item><description>To detach a VBR instance from an Enterprise Edition transit router, see <a href="https://help.aliyun.com/document_detail/261223.html">DeleteTransitRouterVbrAttachment</a>.</description></item>
+        /// <item><description>To detach an IPsec connection from an Enterprise Edition transit router, see <a href="https://api.aliyun.com/document/Cbn/2017-09-12/DeleteTransitRouterVpnAttachment">DeleteTransitRouterVpnAttachment</a>.</description></item>
+        /// <item><description>To detach an ECR instance from an Enterprise Edition transit router, see <a href="https://help.aliyun.com/document_detail/2715447.html">DeleteTransitRouterEcrAttachment</a>.</description></item>
+        /// <item><description>To detach a VPC-connected instance from a Basic Edition transit router, see <a href="https://help.aliyun.com/document_detail/65915.html">DetachCenChildInstance</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -33525,21 +33813,21 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Revokes the permissions that allow a transit router to connect to a cross-account network instance.</para>
+        /// <para>Revokes the permissions for a transit router to connect to a cross-account network instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The <c>RevokeInstanceFromTransitRouter</c> operation only supports revoking the permissions that allow a transit router to connect to cross-account Virtual Private Cloud (VPC) instances, Virtual Border Router (VBR) instances, IPsec connections, and Express Connect Router (ECR) instances.
-        /// To revoke the permissions that allow a transit router to connect to a cross-account Cloud Connect Network (CCN) instance, call the <a href="https://help.aliyun.com/document_detail/126142.html">RevokeInstanceFromCbn</a> operation.</para>
+        /// <para>The <c>RevokeInstanceFromTransitRouter</c> operation only supports revoking the permissions for a transit router to connect to cross-account virtual private cloud (VPC) instances, virtual border router (VBR) instances, IPsec connections, and Express Connect Router (ECR) instances.
+        /// To revoke the permissions for a transit router to connect to a cross-account Cloud Connect Network (CCN) instance, call the <a href="https://help.aliyun.com/document_detail/126142.html">RevokeInstanceFromCbn</a> operation.</para>
         /// <h3>Before you begin</h3>
-        /// <para>Before you call the <c>RevokeInstanceFromTransitRouter</c> operation, make sure that the connection between the transit router and the VPC-connected instance is deleted.</para>
+        /// <para>Before you call the <c>RevokeInstanceFromTransitRouter</c> operation, make sure that the VPC-connected instance is detached from the transit router.</para>
         /// <list type="bullet">
-        /// <item><description>To delete the connection between an Enterprise Edition transit router and a VPC instance, see <a href="https://help.aliyun.com/document_detail/261220.html">DeleteTransitRouterVpcAttachment</a>.</description></item>
-        /// <item><description>To delete the connection between an Enterprise Edition transit router and a VBR instance, see <a href="https://help.aliyun.com/document_detail/261223.html">DeleteTransitRouterVbrAttachment</a>.</description></item>
-        /// <item><description>To delete the connection between an Enterprise Edition transit router and an IPsec connection, see <a href="https://help.aliyun.com/document_detail/443992.html">DeleteTransitRouterVpnAttachment</a>.</description></item>
-        /// <item><description>To delete the connection between an Enterprise Edition transit router and an ECR instance, see <a href="https://help.aliyun.com/document_detail/443992.html">DeleteTransitRouterEcrAttachment</a>.</description></item>
-        /// <item><description>To delete the connection between a Basic Edition transit router and a VPC-connected instance, see <a href="https://help.aliyun.com/document_detail/65915.html">DetachCenChildInstance</a>.</description></item>
+        /// <item><description>To detach a VPC instance from an Enterprise Edition transit router, see <a href="https://help.aliyun.com/document_detail/261220.html">DeleteTransitRouterVpcAttachment</a>.</description></item>
+        /// <item><description>To detach a VBR instance from an Enterprise Edition transit router, see <a href="https://help.aliyun.com/document_detail/261223.html">DeleteTransitRouterVbrAttachment</a>.</description></item>
+        /// <item><description>To detach an IPsec connection from an Enterprise Edition transit router, see <a href="https://api.aliyun.com/document/Cbn/2017-09-12/DeleteTransitRouterVpnAttachment">DeleteTransitRouterVpnAttachment</a>.</description></item>
+        /// <item><description>To detach an ECR instance from an Enterprise Edition transit router, see <a href="https://help.aliyun.com/document_detail/2715447.html">DeleteTransitRouterEcrAttachment</a>.</description></item>
+        /// <item><description>To detach a VPC-connected instance from a Basic Edition transit router, see <a href="https://help.aliyun.com/document_detail/65915.html">DetachCenChildInstance</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -34902,7 +35190,7 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Removes tags from one or more resources.</para>
+        /// <para>Removes tags from resources.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -34976,7 +35264,7 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Removes tags from one or more resources.</para>
+        /// <para>Removes tags from resources.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -35050,7 +35338,7 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Removes tags from one or more resources.</para>
+        /// <para>Removes tags from resources.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -35068,7 +35356,7 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Removes tags from one or more resources.</para>
+        /// <para>Removes tags from resources.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -35483,7 +35771,7 @@ namespace AlibabaCloud.SDK.Cbn20170912
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The <c>UpdateRouteMap</c> operation is asynchronous. After you call this operation, the system returns a <b>RequestId</b>, but the route map is not immediately updated. The update task continues to run in the background. You can call the <c>ListRouteMaps</c> operation to query the status of the route map.</para>
+        /// <para>The <c>UpdateRouteMap</c> operation is asynchronous. After you call this operation, the system returns a <b>RequestId</b>, but the route map is not immediately updated. The update task runs in the background. You can call the <c>ListRouteMaps</c> operation to query the status of the route map.</para>
         /// <list type="bullet">
         /// <item><description>If the route map is in the <b>Updating</b> state, the route map is being updated. In this state, you can only perform query operations.</description></item>
         /// <item><description>If the route map is in the <b>Active</b> state, the route map is updated.</description></item>
@@ -35554,7 +35842,7 @@ namespace AlibabaCloud.SDK.Cbn20170912
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The <c>UpdateRouteMap</c> operation is asynchronous. After you call this operation, the system returns a <b>RequestId</b>, but the route map is not immediately updated. The update task continues to run in the background. You can call the <c>ListRouteMaps</c> operation to query the status of the route map.</para>
+        /// <para>The <c>UpdateRouteMap</c> operation is asynchronous. After you call this operation, the system returns a <b>RequestId</b>, but the route map is not immediately updated. The update task runs in the background. You can call the <c>ListRouteMaps</c> operation to query the status of the route map.</para>
         /// <list type="bullet">
         /// <item><description>If the route map is in the <b>Updating</b> state, the route map is being updated. In this state, you can only perform query operations.</description></item>
         /// <item><description>If the route map is in the <b>Active</b> state, the route map is updated.</description></item>
@@ -35625,7 +35913,7 @@ namespace AlibabaCloud.SDK.Cbn20170912
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The <c>UpdateRouteMap</c> operation is asynchronous. After you call this operation, the system returns a <b>RequestId</b>, but the route map is not immediately updated. The update task continues to run in the background. You can call the <c>ListRouteMaps</c> operation to query the status of the route map.</para>
+        /// <para>The <c>UpdateRouteMap</c> operation is asynchronous. After you call this operation, the system returns a <b>RequestId</b>, but the route map is not immediately updated. The update task runs in the background. You can call the <c>ListRouteMaps</c> operation to query the status of the route map.</para>
         /// <list type="bullet">
         /// <item><description>If the route map is in the <b>Updating</b> state, the route map is being updated. In this state, you can only perform query operations.</description></item>
         /// <item><description>If the route map is in the <b>Active</b> state, the route map is updated.</description></item>
@@ -35652,7 +35940,7 @@ namespace AlibabaCloud.SDK.Cbn20170912
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The <c>UpdateRouteMap</c> operation is asynchronous. After you call this operation, the system returns a <b>RequestId</b>, but the route map is not immediately updated. The update task continues to run in the background. You can call the <c>ListRouteMaps</c> operation to query the status of the route map.</para>
+        /// <para>The <c>UpdateRouteMap</c> operation is asynchronous. After you call this operation, the system returns a <b>RequestId</b>, but the route map is not immediately updated. The update task runs in the background. You can call the <c>ListRouteMaps</c> operation to query the status of the route map.</para>
         /// <list type="bullet">
         /// <item><description>If the route map is in the <b>Updating</b> state, the route map is being updated. In this state, you can only perform query operations.</description></item>
         /// <item><description>If the route map is in the <b>Active</b> state, the route map is updated.</description></item>
@@ -35681,10 +35969,10 @@ namespace AlibabaCloud.SDK.Cbn20170912
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description><c>RouteMapRuleId</c> specifies the route map rule to be updated.</description></item>
-        /// <item><description><c>Name</c>, <c>Description</c>, and <c>Priority</c> are used to update the name, description, and priority of the rule. Rule priorities under the same route map must be unique.</description></item>
-        /// <item><description><c>MatchConditions</c> is used to update the match conditions of the rule, and <c>SetActions</c> is used to update the actions to be executed after a route meets the match conditions.</description></item>
-        /// <item><description><c>DryRun</c> is an optional parameter used to precheck the request without actually updating the route map rule.</description></item>
+        /// <item><description>RouteMapRuleId specifies the route map rule to update.</description></item>
+        /// <item><description>Name, Description, and Priority are used to update the name, description, and priority of the rule. Rule priorities under the same route map must be unique.</description></item>
+        /// <item><description>MatchConditions is used to update the match conditions of the rule, and SetActions is used to update the actions to perform when a route meets the match conditions.</description></item>
+        /// <item><description>DryRun is an optional parameter used to precheck the request without actually updating the route map rule.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -35772,10 +36060,10 @@ namespace AlibabaCloud.SDK.Cbn20170912
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description><c>RouteMapRuleId</c> specifies the route map rule to be updated.</description></item>
-        /// <item><description><c>Name</c>, <c>Description</c>, and <c>Priority</c> are used to update the name, description, and priority of the rule. Rule priorities under the same route map must be unique.</description></item>
-        /// <item><description><c>MatchConditions</c> is used to update the match conditions of the rule, and <c>SetActions</c> is used to update the actions to be executed after a route meets the match conditions.</description></item>
-        /// <item><description><c>DryRun</c> is an optional parameter used to precheck the request without actually updating the route map rule.</description></item>
+        /// <item><description>RouteMapRuleId specifies the route map rule to update.</description></item>
+        /// <item><description>Name, Description, and Priority are used to update the name, description, and priority of the rule. Rule priorities under the same route map must be unique.</description></item>
+        /// <item><description>MatchConditions is used to update the match conditions of the rule, and SetActions is used to update the actions to perform when a route meets the match conditions.</description></item>
+        /// <item><description>DryRun is an optional parameter used to precheck the request without actually updating the route map rule.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -35863,10 +36151,10 @@ namespace AlibabaCloud.SDK.Cbn20170912
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description><c>RouteMapRuleId</c> specifies the route map rule to be updated.</description></item>
-        /// <item><description><c>Name</c>, <c>Description</c>, and <c>Priority</c> are used to update the name, description, and priority of the rule. Rule priorities under the same route map must be unique.</description></item>
-        /// <item><description><c>MatchConditions</c> is used to update the match conditions of the rule, and <c>SetActions</c> is used to update the actions to be executed after a route meets the match conditions.</description></item>
-        /// <item><description><c>DryRun</c> is an optional parameter used to precheck the request without actually updating the route map rule.</description></item>
+        /// <item><description>RouteMapRuleId specifies the route map rule to update.</description></item>
+        /// <item><description>Name, Description, and Priority are used to update the name, description, and priority of the rule. Rule priorities under the same route map must be unique.</description></item>
+        /// <item><description>MatchConditions is used to update the match conditions of the rule, and SetActions is used to update the actions to perform when a route meets the match conditions.</description></item>
+        /// <item><description>DryRun is an optional parameter used to precheck the request without actually updating the route map rule.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -35892,10 +36180,10 @@ namespace AlibabaCloud.SDK.Cbn20170912
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description><c>RouteMapRuleId</c> specifies the route map rule to be updated.</description></item>
-        /// <item><description><c>Name</c>, <c>Description</c>, and <c>Priority</c> are used to update the name, description, and priority of the rule. Rule priorities under the same route map must be unique.</description></item>
-        /// <item><description><c>MatchConditions</c> is used to update the match conditions of the rule, and <c>SetActions</c> is used to update the actions to be executed after a route meets the match conditions.</description></item>
-        /// <item><description><c>DryRun</c> is an optional parameter used to precheck the request without actually updating the route map rule.</description></item>
+        /// <item><description>RouteMapRuleId specifies the route map rule to update.</description></item>
+        /// <item><description>Name, Description, and Priority are used to update the name, description, and priority of the rule. Rule priorities under the same route map must be unique.</description></item>
+        /// <item><description>MatchConditions is used to update the match conditions of the rule, and SetActions is used to update the actions to perform when a route meets the match conditions.</description></item>
+        /// <item><description>DryRun is an optional parameter used to precheck the request without actually updating the route map rule.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -36822,7 +37110,7 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the name and description of a policy-based route rule in the policy-based route table of an Enterprise Edition transit router.</para>
+        /// <para>Modifies the name and description of a policy-based routing rule in the route table of an Enterprise Edition transit router.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -36880,7 +37168,7 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the name and description of a policy-based route rule in the policy-based route table of an Enterprise Edition transit router.</para>
+        /// <para>Modifies the name and description of a policy-based routing rule in the route table of an Enterprise Edition transit router.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -36938,7 +37226,7 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the name and description of a policy-based route rule in the policy-based route table of an Enterprise Edition transit router.</para>
+        /// <para>Modifies the name and description of a policy-based routing rule in the route table of an Enterprise Edition transit router.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -36956,7 +37244,7 @@ namespace AlibabaCloud.SDK.Cbn20170912
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the name and description of a policy-based route rule in the policy-based route table of an Enterprise Edition transit router.</para>
+        /// <para>Modifies the name and description of a policy-based routing rule in the route table of an Enterprise Edition transit router.</para>
         /// </summary>
         /// 
         /// <param name="request">

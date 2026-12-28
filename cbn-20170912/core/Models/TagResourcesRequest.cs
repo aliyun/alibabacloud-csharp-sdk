@@ -18,7 +18,8 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The region ID of the resource. This parameter is not required when the resource type is Cen or BandwidthPackage, but is required for other resource types.</para>
+        /// <para>The region ID of the resource.</para>
+        /// <para>This parameter is not required when the resource type is Cen or BandwidthPackage. It is required for all other resource types.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou</para>
@@ -32,7 +33,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>cen-7qthudw0ll6jmc****</para>
+        /// <para>[&quot;cen-pfa6ugf3xl0qsd****&quot;]</para>
         /// </summary>
         [NameInMap("ResourceId")]
         [Validation(Required=false)]
@@ -48,16 +49,16 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
 
         /// <summary>
         /// <para>The resource type. Valid values:</para>
-        /// <para><b>Cen</b>: CEN instance.</para>
-        /// <para><b>BandwidthPackage</b>: bandwidth plan instance.</para>
-        /// <para><b>TransitRouter</b>: transit router instance.</para>
-        /// <para><b>TransitRouterVpcAttachment</b>: VPC connection instance.</para>
-        /// <para><b>TransitRouterVbrAttachment</b>: VBR connection instance.</para>
-        /// <para><b>TransitRouterPeerAttachment</b>: cross-region connection instance.</para>
-        /// <para><b>TransitRouterVpnAttachment</b>: VPN connection instance.</para>
-        /// <para><b>TransitRouterRouteTable</b>: route table instance.</para>
-        /// <para><b>Flowlog</b>: flow log instance.</para>
-        /// <para><b>TransitRouterMulticastDomain</b>: multicast domain instance.</para>
+        /// <para><b>Cen</b>: CEN instance</para>
+        /// <para><b>BandwidthPackage</b>: bandwidth plan instance</para>
+        /// <para><b>TransitRouter</b>: transit router instance</para>
+        /// <para><b>TransitRouterVpcAttachment</b>: VPC connection instance</para>
+        /// <para><b>TransitRouterVbrAttachment</b>: VBR connection instance</para>
+        /// <para><b>TransitRouterPeerAttachment</b>: inter-region connection instance</para>
+        /// <para><b>TransitRouterVpnAttachment</b>: VPN connection instance</para>
+        /// <para><b>TransitRouterRouteTable</b>: route table instance</para>
+        /// <para><b>Flowlog</b>: flow log instance</para>
+        /// <para><b>TransitRouterMulticastDomain</b>: multicast domain instance</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -76,7 +77,9 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
         public List<TagResourcesRequestTag> Tag { get; set; }
         public class TagResourcesRequestTag : TeaModel {
             /// <summary>
-            /// <para>The tag key. You can specify multiple tag keys. Valid values of <b>N</b>: <b>1</b> to <b>20</b>. The tag key can be up to 64 characters in length. It cannot start with <c>aliyun</c> or <c>acs:</c>, and cannot contain <c>http://</c> or <c>https://</c>.</para>
+            /// <para>The tag key.</para>
+            /// <para>You can specify multiple tag keys. Valid values of <b>N</b>: <b>1</b> to <b>20</b>.</para>
+            /// <para>The tag key can be up to 64 characters in length. It cannot start with <c>aliyun</c> or <c>acs:</c>, and cannot contain <c>http://</c> or <c>https://</c>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>TagKey</para>
@@ -86,7 +89,9 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
             public string Key { get; set; }
 
             /// <summary>
-            /// <para>The tag value. Each tag key corresponds to a tag value. Valid values of <b>N</b>: <b>1</b> to <b>20</b>. The tag value can be up to 128 characters in length. It cannot start with <c>aliyun</c> or <c>acs:</c>, and cannot contain <c>http://</c> or <c>https://</c>.</para>
+            /// <para>The tag value.</para>
+            /// <para>Each tag key corresponds to a tag value. Valid values of <b>N</b>: <b>1</b> to <b>20</b>.</para>
+            /// <para>The tag value can be up to 128 characters in length. It cannot start with <c>aliyun</c> or <c>acs:</c>, and cannot contain <c>http://</c> or <c>https://</c>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>TagValue</para>

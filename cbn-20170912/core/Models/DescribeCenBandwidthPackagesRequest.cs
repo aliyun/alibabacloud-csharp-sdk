@@ -10,22 +10,21 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
 {
     public class DescribeCenBandwidthPackagesRequest : TeaModel {
         /// <summary>
-        /// <para>The filter conditions.</para>
+        /// <para>The filter information.</para>
         /// </summary>
         [NameInMap("Filter")]
         [Validation(Required=false)]
         public List<DescribeCenBandwidthPackagesRequestFilter> Filter { get; set; }
         public class DescribeCenBandwidthPackagesRequestFilter : TeaModel {
             /// <summary>
-            /// <para>The filter condition.
-            /// You can use filter conditions to filter the bandwidth plan instances to be viewed. The system supports the following filter conditions:</para>
+            /// <para>The filter condition. You can use filter conditions to filter the bandwidth plan instances to view. The system supports the following filter conditions:</para>
             /// <list type="bullet">
             /// <item><description><para><b>CenId</b>: The ID of the Cloud Enterprise Network (CEN) instance.</para>
             /// </description></item>
             /// <item><description><para><b>Status</b>: The status of the bandwidth plan instance. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>Idle</b>: Unbound.</description></item>
-            /// <item><description><b>InUse</b>: Bound.</description></item>
+            /// <item><description><b>Idle</b>: Not associated.</description></item>
+            /// <item><description><b>InUse</b>: Associated.</description></item>
             /// </list>
             /// </description></item>
             /// <item><description><para><b>CenBandwidthPackageId</b>: The ID of the bandwidth plan.</para>
@@ -43,10 +42,10 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
             public string Key { get; set; }
 
             /// <summary>
-            /// <para>The filter value specified based on <b>Key</b>. You can specify multiple filter values for a single <b>Key</b>. The filter values have an <b>OR</b> relationship. A match occurs when any of the filter values is met.</para>
+            /// <para>The filter value specified based on <b>Key</b>. A single <b>Key</b> supports multiple filter values. The relationship between multiple filter values is <b>OR</b>. If a value matches any of the filter values, the filter condition is met.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Idle</para>
+            /// <para>[&quot;cen-xxjsjfkffkfkfjkf****&quot;]</para>
             /// </summary>
             [NameInMap("Value")]
             [Validation(Required=false)]
@@ -71,11 +70,11 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
         public bool? IncludeReservationData { get; set; }
 
         /// <summary>
-        /// <para>The logical relationship between filter conditions. Valid values:</para>
+        /// <para>The relationship between filter conditions. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>false</b> (default): The filter conditions have an <b>AND</b> relationship. A match occurs only when all filter conditions are met.</para>
+        /// <item><description><para><b>false</b> (default): The relationship between filter conditions is <b>AND</b>. A result is considered a match only if it meets all filter conditions.</para>
         /// </description></item>
-        /// <item><description><para><b>true</b>: The filter conditions have an <b>OR</b> relationship. A match occurs when any of the filter conditions is met.</para>
+        /// <item><description><para><b>true</b>: The relationship between filter conditions is <b>OR</b>. A result is considered a match if it meets any of the filter conditions.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -105,7 +104,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page for a paged query. Maximum value: <b>50</b>. Default value: <b>10</b>.</para>
+        /// <para>The number of entries per page in a paged query. Maximum value: <b>50</b>. Default value: <b>10</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>
@@ -133,17 +132,14 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The list of tag information.</para>
-        /// <para>You can specify up to 20 tags at a time.</para>
+        /// <para>The list of tag information. You can specify up to 20 tags at a time.</para>
         /// </summary>
         [NameInMap("Tag")]
         [Validation(Required=false)]
         public List<DescribeCenBandwidthPackagesRequestTag> Tag { get; set; }
         public class DescribeCenBandwidthPackagesRequestTag : TeaModel {
             /// <summary>
-            /// <para>The tag key of the resource.</para>
-            /// <para>This parameter cannot be an empty string once specified. It can be up to 64 characters in length, and cannot start with <c>aliyun</c> or <c>acs:</c>, or contain <c>http://</c> or <c>https://</c>.</para>
-            /// <para>You can specify up to 20 tag keys at a time.</para>
+            /// <para>The tag key of the resource. If this parameter is specified, it cannot be an empty string. The tag key can be up to 64 characters in length and cannot start with <c>aliyun</c> or <c>acs:</c>. It cannot contain <c>http://</c> or <c>https://</c>. You can specify up to 20 tag keys at a time.</para>
             /// 
             /// <b>Example:</b>
             /// <para>TagKey</para>
@@ -153,9 +149,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
             public string Key { get; set; }
 
             /// <summary>
-            /// <para>The tag value of the resource.</para>
-            /// <para>The tag value can be empty or a string of up to 128 characters. It cannot start with <c>aliyun</c> or <c>acs:</c>, or contain <c>http://</c> or <c>https://</c>.</para>
-            /// <para>Each tag key corresponds to a tag value. You can specify up to 20 tag values at a time.</para>
+            /// <para>The tag value of the resource. The tag value can be empty or a string of up to 128 characters in length. It cannot start with <c>aliyun</c> or <c>acs:</c> and cannot contain <c>http://</c> or <c>https://</c>. Each tag key corresponds to a tag value. You can specify up to 20 tag values at a time.</para>
             /// 
             /// <b>Example:</b>
             /// <para>TagValue</para>

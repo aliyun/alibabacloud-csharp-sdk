@@ -10,8 +10,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
 {
     public class CreateTransitRouterVbrAttachmentRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to enable the Enterprise Edition transit router instance that can forward traffic to automatically publish route entry and routing information to the VBR instance.</para>
-        /// <para>Valid values:</para>
+        /// <para>Specifies whether to enable the Enterprise Edition transit router instance to automatically publish route entry to the VBR instance, allowing it to forward traffic and perform routing.</para>
         /// <list type="bullet">
         /// <item><description><b>false</b> (default): no.</description></item>
         /// <item><description><b>true</b>: yes.</description></item>
@@ -25,7 +24,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
         public bool? AutoPublishRouteEnabled { get; set; }
 
         /// <summary>
-        /// <para>The Cloud Enterprise Network (CEN) instance ID. This parameter is required when TransitRouterId is not specified. The system performs automatic creation of an Enterprise Edition transit router instance that can forward and perform routing in the region specified by RegionId.</para>
+        /// <para>The instance ID of the Cloud Enterprise Network (CEN). This parameter is required if TransitRouterId is not specified. The system will perform automatic creation of an Enterprise Edition transit router instance in the region specified by RegionId to forward traffic and handle routing.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cen-j3jzhw1zpau2km****</para>
@@ -35,7 +34,8 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
         public string CenId { get; set; }
 
         /// <summary>
-        /// <para>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must make sure that the value is unique among different requests. The client token can contain only ASCII characters.</para>
+        /// <para>The client token that is used to ensure the idempotence of the request.</para>
+        /// <para>You can generate the value from your client to ensure that the value is unique among different requests. The client token can contain only ASCII characters.</para>
         /// <remarks>
         /// <para>If you do not specify this parameter, the system automatically uses the <b>RequestId</b> of the API request as the <b>ClientToken</b>. The <b>RequestId</b> of each API request is unique.</para>
         /// </remarks>
@@ -71,7 +71,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
 
         /// <summary>
         /// <para>The region ID of the VBR. This parameter is required and must be used in combination with VbrId and CenId or TransitRouterId.</para>
-        /// <para>You can call <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> to query region IDs.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query region IDs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou</para>
@@ -145,7 +145,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
         public string TransitRouterAttachmentName { get; set; }
 
         /// <summary>
-        /// <para>The Enterprise Edition transit router instance ID. This parameter is required when CenId is not specified. It is used to create a VBR connection on an existing Enterprise Edition transit router instance that can forward and perform routing.</para>
+        /// <para>The instance ID of the Enterprise Edition transit router. This parameter is required if CenId is not specified. This parameter is used to create a VBR connection on an existing Enterprise Edition transit router instance to forward traffic and handle routing.</para>
         /// 
         /// <b>Example:</b>
         /// <para>tr-bp1su1ytdxtataupl****</para>
@@ -155,7 +155,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
         public string TransitRouterId { get; set; }
 
         /// <summary>
-        /// <para>The VBR instance ID.</para>
+        /// <para>The instance ID of the VBR instance.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -166,7 +166,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
         public string VbrId { get; set; }
 
         /// <summary>
-        /// <para>The Alibaba Cloud account ID to which the VBR instance belongs. The default value is the Alibaba Cloud account ID of the current logon.</para>
+        /// <para>The Alibaba Cloud account ID to which the VBR instance belongs. Default value: the Alibaba Cloud account ID of the current logon.</para>
         /// <remarks>
         /// <para>This parameter is required if you want to load a cross-account network instance.</para>
         /// </remarks>

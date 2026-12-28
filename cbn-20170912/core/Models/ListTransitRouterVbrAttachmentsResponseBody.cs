@@ -20,10 +20,10 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The token that determines the start point of the query. Valid values:</para>
+        /// <para>The token that is used to retrieve the next page of results. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>If this is the first query or no subsequent query is to be sent, you do not need to specify this parameter.</description></item>
-        /// <item><description>If a subsequent query is to be sent, set the value to the NextToken value returned by the previous API call.</description></item>
+        /// <item><description>If this is your first request or no subsequent request is required, you do not need to specify this parameter.</description></item>
+        /// <item><description>If a subsequent request is required, set the value to the NextToken value returned from the previous API call.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of entries returned.</para>
+        /// <para>The total number of entries.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -61,10 +61,10 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
         public List<ListTransitRouterVbrAttachmentsResponseBodyTransitRouterAttachments> TransitRouterAttachments { get; set; }
         public class ListTransitRouterVbrAttachmentsResponseBodyTransitRouterAttachments : TeaModel {
             /// <summary>
-            /// <para>Indicates whether the Enterprise Edition forward routing automatically publishes route entries to the VBR instance. Valid values:</para>
+            /// <para>Specifies whether the Enterprise Edition transit router used for forward and routing will automatically publish route entry to the VBR instance. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>false</b>: The Enterprise Edition forward routing does not automatically publish route entries to the VBR instance.</description></item>
-            /// <item><description><b>true</b>: The Enterprise Edition forward routing automatically publishes route entries to the VBR instance.</description></item>
+            /// <item><description><b>false</b>: No.</description></item>
+            /// <item><description><b>true</b>: Yes.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -75,7 +75,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
             public bool? AutoPublishRouteEnabled { get; set; }
 
             /// <summary>
-            /// <para>The CEN instance ID.</para>
+            /// <para>The Cloud Enterprise Network (CEN) instance ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cen-j3jzhw1zpau2km****</para>
@@ -86,7 +86,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
 
             /// <summary>
             /// <para>The time when the VBR connection was created.</para>
-            /// <para>The time is displayed in the ISO 8601 standard in UTC. Format: YYYY-MM-DDThh:mmZ.</para>
+            /// <para>The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mmZ format. The time is displayed in UTC.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2021-06-15T15:20Z</para>
@@ -96,7 +96,10 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
             public string CreationTime { get; set; }
 
             /// <summary>
-            /// <para>The cloud service that manages the VBR connection. This parameter is returned only when the VBR connection is managed by a cloud service. The standard code of the cloud service is returned. If the VBR connection is managed by you, this parameter is not returned.</para>
+            /// <para>The cloud service that manages the VBR connection. This parameter is returned and set to the standard code of the cloud service only when the VBR connection is managed by a cloud service. If you manage the VBR connection yourself, this parameter is not returned.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>tr</para>
             /// </summary>
             [NameInMap("ManagedService")]
             [Validation(Required=false)]
@@ -105,8 +108,8 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
             /// <summary>
             /// <para>The payer of the network instance. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>PayByCenOwner</b>: The connection fee and data processing fee of the VBR instance are paid by the account to which the transit router instance belongs.</description></item>
-            /// <item><description><b>PayByResourceOwner</b>: The connection fee and data processing fee of the VBR instance are paid by the account to which the VBR instance belongs.</description></item>
+            /// <item><description><b>PayByCenOwner</b>: The connection fee and data transfer fee of the VBR instance are paid by the account to which the transit router instance belongs.</description></item>
+            /// <item><description><b>PayByResourceOwner</b>: The connection fee and data transfer fee of the VBR instance are paid by the account to which the VBR instance belongs.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -117,8 +120,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
             public string OrderType { get; set; }
 
             /// <summary>
-            /// <para>The type of resource to which the connection belongs.</para>
-            /// <para>The value is <b>VBR</b>, which indicates a virtual border router instance.</para>
+            /// <para>The resource type of the connection. Only <b>VBR</b> is returned, which indicates a virtual border router instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>VBR</para>
@@ -130,9 +132,9 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
             /// <summary>
             /// <para>The status of the VBR connection. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>Attached</b>: The VBR connection is attached.</description></item>
-            /// <item><description><b>Attaching</b>: The VBR connection is being attached.</description></item>
-            /// <item><description><b>Detaching</b>: The VBR connection is being detached.</description></item>
+            /// <item><description><b>Attached</b>: The VBR is attached.</description></item>
+            /// <item><description><b>Attaching</b>: The VBR is being attached.</description></item>
+            /// <item><description><b>Detaching</b>: The VBR is being detached.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -202,7 +204,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
             public string TransitRouterAttachmentName { get; set; }
 
             /// <summary>
-            /// <para>The Enterprise Edition forward routing instance ID.</para>
+            /// <para>The Enterprise Edition transit router instance ID used for forward and routing.</para>
             /// 
             /// <b>Example:</b>
             /// <para>tr-bp1su1ytdxtataupl****</para>

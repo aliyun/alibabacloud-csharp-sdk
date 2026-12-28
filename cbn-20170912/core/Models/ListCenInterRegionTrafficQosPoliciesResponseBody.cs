@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
 {
     public class ListCenInterRegionTrafficQosPoliciesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The number of entries per page for a paged query.</para>
+        /// <para>The number of entries returned on each page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -20,10 +20,10 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination token that is used in the next request to retrieve a new page of results.</para>
+        /// <para>The token used to start the next query.</para>
         /// <list type="bullet">
-        /// <item><description>If <b>NextToken</b> is empty, no next query exists.</description></item>
-        /// <item><description>If <b>NextToken</b> is returned, the value indicates the token for the next query.</description></item>
+        /// <item><description>If <b>NextToken</b> is empty, no subsequent query is available.</description></item>
+        /// <item><description>If <b>NextToken</b> has a return value, the value indicates the token used to start the next query.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>113BFD47-63DF-5D9D-972C-033FB9C360CD</para>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of entries returned.</para>
+        /// <para>The total number of entries.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -61,10 +61,10 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
         public List<ListCenInterRegionTrafficQosPoliciesResponseBodyTrafficQosPolicies> TrafficQosPolicies { get; set; }
         public class ListCenInterRegionTrafficQosPoliciesResponseBodyTrafficQosPolicies : TeaModel {
             /// <summary>
-            /// <para>The bandwidth guarantee type. Valid values:</para>
+            /// <para>The bandwidth guarantee mode.</para>
             /// <list type="bullet">
-            /// <item><description><b>byBandwidth</b>: configures QoS queues by absolute bandwidth value.</description></item>
-            /// <item><description><b>byBandwidthPercent</b>: configures QoS queues by bandwidth percentage.</description></item>
+            /// <item><description><b>byBandwidth</b>: Configures QoS queues based on the absolute bandwidth value.</description></item>
+            /// <item><description><b>byBandwidthPercent</b>: Configures QoS queues based on the bandwidth percentage.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -107,10 +107,10 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
             /// <summary>
             /// <para>The status of the traffic scheduling policy.</para>
             /// <list type="bullet">
-            /// <item><description><b>Creating</b>: being created.</description></item>
-            /// <item><description><b>Active</b>: active.</description></item>
-            /// <item><description><b>Modifying</b>: being modified.</description></item>
-            /// <item><description><b>Deleting</b>: being deleted.</description></item>
+            /// <item><description><b>Creating</b>: The policy is being created.</description></item>
+            /// <item><description><b>Active</b>: The policy is available.</description></item>
+            /// <item><description><b>Modifying</b>: The policy is being modified.</description></item>
+            /// <item><description><b>Deleting</b>: The policy is being deleted.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -128,7 +128,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
             public List<ListCenInterRegionTrafficQosPoliciesResponseBodyTrafficQosPoliciesTrafficQosQueues> TrafficQosQueues { get; set; }
             public class ListCenInterRegionTrafficQosPoliciesResponseBodyTrafficQosPoliciesTrafficQosQueues : TeaModel {
                 /// <summary>
-                /// <para>The inter-region bandwidth allocated to the current queue when the bandwidth guarantee type is set to the absolute value mode.</para>
+                /// <para>The inter-region bandwidth allocated to the current queue when the bandwidth guarantee mode is set to the absolute value mode.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -145,7 +145,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
                 public List<int?> Dscps { get; set; }
 
                 /// <summary>
-                /// <para>The actual effective bandwidth of the current queue.</para>
+                /// <para>The effective bandwidth of the current queue.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1.35</para>
@@ -185,7 +185,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
                 public string QosQueueName { get; set; }
 
                 /// <summary>
-                /// <para>The percentage of inter-region bandwidth occupied by the current queue when the bandwidth guarantee type is set to the percentage mode.</para>
+                /// <para>The percentage of the inter-region bandwidth allocated to the current queue when the bandwidth guarantee mode is set to the percentage mode.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -207,7 +207,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
             public string TransitRouterAttachmentId { get; set; }
 
             /// <summary>
-            /// <para>The transit router instance ID.</para>
+            /// <para>The ID of the transit router instance, which is used to forward routing traffic.</para>
             /// 
             /// <b>Example:</b>
             /// <para>tr-2ze4ta4v32umj0rb***</para>

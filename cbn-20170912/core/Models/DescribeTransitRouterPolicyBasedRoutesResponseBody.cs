@@ -20,9 +20,9 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The token that is used to retrieve the next page of results. Valid values:</para>
+        /// <para>The token for the next query. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>If <b>NextToken</b> is empty, no more results are available.</description></item>
+        /// <item><description>If <b>NextToken</b> is empty, no next query is available.</description></item>
         /// <item><description>If <b>NextToken</b> returns a value, the value is the token used to start the next query.</description></item>
         /// </list>
         /// 
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The policy-based route rules.</para>
+        /// <para>The list of policy-based route rules.</para>
         /// </summary>
         [NameInMap("PolicyBasedRoutes")]
         [Validation(Required=false)]
@@ -69,10 +69,10 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
             /// <para>Matches traffic whose port number falls within the destination port range. If this parameter is not specified, traffic to any destination port is matched.</para>
             /// <para>The port range format is described as follows:</para>
             /// <list type="bullet">
-            /// <item><description>80: specifies port 80.</description></item>
-            /// <item><description>80/80: specifies port 80.</description></item>
-            /// <item><description>1/200: specifies ports 1 to 200.</description></item>
-            /// <item><description>-1/-1: specifies all ports.</description></item>
+            /// <item><description>80: indicates port 80.</description></item>
+            /// <item><description>80/80: indicates port 80.</description></item>
+            /// <item><description>1/200: indicates ports 1 to 200.</description></item>
+            /// <item><description>-1/-1: indicates all ports.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -93,7 +93,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
             public string DestinationCidr { get; set; }
 
             /// <summary>
-            /// <para>The Differentiated Services Code Point (DSCP) value of the traffic packets to match. Valid values: <b>0</b> to <b>63</b>.</para>
+            /// <para>The Differentiated Services Code Point (DSCP) value of the traffic packet to match. Valid values: <b>0</b> to <b>63</b>.</para>
             /// <para>The input format is described as follows:</para>
             /// <list type="bullet">
             /// <item><description>1: matches traffic with a DSCP value of 1.</description></item>
@@ -130,7 +130,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
             public string PolicyBasedRouteId { get; set; }
 
             /// <summary>
-            /// <para>The instance ID of the policy routing table.</para>
+            /// <para>The instance ID of the policy-based routing table.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ptbl-123adsfzc</para>
@@ -151,7 +151,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
             public int? Priority { get; set; }
 
             /// <summary>
-            /// <para>The protocol type of the traffic packets.</para>
+            /// <para>The protocol type of the traffic packet.</para>
             /// <para>Traffic classification rules support matching traffic of various protocol types, such as <b>HTTP</b>, <b>HTTPS</b>, <b>TCP</b>, <b>UDP</b>, <b>SSH</b>, and <b>Telnet</b>. For more protocol types, log on to the <a href="https://cen.console.aliyun.com/cen/list">Cloud Enterprise Network (CEN) console</a>.</para>
             /// 
             /// <b>Example:</b>
@@ -176,10 +176,10 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
             /// <para>Matches traffic whose port number falls within the source port range. If this parameter is not specified, traffic from any source port is matched.</para>
             /// <para>The port range format is described as follows:</para>
             /// <list type="bullet">
-            /// <item><description>80: specifies port 80.</description></item>
-            /// <item><description>80/80: specifies port 80.</description></item>
-            /// <item><description>1/200: specifies ports 1 to 200.</description></item>
-            /// <item><description>-1/-1: specifies all ports.</description></item>
+            /// <item><description>80: indicates port 80.</description></item>
+            /// <item><description>80/80: indicates port 80.</description></item>
+            /// <item><description>1/200: indicates ports 1 to 200.</description></item>
+            /// <item><description>-1/-1: indicates all ports.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -192,9 +192,9 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
             /// <summary>
             /// <para>The status of the policy-based route. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>Creating</b>: creating</description></item>
-            /// <item><description><b>Active</b>: available</description></item>
-            /// <item><description><b>Deleting</b>: deleting</description></item>
+            /// <item><description><b>Creating</b>: The route is being created.</description></item>
+            /// <item><description><b>Active</b>: The route is available.</description></item>
+            /// <item><description><b>Deleting</b>: The route is being deleted.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -217,7 +217,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
         }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>F7DDDC17-FA06-4AC2-8F35-59D2470FCFC1</para>

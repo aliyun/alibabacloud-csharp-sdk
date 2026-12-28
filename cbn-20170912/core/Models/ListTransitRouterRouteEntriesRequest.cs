@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
 {
     public class ListTransitRouterRouteEntriesRequest : TeaModel {
         /// <summary>
-        /// <para>The number of entries to return per page. Valid values: <b>1</b> to <b>100</b>. Default value: <b>20</b>.</para>
+        /// <para>The number of entries to return on each page. Valid values: <b>1</b> to <b>100</b>. Default value: <b>20</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -22,8 +22,8 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
         /// <summary>
         /// <para>The token for the next query. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>If this is your first query or no next query is to be sent, ignore this parameter.</description></item>
-        /// <item><description>If a next query is to be sent, set the value to the <b>NextToken</b> value returned from the last API call.</description></item>
+        /// <item><description>If this is the first query or no next query is required, you do not need to specify this parameter.</description></item>
+        /// <item><description>If a next query is required, set the value to the <b>NextToken</b> value returned by the previous API call.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The filter conditions for the CIDR blocks of the route entry in the routing table.</para>
+        /// <para>The condition information for filtering the CIDR blocks of route entries.</para>
         /// </summary>
         [NameInMap("RouteFilter")]
         [Validation(Required=false)]
@@ -69,10 +69,10 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
             /// <summary>
             /// <para>The filter condition. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>PrefixExactMatchCidrs</b>: exact match.</description></item>
-            /// <item><description><b>LongestPrefixMatchCidrs</b>: longest prefix match. Both IP addresses and CIDR blocks are supported.</description></item>
-            /// <item><description><b>SubnetOfMatchCidrs</b>: subnet match. Matches the subnets of the specified CIDR block, including the specified CIDR block.</description></item>
-            /// <item><description><b>SupernetOfMatchCidrs</b>: supernet match. Matches the supernets of the specified CIDR block, including the specified CIDR block.</description></item>
+            /// <item><description><b>PrefixExactMatchCidrs</b>: Exact match.</description></item>
+            /// <item><description><b>LongestPrefixMatchCidrs</b>: Longest prefix match. Both IP addresses and CIDR blocks are supported.</description></item>
+            /// <item><description><b>SubnetOfMatchCidrs</b>: Subnet match. Matches the subnets of the specified CIDR block, including the specified CIDR block.</description></item>
+            /// <item><description><b>SupernetOfMatchCidrs</b>: Supernet match. Matches the supernets of the specified CIDR block, including the specified CIDR block.</description></item>
             /// </list>
             /// <para>Multiple filter conditions are connected by the <b>AND</b> logical operator by default. A route entry must meet all filter conditions to be considered a match. You cannot specify duplicate filter conditions.</para>
             /// 
@@ -95,7 +95,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
         /// <term><b>Obsolete</b></term>
         /// 
         /// <summary>
-        /// <para>The destination CIDR block of the route entry (<b>This parameter is deprecated. Use the RouteFilter parameter instead</b>).</para>
+        /// <para>The destination CIDR block of the route entry. (<b>This parameter is deprecated. Use the RouteFilter parameter instead.</b>)</para>
         /// 
         /// <b>Example:</b>
         /// <para>192.168.0.0/24</para>
@@ -106,20 +106,20 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
         public string TransitRouterRouteEntryDestinationCidrBlock { get; set; }
 
         /// <summary>
-        /// <para>The IDs of the route entry in the routing table.</para>
+        /// <para>The IDs of the route entries.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>rte-oklkgwmj97z6dn****</para>
+        /// <para>[&quot;rte-oklkgwmj97z6dn****&quot;]</para>
         /// </summary>
         [NameInMap("TransitRouterRouteEntryIds")]
         [Validation(Required=false)]
         public List<string> TransitRouterRouteEntryIds { get; set; }
 
         /// <summary>
-        /// <para>The names of the route entry in the routing table.</para>
+        /// <para>The names of the route entries.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>testname</para>
+        /// <para>[&quot;testname&quot;]</para>
         /// </summary>
         [NameInMap("TransitRouterRouteEntryNames")]
         [Validation(Required=false)]
@@ -136,7 +136,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
         public string TransitRouterRouteEntryNextHopId { get; set; }
 
         /// <summary>
-        /// <para>The next hop instance ID of the route entry in the routing table.</para>
+        /// <para>The ID of the next hop instance of the route entry.</para>
         /// 
         /// <b>Example:</b>
         /// <para>vpc-m5ent6du8deaq5*****</para>
@@ -146,12 +146,12 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
         public string TransitRouterRouteEntryNextHopResourceId { get; set; }
 
         /// <summary>
-        /// <para>The next hop instance type of the route entry. Valid values:</para>
+        /// <para>The type of the next hop instance of the route entry. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>VPC</b>: VPC.</description></item>
-        /// <item><description><b>VBR</b>: VBR.</description></item>
-        /// <item><description><b>TR</b>: transit router.</description></item>
-        /// <item><description><b>VPN</b>: IPsec connection.</description></item>
+        /// <item><description><b>VPC</b>: Virtual Private Cloud (VPC) instance.</description></item>
+        /// <item><description><b>VBR</b>: Virtual Border Router (VBR) instance.</description></item>
+        /// <item><description><b>TR</b>: Transit router instance.</description></item>
+        /// <item><description><b>VPN</b>: IPsec connection instance.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -164,8 +164,8 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
         /// <summary>
         /// <para>The next hop type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>BlackHole</b>: specifies that the route entry is a blackhole route.</description></item>
-        /// <item><description><b>Attachment</b>: specifies that the next hop of the route entry is a network instance connection.</description></item>
+        /// <item><description><b>BlackHole</b>: The route entry is a blackhole route.</description></item>
+        /// <item><description><b>Attachment</b>: The next hop of the route entry is a network instance connection.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -176,7 +176,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
         public string TransitRouterRouteEntryNextHopType { get; set; }
 
         /// <summary>
-        /// <para>The origin instance ID of the route entry in the routing table.</para>
+        /// <para>The ID of the origin instance of the route entry.</para>
         /// 
         /// <b>Example:</b>
         /// <para>vpc-m5ent6du8deaq5*****</para>
@@ -186,12 +186,12 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
         public string TransitRouterRouteEntryOriginResourceId { get; set; }
 
         /// <summary>
-        /// <para>The origin instance type of the route entry. Valid values:</para>
+        /// <para>The type of the origin instance of the route entry. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>VPC</b>: VPC.</description></item>
-        /// <item><description><b>VBR</b>: VBR.</description></item>
-        /// <item><description><b>TR</b>: transit router.</description></item>
-        /// <item><description><b>VPN</b>: IPsec connection.</description></item>
+        /// <item><description><b>VPC</b>: Virtual Private Cloud (VPC) instance.</description></item>
+        /// <item><description><b>VBR</b>: Virtual Border Router (VBR) instance.</description></item>
+        /// <item><description><b>TR</b>: Transit router instance.</description></item>
+        /// <item><description><b>VPN</b>: IPsec connection instance.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -204,12 +204,12 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
         /// <summary>
         /// <para>The status of the route entry. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>All</b>: queries route entries in all states.</description></item>
-        /// <item><description><b>Active</b> (default): queries only active route entries.</description></item>
-        /// <item><description><b>Rejected</b>: queries only route entries that are rejected due to route conflicts.</description></item>
-        /// <item><description><b>Prohibited</b>: queries only route entries that are prohibited by route maps.</description></item>
-        /// <item><description><b>Standby</b>: queries only standby route entries.</description></item>
-        /// <item><description><b>Candidate</b>: queries only candidate route entries.</description></item>
+        /// <item><description><b>All</b>: Queries route entries in all states.</description></item>
+        /// <item><description><b>Active</b>: Queries only active route entries. This is the default value.</description></item>
+        /// <item><description><b>Rejected</b>: Queries only route entries that are rejected due to route conflicts.</description></item>
+        /// <item><description><b>Prohibited</b>: Queries only route entries that are prohibited by route maps.</description></item>
+        /// <item><description><b>Standby</b>: Queries only standby route entries.</description></item>
+        /// <item><description><b>Candidate</b>: Queries only candidate route entries.</description></item>
         /// </list>
         /// <para>If you do not specify this parameter, the system queries only active route entries by default.</para>
         /// 
@@ -221,10 +221,10 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
         public string TransitRouterRouteEntryStatus { get; set; }
 
         /// <summary>
-        /// <para>The destination type of the route entry. Valid values:</para>
+        /// <para>The type of the route entry. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>Propagated</b>: generated by automatic learning of the current routing table.</description></item>
-        /// <item><description><b>Static</b>: statically configured in the current routing table.</description></item>
+        /// <item><description><b>Propagated</b>: Generated by automatic learning in the current route table.</description></item>
+        /// <item><description><b>Static</b>: Statically configured in the current route table.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

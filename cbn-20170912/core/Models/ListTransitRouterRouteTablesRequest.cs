@@ -22,8 +22,8 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
         /// <summary>
         /// <para>The token for the next query. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>If this is your first query or no next query is to be sent, ignore this parameter.</description></item>
-        /// <item><description>If a next query is to be sent, set the value to the <b>NextToken</b> value returned from the last API call.</description></item>
+        /// <item><description>If this is your first request or no subsequent request is to be made, you do not need to specify this parameter.</description></item>
+        /// <item><description>If a subsequent request is to be made, set this parameter to the <b>NextToken</b> value returned from the previous API call.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The route table feature options.</para>
+        /// <para>The route table options.</para>
         /// </summary>
         [NameInMap("RouteTableOptions")]
         [Validation(Required=false)]
@@ -59,7 +59,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
             /// <summary>
             /// <para>The multi-region equal-cost multi-path (ECMP) routing feature. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>disable</b>: disables multi-region ECMP routing. After you disable this feature, if routes with the same prefix are learned from different regions and have the same route attributes, the transit router with the smallest region ID (in alphabetical order) is preferred as the next hop. This changes the traffic latency and the bandwidth consumed between regions. Make sure that you fully evaluate the impact before you disable this feature.</description></item>
+            /// <item><description><b>disable</b>: disables multi-region ECMP routing. After you disable this feature, if routes with the same prefix are learned from different regions and have the same route attributes, the transit router with the smallest region ID (sorted alphabetically) is preferred as the next hop. This changes the traffic latency and the bandwidth consumed between regions. Make sure that you fully evaluate the impact before you disable this feature.</description></item>
             /// <item><description><b>enable</b>: enables multi-region ECMP routing. After you enable this feature, if routes with the same prefix are learned from different regions and have the same route attributes, ECMP routing is formed. This changes the traffic latency and the bandwidth consumed between regions. Make sure that you fully evaluate the impact before you enable this feature.</description></item>
             /// </list>
             /// 
@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
         }
 
         /// <summary>
-        /// <para>The instance ID of the Enterprise Edition transit router, which is used to forward routing information.</para>
+        /// <para>The instance ID of the Enterprise Edition transit router, which provides forward routing capabilities.</para>
         /// 
         /// <b>Example:</b>
         /// <para>tr-uf654ttymmljlvh2x****</para>
@@ -121,7 +121,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
         /// <para>You can query multiple route tables at a time. Maximum value of <b>N</b>: <b>20</b>.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>vtb-bp1l8awdb4iuo9uwu****</para>
+        /// <para>[&quot;vtb-bp1dudbh2d5na6b50****&quot;]</para>
         /// </summary>
         [NameInMap("TransitRouterRouteTableIds")]
         [Validation(Required=false)]
@@ -131,11 +131,11 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
         /// <para>The names of the route tables.</para>
         /// <para>You can query multiple route tables at a time. Maximum value of <b>N</b>: <b>20</b>.</para>
         /// <remarks>
-        /// <para>If you specify both <b>TransitRouterRouteTableNames.N</b> and <b>TransitRouterRouteTableIds.N</b>, the names and IDs of the route tables must match.</para>
+        /// <para>If you specify both <b>TransitRouterRouteTableNames.N</b> and <b>TransitRouterRouteTableIds.N</b>, the route table names must match the route table IDs.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
-        /// <para>testname</para>
+        /// <para>[&quot;testname&quot;]</para>
         /// </summary>
         [NameInMap("TransitRouterRouteTableNames")]
         [Validation(Required=false)]

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
 {
     public class ListTrafficMarkingPoliciesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The number of entries per page for a paged query.</para>
+        /// <para>The number of entries returned on each page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -20,10 +20,10 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination token.</para>
+        /// <para>The pagination token that is used to start the next query.</para>
         /// <list type="bullet">
-        /// <item><description>If <b>NextToken</b> is empty, no subsequent query exists.</description></item>
-        /// <item><description>If <b>NextToken</b> is returned, the value indicates the token for the next query.</description></item>
+        /// <item><description>If <b>NextToken</b> is empty, no next query is available.</description></item>
+        /// <item><description>If <b>NextToken</b> is returned, the value is the token that is used to start the next query.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>699989E4-64A0-5F78-8B93-CDB32D98971F</para>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of entries returned.</para>
+        /// <para>The total number of entries.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -112,12 +112,12 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
             public string TrafficMarkingPolicyName { get; set; }
 
             /// <summary>
-            /// <para>The status of the traffic marking policy.</para>
+            /// <para>The status of the traffic marking policy. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>Creating</b>: The policy is being created.</description></item>
-            /// <item><description><b>Active</b>: The policy is active.</description></item>
-            /// <item><description><b>Modifying</b>: The policy is being modified.</description></item>
-            /// <item><description><b>Deleting</b>: The policy is being deleted.</description></item>
+            /// <item><description><b>Creating</b>: The traffic marking policy is being created.</description></item>
+            /// <item><description><b>Active</b>: The traffic marking policy is available.</description></item>
+            /// <item><description><b>Modifying</b>: The traffic marking policy is being modified.</description></item>
+            /// <item><description><b>Deleting</b>: The traffic marking policy is being deleted.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -135,7 +135,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
             public List<ListTrafficMarkingPoliciesResponseBodyTrafficMarkingPoliciesTrafficMatchRules> TrafficMatchRules { get; set; }
             public class ListTrafficMarkingPoliciesResponseBodyTrafficMarkingPoliciesTrafficMatchRules : TeaModel {
                 /// <summary>
-                /// <para>The address type. Valid values: IPv4, IPv6, or empty.</para>
+                /// <para>The address family. Valid values: IPv4, IPv6, or empty.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>IPv4</para>
@@ -145,7 +145,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
                 public string AddressFamily { get; set; }
 
                 /// <summary>
-                /// <para>The destination CIDR block of the traffic packet. IPv4 and IPv6 addresses are supported.</para>
+                /// <para>The destination CIDR block of the traffic packet. Both IPv4 and IPv6 addresses are supported.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>192.168.120.0/24</para>
@@ -164,7 +164,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
                 /// <summary>
                 /// <para>The DSCP value of the traffic packet.</para>
                 /// <remarks>
-                /// <para>If the <b>MatchDscp</b> value is -1, any DSCP value is matched.</para>
+                /// <para>If the value of <b>MatchDscp</b> is -1, it indicates that any DSCP value is matched.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -177,7 +177,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
                 /// <summary>
                 /// <para>The protocol type of the traffic packet.</para>
                 /// <remarks>
-                /// <para>The traffic marking policy supports matching multiple protocol types. For details about each protocol type, refer to the relevant documentation.</para>
+                /// <para>A traffic marking policy supports matching multiple protocol types. For details about each protocol type, refer to the relevant documentation.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -188,7 +188,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
                 public string Protocol { get; set; }
 
                 /// <summary>
-                /// <para>The source CIDR block of the traffic packet. IPv4 and IPv6 addresses are supported.</para>
+                /// <para>The source CIDR block of the traffic packet. Both IPv4 and IPv6 addresses are supported.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>192.168.10.0/24</para>
@@ -235,11 +235,11 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
                 public string TrafficMatchRuleName { get; set; }
 
                 /// <summary>
-                /// <para>The status of the traffic classification rule.</para>
+                /// <para>The status of the traffic classification rule. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>Creating</b>: The rule is being created.</description></item>
-                /// <item><description><b>Active</b>: The rule is active.</description></item>
-                /// <item><description><b>Deleting</b>: The rule is being deleted.</description></item>
+                /// <item><description><b>Creating</b>: The traffic classification rule is being created.</description></item>
+                /// <item><description><b>Active</b>: The traffic classification rule is available.</description></item>
+                /// <item><description><b>Deleting</b>: The traffic classification rule is being deleted.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -252,7 +252,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
             }
 
             /// <summary>
-            /// <para>The ID of the transit router instance.</para>
+            /// <para>The ID of the transit router instance, which is used to forward traffic and handle routing.</para>
             /// 
             /// <b>Example:</b>
             /// <para>tr-ccni***</para>

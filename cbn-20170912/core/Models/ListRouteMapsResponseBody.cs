@@ -20,10 +20,10 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The token that is used to retrieve the next page of results. Valid values:</para>
+        /// <para>The token for the next query. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>If NextToken is empty, no subsequent query is to be sent.</description></item>
-        /// <item><description>If NextToken is returned, the value indicates the token used to start the next query.</description></item>
+        /// <item><description>If <b>NextToken</b> is empty, no next query is available.</description></item>
+        /// <item><description>If <b>NextToken</b> returns a value, the value is the token for the next query.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>B2063B16-852B-5B66-B73D-4ED4D1A5E5C2</para>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The information about the route maps.</para>
+        /// <para>The route map information.</para>
         /// </summary>
         [NameInMap("RouteMaps")]
         [Validation(Required=false)]
@@ -52,7 +52,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
         public class ListRouteMapsResponseBodyRouteMaps : TeaModel {
             /// <summary>
             /// <para>The time when the route map was created.</para>
-            /// <para>The time follows the ISO 8601 standard in the <c>YYYY-MM-DDThh:mmZ</c> format. The time is displayed in UTC.</para>
+            /// <para>The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDThh:mmZ format.</para>
             /// <para>Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ</para>
             /// 
             /// <b>Example:</b>
@@ -73,10 +73,10 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>The direction of the route map. Valid values: </para>
+            /// <para>The direction of the route map. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>Inbound</b>: inbound.</description></item>
-            /// <item><description><b>Outbound</b>: outbound.</description></item>
+            /// <item><description>Inbound: inbound.</description></item>
+            /// <item><description>Outbound: outbound.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -129,10 +129,10 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
             /// <summary>
             /// <para>The status of the route map. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>Creating</b>: creating.</description></item>
-            /// <item><description><b>Updating</b>: updating.</description></item>
-            /// <item><description><b>Active</b>: active.</description></item>
-            /// <item><description><b>Deleting</b>: deleting.</description></item>
+            /// <item><description><b>Creating</b>: The route map is being created.</description></item>
+            /// <item><description><b>Updating</b>: The route map is being updated.</description></item>
+            /// <item><description><b>Active</b>: The route map is available.</description></item>
+            /// <item><description><b>Deleting</b>: The route map is being deleted.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -172,8 +172,8 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
             }
 
             /// <summary>
-            /// <para>The version number of the route map configuration.
-            /// The version number increases each time the route map and its associated route map rules are modified.</para>
+            /// <para>The version number of the route map configuration.</para>
+            /// <para>The version number increases each time the route map and its associated route map rules are modified.</para>
             /// 
             /// <b>Example:</b>
             /// <para>7</para>

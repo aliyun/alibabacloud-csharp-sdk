@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
 {
     public class ListCenInterRegionTrafficQosQueuesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The token that determines the start point of the next query. Valid values:</para>
+        /// <para>The token for the next query. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>If <b>NextToken</b> is empty, no next query exists.</description></item>
-        /// <item><description>If a value is returned for <b>NextToken</b>, the value indicates the token that is used for the next query.</description></item>
+        /// <item><description>If <b>NextToken</b> is empty, no next query is available.</description></item>
+        /// <item><description>If <b>NextToken</b> returns a value, the value is the token used for the next query.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1D1E15D2-416D-54F3-BDD9-BC27DE4C6352</para>
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The queue information of the traffic scheduling policy.</para>
+        /// <para>The queues of the traffic scheduling policy.</para>
         /// </summary>
         [NameInMap("TrafficQosQueues")]
         [Validation(Required=false)]
@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
         public class ListCenInterRegionTrafficQosQueuesResponseBodyTrafficQosQueues : TeaModel {
             /// <summary>
             /// <para>The inter-region bandwidth allocated to the current queue when the bandwidth guarantee type is set to absolute value mode.</para>
-            /// <para>For example, a value of <b>1</b> indicates that traffic packets matching the current queue can use up to 1 Mbit/s of inter-region bandwidth.</para>
+            /// <para>For example, <b>1</b> indicates that traffic packets that match the current queue can use at most 1 Mbit/s of the inter-region bandwidth.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -59,7 +59,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
             public List<int?> Dscps { get; set; }
 
             /// <summary>
-            /// <para>The actual effective bandwidth value of the current queue.</para>
+            /// <para>The actual effective bandwidth of the current queue.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1.35</para>
@@ -69,8 +69,8 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
             public string EffectiveBandwidth { get; set; }
 
             /// <summary>
-            /// <para>The percentage of inter-region bandwidth that the current queue can use when the bandwidth guarantee type is set to percentage mode.</para>
-            /// <para>For example, a value of <b>1</b> indicates that traffic packets matching the current queue can use up to 1% of the inter-region bandwidth.</para>
+            /// <para>The percentage of the inter-region bandwidth that can be used by the current queue when the bandwidth guarantee type is set to percentage mode.</para>
+            /// <para>For example, <b>1</b> indicates that traffic packets that match the current queue can use at most 1% of the inter-region bandwidth.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -145,7 +145,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
             public string TransitRouterAttachmentId { get; set; }
 
             /// <summary>
-            /// <para>The ID of the transit router instance.</para>
+            /// <para>The ID of the transit router instance used for forward routing.</para>
             /// 
             /// <b>Example:</b>
             /// <para>tr-p0wwagjv6fvxt4b7y****</para>

@@ -21,8 +21,8 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
 
         /// <summary>
         /// <para>The token that is used to retrieve the next page of results. Valid values:</para>
-        /// <para>If NextToken is empty, no next query is to be sent.
-        /// If NextToken is returned, the value indicates the token that is used to start the next query.</para>
+        /// <para>If NextToken is empty, no subsequent query is available.
+        /// If NextToken is returned, the value is the token used to start the next query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>dd20****</para>
@@ -46,7 +46,8 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
             public List<string> Attachments { get; set; }
 
             /// <summary>
-            /// <para>The time when the policy route table was created. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDThh:mmZ format.</para>
+            /// <para>The time when the policy route table was created.</para>
+            /// <para>The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDThh:mmZ format.</para>
             /// <para>Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ</para>
             /// 
             /// <b>Example:</b>
@@ -77,7 +78,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The ID of the policy route table instance.</para>
+            /// <para>The policy routing table instance ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ptbl-44m0p68spvlrqq****</para>

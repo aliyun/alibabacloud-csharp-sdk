@@ -14,7 +14,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
         /// <list type="bullet">
         /// <item><description><para>If this is the first query or no next query is required, leave this parameter empty.</para>
         /// </description></item>
-        /// <item><description><para>If a next query is required, set the value to the NextToken value returned from the previous API call.</para>
+        /// <item><description><para>If a next query is required, set this parameter to the NextToken value returned from the previous API call.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -45,7 +45,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
 
         /// <summary>
         /// <para>The region ID of the resource instance.</para>
-        /// <para>This parameter is not required when the resource type is Cen or BandwidthPackage. It is required for other resource types.</para>
+        /// <para>This parameter is not required when the resource type is Cen or BandwidthPackage, but is required for other resource types.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou</para>
@@ -55,11 +55,11 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the CEN instance.</para>
-        /// <para>You can specify up to 20 CEN instance IDs at a time.</para>
+        /// <para>The list of resource IDs.</para>
+        /// <para>You can specify up to 20 resource IDs at a time.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>cen-8z69wtwqel33lq****</para>
+        /// <para>[&quot;cen-8z69wtwqel33lq****&quot;]</para>
         /// </summary>
         [NameInMap("ResourceId")]
         [Validation(Required=false)]
@@ -75,16 +75,16 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
 
         /// <summary>
         /// <para>The resource type. Valid values:</para>
-        /// <para><b>Cen</b>: CEN instance</para>
-        /// <para><b>BandwidthPackage</b>: bandwidth plan instance</para>
-        /// <para><b>TransitRouter</b>: transit router instance</para>
-        /// <para><b>TransitRouterVpcAttachment</b>: VPC connection instance</para>
-        /// <para><b>TransitRouterVbrAttachment</b>: VBR connection instance</para>
-        /// <para><b>TransitRouterPeerAttachment</b>: inter-region connection instance</para>
-        /// <para><b>TransitRouterVpnAttachment</b>: VPN connection instance</para>
-        /// <para><b>TransitRouterRouteTable</b>: route table instance</para>
-        /// <para><b>Flowlog</b>: flow log instance</para>
-        /// <para><b>TransitRouterMulticastDomain</b>: multicast domain instance</para>
+        /// <para><b>Cen</b>: CEN instance.</para>
+        /// <para><b>BandwidthPackage</b>: bandwidth plan.</para>
+        /// <para><b>TransitRouter</b>: transit router.</para>
+        /// <para><b>TransitRouterVpcAttachment</b>: VPC connection.</para>
+        /// <para><b>TransitRouterVbrAttachment</b>: VBR connection.</para>
+        /// <para><b>TransitRouterPeerAttachment</b>: inter-region connection.</para>
+        /// <para><b>TransitRouterVpnAttachment</b>: VPN connection.</para>
+        /// <para><b>TransitRouterRouteTable</b>: route table.</para>
+        /// <para><b>Flowlog</b>: flow log.</para>
+        /// <para><b>TransitRouterMulticastDomain</b>: multicast domain.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -95,7 +95,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
         public string ResourceType { get; set; }
 
         /// <summary>
-        /// <para>The tag information of the CEN instance.</para>
+        /// <para>The list of tags attached to the resource.</para>
         /// <para>You can query up to 20 tags at a time.</para>
         /// </summary>
         [NameInMap("Tag")]

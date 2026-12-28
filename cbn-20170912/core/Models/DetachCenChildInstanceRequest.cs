@@ -52,7 +52,8 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
         public long? ChildInstanceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The region ID of the network instance. You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query region IDs.</para>
+        /// <para>The region ID of the network instance.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query region IDs.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -65,11 +66,11 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
         /// <summary>
         /// <para>The type of the network instance. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>VPC</b>: virtual private cloud (VPC).</para>
+        /// <item><description><para><b>VPC</b>: VPC.</para>
         /// </description></item>
-        /// <item><description><para><b>VBR</b>: virtual border router (VBR).</para>
+        /// <item><description><para><b>VBR</b>: VBR.</para>
         /// </description></item>
-        /// <item><description><para><b>CCN</b>: Cloud Connect Network (CCN).</para>
+        /// <item><description><para><b>CCN</b>: Cloud Connect Network.</para>
         /// </description></item>
         /// </list>
         /// <para>This parameter is required.</para>

@@ -34,10 +34,10 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to only precheck the request. Valid values:</para>
+        /// <para>Specifies whether to precheck only this request. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: prechecks the request without updating the route map rule. The system checks whether required parameters are specified, the request format is valid, and service limits are met. If the request fails the precheck, the corresponding error is returned. If the request passes the precheck, the <c>DryRunOperation</c> error code is returned.</description></item>
-        /// <item><description><b>false</b> (default): sends the request. If the request passes the precheck, the route map rule is updated.</description></item>
+        /// <item><description><b>true</b>: prechecks the request without updating the route map rule. The system checks whether required parameters are specified, the request format is valid, and service limits are met. If the request fails the precheck, the system returns an error. If the request passes the precheck, the system returns the DryRunOperation error code.</description></item>
+        /// <item><description><b>false</b> (default): sends the request. If the request passes the precheck, the system updates the route map rule.</description></item>
         /// </list>
         /// </summary>
         [NameInMap("DryRun")]
@@ -45,7 +45,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
         public bool? DryRun { get; set; }
 
         /// <summary>
-        /// <para>The match conditions of the route map rule. The system executes the actions defined in <b>SetActions</b> only after a route meets all the match conditions defined in this parameter.</para>
+        /// <para>The match conditions of the route map rule. The system performs the actions defined in <b>SetActions</b> only when a route meets all the match conditions defined in this parameter.</para>
         /// 
         /// <b>if can be null:</b>
         /// <c>false</c>
@@ -75,7 +75,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
         public int? Priority { get; set; }
 
         /// <summary>
-        /// <para>The ID of the route map rule to be updated.</para>
+        /// <para>The ID of the route map rule to update.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rmr-0a1b2c3d4e5f6a7b8</para>
@@ -85,7 +85,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
         public string RouteMapRuleId { get; set; }
 
         /// <summary>
-        /// <para>The actions to be executed for the route map rule. After a route meets all the match conditions defined in <b>MatchConditions</b>, the system processes the route based on the actions defined in this parameter.</para>
+        /// <para>The actions to perform for the route map rule. After a route meets all the match conditions defined in <b>MatchConditions</b>, the system processes the route based on the actions defined in this parameter.</para>
         /// 
         /// <b>if can be null:</b>
         /// <c>false</c>

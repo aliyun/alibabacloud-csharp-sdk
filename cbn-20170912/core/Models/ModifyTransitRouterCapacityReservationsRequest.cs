@@ -11,9 +11,9 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
     public class ModifyTransitRouterCapacityReservationsRequest : TeaModel {
         /// <summary>
         /// <para>The client token that is used to ensure the idempotence of the request.</para>
-        /// <para>You can generate the token on your client to ensure that the token is unique across different requests. The client token only supports ASCII characters.</para>
+        /// <para>You can generate the token value on your client and ensure that the value is unique across different requests. The client token can contain only ASCII characters.</para>
         /// <remarks>
-        /// <para>If you do not specify this parameter, the system automatically uses the request ID of the API request as the client token. The request ID may be different for each API request.</para>
+        /// <para>If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request may be different.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -24,14 +24,14 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>The deployment set information for the capacity reservation.</para>
+        /// <para>The deployment sets specified for the capacity reservation.</para>
         /// </summary>
         [NameInMap("DeploymentSets")]
         [Validation(Required=false)]
         public List<ModifyTransitRouterCapacityReservationsRequestDeploymentSets> DeploymentSets { get; set; }
         public class ModifyTransitRouterCapacityReservationsRequestDeploymentSets : TeaModel {
             /// <summary>
-            /// <para>The ID of the deployment set instance used.</para>
+            /// <para>The deployment set instance ID used.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ds-badxcs*****</para>
@@ -43,7 +43,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
             /// <summary>
             /// <para>The zone for which to modify the deployment set of the capacity reservation.</para>
             /// <list type="bullet">
-            /// <item><description>To cancel the deployment set, specify the zone and leave the deployment set ID empty.</description></item>
+            /// <item><description>To remove the deployment set, specify the zone and leave the deployment set ID empty.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -56,14 +56,14 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
         }
 
         /// <summary>
-        /// <para>The reserved capacity for each zone in the capacity reservation.</para>
+        /// <para>The reserved capacity information for each zone.</para>
         /// </summary>
         [NameInMap("MinimumTransitRouterCapacities")]
         [Validation(Required=false)]
         public List<ModifyTransitRouterCapacityReservationsRequestMinimumTransitRouterCapacities> MinimumTransitRouterCapacities { get; set; }
         public class ModifyTransitRouterCapacityReservationsRequestMinimumTransitRouterCapacities : TeaModel {
             /// <summary>
-            /// <para>The reserved capacity for the specified zone.</para>
+            /// <para>The reserved capacity information for the specified zone.</para>
             /// </summary>
             [NameInMap("DataProcessGbps")]
             [Validation(Required=false)]
@@ -82,7 +82,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
             }
 
             /// <summary>
-            /// <para>The ID of the zone.</para>
+            /// <para>The zone ID for the capacity reservation.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-shanghai-l</para>
@@ -94,7 +94,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
         }
 
         /// <summary>
-        /// <para>Cancels capacity reservations.</para>
+        /// <para>The capacity reservations to be canceled.</para>
         /// </summary>
         [NameInMap("ResetCapacityReservations")]
         [Validation(Required=false)]
@@ -113,7 +113,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
         }
 
         /// <summary>
-        /// <para>The ID of the transit router instance for forward routing.</para>
+        /// <para>The transit router instance ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

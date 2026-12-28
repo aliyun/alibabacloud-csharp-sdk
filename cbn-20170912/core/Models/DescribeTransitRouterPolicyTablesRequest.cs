@@ -10,7 +10,8 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
 {
     public class DescribeTransitRouterPolicyTablesRequest : TeaModel {
         /// <summary>
-        /// <para>The filter conditions. You can specify up to 5 filter conditions at a time.</para>
+        /// <para>The filter conditions.</para>
+        /// <para>You can specify up to 5 filter conditions at a time.</para>
         /// </summary>
         [NameInMap("Filter")]
         [Validation(Required=false)]
@@ -19,7 +20,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
             /// <summary>
             /// <para>The filter condition. Valid values:</para>
             /// <para>PolicyTableId: the ID of the Cloud Enterprise Network (CEN) instance.
-            /// By default, multiple filter conditions are evaluated by using the AND operator. A result is returned only if all filter conditions are met.</para>
+            /// By default, multiple filter conditions are connected by the AND operator. A resource matches the filter conditions only if it meets all of them.</para>
             /// <para>You can specify up to 5 filter conditions at a time.</para>
             /// 
             /// <b>Example:</b>
@@ -31,8 +32,8 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
 
             /// <summary>
             /// <para>The value of the filter condition.</para>
-            /// <para>Specify the value based on the key. You can specify multiple values for a key. Multiple values are evaluated by using the OR operator. If one of the values is met, the filter condition is met.</para>
-            /// <para>You can specify up to 5 values for each filter condition.</para>
+            /// <para>Specify the filter value based on the Key parameter. You can specify multiple filter values for a single key. Multiple filter values are connected by the OR operator. A resource matches the filter condition if it meets any of the filter values.</para>
+            /// <para>You can specify up to 5 filter values for a single filter condition.</para>
             /// </summary>
             [NameInMap("Value")]
             [Validation(Required=false)]
@@ -52,8 +53,8 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
 
         /// <summary>
         /// <para>The token that is used to retrieve the next page of results. Valid values:</para>
-        /// <para>If this is your first query or no next query is to be sent, ignore this parameter.
-        /// If a next query is to be sent, set the value to the NextToken value that is returned from the last API invocation.</para>
+        /// <para>If this is your first request or no subsequent request is to be sent, you do not need to specify this parameter.
+        /// If a subsequent request is to be sent, set the value to the NextToken value returned from the previous API call.</para>
         /// 
         /// <b>Example:</b>
         /// <para>dd20****</para>
@@ -62,14 +63,34 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
         [Validation(Required=false)]
         public string NextToken { get; set; }
 
+        /// <summary>
+        /// <para>The tag information.</para>
+        /// <para>You can specify up to 20 tags at a time.</para>
+        /// </summary>
         [NameInMap("Tag")]
         [Validation(Required=false)]
         public List<DescribeTransitRouterPolicyTablesRequestTag> Tag { get; set; }
         public class DescribeTransitRouterPolicyTablesRequestTag : TeaModel {
+            /// <summary>
+            /// <para>The tag key of the resource.</para>
+            /// <para>The tag key cannot be an empty string. It can be up to 64 characters in length, and cannot start with aliyun or acs:. It cannot contain http:// or https://.</para>
+            /// <para>You can specify up to 20 tag keys at a time.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>test</para>
+            /// </summary>
             [NameInMap("Key")]
             [Validation(Required=false)]
             public string Key { get; set; }
 
+            /// <summary>
+            /// <para>The tag value of the resource.</para>
+            /// <para>The tag value can be an empty string or a string up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.</para>
+            /// <para>Each tag key corresponds to a tag value. You can specify up to 20 tag values at a time.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>test</para>
+            /// </summary>
             [NameInMap("Value")]
             [Validation(Required=false)]
             public string Value { get; set; }

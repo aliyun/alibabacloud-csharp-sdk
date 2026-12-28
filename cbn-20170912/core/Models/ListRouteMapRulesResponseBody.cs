@@ -23,7 +23,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
         /// <para>The token that is used to retrieve the next page of results. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>If <b>NextToken</b> is empty, no next page exists.</description></item>
-        /// <item><description>If <b>NextToken</b> has a return value, the value indicates the token used to start the next query.</description></item>
+        /// <item><description>If <b>NextToken</b> returns a value, the value is the token used to retrieve the next page.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -68,31 +68,31 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
             public ListRouteMapRulesResponseBodyRouteMapRulesMatchConditions MatchConditions { get; set; }
             public class ListRouteMapRulesResponseBodyRouteMapRulesMatchConditions : TeaModel {
                 /// <summary>
-                /// <para>The list of routing prefixes for fuzzy match.</para>
-                /// <para>A match is successful if the route prefix in the match condition contains the route prefix of the matched route.</para>
-                /// <para>For example, a policy defined with 10.0.0.0/8 can fuzzy match a route with 10.10.10.0/24.</para>
-                /// <para>The IP CIDR blocks are in CIDR format and support IPv4 and IPv6.</para>
-                /// <para>This parameter and <b>AddressPrefixesMatch</b> are mutually exclusive and cannot be specified at the same time.</para>
+                /// <para>The list of route prefixes for fuzzy matching.</para>
+                /// <para>A route matches the condition if the route prefix in the match condition contains the route prefix of the route to be matched.</para>
+                /// <para>For example, a policy defined with 10.0.0.0/8 can fuzzy match a route with the prefix 10.10.10.0/24.</para>
+                /// <para>The IP address range uses the CIDR format and supports IPv4 and IPv6.</para>
+                /// <para>This parameter is mutually exclusive with <b>AddressPrefixesMatch</b> and cannot be specified at the same time.</para>
                 /// </summary>
                 [NameInMap("AddressPrefixesInclude")]
                 [Validation(Required=false)]
                 public List<string> AddressPrefixesInclude { get; set; }
 
                 /// <summary>
-                /// <para>The list of routing prefixes for exact match.</para>
-                /// <para>A match is successful only if the route prefix in the match condition is exactly the same as the route prefix of the matched route.</para>
-                /// <para>For example, a policy defined with 10.0.0.0/8 can only exact match a route with 10.0.0.0/8.</para>
-                /// <para>The IP CIDR blocks are in CIDR format and support IPv4 and IPv6.</para>
-                /// <para>This parameter and <b>AddressPrefixesInclude</b> are mutually exclusive and cannot be specified at the same time.</para>
+                /// <para>The list of route prefixes for exact matching.</para>
+                /// <para>A route matches the condition only if the route prefix in the match condition is exactly the same as the route prefix of the route to be matched.</para>
+                /// <para>For example, a policy defined with 10.0.0.0/8 can only exactly match a route with the prefix 10.0.0.0/8.</para>
+                /// <para>The IP address range uses the CIDR format and supports IPv4 and IPv6.</para>
+                /// <para>This parameter is mutually exclusive with <b>AddressPrefixesInclude</b> and cannot be specified at the same time.</para>
                 /// </summary>
                 [NameInMap("AddressPrefixesMatch")]
                 [Validation(Required=false)]
                 public List<string> AddressPrefixesMatch { get; set; }
 
                 /// <summary>
-                /// <para>The list of AS paths for fuzzy match.</para>
-                /// <para>A match is successful if the AS path in the match condition overlaps with the AS path of the matched route.</para>
-                /// <para>This parameter and <b>AsPathsMatch</b> are mutually exclusive and cannot be specified at the same time.</para>
+                /// <para>The list of AS paths for fuzzy matching.</para>
+                /// <para>A route matches the condition if the AS path in the match condition overlaps with the AS path of the route to be matched.</para>
+                /// <para>This parameter is mutually exclusive with <b>AsPathsMatch</b> and cannot be specified at the same time.</para>
                 /// <remarks>
                 /// <para>Only AS SEQUENCE is supported. AS SET, AS CONFED SEQUENCE, and AS CONFED SET are not supported. This means that only a list of AS numbers is supported, and sets and sublists are not supported.</para>
                 /// </remarks>
@@ -102,9 +102,9 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
                 public List<long?> AsPathsInclude { get; set; }
 
                 /// <summary>
-                /// <para>The list of AS paths for exact match.</para>
-                /// <para>A match is successful only if the AS path in the match condition is exactly the same as the AS path of the matched route.</para>
-                /// <para>This parameter and <b>AsPathsInclude</b> are mutually exclusive and cannot be specified at the same time.</para>
+                /// <para>The list of AS paths for exact matching.</para>
+                /// <para>A route matches the condition only if the AS path in the match condition is exactly the same as the AS path of the route to be matched.</para>
+                /// <para>This parameter is mutually exclusive with <b>AsPathsInclude</b> and cannot be specified at the same time.</para>
                 /// <remarks>
                 /// <para>Only AS SEQUENCE is supported. AS SET, AS CONFED SEQUENCE, and AS CONFED SET are not supported. This means that only a list of AS numbers is supported, and sets and sublists are not supported.</para>
                 /// </remarks>
@@ -114,10 +114,10 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
                 public List<long?> AsPathsMatch { get; set; }
 
                 /// <summary>
-                /// <para>The community set for fuzzy match.</para>
-                /// <para>A match is successful if the community in the match condition overlaps with the community of the matched route.</para>
-                /// <para>Each community is in the n:m format, where n and m range from <b>1</b> to <b>65535</b>. The community must comply with RFC 1997. Large communities (RFC 8092) are not supported.</para>
-                /// <para>This parameter and <b>CommunitySetMatch</b> are mutually exclusive and cannot be specified at the same time.</para>
+                /// <para>The community set for fuzzy matching.</para>
+                /// <para>A route matches the condition if the community in the match condition overlaps with the community of the route to be matched.</para>
+                /// <para>Each community is in the format of n:m, where n and m range from <b>1</b> to <b>65535</b>. The community must comply with RFC 1997. Large communities (RFC 8092) are not supported.</para>
+                /// <para>This parameter is mutually exclusive with <b>CommunitySetMatch</b> and cannot be specified at the same time.</para>
                 /// <remarks>
                 /// <para>Incorrect community configurations may prevent routes from being advertised to the on-premises data center.</para>
                 /// </remarks>
@@ -127,10 +127,10 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
                 public List<string> CommunitySetInclude { get; set; }
 
                 /// <summary>
-                /// <para>The community set for exact match.</para>
-                /// <para>A match is successful only if the community in the match condition is exactly the same as the community of the matched route.</para>
-                /// <para>Each community is in the n:m format, where n and m range from <b>1</b> to <b>65535</b>. The community must comply with RFC 1997. Large communities (RFC 8092) are not supported.</para>
-                /// <para>This parameter and <b>CommunitySetInclude</b> are mutually exclusive and cannot be specified at the same time.</para>
+                /// <para>The community set for exact matching.</para>
+                /// <para>A route matches the condition only if the community in the match condition is exactly the same as the community of the route to be matched.</para>
+                /// <para>Each community is in the format of n:m, where n and m range from <b>1</b> to <b>65535</b>. The community must comply with RFC 1997. Large communities (RFC 8092) are not supported.</para>
+                /// <para>This parameter is mutually exclusive with <b>CommunitySetInclude</b> and cannot be specified at the same time.</para>
                 /// <remarks>
                 /// <para>Incorrect community configurations may prevent routes from being advertised to the on-premises data center.</para>
                 /// </remarks>
@@ -142,8 +142,8 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
                 /// <summary>
                 /// <para>The list of destination instance IDs to match. The following instance types are supported:</para>
                 /// <list type="bullet">
-                /// <item><description>Virtual Private Cloud (VPC) instance IDs</description></item>
-                /// <item><description>Virtual Border Router (VBR) instance IDs</description></item>
+                /// <item><description>Virtual private cloud (VPC) instance IDs</description></item>
+                /// <item><description>Virtual border router (VBR) instance IDs</description></item>
                 /// </list>
                 /// <remarks>
                 /// <para>The list of destination instance IDs takes effect only when the direction of the route map is outbound.</para>
@@ -156,8 +156,10 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
                 /// <summary>
                 /// <para>Specifies whether to use the reverse match mode for the list of destination instance IDs. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>false</b> (default): no. A match is successful if the destination instance ID of the route is in <b>DestinationInstanceIds.N</b>.</description></item>
-                /// <item><description><b>true</b>: yes. A match is successful if the destination instance ID of the route is not in <b>DestinationInstanceIds.N</b>.</description></item>
+                /// <item><description><para><b>false</b> (default): no. A route matches the condition if the destination instance ID of the route is included in <b>DestinationInstanceIds.N</b>.</para>
+                /// </description></item>
+                /// <item><description><para><b>true</b>: yes. A route matches the condition if the destination instance ID of the route is not included in <b>DestinationInstanceIds.N</b>.</para>
+                /// </description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -170,8 +172,10 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
                 /// <summary>
                 /// <para>The list of destination instance types to match. The following instance types are supported:</para>
                 /// <list type="bullet">
-                /// <item><description><b>VPC</b>: VPC instance.</description></item>
-                /// <item><description><b>VBR</b>: VBR instance.</description></item>
+                /// <item><description><para><b>VPC</b>: VPC instance.</para>
+                /// </description></item>
+                /// <item><description><para><b>VBR</b>: VBR instance.</para>
+                /// </description></item>
                 /// </list>
                 /// <remarks>
                 /// <para>The list of destination instance types takes effect only when the direction of the route map is outbound.</para>
@@ -199,12 +203,12 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
                 public List<string> DestinationRouteTableIds { get; set; }
 
                 /// <summary>
-                /// <para>The IP address type to match. Valid values:</para>
+                /// <para>The IP address type of the route to match. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description><b>IPv4</b>: matches only IPv4 routes.</description></item>
                 /// <item><description><b>IPv6</b>: matches only IPv6 routes.</description></item>
                 /// </list>
-                /// <para>If this parameter is left empty, all types of routes are matched.</para>
+                /// <para>You can leave this parameter empty to match routes of all types.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>IPv4</para>
@@ -214,13 +218,13 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
                 public string MatchAddressType { get; set; }
 
                 /// <summary>
-                /// <para>The list of routing types to match. The following route types are supported:</para>
+                /// <para>The list of route types to match. The following route types are supported:</para>
                 /// <list type="bullet">
                 /// <item><description><para><b>System</b>: system route, which is automatically generated by the system.</para>
                 /// </description></item>
-                /// <item><description><para><b>Custom</b>: custom route, which is manually added by the user.</para>
+                /// <item><description><para><b>Custom</b>: custom route, which is manually added by a user.</para>
                 /// </description></item>
-                /// <item><description><para><b>BGP</b>: BGP route, which is propagated through the BGP routable protocol.</para>
+                /// <item><description><para><b>BGP</b>: BGP route, which is propagated through the BGP routing protocol.</para>
                 /// </description></item>
                 /// </list>
                 /// <para>You can specify multiple route types.</para>
@@ -232,8 +236,8 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
                 /// <summary>
                 /// <para>The list of source instance IDs to match. The following instance types are supported:</para>
                 /// <list type="bullet">
-                /// <item><description>Virtual Private Cloud (VPC) instance IDs</description></item>
-                /// <item><description>Virtual Border Router (VBR) instance IDs</description></item>
+                /// <item><description>Virtual private cloud (VPC) instance IDs</description></item>
+                /// <item><description>Virtual border router (VBR) instance IDs</description></item>
                 /// </list>
                 /// </summary>
                 [NameInMap("SourceInstanceIds")]
@@ -243,8 +247,10 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
                 /// <summary>
                 /// <para>Specifies whether to use the reverse match mode for the list of source instance IDs. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>false</b> (default): no. A match is successful if the source instance ID of the route is in <b>SourceInstanceIds.N</b>.</description></item>
-                /// <item><description><b>true</b>: yes. A match is successful if the source instance ID of the route is not in <b>SourceInstanceIds.N</b>.</description></item>
+                /// <item><description><para><b>false</b> (default): no. A route matches the condition if the source instance ID of the route is included in <b>SourceInstanceIds.N</b>.</para>
+                /// </description></item>
+                /// <item><description><para><b>true</b>: yes. A route matches the condition if the source instance ID of the route is not included in <b>SourceInstanceIds.N</b>.</para>
+                /// </description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -257,8 +263,10 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
                 /// <summary>
                 /// <para>The list of source instance types to match. The following instance types are supported:</para>
                 /// <list type="bullet">
-                /// <item><description><b>VPC</b>: VPC instance.</description></item>
-                /// <item><description><b>VBR</b>: VBR instance.</description></item>
+                /// <item><description><para><b>VPC</b>: VPC instance.</para>
+                /// </description></item>
+                /// <item><description><para><b>VBR</b>: VBR instance.</para>
+                /// </description></item>
                 /// </list>
                 /// </summary>
                 [NameInMap("SourceInstanceTypes")]
@@ -329,8 +337,8 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
             public ListRouteMapRulesResponseBodyRouteMapRulesSetActions SetActions { get; set; }
             public class ListRouteMapRulesResponseBodyRouteMapRulesSetActions : TeaModel {
                 /// <summary>
-                /// <para>The AS path to prepend when the regional gateway accepts or publishes routing entries.</para>
-                /// <para>This parameter and <b>AsPathReplace</b> are mutually exclusive and cannot be specified at the same time.</para>
+                /// <para>The AS path to prepend when the regional gateway receives a route or performs a publish route entry operation.</para>
+                /// <para>This parameter is mutually exclusive with <b>AsPathReplace</b> and cannot be specified at the same time.</para>
                 /// <para>This parameter specifies the action to execute after a route meets the match conditions.</para>
                 /// </summary>
                 [NameInMap("AsPathPrepend")]
@@ -338,8 +346,8 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
                 public List<long?> AsPathPrepend { get; set; }
 
                 /// <summary>
-                /// <para>The AS path to replace when the regional gateway accepts or publishes routing entries. The original AS path of the route is replaced with the list of AS numbers specified in this parameter.</para>
-                /// <para>This parameter and <b>AsPathPrepend</b> are mutually exclusive and cannot be specified at the same time.</para>
+                /// <para>The AS path to replace when the regional gateway receives a route or performs a publish route entry operation. The original AS path of the route is replaced with the list of AS numbers specified in this parameter.</para>
+                /// <para>This parameter is mutually exclusive with <b>AsPathPrepend</b> and cannot be specified at the same time.</para>
                 /// <para>This parameter specifies the action to execute after a route meets the match conditions.</para>
                 /// </summary>
                 [NameInMap("AsPathReplace")]
@@ -348,8 +356,8 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
 
                 /// <summary>
                 /// <para>The community set to add to the route.</para>
-                /// <para>Each community is in the n:m format, where n and m range from <b>1</b> to <b>65535</b>. The community must comply with RFC 1997. Large communities (RFC 8092) are not supported.</para>
-                /// <para>This parameter and <b>CommunityReplace</b> are mutually exclusive and cannot be specified at the same time.</para>
+                /// <para>Each community is in the format of n:m, where n and m range from <b>1</b> to <b>65535</b>. The community must comply with RFC 1997. Large communities (RFC 8092) are not supported.</para>
+                /// <para>This parameter is mutually exclusive with <b>CommunityReplace</b> and cannot be specified at the same time.</para>
                 /// <para>This parameter specifies the action to perform after a route meets the match conditions.</para>
                 /// <remarks>
                 /// <para>Incorrect community configurations may prevent routes from being advertised to the on-premises data center.</para>
@@ -361,8 +369,8 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
 
                 /// <summary>
                 /// <para>The community set to replace the original community of the route.</para>
-                /// <para>Each community is in the n:m format, where n and m range from <b>1</b> to <b>65535</b>. The community must comply with RFC 1997. Large communities (RFC 8092) are not supported.</para>
-                /// <para>This parameter and <b>CommunityAdd</b> are mutually exclusive and cannot be specified at the same time.</para>
+                /// <para>Each community is in the format of n:m, where n and m range from <b>1</b> to <b>65535</b>. The community must comply with RFC 1997. Large communities (RFC 8092) are not supported.</para>
+                /// <para>This parameter is mutually exclusive with <b>CommunityAdd</b> and cannot be specified at the same time.</para>
                 /// <para>This parameter specifies the action to perform after a route meets the match conditions.</para>
                 /// <remarks>
                 /// <para>Incorrect community configurations may prevent routes from being advertised to the on-premises data center.</para>
@@ -375,7 +383,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
                 /// <summary>
                 /// <para>Policy priority of the associated next route map rule.</para>
                 /// <list type="bullet">
-                /// <item><description>You can set policy priority of the associated route map rule only when <b>RouteAction</b> is set to <b>Permit</b>. Only the permitted routes continue to match the associated next route map rule.</description></item>
+                /// <item><description>You can set policy priority of the associated route map rule only when <b>RouteAction</b> is set to <b>Permit</b>. Only the routes that are permitted can continue to match the associated next route map rule.</description></item>
                 /// <item><description>Policy priority of the associated next route map rule must be lower than policy priority of the current route map rule.</description></item>
                 /// </list>
                 /// 
@@ -387,10 +395,12 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
                 public long? NextPriority { get; set; }
 
                 /// <summary>
-                /// <para>The policy action to perform after all conditions are met. Valid values:</para>
+                /// <para>The action to perform after all conditions are met. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>Permit</b>: permits the matched routes.</description></item>
-                /// <item><description><b>Deny</b>: denies the matched routes.</description></item>
+                /// <item><description><para><b>Permit</b>: permits the matched route.</para>
+                /// </description></item>
+                /// <item><description><para><b>Deny</b>: denies the matched route.</para>
+                /// </description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>

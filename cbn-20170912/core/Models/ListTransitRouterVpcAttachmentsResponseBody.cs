@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
 {
     public class ListTransitRouterVpcAttachmentsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The number of entries per page for a paged query.</para>
+        /// <para>The number of entries returned per page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -22,8 +22,8 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
         /// <summary>
         /// <para>The token for the next query. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>If <b>NextToken</b> is empty, no next query exists.</description></item>
-        /// <item><description>If <b>NextToken</b> is returned, the value indicates the token for the next query.</description></item>
+        /// <item><description>If <b>NextToken</b> is empty, no next query is available.</description></item>
+        /// <item><description>If <b>NextToken</b> returns a value, the value is the token used to start the next query.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -61,10 +61,10 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
         public List<ListTransitRouterVpcAttachmentsResponseBodyTransitRouterAttachments> TransitRouterAttachments { get; set; }
         public class ListTransitRouterVpcAttachmentsResponseBodyTransitRouterAttachments : TeaModel {
             /// <summary>
-            /// <para>Indicates whether the Enterprise Edition transit router automatically publishes route entries to the VPC instance.</para>
+            /// <para>Specifies whether the Enterprise Edition transit router (forward routing) automatically performs publish route entry to the VPC-connected instance. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>false</b>: The forward router does not automatically publish route entries.</description></item>
-            /// <item><description><b>true</b>: The forward router automatically publishes route entries.</description></item>
+            /// <item><description><b>false</b>: No.</description></item>
+            /// <item><description><b>true</b>: Yes.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -75,7 +75,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
             public bool? AutoPublishRouteEnabled { get; set; }
 
             /// <summary>
-            /// <para>The CEN instance ID.</para>
+            /// <para>The instance ID of the Cloud Enterprise Network (CEN).</para>
             /// 
             /// <b>Example:</b>
             /// <para>cen-j3jzhw1zpau2km****</para>
@@ -85,8 +85,10 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
             public string CenId { get; set; }
 
             /// <summary>
-            /// <para>The billing type of the VPC connection.</para>
-            /// <para>The value is <b>POSTPAY</b>, which indicates pay-as-you-go.</para>
+            /// <para>The billing method of the VPC connection. Valid value:</para>
+            /// <list type="bullet">
+            /// <item><description><b>POSTPAY</b>: Pay-as-you-go.</description></item>
+            /// </list>
             /// 
             /// <b>Example:</b>
             /// <para>POSTPAY</para>
@@ -97,7 +99,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
 
             /// <summary>
             /// <para>The time when the VPC connection was created.</para>
-            /// <para>The time is displayed in the ISO 8601 standard in UTC. Format: YYYY-MM-DDThh:mmZ.</para>
+            /// <para>The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mmZ format. The time is displayed in UTC.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2021-06-15T02:14Z</para>
@@ -107,7 +109,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
             public string CreationTime { get; set; }
 
             /// <summary>
-            /// <para>The cloud service to which the connection belongs.</para>
+            /// <para>The cloud service to which the VPC connection belongs.</para>
             /// 
             /// <b>Example:</b>
             /// <para>SAS</para>
@@ -124,7 +126,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
             public ListTransitRouterVpcAttachmentsResponseBodyTransitRouterAttachmentsOptions Options { get; set; }
             public class ListTransitRouterVpcAttachmentsResponseBodyTransitRouterAttachmentsOptions : TeaModel {
                 /// <summary>
-                /// <para>Indicates whether the appliance mode is enabled.</para>
+                /// <para>Specifies whether the appliance mode is enabled. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description><b>disable</b> (default): No.</description></item>
                 /// <item><description><b>enable</b>: Yes.</description></item>
@@ -138,7 +140,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
                 public string ApplianceModeSupport { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether IPv6 is supported.</para>
+                /// <para>Specifies whether IPv6 is supported. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description><b>disable</b> (default): No.</description></item>
                 /// <item><description><b>enable</b>: Yes.</description></item>
@@ -156,8 +158,8 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
             /// <summary>
             /// <para>The payer of the network instance. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>PayByCenOwner</b>: The fees generated by the network instance are paid by the account that owns the CEN instance.</description></item>
-            /// <item><description><b>PayByResourceOwner</b>: The fees generated by the network instance are paid by the account that owns the network instance.</description></item>
+            /// <item><description><b>PayByCenOwner</b>: The Alibaba Cloud account to which the CEN instance belongs pays the fees.</description></item>
+            /// <item><description><b>PayByResourceOwner</b>: The Alibaba Cloud account to which the network instance belongs pays the fees.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -168,8 +170,10 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
             public string OrderType { get; set; }
 
             /// <summary>
-            /// <para>The resource type of the connection.</para>
-            /// <para>The value is <b>VPC</b>, which indicates a VPC instance.</para>
+            /// <para>The resource type of the connection. Valid value:</para>
+            /// <list type="bullet">
+            /// <item><description><b>VPC</b>: VPC.</description></item>
+            /// </list>
             /// 
             /// <b>Example:</b>
             /// <para>VPC</para>
@@ -179,11 +183,11 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
             public string ResourceType { get; set; }
 
             /// <summary>
-            /// <para>The status of the VPC connection.</para>
+            /// <para>The status of the VPC connection. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>Attached</b>: attached.</description></item>
-            /// <item><description><b>Attaching</b>: being attached.</description></item>
-            /// <item><description><b>Detaching</b>: being detached.</description></item>
+            /// <item><description><b>Attached</b>: Attached.</description></item>
+            /// <item><description><b>Attaching</b>: Attaching.</description></item>
+            /// <item><description><b>Detaching</b>: Detaching.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -233,7 +237,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
             public string TransitRouterAttachmentDescription { get; set; }
 
             /// <summary>
-            /// <para>The VPC connection ID.</para>
+            /// <para>The ID of the VPC connection.</para>
             /// 
             /// <b>Example:</b>
             /// <para>tr-attach-nls9fzkfat8934****</para>
@@ -253,7 +257,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
             public string TransitRouterAttachmentName { get; set; }
 
             /// <summary>
-            /// <para>The Enterprise Edition transit router instance ID.</para>
+            /// <para>The instance ID of the Enterprise Edition transit router (forward routing).</para>
             /// 
             /// <b>Example:</b>
             /// <para>tr-bp1su1ytdxtataupl****</para>
@@ -263,14 +267,17 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
             public string TransitRouterId { get; set; }
 
             /// <summary>
-            /// <para>The list of feature attributes of the VPC connection (to be deprecated. Use the new parameter Options instead).</para>
+            /// <para><b>[Deprecated]</b> The list of feature attributes of the VPC connection. Use the Options parameter instead.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>{&quot;ipv6Support&quot;:&quot;disable&quot;}</para>
             /// </summary>
             [NameInMap("TransitRouterVPCAttachmentOptions")]
             [Validation(Required=false)]
             public Dictionary<string, string> TransitRouterVPCAttachmentOptions { get; set; }
 
             /// <summary>
-            /// <para>The VPC instance ID.</para>
+            /// <para>The instance ID of the VPC-connected instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>vpc-bp1h8vbrbcgohcju5****</para>
@@ -280,7 +287,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
             public string VpcId { get; set; }
 
             /// <summary>
-            /// <para>The ID of the account that owns the VPC instance.</para>
+            /// <para>The ID of the Alibaba Cloud account to which the VPC-connected instance belongs.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1250123456123456</para>
@@ -290,7 +297,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
             public long? VpcOwnerId { get; set; }
 
             /// <summary>
-            /// <para>The region ID of the VPC instance.</para>
+            /// <para>The region ID of the VPC-connected instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-hangzhou</para>
@@ -300,14 +307,14 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
             public string VpcRegionId { get; set; }
 
             /// <summary>
-            /// <para>The zone information of the VPC connection and the vSwitch and network interface controller (NIC) information of the associated VPC instance that are active for forwarding and routing traffic.</para>
+            /// <para>The active zone information of the VPC connection and the information about the vSwitches and elastic network interfaces (ENIs) (network interface controller (NIC)) associated with the VPC-connected instance.</para>
             /// </summary>
             [NameInMap("ZoneMappings")]
             [Validation(Required=false)]
             public List<ListTransitRouterVpcAttachmentsResponseBodyTransitRouterAttachmentsZoneMappings> ZoneMappings { get; set; }
             public class ListTransitRouterVpcAttachmentsResponseBodyTransitRouterAttachmentsZoneMappings : TeaModel {
                 /// <summary>
-                /// <para>The ID of the network interface controller (NIC) that the Enterprise Edition transit router created in the vSwitch for forwarding and routing traffic.</para>
+                /// <para>The ID of the elastic network interfaces (ENIs) (network interface controller (NIC)) created by the Enterprise Edition transit router (forward routing) in the vSwitch.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>eni-bp149hmyaqegerml****</para>

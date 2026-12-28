@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
 {
     public class CreateTransitRouterPeerAttachmentRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to allow the Enterprise Edition transit router to automatically advertise routes of the inter-region connection to the peer region.</para>
+        /// <para>Specifies whether to enable the Enterprise Edition transit router to automatically publish the routes of the cross-region connection to the peer region. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>false</b> (default): no.</description></item>
         /// <item><description><b>true</b>: yes.</description></item>
@@ -24,11 +24,11 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
         public bool? AutoPublishRouteEnabled { get; set; }
 
         /// <summary>
-        /// <para>The bandwidth value of the inter-region connection. Unit: Mbit/s.</para>
+        /// <para>The bandwidth of the cross-inter-region connection. Unit: Mbit/s.</para>
         /// <list type="bullet">
-        /// <item><description><para>If <b>BandwidthType</b> is set to <b>BandwidthPackage</b>, this parameter specifies the bandwidth that can be used by the inter-region connection.</para>
+        /// <item><description><para>If <b>BandwidthType</b> is set to <b>BandwidthPackage</b>, this parameter specifies the bandwidth available for the cross-inter-region connection.</para>
         /// </description></item>
-        /// <item><description><para>If <b>BandwidthType</b> is set to <b>DataTransfer</b>, this parameter specifies the bandwidth limit of the inter-region connection.</para>
+        /// <item><description><para>If <b>BandwidthType</b> is set to <b>DataTransfer</b>, this parameter specifies the bandwidth limit for the cross-inter-region connection.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -40,11 +40,11 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
         public int? Bandwidth { get; set; }
 
         /// <summary>
-        /// <para>The bandwidth allocation method of the inter-region connection. Valid values:</para>
+        /// <para>The bandwidth allocation method for the cross-inter-region connection. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>BandwidthPackage</b>: allocates bandwidth from a bandwidth package.</para>
+        /// <item><description><para><b>BandwidthPackage</b>: allocates bandwidth from a bandwidth plan.</para>
         /// </description></item>
-        /// <item><description><para><b>DataTransfer</b>: does not allocate bandwidth to the inter-region connection. The system charges you based on the actual traffic.</para>
+        /// <item><description><para><b>DataTransfer</b>: does not allocate bandwidth for the cross-inter-region connection and bills based on data transfer.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -56,7 +56,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
         public string BandwidthType { get; set; }
 
         /// <summary>
-        /// <para>The ID of the bandwidth package to be associated with the inter-region connection.</para>
+        /// <para>The ID of the bandwidth plan to associate with the cross-region connection.</para>
         /// <remarks>
         /// <para>If <b>BandwidthType</b> is set to <b>DataTransfer</b>, you do not need to configure this parameter.</para>
         /// </remarks>
@@ -80,9 +80,9 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
 
         /// <summary>
         /// <para>The client token that is used to ensure the idempotence of the request.</para>
-        /// <para>You can use the client to generate the token, but you must make sure that the token is unique among different requests. The client token can contain only ASCII characters.</para>
+        /// <para>You can generate the token on your client and ensure that it is unique across different requests. The token can contain only ASCII characters.</para>
         /// <remarks>
-        /// <para>If you do not specify this parameter, the system automatically uses the <b>RequestId</b> of the API request as the <b>ClientToken</b>. The <b>RequestId</b> may be different for each API request.</para>
+        /// <para>If you do not specify this parameter, the system automatically uses the <b>RequestId</b> of the API request as the <b>ClientToken</b>. The <b>RequestId</b> is different for each API request.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -93,9 +93,8 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>The default link type.</para>
-        /// <para>Valid values: Platinum and Gold. Default value: Gold.</para>
-        /// <para>The link type can be set to Platinum only when the bandwidth allocation method is pay-by-data-transfer.</para>
+        /// <para>The default link type. Valid values: Platinum and Gold. Default value: Gold.</para>
+        /// <para>You can set this parameter to Platinum only when the bandwidth allocation method is pay-by-data-transfer.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Gold</para>
@@ -105,10 +104,10 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
         public string DefaultLinkType { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to perform a dry run, including permission and instance status verification. Valid values:</para>
+        /// <para>Specifies whether to perform a dry run on the request, including permission and instance status checks. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>false</b> (default): sends a normal request. If the request passes the verification, the inter-region connection is created.</description></item>
-        /// <item><description><b>true</b>: sends a check request. Only the verification is performed. No inter-region connection is created. The system checks whether the required parameters are specified, and validates the request format. If the check fails, the corresponding error is returned. If the check succeeds, the corresponding request ID is returned.</description></item>
+        /// <item><description><b>false</b> (default): sends a normal request and creates the cross-inter-region connection after the check passes.</description></item>
+        /// <item><description><b>true</b>: sends a dry run request and performs only the check without creating the cross-inter-region connection. The check items include whether required parameters are specified and the request format. If the check fails, an error is returned. If the check passes, the request ID is returned.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -149,7 +148,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
 
         /// <summary>
         /// <para>The region ID of the local Enterprise Edition transit router instance.</para>
-        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query the region ID.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query region IDs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou</para>
@@ -176,7 +175,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
         public class CreateTransitRouterPeerAttachmentRequestTag : TeaModel {
             /// <summary>
             /// <para>The tag key of the resource.</para>
-            /// <para>Once specified, the tag key cannot be an empty string. The tag key can be up to 64 characters in length, and cannot start with <c>aliyun</c> or <c>acs:</c>. It cannot contain <c>http://</c> or <c>https://</c>.</para>
+            /// <para>The tag key cannot be an empty string. It can be up to 64 characters in length and cannot start with <c>aliyun</c> or <c>acs:</c>. It cannot contain <c>http://</c> or <c>https://</c>.</para>
             /// <para>You can specify up to 20 tag keys at a time.</para>
             /// 
             /// <b>Example:</b>
@@ -188,8 +187,8 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
 
             /// <summary>
             /// <para>The tag value of the resource.</para>
-            /// <para>Once specified, the tag value cannot be empty. The tag value can be up to 128 characters in length, and cannot start with aliyun or acs:. It cannot contain http:// or https://.</para>
-            /// <para>Each tag key corresponds to one tag value. You can specify up to 20 tag values at a time.</para>
+            /// <para>The tag value cannot be empty. It can be up to 128 characters in length and cannot start with aliyun or acs:. It cannot contain http:// or https://.</para>
+            /// <para>Each tag key corresponds to a tag value. You can specify up to 20 tag values at a time.</para>
             /// 
             /// <b>Example:</b>
             /// <para>value_A1</para>
@@ -201,8 +200,8 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
         }
 
         /// <summary>
-        /// <para>The description of the inter-region connection.</para>
-        /// <para>The description can be empty or 1 to 256 characters in length, and cannot start with http:// or https://.</para>
+        /// <para>The description of the cross-region connection.</para>
+        /// <para>The description can be empty or 1 to 256 characters in length. It cannot start with http:// or https://.</para>
         /// 
         /// <b>Example:</b>
         /// <para>testdesc</para>
@@ -212,8 +211,8 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
         public string TransitRouterAttachmentDescription { get; set; }
 
         /// <summary>
-        /// <para>The name of the inter-region connection.</para>
-        /// <para>The name can be empty or 1 to 128 characters in length, and cannot start with http:// or https://.</para>
+        /// <para>The name of the cross-region connection.</para>
+        /// <para>The name can be empty or 1 to 128 characters in length. It cannot start with http:// or https://.</para>
         /// 
         /// <b>Example:</b>
         /// <para>testname</para>

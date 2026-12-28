@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the inter-region connection.</para>
+        /// <para>The ID of the cross-region connection.</para>
         /// 
         /// <b>Example:</b>
         /// <para>tr-attach-nwkiqfvw22qesz****</para>

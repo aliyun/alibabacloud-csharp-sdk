@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
         public List<DescribeTransitRouterCapacityReservationsResponseBodyDeploymentSets> DeploymentSets { get; set; }
         public class DescribeTransitRouterCapacityReservationsResponseBodyDeploymentSets : TeaModel {
             /// <summary>
-            /// <para>The instance ID of the deployment set configured in the specified active zone of the transit router for forward routing.</para>
+            /// <para>The deployment set instance ID configured in the specified active zone of the transit router for forward routing.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ds-badxcs*****</para>
@@ -27,9 +27,9 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
             public string DeploymentSetID { get; set; }
 
             /// <summary>
-            /// <para>The zone for which the deployment set of the resource reservation needs to be modified.</para>
+            /// <para>The zone for which you want to modify the deployment set of the resource reservation.</para>
             /// <list type="bullet">
-            /// <item><description>To cancel the deployment set, specify the zone and leave the deployment set instance ID empty.</description></item>
+            /// <item><description>To cancel the deployment set, you must specify the zone and leave the deployment set instance ID empty.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -69,7 +69,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
                 /// <summary>
                 /// <para>The effective reserved value of the specified zone for the resource reservation.</para>
                 /// <list type="bullet">
-                /// <item><description>The effective reserved value refers to the current billed value of the resource reservation.</description></item>
+                /// <item><description>The effective reserved value refers to the current billing value of the resource reservation.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -80,10 +80,10 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
                 public long? Effective { get; set; }
 
                 /// <summary>
-                /// <para>The target reserved value of the specified zone for the resource reservation.</para>
+                /// <para>The target reserved value of the specified active zone for the resource reservation.</para>
                 /// <list type="bullet">
-                /// <item><description>When you decrease the quota, the change takes effect in the next month, and the active reserved value is updated in synchronization.</description></item>
-                /// <item><description>Upgrades and initial reservations require spooling by Alibaba Cloud and take effect immediately after the spooling is complete.</description></item>
+                /// <item><description>When you decrease the quota, the change takes effect in the next month, and the effective reserved value is updated through synchronization.</description></item>
+                /// <item><description>Upgrade and initial reservation scenarios require spooling by Alibaba Cloud and take effect immediately after the spooling is complete.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -103,7 +103,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
             public DescribeTransitRouterCapacityReservationsResponseBodyMinimumTransitRouterCapacitiesState State { get; set; }
             public class DescribeTransitRouterCapacityReservationsResponseBodyMinimumTransitRouterCapacitiesState : TeaModel {
                 /// <summary>
-                /// <para>The reason for the failure when the reservation status is ProvisionFailed.</para>
+                /// <para>The failure reason when the reservation status is ProvisionFailed.</para>
                 /// <list type="bullet">
                 /// <item><description>For example, Reservation.InsufficientCapacity indicates that resources are insufficient to meet the target reserved value.</description></item>
                 /// </list>
@@ -118,7 +118,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
                 /// <summary>
                 /// <para>The resource reservation status.</para>
                 /// <list type="bullet">
-                /// <item><description>Pending: The initial reservation is initiated and is waiting to be processed by Alibaba Cloud.</description></item>
+                /// <item><description>Pending: The initial reservation is initiated and is waiting for Alibaba Cloud to process.</description></item>
                 /// <item><description>Provisioning: Alibaba Cloud is processing the reservation request.</description></item>
                 /// <item><description>Provisioned: The reservation is successful.</description></item>
                 /// <item><description>ProvisionFailed: The reservation failed. You can refer to the failure reason.</description></item>

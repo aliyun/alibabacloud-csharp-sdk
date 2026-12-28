@@ -14,14 +14,14 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>cn-hangzhou</para>
+        /// <para>[&quot;cn-hangzhou&quot;]</para>
         /// </summary>
         [NameInMap("AccessRegionIds")]
         [Validation(Required=false)]
         public List<string> AccessRegionIds { get; set; }
 
         /// <summary>
-        /// <para>The instance ID of the CEN.</para>
+        /// <para>The instance ID of the Cloud Enterprise Network (CEN).</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

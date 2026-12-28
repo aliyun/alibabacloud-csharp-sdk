@@ -63,8 +63,8 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
             /// <summary>
             /// <para>Specifies whether the Enterprise Edition transit router automatically advertises routes of the inter-region connection to the peer region. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>false</b> (default): no.</description></item>
-            /// <item><description><b>true</b>: yes.</description></item>
+            /// <item><description><b>false</b> (default): No.</description></item>
+            /// <item><description><b>true</b>: Yes.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
             /// <summary>
             /// <para>The bandwidth of the inter-region connection. Unit: Mbit/s.</para>
             /// <list type="bullet">
-            /// <item><description>If <b>BandwidthType</b> is set to <b>BandwidthPackage</b>, this parameter indicates the bandwidth available for the inter-region connection.</description></item>
+            /// <item><description>If <b>BandwidthType</b> is set to <b>BandwidthPackage</b>, this parameter indicates the bandwidth that is available for the inter-region connection.</description></item>
             /// <item><description>If <b>BandwidthType</b> is set to <b>DataTransfer</b>, this parameter indicates the bandwidth limit of the inter-region connection.</description></item>
             /// </list>
             /// 
@@ -93,7 +93,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
             /// <list type="bullet">
             /// <item><description><para><b>BandwidthPackage</b>: Bandwidth is allocated from a bandwidth plan.</para>
             /// </description></item>
-            /// <item><description><para><b>DataTransfer</b>: No bandwidth is allocated to the inter-region connection. You are charged based on the data transfer.</para>
+            /// <item><description><para><b>DataTransfer</b>: No bandwidth is allocated to the inter-region connection, and you are charged based on the data transfer.</para>
             /// </description></item>
             /// </list>
             /// 
@@ -115,7 +115,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
             public string CenBandwidthPackageId { get; set; }
 
             /// <summary>
-            /// <para>The Cloud Enterprise Network (CEN) instance ID.</para>
+            /// <para>The CEN instance ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cen-j3jzhw1zpau2km****</para>
@@ -138,8 +138,8 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
             /// <summary>
             /// <para>The default link type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>Gold</b> (default): gold.</description></item>
-            /// <item><description><b>Platinum</b>: platinum.</description></item>
+            /// <item><description><b>Gold</b> (default): Gold.</description></item>
+            /// <item><description><b>Platinum</b>: Platinum.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -160,7 +160,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
             public string GeographicSpanId { get; set; }
 
             /// <summary>
-            /// <para>The instance ID of the peer transit router, which is used to forward traffic and manage routing.</para>
+            /// <para>The peer transit router instance ID. The transit router is used to forward routing traffic.</para>
             /// 
             /// <b>Example:</b>
             /// <para>tr-m5eq27g6bndum7e88****</para>
@@ -202,10 +202,10 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
             /// <summary>
             /// <para>The type of the resource that is associated with the connection. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>VPC</b>: virtual private cloud (VPC).</description></item>
+            /// <item><description><b>VPC</b>: Virtual private cloud (VPC).</description></item>
             /// <item><description><b>CCN</b>: Cloud Connect Network (CCN).</description></item>
-            /// <item><description><b>VBR</b>: virtual border router (VBR).</description></item>
-            /// <item><description><b>TR</b>: transit router.</description></item>
+            /// <item><description><b>VBR</b>: Virtual border router (VBR).</description></item>
+            /// <item><description><b>TR</b>: Transit router.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -291,7 +291,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
             public string TransitRouterAttachmentName { get; set; }
 
             /// <summary>
-            /// <para>The instance ID of the Enterprise Edition transit router, which is used to forward traffic and manage routing.</para>
+            /// <para>The Enterprise Edition transit router instance ID. The transit router is used to forward routing traffic.</para>
             /// 
             /// <b>Example:</b>
             /// <para>tr-bp1su1ytdxtataupl****</para>

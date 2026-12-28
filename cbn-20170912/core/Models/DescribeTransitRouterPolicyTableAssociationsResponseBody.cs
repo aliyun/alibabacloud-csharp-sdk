@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
 {
     public class DescribeTransitRouterPolicyTableAssociationsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The associate relationships between the policy routing table and network connectivity instances.</para>
+        /// <para>The associate relationships between the policy route table and network connectivity instances.</para>
         /// </summary>
         [NameInMap("Associations")]
         [Validation(Required=false)]
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
             public string AttachmentId { get; set; }
 
             /// <summary>
-            /// <para>The policy routing table instance ID.</para>
+            /// <para>The instance ID of the policy route table.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ptbl-123adfzcx</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
         }
 
         /// <summary>
-        /// <para>The number of entries returned per page.</para>
+        /// <para>The number of entries returned per page in a paged query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.Cbn20170912.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The token for the next query.</para>
+        /// <para>The token for the next query in a paged query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>FFmyTO70tTpLG6I3FmYAXGKPd****</para>
