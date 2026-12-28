@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class ProxyApiForMemberAccountRequest : TeaModel {
         /// <summary>
-        /// <para>The request parameters passed to the proxied API. The request body uses a JSON object. The fields depend on the API specified by proxyApi.</para>
+        /// <para>The request parameters passed to the proxied API. The request body is a JSON object, and its fields depend on the API specified by proxyApi.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;MaxResults&quot;:10}</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class DeleteSiteMonitorResponseBody : TeaModel {
         /// <summary>
-        /// <para>The deletion result, including the number of site monitoring task records affected by the deletion operation.</para>
+        /// <para>The deletion result, which includes the number of site monitoring task records affected by the deletion operation.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
@@ -29,7 +29,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request, used to locate call logs and troubleshoot issues.</para>
+        /// <para>The ID of the request. You can use this ID to locate call logs and troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>6C4E7D2F-B1A3-4D0B-8F52-94E7A10C6B3D</para>

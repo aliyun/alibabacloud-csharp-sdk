@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class CountAlertRulesByFieldsRequest : TeaModel {
         /// <summary>
-        /// <para>The business source, which is the monitoring type. The valid values are the same as the app codes in CloudMonitor 2.0.</para>
+        /// <para>The business source (monitoring type). The valid values are the same as the app codes of CloudMonitor 2.0.</para>
         /// 
         /// <b>Example:</b>
         /// <para>CMS_ENT</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string DisplayNameKeyWord { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the rule is enabled.</para>
+        /// <para>The enabled status of the rule.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public List<string> FieldList { get; set; }
 
         /// <summary>
-        /// <para>The filter condition for rule tags.</para>
+        /// <para>The tag filter conditions for rules.</para>
         /// </summary>
         [NameInMap("labelFilter")]
         [Validation(Required=false)]
@@ -71,7 +71,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public AlertRuleNotificationFilter NotificationFilter { get; set; }
 
         /// <summary>
-        /// <para>Filters alert rules by the scope of monitored resources. A value of <c>true</c> includes only rules that monitor all resources. A value of <c>false</c> includes only rules that monitor specific resources, and you must also specify observeResourceInstanceId. If observeResourceInstanceId is specified, this parameter is processed as <c>false</c>.</para>
+        /// <para>Filters alert rules by the scope of monitored resources. A value of <c>true</c> includes only rules that monitor all resources. A value of <c>false</c> includes only rules that monitor specified resources, and you must also specify <c>observeResourceInstanceId</c>. If <c>observeResourceInstanceId</c> is specified, this parameter is processed as <c>false</c>.</para>
         /// </summary>
         [NameInMap("observeResourceGlobalScope")]
         [Validation(Required=false)]

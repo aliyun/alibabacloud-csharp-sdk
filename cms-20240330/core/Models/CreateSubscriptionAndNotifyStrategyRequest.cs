@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class CreateSubscriptionAndNotifyStrategyRequest : TeaModel {
         /// <summary>
-        /// <para>The JSON configuration for creating the subscription and notification policy. <c>notifyStrategy</c> is used to configure the notification policy, and <c>subscription</c> is used to configure the associated primary subscription.</para>
+        /// <para>The JSON configuration for creating a subscription and notification policy. <c>notifyStrategy</c> is used to configure the notification policy, and <c>subscription</c> is used to configure the associated primary subscription.</para>
         /// </summary>
         [NameInMap("body")]
         [Validation(Required=false)]

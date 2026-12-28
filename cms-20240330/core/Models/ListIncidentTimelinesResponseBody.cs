@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class ListIncidentTimelinesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The maximum number of records returned for the current request.</para>
+        /// <para>The maximum number of records returned for this request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>

@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string AlertRuleId { get; set; }
 
         /// <summary>
-        /// <para>The name of the digital employee corresponding to <c>threadId</c>.</para>
+        /// <para>The name of the digital employee corresponding to threadId.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string IncidentUuid { get; set; }
 
         /// <summary>
-        /// <para>The region ID of the root cause analysis task. When initiating analysis by alert, the operation queries alert rules in this region.</para>
+        /// <para>The region ID of the root cause analysis task. When initiating analysis based on an alert, the operation queries alert rules in this region.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -52,7 +52,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string RcaRegionId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the digital employee conversation. Initiate a digital employee conversation first, and then pass the obtained conversation ID to this operation.</para>
+        /// <para>The ID of the digital employee session. Initiate a digital employee session first, and then pass the obtained session ID to this operation.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

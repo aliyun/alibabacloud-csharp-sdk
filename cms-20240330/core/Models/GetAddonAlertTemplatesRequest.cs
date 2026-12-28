@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class GetAddonAlertTemplatesRequest : TeaModel {
         /// <summary>
-        /// <para>The add-on version.</para>
+        /// <para>The version of the add-on.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1.2.29</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string AddonVersion { get; set; }
 
         /// <summary>
-        /// <para>The language. Valid values: zh, en. Default value: zh.</para>
+        /// <para>The language. Default value: zh. Valid values: zh, en.</para>
         /// 
         /// <b>Example:</b>
         /// <para>zh</para>

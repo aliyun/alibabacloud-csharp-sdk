@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The paging token for the paged query. Leave this parameter empty for the first query. To query the next page, use the nextToken returned in the previous response and keep resourceType and category unchanged.</para>
+        /// <para>The paging token for the paged query. Leave this parameter empty for the first request. To retrieve the next page, use the nextToken value returned in the previous response and keep the resourceType and category parameters unchanged.</para>
         /// 
         /// <b>Example:</b>
         /// <para>EzhdgqfM8RY7YIWqz_QZPmOIrdL3HEFmi7DV-h9EaY6z2P0iR2yRttsAJUpvlLne</para>

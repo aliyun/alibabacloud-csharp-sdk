@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string FieldType { get; set; }
 
         /// <summary>
-        /// <para>The keyword used for fuzzy matching of key names. If omitted, all key names that meet other filter conditions are returned.</para>
+        /// <para>The keyword used for fuzzy matching of key names. If omitted, key names that meet other filter conditions are returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>_cms_rule</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string Keyword { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of key names to return per page. Valid values: 1 to 200. Default value: 100. If a value greater than 200 is specified, 200 is used.</para>
+        /// <para>The maximum number of key names to return per page. Valid values: 1 to 200. Default value: 100. If a value greater than 200 is specified, it is treated as 200.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination cursor. Omit this parameter for the first query. To query the next page, keep the filter conditions consistent and pass the nextToken value returned in the previous response as is.</para>
+        /// <para>The pagination cursor. Omit this parameter for the first query. To query the next page, keep the filter conditions consistent and pass the nextToken value from the previous response exactly as it was returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>eyJ0eXBlIjoiZ3JvdXBieSIsImN1cnNvciI6Il9jbXNfcnVsZV9uYW1lIn0</para>

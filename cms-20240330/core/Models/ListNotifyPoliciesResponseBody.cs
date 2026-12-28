@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class ListNotifyPoliciesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The maximum number of entries returned for this request.</para>
+        /// <para>The maximum number of entries returned for the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>

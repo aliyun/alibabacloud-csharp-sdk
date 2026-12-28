@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class ListTagKeysResponseBody : TeaModel {
         /// <summary>
-        /// <para>The list of tag keys.</para>
+        /// <para>The list of tag key information.</para>
         /// </summary>
         [NameInMap("keys")]
         [Validation(Required=false)]
@@ -39,7 +39,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         }
 
         /// <summary>
-        /// <para>The maximum number of entries returned per page for this query.</para>
+        /// <para>The maximum number of results returned per page for the current query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -49,7 +49,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination token for the next query. Use this value as the nextToken in subsequent requests. An empty string indicates that no more results are available.</para>
+        /// <para>The pagination token for the next page. Use this value as the nextToken in subsequent requests. An empty string indicates that no more results are available.</para>
         /// 
         /// <b>Example:</b>
         /// <para>EzhdgqfM8RY7YIWqz_QZPmOIrdL3HEFmi7DV-h9EaY6z2P0iR2yRttsAJUpvlLne</para>

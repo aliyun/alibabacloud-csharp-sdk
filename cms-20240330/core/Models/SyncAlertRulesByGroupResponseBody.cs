@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class SyncAlertRulesByGroupResponseBody : TeaModel {
         /// <summary>
-        /// <para>The list of alert rules that are created or updated in the current synchronization.</para>
+        /// <para>The list of alert rules created or updated in this synchronization.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public string Group { get; set; }
 
             /// <summary>
-            /// <para>The severity level of the alert rule. For example, <c>WARNING</c> indicates a warning alert.</para>
+            /// <para>The severity level of the alert rule. For example, <c>WARNING</c> indicates a warning.</para>
             /// 
             /// <b>Example:</b>
             /// <para>WARNING</para>

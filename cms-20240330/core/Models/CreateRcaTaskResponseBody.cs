@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class CreateRcaTaskResponseBody : TeaModel {
         /// <summary>
-        /// <para>The information about the newly created root cause analysis node, including the node ID, node status, and associated digital employee session information.</para>
+        /// <para>The information about the newly created root cause analysis task, including the task ID, task status, and associated digital employee session information.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
         public CreateRcaTaskResponseBodyData Data { get; set; }
         public class CreateRcaTaskResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The title of the digital employee conversation. This field is populated when the operation retrieves the title.</para>
+            /// <para>The title of the digital employee session. This field is populated when the operation retrieves the title.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Application alert root cause analysis</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public long? CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The name of the digital employee associated with the task, which is the same as <c>digitalEmployeeName</c> in the request.</para>
+            /// <para>The name of the digital employee associated with the task, which is the same as digitalEmployeeName in the request.</para>
             /// 
             /// <b>Example:</b>
             /// <para>apsara-ops</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public string DigitalEmployeeName { get; set; }
 
             /// <summary>
-            /// <para>The status of the root cause analysis task. For example, <c>analyzing</c> indicates that the analysis is in progress, and <c>failed</c> indicates that the analysis failed.</para>
+            /// <para>The status of the root cause analysis task. For example, analyzing indicates that the analysis is in progress, and failed indicates that the analysis failed.</para>
             /// 
             /// <b>Example:</b>
             /// <para>analyzing</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public string TaskId { get; set; }
 
             /// <summary>
-            /// <para>The ID of the digital employee conversation associated with the task, which is the same as <c>threadId</c> in the request.</para>
+            /// <para>The ID of the digital employee session associated with the task, which is the same as threadId in the request.</para>
             /// 
             /// <b>Example:</b>
             /// <para>thread-k8m3p2-6r0sq4bv1dz9c</para>

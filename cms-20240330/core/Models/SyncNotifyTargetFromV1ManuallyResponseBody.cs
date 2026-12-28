@@ -17,17 +17,17 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public SyncNotifyTargetFromV1ManuallyResponseBodyData Data { get; set; }
         public class SyncNotifyTargetFromV1ManuallyResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The contact group conflicts detected during this synchronization. The key is the contact group identifier <c>identifier</c>, and the value is the list of conflict records for the identifier.</para>
+            /// <para>The contact group conflicts detected during this synchronization. The key is the contact group identifier, and the value is the list of conflict records for that identifier.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>{&quot;group1&quot;:[{&quot;identifier&quot;:&quot;group1&quot;,&quot;name&quot;:&quot;O&amp;M contact group&quot;,&quot;source&quot;:&quot;OBS&quot;},{&quot;identifier&quot;:&quot;group1&quot;,&quot;name&quot;:&quot;group1&quot;,&quot;source&quot;:&quot;CMS&quot;}]}</para>
+            /// <para>{&quot;group1&quot;:[{&quot;identifier&quot;:&quot;group1&quot;,&quot;name&quot;:&quot;Operations Contact Group&quot;,&quot;source&quot;:&quot;OBS&quot;},{&quot;identifier&quot;:&quot;group1&quot;,&quot;name&quot;:&quot;group1&quot;,&quot;source&quot;:&quot;CMS&quot;}]}</para>
             /// </summary>
             [NameInMap("conflictContactGroups")]
             [Validation(Required=false)]
             public Dictionary<string, List<MergeContactGroup>> ConflictContactGroups { get; set; }
 
             /// <summary>
-            /// <para>The contact conflicts detected during this synchronization. The key is the contact identifier <c>identifier</c>, and the value is the list of conflict records for the identifier.</para>
+            /// <para>The contact conflicts detected during this synchronization. The key is the contact identifier, and the value is the list of conflict records for that identifier.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;contact1&quot;:[{&quot;identifier&quot;:&quot;contact1&quot;,&quot;name&quot;:&quot;John ARMS&quot;,&quot;source&quot;:&quot;ARMS&quot;},{&quot;identifier&quot;:&quot;contact1&quot;,&quot;name&quot;:&quot;John SLS&quot;,&quot;source&quot;:&quot;SLS&quot;}]}</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public Dictionary<string, List<MergeContact>> ConflictContacts { get; set; }
 
             /// <summary>
-            /// <para>The identifier conflicts of duty schedules. The key is the duty schedule identifier <c>identifier</c>, and the value is the list of source schedules that share the same identifier with existing schedules in CloudMonitor 2.0.</para>
+            /// <para>The identifier conflicts of duty schedules. The key is the duty schedule identifier, and the value is the list of source schedules that share the same identifier with existing schedules in CloudMonitor 2.0.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;ops-oncall&quot;:[{&quot;identifier&quot;:&quot;ops-oncall&quot;,&quot;name&quot;:&quot;ops-oncall&quot;,&quot;source&quot;:&quot;CMS&quot;}]}</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public Dictionary<string, List<MergeOncallSchedule>> ConflictDuties { get; set; }
 
             /// <summary>
-            /// <para>The notification robot conflicts detected during this synchronization. The key is the configuration identifier <c>identifier</c>, and the value is the list of conflict-related records for the identifier.</para>
+            /// <para>The notification robot conflicts detected during this synchronization. The key is the configuration identifier, and the value is the list of conflict-related records for that identifier.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;robot-demo-1&quot;:[{&quot;identifier&quot;:&quot;robot-demo-1&quot;,&quot;name&quot;:&quot;Cloud monitoring alert robot&quot;,&quot;source&quot;:&quot;OBS&quot;},{&quot;identifier&quot;:&quot;robot-demo-1&quot;,&quot;name&quot;:&quot;ARMS alert robot&quot;,&quot;source&quot;:&quot;ARMS&quot;}]}</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public Dictionary<string, List<MergeRobot>> ConflictRobots { get; set; }
 
             /// <summary>
-            /// <para>The custom webhook conflicts detected during this synchronization. The key is the configuration identifier <c>identifier</c>, and the value is the list of conflict-related records for the identifier.</para>
+            /// <para>The custom webhook conflicts detected during this synchronization. The key is the configuration identifier, and the value is the list of conflict-related records for that identifier.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;webhook1&quot;:[{&quot;identifier&quot;:&quot;webhook1&quot;,&quot;name&quot;:&quot;Cloud monitoring alert callback&quot;,&quot;source&quot;:&quot;OBS&quot;},{&quot;identifier&quot;:&quot;webhook1&quot;,&quot;name&quot;:&quot;ARMS alert callback&quot;,&quot;source&quot;:&quot;ARMS&quot;}]}</para>

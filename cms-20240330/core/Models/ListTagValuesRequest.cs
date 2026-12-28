@@ -10,7 +10,13 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class ListTagValuesRequest : TeaModel {
         /// <summary>
-        /// <para>The tag category used for filtering. Valid values: all for all tags, custom for custom tags, and system for system tags. Default value: all.</para>
+        /// <para>The tag category used for filtering. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>all: All tags.</description></item>
+        /// <item><description>custom: Custom tags.</description></item>
+        /// <item><description>system: System tags.
+        /// Default value: all.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>custom</para>
@@ -41,7 +47,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination token. This parameter is optional for the first query. To query the next page, pass the nextToken value returned in the previous response as is, and keep the resourceType, key, and category parameters unchanged.</para>
+        /// <para>The pagination token. This parameter is optional for the first query. To query the next page, pass the nextToken value from the previous response as is, and keep the resourceType, key, and category parameters unchanged.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cGFnaW5hdGlvbi10b2tlbi1mb3JtYXQtZXhhbXBsZS1vbmx5</para>

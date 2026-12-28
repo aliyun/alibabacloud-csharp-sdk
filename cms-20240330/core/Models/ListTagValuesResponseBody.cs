@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination token for the next page. To query the next page, pass this value as is to the nextToken parameter in the request. If no next page exists, the value is an empty string.</para>
+        /// <para>The pagination token for the next page. To query the next page, pass this value as the nextToken parameter in the request. If no next page exists, the value is an empty string.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cGFnaW5hdGlvbi10b2tlbi1mb3JtYXQtZXhhbXBsZS1vbmx5</para>

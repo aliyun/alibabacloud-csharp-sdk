@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class CountAlertRulesByFieldsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The key is the name of the field used for grouping.</para>
+        /// <para>The key is the name of the group-by field.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;level&quot;:{&quot;CRITICAL&quot;:1}}</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of rules that meet the query conditions.</para>
+        /// <para>The total number of rules that match the query conditions.</para>
         /// 
         /// <b>Example:</b>
         /// <para>66</para>

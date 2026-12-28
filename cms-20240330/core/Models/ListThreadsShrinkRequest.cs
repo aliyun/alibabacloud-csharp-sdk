@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class ListThreadsShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The filter conditions for the query. If this parameter is not specified, all threads under the instance are queried.</para>
+        /// <para>The filter conditions for the query. If this parameter is not specified, all topics under the instance are queried.</para>
         /// </summary>
         [NameInMap("filter")]
         [Validation(Required=false)]

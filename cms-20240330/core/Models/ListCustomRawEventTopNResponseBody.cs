@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class ListCustomRawEventTopNResponseBody : TeaModel {
         /// <summary>
-        /// <para>The list of the most recent raw events reported for the custom event integration, sorted by receive time in descending order.</para>
+        /// <para>The list of most recent raw events reported for the custom event integration, sorted by receive time in descending order.</para>
         /// </summary>
         [NameInMap("eventList")]
         [Validation(Required=false)]

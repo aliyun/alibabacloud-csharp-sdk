@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public bool? Success { get; set; }
 
         /// <summary>
-        /// <para>The UUID of the deleted subscription and notification policy. If the deletion is successful, the value is the same as the uuid request parameter.</para>
+        /// <para>The UUID of the deleted subscription and notification policy. If the deletion is successful, the value is the same as the <c>uuid</c> request parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>e7a1c9b26d3f4e859ab137cdf60e4d22</para>

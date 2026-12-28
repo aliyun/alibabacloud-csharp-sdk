@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The page number of the query result. If <c>queryAll=true</c> and pagination information is returned, the value is 1.</para>
+        /// <para>The page number of the query result. When <c>queryAll=true</c> and pagination information is returned, this value is 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public long? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page in a paged query. If <c>queryAll=true</c>, this value indicates the number of vSwitches returned in the current request.</para>
+        /// <para>The number of entries per page in a paged query. When <c>queryAll=true</c>, this value is the number of vSwitches returned in the current response.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public bool? Success { get; set; }
 
         /// <summary>
-        /// <para>The total number of vSwitches that meet the query conditions. If <c>queryAll=true</c>, this value indicates the number of vSwitches returned in the current request.</para>
+        /// <para>The total number of vSwitches that meet the query conditions. When <c>queryAll=true</c>, this value is the number of vSwitches returned in the current response.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -67,14 +67,14 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public long? TotalCount { get; set; }
 
         /// <summary>
-        /// <para>The list of vSwitches that meet the query conditions. Each item includes the vSwitch ID, name, zone, and internal network probing availability status.</para>
+        /// <para>The list of vSwitches that meet the query conditions. Each item includes the vSwitch ID, name, zone, and availability status for internal network probing.</para>
         /// </summary>
         [NameInMap("vswitches")]
         [Validation(Required=false)]
         public List<DescribeVswitchForIntranetSyntheticResponseBodyVswitches> Vswitches { get; set; }
         public class DescribeVswitchForIntranetSyntheticResponseBodyVswitches : TeaModel {
             /// <summary>
-            /// <para>Indicates whether the zone where the vSwitch resides supports internal network probing. A value of <c>true</c> indicates that internal network probing is supported, and a value of <c>false</c> indicates that internal network probing is not supported.</para>
+            /// <para>Indicates whether the zone where the vSwitch resides supports internal network probing. A value of <c>true</c> indicates that internal network probing is supported. A value of <c>false</c> indicates that internal network probing is not supported.</para>
             /// </summary>
             [NameInMap("available")]
             [Validation(Required=false)]
@@ -101,7 +101,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public string VswitchName { get; set; }
 
             /// <summary>
-            /// <para>The ID of the zone where the vSwitch resides.</para>
+            /// <para>The zone ID of the vSwitch.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-hangzhou-d</para>

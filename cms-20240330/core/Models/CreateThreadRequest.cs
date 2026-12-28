@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public Dictionary<string, string> Attributes { get; set; }
 
         /// <summary>
-        /// <para>The session title.</para>
+        /// <para>The title of the session.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test</para>
@@ -30,14 +30,14 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string Title { get; set; }
 
         /// <summary>
-        /// <para>The session properties.</para>
+        /// <para>The session attributes.</para>
         /// </summary>
         [NameInMap("variables")]
         [Validation(Required=false)]
         public CreateThreadRequestVariables Variables { get; set; }
         public class CreateThreadRequestVariables : TeaModel {
             /// <summary>
-            /// <para>The Simple Log Service project name.</para>
+            /// <para>The name of the Simple Log Service project.</para>
             /// 
             /// <b>Example:</b>
             /// <para>project</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public string Project { get; set; }
 
             /// <summary>
-            /// <para>The workspace name.</para>
+            /// <para>The name of the workspace.</para>
             /// 
             /// <b>Example:</b>
             /// <para>workspace</para>

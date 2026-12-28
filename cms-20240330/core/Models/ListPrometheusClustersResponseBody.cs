@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public List<ListPrometheusClustersResponseBodyPrometheusClusters> PrometheusClusters { get; set; }
         public class ListPrometheusClustersResponseBodyPrometheusClusters : TeaModel {
             /// <summary>
-            /// <para>The time when the instance was created. The time is displayed in UTC+0 in the yyyy-MM-ddTHH:mmZ format.</para>
+            /// <para>The time when the instance was created. The time is in UTC+0 and formatted as yyyy-MM-ddTHH:mmZ.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2025-07-22T02:16:38Z</para>
@@ -62,8 +62,8 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             /// <summary>
             /// <para>The billing method. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>POSTPAY: pay-as-you-go based on metric volume.</description></item>
-            /// <item><description>POSTPAY_GB: pay-as-you-go based on write volume.</description></item>
+            /// <item><description>POSTPAY: Pay-as-you-go based on the number of metrics.</description></item>
+            /// <item><description>POSTPAY_GB: Pay-as-you-go based on the amount of written data.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

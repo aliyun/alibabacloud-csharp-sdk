@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class ListEventMetaCacheAllKeysResponseBody : TeaModel {
         /// <summary>
-        /// <para>The lists of keys grouped by field type.</para>
+        /// <para>The keys grouped by field type.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]

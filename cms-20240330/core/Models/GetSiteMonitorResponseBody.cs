@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class GetSiteMonitorResponseBody : TeaModel {
         /// <summary>
-        /// <para>The unique identifier of the API request, which can be used to locate the call.</para>
+        /// <para>The unique identifier of the API request. You can use it to trace the call.</para>
         /// 
         /// <b>Example:</b>
         /// <para>69AA0000-0012-4ED1-8100-0123456789AB</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public GetSiteMonitorResponseBodySiteMonitor SiteMonitor { get; set; }
         public class GetSiteMonitorResponseBodySiteMonitor : TeaModel {
             /// <summary>
-            /// <para>The target address for task probing. HTTP(S) probing uses a URL, and PING probing uses a domain name or an IP address.</para>
+            /// <para>The target address for task probing. HTTP(S) probes use URLs, and PING probes use domain names or IP addresses.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="http://www.aliyun.com">www.aliyun.com</a></para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public string Address { get; set; }
 
             /// <summary>
-            /// <para>The type of detection points used by the task. For example, <c>PC</c> indicates PC-based detection.</para>
+            /// <para>The type of detection points used by the task. For example, PC indicates PC-based detection.</para>
             /// 
             /// <b>Example:</b>
             /// <para>PC</para>
@@ -47,21 +47,21 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public string AgentGroup { get; set; }
 
             /// <summary>
-            /// <para>The scheduling configuration for executing probing on specified days of the week and daily time periods.</para>
+            /// <para>The scheduling configuration for executing probes on specified days of the week and daily time slots.</para>
             /// </summary>
             [NameInMap("customSchedule")]
             [Validation(Required=false)]
             public GetSiteMonitorResponseBodySiteMonitorCustomSchedule CustomSchedule { get; set; }
             public class GetSiteMonitorResponseBodySiteMonitorCustomSchedule : TeaModel {
                 /// <summary>
-                /// <para>The list of day numbers of the week when probing is executed.</para>
+                /// <para>The list of day numbers in a week when probes are executed.</para>
                 /// </summary>
                 [NameInMap("days")]
                 [Validation(Required=false)]
                 public List<int?> Days { get; set; }
 
                 /// <summary>
-                /// <para>The end hour of the daily probing period, interpreted in the time zone specified by <c>timeZone</c>.</para>
+                /// <para>The end hour of the daily probing period, interpreted in the time zone specified by timeZone.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>9</para>
@@ -71,7 +71,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                 public int? EndHour { get; set; }
 
                 /// <summary>
-                /// <para>The start hour of the daily probing period, interpreted in the time zone specified by <c>timeZone</c>.</para>
+                /// <para>The start hour of the daily probing period, interpreted in the time zone specified by timeZone.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>8</para>
@@ -93,7 +93,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             }
 
             /// <summary>
-            /// <para>The probing interval value configured for the task. The <c>intervalUnit</c> parameter returns the unit marker.</para>
+            /// <para>The probing interval value configured for the task. The intervalUnit field returns the unit marker.</para>
             /// 
             /// <b>Example:</b>
             /// <para>5</para>
@@ -103,7 +103,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public int? Interval { get; set; }
 
             /// <summary>
-            /// <para>The unit marker of the probing interval returned by the API operation. <c>min</c> indicates minutes, and <c>ms</c> indicates milliseconds.</para>
+            /// <para>The unit marker of the probing interval returned by the API. min indicates minutes, and ms indicates milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>min</para>
@@ -160,7 +160,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                 public string IspName { get; set; }
 
                 /// <summary>
-                /// <para>The node type of the detection point. For example, <c>IDC</c> indicates a data center detection node.</para>
+                /// <para>The node type of the detection point. For example, IDC indicates a data center detection node.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>IDC</para>
@@ -182,7 +182,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public string Option { get; set; }
 
             /// <summary>
-            /// <para>The region of the resource.</para>
+            /// <para>The resource region.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-beijing</para>
@@ -231,7 +231,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             }
 
             /// <summary>
-            /// <para>The returned ID of the site monitoring task, which corresponds to the <c>taskId</c> in the request path.</para>
+            /// <para>The returned ID of the site monitoring task, which corresponds to the taskId in the request path.</para>
             /// 
             /// <b>Example:</b>
             /// <para>3a64aa01-02bc-4e6d-8f00-0123456789ab</para>
@@ -251,7 +251,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public string TaskName { get; set; }
 
             /// <summary>
-            /// <para>The status code of the site monitoring task. For example, <c>1</c> indicates that the task is enabled.</para>
+            /// <para>The status code of the site monitoring task. For example, 1 indicates that the task is enabled.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -261,7 +261,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public int? TaskState { get; set; }
 
             /// <summary>
-            /// <para>The probing type of the site monitoring task. For example, <c>PING</c> indicates Ping probing.</para>
+            /// <para>The probe type of the site monitoring task. For example, PING indicates a Ping probe.</para>
             /// 
             /// <b>Example:</b>
             /// <para>PING</para>
@@ -271,7 +271,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public string TaskType { get; set; }
 
             /// <summary>
-            /// <para>The internal network probing configuration in a VPC, including the VPC, vSwitch, security group, and region.</para>
+            /// <para>The internal network probing configuration for the VPC, including the VPC, vSwitch, security group, and region.</para>
             /// </summary>
             [NameInMap("vpcConfig")]
             [Validation(Required=false)]

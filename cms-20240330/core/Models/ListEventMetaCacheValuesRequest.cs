@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string FieldType { get; set; }
 
         /// <summary>
-        /// <para>The metadata key name for which to query the value list.</para>
+        /// <para>The metadata key for which to query the list of values.</para>
         /// 
         /// <b>Example:</b>
         /// <para>_cms_rule_id</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string Key { get; set; }
 
         /// <summary>
-        /// <para>The keyword used for fuzzy matching of metadata values.</para>
+        /// <para>The keyword used to fuzzy match metadata values.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rule-abc</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination cursor. Do not specify this parameter for the first request. To query subsequent pages, specify the nextToken value returned in the previous response.</para>
+        /// <para>The pagination token. Do not specify this parameter for the first request. To query the next page, specify the <c>nextToken</c> value returned in the previous response.</para>
         /// 
         /// <b>Example:</b>
         /// <para>eyJ0eXBlIjoiZ3JvdXBieSIsImN1cnNvciI6InJ1bGUteHl6LTQ1NiJ9</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The workspace ID. If this parameter is not specified, the query is performed across workspaces.</para>
+        /// <para>The workspace ID. If not specified, the query is performed across workspaces.</para>
         /// 
         /// <b>Example:</b>
         /// <para>default-cms-cn-hangzhou-278432</para>

@@ -12,7 +12,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         /// <summary>
         /// <para>The merge strategy used when synchronizing notification recipients. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><c>MERGE_BY_ID</c>: Merges by identifier. Webhooks are merged by a combination of identifier and type.</description></item>
+        /// <item><description><c>MERGE_BY_ID</c>: Merges by ID. Webhooks are merged by a combination of ID and type.</description></item>
         /// <item><description><c>MERGE_BY_NAME</c>: Merges by the preceding rules first, and then by name.</description></item>
         /// </list>
         /// <para>Default value: <c>MERGE_BY_ID</c>.</para>

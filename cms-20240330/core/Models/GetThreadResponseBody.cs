@@ -11,6 +11,9 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
     public class GetThreadResponseBody : TeaModel {
         /// <summary>
         /// <para>The attributes.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;missionName&quot;:&quot;m-apm&quot;}</para>
         /// </summary>
         [NameInMap("attributes")]
         [Validation(Required=false)]
@@ -87,7 +90,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string UpdateTime { get; set; }
 
         /// <summary>
-        /// <para>The session variables.</para>
+        /// <para>The session properties.</para>
         /// </summary>
         [NameInMap("variables")]
         [Validation(Required=false)]

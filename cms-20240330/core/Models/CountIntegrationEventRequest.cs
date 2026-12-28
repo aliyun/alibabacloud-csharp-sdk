@@ -10,6 +10,8 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class CountIntegrationEventRequest : TeaModel {
         /// <summary>
+        /// <para>The name of the workspace where the integration access policy resides.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>default-cms-0000000000000000-cn-hangzhou</para>
         /// </summary>

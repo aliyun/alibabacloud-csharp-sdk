@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string BizSource { get; set; }
 
         /// <summary>
-        /// <para>The data source type of the alert rule used for filtering. Examples: CMS_BASIC_DS (CloudMonitor basic monitoring data source) and PROMETHEUS_DS (Prometheus data source).</para>
+        /// <para>The data source type used to filter alert rules, such as CMS_BASIC_DS for the CloudMonitor basic monitoring data source or PROMETHEUS_DS for the Prometheus data source.</para>
         /// 
         /// <b>Example:</b>
         /// <para>CMS_BASIC_DS</para>
@@ -104,7 +104,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string NotifyStrategyId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to filter by the global scope of monitored resources. A value of true indicates that the alert rule applies to all resources of the specified type in the account and region. A value of false indicates that the alert rule does not apply to all resources. If observeResourceInstanceId is specified, the API queries rules with a non-global scope, and this parameter is overridden to false even if true is passed.</para>
+        /// <para>Specifies whether to filter by the global scope of the monitored resources. A value of true indicates that the alert rule applies to all resources of the specified type in the account and region. A value of false indicates that the alert rule does not apply to all resources. If observeResourceInstanceId is specified, the API queries non-global scopes, and this parameter is overridden to false even if true is passed.</para>
         /// </summary>
         [NameInMap("observeResourceGlobalScope")]
         [Validation(Required=false)]
@@ -121,7 +121,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string ObserveResourceInstanceId { get; set; }
 
         /// <summary>
-        /// <para>The monitored resource or entity type associated with the alert rule used for filtering. Examples: acs.ecs.instance (ECS instance) and apm.service (APM service).</para>
+        /// <para>The monitored resource or entity type associated with the alert rule, used for filtering. Examples include acs.ecs.instance for ECS instances and apm.service for APM services.</para>
         /// 
         /// <b>Example:</b>
         /// <para>apm.service</para>
@@ -131,7 +131,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string ObserveResourceType { get; set; }
 
         /// <summary>
-        /// <para>The page number. Pages start from page 1.</para>
+        /// <para>The page number. Pages start from 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -161,7 +161,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string PartitionKey { get; set; }
 
         /// <summary>
-        /// <para>The alert severity levels configured for the rule used for filtering. Separate multiple levels with commas (,). The values are case-insensitive, and rules matching any specified level are returned. Valid values: CRITICAL, ERROR, WARNING, and INFO. If this parameter is not specified or is left empty, rules are not filtered by severity level. Unrecognized levels return a parameter error.</para>
+        /// <para>The alert severity levels configured for the rule, used for filtering. Separate multiple levels with commas (,). The values are case-insensitive, and rules matching any specified level are returned. Valid values: CRITICAL, ERROR, WARNING, and INFO. If this parameter is not specified or is left empty, rules are not filtered by severity level. Unrecognized levels return a parameter error.</para>
         /// 
         /// <b>Example:</b>
         /// <para>CRITICAL,ERROR</para>

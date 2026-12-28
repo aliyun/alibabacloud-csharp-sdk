@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the deleted escalation policy, which is the same as the <c>uuid</c> in the request.</para>
+        /// <para>The ID of the deleted escalation policy, which is the same as the uuid in the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>e317cd2170444fb187523ae50a9a690c</para>

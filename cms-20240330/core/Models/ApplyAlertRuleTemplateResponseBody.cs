@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class ApplyAlertRuleTemplateResponseBody : TeaModel {
         /// <summary>
-        /// <para>The application result of the alert rule template. During synchronous execution, this includes rule processing statistics, processing details, and information about successfully applied templates.</para>
+        /// <para>The application result of the alert rule template. For synchronous execution, this includes rule processing statistics, processing details, and information about successfully applied templates.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public string ConvertFailed { get; set; }
 
             /// <summary>
-            /// <para>The list of template information corresponding to the alert rules that are successfully created or updated. This list is empty when no rules are successfully created or updated.</para>
+            /// <para>The list of template information corresponding to the successfully created or updated alert rules. This list is empty if no rules are successfully created or updated.</para>
             /// </summary>
             [NameInMap("data")]
             [Validation(Required=false)]
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public string Skipped { get; set; }
 
             /// <summary>
-            /// <para>The number of alert rules that are successfully created.</para>
+            /// <para>The number of successfully created alert rules.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>

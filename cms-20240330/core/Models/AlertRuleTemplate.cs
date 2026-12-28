@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string AlertType { get; set; }
 
         /// <summary>
-        /// <para>The number of rules that have been applied from this template.</para>
+        /// <para>The number of applied rules.</para>
         /// 
         /// <b>Example:</b>
         /// <para>5</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string BizType { get; set; }
 
         /// <summary>
-        /// <para>The data source, in JSON string format.</para>
+        /// <para>The data source (JSON string).</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;type&quot;:&quot;SLS&quot;,&quot;project&quot;:&quot;my-project&quot;}</para>
@@ -53,14 +53,14 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         /// <para>The template description.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Triggers an alert when the CPU usage of an ECS instance exceeds the threshold</para>
+        /// <para>Triggers an alert when the CPU utilization of an ECS instance exceeds the threshold</para>
         /// </summary>
         [NameInMap("description")]
         [Validation(Required=false)]
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The creation time, in UNIX millisecond timestamp format.</para>
+        /// <para>The creation time (UNIX timestamp in milliseconds).</para>
         /// 
         /// <b>Example:</b>
         /// <para>1700000000000</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public long? GmtCreate { get; set; }
 
         /// <summary>
-        /// <para>The last modified time, in UNIX millisecond timestamp format.</para>
+        /// <para>The last modification time (UNIX timestamp in milliseconds).</para>
         /// 
         /// <b>Example:</b>
         /// <para>1700000000000</para>
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public long? Id { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the template is a system template. Valid values: 1: yes. 0: no.</para>
+        /// <para>Specifies whether the template is a system template. Valid values: 1: Yes. 0: No.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public int? IsSystem { get; set; }
 
         /// <summary>
-        /// <para>The labels, in JSON string format.</para>
+        /// <para>The labels (JSON string).</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;env&quot;:&quot;prod&quot;,&quot;team&quot;:&quot;ops&quot;}</para>
@@ -130,7 +130,17 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string ProductCategory { get; set; }
 
         /// <summary>
-        /// <para>The rule configurations, in JSON string format.</para>
+        /// <para>The resource group to which the custom v2 template belongs, projected from labels. This field is not returned for system or runbook templates.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>rg-example</para>
+        /// </summary>
+        [NameInMap("resourceGroupId")]
+        [Validation(Required=false)]
+        public string ResourceGroupId { get; set; }
+
+        /// <summary>
+        /// <para>The rule configurations (JSON string).</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;threshold&quot;:80,&quot;duration&quot;:60}</para>
@@ -170,7 +180,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string SourceType { get; set; }
 
         /// <summary>
-        /// <para>The template status. Valid values: 1: enabled. 0: disabled.</para>
+        /// <para>The template status. Valid values: 1: Enabled. 0: Disabled.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -190,17 +200,24 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string SubType { get; set; }
 
         /// <summary>
+        /// <para>The user tags for custom v2 templates, projected from labels. This field does not include tags with the _ prefix or acs:rm:rgId. This field is not returned for system or runbook templates.</para>
+        /// </summary>
+        [NameInMap("tags")]
+        [Validation(Required=false)]
+        public List<Tag> Tags { get; set; }
+
+        /// <summary>
         /// <para>The template name.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>ECS CPU Usage Alert Template</para>
+        /// <para>ECS CPU utilization alert template</para>
         /// </summary>
         [NameInMap("templateName")]
         [Validation(Required=false)]
         public string TemplateName { get; set; }
 
         /// <summary>
-        /// <para>The ID of the user to whom the template belongs.</para>
+        /// <para>The ID of the owner user.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1234567890</para>

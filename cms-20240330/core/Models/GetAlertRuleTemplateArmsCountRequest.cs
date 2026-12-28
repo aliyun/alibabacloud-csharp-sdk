@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The ID of the source region where the ARMS alert rule templates to be queried are located. If this parameter is not specified, <c>cn-hangzhou</c> is used.</para>
+        /// <para>The ID of the source region where the ARMS alert rule templates to be queried reside. If this parameter is omitted, <c>cn-hangzhou</c> is queried.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou</para>

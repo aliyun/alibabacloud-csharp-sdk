@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string BizSource { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to include the detailed information of the templates. If you set this parameter to false, only the alertTemplateId, displayNameCn, displayNameEn, descriptionCn, and descriptionEn fields are returned.</para>
+        /// <para>Specifies whether to include the detailed information of the templates. If this parameter is set to false, only the alertTemplateId, displayNameCn, displayNameEn, descriptionCn, and descriptionEn fields are returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The page number to query. The value is a string and starts from 1. When you query the next page based on the previous response, pass the page number before the first hyphen in the nextToken value of the response.</para>
+        /// <para>The page number to query. The value starts from 1 and is passed as a string. When you query the next page based on the previous response, pass the page number before the first hyphen in the nextToken value of the response.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>

@@ -9,12 +9,18 @@ using Tea;
 namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class UpdateThreadRequest : TeaModel {
+        /// <summary>
+        /// <para>The properties.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;scenario&quot;:&quot;incident-review&quot;}</para>
+        /// </summary>
         [NameInMap("attributes")]
         [Validation(Required=false)]
         public Dictionary<string, string> Attributes { get; set; }
 
         /// <summary>
-        /// <para>The status of the session.</para>
+        /// <para>The session status.</para>
         /// 
         /// <b>Example:</b>
         /// <para>active</para>
@@ -24,7 +30,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>The title of the session.</para>
+        /// <para>The session title.</para>
         /// 
         /// <b>Example:</b>
         /// <para>title</para>

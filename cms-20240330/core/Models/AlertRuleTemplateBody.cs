@@ -30,6 +30,16 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string Labels { get; set; }
 
         /// <summary>
+        /// <para>仅自定义 v2 模板支持。创建时可指定资源组，须通过前置鉴权确认；省略时由前置检查确定。更新已有模板时仅允许省略或传入原资源组，迁移资源组请使用 ChangeResourceGroup。不能通过 labels 设置或修改资源组。</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>rg-example</para>
+        /// </summary>
+        [NameInMap("resourceGroupId")]
+        [Validation(Required=false)]
+        public string ResourceGroupId { get; set; }
+
+        /// <summary>
         /// <para>规则配置，v2 wire JSON 对象字符串，顶层必须包含 datasourceConfig</para>
         /// 
         /// <b>Example:</b>
@@ -68,6 +78,16 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         [NameInMap("status")]
         [Validation(Required=false)]
         public int? Status { get; set; }
+
+        /// <summary>
+        /// <para>仅自定义 v2 模板支持。省略时不额外替换用户标签；空数组清空用户标签；非空数组替换整个用户标签集合。与 labels 同键不同值时返回参数错误。最多 20 个标签，key/value 最长 64 个字符；key 不得为空、重复、以 _ 开头或为 acs:rm:rgId。内部标签与资源组字段不作为用户标签返回。</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>[{&quot;key&quot;:&quot;env&quot;,&quot;value&quot;:&quot;prod&quot;}]</para>
+        /// </summary>
+        [NameInMap("tags")]
+        [Validation(Required=false)]
+        public List<Tag> Tags { get; set; }
 
         /// <summary>
         /// <para>模板名称</para>

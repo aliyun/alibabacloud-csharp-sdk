@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class DeleteNotifyStrategyResponseBody : TeaModel {
         /// <summary>
-        /// <para>The ID of the notification policy returned upon successful deletion. The value is the same as the notifyStrategyId request parameter.</para>
+        /// <para>The ID of the notification policy returned upon successful deletion, which is the same as the notifyStrategyId request parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>5c3a1e8078364b4f9d11c9a2e041b782</para>

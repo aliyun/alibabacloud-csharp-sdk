@@ -36,7 +36,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The name of the instance. Partial matching is supported.</para>
+        /// <para>The name of the instance. Partial match is supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>name1</para>

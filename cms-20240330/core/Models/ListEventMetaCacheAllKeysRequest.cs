@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class ListEventMetaCacheAllKeysRequest : TeaModel {
         /// <summary>
-        /// <para>The keyword used to filter cache keys by name. You can enter a partial key name.</para>
+        /// <para>The keyword used to filter cache keys by name. You can specify a partial key name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>_cms_rule</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string Keyword { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of cache keys to return for each type. Default value: 100. If you specify a value greater than 200, the value is processed as 200.</para>
+        /// <para>The maximum number of cache keys to return for each type. Default value: 100. If you specify a value greater than 200, the value is treated as 200.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination token. This operation ignores the provided token. You can omit this parameter when you call the operation.</para>
+        /// <para>The pagination token. This operation ignores the specified token. You can omit this parameter when you call the operation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>

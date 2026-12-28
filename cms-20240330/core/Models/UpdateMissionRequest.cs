@@ -9,69 +9,116 @@ using Tea;
 namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class UpdateMissionRequest : TeaModel {
+        /// <summary>
+        /// <para>The execution blueprints of the long-term mission. You can configure cron-based scheduled triggers and event-based triggers. When passed, the blueprint list is updated based on the submitted list, and existing blueprints retain their original trigger types.</para>
+        /// </summary>
         [NameInMap("blueprint")]
         [Validation(Required=false)]
         public UpdateMissionRequestBlueprint Blueprint { get; set; }
         public class UpdateMissionRequestBlueprint : TeaModel {
+            /// <summary>
+            /// <para>The reserved list of calendar-based scheduling blueprints. Passing a non-empty list returns <c>400 NotSupported</c>. Omit this field when updating by using this operation.</para>
+            /// </summary>
             [NameInMap("calendar")]
             [Validation(Required=false)]
             public List<UpdateMissionRequestBlueprintCalendar> Calendar { get; set; }
             public class UpdateMissionRequestBlueprintCalendar : TeaModel {
+                /// <summary>
+                /// <para>Reserved. The concurrent execution policy of the calendar-based blueprint.</para>
+                /// </summary>
                 [NameInMap("concurrencyPolicy")]
                 [Validation(Required=false)]
                 public string ConcurrencyPolicy { get; set; }
 
+                /// <summary>
+                /// <para>Reserved. The trigger delay for the calendar schedule, in seconds.</para>
+                /// </summary>
                 [NameInMap("delay")]
                 [Validation(Required=false)]
                 public int? Delay { get; set; }
 
+                /// <summary>
+                /// <para>Reserved. The description of the calendar-based blueprint.</para>
+                /// </summary>
                 [NameInMap("description")]
                 [Validation(Required=false)]
                 public string Description { get; set; }
 
+                /// <summary>
+                /// <para>Reserved. The display name of the calendar-based blueprint.</para>
+                /// </summary>
                 [NameInMap("displayName")]
                 [Validation(Required=false)]
                 public string DisplayName { get; set; }
 
+                /// <summary>
+                /// <para>Reserved. The unique identifier of the calendar-based blueprint in the long-term mission.</para>
+                /// </summary>
                 [NameInMap("id")]
                 [Validation(Required=false)]
                 public string Id { get; set; }
 
+                /// <summary>
+                /// <para>Reserved. The scheduling priority of the calendar-based blueprint.</para>
+                /// </summary>
                 [NameInMap("priority")]
                 [Validation(Required=false)]
                 public int? Priority { get; set; }
 
+                /// <summary>
+                /// <para>Reserved. The execution instruction passed to the digital employee when the calendar trigger is fired.</para>
+                /// </summary>
                 [NameInMap("prompt")]
                 [Validation(Required=false)]
                 public string Prompt { get; set; }
 
+                /// <summary>
+                /// <para>Reserved. The iCalendar recurrence rule expression for the calendar trigger.</para>
+                /// </summary>
                 [NameInMap("rrule")]
                 [Validation(Required=false)]
                 public string Rrule { get; set; }
 
+                /// <summary>
+                /// <para>Reserved. The switch for immediate triggering of the calendar schedule.</para>
+                /// </summary>
                 [NameInMap("runImmediately")]
                 [Validation(Required=false)]
                 public bool? RunImmediately { get; set; }
 
+                /// <summary>
+                /// <para>Reserved. The time zone offset for the calendar schedule, in the <c>±HHMM</c> format.</para>
+                /// </summary>
                 [NameInMap("timeZone")]
                 [Validation(Required=false)]
                 public string TimeZone { get; set; }
 
+                /// <summary>
+                /// <para>Reserved. The execution timeout setting for a single calendar schedule, in seconds.</para>
+                /// </summary>
                 [NameInMap("timeoutSeconds")]
                 [Validation(Required=false)]
                 public int? TimeoutSeconds { get; set; }
 
+                /// <summary>
+                /// <para>Reserved. The custom variables passed to the calendar-based blueprint. The variables are represented as a JSON object, and the variable values are strings.</para>
+                /// </summary>
                 [NameInMap("variables")]
                 [Validation(Required=false)]
                 public Dictionary<string, object> Variables { get; set; }
 
             }
 
+            /// <summary>
+            /// <para>The list of blueprints executed on a schedule based on cron expressions. Each blueprint configures the execution content and scheduling parameters for the scheduled trigger.</para>
+            /// </summary>
             [NameInMap("cron")]
             [Validation(Required=false)]
             public List<UpdateMissionRequestBlueprintCron> Cron { get; set; }
             public class UpdateMissionRequestBlueprintCron : TeaModel {
                 /// <summary>
+                /// <para>The concurrent execution policy when cron triggers overlap. <c>skip</c> indicates that the current trigger is skipped, and <c>queue</c> indicates that the trigger is queued.</para>
+                /// 
                 /// <b>Example:</b>
                 /// <para>queue</para>
                 /// </summary>
@@ -80,6 +127,8 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                 public string ConcurrencyPolicy { get; set; }
 
                 /// <summary>
+                /// <para>The cron expression used to specify the trigger time of the blueprint.</para>
+                /// 
                 /// <b>Example:</b>
                 /// <para>0 * * * *</para>
                 /// </summary>
@@ -88,6 +137,8 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                 public string CronExpression { get; set; }
 
                 /// <summary>
+                /// <para>The trigger delay for the cron schedule, in seconds.</para>
+                /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
                 /// </summary>
@@ -96,22 +147,28 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                 public int? Delay { get; set; }
 
                 /// <summary>
+                /// <para>The description of the cron-based blueprint.</para>
+                /// 
                 /// <b>Example:</b>
-                /// <para>每小时汇总核心服务的错误日志。</para>
+                /// <para>Summarize the error logs of core services every hour</para>
                 /// </summary>
                 [NameInMap("description")]
                 [Validation(Required=false)]
                 public string Description { get; set; }
 
                 /// <summary>
+                /// <para>The display name of the cron-based blueprint.</para>
+                /// 
                 /// <b>Example:</b>
-                /// <para>每小时服务巡检</para>
+                /// <para>Hourly service inspection</para>
                 /// </summary>
                 [NameInMap("displayName")]
                 [Validation(Required=false)]
                 public string DisplayName { get; set; }
 
                 /// <summary>
+                /// <para>The identifier of the cron-based blueprint. The blueprint identifier must be unique within the same long-term mission.</para>
+                /// 
                 /// <b>Example:</b>
                 /// <para>cron-hourly-check</para>
                 /// </summary>
@@ -120,6 +177,8 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                 public string Id { get; set; }
 
                 /// <summary>
+                /// <para>The scheduling priority of the cron task.</para>
+                /// 
                 /// <b>Example:</b>
                 /// <para>2</para>
                 /// </summary>
@@ -128,18 +187,25 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                 public int? Priority { get; set; }
 
                 /// <summary>
+                /// <para>The execution instruction passed to the digital employee when the cron trigger is fired.</para>
+                /// 
                 /// <b>Example:</b>
-                /// <para>汇总最近一小时的服务错误日志，输出异常摘要。</para>
+                /// <para>Summarize the service error logs from the last hour and output an exception summary</para>
                 /// </summary>
                 [NameInMap("prompt")]
                 [Validation(Required=false)]
                 public string Prompt { get; set; }
 
+                /// <summary>
+                /// <para>The reserved switch for immediate triggering. Omit this field in the current call.</para>
+                /// </summary>
                 [NameInMap("runImmediately")]
                 [Validation(Required=false)]
                 public bool? RunImmediately { get; set; }
 
                 /// <summary>
+                /// <para>The time zone offset used for the cron expression, in the <c>±HHMM</c> format.</para>
+                /// 
                 /// <b>Example:</b>
                 /// <para>+0800</para>
                 /// </summary>
@@ -148,6 +214,8 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                 public string TimeZone { get; set; }
 
                 /// <summary>
+                /// <para>The execution timeout duration for a single cron task, in seconds. Valid values: 60 to 7200.</para>
+                /// 
                 /// <b>Example:</b>
                 /// <para>60</para>
                 /// </summary>
@@ -156,6 +224,8 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                 public int? TimeoutSeconds { get; set; }
 
                 /// <summary>
+                /// <para>The custom variables passed to the cron task. The variables are represented as a JSON object, and the variable values are strings.</para>
+                /// 
                 /// <b>Example:</b>
                 /// <para>{&quot;region&quot;:&quot;cn-hangzhou&quot;}</para>
                 /// </summary>
@@ -165,11 +235,16 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 
             }
 
+            /// <summary>
+            /// <para>The list of blueprints triggered by log or workspace events. Each blueprint can specify the event source, filter conditions, and execution content.</para>
+            /// </summary>
             [NameInMap("event")]
             [Validation(Required=false)]
             public List<UpdateMissionRequestBlueprintEvent> Event { get; set; }
             public class UpdateMissionRequestBlueprintEvent : TeaModel {
                 /// <summary>
+                /// <para>The concurrency policy for event triggers. <c>skip</c> skips the current trigger when the concurrency limit is reached. <c>queue</c> directly attempts to trigger in the current implementation.</para>
+                /// 
                 /// <b>Example:</b>
                 /// <para>skip</para>
                 /// </summary>
@@ -178,6 +253,8 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                 public string ConcurrencyPolicy { get; set; }
 
                 /// <summary>
+                /// <para>The debounce window for event aggregation, in seconds. Events within the window are aggregated before triggering a task.</para>
+                /// 
                 /// <b>Example:</b>
                 /// <para>60</para>
                 /// </summary>
@@ -186,22 +263,28 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                 public int? DebounceSeconds { get; set; }
 
                 /// <summary>
+                /// <para>The description of the event-based blueprint.</para>
+                /// 
                 /// <b>Example:</b>
-                /// <para>核心服务出现错误事件时生成分析摘要。</para>
+                /// <para>Generate an analysis summary when an error event occurs in core services</para>
                 /// </summary>
                 [NameInMap("description")]
                 [Validation(Required=false)]
                 public string Description { get; set; }
 
                 /// <summary>
+                /// <para>The display name of the event-based blueprint.</para>
+                /// 
                 /// <b>Example:</b>
-                /// <para>服务错误事件分析</para>
+                /// <para>Service error event analysis</para>
                 /// </summary>
                 [NameInMap("displayName")]
                 [Validation(Required=false)]
                 public string DisplayName { get; set; }
 
                 /// <summary>
+                /// <para>The identifier of the event-based blueprint. The blueprint identifier must be unique within the same long-term mission.</para>
+                /// 
                 /// <b>Example:</b>
                 /// <para>event-error-check</para>
                 /// </summary>
@@ -210,6 +293,8 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                 public string Id { get; set; }
 
                 /// <summary>
+                /// <para>The name of the SLS Logstore for the custom event source, provided in pairs with <c>project</c>. When updating an existing event-based blueprint, the original Logstore is retained.</para>
+                /// 
                 /// <b>Example:</b>
                 /// <para>test-logstore</para>
                 /// </summary>
@@ -218,6 +303,8 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                 public string Logstore { get; set; }
 
                 /// <summary>
+                /// <para>The maximum number of concurrent tasks allowed for the event-based blueprint under the <c>skip</c> policy. When this concurrency limit is reached, new triggers are skipped.</para>
+                /// 
                 /// <b>Example:</b>
                 /// <para>10</para>
                 /// </summary>
@@ -226,6 +313,8 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                 public int? MaxConcurrency { get; set; }
 
                 /// <summary>
+                /// <para>The scheduling priority of the event task.</para>
+                /// 
                 /// <b>Example:</b>
                 /// <para>3</para>
                 /// </summary>
@@ -234,6 +323,8 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                 public int? Priority { get; set; }
 
                 /// <summary>
+                /// <para>The name of the Simple Log Service (SLS) project for the custom event source, provided in pairs with <c>logstore</c>. When updating an existing event-based blueprint, the original project is retained.</para>
+                /// 
                 /// <b>Example:</b>
                 /// <para>test-project</para>
                 /// </summary>
@@ -242,14 +333,18 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                 public string Project { get; set; }
 
                 /// <summary>
+                /// <para>The execution instruction passed to the digital employee when the event trigger is fired.</para>
+                /// 
                 /// <b>Example:</b>
-                /// <para>分析匹配到的错误事件，汇总影响范围和建议处理步骤。</para>
+                /// <para>Analyze the matched error events, and summarize the impact scope and recommended handling steps</para>
                 /// </summary>
                 [NameInMap("prompt")]
                 [Validation(Required=false)]
                 public string Prompt { get; set; }
 
                 /// <summary>
+                /// <para>The Search Processing Language (SPL) filter statement for the event source, executed before triggering the digital employee. Use <c>*</c> as the input, followed by pipeline filter conditions. If left empty, all events are forwarded.</para>
+                /// 
                 /// <b>Example:</b>
                 /// <list type="bullet">
                 /// <item><description>| where stage = &quot;ResponseStarted&quot;</description></item>
@@ -260,6 +355,8 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                 public string Spl { get; set; }
 
                 /// <summary>
+                /// <para>The timeout setting for the event-based blueprint, in seconds. Valid values: 60 to 7200. It is used to check unfinished tasks during manual triggering.</para>
+                /// 
                 /// <b>Example:</b>
                 /// <para>600</para>
                 /// </summary>
@@ -268,6 +365,8 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                 public int? TimeoutSeconds { get; set; }
 
                 /// <summary>
+                /// <para>The custom variables passed to the event task. The variables are represented as a JSON object, and the variable values are strings.</para>
+                /// 
                 /// <b>Example:</b>
                 /// <para>{&quot;region&quot;:&quot;cn-hangzhou&quot;}</para>
                 /// </summary>
@@ -276,6 +375,8 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                 public Dictionary<string, object> Variables { get; set; }
 
                 /// <summary>
+                /// <para>The name of the CloudMonitor workspace where the default event source is located. This can be omitted when using a custom <c>project</c> and <c>logstore</c>. When updating an existing default event source, the original workspace is retained.</para>
+                /// 
                 /// <b>Example:</b>
                 /// <para>test-workspace</para>
                 /// </summary>
@@ -287,11 +388,16 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 
         }
 
+        /// <summary>
+        /// <para>The runtime configuration of the long-term mission, including the execution plan, model configuration, and custom configuration. Omitted configuration sub-fields retain their original values.</para>
+        /// </summary>
         [NameInMap("configuration")]
         [Validation(Required=false)]
         public UpdateMissionRequestConfiguration Configuration { get; set; }
         public class UpdateMissionRequestConfiguration : TeaModel {
             /// <summary>
+            /// <para>The reserved credit limit for the long-term mission. Currently, this configuration is only saved and echoed back.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>99</para>
             /// </summary>
@@ -300,6 +406,8 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public int? Credits { get; set; }
 
             /// <summary>
+            /// <para>The custom configuration of the long-term mission. It is represented as a JSON object, and the values are strings. The service saves and returns the submitted configuration content.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>{&quot;reportLanguage&quot;:&quot;zh-CN&quot;}</para>
             /// </summary>
@@ -307,11 +415,16 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             [Validation(Required=false)]
             public Dictionary<string, object> CustomConfig { get; set; }
 
+            /// <summary>
+            /// <para>Specifies whether to enable the logon-free sharing link for task report artifacts. Set to <c>true</c> to enable, and <c>false</c> to disable.</para>
+            /// </summary>
             [NameInMap("enableShareToken")]
             [Validation(Required=false)]
             public bool? EnableShareToken { get; set; }
 
             /// <summary>
+            /// <para>The model configuration, passed as a serialized JSON object string. When setting the model, both <c>provider</c> and <c>modelId</c> must be provided. You can also set only supported inference parameters such as <c>temperature</c>.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>{&quot;temperature&quot;:0.3}</para>
             /// </summary>
@@ -320,13 +433,15 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public string ModelConfig { get; set; }
 
             /// <summary>
+            /// <para>The Markdown plan that guides the execution of the long-term mission. If not empty, the length must be 256 to 40,960 bytes.</para>
+            /// 
             /// <b>Example:</b>
-            /// <h1>每小时服务巡检</h1>
+            /// <h1>Hourly service inspection</h1>
             /// <ol>
-            /// <item><description>每小时检查当前工作空间内核心服务的错误率、请求量和响应耗时。将结果与上一小时对比，并记录明显变化的服务名称和发生时间。</description></item>
-            /// <item><description>查看异常时段的错误日志，按服务汇总错误类型和数量。对照同一时段的告警，说明哪些告警与日志中的异常对应，并标出需要进一步核对的现象。</description></item>
-            /// <item><description>输出本次巡检报告，写明观测时间范围、主要发现和待跟进事项。将报告发送给任务绑定的通知对象。若核心指标保持稳定，报告中记录巡检范围和检查时间。</description></item>
-            /// <item><description>在报告中注明数据来源和观测时间窗口，附上便于复查的日志检索条件。按影响范围排序，优先列出需要当班人员确认的异常。</description></item>
+            /// <item><description>Check the error rate, request volume, and response time of core services in the current workspace every hour. Compare the results with the previous hour, and record the service names and the time of occurrence for those with significant changes.</description></item>
+            /// <item><description>View the error logs during the abnormal period, and summarize the error types and quantities by service. Compare with the alerts during the same period, explain which alerts correspond to the exceptions in the logs, and highlight the phenomena that require further verification.</description></item>
+            /// <item><description>Output the inspection report for this session, specifying the observation time range, main findings, and follow-up items. Send the report to the notification recipients bound to the node. If the core metrics remain stable, record the inspection scope and check time in the report.</description></item>
+            /// <item><description>Note the data source and observation time window in the report, and attach log search conditions for easy review. Sort by impact scope, prioritizing the exceptions that require confirmation by the on-duty personnel</description></item>
             /// </ol>
             /// </summary>
             [NameInMap("plan")]
@@ -336,14 +451,17 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         }
 
         /// <summary>
+        /// <para>The description of the long-term mission, which can summarize the mission objectives and inspection content.</para>
+        /// 
         /// <b>Example:</b>
-        /// <para>每小时检查核心服务的错误率和响应延迟，并汇总异常。</para>
+        /// <para>Check the error rate and response latency of core services every hour, and summarize exceptions</para>
         /// </summary>
         [NameInMap("description")]
         [Validation(Required=false)]
         public string Description { get; set; }
 
         /// <summary>
+        /// <para>The name of the digital employee currently bound to the long-term mission. Specify the original bound name to retain the binding during the update.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -354,78 +472,124 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string DigitalEmployeeName { get; set; }
 
         /// <summary>
+        /// <para>The display name of the long-term mission.</para>
+        /// 
         /// <b>Example:</b>
-        /// <para>每小时服务巡检</para>
+        /// <para>Hourly service inspection</para>
         /// </summary>
         [NameInMap("displayName")]
         [Validation(Required=false)]
         public string DisplayName { get; set; }
 
+        /// <summary>
+        /// <para>The enablement status of the long-term task. Set to <c>true</c> to enable or <c>false</c> to disable. The setting is synchronized to subordinate blueprints. If omitted, the existing status is retained.</para>
+        /// </summary>
         [NameInMap("enabled")]
         [Validation(Required=false)]
         public bool? Enabled { get; set; }
 
+        /// <summary>
+        /// <para>The notification settings for long-term tasks. You can specify CloudMonitor notification recipient IDs and the receiving targets for instant messaging connectors.</para>
+        /// </summary>
         [NameInMap("notification")]
         [Validation(Required=false)]
         public UpdateMissionRequestNotification Notification { get; set; }
         public class UpdateMissionRequestNotification : TeaModel {
+            /// <summary>
+            /// <para>The list of reserved notification recipient IDs for voice call notifications. Omit this channel in the current call.</para>
+            /// </summary>
             [NameInMap("call")]
             [Validation(Required=false)]
             public List<string> Call { get; set; }
 
             /// <summary>
-            /// <para>按小写 provider 分组的 IM 接收目标；键为 provider（如 dingtalk、slack、wecom、msteams），不是 Connector 名称。配置目标本身不触发任务结束自动群发。</para>
+            /// <para>The IM connector notification targets.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>{&quot;slack&quot;:[{&quot;id&quot;:&quot;C0DEMO12345&quot;,&quot;targetType&quot;:&quot;group&quot;,&quot;displayName&quot;:&quot;Inspection notification group&quot;}]}</para>
             /// </summary>
             [NameInMap("connector")]
             [Validation(Required=false)]
             public Dictionary<string, List<MissionConnectorTarget>> Connector { get; set; }
 
+            /// <summary>
+            /// <para>The list of reserved notification recipient IDs for alert contact group notifications. Omit this channel in the current call.</para>
+            /// </summary>
             [NameInMap("contactGroup")]
             [Validation(Required=false)]
             public List<string> ContactGroup { get; set; }
 
+            /// <summary>
+            /// <para>The list of object IDs for CloudMonitor DingTalk chatbots.</para>
+            /// </summary>
             [NameInMap("dingtalk")]
             [Validation(Required=false)]
             public List<string> Dingtalk { get; set; }
 
+            /// <summary>
+            /// <para>The list of CloudMonitor contact IDs for email notifications. You must configure a valid email address for each contact.</para>
+            /// </summary>
             [NameInMap("email")]
             [Validation(Required=false)]
             public List<string> Email { get; set; }
 
+            /// <summary>
+            /// <para>The list of object IDs for CloudMonitor Lark chatbots.</para>
+            /// </summary>
             [NameInMap("feishu")]
             [Validation(Required=false)]
             public List<string> Feishu { get; set; }
 
+            /// <summary>
+            /// <para>The list of object IDs for CloudMonitor Slack chatbots.</para>
+            /// </summary>
             [NameInMap("slack")]
             [Validation(Required=false)]
             public List<string> Slack { get; set; }
 
+            /// <summary>
+            /// <para>The list of CloudMonitor contact IDs for text message notifications. You must configure a valid mobile phone number for each contact.</para>
+            /// </summary>
             [NameInMap("sms")]
             [Validation(Required=false)]
             public List<string> Sms { get; set; }
 
+            /// <summary>
+            /// <para>The list of object IDs for CloudMonitor custom alert webhooks.</para>
+            /// </summary>
             [NameInMap("webhook")]
             [Validation(Required=false)]
             public List<string> Webhook { get; set; }
 
+            /// <summary>
+            /// <para>The list of object IDs for CloudMonitor WeCom chatbots.</para>
+            /// </summary>
             [NameInMap("wechat")]
             [Validation(Required=false)]
             public List<string> Wechat { get; set; }
 
         }
 
+        /// <summary>
+        /// <para>The notification policy for the long-term task, including the routing region, workspace, and instant messaging notification channels for human intervention.</para>
+        /// </summary>
         [NameInMap("notificationPolicy")]
         [Validation(Required=false)]
         public UpdateMissionRequestNotificationPolicy NotificationPolicy { get; set; }
         public class UpdateMissionRequestNotificationPolicy : TeaModel {
             /// <summary>
-            /// <para>按小写 provider 分组的 HIL 卡片接收目标；键为 provider（如 dingtalk、slack、wecom、msteams），不是 Connector 名称。未配置时不转发 HIL 卡片。</para>
+            /// <para>The HIL IM notification channels.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>{&quot;slack&quot;:[{&quot;id&quot;:&quot;C0DEMO12345&quot;,&quot;targetType&quot;:&quot;group&quot;,&quot;displayName&quot;:&quot;Inspection notification group&quot;}]}</para>
             /// </summary>
             [NameInMap("hilChannels")]
             [Validation(Required=false)]
             public Dictionary<string, List<MissionConnectorTarget>> HilChannels { get; set; }
 
             /// <summary>
+            /// <para>The region ID associated with the notification policy. This parameter must be provided together with <c>workspace</c>.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>cn-hangzhou</para>
             /// </summary>
@@ -434,6 +598,8 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public string Region { get; set; }
 
             /// <summary>
+            /// <para>The name of the CloudMonitor workspace associated with the notification policy. This parameter must be provided together with <c>region</c>.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>test_workspace</para>
             /// </summary>
@@ -444,6 +610,8 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         }
 
         /// <summary>
+        /// <para>The custom variables at the long-term task level. The variables are represented as a JSON object with string values. The original variables of the task are retained during updates.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>{&quot;workspace&quot;:&quot;ws&quot;}</para>
         /// </summary>

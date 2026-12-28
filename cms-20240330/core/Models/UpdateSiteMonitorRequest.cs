@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class UpdateSiteMonitorRequest : TeaModel {
         /// <summary>
-        /// <para>The target address to probe. Specify a URL, domain name, or IP address based on the probe protocol of the task.</para>
+        /// <para>The target address to monitor. Specify a URL, domain name, or IP address based on the probing protocol of the task.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="http://www.example.com">www.example.com</a></para>
@@ -20,21 +20,21 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string Address { get; set; }
 
         /// <summary>
-        /// <para>The custom probe schedule, which specifies the probe days of the week, start and end hours, and time zone.</para>
+        /// <para>The custom probing schedule, which specifies the probing days of the week, start and end hours, and time zone.</para>
         /// </summary>
         [NameInMap("customSchedule")]
         [Validation(Required=false)]
         public UpdateSiteMonitorRequestCustomSchedule CustomSchedule { get; set; }
         public class UpdateSiteMonitorRequestCustomSchedule : TeaModel {
             /// <summary>
-            /// <para>The list of day numbers of the week on which probes are executed.</para>
+            /// <para>The list of day numbers of the week when probes are executed.</para>
             /// </summary>
             [NameInMap("days")]
             [Validation(Required=false)]
             public List<int?> Days { get; set; }
 
             /// <summary>
-            /// <para>The end hour of the probe period, using the time zone specified by timeZone.</para>
+            /// <para>The end hour of the probing period, using the time zone specified by timeZone.</para>
             /// 
             /// <b>Example:</b>
             /// <para>9</para>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public int? EndHour { get; set; }
 
             /// <summary>
-            /// <para>The start hour of the probe period, using the time zone specified by timeZone.</para>
+            /// <para>The start hour of the probing period, using the time zone specified by timeZone.</para>
             /// 
             /// <b>Example:</b>
             /// <para>8</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public int? StartHour { get; set; }
 
             /// <summary>
-            /// <para>The time zone of the probe schedule, used to interpret startHour and endHour.</para>
+            /// <para>The time zone of the probing schedule, used to interpret startHour and endHour.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Asia/Shanghai</para>
@@ -66,7 +66,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         }
 
         /// <summary>
-        /// <para>The time interval between two consecutive probes. Values from 1 to 60 are interpreted in minutes, and values from 1000 to 60000 are interpreted in milliseconds. The available values in milliseconds are limited by account permissions and probe types.</para>
+        /// <para>The time interval between two consecutive probes. Values from 1 to 60 are interpreted as minutes, and values from 1000 to 60000 are interpreted as milliseconds. Available values in milliseconds are subject to account permissions and probe types.</para>
         /// 
         /// <b>Example:</b>
         /// <para>60</para>
@@ -76,7 +76,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public int? Interval { get; set; }
 
         /// <summary>
-        /// <para>The unit of the probe interval. min indicates minutes, and ms indicates milliseconds. When you update interval, the server determines the actual unit based on its value.</para>
+        /// <para>The unit of the probing interval. min indicates minutes, and ms indicates milliseconds. When updating interval, the server determines the actual unit based on its value.</para>
         /// 
         /// <b>Example:</b>
         /// <para>min</para>
@@ -113,7 +113,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public string Isp { get; set; }
 
             /// <summary>
-            /// <para>The network type of the detection point, such as IDC (data center), LASTMILE (home broadband), and MOBILE (mobile network). The available types depend on the detection point and task type.</para>
+            /// <para>The network type of the detection point, such as IDC (data center), LASTMILE (last mile), and MOBILE (mobile network). Available types depend on the detection point and task type.</para>
             /// 
             /// <b>Example:</b>
             /// <para>IDC</para>
@@ -125,7 +125,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         }
 
         /// <summary>
-        /// <para>The extended configuration for the probe protocol, passed as a JSON string. The supported configuration items vary based on the probe protocol of the task.</para>
+        /// <para>The extended configuration corresponding to the probing protocol, passed as a JSON string. The supported configuration items vary depending on the probing protocol of the task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;http_method&quot;:&quot;get&quot;}</para>

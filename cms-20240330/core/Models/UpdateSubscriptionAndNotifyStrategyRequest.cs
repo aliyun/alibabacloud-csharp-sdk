@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class UpdateSubscriptionAndNotifyStrategyRequest : TeaModel {
         /// <summary>
-        /// <para>The update content of the subscription and notification policy. The uuid field specifies the target policy, and the version field is used to verify the policy version. You can specify the basic information, subscription configuration, or notification configuration to be modified.</para>
+        /// <para>The update content for the subscription and notification policy. uuid specifies the target policy, and version is used to verify the policy version. You can specify the basic information, subscription configuration, or notification configuration of the policy to be modified.</para>
         /// </summary>
         [NameInMap("body")]
         [Validation(Required=false)]

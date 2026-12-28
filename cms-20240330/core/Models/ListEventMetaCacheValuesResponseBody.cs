@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class ListEventMetaCacheValuesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The value list.</para>
+        /// <para>The list of values.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[&quot;rule-abc-123&quot;,&quot;rule-xyz-456&quot;]</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination cursor used to query the next page. If this parameter is empty, the query is complete.</para>
+        /// <para>The pagination token used to query the next page. An empty value indicates that the query is complete.</para>
         /// 
         /// <b>Example:</b>
         /// <para>eyJ0eXBlIjoiZ3JvdXBieSIsImN1cnNvciI6InJ1bGUteHl6LTQ1NiJ9</para>

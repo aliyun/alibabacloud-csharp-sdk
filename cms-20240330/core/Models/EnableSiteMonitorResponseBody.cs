@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class EnableSiteMonitorResponseBody : TeaModel {
         /// <summary>
-        /// <para>The result of the start operation, including the number of site monitoring tasks updated in this operation.</para>
+        /// <para>The result of the start operation, including the number of site monitoring tasks updated.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]

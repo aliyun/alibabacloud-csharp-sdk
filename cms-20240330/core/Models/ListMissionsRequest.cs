@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class ListMissionsRequest : TeaModel {
         /// <summary>
-        /// <para>The name of the digital employee. If you specify a non-empty value, missions are exactly filtered by this name. If you omit this parameter or specify an empty string, missions are not filtered by digital employee.</para>
+        /// <para>The name of the digital employee. If you specify a non-empty value, missions are filtered by exact match of the name. If you omit this parameter or specify an empty string, missions are not filtered by digital employee.</para>
         /// 
         /// <b>Example:</b>
         /// <para>custom-emp</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string DigitalEmployeeName { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of missions to return per page. Valid values: 1 to 100. Default value: 20.</para>
+        /// <para>The maximum number of missions to return per page. Minimum value: 1. Maximum value: 100. Default value: 20.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

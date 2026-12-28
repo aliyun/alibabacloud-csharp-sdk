@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class CountAlertHistoriesByTimeResponseBody : TeaModel {
         /// <summary>
-        /// <para>The list of time series statistical data. Each element represents the data at a specific time point.</para>
+        /// <para>The list of time series statistical data. Each element represents the data at a specific point in time.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
         public List<CountAlertHistoriesByTimeResponseBodyData> Data { get; set; }
         public class CountAlertHistoriesByTimeResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The value of the sub-grouping query field. If the value is null, it represents the total count at the time point.</para>
+            /// <para>The value of the sub-grouping query field. If the value is null, it represents the total count at this point in time.</para>
             /// 
             /// <b>Example:</b>
             /// <para>CRITICAL</para>

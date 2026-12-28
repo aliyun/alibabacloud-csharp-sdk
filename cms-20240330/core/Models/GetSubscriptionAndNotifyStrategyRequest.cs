@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class GetSubscriptionAndNotifyStrategyRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the subscription and notification policy to be queried, which corresponds to the <c>uuid</c> field of the policy object.</para>
+        /// <para>The ID of the subscription and notification policy to query, which corresponds to the uuid field of the policy object.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string Uuid { get; set; }
 
         /// <summary>
-        /// <para>The identifier of the workspace where the policy resides.</para>
+        /// <para>The identifier of the workspace where the policy is located.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class ExportAlertRulesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The list of exported alert rules. Each element is a JSON object that represents a rule. If no rules are found, an empty array is returned.</para>
+        /// <para>The list of exported alert rules. Each element is a JSON object of a rule. If no rules are matched, an empty array is returned.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]

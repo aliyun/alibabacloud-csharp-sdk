@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class CreateSiteMonitorRequest : TeaModel {
         /// <summary>
-        /// <para>The address of the monitored object. For HTTP probing, you can specify an HTTP or HTTPS URL.</para>
+        /// <para>The address of the monitored object. For HTTP detection, specify an HTTP or HTTPS URL.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string Address { get; set; }
 
         /// <summary>
-        /// <para>The detection point group used by the probing task. For example, <c>PC</c> indicates the PC client, and <c>FC</c> indicates VPC internal network probing.</para>
+        /// <para>The detection point group used by the detection task. For example, <c>PC</c> indicates the PC client, and <c>FC</c> indicates internal network detection in a VPC.</para>
         /// 
         /// <b>Example:</b>
         /// <para>PC</para>
@@ -31,21 +31,21 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string AgentGroup { get; set; }
 
         /// <summary>
-        /// <para>The custom probing period. You can set when to execute probing by day of the week, start and end hours, and time zone.</para>
+        /// <para>The custom detection period. You can set when to perform detection by day of the week, start and end hours, and time zone.</para>
         /// </summary>
         [NameInMap("customSchedule")]
         [Validation(Required=false)]
         public CreateSiteMonitorRequestCustomSchedule CustomSchedule { get; set; }
         public class CreateSiteMonitorRequestCustomSchedule : TeaModel {
             /// <summary>
-            /// <para>The list of days of the week when probing is executed. Specify the days by using day-of-week codes.</para>
+            /// <para>The list of days of the week to perform detection, specified by using day-of-week codes.</para>
             /// </summary>
             [NameInMap("days")]
             [Validation(Required=false)]
             public List<int?> Days { get; set; }
 
             /// <summary>
-            /// <para>The end time of the custom probing period, in hours.</para>
+            /// <para>The end time of the custom detection period, in hours.</para>
             /// 
             /// <b>Example:</b>
             /// <para>24</para>
@@ -55,7 +55,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public int? EndHour { get; set; }
 
             /// <summary>
-            /// <para>The start time of the custom probing period, in hours.</para>
+            /// <para>The start time of the custom detection period, in hours.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -65,7 +65,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public int? StartHour { get; set; }
 
             /// <summary>
-            /// <para>The time zone used for the custom probing period.</para>
+            /// <para>The time zone used for the custom detection period.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Local</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         }
 
         /// <summary>
-        /// <para>The polling interval. For scheduled probing, the unit is determined by the server based on the value. For example, <c>1</c> indicates probing once per minute. For one-time public network probing, you can set this parameter to <c>0</c>. For VPC internal network probing, the interval must be a non-zero value.</para>
+        /// <para>The detection interval. For scheduled detection, the unit is determined based on the numeric value. For example, <c>1</c> indicates detection once per minute. For one-time detection over the public network, you can set this parameter to <c>0</c>. For internal network detection in a VPC, the interval must be a non-zero value.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public int? Interval { get; set; }
 
         /// <summary>
-        /// <para>The unit of the polling interval. <c>min</c> indicates minutes, and <c>ms</c> indicates milliseconds. For scheduled probing, the actual unit is determined by the server based on the value of <c>interval</c>.</para>
+        /// <para>The unit of the detection interval. <c>min</c> indicates minutes, and <c>ms</c> indicates milliseconds. For scheduled detection, the actual unit is determined by the server based on the value of interval.</para>
         /// 
         /// <b>Example:</b>
         /// <para>min</para>
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string IntervalUnit { get; set; }
 
         /// <summary>
-        /// <para>The list of detection points used for probing. Each detection point can be specified by city, carrier, and network type.</para>
+        /// <para>The list of detection points used for detection. Each detection point can be specified by city, carrier, and network type.</para>
         /// </summary>
         [NameInMap("ispCities")]
         [Validation(Required=false)]
@@ -136,7 +136,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         }
 
         /// <summary>
-        /// <para>The advanced options corresponding to the probe type. Pass a JSON object string. The options vary depending on <c>taskType</c>.</para>
+        /// <para>The advanced options corresponding to the detection type. Specify a JSON object string. The options vary depending on taskType.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;http_method&quot;:&quot;get&quot;}</para>
@@ -185,7 +185,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         }
 
         /// <summary>
-        /// <para>The labels of the site monitoring task. Pass a JSON object string consisting of string keys and values. When specifying a workspace, you must provide both <c>workspace</c> and <c>workspace_region</c>.</para>
+        /// <para>The labels of the site monitoring task. Specify a JSON object string that consists of string keys and values. When you specify a workspace, you must provide both workspace and workspace_region.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;service&quot;:&quot;website&quot;}</para>
@@ -195,7 +195,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string TaskLabels { get; set; }
 
         /// <summary>
-        /// <para>The name of the site monitoring task to be created.</para>
+        /// <para>The name of the site monitoring task to create.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -206,7 +206,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string TaskName { get; set; }
 
         /// <summary>
-        /// <para>The type of probe to execute, such as <c>HTTP</c>.</para>
+        /// <para>The type of detection to perform, such as <c>HTTP</c>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -217,14 +217,14 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string TaskType { get; set; }
 
         /// <summary>
-        /// <para>The network configuration used for VPC internal network probing. When performing internal network probing, you must provide the region, VPC, vSwitch, and security group at the same time.</para>
+        /// <para>The network configuration used for internal network detection in a VPC. When you perform internal network detection, you must specify the region, VPC, vSwitch, and security group.</para>
         /// </summary>
         [NameInMap("vpcConfig")]
         [Validation(Required=false)]
         public CreateSiteMonitorRequestVpcConfig VpcConfig { get; set; }
         public class CreateSiteMonitorRequestVpcConfig : TeaModel {
             /// <summary>
-            /// <para>The ID of the Alibaba Cloud region where the VPC resources used for internal network probing are located.</para>
+            /// <para>The ID of the Alibaba Cloud region where the VPC resources used for internal network detection are located.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-beijing</para>
@@ -234,7 +234,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public string Region { get; set; }
 
             /// <summary>
-            /// <para>The ID of the security group used when connecting to the VPC for internal network probing.</para>
+            /// <para>The ID of the security group used when connecting to the VPC for internal network detection.</para>
             /// 
             /// <b>Example:</b>
             /// <para>sg-2ze9r5p8k3m7x4n6q2da</para>
@@ -244,7 +244,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public string SecurityGroupId { get; set; }
 
             /// <summary>
-            /// <para>The ID of the virtual private cloud (VPC) used for internal network probing.</para>
+            /// <para>The ID of the virtual private cloud (VPC) used for internal network detection.</para>
             /// 
             /// <b>Example:</b>
             /// <para>vpc-2ze7m3q9k4n6r8x2p5da</para>
@@ -254,7 +254,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public string VpcId { get; set; }
 
             /// <summary>
-            /// <para>The ID of the vSwitch used when connecting to the VPC for internal network probing.</para>
+            /// <para>The ID of the vSwitch used when connecting to the VPC for internal network detection.</para>
             /// 
             /// <b>Example:</b>
             /// <para>vsw-2ze8q4n7k2m9p5x6r3ca</para>

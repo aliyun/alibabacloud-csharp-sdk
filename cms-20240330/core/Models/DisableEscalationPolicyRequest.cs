@@ -10,6 +10,8 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class DisableEscalationPolicyRequest : TeaModel {
         /// <summary>
+        /// <para>The name of the workspace where the upgrade policy is located.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>default-cms-1234567890123456-cn-hangzhou</para>
         /// </summary>

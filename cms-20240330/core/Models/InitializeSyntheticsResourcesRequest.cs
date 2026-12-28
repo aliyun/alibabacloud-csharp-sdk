@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class InitializeSyntheticsResourcesRequest : TeaModel {
         /// <summary>
-        /// <para>The name of the CloudMonitor 2.0 workspace for which to initialize synthetic monitoring resources.</para>
+        /// <para>The name of the CloudMonitor 2.0 workspace where you want to initialize the synthetic monitoring resources.</para>
         /// 
         /// <b>Example:</b>
         /// <para>synthetics-demo-workspace</para>

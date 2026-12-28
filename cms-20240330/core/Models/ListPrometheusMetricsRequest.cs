@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class ListPrometheusMetricsRequest : TeaModel {
         /// <summary>
-        /// <para>The language. Default value: zh. Valid values: zh, en.</para>
+        /// <para>The locale. Default value: zh. Valid values: zh, en.</para>
         /// 
         /// <b>Example:</b>
         /// <para>zh</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string AliyunLang { get; set; }
 
         /// <summary>
-        /// <para>The end time, in seconds. Default value: the current time. Limit: endTime - startTime &lt;= 10 minutes.</para>
+        /// <para>The end time in seconds. Default value: the current time. Limit: endTime - startTime &lt;= 10 minutes.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1737685396</para>
@@ -53,7 +53,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string ResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>The start time, in seconds. Default value: 10 minutes before the end time.</para>
+        /// <para>The start time in seconds. Default value: 10 minutes before the end time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1737685096</para>

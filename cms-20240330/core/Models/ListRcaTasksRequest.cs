@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string IncidentUuid { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of tasks to return per page in a paged query. Default value: 20.</para>
+        /// <para>The maximum number of nodes to return per page when paging is used in a paged query. Default value: 20.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The cursor used in a paged query by event or alert. You can omit this parameter for the first query. To query the next page, pass the nextToken value from the previous response as is.</para>
+        /// <para>The paging cursor used for a paged query by event or alert. You can omit this parameter for the first query. To query the next page, pass the nextToken value from the previous response.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cmNhLXBhZ2UtMi1zYW1wbGU=</para>

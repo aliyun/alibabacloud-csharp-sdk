@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class DeleteNotifyStrategyRequest : TeaModel {
         /// <summary>
-        /// <para>The identifier of the workspace that contains the notification policy to delete.</para>
+        /// <para>The identifier of the workspace to which the notification policy to be deleted belongs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test-workspace</para>

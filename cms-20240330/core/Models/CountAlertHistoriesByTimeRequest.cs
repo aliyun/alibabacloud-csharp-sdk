@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class CountAlertHistoriesByTimeRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the alert rule used to filter historical records.</para>
+        /// <para>The ID of the alert rule used to filter the history of a specific rule.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rule-abc123</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string AlertRuleId { get; set; }
 
         /// <summary>
-        /// <para>The business source, such as CI--CloudInsight.</para>
+        /// <para>The business source, such as CI for CloudInsight.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ecs</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string BizSource { get; set; }
 
         /// <summary>
-        /// <para>The keyword in the display name of the alert rule.</para>
+        /// <para>The keyword used to filter the display name of the alert rule.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Monitoring topic</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public int? Interval { get; set; }
 
         /// <summary>
-        /// <para>The tag filter conditions.</para>
+        /// <para>The label filter conditions.</para>
         /// </summary>
         [NameInMap("labelFilter")]
         [Validation(Required=false)]
@@ -87,21 +87,21 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string MaxLevel { get; set; }
 
         /// <summary>
-        /// <para>Filters the alert rule list. Only rules that contain at least one Notification Recipient specified in notifyTargets are included in the result list.</para>
+        /// <para>The filter used for the alert rule list. Only rules that contain at least one Notification Recipient specified in notifyTargets are included in the result list.</para>
         /// </summary>
         [NameInMap("notificationFilter")]
         [Validation(Required=false)]
         public AlertRuleNotificationFilter NotificationFilter { get; set; }
 
         /// <summary>
-        /// <para>The filtering method for the monitored resource scope. If set to <c>true</c>, only alert records in the global monitoring scope are counted, and instance IDs are ignored. If set to <c>false</c>, the records are filtered by instance ID. In this case, you must also specify <c>observeResourceInstanceId</c>. Alerts triggered by global rules that match the instance conditions are also counted.</para>
+        /// <para>The filtering method for the monitored resource scope. If you set this parameter to <c>true</c>, only alert records in the global monitoring scope are counted, and instance IDs are ignored. If you set this parameter to <c>false</c>, alert records are filtered by instance ID. In this case, you must also specify <c>observeResourceInstanceId</c>. Alert records triggered by global rules that meet the instance conditions are also counted.</para>
         /// </summary>
         [NameInMap("observeResourceGlobalScope")]
         [Validation(Required=false)]
         public bool? ObserveResourceGlobalScope { get; set; }
 
         /// <summary>
-        /// <para>The IDs of the monitored resource instances used to filter alert history. Separate multiple IDs with commas (,). The system matches any of the specified instances. When you specify instance IDs, you must explicitly specify <c>observeResourceGlobalScope</c>. If <c>observeResourceGlobalScope</c> is set to <c>false</c>, the records are filtered by instance. If it is set to <c>true</c>, the instance IDs are ignored.</para>
+        /// <para>The ID of the monitored resource instance used to filter the alert history. Separate multiple IDs with commas (,). The system matches any of the specified instances. When you specify instance IDs, you must explicitly specify <c>observeResourceGlobalScope</c>. If <c>observeResourceGlobalScope</c> is set to <c>false</c>, the system filters by instance. If it is set to <c>true</c>, the system ignores the instance IDs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>demoapp001@demo</para>
@@ -111,7 +111,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string ObserveResourceInstanceId { get; set; }
 
         /// <summary>
-        /// <para>The identifier of the monitored resource type used to filter alert history. For example, <c>apm.service</c> indicates the application monitoring service.</para>
+        /// <para>The identifier of the monitored resource type used to filter the alert history. For example, <c>apm.service</c> indicates the application monitoring service.</para>
         /// 
         /// <b>Example:</b>
         /// <para>apm.service</para>
@@ -121,7 +121,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string ObserveResourceType { get; set; }
 
         /// <summary>
-        /// <para>The start timestamp of the alert start time range, in milliseconds. Example: 1739866071668. If not specified, the default value is 1 hour ago.</para>
+        /// <para>The start timestamp of the alert start time range, in milliseconds. Example: 1739866071668. If you do not specify this parameter, the default value is the time one hour ago.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1739866071668</para>
@@ -131,7 +131,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public long? StartTimeFrom { get; set; }
 
         /// <summary>
-        /// <para>The end timestamp of the alert start time range, in milliseconds. Example: 1739866071668. If not specified, the default value is the current time.</para>
+        /// <para>The end timestamp of the alert start time range, in milliseconds. Example: 1739866071668. If you do not specify this parameter, the default value is the current time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1739866071668</para>
@@ -141,7 +141,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public long? StartTimeTo { get; set; }
 
         /// <summary>
-        /// <para>The status used to filter alert history.</para>
+        /// <para>The status used to filter the alert history.</para>
         /// 
         /// <b>Example:</b>
         /// <para>OK</para>
@@ -151,7 +151,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>The name of the sub-grouping query field. If specified, the system groups and counts the data by this field.</para>
+        /// <para>The name of the sub-grouping query field. If you specify this parameter, you can group and count the results by this field.</para>
         /// 
         /// <b>Example:</b>
         /// <para>level</para>

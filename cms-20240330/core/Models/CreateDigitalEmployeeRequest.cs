@@ -9,6 +9,12 @@ using Tea;
 namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class CreateDigitalEmployeeRequest : TeaModel {
+        /// <summary>
+        /// <para>The attributes.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;findingsEnabled&quot;:&quot;true&quot;}</para>
+        /// </summary>
         [NameInMap("attributes")]
         [Validation(Required=false)]
         public Dictionary<string, string> Attributes { get; set; }
@@ -51,14 +57,14 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public CreateDigitalEmployeeRequestKnowledges Knowledges { get; set; }
         public class CreateDigitalEmployeeRequestKnowledges : TeaModel {
             /// <summary>
-            /// <para>The list of Bailian knowledge bases.</para>
+            /// <para>The list of Model Studio knowledge bases.</para>
             /// </summary>
             [NameInMap("bailian")]
             [Validation(Required=false)]
             public List<CreateDigitalEmployeeRequestKnowledgesBailian> Bailian { get; set; }
             public class CreateDigitalEmployeeRequestKnowledgesBailian : TeaModel {
                 /// <summary>
-                /// <para>The properties of the knowledge base.</para>
+                /// <para>The attributes of the knowledge base.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>test</para>
@@ -68,7 +74,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                 public string Attributes { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the Bailian index.</para>
+                /// <para>The ID of the Model Studio index.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>index-xxxx</para>
@@ -78,7 +84,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                 public string IndexId { get; set; }
 
                 /// <summary>
-                /// <para>The region of the Bailian knowledge base.</para>
+                /// <para>The region of the Model Studio knowledge base.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>cn-beijing</para>
@@ -88,7 +94,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                 public string Region { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the Bailian workspace.</para>
+                /// <para>The ID of the Model Studio workspace.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>llm-xxxxx</para>
@@ -100,7 +106,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             }
 
             /// <summary>
-            /// <para>The list of Standard Operating Procedure (SOP) knowledge bases.</para>
+            /// <para>The list of SOP knowledge bases.</para>
             /// </summary>
             [NameInMap("sop")]
             [Validation(Required=false)]
@@ -130,7 +136,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string ResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>The Alibaba Cloud Resource Name (ARN) of the RAM role.</para>
+        /// <para>The ARN of the role.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -141,7 +147,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string RoleArn { get; set; }
 
         /// <summary>
-        /// <para>数字员工沙箱网络 ACL 策略配置。</para>
+        /// <para>The sandbox network ACL policy configuration for the digital employee.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;allowFqdns&quot;:[&quot;api.example.com&quot;],&quot;allowCidrs&quot;:[&quot;1.2.3.0/24&quot;,&quot;8.8.8.8&quot;],&quot;enableAcl&quot;:false}</para>
@@ -151,21 +157,21 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public CreateDigitalEmployeeRequestSandboxNetworkPolicy SandboxNetworkPolicy { get; set; }
         public class CreateDigitalEmployeeRequestSandboxNetworkPolicy : TeaModel {
             /// <summary>
-            /// <para>允许访问的 CIDR 或 IP 列表，最多 50 个。</para>
+            /// <para>The list of allowed CIDR blocks or IP addresses. A maximum of 50 entries are supported.</para>
             /// </summary>
             [NameInMap("allowCidrs")]
             [Validation(Required=false)]
             public List<string> AllowCidrs { get; set; }
 
             /// <summary>
-            /// <para>允许访问的 FQDN 列表，最多 50 个。</para>
+            /// <para>The list of allowed FQDNs. A maximum of 50 FQDNs are supported.</para>
             /// </summary>
             [NameInMap("allowFqdns")]
             [Validation(Required=false)]
             public List<string> AllowFqdns { get; set; }
 
             /// <summary>
-            /// <para>是否启用沙箱网络 ACL。</para>
+            /// <para>Specifies whether to enable the sandbox network ACL.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -184,7 +190,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public List<Tag> Tags { get; set; }
 
         /// <summary>
-        /// <para>数字员工工具调用安全策略配置。</para>
+        /// <para>The security policy configuration for digital employee tool invocation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;aliyun&quot;:{&quot;enable&quot;:true,&quot;denyPolicy&quot;:[&quot;ecs:RunCommand&quot;,&quot;ecs:Delete*&quot;],&quot;autoPassPolicy&quot;:[&quot;log:Get*&quot;,&quot;log:List*&quot;],&quot;statements&quot;:[{&quot;decision&quot;:&quot;user_ack&quot;,&quot;product&quot;:&quot;Sls&quot;,&quot;apiVersion&quot;:&quot;2020-12-30&quot;,&quot;actions&quot;:[&quot;log:GetProject&quot;,&quot;log:CreateDashboard&quot;]}]}}</para>
@@ -194,7 +200,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public CreateDigitalEmployeeRequestToolPolicy ToolPolicy { get; set; }
         public class CreateDigitalEmployeeRequestToolPolicy : TeaModel {
             /// <summary>
-            /// <para>Aliyun MCP 工具调用安全策略配置。</para>
+            /// <para>The security policy configuration for Alibaba Cloud MCP tool invocation.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;enable&quot;:true,&quot;denyPolicy&quot;:[&quot;ecs:RunCommand&quot;,&quot;ecs:Delete*&quot;],&quot;autoPassPolicy&quot;:[&quot;log:Get*&quot;,&quot;log:List*&quot;],&quot;statements&quot;:[{&quot;decision&quot;:&quot;user_ack&quot;,&quot;product&quot;:&quot;Sls&quot;,&quot;apiVersion&quot;:&quot;2020-12-30&quot;,&quot;actions&quot;:[&quot;log:GetProject&quot;,&quot;log:CreateDashboard&quot;]}]}</para>
@@ -204,7 +210,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public CreateDigitalEmployeeRequestToolPolicyAliyun Aliyun { get; set; }
             public class CreateDigitalEmployeeRequestToolPolicyAliyun : TeaModel {
                 /// <summary>
-                /// <para>自动放行策略。条目为 RAM Action 字符串，格式为 product:ApiName、product:Prefix* 或 product:<em>。命中则自动放行，不走人工确认。为空或不配置时内置只读（Get</em>、List*、Describe*）自动放行；未命中一律走人工确认（HIL）。</para>
+                /// <para>The auto-pass policy. Entries are RAM action strings in the format of product:ApiName, product:Prefix*, or product:<em>. Matched operations are automatically allowed without manual confirmation. If this parameter is empty or not configured, built-in read-only actions (Get</em>, List*, and Describe*) are automatically allowed. Unmatched operations require human-in-the-loop (HIL) confirmation.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>[&quot;log:Get*&quot;,&quot;log:List*&quot;]</para>
@@ -214,7 +220,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                 public List<string> AutoPassPolicy { get; set; }
 
                 /// <summary>
-                /// <para>显式拒绝策略，优先级最高。条目为 RAM Action 字符串，格式为 product:ApiName、product:Prefix* 或 product:*。为空或不配置时不主动拒绝任何操作。STAROps 命中直接拒绝；Pop 侧再做二次兜底。</para>
+                /// <para>The explicit deny policy, which has the highest priority. Entries are RAM action strings in the format of product:ApiName, product:Prefix*, or product:*. If this parameter is empty or not configured, no operations are actively denied. STAROps directly denies matched operations, and the POP side performs a secondary fallback check.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>[&quot;ecs:RunCommand&quot;,&quot;ecs:Delete*&quot;]</para>
@@ -224,7 +230,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                 public List<string> DenyPolicy { get; set; }
 
                 /// <summary>
-                /// <para>是否启用 Aliyun MCP 工具策略。缺省为启用，仅显式设置为 false 时关闭。</para>
+                /// <para>Specifies whether to enable the Alibaba Cloud MCP tool policy. Default value: true. The policy is disabled only when explicitly set to false.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -236,7 +242,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                 /// <term><b>Obsolete</b></term>
                 /// 
                 /// <summary>
-                /// <para>已废弃，请改用 denyPolicy 与 autoPassPolicy。过渡期仍会回读。 原说明：Aliyun OpenAPI 工具策略语句列表。</para>
+                /// <para><b>[Deprecated]</b> Use denyPolicy and autoPassPolicy instead. This field is still read during the transition period. Original description: The list of Alibaba Cloud OpenAPI tool policy statements.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>[{&quot;decision&quot;:&quot;user_ack&quot;,&quot;product&quot;:&quot;Sls&quot;,&quot;apiVersion&quot;:&quot;2020-12-30&quot;,&quot;actions&quot;:[&quot;log:GetProject&quot;,&quot;log:CreateDashboard&quot;]}]</para>
@@ -247,7 +253,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                 public List<CreateDigitalEmployeeRequestToolPolicyAliyunStatements> Statements { get; set; }
                 public class CreateDigitalEmployeeRequestToolPolicyAliyunStatements : TeaModel {
                     /// <summary>
-                    /// <para>Aliyun OpenAPI Action 列表，格式为 product:ApiName、product:Prefix* 或 product:*。</para>
+                    /// <para>The list of Alibaba Cloud OpenAPI actions. The format is product:ApiName, product:Prefix*, or product:*.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>[&quot;log:GetProject&quot;,&quot;log:CreateDashboard&quot;]</para>
@@ -259,7 +265,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                     /// <term><b>Obsolete</b></term>
                     /// 
                     /// <summary>
-                    /// <para>本条语句对应的 Aliyun OpenAPI API 版本。</para>
+                    /// <para>The Alibaba Cloud OpenAPI version corresponding to this statement.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>2020-12-30</para>
@@ -270,7 +276,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                     public string ApiVersion { get; set; }
 
                     /// <summary>
-                    /// <para>命中该 API 后的执行策略。</para>
+                    /// <para>The execution policy after the API is matched.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>user_ack</para>
@@ -280,7 +286,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                     public string Decision { get; set; }
 
                     /// <summary>
-                    /// <para>本条语句对应的 Aliyun OpenAPI 产品名。</para>
+                    /// <para>The Alibaba Cloud OpenAPI product name corresponding to this statement.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>Sls</para>
@@ -294,14 +300,14 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             }
 
             /// <summary>
-            /// <para>数字员工全局工具自动放行策略配置。</para>
+            /// <para>The global auto-pass configuration for tool invocation.</para>
             /// </summary>
             [NameInMap("global")]
             [Validation(Required=false)]
             public CreateDigitalEmployeeRequestToolPolicyGlobal Global { get; set; }
             public class CreateDigitalEmployeeRequestToolPolicyGlobal : TeaModel {
                 /// <summary>
-                /// <para>自动放行规则列表。每项对应 SessionApprovalOptions 的一个选择：version 必填，fullCommand 与 commandPrefix 必须且只能选择一个；commandPrefix 仅包含一个选中的命令前缀。</para>
+                /// <para>The auto-pass policy for tool operations.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>[{&quot;version&quot;:&quot;v1.0.0&quot;,&quot;fullCommand&quot;:&quot;starops tool list&quot;},{&quot;version&quot;:&quot;v1.0.0&quot;,&quot;commandPrefix&quot;:[&quot;starops sls&quot;]}]</para>
@@ -313,7 +319,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             }
 
             /// <summary>
-            /// <para>完整的 Hook 配置列表，按数组顺序加载和执行；每个 Hook 配置一个处理器和一个事件，仅启用且匹配 scope、event 和工具名称时执行。同名 Hook 独立执行。空数组表示不加载数字员工 Hook。</para>
+            /// <para>The hook configuration.</para>
             /// </summary>
             [NameInMap("hooks")]
             [Validation(Required=false)]

@@ -31,14 +31,14 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>CrashLooping exception in cluster pod</para>
+        /// <para>CrashLooping exception in cluster pods</para>
         /// </summary>
         [NameInMap("displayName")]
         [Validation(Required=false)]
         public string DisplayName { get; set; }
 
         /// <summary>
-        /// <para>The alert check interval, in seconds.</para>
+        /// <para>The alert check interval. Unit: seconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>60</para>
@@ -71,7 +71,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         /// <para>The notification message content of the alert rule.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>The number of zombie child processes for the process {{$tags.comm}} [Username: {{$tags.user}}, PID: {{$tags.pid}}] running on instance {{$tags.instanceId}} is greater than 128. Current value: {{ printf &quot;%.0f&quot; $value }}</para>
+        /// <para>The number of zombie child processes for process {{$tags.comm}} [Username: {{$tags.user}}, PID: {{$tags.pid}}] running on instance {{$tags.instanceId}} is greater than 128. Current value: {{ printf &quot;%.0f&quot; $value }}</para>
         /// </summary>
         [NameInMap("message")]
         [Validation(Required=false)]
@@ -86,14 +86,14 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public AlertRuleQuery Query { get; set; }
 
         /// <summary>
-        /// <para>The alert sending configuration. If you do not specify this parameter, only alert events are generated.</para>
+        /// <para>The alert sending configuration. If not specified, only alert events are generated.</para>
         /// </summary>
         [NameInMap("send")]
         [Validation(Required=false)]
         public AlertRuleSend Send { get; set; }
 
         /// <summary>
-        /// <para>The partition key of the alert rule. When specified, it is used together with <c>alertRuleId</c> to locate the rule to be updated. Use the existing partition key of the rule.</para>
+        /// <para>The partition key to which the alert rule belongs. When specified, it is used together with <c>alertRuleId</c> to locate the rule to be updated. Use the existing partition key of the rule.</para>
         /// 
         /// <b>Example:</b>
         /// <para>it-pk-20260101T093000</para>

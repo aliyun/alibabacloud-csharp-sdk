@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class ListAiAgentRegistrationsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The list of enabled AI Agent registration records returned on the current page.</para>
+        /// <para>The list of enabled AI agent registration records returned on the current page.</para>
         /// </summary>
         [NameInMap("agentList")]
         [Validation(Required=false)]
         public List<ListAiAgentRegistrationsResponseBodyAgentList> AgentList { get; set; }
         public class ListAiAgentRegistrationsResponseBodyAgentList : TeaModel {
             /// <summary>
-            /// <para>The primary feature description of the AI Agent.</para>
+            /// <para>The main feature description of the AI agent.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Automatically performs root cause analysis on alerts, generates analysis reports, and sends notifications</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>The English feature description of the AI Agent.</para>
+            /// <para>The English feature description of the AI agent.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Automatically performs root cause analysis on alerts, generates reports, and notifies.</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public string DescriptionEn { get; set; }
 
             /// <summary>
-            /// <para>The primary display name of the AI Agent.</para>
+            /// <para>The primary display name of the AI agent.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Intelligent Root Cause Analysis Agent</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The English display name of the AI Agent.</para>
+            /// <para>The English display name of the AI agent.</para>
             /// 
             /// <b>Example:</b>
             /// <para>RCA Agent</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public string NameEn { get; set; }
 
             /// <summary>
-            /// <para>The maximum rate for delivering events to the AI Agent, in events per minute.</para>
+            /// <para>The maximum rate for delivering events to the AI agent, in events per minute.</para>
             /// 
             /// <b>Example:</b>
             /// <para>5000</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public int? RateLimitPerMin { get; set; }
 
             /// <summary>
-            /// <para>The source of the AI Agent registration record. SYSTEM indicates a system-level registration.</para>
+            /// <para>The source of the AI agent registration record. <c>SYSTEM</c> indicates a system-level registration.</para>
             /// 
             /// <b>Example:</b>
             /// <para>SYSTEM</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public string Source { get; set; }
 
             /// <summary>
-            /// <para>The registration status of the AI Agent. ACTIVE indicates that the AI Agent is enabled.</para>
+            /// <para>The registration status of the AI agent. <c>ACTIVE</c> indicates that the AI agent is enabled.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ACTIVE</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The unique identifier of the AI Agent.</para>
+            /// <para>The unique identifier of the AI agent.</para>
             /// 
             /// <b>Example:</b>
             /// <para>agent-rca-001</para>
@@ -109,7 +109,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination token used to query the next page. If a non-empty value is returned, pass it as is to the nextToken parameter in the next request. An empty string indicates that no more pages are available.</para>
+        /// <para>The pagination token used to query the next page. If a non-empty value is returned, pass it as is to the <c>nextToken</c> parameter in the next request. An empty string indicates that no more pages are available.</para>
         /// 
         /// <b>Example:</b>
         /// <para>c3lzOjIw</para>
@@ -129,7 +129,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of registration records that meet the query conditions, returned in the first query. Subsequent pages return -1. You can use the total count returned on the first page.</para>
+        /// <para>The total number of registration records that meet the query conditions, returned in the first query. Subsequent pages return <c>-1</c>. You can use the total count returned on the first page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>21</para>

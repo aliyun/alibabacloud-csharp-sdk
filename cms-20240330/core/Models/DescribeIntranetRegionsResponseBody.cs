@@ -59,7 +59,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the region query is successful. A value of <c>true</c> indicates success, and <c>false</c> indicates failure.</para>
+        /// <para>Indicates whether the region query was successful. <c>true</c> indicates success, and <c>false</c> indicates failure.</para>
         /// </summary>
         [NameInMap("success")]
         [Validation(Required=false)]

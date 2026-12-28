@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the enabled upgrade policy, which is the same as the <c>uuid</c> in the request path.</para>
+        /// <para>The ID of the enabled upgrade policy, which is the same as the uuid in the request path.</para>
         /// 
         /// <b>Example:</b>
         /// <para>3f0a78b27c2d4e93a6f1d0c5b8e24719</para>
