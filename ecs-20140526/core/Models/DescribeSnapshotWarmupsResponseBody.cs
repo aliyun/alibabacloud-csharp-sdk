@@ -10,6 +10,8 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
 {
     public class DescribeSnapshotWarmupsResponseBody : TeaModel {
         /// <summary>
+        /// <para>The maximum number of entries per page in a paging query.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>10</para>
         /// </summary>
@@ -18,6 +20,8 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
+        /// <para>The pagination token. Set the value to the NextToken value returned from the previous API call.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>caeba0bbb2be03f84eb48b699f0a****</para>
         /// </summary>
@@ -26,6 +30,8 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public string NextToken { get; set; }
 
         /// <summary>
+        /// <para>The request ID.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>473469C7-AA6F-4DC5-B3DB-A3DC0DE3****</para>
         /// </summary>
@@ -33,11 +39,16 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         [Validation(Required=false)]
         public string RequestId { get; set; }
 
+        /// <summary>
+        /// <para>The snapshot warm-up information.</para>
+        /// </summary>
         [NameInMap("SnapshotWarmups")]
         [Validation(Required=false)]
         public List<DescribeSnapshotWarmupsResponseBodySnapshotWarmups> SnapshotWarmups { get; set; }
         public class DescribeSnapshotWarmupsResponseBodySnapshotWarmups : TeaModel {
             /// <summary>
+            /// <para>The available number of concurrent creations of performance-preserved cloud disks from the warmed-up snapshot.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>200</para>
             /// </summary>
@@ -46,6 +57,8 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public int? AvailablePerformancePreservedCount { get; set; }
 
             /// <summary>
+            /// <para>The time when the warm-up disabling was completed. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in accordance with the <a href="https://www.alibabacloud.com/help/en/ecs/developer-reference/iso-8601-time-format">ISO 8601</a> standard, and the time is displayed in UTC.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>2026-06-20T10:01:00Z</para>
             /// </summary>
@@ -54,6 +67,8 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public string DisabledTime { get; set; }
 
             /// <summary>
+            /// <para>The time when the warm-up disabling started. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in accordance with the <a href="https://www.alibabacloud.com/help/en/ecs/developer-reference/iso-8601-time-format">ISO 8601</a> standard, and the time is displayed in UTC.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>2026-06-20T10:00:00Z</para>
             /// </summary>
@@ -62,6 +77,8 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public string DisablingTime { get; set; }
 
             /// <summary>
+            /// <para>The time when the warm-up was completed. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in accordance with the <a href="https://www.alibabacloud.com/help/en/ecs/developer-reference/iso-8601-time-format">ISO 8601</a> standard, and the time is displayed in UTC.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>2026-06-20T08:01:00Z</para>
             /// </summary>
@@ -70,6 +87,8 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public string EnabledTime { get; set; }
 
             /// <summary>
+            /// <para>The time when the warm-up was enabled. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in accordance with the <a href="https://www.alibabacloud.com/help/en/ecs/developer-reference/iso-8601-time-format">ISO 8601</a> standard, and the time is displayed in UTC.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>2026-06-20T08:00:00Z</para>
             /// </summary>
@@ -78,6 +97,8 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public string EnablingTime { get; set; }
 
             /// <summary>
+            /// <para>The maximum number of concurrent creations of performance-preserved cloud disks from the warmed-up snapshot.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>200</para>
             /// </summary>
@@ -86,6 +107,8 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public int? MaxConcurrencyCreateDiskCount { get; set; }
 
             /// <summary>
+            /// <para>The warm-up retention period.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>2</para>
             /// </summary>
@@ -94,6 +117,8 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public int? RetentionHours { get; set; }
 
             /// <summary>
+            /// <para>The snapshot ID.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>s-bp15ed6xe1yxeycg7****</para>
             /// </summary>
@@ -102,6 +127,8 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public string SnapshotId { get; set; }
 
             /// <summary>
+            /// <para>The warm-up status.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>Enabled</para>
             /// </summary>
@@ -110,6 +137,8 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public string Status { get; set; }
 
             /// <summary>
+            /// <para>The zone ID.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>cn-hangzhou-h</para>
             /// </summary>

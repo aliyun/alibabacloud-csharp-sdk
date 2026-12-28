@@ -51856,8 +51856,13 @@ namespace AlibabaCloud.SDK.Ecs20140526
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询快照的预热信息。例如快照预热状态、预热保留时长、并发创盘个数等。</para>
+        /// <para>Queries the warm-up information of snapshots, such as the warm-up status, warm-up retention period, and the number of concurrent disk creations.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Before calling this operation, read <a href="https://www.alibabacloud.com/help/en/ecs/user-guide/public-preview-snapshot-prefetch">Snapshot warm-up</a> carefully.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// DescribeSnapshotWarmupsRequest
@@ -51922,8 +51927,13 @@ namespace AlibabaCloud.SDK.Ecs20140526
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询快照的预热信息。例如快照预热状态、预热保留时长、并发创盘个数等。</para>
+        /// <para>Queries the warm-up information of snapshots, such as the warm-up status, warm-up retention period, and the number of concurrent disk creations.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Before calling this operation, read <a href="https://www.alibabacloud.com/help/en/ecs/user-guide/public-preview-snapshot-prefetch">Snapshot warm-up</a> carefully.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// DescribeSnapshotWarmupsRequest
@@ -51988,8 +51998,13 @@ namespace AlibabaCloud.SDK.Ecs20140526
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询快照的预热信息。例如快照预热状态、预热保留时长、并发创盘个数等。</para>
+        /// <para>Queries the warm-up information of snapshots, such as the warm-up status, warm-up retention period, and the number of concurrent disk creations.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Before calling this operation, read <a href="https://www.alibabacloud.com/help/en/ecs/user-guide/public-preview-snapshot-prefetch">Snapshot warm-up</a> carefully.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// DescribeSnapshotWarmupsRequest
@@ -52006,8 +52021,13 @@ namespace AlibabaCloud.SDK.Ecs20140526
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询快照的预热信息。例如快照预热状态、预热保留时长、并发创盘个数等。</para>
+        /// <para>Queries the warm-up information of snapshots, such as the warm-up status, warm-up retention period, and the number of concurrent disk creations.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Before calling this operation, read <a href="https://www.alibabacloud.com/help/en/ecs/user-guide/public-preview-snapshot-prefetch">Snapshot warm-up</a> carefully.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// DescribeSnapshotWarmupsRequest

@@ -10,6 +10,13 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
 {
     public class DescribeSnapshotWarmupsRequest : TeaModel {
         /// <summary>
+        /// <para>The maximum number of entries per page in a paging query. Maximum value: 100.</para>
+        /// <para>Default value:</para>
+        /// <list type="bullet">
+        /// <item><description>If you do not specify a value in the Settings or the specified value is less than 10, the default value is 10.</description></item>
+        /// <item><description>If the specified value is greater than 100, the default value is 100.</description></item>
+        /// </list>
+        /// 
         /// <b>Example:</b>
         /// <para>10</para>
         /// </summary>
@@ -18,6 +25,8 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
+        /// <para>The pagination token. Set the value to the NextToken value returned from the previous API call.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>caeba0bbb2be03f84eb48b699f0a****</para>
         /// </summary>
@@ -26,6 +35,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public string NextToken { get; set; }
 
         /// <summary>
+        /// <para>The region ID. You can call the <a href="https://www.alibabacloud.com/help/en/ecs/developer-reference/api-ecs-2014-05-26-describeregions">DescribeRegions</a> operation to query the most recent region list.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -40,14 +50,25 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
+        /// <para>The snapshot IDs. Array length: 1 to 10.</para>
+        /// 
         /// <b>Example:</b>
-        /// <para>s-bp67acfmxazb4p****</para>
+        /// <para>[&quot;s-bp67acfmxazb4p****&quot;]</para>
         /// </summary>
         [NameInMap("SnapshotId")]
         [Validation(Required=false)]
         public List<string> SnapshotId { get; set; }
 
         /// <summary>
+        /// <para>The warm-up status. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>Enabling: The warm-up is being enabled.</description></item>
+        /// <item><description>Progressing: The warm-up is in progress.</description></item>
+        /// <item><description>Enabled: The warm-up is completed.</description></item>
+        /// <item><description>Disabling: The warm-up is being disabled.</description></item>
+        /// <item><description>Disabled: The warm-up is disabled.</description></item>
+        /// </list>
+        /// 
         /// <b>Example:</b>
         /// <para>Enabled</para>
         /// </summary>
@@ -55,6 +76,12 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         [Validation(Required=false)]
         public string Status { get; set; }
 
+        /// <summary>
+        /// <para>The zone IDs. Array length: 1 to 10.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>[&quot;cn-hangzhou-h&quot;]</para>
+        /// </summary>
         [NameInMap("ZoneId")]
         [Validation(Required=false)]
         public List<string> ZoneId { get; set; }
