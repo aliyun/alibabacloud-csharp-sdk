@@ -23,6 +23,15 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [Validation(Required=false)]
         public string Lang { get; set; }
 
+        /// <summary>
+        /// <para>The ID of the member accounts in the resource folder (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
         [NameInMap("ResourceDirectoryAccountId")]
         [Validation(Required=false)]
         public long? ResourceDirectoryAccountId { get; set; }
@@ -38,9 +47,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string SourceIp { get; set; }
 
         /// <summary>
-        /// <para>The ID of the policy.</para>
+        /// <para>The policy ID.</para>
         /// <remarks>
-        /// <para>You can call the <a href="~~DescribeWhiteListStrategyStatistics~~">DescribeWhiteListStrategyStatistics</a> operation to query the value of this parameter.</para>
+        /// <para>You can call the <a href="~~DescribeWhiteListStrategyStatistics~~">DescribeWhiteListStrategyStatistics</a> operation to obtain this parameter.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -52,7 +61,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? StrategyId { get; set; }
 
         /// <summary>
-        /// <para>The type of the policy. Valid values:</para>
+        /// <para>The policy type. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>1</b>: learning policy</description></item>
         /// <item><description><b>2</b>: application policy</description></item>

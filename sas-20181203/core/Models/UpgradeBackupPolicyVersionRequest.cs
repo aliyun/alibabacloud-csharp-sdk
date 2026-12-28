@@ -12,9 +12,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The ID of the anti-ransomware mitigation policies.</para>
         /// <remarks>
-        /// <para>You can invoke <a href="~~DescribeBackupPolicies~~">DescribeBackupPolicies</a> to obtain this parameter.</para>
+        /// <para>You can invoke the <a href="~~DescribeBackupPolicies~~">DescribeBackupPolicies</a> operation to obtain this parameter.</para>
         /// </remarks>
-        /// <para>Only policy IDs with PolicyVersion set to 1.0.0 and UpgradeStatus set to NotUpgraded are supported. Otherwise, the API returns an InvalidParam fault.</para>
+        /// <para>Only a policy ID whose PolicyVersion is 1.0.0 and UpgradeStatus is NotUpgraded is supported. Otherwise, the API returns an InvalidParam fault.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -23,6 +23,19 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [NameInMap("Id")]
         [Validation(Required=false)]
         public long? Id { get; set; }
+
+        /// <summary>
+        /// <para>The ID of the member accounts in the resource folder (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
 
     }
 

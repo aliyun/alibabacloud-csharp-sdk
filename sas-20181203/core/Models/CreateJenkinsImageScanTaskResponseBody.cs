@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class CreateJenkinsImageScanTaskResponseBody : TeaModel {
         /// <summary>
-        /// <para>The response data.</para>
+        /// <para>The returned data.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? ImageScanCapacity { get; set; }
 
             /// <summary>
-            /// <para>The repository ID.</para>
+            /// <para>The ID of the repository.</para>
             /// 
             /// <b>Example:</b>
             /// <para>crr-upze3gcopm9c****</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string RepoRegionId { get; set; }
 
             /// <summary>
-            /// <para>The scan node ID.</para>
+            /// <para>The ID of the scan task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>fc98d58eb56f699d49bf7ebbd6d7****</para>
@@ -79,7 +79,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>52870893-48A7-5A9E-9E05-6253E5B6****</para>

@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public List<string> BucketNameList { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of files to decompress. Valid values: 1 to 1000. If the number of files exceeds the maximum value, the decompression stops. The scan of the decompressed files is not affected.</para>
+        /// <para>The maximum number of files to decompress. Minimum value: 1. Maximum value: 1000. If the number of files exceeds the maximum value, the decompression stops. The scan of the decompressed files is not affected.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? DecompressMaxFileCount { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of decompression layers for nested compressed files. Valid values: 1 to 5. If the number of layers exceeds the maximum value, the decompression stops. The scan of the decompressed files is not affected.</para>
+        /// <para>The maximum number of decompression layers for nested compressed files. Minimum value: 1. Maximum value: 5. If the number of layers exceeds the maximum value, the decompression stops. The scan of the decompressed files is not affected.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -109,14 +109,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public List<string> KeyPrefixList { get; set; }
 
         /// <summary>
-        /// <para>The list of file name extensions.</para>
+        /// <para>The list of file suffixes.</para>
         /// </summary>
         [NameInMap("KeySuffixList")]
         [Validation(Required=false)]
         public List<string> KeySuffixList { get; set; }
 
         /// <summary>
-        /// <para>The start timestamp for the last modification time of the files to be scanned. Unit: milliseconds.</para>
+        /// <para>Scans files that were last modified after the specified timestamp. Unit: milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1724301769834</para>
@@ -126,7 +126,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? LastModifiedStartTime { get; set; }
 
         /// <summary>
-        /// <para>The configuration policy name.</para>
+        /// <para>The policy name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>testStrategy</para>
@@ -146,14 +146,27 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public bool? RealTimeIncr { get; set; }
 
         /// <summary>
-        /// <para>The days of the week when scans are performed. A number represents a day of the week.</para>
+        /// <para>The ID of the member accounts in the resource folder (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
+        /// <summary>
+        /// <para>The days of the week to perform scans. A number represents a day of the week.</para>
         /// </summary>
         [NameInMap("ScanDayList")]
         [Validation(Required=false)]
         public List<int?> ScanDayList { get; set; }
 
         /// <summary>
-        /// <para>The service source. Valid values:</para>
+        /// <para>The business source. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>OSS</b>: OSS.</description></item>
         /// <item><description><b>NAS</b>: NAS.</description></item>

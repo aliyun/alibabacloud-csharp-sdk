@@ -83,7 +83,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public long? Assigned { get; set; }
 
                 /// <summary>
-                /// <para>The purchased number of cloud platform configuration check scans. Unit: scans per month.</para>
+                /// <para>The purchased cloud platform configuration check scan quota. Unit: scans per month.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>180000</para>
@@ -93,7 +93,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public long? Count { get; set; }
 
                 /// <summary>
-                /// <para>The used number of cloud platform configuration check scans. Unit: scans per month.</para>
+                /// <para>The used cloud platform configuration check scan quota. Unit: scans per month.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>31569</para>
@@ -135,7 +135,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public long? Count { get; set; }
 
                 /// <summary>
-                /// <para>The number of used authorized instances for cloud platform configuration checks.</para>
+                /// <para>The used authorized instance quota for cloud platform configuration checks.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -174,7 +174,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public long? Count { get; set; }
 
                 /// <summary>
-                /// <para>The used number of cloud honeypot authorizations.</para>
+                /// <para>The used honeypot authorization quota.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>9</para>
@@ -237,7 +237,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The purchase type of the instance. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>0</b>: Self-purchased.</description></item>
+            /// <item><description><b>0</b>: Purchased directly.</description></item>
             /// <item><description><b>1</b>: Allocated.</description></item>
             /// </list>
             /// 
@@ -256,7 +256,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public ListMultiUserInstancesResponseBodyDaInstanceRaspCapacity RaspCapacity { get; set; }
             public class ListMultiUserInstancesResponseBodyDaInstanceRaspCapacity : TeaModel {
                 /// <summary>
-                /// <para>The allocated number of application protection instances. Unit: instances per month.</para>
+                /// <para>The allocated application protection quota. Unit: quotas per month.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -266,7 +266,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public long? Assigned { get; set; }
 
                 /// <summary>
-                /// <para>The purchased number of application protection instances. Unit: instances per month.</para>
+                /// <para>The purchased application protection quota. Unit: quotas per month.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>7</para>
@@ -276,7 +276,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public long? Count { get; set; }
 
                 /// <summary>
-                /// <para>The used number of application protection instances. Unit: instances per month.</para>
+                /// <para>The used application protection quota. Unit: quotas per month.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>6</para>
@@ -315,7 +315,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public long? Count { get; set; }
 
                 /// <summary>
-                /// <para>The used number of malicious file detection SDK authorizations.</para>
+                /// <para>The used malicious file detection SDK authorization quota.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -419,14 +419,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             }
 
             /// <summary>
-            /// <para>The usage and allocation of threat analysis and response log ingestion traffic for the administrator account.</para>
+            /// <para>The usage and allocation of log ingestion traffic for threat analysis and response in the administrator account.</para>
             /// </summary>
             [NameInMap("ThreatAnalysisFlow")]
             [Validation(Required=false)]
             public ListMultiUserInstancesResponseBodyDaInstanceThreatAnalysisFlow ThreatAnalysisFlow { get; set; }
             public class ListMultiUserInstancesResponseBodyDaInstanceThreatAnalysisFlow : TeaModel {
                 /// <summary>
-                /// <para>The allocated threat analysis and response log ingestion traffic. Unit: GB per day.</para>
+                /// <para>The allocated log ingestion traffic for threat analysis and response. Unit: GB/day.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -436,7 +436,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public long? Assigned { get; set; }
 
                 /// <summary>
-                /// <para>The purchased threat analysis and response log ingestion traffic. Unit: GB per day.</para>
+                /// <para>The purchased log ingestion traffic for threat analysis and response. Unit: GB/day.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>300</para>
@@ -446,7 +446,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public long? Count { get; set; }
 
                 /// <summary>
-                /// <para>The used log ingestion traffic for CTDR. Unit: GB per day.</para>
+                /// <para>The used log ingestion traffic for threat analysis and response. Unit: GB per day.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -460,8 +460,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The user type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>Administrator user</b>: 1.</description></item>
-            /// <item><description><b>Regular user</b>: 2.</description></item>
+            /// <item><description><b>1</b>: Administrator.</description></item>
+            /// <item><description><b>2</b>: Regular user.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -500,9 +500,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 /// <summary>
                 /// <para>The authorization type consumed during binding. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>ASSET: Consumes instance authorizations.</description></item>
+                /// <item><description>ASSET: Consumes asset authorizations.</description></item>
                 /// <item><description>CORE: Consumes core authorizations.</description></item>
-                /// <item><description>ASSET_AND_CORE: Consumes both instance and core authorizations.</description></item>
+                /// <item><description>ASSET_AND_CORE: Consumes both asset and core authorizations.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -520,7 +520,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public ListMultiUserInstancesResponseBodyDaInstanceVersionSummaryCoreCount CoreCount { get; set; }
                 public class ListMultiUserInstancesResponseBodyDaInstanceVersionSummaryCoreCount : TeaModel {
                     /// <summary>
-                    /// <para>The allocated number of authorized cores.</para>
+                    /// <para>The assigned authorized core quota.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>4</para>
@@ -540,7 +540,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                     public long? Count { get; set; }
 
                     /// <summary>
-                    /// <para>The used number of authorized cores.</para>
+                    /// <para>The used authorized core quota.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>68</para>
@@ -559,7 +559,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public ListMultiUserInstancesResponseBodyDaInstanceVersionSummaryEcsCount EcsCount { get; set; }
                 public class ListMultiUserInstancesResponseBodyDaInstanceVersionSummaryEcsCount : TeaModel {
                     /// <summary>
-                    /// <para>The allocated number of purchased authorized servers.</para>
+                    /// <para>The allocated quota of purchased authorized servers.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>3</para>
@@ -612,14 +612,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             }
 
             /// <summary>
-            /// <para>The usage and allocation of tamper-proofing authorizations for the administrator account.</para>
+            /// <para>The usage and allocation of web tamper-proofing authorizations for the administrator account.</para>
             /// </summary>
             [NameInMap("WebLockCapacity")]
             [Validation(Required=false)]
             public ListMultiUserInstancesResponseBodyDaInstanceWebLockCapacity WebLockCapacity { get; set; }
             public class ListMultiUserInstancesResponseBodyDaInstanceWebLockCapacity : TeaModel {
                 /// <summary>
-                /// <para>The number of allocated tamper-proofing authorizations.</para>
+                /// <para>The number of allocated web tamper-proofing authorizations.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -629,7 +629,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public long? Assigned { get; set; }
 
                 /// <summary>
-                /// <para>The number of purchased tamper-proofing authorizations.</para>
+                /// <para>The number of purchased web tamper-proofing authorizations.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>5</para>
@@ -639,7 +639,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public long? Count { get; set; }
 
                 /// <summary>
-                /// <para>The number of used tamper-proofing authorizations.</para>
+                /// <para>The number of used web tamper-proofing authorizations.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>3</para>
@@ -660,7 +660,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public ListMultiUserInstancesResponseBodyPageInfo PageInfo { get; set; }
         public class ListMultiUserInstancesResponseBodyPageInfo : TeaModel {
             /// <summary>
-            /// <para>The current page number for paged query and paging.</para>
+            /// <para>The current page number for paging in a paged query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -670,7 +670,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? CurrentPage { get; set; }
 
             /// <summary>
-            /// <para>The number of entries returned per batch.</para>
+            /// <para>The number of entries returned per query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1000</para>
@@ -680,7 +680,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? MaxResults { get; set; }
 
             /// <summary>
-            /// <para>The NextToken value returned for pagination.</para>
+            /// <para>The next token used to query the next page.</para>
             /// 
             /// <b>Example:</b>
             /// <para>B604532DEF982B875E8360A6EFA3B***</para>
@@ -690,7 +690,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string NextToken { get; set; }
 
             /// <summary>
-            /// <para>The maximum number of entries per page for paged query and paging.</para>
+            /// <para>The maximum number of entries per page for paging in a paged query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -712,7 +712,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request. This unique identifier is generated by Alibaba Cloud for the request and can be used to troubleshoot issues.</para>
+        /// <para>The ID of the request. This unique identifier is generated by Alibaba Cloud for the request and can be used for troubleshooting.</para>
         /// 
         /// <b>Example:</b>
         /// <para>88F2A6CD-E500-5038-B992-0107B99AA88C</para>
@@ -739,7 +739,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? AliUid { get; set; }
 
             /// <summary>
-            /// <para>The anti-ransomware capacity usage of the member accounts.</para>
+            /// <para>The usage of the anti-ransomware capacity for the member accounts.</para>
             /// </summary>
             [NameInMap("AntiRansomwareCapacity")]
             [Validation(Required=false)]
@@ -768,14 +768,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             }
 
             /// <summary>
-            /// <para>The cloud platform configuration check scan usage of the member accounts.</para>
+            /// <para>The usage of the cloud platform configuration check scan quota for the member accounts.</para>
             /// </summary>
             [NameInMap("CspmCapacity")]
             [Validation(Required=false)]
             public ListMultiUserInstancesResponseBodySaleInstanceListCspmCapacity CspmCapacity { get; set; }
             public class ListMultiUserInstancesResponseBodySaleInstanceListCspmCapacity : TeaModel {
                 /// <summary>
-                /// <para>The allocated number of cloud platform configuration check scans. Unit: scans per month.</para>
+                /// <para>The allocated cloud platform configuration check scan quota. Unit: scans per month.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -785,7 +785,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public long? Count { get; set; }
 
                 /// <summary>
-                /// <para>The used number of cloud platform configuration check scans. Unit: scans per month.</para>
+                /// <para>The used cloud platform configuration check scan quota. Unit: scans per month.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -807,7 +807,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public ListMultiUserInstancesResponseBodySaleInstanceListCspmInstanceCapacity CspmInstanceCapacity { get; set; }
             public class ListMultiUserInstancesResponseBodySaleInstanceListCspmInstanceCapacity : TeaModel {
                 /// <summary>
-                /// <para>The number of authorized instances for cloud platform configuration checks.</para>
+                /// <para>The authorized instance quota for cloud platform configuration checks.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -817,7 +817,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public long? Count { get; set; }
 
                 /// <summary>
-                /// <para>The number of used authorized instances for cloud platform configuration checks.</para>
+                /// <para>The used authorized instance quota for cloud platform configuration checks.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -829,14 +829,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             }
 
             /// <summary>
-            /// <para>The cloud honeypot authorization usage of the member accounts.</para>
+            /// <para>The usage of the honeypot authorization quota for the member accounts.</para>
             /// </summary>
             [NameInMap("HoneypotCapacity")]
             [Validation(Required=false)]
             public ListMultiUserInstancesResponseBodySaleInstanceListHoneypotCapacity HoneypotCapacity { get; set; }
             public class ListMultiUserInstancesResponseBodySaleInstanceListHoneypotCapacity : TeaModel {
                 /// <summary>
-                /// <para>The allocated number of cloud honeypot authorizations.</para>
+                /// <para>The allocated honeypot authorization quota.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -846,7 +846,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public long? Count { get; set; }
 
                 /// <summary>
-                /// <para>The used number of cloud honeypot authorizations.</para>
+                /// <para>The used honeypot authorization quota.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -858,14 +858,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             }
 
             /// <summary>
-            /// <para>The image scan authorization usage of the member accounts.</para>
+            /// <para>The usage of the image scan authorization quota for the member accounts.</para>
             /// </summary>
             [NameInMap("ImageScanCapacity")]
             [Validation(Required=false)]
             public ListMultiUserInstancesResponseBodySaleInstanceListImageScanCapacity ImageScanCapacity { get; set; }
             public class ListMultiUserInstancesResponseBodySaleInstanceListImageScanCapacity : TeaModel {
                 /// <summary>
-                /// <para>The allocated number of image scan authorizations.</para>
+                /// <para>The allocated image scan authorization quota.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -875,7 +875,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public long? Count { get; set; }
 
                 /// <summary>
-                /// <para>The used number of image scan authorizations.</para>
+                /// <para>The used image scan authorization quota.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -899,7 +899,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The purchase type of the instance. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>0</b>: Self-purchased.</description></item>
+            /// <item><description><b>0</b>: Purchased directly.</description></item>
             /// <item><description><b>1</b>: Allocated.</description></item>
             /// </list>
             /// 
@@ -911,14 +911,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? InstancePurchaseType { get; set; }
 
             /// <summary>
-            /// <para>The application protection usage of the member accounts.</para>
+            /// <para>The usage of the application protection quota for the member accounts.</para>
             /// </summary>
             [NameInMap("RaspCapacity")]
             [Validation(Required=false)]
             public ListMultiUserInstancesResponseBodySaleInstanceListRaspCapacity RaspCapacity { get; set; }
             public class ListMultiUserInstancesResponseBodySaleInstanceListRaspCapacity : TeaModel {
                 /// <summary>
-                /// <para>The allocated number of application protection instances. Unit: instances per month.</para>
+                /// <para>The allocated application protection quota. Unit: quotas per month.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -928,7 +928,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public long? Count { get; set; }
 
                 /// <summary>
-                /// <para>The used number of application protection instances. Unit: instances per month.</para>
+                /// <para>The used application protection quota. Unit: quotas per month.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -940,14 +940,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             }
 
             /// <summary>
-            /// <para>The malicious file detection SDK authorization usage of the member accounts.</para>
+            /// <para>The usage of the malicious file detection SDK authorization quota for the member accounts.</para>
             /// </summary>
             [NameInMap("SdkCapacity")]
             [Validation(Required=false)]
             public ListMultiUserInstancesResponseBodySaleInstanceListSdkCapacity SdkCapacity { get; set; }
             public class ListMultiUserInstancesResponseBodySaleInstanceListSdkCapacity : TeaModel {
                 /// <summary>
-                /// <para>The allocated number of malicious file detection SDK authorizations.</para>
+                /// <para>The allocated malicious file detection SDK authorization quota.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -957,7 +957,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public long? Count { get; set; }
 
                 /// <summary>
-                /// <para>The used number of malicious file detection SDK authorizations.</para>
+                /// <para>The used malicious file detection SDK authorization quota.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -969,7 +969,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             }
 
             /// <summary>
-            /// <para>The log storage capacity usage of the member accounts.</para>
+            /// <para>The usage of the log storage capacity for the member accounts.</para>
             /// </summary>
             [NameInMap("SlsCapacity")]
             [Validation(Required=false)]
@@ -1012,7 +1012,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? Status { get; set; }
 
             /// <summary>
-            /// <para>The threat analysis capacity usage of the member accounts.</para>
+            /// <para>The usage of the threat analysis capacity for the member accounts.</para>
             /// </summary>
             [NameInMap("ThreatAnalysisCapacity")]
             [Validation(Required=false)]
@@ -1041,14 +1041,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             }
 
             /// <summary>
-            /// <para>The Cloud Threat Detection and Response (CTDR) log ingestion traffic usage of the member accounts.</para>
+            /// <para>The usage of the log ingestion traffic for threat analysis and response for the member accounts.</para>
             /// </summary>
             [NameInMap("ThreatAnalysisFlow")]
             [Validation(Required=false)]
             public ListMultiUserInstancesResponseBodySaleInstanceListThreatAnalysisFlow ThreatAnalysisFlow { get; set; }
             public class ListMultiUserInstancesResponseBodySaleInstanceListThreatAnalysisFlow : TeaModel {
                 /// <summary>
-                /// <para>The allocated log ingestion traffic for CTDR. Unit: GB per day.</para>
+                /// <para>The allocated log ingestion traffic for threat analysis and response. Unit: GB per day.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -1058,7 +1058,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public long? Count { get; set; }
 
                 /// <summary>
-                /// <para>The used log ingestion traffic for CTDR. Unit: GB per day.</para>
+                /// <para>The used log ingestion traffic for threat analysis and response. Unit: GB per day.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -1072,8 +1072,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The user type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>Administrator user</b>: 1.</description></item>
-            /// <item><description><b>Regular user</b>: 2.</description></item>
+            /// <item><description><b>1</b>: Administrator.</description></item>
+            /// <item><description><b>2</b>: Regular user.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -1084,14 +1084,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? UserType { get; set; }
 
             /// <summary>
-            /// <para>The Security Center edition of the member accounts. Valid values:</para>
+            /// <para>The Security Center edition of the member accounts. Valid values:  </para>
             /// <list type="bullet">
-            /// <item><description><b>1</b>: Free Edition.</description></item>
+            /// <item><description><b>1</b>: Free Edition. </description></item>
             /// <item><description><b>3</b>: Enterprise Edition.</description></item>
             /// <item><description><b>5</b>: Premium Edition.</description></item>
-            /// <item><description><b>6</b>: Anti-virus Edition.</description></item>
-            /// <item><description><b>7</b>: Ultimate Edition.</description></item>
-            /// <item><description><b>8</b>: Multi-edition.</description></item>
+            /// <item><description><b>6</b>: Anti-virus Edition.    </description></item>
+            /// <item><description><b>7</b>: Ultimate Edition.   </description></item>
+            /// <item><description><b>8</b>: Multi-edition.   </description></item>
             /// <item><description><b>10</b>: Value-added services only.</description></item>
             /// </list>
             /// 
@@ -1114,7 +1114,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 /// <list type="bullet">
                 /// <item><description><b>ASSET</b>: Consumes the authorized server quota.</description></item>
                 /// <item><description><b>CORE</b>: Consumes the authorized core quota.</description></item>
-                /// <item><description><b>ASSET_AND_CORE</b>: Consumes both the authorized server and core quotas.</description></item>
+                /// <item><description><b>ASSET_AND_CORE</b>: Consumes both the authorized server quota and the authorized core quota.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -1125,14 +1125,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string AuthBindType { get; set; }
 
                 /// <summary>
-                /// <para>The authorization usage of the authorized cores for the member accounts.</para>
+                /// <para>The usage of the authorization core quota for the member accounts.</para>
                 /// </summary>
                 [NameInMap("CoreCount")]
                 [Validation(Required=false)]
                 public ListMultiUserInstancesResponseBodySaleInstanceListVersionSummaryCoreCount CoreCount { get; set; }
                 public class ListMultiUserInstancesResponseBodySaleInstanceListVersionSummaryCoreCount : TeaModel {
                     /// <summary>
-                    /// <para>The allocated number of authorized cores.</para>
+                    /// <para>The assigned authorized core quota.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>0</para>
@@ -1142,7 +1142,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                     public long? Assigned { get; set; }
 
                     /// <summary>
-                    /// <para>The allocated number of authorized cores.</para>
+                    /// <para>The allocated authorized core quota.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>4</para>
@@ -1152,7 +1152,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                     public long? Count { get; set; }
 
                     /// <summary>
-                    /// <para>The used number of authorized cores.</para>
+                    /// <para>The used authorized core quota.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>0</para>
@@ -1164,14 +1164,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 }
 
                 /// <summary>
-                /// <para>The authorization usage of the authorized servers for the member accounts.</para>
+                /// <para>The usage of the authorization server quota for the member accounts.</para>
                 /// </summary>
                 [NameInMap("EcsCount")]
                 [Validation(Required=false)]
                 public ListMultiUserInstancesResponseBodySaleInstanceListVersionSummaryEcsCount EcsCount { get; set; }
                 public class ListMultiUserInstancesResponseBodySaleInstanceListVersionSummaryEcsCount : TeaModel {
                     /// <summary>
-                    /// <para>The allocated number of purchased authorized servers.</para>
+                    /// <para>The allocated quota of purchased authorized servers.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>0</para>
@@ -1181,7 +1181,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                     public long? Assigned { get; set; }
 
                     /// <summary>
-                    /// <para>The allocated number of authorized servers.</para>
+                    /// <para>The allocated authorized server quota.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>0</para>
@@ -1191,7 +1191,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                     public long? Count { get; set; }
 
                     /// <summary>
-                    /// <para>The used number of authorized servers.</para>
+                    /// <para>The used authorized server quota.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>0</para>
@@ -1203,14 +1203,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 }
 
                 /// <summary>
-                /// <para>The Security Center edition of the member accounts. Valid values:</para>
+                /// <para>The Security Center edition of the member accounts. Valid values:  </para>
                 /// <list type="bullet">
-                /// <item><description><b>1</b>: Free Edition.</description></item>
+                /// <item><description><b>1</b>: Free Edition. </description></item>
                 /// <item><description><b>3</b>: Enterprise Edition.</description></item>
                 /// <item><description><b>5</b>: Premium Edition.</description></item>
-                /// <item><description><b>6</b>: Anti-virus Edition.</description></item>
-                /// <item><description><b>7</b>: Ultimate Edition.</description></item>
-                /// <item><description><b>8</b>: Multi-edition.</description></item>
+                /// <item><description><b>6</b>: Anti-virus Edition.    </description></item>
+                /// <item><description><b>7</b>: Ultimate Edition.   </description></item>
+                /// <item><description><b>8</b>: Multi-edition.   </description></item>
                 /// <item><description><b>10</b>: Value-added services only.</description></item>
                 /// </list>
                 /// 
@@ -1224,14 +1224,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             }
 
             /// <summary>
-            /// <para>The web tamper proofing authorization usage of the member accounts.</para>
+            /// <para>The usage of the web tamper-proofing authorization quota for the member accounts.</para>
             /// </summary>
             [NameInMap("WebLockCapacity")]
             [Validation(Required=false)]
             public ListMultiUserInstancesResponseBodySaleInstanceListWebLockCapacity WebLockCapacity { get; set; }
             public class ListMultiUserInstancesResponseBodySaleInstanceListWebLockCapacity : TeaModel {
                 /// <summary>
-                /// <para>The allocated number of web tamper proofing authorizations.</para>
+                /// <para>The allocated web tamper-proofing authorization quota.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -1241,7 +1241,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public long? Count { get; set; }
 
                 /// <summary>
-                /// <para>The used number of web tamper proofing authorizations.</para>
+                /// <para>The used web tamper-proofing authorization quota.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>

@@ -12,8 +12,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The defense mode. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>block</b>: Blocks requests.</description></item>
-        /// <item><description><b>audit</b>: Generates alerts.</description></item>
+        /// <item><description><b>block</b>: Block.</description></item>
+        /// <item><description><b>audit</b>: Alert.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -36,9 +36,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Dir { get; set; }
 
         /// <summary>
-        /// <para>The directory that does not require web tamper-proofing (excluded directory).</para>
+        /// <para>The directory to exclude from web tamper-proofing.</para>
         /// <remarks>
-        /// <para>If the defense pattern <b>Mode</b> is set to <b>blacklist</b>, you must configure this parameter.</para>
+        /// <para>You must configure this parameter when the defense pattern <b>Mode</b> is set to <b>blacklist</b>.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -49,9 +49,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string ExclusiveDir { get; set; }
 
         /// <summary>
-        /// <para>The files that do not require web tamper-proofing (excluded files).</para>
+        /// <para>The files to exclude from web tamper-proofing.</para>
         /// <remarks>
-        /// <para>If the defense pattern <b>Mode</b> is set to <b>blacklist</b>, you must configure this parameter.</para>
+        /// <para>You must configure this parameter when the defense pattern <b>Mode</b> is set to <b>blacklist</b>.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -62,7 +62,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string ExclusiveFile { get; set; }
 
         /// <summary>
-        /// <para>The file types that do not require web tamper-proofing (excluded file types). Separate multiple file types with a semicolon. Valid values:</para>
+        /// <para>The file types to exclude from web tamper-proofing. Separate multiple file types with semicolons. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>php</description></item>
         /// <item><description>jsp</description></item>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <item><description>png</description></item>
         /// </list>
         /// <remarks>
-        /// <para>If the defense pattern <b>Mode</b> is set to <b>blacklist</b>, you must configure this parameter.</para>
+        /// <para>You must configure this parameter when the defense pattern <b>Mode</b> is set to <b>blacklist</b>.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -91,9 +91,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string ExclusiveFileType { get; set; }
 
         /// <summary>
-        /// <para>The files that require protection.</para>
+        /// <para>The files to protect.</para>
         /// <remarks>
-        /// <para>If the defense pattern <b>Mode</b> is set to <b>whitelist</b>, you must configure this parameter.</para>
+        /// <para>You must configure this parameter when the defense pattern <b>Mode</b> is set to <b>whitelist</b>.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -104,7 +104,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string InclusiveFile { get; set; }
 
         /// <summary>
-        /// <para>The file types that require web tamper-proofing. Separate multiple file types with a semicolon. Valid values:</para>
+        /// <para>The file types that require web tamper-proofing. Separate multiple file types with semicolons. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>php</description></item>
         /// <item><description>jsp</description></item>
@@ -122,7 +122,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <item><description>png</description></item>
         /// </list>
         /// <remarks>
-        /// <para>If the defense pattern <b>Mode</b> is set to <b>whitelist</b>, you must configure this parameter.</para>
+        /// <para>You must configure this parameter when the defense pattern <b>Mode</b> is set to <b>whitelist</b>.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -158,10 +158,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string LocalBackupDir { get; set; }
 
         /// <summary>
-        /// <para>The protection mode of the directory. Valid values:</para>
+        /// <para>The protection mode for the directory. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>whitelist</b>: Whitelist mode. Protects the added protected directories and file types.</description></item>
-        /// <item><description><b>blacklist</b>: Blacklist mode. Protects all subdirectories, file types, and specified files under the added protected directory that are not excluded.</description></item>
+        /// <item><description><b>blacklist</b>: Blacklist mode. Protects all non-excluded subdirectories, file types, and specified files under the added protected directory.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -172,7 +172,20 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Mode { get; set; }
 
         /// <summary>
-        /// <para>The source IP address.</para>
+        /// <para>The ID of the member account in the resource directory (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
+        /// <summary>
+        /// <para>The IP address of the access source.</para>
         /// 
         /// <b>Example:</b>
         /// <para>39.170.XX.XX</para>

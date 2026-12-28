@@ -19,14 +19,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The asset type. Valid values:  </para>
             /// <list type="bullet">
-            /// <item><description><b>0</b>: Elastic Compute Service (ECS) server.</description></item>
-            /// <item><description><b>1</b>: Server Load Balancer (SLB).</description></item>
-            /// <item><description><b>2</b>: NAT gateway.</description></item>
-            /// <item><description><b>3</b>: ApsaraDB RDS database.</description></item>
-            /// <item><description><b>4</b>: ApsaraDB for MongoDB database.</description></item>
-            /// <item><description><b>5</b>: ApsaraDB for Redis database.</description></item>
-            /// <item><description><b>6</b>: container image.</description></item>
-            /// <item><description><b>7</b>: container.</description></item>
+            /// <item><description><b>0</b>: Elastic Compute Service (ECS) server</description></item>
+            /// <item><description><b>1</b>: Server Load Balancer (SLB)</description></item>
+            /// <item><description><b>2</b>: NAT gateway</description></item>
+            /// <item><description><b>3</b>: RDS database</description></item>
+            /// <item><description><b>4</b>: MongoDB database</description></item>
+            /// <item><description><b>5</b>: Redis database</description></item>
+            /// <item><description><b>6</b>: Container image</description></item>
+            /// <item><description><b>7</b>: Container</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string AssetType { get; set; }
 
             /// <summary>
-            /// <para>The timestamp when the asset authorization was bound, in milliseconds.</para>
+            /// <para>The timestamp when the asset authorization was bound. Unit: milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1627974044000</para>
@@ -49,11 +49,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The authorization version of the asset. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>1</b>: Free Edition (unauthorized).</description></item>
-            /// <item><description><b>6</b>: Anti-virus Edition.</description></item>
-            /// <item><description><b>5</b>: Advanced Edition.</description></item>
-            /// <item><description><b>3</b>: Enterprise Edition.</description></item>
-            /// <item><description><b>7</b>: Ultimate Edition.</description></item>
+            /// <item><description><b>1</b>: Free Edition (unauthorized)</description></item>
+            /// <item><description><b>6</b>: Anti-virus Edition</description></item>
+            /// <item><description><b>5</b>: Advanced Edition</description></item>
+            /// <item><description><b>3</b>: Enterprise Edition</description></item>
+            /// <item><description><b>7</b>: Ultimate Edition</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -82,7 +82,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <list type="bullet">
             /// <item><description><b>pause</b>: Protection paused.</description></item>
             /// <item><description><b>online</b>: Protected.</description></item>
-            /// <item><description><b>offline</b>: Not protected.</description></item>
+            /// <item><description><b>offline</b>: Unprotected.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -93,13 +93,13 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string ClientStatus { get; set; }
 
             /// <summary>
-            /// <para>The sub-status of the client on the instance. Valid values:</para>
+            /// <para>The sub-status of the agent on the instance. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>online</b>: Online. The Security Center agent is <b>enabled</b>.</description></item>
-            /// <item><description><b>offline</b>: Offline. The Security Center agent is <b>disabled</b>.</description></item>
-            /// <item><description><b>pause</b>: Paused. The Security Center agent is in <b>protection paused</b> state.</description></item>
-            /// <item><description><b>uninstalled</b>: Not installed. The Security Center agent is <b>not installed</b>.</description></item>
-            /// <item><description><b>stopped</b>: Server shut down. The Security Center agent is in <b>server shut down</b> state.</description></item>
+            /// <item><description><b>online</b>: Online. This indicates that the Security Center agent on the asset is <b>enabled</b>.</description></item>
+            /// <item><description><b>offline</b>: Offline. This indicates that the Security Center agent on the asset is <b>disabled</b>.</description></item>
+            /// <item><description><b>pause</b>: Paused. This indicates that the Security Center agent on the asset is <b>paused for protection</b>.</description></item>
+            /// <item><description><b>uninstalled</b>: Uninstalled. This indicates that the Security Center agent is <b>not installed</b> on the asset.</description></item>
+            /// <item><description><b>stopped</b>: Stopped. This indicates that the server where the asset resides is <b>shut down</b>.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -140,7 +140,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string CpuInfo { get; set; }
 
             /// <summary>
-            /// <para>The timestamp when Security Center recorded the asset information, in milliseconds.</para>
+            /// <para>The timestamp when Security Center recorded the current asset information. Unit: milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1603863599000</para>
@@ -150,14 +150,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The list of disk information.</para>
+            /// <para>The disk information list.</para>
             /// </summary>
             [NameInMap("DiskInfoList")]
             [Validation(Required=false)]
             public List<GetAssetDetailByUuidResponseBodyAssetDetailDiskInfoList> DiskInfoList { get; set; }
             public class GetAssetDetailByUuidResponseBodyAssetDetailDiskInfoList : TeaModel {
                 /// <summary>
-                /// <para>The name of the disk.</para>
+                /// <para>The disk name.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>/dev/vda1</para>
@@ -167,7 +167,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string DiskName { get; set; }
 
                 /// <summary>
-                /// <para>The total disk capacity, in GB.</para>
+                /// <para>The total capacity of the disk. Unit: GB.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>40</para>
@@ -177,7 +177,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public long? TotalSize { get; set; }
 
                 /// <summary>
-                /// <para>The total disk capacity, in bytes.</para>
+                /// <para>The total capacity of the disk. Unit: bytes.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>42140479488</para>
@@ -187,7 +187,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public long? TotalSizeByte { get; set; }
 
                 /// <summary>
-                /// <para>The used disk capacity, in GB.</para>
+                /// <para>The used capacity of the disk. Unit: GB.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2</para>
@@ -197,7 +197,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public long? UseSize { get; set; }
 
                 /// <summary>
-                /// <para>The used disk capacity, in bytes.</para>
+                /// <para>The used capacity of the disk. Unit: bytes.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2998996992</para>
@@ -211,8 +211,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>Indicates whether the asset is an Alibaba Cloud asset. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>0</b>: Alibaba Cloud asset.</description></item>
-            /// <item><description><b>1</b>: Non-Alibaba Cloud asset.</description></item>
+            /// <item><description><b>0</b>: Alibaba Cloud asset</description></item>
+            /// <item><description><b>1</b>: Non-Alibaba Cloud asset</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -283,7 +283,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string IntranetIp { get; set; }
 
             /// <summary>
-            /// <para>The IP address assigned by ECS.</para>
+            /// <para>The IP address assigned to the ECS instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>120.47.XX.XX</para>
@@ -293,7 +293,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Ip { get; set; }
 
             /// <summary>
-            /// <para>The list of IP addresses of the server.</para>
+            /// <para>The IP addresses of the server.</para>
             /// </summary>
             [NameInMap("IpList")]
             [Validation(Required=false)]
@@ -317,7 +317,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public List<string> MacList { get; set; }
 
             /// <summary>
-            /// <para>The memory size, in GB.</para>
+            /// <para>The memory size. Unit: GB.</para>
             /// 
             /// <b>Example:</b>
             /// <para>16</para>
@@ -327,7 +327,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? Mem { get; set; }
 
             /// <summary>
-            /// <para>The memory size, in MB.</para>
+            /// <para>The memory size. Unit: MB.</para>
             /// 
             /// <b>Example:</b>
             /// <para>16384</para>
@@ -347,7 +347,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Os { get; set; }
 
             /// <summary>
-            /// <para>The operating system version and architecture of the server.</para>
+            /// <para>The bit version of the operating system on the server.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Linux 64bit</para>
@@ -357,7 +357,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string OsDetail { get; set; }
 
             /// <summary>
-            /// <para>The operating system name of the server.</para>
+            /// <para>The name of the server operating system.</para>
             /// 
             /// <b>Example:</b>
             /// <para>CentOS  7.4 64bit</para>
@@ -407,7 +407,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string SysInfo { get; set; }
 
             /// <summary>
-            /// <para>The tag of the server.</para>
+            /// <para>The tags of the server.</para>
             /// 
             /// <b>Example:</b>
             /// <para>InternetIp</para>
@@ -429,7 +429,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The name of the account to which the AccessKey pair belongs.</para>
             /// <remarks>
-            /// <para>This parameter is returned only for third-party host assets. If the value is empty, this parameter is not returned.</para>
+            /// <para>This parameter is returned only for third-party host assets. If the value of this parameter is empty, it is not returned.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -452,7 +452,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The request ID, which is a unique identifier generated by Alibaba Cloud for the request. You can use this ID to troubleshoot issues.</para>
+        /// <para>The ID of the request. The ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>4892B68B-47BC-5E56-B327-9C2ACC6C1C09</para>

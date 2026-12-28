@@ -10,6 +10,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class InstallAegisForLingjunRequest : TeaModel {
         /// <summary>
+        /// <para>The ID of the member accounts (Alibaba Cloud account) in the resource folder.</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain the value of this parameter.</para>
+        /// </remarks>
+        /// 
         /// <b>Example:</b>
         /// <para>127608589417****</para>
         /// </summary>
@@ -18,7 +23,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? ResourceDirectoryAccountId { get; set; }
 
         /// <summary>
-        /// <para>The list of UUIDs that uniquely identify the Lingjun bare metal instances.</para>
+        /// <para>The list of UUIDs that uniquely identify Lingjun bare metal instances.</para>
         /// </summary>
         [NameInMap("Uuids")]
         [Validation(Required=false)]

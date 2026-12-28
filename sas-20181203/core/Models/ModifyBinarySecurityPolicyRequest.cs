@@ -21,7 +21,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Clusters { get; set; }
 
         /// <summary>
-        /// <para>The policy name. This parameter is required. If it is not specified, the service returns an InvalidParam error (HTTP 400).</para>
+        /// <para>The policy name.</para>
+        /// <para>This parameter is required. If this parameter is not specified, the service returns InvalidParam (HTTP 400).</para>
         /// 
         /// <b>Example:</b>
         /// <para>test-policy-04-11</para>
@@ -46,7 +47,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Policy { get; set; }
 
         /// <summary>
-        /// <para>The remark. This parameter is required. If it is not specified, the service returns an InvalidParam error (HTTP 400).</para>
+        /// <para>The remark.</para>
+        /// <para>This parameter is required. If this parameter is not specified, the service returns InvalidParam (HTTP 400).</para>
         /// 
         /// <b>Example:</b>
         /// <para>Remark</para>
@@ -56,6 +58,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Remark { get; set; }
 
         /// <summary>
+        /// <para>The ID of the member accounts in the resource folder (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
         /// <b>Example:</b>
         /// <para>127608589417****</para>
         /// </summary>
@@ -83,7 +90,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <item><description><b>enabled</b>: enables the mitigation policies.</description></item>
         /// <item><description><b>disabled</b>: disables the mitigation policies.</description></item>
         /// </list>
-        /// <para>This parameter is required. If it is not specified, the service returns an InvalidParam error (HTTP 400).</para>
+        /// <para>This parameter is required. If this parameter is not specified, the service returns InvalidParam (HTTP 400).</para>
         /// 
         /// <b>Example:</b>
         /// <para>enabled</para>

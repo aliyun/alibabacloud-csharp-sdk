@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ModifySasContainerWebDefenseRuleRequest : TeaModel {
         /// <summary>
-        /// <para>The list of defense paths for the rule. This parameter is required. If it is not provided, the service returns an HTTP 400 error with the error code -101.</para>
+        /// <para>The list of defense paths for the rule. This parameter is required. If it is not provided, the service returns HTTP 400 with error code -101.</para>
         /// </summary>
         [NameInMap("PathConfDTOList")]
         [Validation(Required=false)]
@@ -83,9 +83,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string ExcludeFileType { get; set; }
 
             /// <summary>
-            /// <para>The Defense mode. Valid values:</para>
+            /// <para>The defense mode. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>0</b>: Basic pattern (whitelist). </description></item>
+            /// <item><description><b>0</b>: Basic pattern (whitelist).</description></item>
             /// <item><description><b>1</b>: Complex pattern (blacklist).</description></item>
             /// </list>
             /// <para>This parameter is required.</para>
@@ -128,13 +128,26 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? PathConfId { get; set; }
 
             /// <summary>
-            /// <para>The list of whitelisted processes.</para>
+            /// <para>The process whitelist.</para>
             /// </summary>
             [NameInMap("ProcessPathList")]
             [Validation(Required=false)]
             public List<string> ProcessPathList { get; set; }
 
         }
+
+        /// <summary>
+        /// <para>The ID of the member accounts in the resource folder, which is an Alibaba Cloud account.</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
 
         /// <summary>
         /// <para>The rule ID.</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DescribeTraceInfoNodeRequest : TeaModel {
         /// <summary>
-        /// <para>The event name.</para>
+        /// <para>The name of the event.</para>
         /// <remarks>
         /// <para>For more information about how to obtain this parameter, see <a href="~~DescribeSuspEvents~~">DescribeSuspEvents</a>.</para>
         /// </remarks>
@@ -23,7 +23,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string EventName { get; set; }
 
         /// <summary>
-        /// <para>The source identifier of the request. The value is fixed as sas.</para>
+        /// <para>The identifier of the request source. Set the value to sas.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string From { get; set; }
 
         /// <summary>
-        /// <para>The time when the event was first detected. The value is a UNIX timestamp in milliseconds.</para>
+        /// <para>The time when the event was first detected. The value is a UNIX timestamp. Unit: milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1635978934000</para>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? IncidentTime { get; set; }
 
         /// <summary>
-        /// <para>Specifies the language for the request and response messages. Default value: <b>zh</b>. Valid values:</para>
+        /// <para>Specifies the language of the request and response. Default value: <b>zh</b>. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>zh</b>: Chinese</description></item>
         /// <item><description><b>en</b>: English</description></item>
@@ -57,6 +57,15 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [Validation(Required=false)]
         public string Lang { get; set; }
 
+        /// <summary>
+        /// <para>The ID of the member account (Alibaba Cloud account) in the resource directory.</para>
+        /// <remarks>
+        /// <para>Invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
         [NameInMap("ResourceDirectoryAccountId")]
         [Validation(Required=false)]
         public long? ResourceDirectoryAccountId { get; set; }
@@ -72,10 +81,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string SourceIp { get; set; }
 
         /// <summary>
-        /// <para>The vertex type. You can obtain the value by calling the <a href="~~DescribeTraceInfoDetail~~">DescribeTraceInfoDetail</a> operation. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description><b>SAS_ASSET</b>: server asset. In this case, VertexId is the server UUID, which you can obtain by calling the DescribeCloudCenterInstances operation. If no security events exist in the account, you can also use this operation to obtain the VertexId.</description></item>
-        /// </list>
+        /// <para>The vertex type. You can obtain the value by calling the <a href="~~DescribeTraceInfoDetail~~">DescribeTraceInfoDetail</a> operation. Valid values include <b>SAS_ASSET</b>: server asset. In this case, VertexId is the UUID of the server, which can be obtained by calling the DescribeCloudCenterInstances operation. If no security events exist in the account, you can obtain VertexId by calling the DescribeCloudCenterInstances operation.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -98,7 +104,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 
         /// <summary>
         /// <para>The vertex ID.</para>
-        /// <para>If Type is set to SAS_ASSET, specify the server UUID and ensure that it is consistent with the Uuid parameter.</para>
+        /// <para>If Type is set to SAS_ASSET, specify the UUID of the server and ensure that it is consistent with the Uuid parameter.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

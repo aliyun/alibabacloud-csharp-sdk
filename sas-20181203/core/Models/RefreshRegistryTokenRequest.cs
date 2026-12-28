@@ -10,10 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class RefreshRegistryTokenRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the image repository.</para>
-        /// <remarks>
-        /// <para> You can call the <a href="~~PageImageRegistry~~">PageImageRegistry</a> operation to obtain the ID.</para>
-        /// </remarks>
+        /// <para>The image registry ID. You can call the <a href="~~PageImageRegistry~~">PageImageRegistry</a> operation to retrieve this parameter.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -22,6 +19,16 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [NameInMap("RegistryId")]
         [Validation(Required=false)]
         public long? RegistryId { get; set; }
+
+        /// <summary>
+        /// <para>The ID of the member account in the resource folder, which is an Alibaba Cloud account. You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to retrieve this parameter.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
 
     }
 

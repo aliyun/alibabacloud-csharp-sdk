@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The processing status result of the security alert event.</para>
+        /// <para>The processing status results of the security alert events.</para>
         /// </summary>
         [NameInMap("SecurityEventOperationStatusResponse")]
         [Validation(Required=false)]
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public List<DescribeSecurityEventOperationStatusResponseBodySecurityEventOperationStatusResponseSecurityEventOperationStatuses> SecurityEventOperationStatuses { get; set; }
             public class DescribeSecurityEventOperationStatusResponseBodySecurityEventOperationStatusResponseSecurityEventOperationStatuses : TeaModel {
                 /// <summary>
-                /// <para>The error code returned when the security alert event is processed.</para>
+                /// <para>The error code returned when processing the security alert event.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>ignore.Success</para>
@@ -54,11 +54,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string SecurityEventId { get; set; }
 
                 /// <summary>
-                /// <para>The processing status of the security alert. Valid values:</para>
+                /// <para>The processing status of the security alert.</para>
                 /// <list type="bullet">
                 /// <item><description><b>Processing</b>: The task is being processed.</description></item>
-                /// <item><description><b>Success</b>: The task is executed successfully.</description></item>
-                /// <item><description><b>Failed</b>: The task fails to be executed.</description></item>
+                /// <item><description><b>Success</b>: The task succeeded.</description></item>
+                /// <item><description><b>Failed</b>: The task failed.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -71,11 +71,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             }
 
             /// <summary>
-            /// <para>The status of the task that handles the security alert event. Valid values:</para>
+            /// <para>The status of the task that handles the security alert events.</para>
             /// <list type="bullet">
             /// <item><description><b>Processing</b>: The task is being processed.</description></item>
-            /// <item><description><b>Success</b>: The task is processed successfully.</description></item>
-            /// <item><description><b>Failure</b>: The task fails to be processed.</description></item>
+            /// <item><description><b>Success</b>: The task succeeded.</description></item>
+            /// <item><description><b>Failure</b>: The task failed.</description></item>
             /// <item><description><b>Pending</b>: The task is pending.</description></item>
             /// </list>
             /// 

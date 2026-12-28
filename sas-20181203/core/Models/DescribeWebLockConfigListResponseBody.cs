@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <para>The protection pattern. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>block</b>: Block</description></item>
-            /// <item><description><b>audit</b>: Alert</description></item>
+            /// <item><description><b>audit</b>: Alerting</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -41,9 +41,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Dir { get; set; }
 
             /// <summary>
-            /// <para>The directories excluded from tamper-proofing protection.</para>
+            /// <para>The directories excluded from web tamper-proofing.</para>
             /// <remarks>
-            /// <para>This parameter is returned when the protection pattern <b>Mode</b> is set to <b>blacklist</b>.</para>
+            /// <para>This parameter is returned only when the protection pattern <b>Mode</b> is set to <b>blacklist</b>.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -54,9 +54,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string ExclusiveDir { get; set; }
 
             /// <summary>
-            /// <para>The files excluded from tamper-proofing protection.</para>
+            /// <para>The files excluded from web tamper-proofing.</para>
             /// <remarks>
-            /// <para>This parameter is returned when the protection pattern <b>Mode</b> is set to <b>blacklist</b>.</para>
+            /// <para>This parameter is returned only when the protection pattern <b>Mode</b> is set to <b>blacklist</b>.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -67,9 +67,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string ExclusiveFile { get; set; }
 
             /// <summary>
-            /// <para>The file types excluded from tamper-proofing protection.</para>
+            /// <para>The file types excluded from web tamper-proofing.</para>
             /// <remarks>
-            /// <para>This parameter is returned when the protection pattern <b>Mode</b> is set to <b>blacklist</b>.</para>
+            /// <para>This parameter is returned only when the protection pattern <b>Mode</b> is set to <b>blacklist</b>.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -90,9 +90,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Id { get; set; }
 
             /// <summary>
-            /// <para>The files protected by tamper-proofing.</para>
+            /// <para>The files protected by web tamper-proofing.</para>
             /// <remarks>
-            /// <para>This parameter is returned when the protection pattern <b>Mode</b> is set to <b>whitelist</b>.</para>
+            /// <para>This parameter is returned only when the protection pattern <b>Mode</b> is set to <b>whitelist</b>.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -103,9 +103,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string InclusiveFile { get; set; }
 
             /// <summary>
-            /// <para>The file types protected by tamper-proofing.</para>
+            /// <para>The file types protected by web tamper-proofing.</para>
             /// <remarks>
-            /// <para>This parameter is returned when the protection pattern <b>Mode</b> is set to <b>whitelist</b>.</para>
+            /// <para>This parameter is returned only when the protection pattern <b>Mode</b> is set to <b>whitelist</b>.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -128,8 +128,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The web tamper-proofing protection pattern. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>whitelist</b>: Whitelist mode. Protects the added protected directories and file types.</description></item>
-            /// <item><description><b>blacklist</b>: Blacklist mode. Protects all non-excluded subdirectories, file types, and specified files under the added protected directory.</description></item>
+            /// <item><description><b>whitelist</b>: whitelist mode. Protects the added protected directories and file types.</description></item>
+            /// <item><description><b>blacklist</b>: blacklist mode. Protects all non-excluded subdirectories, file types, and specified files under the added protected directories.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

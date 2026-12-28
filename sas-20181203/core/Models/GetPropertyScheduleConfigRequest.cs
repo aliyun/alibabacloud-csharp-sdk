@@ -10,6 +10,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class GetPropertyScheduleConfigRequest : TeaModel {
         /// <summary>
+        /// <para>The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID.</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
         /// <b>Example:</b>
         /// <para>127608589417****</para>
         /// </summary>
@@ -18,7 +23,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? ResourceDirectoryAccountId { get; set; }
 
         /// <summary>
-        /// <para>The type of Asset Fingerprints for which the automatic collection frequency is configured. Valid values:</para>
+        /// <para>The type of the Asset Fingerprints for which the automatic collection frequency is configured. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>scheduler_port_period</b>: listening ports</description></item>
         /// <item><description><b>scheduler_process_period</b>: running processes</description></item>

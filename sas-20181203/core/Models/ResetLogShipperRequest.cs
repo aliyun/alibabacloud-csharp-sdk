@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ResetLogShipperRequest : TeaModel {
         /// <summary>
-        /// <para>The global data retention period in the hot storage tier.</para>
+        /// <para>The global retention period of data in the hot storage tier.</para>
         /// <remarks>
-        /// <para>Valid values: greater than or equal to 7 days and less than the log retention period.</para>
+        /// <para>The value must be greater than or equal to 7 days and less than the log retention period.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -23,7 +23,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? HotTtl { get; set; }
 
         /// <summary>
-        /// <para>The configuration information for log analysis in Security Center.</para>
+        /// <para>The configuration information of the log analysis feature in Security Center.</para>
         /// </summary>
         [NameInMap("LogMetaList")]
         [Validation(Required=false)]
@@ -43,9 +43,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string ConfigLogStore { get; set; }
 
             /// <summary>
-            /// <para>The data retention period in the hot storage tier of the Logstore.</para>
+            /// <para>The retention period of data in the hot storage tier of the Logstore.</para>
             /// <remarks>
-            /// <para>Valid values: greater than or equal to 7 days and less than the log retention period. Specifying the data retention period in the hot storage tier for a single Logstore overrides the global settings.</para>
+            /// <para>The value must be greater than or equal to 7 days and less than the log retention period. Specifying the retention period of data in the hot storage tier for a single Logstore overrides the global settings.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -58,8 +58,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The current enabling status. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>disabled</b>: The feature is disabled.</description></item>
-            /// <item><description><b>enabled</b>: The feature is enabled.</description></item>
+            /// <item><description><b>disabled</b>: Disabled.</description></item>
+            /// <item><description><b>enabled</b>: Enabled.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -83,6 +83,19 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? Ttl { get; set; }
 
         }
+
+        /// <summary>
+        /// <para>The ID of the member accounts in the resource folder (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain the value of this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
 
         /// <summary>
         /// <para>The global log retention period in days.</para>

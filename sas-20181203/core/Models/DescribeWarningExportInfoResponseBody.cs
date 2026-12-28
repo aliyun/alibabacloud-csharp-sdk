@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DescribeWarningExportInfoResponseBody : TeaModel {
         /// <summary>
-        /// <para>The number of exported baseline records.</para>
+        /// <para>The number of baseline records that have been exported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -20,7 +20,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? CurrentCount { get; set; }
 
         /// <summary>
-        /// <para>The status of the export task. Valid values:</para>
+        /// <para>The status of the export task.</para>
+        /// <para>Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>init</b>: The export is being initialized.</description></item>
         /// <item><description><b>exporting</b>: The export is in progress.</description></item>
@@ -65,7 +66,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Link { get; set; }
 
         /// <summary>
-        /// <para>The prompt message for the export result. Fixed value: <b>successful</b>, which indicates that the export succeeded.</para>
+        /// <para>The message about the export result. Fixed value: <b>successful</b>, which indicates that the export succeeded.</para>
         /// 
         /// <b>Example:</b>
         /// <para>successful</para>
@@ -75,7 +76,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The export progress percentage (%).</para>
+        /// <para>The export progress in percentage (%).</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>

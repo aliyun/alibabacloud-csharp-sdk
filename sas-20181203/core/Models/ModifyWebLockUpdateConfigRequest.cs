@@ -12,8 +12,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The defense mode. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>block</b>: Block.</description></item>
-        /// <item><description><b>audit</b>: Alert.</description></item>
+        /// <item><description><b>block</b>: block</description></item>
+        /// <item><description><b>audit</b>: alert</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -25,7 +25,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string DefenceMode { get; set; }
 
         /// <summary>
-        /// <para>The full path of the directory that you want to protect.</para>
+        /// <para>The protected directory, which is the full path of the directory that you want to protect.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -36,9 +36,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Dir { get; set; }
 
         /// <summary>
-        /// <para>The directory that does not require web tamper-proofing protection (excluded directory).</para>
+        /// <para>The directory that does not require web tamper-proofing (namely, the excluded directory).</para>
         /// <remarks>
-        /// <para>This parameter is required when the protection pattern <b>Mode</b> is set to <b>blacklist</b>.</para>
+        /// <para>If you set the defense pattern <b>Mode</b> to <b>blacklist</b>, you must configure this parameter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -49,9 +49,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string ExclusiveDir { get; set; }
 
         /// <summary>
-        /// <para>The file that does not require web tamper-proofing protection (excluded file).</para>
+        /// <para>The files that do not require web tamper-proofing (namely, the excluded files).</para>
         /// <remarks>
-        /// <para>This parameter is required when the protection pattern <b>Mode</b> is set to <b>blacklist</b>.</para>
+        /// <para>If you set the defense pattern <b>Mode</b> to <b>blacklist</b>, you must configure this parameter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -62,7 +62,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string ExclusiveFile { get; set; }
 
         /// <summary>
-        /// <para>The file types that do not require web tamper-proofing protection (excluded file types). Separate multiple file types with semicolons (;). Valid values:</para>
+        /// <para>The file types that do not require web tamper-proofing (namely, the excluded file types). Separate multiple file types with semicolons. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>php</description></item>
         /// <item><description>jsp</description></item>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <item><description>png</description></item>
         /// </list>
         /// <remarks>
-        /// <para>This parameter is required when the protection pattern <b>Mode</b> is set to <b>blacklist</b>.</para>
+        /// <para>If you set the defense pattern <b>Mode</b> to <b>blacklist</b>, you must configure this parameter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -105,9 +105,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? Id { get; set; }
 
         /// <summary>
-        /// <para>The file that requires protection.</para>
+        /// <para>The files that require protection.</para>
         /// <remarks>
-        /// <para>This parameter is required when the protection pattern <b>Mode</b> is set to <b>whitelist</b>.</para>
+        /// <para>If you set the defense pattern <b>Mode</b> to <b>whitelist</b>, you must configure this parameter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -118,7 +118,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string InclusiveFile { get; set; }
 
         /// <summary>
-        /// <para>The file types that require web tamper-proofing protection. Separate multiple file types with semicolons (;). Valid values:</para>
+        /// <para>The file types that require web tamper-proofing. Separate multiple file types with semicolons. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>php</description></item>
         /// <item><description>jsp</description></item>
@@ -136,7 +136,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <item><description>png</description></item>
         /// </list>
         /// <remarks>
-        /// <para>This parameter is required when the protection pattern <b>Mode</b> is set to <b>whitelist</b>.</para>
+        /// <para>If you set the defense pattern <b>Mode</b> to <b>whitelist</b>, you must configure this parameter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -150,7 +150,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <para>The language of the request and response. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>zh</b>: Chinese</description></item>
-        /// <item><description><b>en</b>: English.</description></item>
+        /// <item><description><b>en</b>: English</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -161,10 +161,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The local backup path for securely backing up the protected directory.<br>The format of the directory path may differ between Linux servers and Windows servers. Make sure that you enter the correct format. Refer to the following directory formats:</para>
+        /// <para>The local backup path used to securely back up the protected directory.<br>The format of the protected directory path may differ between Linux and Windows servers. Make sure that you enter the correct format. You can refer to the following directory formats:</para>
         /// <list type="bullet">
         /// <item><description>Linux server: /usr/local/aegis/bak</description></item>
-        /// <item><description>Windows server: C:\Program Files (x86)\Alibaba\Aegis\bak.</description></item>
+        /// <item><description>Windows server: C:\Program Files (x86)\Alibaba\Aegis\bak</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -176,10 +176,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string LocalBackupDir { get; set; }
 
         /// <summary>
-        /// <para>The protection pattern. Valid values:</para>
+        /// <para>The defense pattern. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>whitelist</b>: whitelist mode. Protects only the specified directories and file types.</description></item>
-        /// <item><description><b>blacklist</b>: blacklist mode. Protects all subdirectories, file types, and files under the specified directory except those that are excluded.</description></item>
+        /// <item><description><b>whitelist</b>: whitelist mode, which protects the added protected directories and file types.</description></item>
+        /// <item><description><b>blacklist</b>: blacklist mode, which protects every non-excluded subdirectory, file type, and specified file under the added protected directory.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -190,7 +190,20 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Mode { get; set; }
 
         /// <summary>
-        /// <para>The IP address of the access source.</para>
+        /// <para>The ID of the member accounts in the resource folder (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
+        /// <summary>
+        /// <para>The source IP address.</para>
         /// 
         /// <b>Example:</b>
         /// <para>36.112.XX.XX</para>
@@ -200,7 +213,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string SourceIp { get; set; }
 
         /// <summary>
-        /// <para>The UUID of the server whose protected directory you want to modify.</para>
+        /// <para>The UUID of the server for which you want to modify the protected directory.</para>
         /// <remarks>
         /// <para>You can call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to obtain the UUID of the server.</para>
         /// </remarks>

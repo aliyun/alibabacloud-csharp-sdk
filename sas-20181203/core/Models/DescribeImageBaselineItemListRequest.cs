@@ -23,14 +23,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <para>The key of the baseline name.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Access key leakage</para>
+        /// <para>AccessKey leak</para>
         /// </summary>
         [NameInMap("BaselineNameKey")]
         [Validation(Required=false)]
         public string BaselineNameKey { get; set; }
 
         /// <summary>
-        /// <para>The page number of the current page in a paged query.</para>
+        /// <para>The page number of the current page in a paging query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -51,10 +51,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string ImageUuid { get; set; }
 
         /// <summary>
-        /// <para>The language type for the request and response messages. Default value: <b>zh</b>. Valid values:</para>
+        /// <para>The language of the request and response. Default value: <b>zh</b>. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>zh</b>: Chinese</description></item>
-        /// <item><description><b>en</b>: English.</description></item>
+        /// <item><description><b>en</b>: English</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -65,7 +65,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page in a paged query.</para>
+        /// <para>The number of entries to return per page in a paging query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -74,12 +74,21 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [Validation(Required=false)]
         public int? PageSize { get; set; }
 
+        /// <summary>
+        /// <para>The ID of the member account in the resource directory (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
         [NameInMap("ResourceDirectoryAccountId")]
         [Validation(Required=false)]
         public long? ResourceDirectoryAccountId { get; set; }
 
         /// <summary>
-        /// <para>The scan scope collection.</para>
+        /// <para>The scan ranges.</para>
         /// </summary>
         [NameInMap("ScanRange")]
         [Validation(Required=false)]
@@ -91,7 +100,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <item><description><b>0</b>: unfixed</description></item>
         /// <item><description><b>1</b>: fixed</description></item>
         /// <item><description><b>2</b>: pending verification</description></item>
-        /// <item><description><b>3</b>: fix failed.</description></item>
+        /// <item><description><b>3</b>: fix failed</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

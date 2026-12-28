@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ModifyWebPathRequest : TeaModel {
         /// <summary>
-        /// <para>The configuration of the web directory. The value of this parameter is in the JSON format and contains the following fields:</para>
+        /// <para>The web path configuration information in JSON format. The JSON string contains the following fields:</para>
         /// <list type="bullet">
-        /// <item><description><b>webPathType</b>: the type of the web directory</description></item>
-        /// <item><description><b>webPath</b>: the web directory</description></item>
+        /// <item><description><b>webPathType</b>: the web path type.</description></item>
+        /// <item><description><b>webPath</b>: the web path.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -27,11 +27,24 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Config { get; set; }
 
         /// <summary>
-        /// <para>The protected asset to which the web directory belongs. The value of this parameter is in the JSON format and contains the following fields:</para>
+        /// <para>The ID of the member accounts in the resource folder (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
+        /// <summary>
+        /// <para>The asset protected by web directory protection in JSON format. The JSON string contains the following fields:</para>
         /// <list type="bullet">
         /// <item><description><b>target</b>: the protected asset.</description></item>
-        /// <item><description><b>targetType</b>: the type of the asset. Set the value to uuid.</description></item>
-        /// <item><description><b>flag</b>: the type of the operation.</description></item>
+        /// <item><description><b>targetType</b>: the asset type. Set the value to uuid.</description></item>
+        /// <item><description><b>flag</b>: the operation type.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -42,7 +55,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Target { get; set; }
 
         /// <summary>
-        /// <para>The type of the configuration item. Set the value to <b>web_path</b>.</para>
+        /// <para>The configuration type. Set the value to <b>web_path</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>web_path</para>

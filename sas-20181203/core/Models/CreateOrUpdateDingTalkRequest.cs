@@ -10,19 +10,17 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class CreateOrUpdateDingTalkRequest : TeaModel {
         /// <summary>
-        /// <para>The alerts for which you want the chatbot to send notifications. The value is a JSON array that contains the following fields:</para>
+        /// <para>The notification scope. The value is a JSON array that contains the following keys:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>type</b>: the types of alerts. The valid values are listed in the &quot;Additional description of parameters&quot; section in this topic.</para>
-        /// </description></item>
-        /// <item><description><para><b>configItemList</b>: the list of check items. The value is a JSON array that contains the following fields:</para>
-        /// <list type="bullet">
-        /// <item><description><b>key</b>: the key of the check item.</description></item>
-        /// <item><description><b>valueList</b>: the values of the check item. The value of valueList is a JSON array.</description></item>
+        /// <item><description><b>type</b>: the type of the notification scope. Valid values:</description></item>
+        /// <item><description><b>configItemList</b>: the list of check item notification configurations. The value is a JSON array that contains the following keys:<list type="bullet">
+        /// <item><description><b>key</b>: the key of the check item notification configuration.</description></item>
+        /// <item><description><b>valueList</b>: the values of the check item notification configuration. The value is a JSON array.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
         /// <remarks>
-        /// <para>For more information about the value of this parameter, see the &quot;Addition description of parameters&quot; section in this topic.</para>
+        /// <para>For more information about the valid values, refer to the supplementary parameter descriptions.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -33,7 +31,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string ConfigList { get; set; }
 
         /// <summary>
-        /// <para>The language of the notifications. Valid values:</para>
+        /// <para>The language of the notification.</para>
         /// <list type="bullet">
         /// <item><description><b>zh</b>: Chinese</description></item>
         /// <item><description><b>en</b>: English</description></item>
@@ -47,9 +45,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string DingTalkLang { get; set; }
 
         /// <summary>
-        /// <para>The IDs of asset groups for which you want the chatbot to send notifications. The value is a JSON array.</para>
+        /// <para>The IDs of the asset groups for threat detection notifications. The value is a JSON array.</para>
         /// <remarks>
-        /// <para>You can call the <a href="~~DescribeGroupStruct~~">DescribeGroupStruct</a> operation to query the IDs of asset groups.</para>
+        /// <para>The value is a JSON array. You can call the <a href="~~DescribeGroupStruct~~">DescribeGroupStruct</a> operation to query the IDs of the asset groups.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -60,9 +58,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string GroupIdList { get; set; }
 
         /// <summary>
-        /// <para>The ID of the chatbot.</para>
+        /// <para>Specifies the ID of the notification chatbot to modify.</para>
         /// <remarks>
-        /// <para>You can call the <a href="https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-describedingtalk/?spm=a2c63.p38356.0.0.681e4360Qd1eb1">DescribeDingTalk</a> operation to query the IDs of chatbots.</para>
+        /// <para>You can call the <a href="~~DescribeDingTalk~~">DescribeDingTalk</a> operation to query the value of this parameter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -73,9 +71,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? Id { get; set; }
 
         /// <summary>
-        /// <para>The time interval at which the chatbot sends notifications.</para>
+        /// <para>The notification frequency, in seconds.</para>
         /// <remarks>
-        /// <para>The value <b>0</b> indicates unlimited.</para>
+        /// <para>A value of <b>0</b> indicates that the notification frequency is not limited.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -85,6 +83,15 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [Validation(Required=false)]
         public long? IntervalTime { get; set; }
 
+        /// <summary>
+        /// <para>The ID of the member accounts in the resource folder (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to query the value of this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
         [NameInMap("ResourceDirectoryAccountId")]
         [Validation(Required=false)]
         public long? ResourceDirectoryAccountId { get; set; }
@@ -92,7 +99,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The name of the chatbot.</para>
         /// <remarks>
-        /// <para>The name of a chatbot must be 2 to 64 characters in length.</para>
+        /// <para>The DingTalk notification name must be 2 to 64 characters in length.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 

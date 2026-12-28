@@ -67,10 +67,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public bool? AutoBreaking { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the alert event can be handled online, such as blocking, adding to a whitelist, or ignoring. Valid values:</para>
+            /// <para>Indicates whether the alert event can be handled online, such as blocking, isolating, adding to a whitelist, or ignoring. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>true</b>: Can be handled online.</description></item>
-            /// <item><description><b>false</b>: Cannot be handled online.</description></item>
+            /// <item><description><b>true</b>: supported</description></item>
+            /// <item><description><b>false</b>: not supported</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -83,8 +83,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>Indicates whether the alert event can be unmarked as a false positive. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>true</b>: Can be unmarked.</description></item>
-            /// <item><description><b>false</b>: Cannot be unmarked.</description></item>
+            /// <item><description><b>true</b>: yes</description></item>
+            /// <item><description><b>false</b>: no</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -95,7 +95,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public bool? CanCancelFault { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the alert event contains the critical event protection mode.</para>
+            /// <para>Indicates whether the critical event protection mode is included.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -115,10 +115,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string DataSource { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the alert event has been handled. Valid values:</para>
+            /// <para>Indicates whether the queried alert event is handled. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>N</b>: Pending.</description></item>
-            /// <item><description><b>Y</b>: Handled.</description></item>
+            /// <item><description><b>N</b>: unhandled</description></item>
+            /// <item><description><b>Y</b>: handled</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -139,7 +139,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>The timestamp of the most recent occurrence of the alert event. Unit: milliseconds.</para>
+            /// <para>The timestamp when the alert event last occurred. Unit: milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1543740301000</para>
@@ -149,7 +149,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? EndTime { get; set; }
 
             /// <summary>
-            /// <para>The time when the alert event was last modified.</para>
+            /// <para>The last modification time.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1656901794000</para>
@@ -161,8 +161,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>Indicates whether the alert event has tracing information. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>true</b>: Has tracing information.</description></item>
-            /// <item><description><b>false</b>: Does not have tracing information.</description></item>
+            /// <item><description><b>true</b>: yes</description></item>
+            /// <item><description><b>false</b>: no</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -215,9 +215,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The risk level of the alert event. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>serious</b>: Critical.</description></item>
-            /// <item><description><b>suspicious</b>: Suspicious.</description></item>
-            /// <item><description><b>remind</b>: Reminder.</description></item>
+            /// <item><description><b>serious</b>: urgent</description></item>
+            /// <item><description><b>suspicious</b>: suspicious</description></item>
+            /// <item><description><b>remind</b>: reminder</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -250,9 +250,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The edition of Security Center that supports the detection of the alert event. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>0</b>: Basic edition.</description></item>
-            /// <item><description><b>1</b>: Advanced edition.</description></item>
-            /// <item><description><b>2</b>: Enterprise edition.</description></item>
+            /// <item><description><b>0</b>: Basic Edition</description></item>
+            /// <item><description><b>1</b>: Advanced Edition</description></item>
+            /// <item><description><b>2</b>: Enterprise Edition</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -325,7 +325,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request. The ID is a unique identifier that Alibaba Cloud generates for the request and can be used to troubleshoot issues.</para>
+        /// <para>The ID of the request. It is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>D03DD0FD-6041-5107-AC00-383E28F1****</para>
@@ -335,7 +335,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of entries returned.</para>
+        /// <para>The total number of entries.</para>
         /// 
         /// <b>Example:</b>
         /// <para>42</para>

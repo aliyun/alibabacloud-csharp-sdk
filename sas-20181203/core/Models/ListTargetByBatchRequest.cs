@@ -10,7 +10,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ListTargetByBatchRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the release batch. This parameter is required. If this parameter is not specified, the service returns a 503 ServiceUnavailable error.</para>
+        /// <para>The release batch ID.</para>
+        /// <para>This parameter is required. If this parameter is not provided, the service returns a 503 ServiceUnavailable error.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1371</para>
@@ -20,7 +21,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? BatchId { get; set; }
 
         /// <summary>
-        /// <para>The page number of the current page in a paging query.</para>
+        /// <para>The current page number for paging in a paged query.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -33,9 +34,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The asset selection dimension. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>0</b>: Machine instance.</description></item>
-        /// <item><description><b>1</b>: Machine group.</description></item>
-        /// <item><description><b>2</b>: VPC-connected instance ID.</description></item>
+        /// <item><description><b>0</b>: Server instance</description></item>
+        /// <item><description><b>1</b>: Server group</description></item>
+        /// <item><description><b>2</b>: VPC-connected instance ID</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -46,7 +47,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? OperationBase { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries to return on each page in a paging query.</para>
+        /// <para>The maximum number of entries per page for paging in a paged query.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -57,6 +58,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? PageSize { get; set; }
 
         /// <summary>
+        /// <para>The ID of the member accounts in the resource folder (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
         /// <b>Example:</b>
         /// <para>127608589417****</para>
         /// </summary>

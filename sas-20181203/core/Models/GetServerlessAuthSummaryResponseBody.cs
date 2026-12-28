@@ -17,10 +17,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public GetServerlessAuthSummaryResponseBodyData Data { get; set; }
         public class GetServerlessAuthSummaryResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>Indicates whether automatic binding is enabled. Valid values:</para>
+            /// <para>Specifies whether automatic binding is enabled. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>0</b>: disabled</description></item>
-            /// <item><description><b>1</b>: enabled.</description></item>
+            /// <item><description><b>0</b>: Disabled.</description></item>
+            /// <item><description><b>1</b>: Enabled.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -31,10 +31,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? AutoBind { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether a pre-binding asset configuration exists. Pre-binding refers to the asset binding configuration that is selected in advance during purchase. Valid values:</para>
+            /// <para>Specifies whether pre-bound asset configurations exist. Pre-binding refers to the asset binding configurations selected in advance during purchase. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>0</b>: does not exist</description></item>
-            /// <item><description><b>1</b>: exists.</description></item>
+            /// <item><description><b>0</b>: Does not exist.</description></item>
+            /// <item><description><b>1</b>: Exists.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -45,10 +45,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public bool? HasPreBindSetting { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the instance is a pay-as-you-go instance. Valid values:</para>
+            /// <para>Specifies whether the instance is a pay-as-you-go instance. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>true</b>: The instance is a pay-as-you-go instance.</description></item>
-            /// <item><description><b>false</b>: The instance is not a pay-as-you-go instance.</description></item>
+            /// <item><description><b>true</b>: Yes.</description></item>
+            /// <item><description><b>false</b>: No.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -59,10 +59,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public bool? IsPostPaid { get; set; }
 
             /// <summary>
-            /// <para>The Serverless pay-as-you-go status. Valid values:</para>
+            /// <para>The pay-as-you-go status of Serverless. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>true</b>: active</description></item>
-            /// <item><description><b>false</b>: expired.</description></item>
+            /// <item><description><b>true</b>: Active.</description></item>
+            /// <item><description><b>false</b>: Inactive.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -75,10 +75,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The pay-as-you-go module switch. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>VUL</b>: vulnerability fix module</description></item>
-            /// <item><description><b>CSPM</b>: Cloud Security Posture Management (CSPM) module</description></item>
-            /// <item><description><b>AGENTLESS</b>: agentless detection module</description></item>
-            /// <item><description><b>SERVERLESS</b>: Serverless security module</description></item>
+            /// <item><description><b>VUL</b>: Vulnerability fixing module.</description></item>
+            /// <item><description><b>CSPM</b>: Cloud Security Posture Management (CSPM) module.</description></item>
+            /// <item><description><b>AGENTLESS</b>: Agentless detection module.</description></item>
+            /// <item><description><b>SERVERLESS</b>: Serverless security module.</description></item>
             /// <item><description><b>CTDR</b>: Cloud Threat Detection and Response (CTDR) module.</description></item>
             /// </list>
             /// 
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string PostPaidModuleSwitch { get; set; }
 
             /// <summary>
-            /// <para>The time when pay-as-you-go billing was enabled. Unit: milliseconds.</para>
+            /// <para>The time when the pay-as-you-go billing method was activated. Unit: milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1655432638000</para>
@@ -102,8 +102,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The pay-as-you-go instance status. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>1</b>: active</description></item>
-            /// <item><description><b>2</b>: suspended due to overdue payment.</description></item>
+            /// <item><description><b>1</b>: Active.</description></item>
+            /// <item><description><b>2</b>: Stopped due to overdue payment.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -196,7 +196,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The request ID, which is a unique identifier generated by Alibaba Cloud for the request. You can use this ID to troubleshoot issues.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>F8B6F758-BCD4-597A-8A2C-DA5A552C****</para>
@@ -206,10 +206,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the call was successful. Valid values:</para>
+        /// <para>Indicates whether the API call was successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: The call was successful.</description></item>
-        /// <item><description><b>false</b>: The call failed.</description></item>
+        /// <item><description><b>true</b>: Successful.</description></item>
+        /// <item><description><b>false</b>: Failed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

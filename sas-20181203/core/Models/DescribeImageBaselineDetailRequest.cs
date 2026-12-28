@@ -12,19 +12,19 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The key of the baseline sub-item.</para>
         /// <remarks>
-        /// <para>You can call the <a href="~~DescribeImageBaselineItemList~~">DescribeImageBaselineItemList</a> operation to obtain this parameter from the BaselineItemInfos[].BaselineItemKey field in the response.
-        /// This parameter is required. If it is not provided, the API returns HTTP 400 with the error code -101.</para>
+        /// <para>You can call the <a href="~~DescribeImageBaselineItemList~~">DescribeImageBaselineItemList</a> operation to obtain this parameter from the BaselineItemInfos[].BaselineItemKey parameter in the response.
+        /// This parameter is required. If this parameter is not specified, the API returns HTTP 400 and the error code -101.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
-        /// <para>Valid values include but are not limited to: ak_leak, duplicate_uid, duplicate_pwd_hash, and non_pwd_user</para>
+        /// <para>Values include but are not limited to: ak_leak, duplicate_uid, duplicate_pwd_hash, and non_pwd_user</para>
         /// </summary>
         [NameInMap("BaselineItemKey")]
         [Validation(Required=false)]
         public string BaselineItemKey { get; set; }
 
         /// <summary>
-        /// <para>The image UUID.</para>
+        /// <para>The UUID of the image.</para>
         /// 
         /// <b>Example:</b>
         /// <para>06293273b67d19516cfcc712194f****</para>
@@ -36,8 +36,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>Specifies the language of the request and response. Default value: <b>zh</b>. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>zh</b>: Chinese</description></item>
-        /// <item><description><b>en</b>: English</description></item>
+        /// <item><description><b>zh</b>: Chinese.</description></item>
+        /// <item><description><b>en</b>: English.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -47,6 +47,15 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [Validation(Required=false)]
         public string Lang { get; set; }
 
+        /// <summary>
+        /// <para>The ID of the member accounts in the resource folder (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
         [NameInMap("ResourceDirectoryAccountId")]
         [Validation(Required=false)]
         public long? ResourceDirectoryAccountId { get; set; }

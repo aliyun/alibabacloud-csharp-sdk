@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string CheckShowName { get; set; }
 
             /// <summary>
-            /// <para>The processing time of the task. The value is a UNIX timestamp. Unit: milliseconds.</para>
+            /// <para>The processing time of the task. The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1723173101010</para>
@@ -91,7 +91,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string InstanceId { get; set; }
 
             /// <summary>
-            /// <para>The timestamp of the latest check. Unit: milliseconds.</para>
+            /// <para>The timestamp of the latest check, in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1723173101000</para>
@@ -114,7 +114,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <para>The repair type supported by the check item. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>1</b>: Supports repair and rollback.</description></item>
-            /// <item><description><b>2</b>: Supports repair but does not support rollback.</description></item>
+            /// <item><description><b>2</b>: Supports repair but not rollback.</description></item>
             /// <item><description><b>3</b>: Redirects to a third-party platform for operations.</description></item>
             /// </list>
             /// 
@@ -128,9 +128,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The risk level of the scanned alert. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>high</b>: High risk.</description></item>
-            /// <item><description><b>medium</b>: Medium risk.</description></item>
-            /// <item><description><b>low</b>: Low risk.</description></item>
+            /// <item><description><b>high</b>: High.</description></item>
+            /// <item><description><b>medium</b>: Medium.</description></item>
+            /// <item><description><b>low</b>: Low.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -153,26 +153,26 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The status of the task. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>INIT</b>: Initialized.</description></item>
-            /// <item><description><b>FAIL</b>: Processing failed.</description></item>
-            /// <item><description><b>THROTTLING</b>: Repairing concurrently.</description></item>
-            /// <item><description><b>IN_BACKUP</b>: Backing up.</description></item>
-            /// <item><description><b>BACKED_UP</b>: Backed up.</description></item>
-            /// <item><description><b>BACKUP_FAIL</b>: Backup failed.</description></item>
-            /// <item><description><b>REPAIRING</b>: Repairing.</description></item>
-            /// <item><description><b>REPAIR_SUCCESS</b>: Repair succeeded.</description></item>
-            /// <item><description><b>REPAIR_FAIL</b>: Repair failed.</description></item>
-            /// <item><description><b>REPAIR_SUCCESS_VERIFYING</b>: Verifying repair success.</description></item>
-            /// <item><description><b>REPAIR_SUCCESS_UNVERIFIED</b>: Verification of repair success failed.</description></item>
-            /// <item><description><b>REPAIR_SUCCESS_VERIFIED</b>: Verification of repair success succeeded.</description></item>
-            /// <item><description><b>REPAIR_RE_EXECUTE</b>: Re-executing repair.</description></item>
-            /// <item><description><b>ROLL_BACKING</b>: Rolling back.</description></item>
-            /// <item><description><b>ROLL_BACKED</b>: Rolled back.</description></item>
-            /// <item><description><b>ROLL_BACK_FAIL</b>: Rollback failed.</description></item>
-            /// <item><description><b>ROLL_BACK_INIT</b>: Rollback initiated.</description></item>
-            /// <item><description><b>ROLL_BACK_VERIFYING</b>: Verifying rollback success.</description></item>
-            /// <item><description><b>ROLL_BACK_UNVERIFIED</b>: Verification of rollback success failed.</description></item>
-            /// <item><description><b>ROLL_BACK_VERIFIED</b>: Rollback success verified.</description></item>
+            /// <item><description><b>INIT</b>: initialized</description></item>
+            /// <item><description><b>FAIL</b>: failed</description></item>
+            /// <item><description><b>THROTTLING</b>: throttled</description></item>
+            /// <item><description><b>IN_BACKUP</b>: backing up</description></item>
+            /// <item><description><b>BACKED_UP</b>: backed up</description></item>
+            /// <item><description><b>BACKUP_FAIL</b>: backup failed</description></item>
+            /// <item><description><b>REPAIRING</b>: repairing</description></item>
+            /// <item><description><b>REPAIR_SUCCESS</b>: repair succeeded</description></item>
+            /// <item><description><b>REPAIR_FAIL</b>: repair failed</description></item>
+            /// <item><description><b>REPAIR_SUCCESS_VERIFYING</b>: verifying repair success</description></item>
+            /// <item><description><b>REPAIR_SUCCESS_UNVERIFIED</b>: repair success verification failed</description></item>
+            /// <item><description><b>REPAIR_SUCCESS_VERIFIED</b>: repair success verified</description></item>
+            /// <item><description><b>REPAIR_RE_EXECUTE</b>: re-executing repair</description></item>
+            /// <item><description><b>ROLL_BACKING</b>: rolling back</description></item>
+            /// <item><description><b>ROLL_BACKED</b>: rolled back</description></item>
+            /// <item><description><b>ROLL_BACK_FAIL</b>: rollback failed</description></item>
+            /// <item><description><b>ROLL_BACK_INIT</b>: rollback initiated</description></item>
+            /// <item><description><b>ROLL_BACK_VERIFYING</b>: verifying rollback success</description></item>
+            /// <item><description><b>ROLL_BACK_UNVERIFIED</b>: rollback success verification failed</description></item>
+            /// <item><description><b>ROLL_BACK_VERIFIED</b>: rollback success verified</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -219,8 +219,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The type of the operation task to query. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>REPAIR: Repair.</description></item>
-            /// <item><description>ROLLBACK: Rollback.</description></item>
+            /// <item><description>REPAIR: repair</description></item>
+            /// <item><description>ROLLBACK: rollback</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -233,14 +233,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The paging information for a paging query.</para>
+        /// <para>The page information for a paging query.</para>
         /// </summary>
         [NameInMap("PageInfo")]
         [Validation(Required=false)]
         public ListOperationTaskResponseBodyPageInfo PageInfo { get; set; }
         public class ListOperationTaskResponseBodyPageInfo : TeaModel {
             /// <summary>
-            /// <para>The number of entries returned on the current page in a paging query.</para>
+            /// <para>The number of entries displayed on the current page in a paging query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -282,7 +282,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request. The ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.</para>
+        /// <para>The ID of the request, which is a unique identifier generated by Alibaba Cloud for the request. You can use this ID to troubleshoot and locate issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>3956048F-9D73-5EDB-834B-4827BB48****</para>

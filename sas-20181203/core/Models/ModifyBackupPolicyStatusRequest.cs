@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ModifyBackupPolicyStatusRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the protection policy to start or shutdown.</para>
+        /// <para>The ID of the mitigation policy that you want to enable or disable.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -23,7 +23,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <term><b>Obsolete</b></term>
         /// 
         /// <summary>
-        /// <para>The version of the policy to enable or disable. Set the value to <b>2.0.0</b>, which indicates that the version of the policy to enable or disable is 2.0.0.</para>
+        /// <para>The version of the policy that you want to enable or disable. Set the value to <b>2.0.0</b>, which indicates version 2.0.0.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2.0.0</para>
@@ -34,6 +34,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string PolicyVersion { get; set; }
 
         /// <summary>
+        /// <para>The ID of the member account in the resource directory (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
         /// <b>Example:</b>
         /// <para>127608589417****</para>
         /// </summary>
@@ -42,13 +47,13 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? ResourceDirectoryAccountId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable or disable the protection policy. Valid values:</para>
+        /// <para>Specifies whether to enable or disable the mitigation policy. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>enabled</b>: enables the protection policy. After the policy is enabled, the anti-ransomware feature protects your server data by backing up data on specified servers based on the protection policy.</description></item>
-        /// <item><description><b>disabled</b>: disables the protection policy. After the policy is disabled, running backup nodes are stopped.</description></item>
+        /// <item><description><b>enabled</b>: Enables the mitigation policy. After the policy is enabled, the anti-ransomware feature protects your server data by backing up data on specified servers based on the policy.</description></item>
+        /// <item><description><b>disabled</b>: Disables the mitigation policy. After the policy is disabled, running backup tasks are stopped.</description></item>
         /// </list>
         /// <remarks>
-        /// <para>Backup nodes consume network bandwidth when you execute them. We recommend that you enable the policy and execute data backup nodes during off-peak hours.</para>
+        /// <para>Executing backup tasks consumes network bandwidth. Enable the policy during off-peak hours to run data backup tasks.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class GetImageEventOperationResponseBody : TeaModel {
         /// <summary>
-        /// <para>The status code returned by the API request.</para>
+        /// <para>The status code returned by the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public GetImageEventOperationResponseBodyData Data { get; set; }
         public class GetImageEventOperationResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The rule conditions in JSON format. Valid keys:</para>
+            /// <para>The rule conditions. The value is in JSON format. Valid keys:</para>
             /// <list type="bullet">
             /// <item><description><b>condition</b>: The matching condition.</description></item>
             /// <item><description><b>type</b>: The matching type.</description></item>
@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Conditions { get; set; }
 
             /// <summary>
-            /// <para>The keyword of the alert metric.</para>
+            /// <para>The keyword of the alert item.</para>
             /// 
             /// <b>Example:</b>
             /// <para>PEM</para>
@@ -52,7 +52,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string EventKey { get; set; }
 
             /// <summary>
-            /// <para>The name of the alert metric.</para>
+            /// <para>The name of the alert item.</para>
             /// 
             /// <b>Example:</b>
             /// <para>PEM</para>
@@ -62,7 +62,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string EventName { get; set; }
 
             /// <summary>
-            /// <para>The alerting type. Valid values:</para>
+            /// <para>The Alarm Metric for alerting. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>sensitiveFile</b>: Sensitive file.</description></item>
             /// </list>
@@ -108,7 +108,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string OperationCode { get; set; }
 
             /// <summary>
-            /// <para>The rule scope in JSON format. Valid keys:</para>
+            /// <para>The rule scope. The value is in JSON format. Valid keys:</para>
             /// <list type="bullet">
             /// <item><description><b>type</b>: The scope type.</description></item>
             /// <item><description><b>value</b>: The scope value.</description></item>
@@ -138,7 +138,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The message returned by the API request.</para>
+        /// <para>The message returned by the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>successful</para>
@@ -158,10 +158,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The status of the query result. Valid values:</para>
+        /// <para>Indicates whether the request was successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: Success.</description></item>
-        /// <item><description><b>false</b>: Failure.</description></item>
+        /// <item><description><b>true</b>: Successful.</description></item>
+        /// <item><description><b>false</b>: Failed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

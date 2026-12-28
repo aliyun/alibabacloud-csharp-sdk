@@ -27,7 +27,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public bool? AllKeyPrefix { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to automatically add new buckets to the scan policy. A value of 0 indicates that the feature is disabled, and a value of 1 indicates that the feature is enabled.</para>
+            /// <para>Specifies whether to automatically add new buckets to the scan policy. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description><b>0</b>: Disabled.</description></item>
+            /// <item><description><b>1</b>: Enabled.</description></item>
+            /// </list>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -37,7 +41,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? AutoAdd { get; set; }
 
             /// <summary>
-            /// <para>The name of the configuration used when automatically adding buckets.</para>
+            /// <para>The configuration name used when automatically adding buckets.</para>
             /// 
             /// <b>Example:</b>
             /// <para>sas-oss-scan-demo</para>
@@ -64,7 +68,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public List<string> BucketNameList { get; set; }
 
             /// <summary>
-            /// <para>The maximum number of files to decompress. The minimum value is 1 and the maximum value is 1000. If the maximum number of files is exceeded, the decompression operation stops immediately, and the scan of the already decompressed files is not affected.</para>
+            /// <para>The maximum number of files to decompress. The minimum value is 1 and the maximum value is 1000. If the number of files exceeds the maximum value, the decompression stops, but the scan of the decompressed files is not affected.</para>
             /// 
             /// <b>Example:</b>
             /// <para>100</para>
@@ -74,7 +78,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? DecompressMaxFileCount { get; set; }
 
             /// <summary>
-            /// <para>The maximum decompression depth for nested compressed files. The minimum value is 1 and the maximum value is 5. If the maximum decompression depth is exceeded, the decompression operation stops immediately, and the scan of the already decompressed files is not affected.</para>
+            /// <para>The maximum number of decompression layers for nested compressed files. The minimum value is 1 and the maximum value is 5. If the number of layers exceeds the maximum value, the decompression stops, but the scan of the decompressed files is not affected.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -115,7 +119,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string EndTime { get; set; }
 
             /// <summary>
-            /// <para>The ID of the configuration.</para>
+            /// <para>The configuration ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>443496</para>
@@ -139,7 +143,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public List<string> KeySuffixList { get; set; }
 
             /// <summary>
-            /// <para>The start timestamp in milliseconds for scanning files that were last modified after the specified time.</para>
+            /// <para>The start timestamp used to filter files by last modification time. Only files modified after this timestamp are scanned. Unit: milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1724301769834</para>
@@ -159,7 +163,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? LastUpdateTime { get; set; }
 
             /// <summary>
-            /// <para>The name of the configuration.</para>
+            /// <para>The configuration name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>test****</para>
@@ -179,7 +183,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public bool? RealTimeIncr { get; set; }
 
             /// <summary>
-            /// <para>The scan days, where numbers represent the days of the week.</para>
+            /// <para>The days of the week to perform scans, represented by numbers.</para>
             /// </summary>
             [NameInMap("ScanDayList")]
             [Validation(Required=false)]
@@ -219,7 +223,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public ListOssScanConfigResponseBodyPageInfo PageInfo { get; set; }
         public class ListOssScanConfigResponseBodyPageInfo : TeaModel {
             /// <summary>
-            /// <para>The current page number for the paging query.</para>
+            /// <para>The page number of the current page in a paging query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -229,7 +233,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? CurrentPage { get; set; }
 
             /// <summary>
-            /// <para>The maximum number of entries per page for the paging query.</para>
+            /// <para>The maximum number of entries returned per page in a paging query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -251,7 +255,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request, which is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>E10BAF1C-A6C5-51E2-866C-76D5922E****</para>

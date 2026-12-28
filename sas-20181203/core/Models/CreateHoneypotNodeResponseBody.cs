@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The information about the created honeypot management node.</para>
+        /// <para>The honeypot management node information.</para>
         /// </summary>
         [NameInMap("HoneypotNode")]
         [Validation(Required=false)]

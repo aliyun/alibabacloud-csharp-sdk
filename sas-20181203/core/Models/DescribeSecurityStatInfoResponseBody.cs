@@ -43,21 +43,21 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The statistical details of baseline check issues.</para>
+        /// <para>The statistical details of baseline issues.</para>
         /// </summary>
         [NameInMap("HealthCheck")]
         [Validation(Required=false)]
         public DescribeSecurityStatInfoResponseBodyHealthCheck HealthCheck { get; set; }
         public class DescribeSecurityStatInfoResponseBodyHealthCheck : TeaModel {
             /// <summary>
-            /// <para>The statistical time points in the trend chart of baseline check issues.</para>
+            /// <para>The statistical time points in the trend chart of baseline issues.</para>
             /// </summary>
             [NameInMap("DateArray")]
             [Validation(Required=false)]
             public List<string> DateArray { get; set; }
 
             /// <summary>
-            /// <para>The number of high-risk baseline check issues on the current day.</para>
+            /// <para>The number of high-risk baseline issues on the current day.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -67,21 +67,21 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? HighCount { get; set; }
 
             /// <summary>
-            /// <para>The numbers of high-risk baseline check issues at each statistical time point.</para>
+            /// <para>The numbers of high-risk baseline issues at each statistical time point.</para>
             /// </summary>
             [NameInMap("HighList")]
             [Validation(Required=false)]
             public List<string> HighList { get; set; }
 
             /// <summary>
-            /// <para>The risk levels of baseline check issues included in the statistics.</para>
+            /// <para>The risk levels of baselines that are included in the statistics.</para>
             /// </summary>
             [NameInMap("LevelsOn")]
             [Validation(Required=false)]
             public List<string> LevelsOn { get; set; }
 
             /// <summary>
-            /// <para>The number of low-risk baseline check issues on the current day.</para>
+            /// <para>The number of low-risk baseline issues on the current day.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -91,14 +91,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? LowCount { get; set; }
 
             /// <summary>
-            /// <para>The numbers of low-risk baseline check issues that occurred at each statistical time point.</para>
+            /// <para>The numbers of low-risk baseline issues that occurred at each statistical time point.</para>
             /// </summary>
             [NameInMap("LowList")]
             [Validation(Required=false)]
             public List<string> LowList { get; set; }
 
             /// <summary>
-            /// <para>The number of medium-risk baseline check issues on the current day.</para>
+            /// <para>The number of medium-risk baseline issues on the current day.</para>
             /// 
             /// <b>Example:</b>
             /// <para>21</para>
@@ -108,21 +108,21 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? MediumCount { get; set; }
 
             /// <summary>
-            /// <para>The numbers of medium-risk baseline check issues that occurred at each statistical time point.</para>
+            /// <para>The numbers of medium-risk baseline issues that occurred at each statistical time point.</para>
             /// </summary>
             [NameInMap("MediumList")]
             [Validation(Required=false)]
             public List<string> MediumList { get; set; }
 
             /// <summary>
-            /// <para>The statistical time periods for baseline check issues.</para>
+            /// <para>The baseline statistical time periods.</para>
             /// </summary>
             [NameInMap("TimeArray")]
             [Validation(Required=false)]
             public List<string> TimeArray { get; set; }
 
             /// <summary>
-            /// <para>The total number of baseline check issues on the current day.</para>
+            /// <para>The total number of baseline issues on the current day.</para>
             /// 
             /// <b>Example:</b>
             /// <para>32</para>
@@ -132,7 +132,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? TotalCount { get; set; }
 
             /// <summary>
-            /// <para>The total numbers of baseline check issues at each statistical time point.</para>
+            /// <para>The total numbers of baseline issues at each statistical time point.</para>
             /// </summary>
             [NameInMap("ValueArray")]
             [Validation(Required=false)]
@@ -141,7 +141,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The ID of the request. The ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>A3E61730-85E2-4789-8017-B9B1B70F0568</para>
@@ -151,28 +151,28 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The statistical details of pending alerts.</para>
+        /// <para>The statistical details of unhandled alerts.</para>
         /// </summary>
         [NameInMap("SecurityEvent")]
         [Validation(Required=false)]
         public DescribeSecurityStatInfoResponseBodySecurityEvent SecurityEvent { get; set; }
         public class DescribeSecurityStatInfoResponseBodySecurityEvent : TeaModel {
             /// <summary>
-            /// <para>The statistical time points in the trend chart of pending alerts.</para>
+            /// <para>The statistical time points in the trend chart of unhandled alerts.</para>
             /// </summary>
             [NameInMap("DateArray")]
             [Validation(Required=false)]
             public List<string> DateArray { get; set; }
 
             /// <summary>
-            /// <para>The severity levels of pending alerts included in the statistics.</para>
+            /// <para>The severity levels of unhandled alerts that are included in the statistics.</para>
             /// </summary>
             [NameInMap("LevelsOn")]
             [Validation(Required=false)]
             public List<string> LevelsOn { get; set; }
 
             /// <summary>
-            /// <para>The number of alerts with the <b>Reminder</b> severity level detected on the current day.</para>
+            /// <para>The number of alerts at the <b>Reminder</b> severity level that were detected on the current day.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -182,14 +182,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? RemindCount { get; set; }
 
             /// <summary>
-            /// <para>The numbers of alerts with the Reminder severity level that occurred at each statistical time point.</para>
+            /// <para>The numbers of alerts at the Reminder severity level that occurred at each statistical time point.</para>
             /// </summary>
             [NameInMap("RemindList")]
             [Validation(Required=false)]
             public List<string> RemindList { get; set; }
 
             /// <summary>
-            /// <para>The number of alerts with the <b>Urgent</b> severity level that occurred on the current day.</para>
+            /// <para>The number of alerts at the <b>Urgent</b> severity level that occurred on the current day.</para>
             /// 
             /// <b>Example:</b>
             /// <para>404</para>
@@ -199,14 +199,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? SeriousCount { get; set; }
 
             /// <summary>
-            /// <para>The numbers of alert events with the Urgent severity level that occurred at each statistical time point.</para>
+            /// <para>The numbers of alert events at the Urgent severity level that occurred at each statistical time point.</para>
             /// </summary>
             [NameInMap("SeriousList")]
             [Validation(Required=false)]
             public List<string> SeriousList { get; set; }
 
             /// <summary>
-            /// <para>The number of alerts with the <b>Suspicious</b> severity level that occurred on the current day.</para>
+            /// <para>The number of alerts at the <b>Suspicious</b> severity level that occurred on the current day.</para>
             /// 
             /// <b>Example:</b>
             /// <para>148</para>
@@ -216,21 +216,21 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? SuspiciousCount { get; set; }
 
             /// <summary>
-            /// <para>The numbers of alert events with the Suspicious severity level that occurred at each statistical time point.</para>
+            /// <para>The numbers of alert events at the Suspicious severity level that occurred at each statistical time point.</para>
             /// </summary>
             [NameInMap("SuspiciousList")]
             [Validation(Required=false)]
             public List<string> SuspiciousList { get; set; }
 
             /// <summary>
-            /// <para>The statistical time periods for the same alerts.</para>
+            /// <para>The identical alert statistical time periods.</para>
             /// </summary>
             [NameInMap("TimeArray")]
             [Validation(Required=false)]
             public List<string> TimeArray { get; set; }
 
             /// <summary>
-            /// <para>The total number of pending alerts on the current day.</para>
+            /// <para>The total number of unhandled alerts on the current day.</para>
             /// 
             /// <b>Example:</b>
             /// <para>552</para>
@@ -240,7 +240,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? TotalCount { get; set; }
 
             /// <summary>
-            /// <para>The numbers of pending alerts at each statistical time point.</para>
+            /// <para>The numbers of unhandled alerts at each statistical time point.</para>
             /// </summary>
             [NameInMap("ValueArray")]
             [Validation(Required=false)]
@@ -263,14 +263,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public bool? Success { get; set; }
 
         /// <summary>
-        /// <para>The statistics information of vulnerabilities to be fixed.</para>
+        /// <para>The statistics information of unfixed vulnerabilities.</para>
         /// </summary>
         [NameInMap("Vulnerability")]
         [Validation(Required=false)]
         public DescribeSecurityStatInfoResponseBodyVulnerability Vulnerability { get; set; }
         public class DescribeSecurityStatInfoResponseBodyVulnerability : TeaModel {
             /// <summary>
-            /// <para>The number of vulnerabilities to be fixed with the <b>High</b> priority on the current day.</para>
+            /// <para>The number of unfixed vulnerabilities with the <b>High</b> priority on the current day.</para>
             /// 
             /// <b>Example:</b>
             /// <para>109</para>
@@ -280,21 +280,21 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? AsapCount { get; set; }
 
             /// <summary>
-            /// <para>The numbers of vulnerabilities to be fixed with the High priority at each statistical time point.</para>
+            /// <para>The numbers of unfixed vulnerabilities with the High priority at each statistical time point.</para>
             /// </summary>
             [NameInMap("AsapList")]
             [Validation(Required=false)]
             public List<string> AsapList { get; set; }
 
             /// <summary>
-            /// <para>The statistical time points in the trend chart of vulnerabilities to be fixed.</para>
+            /// <para>The statistical time points in the trend chart of unfixed vulnerabilities.</para>
             /// </summary>
             [NameInMap("DateArray")]
             [Validation(Required=false)]
             public List<string> DateArray { get; set; }
 
             /// <summary>
-            /// <para>The number of vulnerabilities to be fixed with the <b>Medium</b> priority on the current day.</para>
+            /// <para>The number of unfixed vulnerabilities with the <b>Medium</b> priority on the current day.</para>
             /// 
             /// <b>Example:</b>
             /// <para>275</para>
@@ -304,21 +304,21 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? LaterCount { get; set; }
 
             /// <summary>
-            /// <para>The numbers of vulnerabilities to be fixed with the Medium priority at each statistical time point.</para>
+            /// <para>The numbers of unfixed vulnerabilities with the Medium priority at each statistical time point.</para>
             /// </summary>
             [NameInMap("LaterList")]
             [Validation(Required=false)]
             public List<string> LaterList { get; set; }
 
             /// <summary>
-            /// <para>The priorities of vulnerabilities to be fixed included in the statistics.</para>
+            /// <para>The priorities of unfixed vulnerabilities that are included in the statistics.</para>
             /// </summary>
             [NameInMap("LevelsOn")]
             [Validation(Required=false)]
             public List<string> LevelsOn { get; set; }
 
             /// <summary>
-            /// <para>The number of vulnerabilities to be fixed with the <b>Low</b> priority on the current day.</para>
+            /// <para>The number of unfixed vulnerabilities with the <b>Low</b> priority on the current day.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -328,21 +328,21 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? NntfCount { get; set; }
 
             /// <summary>
-            /// <para>The numbers of vulnerabilities to be fixed with the Low priority at each statistical time point.</para>
+            /// <para>The numbers of unfixed vulnerabilities with the Low priority at each statistical time point.</para>
             /// </summary>
             [NameInMap("NntfList")]
             [Validation(Required=false)]
             public List<string> NntfList { get; set; }
 
             /// <summary>
-            /// <para>The statistical time periods for vulnerabilities to be fixed.</para>
+            /// <para>The statistical time periods for unfixed vulnerabilities.</para>
             /// </summary>
             [NameInMap("TimeArray")]
             [Validation(Required=false)]
             public List<string> TimeArray { get; set; }
 
             /// <summary>
-            /// <para>The total number of vulnerabilities to be fixed on the current day.</para>
+            /// <para>The total number of unfixed vulnerabilities on the current day.</para>
             /// 
             /// <b>Example:</b>
             /// <para>384</para>
@@ -352,7 +352,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? TotalCount { get; set; }
 
             /// <summary>
-            /// <para>The numbers of vulnerabilities to be fixed at each statistical time point.</para>
+            /// <para>The numbers of unfixed vulnerabilities at each statistical time point.</para>
             /// </summary>
             [NameInMap("ValueArray")]
             [Validation(Required=false)]

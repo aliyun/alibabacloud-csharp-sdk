@@ -10,7 +10,20 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class UpgradeVersionByUuidsRequest : TeaModel {
         /// <summary>
-        /// <para>The target version to which the agent is upgraded.</para>
+        /// <para>The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain the value of this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
+        /// <summary>
+        /// <para>Specifies the target version for the upgrade.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +34,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string UpgradeVersion { get; set; }
 
         /// <summary>
-        /// <para>The UUIDs of the assets to be checked.</para>
+        /// <para>Specifies the list of UUIDs of the assets to be checked.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("UuidList")]

@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ModifyStrategyTargetRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the baseline check policy. The ID is returned after the policy is created. The value of this parameter is in the JSON format and contains the following field:</para>
+        /// <para>The ID of the policy returned after you save the policy. This parameter is in JSON format and must contain the following field:</para>
         /// <list type="bullet">
-        /// <item><description><b>strategyId</b>: the ID of the policy</description></item>
+        /// <item><description><b>strategyId</b>: the policy ID.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Config { get; set; }
 
         /// <summary>
-        /// <para>The source IP address of the request.</para>
+        /// <para>The source IP address.</para>
         /// 
         /// <b>Example:</b>
         /// <para>192.168.XX.XX</para>
@@ -34,11 +34,16 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string SourceIp { get; set; }
 
         /// <summary>
-        /// <para>The information about the asset group to which the policy is applied. The value of this parameter is in the JSON format and contains the following fields:</para>
+        /// <para>The asset group to which the policy applies. This parameter is in JSON format and contains the following fields:</para>
         /// <list type="bullet">
-        /// <item><description><b>TargetType</b>: the type of the asset to which the policy is applied. Set the value to <b>groupId</b>, which indicates that the policy is applied to an asset group.</description></item>
-        /// <item><description><b>BindUuidCount</b>: the number of servers to which the policy is applied.</description></item>
+        /// <item><description><b>TargetType</b>: the type of the target to which the policy applies. Set the value to <b>groupId</b>, which indicates that the policy applies to assets based on their groups.</description></item>
+        /// <item><description><b>BindUuidCount</b>: the number of bound servers.</description></item>
         /// <item><description><b>Target</b>: the ID of the asset group.</description></item>
+        /// <item><description><b>Flag</b>: the operation. Valid values:<list type="bullet">
+        /// <item><description><b>del</b>: delete.</description></item>
+        /// <item><description><b>add</b>: add.</description></item>
+        /// </list>
+        /// </description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -50,7 +55,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Target { get; set; }
 
         /// <summary>
-        /// <para>The type of the configuration. Set the value to <b>hc_strategy</b>.</para>
+        /// <para>The configuration type. Set the value to <b>hc_strategy</b>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

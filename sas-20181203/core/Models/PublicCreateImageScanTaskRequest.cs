@@ -55,7 +55,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RegistryTypes { get; set; }
 
         /// <summary>
-        /// <para>The IDs of the image repositories. Separate multiple image repository IDs with commas (,).</para>
+        /// <para>The IDs of the image repositories. Separate multiple repository IDs with commas (,).</para>
         /// 
         /// <b>Example:</b>
         /// <para>crr-vridcl4****</para>
@@ -65,7 +65,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RepoIds { get; set; }
 
         /// <summary>
-        /// <para>The names of the image repositories. Separate multiple image repository names with commas (,).</para>
+        /// <para>The names of the image repositories. Separate multiple repository names with commas (,).</para>
         /// 
         /// <b>Example:</b>
         /// <para>centos</para>
@@ -83,6 +83,19 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [NameInMap("RepoNamespaces")]
         [Validation(Required=false)]
         public string RepoNamespaces { get; set; }
+
+        /// <summary>
+        /// <para>The ID of the member accounts in the resource folder (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>Invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to retrieve this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
 
         /// <summary>
         /// <para>The IP address of the access source.</para>

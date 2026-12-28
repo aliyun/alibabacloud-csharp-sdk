@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public DescribePropertyScaItemResponseBodyPageInfo PageInfo { get; set; }
         public class DescribePropertyScaItemResponseBodyPageInfo : TeaModel {
             /// <summary>
-            /// <para>The number of middleware Asset Fingerprints entries returned on the current page.</para>
+            /// <para>The number of Asset Fingerprints middleware entries returned on the current page for the asset.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? Count { get; set; }
 
             /// <summary>
-            /// <para>The current page number during paging in a paged query.</para>
+            /// <para>The page number of the current page returned in a paged query during paging.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? CurrentPage { get; set; }
 
             /// <summary>
-            /// <para>The number of middleware Asset Fingerprints entries returned on each page during paging in a paged query.</para>
+            /// <para>The number of Asset Fingerprints middleware entries returned on each page in a paged query during paging.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? PageSize { get; set; }
 
             /// <summary>
-            /// <para>The total number of middleware Asset Fingerprints entries returned.</para>
+            /// <para>The total number of Asset Fingerprints middleware entries returned for the asset.</para>
             /// 
             /// <b>Example:</b>
             /// <para>27</para>
@@ -59,7 +59,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The middleware Asset Fingerprints entries.</para>
+        /// <para>The middleware information in Asset Fingerprints.</para>
         /// </summary>
         [NameInMap("PropertyItems")]
         [Validation(Required=false)]

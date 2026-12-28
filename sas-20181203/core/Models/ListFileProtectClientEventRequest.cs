@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>The end timestamp.</para>
+        /// <para>The end time. The value is a UNIX timestamp in milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1650470399999</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string InternetIp { get; set; }
 
         /// <summary>
-        /// <para>The internal IP address.</para>
+        /// <para>The private IP address.</para>
         /// 
         /// <b>Example:</b>
         /// <para>172.26.XX.XX</para>
@@ -93,7 +93,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <item><description><b>WRITE</b>: File write.</description></item>
         /// <item><description><b>READ</b>: File read.</description></item>
         /// <item><description><b>RENAME</b>: File rename.</description></item>
-        /// <item><description><b>CHOWN</b>: Change of file owner and group.</description></item>
+        /// <item><description><b>CHOWN</b>: File owner and group change.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -123,12 +123,21 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [Validation(Required=false)]
         public string ProcPath { get; set; }
 
+        /// <summary>
+        /// <para>The ID of the member account in the resource folder (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
         [NameInMap("ResourceDirectoryAccountId")]
         [Validation(Required=false)]
         public long? ResourceDirectoryAccountId { get; set; }
 
         /// <summary>
-        /// <para>The name of the configured rule.</para>
+        /// <para>The name of the rule.</para>
         /// 
         /// <b>Example:</b>
         /// <para>text-001</para>
@@ -148,7 +157,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? StartTime { get; set; }
 
         /// <summary>
-        /// <para>The status of the event. Valid values:</para>
+        /// <para>The event status. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>0</b>: Unhandled.</description></item>
         /// <item><description><b>1</b>: Handled.</description></item>

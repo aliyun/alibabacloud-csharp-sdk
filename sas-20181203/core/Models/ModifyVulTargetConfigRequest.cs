@@ -12,8 +12,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>Specifies whether to enable or disable vulnerability detection. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>on</b>: Enable vulnerability detection.</description></item>
-        /// <item><description><b>off</b>: Disable vulnerability detection.</description></item>
+        /// <item><description><b>on</b>: Enables vulnerability detection.</description></item>
+        /// <item><description><b>off</b>: Disables vulnerability detection.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -25,7 +25,20 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Config { get; set; }
 
         /// <summary>
-        /// <para>The IP address of the access source.</para>
+        /// <para>The ID of the resource folder member accounts (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
+        /// <summary>
+        /// <para>The source IP address.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1.2.XX.XX</para>
@@ -40,7 +53,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <item><description><b>cve</b>: Linux software vulnerability</description></item>
         /// <item><description><b>sys</b>: Windows system vulnerability</description></item>
         /// <item><description><b>cms</b>: Web-CMS vulnerability</description></item>
-        /// <item><description><b>emg</b>: urgent vulnerability.</description></item>
+        /// <item><description><b>emg</b>: Emergency vulnerability</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

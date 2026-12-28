@@ -20,11 +20,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Current { get; set; }
 
         /// <summary>
-        /// <para>The severity level. Separate multiple values with commas (,). Valid values:</para>
+        /// <para>The urgency levels. Separate multiple values with commas. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>serious: urgent</description></item>
-        /// <item><description>suspicious: suspicious</description></item>
-        /// <item><description>remind: reminder.</description></item>
+        /// <item><description>serious: Urgent.</description></item>
+        /// <item><description>suspicious: Suspicious.</description></item>
+        /// <item><description>remind: Reminder.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -35,10 +35,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Levels { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries per page in a paginated query. Default value: 20. If this parameter is left empty, 20 entries are returned.</para>
-        /// <remarks>
-        /// <para>Do not leave PageSize empty.</para>
-        /// </remarks>
+        /// <para>Specifies the maximum number of entries to return on each page for a paged query. Default value: 20. If this parameter is left empty, 20 entries are returned by default. Specify a value for this paging parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -47,6 +44,12 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [Validation(Required=false)]
         public string PageSize { get; set; }
 
+        /// <summary>
+        /// <para>The ID of the member accounts in the resource folder (Alibaba Cloud account). You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
         [NameInMap("ResourceDirectoryAccountId")]
         [Validation(Required=false)]
         public long? ResourceDirectoryAccountId { get; set; }

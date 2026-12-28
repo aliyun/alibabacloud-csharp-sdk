@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DescribeImageListWithBaselineNameResponseBody : TeaModel {
         /// <summary>
-        /// <para>The list of image information.</para>
+        /// <para>The image information.</para>
         /// </summary>
         [NameInMap("ImageInfos")]
         [Validation(Required=false)]
         public List<DescribeImageListWithBaselineNameResponseBodyImageInfos> ImageInfos { get; set; }
         public class DescribeImageListWithBaselineNameResponseBodyImageInfos : TeaModel {
             /// <summary>
-            /// <para>The ID of the cluster.</para>
+            /// <para>The cluster ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>c08d5fc1a329a4b88950a253d082f1****</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string ClusterId { get; set; }
 
             /// <summary>
-            /// <para>The name of the cluster.</para>
+            /// <para>The cluster name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>docker-law</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string ClusterName { get; set; }
 
             /// <summary>
-            /// <para>The ID of the container.</para>
+            /// <para>The container ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>04d20e98c8e2c93b7b864372084320a15a58c8671e53c972ce3a71d9c163****</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? HighRiskImage { get; set; }
 
             /// <summary>
-            /// <para>The name of the image.</para>
+            /// <para>The image name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>registry.cn-wulanchabu.aliyuncs.com/sas_test/huxin-test-001:nuxeo6-conta****</para>
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? ImageCreate { get; set; }
 
             /// <summary>
-            /// <para>The ID of the image.</para>
+            /// <para>The image ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cddb5fd33b34a1fabb358d0a19497cdfe362fe624821cb250947af0ea5cc****</para>
@@ -127,7 +127,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? ImageUpdate { get; set; }
 
             /// <summary>
-            /// <para>The ID of the image instance.</para>
+            /// <para>The instance ID of the image.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cri-a595qp31knh9****</para>
@@ -279,8 +279,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>Indicates whether the image has security risks. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>YES</b>: The image has security risks.</description></item>
-            /// <item><description><b>NO</b>: The image does not have security risks.</description></item>
+            /// <item><description><b>YES</b>: yes</description></item>
+            /// <item><description><b>NO</b>: no</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -291,7 +291,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string RiskStatus { get; set; }
 
             /// <summary>
-            /// <para>The version of the image.</para>
+            /// <para>The image version.</para>
             /// 
             /// <b>Example:</b>
             /// <para>v1</para>
@@ -301,7 +301,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Tag { get; set; }
 
             /// <summary>
-            /// <para>The ID of the scan target.</para>
+            /// <para>The ID of the scanned object.</para>
             /// 
             /// <b>Example:</b>
             /// <para>m-bp17m0pc0xprzbwo****</para>
@@ -311,7 +311,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string TargetId { get; set; }
 
             /// <summary>
-            /// <para>The name of the scan target.</para>
+            /// <para>The name of the scanned object.</para>
             /// 
             /// <b>Example:</b>
             /// <para>spod</para>
@@ -321,7 +321,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string TargetName { get; set; }
 
             /// <summary>
-            /// <para>The object type of the scan target. Valid values:</para>
+            /// <para>The object type of the scan. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>** ECS_IMAGE**: image</description></item>
             /// <item><description>** ECS_SNAPSHOT**: snapshot</description></item>
@@ -357,7 +357,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The paging information displayed on the page during a paged query.</para>
+        /// <para>The information displayed on the page during paging for a paged query.</para>
         /// </summary>
         [NameInMap("PageInfo")]
         [Validation(Required=false)]
@@ -384,7 +384,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? CurrentPage { get; set; }
 
             /// <summary>
-            /// <para>The Settings for the number of image baseline check results to return on each page in a paged query. Default value: <b>10</b>, which indicates that 10 image baseline check results are displayed on each page for paging.</para>
+            /// <para>The number of image baseline check results to display on each page when you configure the Settings for paging in a paged query. Default value: <b>10</b>, which indicates that 10 image baseline check results are displayed on each page.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -406,7 +406,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request. This ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>5B8C2156-2DB9-5A42-99E7-F2ED5AE9EA1F</para>

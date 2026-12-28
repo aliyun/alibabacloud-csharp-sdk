@@ -10,13 +10,13 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DescribeImageRepoDetailListRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies the conditions for searching assets. This parameter is in JSON format and includes the following fields:</para>
+        /// <para>Sets the conditions for searching assets. This parameter is in JSON format and contains the following fields:</para>
         /// <list type="bullet">
-        /// <item><description><b>name</b>: The search field.</description></item>
-        /// <item><description><b>value</b>: The value of the search field.</description></item>
-        /// <item><description><b>logicalExp</b>: The logical relationship among multiple search field values. Valid values:<list type="bullet">
-        /// <item><description><b>OR</b>: Indicates an OR relationship among multiple search field values.</description></item>
-        /// <item><description><b>AND</b>: Indicates an AND relationship among multiple search field values.<remarks>
+        /// <item><description><b>name</b>: the search criterion.</description></item>
+        /// <item><description><b>value</b>: the value of the search criterion.</description></item>
+        /// <item><description><b>logicalExp</b>: the logical relationship among multiple search criterion values. Valid values:<list type="bullet">
+        /// <item><description><b>OR</b>: The logical relationship among multiple search criterion values is <b>OR</b>.</description></item>
+        /// <item><description><b>AND</b>: The logical relationship among multiple search criterion values is <b>AND</b>.<remarks>
         /// <para>You can call the <a href="~~DescribeImageRepoCriteria~~">DescribeImageRepoCriteria</a> operation to query the supported search conditions.</para>
         /// </remarks>
         /// </description></item>
@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Criteria { get; set; }
 
         /// <summary>
-        /// <para>The page number of the page to return. Default value: <b>1</b>.</para>
+        /// <para>The number of the page to return. Default value: <b>1</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -42,10 +42,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>Specifies the logical relationship among multiple search conditions. Valid values:</para>
+        /// <para>Sets the logical relationship among multiple search conditions. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>OR</b>: Indicates an OR relationship among multiple search conditions.</description></item>
-        /// <item><description><b>AND</b>: Indicates an AND relationship among multiple search conditions.</description></item>
+        /// <item><description><b>OR</b>: The logical relationship among multiple conditions is <b>OR</b>.</description></item>
+        /// <item><description><b>AND</b>: The logical relationship among multiple conditions is <b>AND</b>.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -56,9 +56,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string LogicalExp { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries to return on each page in paging. The default number of entries per page is 20. If this parameter is left empty, 20 entries are returned by default.</para>
+        /// <para>The maximum number of entries to return on each page in a paging query. Default value: 20. If this parameter is left empty, 20 entries are returned by default.</para>
         /// <remarks>
-        /// <para>Specify a value for this parameter.</para>
+        /// <para>Do not leave PageSize empty.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -68,6 +68,15 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [Validation(Required=false)]
         public int? PageSize { get; set; }
 
+        /// <summary>
+        /// <para>The ID of the member account in the resource directory (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
         [NameInMap("ResourceDirectoryAccountId")]
         [Validation(Required=false)]
         public long? ResourceDirectoryAccountId { get; set; }
@@ -83,7 +92,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string SortField { get; set; }
 
         /// <summary>
-        /// <para>The sort order. Valid values: ASC and DESC. Default value: DESC when SortField is specified.</para>
+        /// <para>The sort order. Valid values: ASC and DESC. If SortField is specified, the default value is DESC.</para>
         /// 
         /// <b>Example:</b>
         /// <para>DESC</para>

@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? Id { get; set; }
 
         /// <summary>
-        /// <para>The reason for adding the whitelist.</para>
+        /// <para>The reason for adding the servers to the whitelist.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1221</para>
@@ -32,6 +32,19 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [NameInMap("Reason")]
         [Validation(Required=false)]
         public string Reason { get; set; }
+
+        /// <summary>
+        /// <para>The ID of the member accounts in the resource folder (Alibaba Cloud accounts).</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
 
         /// <summary>
         /// <para>The source IP address.</para>
@@ -46,13 +59,13 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>Specifies the scope where the whitelist takes effect. This field is in JSON format and contains the following fields:</para>
         /// <list type="bullet">
-        /// <item><description><b>type</b>: the scope type. Valid values:<list type="bullet">
-        /// <item><description><b>GroupId</b>: group</description></item>
-        /// <item><description><b>Uuid</b>: server asset</description></item>
+        /// <item><description><b>type</b>: the target type. Valid values:<list type="bullet">
+        /// <item><description><b>GroupId</b>: server group</description></item>
+        /// <item><description><b>Uuid</b>: server</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><b>uuids</b>: the collection of server asset UUIDs.</description></item>
-        /// <item><description><b>groupIds</b>: the collection of group IDs.<remarks>
+        /// <item><description><b>uuids</b>: the UUIDs of the servers.</description></item>
+        /// <item><description><b>groupIds</b>: the IDs of the server groups.<remarks>
         /// <para>If this value is empty, the whitelist applies to all servers. If <b>type</b> is set to <b>GroupId</b>, <b>groupIds</b> cannot be empty. If <b>type</b> is set to <b>Uuid</b>, <b>uuids</b> cannot be empty.</para>
         /// </remarks>
         /// </description></item>

@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class GetCheckSaleResponseBody : TeaModel {
         /// <summary>
-        /// <para>The sales information for cloud product configuration checks.</para>
+        /// <para>The sales information for cloud service configuration checks.</para>
         /// </summary>
         [NameInMap("CheckSale")]
         [Validation(Required=false)]
         public GetCheckSaleResponseBodyCheckSale CheckSale { get; set; }
         public class GetCheckSaleResponseBodyCheckSale : TeaModel {
             /// <summary>
-            /// <para>The number of consumed authorized assets.</para>
+            /// <para>The number of consumed quotas.</para>
             /// 
             /// <b>Example:</b>
             /// <para>500</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? ConsumeCount { get; set; }
 
             /// <summary>
-            /// <para>The number of consumed instance authorized assets for cloud platform configuration checks.</para>
+            /// <para>The number of consumed quotas for cloud platform configuration check instances.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? InstanceConsumeCount { get; set; }
 
             /// <summary>
-            /// <para>The number of instance resources for cloud platform configuration checks in the most recent billing cycle under the hybrid billing mode.</para>
+            /// <para>The number of cloud platform configuration check instance resources in the latest billing cycle under the hybrid billing mode.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? InstanceHybridPostLatestCycledResourceCount { get; set; }
 
             /// <summary>
-            /// <para>The number of instance authorized assets consumed on a pay-as-you-go basis for cloud platform configuration checks.</para>
+            /// <para>The number of consumed pay-as-you-go quotas for cloud platform configuration check instances.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? InstancePostConsumeCount { get; set; }
 
             /// <summary>
-            /// <para>The number of purchased instance authorized assets for cloud platform configuration checks.</para>
+            /// <para>The number of purchased quotas for cloud platform configuration check instances.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? InstancePurchaseCount { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the user was using the cloud product configuration check feature before the feature became commercially available (July 7, 2023). Valid values:</para>
+            /// <para>Indicates whether the user is an existing user. An existing user is a user who used the cloud service configuration check feature before the sales feature was released on July 7, 2023. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>true</b>: The user is an existing user.</description></item>
             /// <item><description><b>false</b>: The user is not an existing user.</description></item>
@@ -81,7 +81,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public bool? LoyalUser { get; set; }
 
             /// <summary>
-            /// <para>The number of purchased authorized assets.</para>
+            /// <para>The number of purchased quotas.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1000</para>
@@ -93,9 +93,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The sales user type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>1</b>: full-feature user. The user can use all check items.</description></item>
-            /// <item><description><b>2</b>: user who needs to upgrade. The user can only use check items that were available before the feature became commercially available (July 7, 2023).</description></item>
-            /// <item><description><b>3</b>: user who needs to purchase. The user cannot use the cloud product configuration check feature.</description></item>
+            /// <item><description><b>1</b>: Full-feature user. The user can use all check items.</description></item>
+            /// <item><description><b>2</b>: User requiring an upgrade. The user can only use the check items available before the sales feature was released on July 7, 2023.</description></item>
+            /// <item><description><b>3</b>: User requiring a purchase. The user cannot use the cloud service configuration check feature.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -108,7 +108,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request. The ID is a unique identifier generated by Alibaba Cloud for the request. You can use the ID to troubleshoot and locate issues.</para>
+        /// <para>The ID of the request. This is a unique identifier generated by Alibaba Cloud for the request and can be used for troubleshooting.</para>
         /// 
         /// <b>Example:</b>
         /// <para>F5CF78A7-30AA-59DB-847F-13EE3AE7****</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class GetSensitiveDefineRuleConfigRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies the language for the request and response. Default value: <b>zh</b>. Valid values:</para>
+        /// <para>The language of the request and response. Default value: <b>zh</b>. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>zh</b>: Chinese.</description></item>
         /// <item><description><b>en</b>: English.</description></item>
@@ -23,6 +23,15 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [Validation(Required=false)]
         public string Lang { get; set; }
 
+        /// <summary>
+        /// <para>The ID of the member accounts in the resource folder. This is an Alibaba Cloud account ID.</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
         [NameInMap("ResourceDirectoryAccountId")]
         [Validation(Required=false)]
         public long? ResourceDirectoryAccountId { get; set; }
@@ -33,7 +42,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <item><description><b>image</b>: Image.</description></item>
         /// <item><description><b>agentless</b>: Agentless.</description></item>
         /// </list>
-        /// <para>This parameter is optional. If this parameter is omitted or set to a value other than <b>agentless</b>, the system processes the request based on the image source (default) and returns only the check item configurations for the image source, not all sources.</para>
+        /// <para>This parameter is optional. If you do not specify this parameter or set it to a value other than <b>agentless</b>, the source defaults to <b>image</b>. In this case, only the check item configurations from the image source are returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>image</para>

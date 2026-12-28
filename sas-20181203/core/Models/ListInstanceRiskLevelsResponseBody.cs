@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ListInstanceRiskLevelsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The security risk levels of the instances.</para>
+        /// <para>The instance risk levels.</para>
         /// </summary>
         [NameInMap("InstanceRiskLevels")]
         [Validation(Required=false)]
@@ -43,7 +43,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Level { get; set; }
 
             /// <summary>
-            /// <para>The UUID of the server for which you want to modify the rules to prevent brute-force attacks.
+            /// <para>The UUID of the server for which you want to modify the protection rule against brute-force attacks.
             /// You can invoke the <a href="https://help.aliyun.com/document_detail/141932.html">DescribeCloudCenterInstances</a> operation to obtain the UUID of the server.</para>
             /// 
             /// <b>Example:</b>

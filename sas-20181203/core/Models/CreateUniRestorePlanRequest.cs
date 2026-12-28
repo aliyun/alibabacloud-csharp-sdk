@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Database { get; set; }
 
         /// <summary>
-        /// <para>The unique identifier of the database backup client on the target server for recovery.</para>
+        /// <para>The unique identifier of the database backup client on the target server for restoration.</para>
         /// <remarks>
         /// <para>You can call the <a href="~~DescribeUniBackupDatabase~~">DescribeUniBackupDatabase</a> operation to obtain this parameter.</para>
         /// </remarks>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <item><description>Call the CreateUniBackupPolicy operation to create a backup policy and obtain the PolicyId.</description></item>
         /// <item><description>Wait for the policy to complete at least one successful backup.</description></item>
         /// </ol>
-        /// <para>Dependency sequence: Database and agent preparation → Database discovery → Backup policy creation → Successful backup → Recovery plan creation.</para>
+        /// <para>Dependency sequence: Database and agent preparation → Database discovery → Backup policy creation → Successful backup → Restoration plan creation.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -55,7 +55,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? PolicyId { get; set; }
 
         /// <summary>
-        /// <para>The <b>reset_scn</b> value of the selected record among the queried recoverable points in time for an Oracle database backup.</para>
+        /// <para>The <b>reset_scn</b> value of the selected record in the queried restorable points in time for an Oracle database backup.</para>
         /// <remarks>
         /// <para>You can call the <a href="~~DescribeUniRecoverableList~~">DescribeUniRecoverableList</a> operation to obtain this parameter.</para>
         /// </remarks>
@@ -68,7 +68,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string ResetScn { get; set; }
 
         /// <summary>
-        /// <para>The <b>reset_time</b> value of the selected record among the queried recoverable points in time for an Oracle database backup.</para>
+        /// <para>The <b>reset_time</b> value of the selected record in the queried restorable points in time for an Oracle database backup.</para>
         /// <remarks>
         /// <para>You can call the <a href="~~DescribeUniRecoverableList~~">DescribeUniRecoverableList</a> operation to obtain this parameter. The format is YYYY-MM-DD HH:mm:ss.</para>
         /// </remarks>
@@ -80,15 +80,24 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [Validation(Required=false)]
         public string ResetTime { get; set; }
 
+        /// <summary>
+        /// <para>The ID of the member accounts (Alibaba Cloud account) in the resource folder.</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
         [NameInMap("ResourceDirectoryAccountId")]
         [Validation(Required=false)]
         public long? ResourceDirectoryAccountId { get; set; }
 
         /// <summary>
-        /// <para>The database recovery information when the recovered database type is MSSQL. The value is a JSON string that contains the following fields:</para>
+        /// <para>The database restoration information when the restored database type is MSSQL. The value is a JSON string that contains the following fields:</para>
         /// <list type="bullet">
-        /// <item><description><b>name</b>: the name of the database.</description></item>
-        /// <item><description><b>files</b>: the path of the database files.<remarks>
+        /// <item><description><b>name</b>: The name of the database.</description></item>
+        /// <item><description><b>files</b>: The path of the database files.<remarks>
         /// <para>You can call the <a href="~~DescribeUniRecoverableList~~">DescribeUniRecoverableList</a> operation to obtain this parameter.</para>
         /// </remarks>
         /// </description></item>
@@ -103,7 +112,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RestoreInfo { get; set; }
 
         /// <summary>
-        /// <para>The recovery point in time.</para>
+        /// <para>The restoration point in time.</para>
         /// <remarks>
         /// <para>You can call the <a href="~~DescribeRestorePlans~~">DescribeRestorePlans</a> operation to obtain this parameter. The value is a UNIX timestamp in milliseconds.</para>
         /// </remarks>

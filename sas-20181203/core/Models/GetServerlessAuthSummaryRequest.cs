@@ -23,7 +23,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <para>The server type. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>RunD</b></description></item>
-        /// <item><description><b>ECI</b>.</description></item>
+        /// <item><description><b>ECI</b></description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -33,6 +33,15 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [Validation(Required=false)]
         public string MachineType { get; set; }
 
+        /// <summary>
+        /// <para>The ID of the member accounts in the resource folder (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
         [NameInMap("ResourceDirectoryAccountId")]
         [Validation(Required=false)]
         public long? ResourceDirectoryAccountId { get; set; }
@@ -42,7 +51,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <list type="bullet">
         /// <item><description><b>ASK</b></description></item>
         /// <item><description><b>SAE</b></description></item>
-        /// <item><description><b>ACS</b>.</description></item>
+        /// <item><description><b>ACS</b></description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

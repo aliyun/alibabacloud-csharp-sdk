@@ -9,6 +9,15 @@ using Tea;
 namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class GetLocalDefaultRegionRequest : TeaModel {
+        /// <summary>
+        /// <para>The ID of the member accounts in the resource folder (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain the value of this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
         [NameInMap("ResourceDirectoryAccountId")]
         [Validation(Required=false)]
         public long? ResourceDirectoryAccountId { get; set; }
@@ -17,11 +26,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <para>The cloud asset vendor. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>Tencent</b>: Tencent Cloud.</description></item>
-        /// <item><description><b>HUAWEICLOUD</b>: Huawei Cloud.</description></item>
+        /// <item><description><b>HUAWEICLOUD</b>: HUAWEI CLOUD.</description></item>
         /// <item><description><b>Azure</b>: Azure.</description></item>
         /// <item><description><b>AWS</b>: AWS.</description></item>
         /// </list>
-        /// <para>This parameter is required in practice. If this parameter is not specified, the API returns an HTTP 400 error (code: -101).</para>
+        /// <para>This parameter is required. If you do not specify this parameter, the API returns an HTTP 400 error (code: -101).</para>
         /// 
         /// <b>Example:</b>
         /// <para>Tencent</para>

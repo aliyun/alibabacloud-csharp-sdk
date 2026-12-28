@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class SetImageBuildRiskStatusRequest : TeaModel {
         /// <summary>
-        /// <para>The image UUIDs. Separate multiple UUIDs with commas (,).</para>
+        /// <para>The list of image UUIDs. Separate multiple UUIDs with commas.</para>
         /// <remarks>
         /// <para>Call the <a href="~~DescribeImageInstances~~">DescribeImageInstances</a> operation to obtain this parameter.</para>
         /// </remarks>
@@ -21,6 +21,19 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [NameInMap("ImageUuids")]
         [Validation(Required=false)]
         public string ImageUuids { get; set; }
+
+        /// <summary>
+        /// <para>The ID of the member accounts of the resource folder (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>Invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
 
         /// <summary>
         /// <para>The risk keyword.</para>

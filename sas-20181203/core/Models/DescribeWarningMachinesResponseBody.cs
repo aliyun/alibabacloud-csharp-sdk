@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DescribeWarningMachinesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The number of entries returned on the current page.</para>
+        /// <para>The number of server entries returned on the current page in a paging query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? Count { get; set; }
 
         /// <summary>
-        /// <para>The page number of the returned page.</para>
+        /// <para>The page number of the current page in a paging query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>The number of entries returned per page. Default value: <b>10</b>.</para>
+        /// <para>The number of server entries returned per page in a paging query. Default value: <b>10</b>, which indicates that 10 server entries are returned per page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request, which is used to locate and troubleshoot issues.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>6E4CBE87-E887-5AF1-86D2-78EB4AA3E771</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of entries returned.</para>
+        /// <para>The total number of returned server entries.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -60,16 +60,16 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? TotalCount { get; set; }
 
         /// <summary>
-        /// <para>The information about the servers.</para>
+        /// <para>The details of the servers.</para>
         /// </summary>
         [NameInMap("WarningMachines")]
         [Validation(Required=false)]
         public List<DescribeWarningMachinesResponseBodyWarningMachines> WarningMachines { get; set; }
         public class DescribeWarningMachinesResponseBodyWarningMachines : TeaModel {
             /// <summary>
-            /// <para>The type of cloud product assets.</para>
+            /// <para>The type of the cloud service asset.</para>
             /// <remarks>
-            /// <para>You can call <a href="~~ListCloudAssetInstances~~">ListCloudAssetInstances</a> to query the types of cloud product assets.</para>
+            /// <para>You can call the <a href="~~ListCloudAssetInstances~~">ListCloudAssetInstances</a> operation to query the type of the cloud service asset.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -80,14 +80,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string AssetType { get; set; }
 
             /// <summary>
-            /// <para>The edition of Security Center that is authorized to protect the asset. Valid values:</para>
+            /// <para>The authorization version of the asset. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>1</b>: Basic edition</description></item>
-            /// <item><description><b>6</b>: Anti-virus edition</description></item>
-            /// <item><description><b>5</b>: Advanced edition</description></item>
-            /// <item><description><b>3</b>: Enterprise edition</description></item>
-            /// <item><description><b>7</b>: Ultimate edition</description></item>
-            /// <item><description><b>10</b>: Value-added Plan edition</description></item>
+            /// <item><description><b>1</b>: Free Edition</description></item>
+            /// <item><description><b>6</b>: Anti-virus Edition</description></item>
+            /// <item><description><b>5</b>: Advanced Edition</description></item>
+            /// <item><description><b>3</b>: Enterprise Edition</description></item>
+            /// <item><description><b>7</b>: Ultimate Edition</description></item>
+            /// <item><description><b>10</b>: Value-added Service Edition</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -98,10 +98,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? AuthVersion { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether Security Center is authorized to protect the asset. Valid values:</para>
+            /// <para>Specifies whether the asset is bound to an authorization. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>true</b></description></item>
-            /// <item><description><b>false</b></description></item>
+            /// <item><description><b>true</b>: The asset is bound to an authorization.</description></item>
+            /// <item><description><b>false</b>: The asset is not bound to an authorization.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -122,7 +122,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string ContainerId { get; set; }
 
             /// <summary>
-            /// <para>The name of the container.</para>
+            /// <para>The container name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>redis</para>
@@ -132,7 +132,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string ContainerName { get; set; }
 
             /// <summary>
-            /// <para>The number of <b>high-risk</b> items on the server.</para>
+            /// <para>The number of <b>high-risk</b> check items on the server.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -142,7 +142,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? HighWarningCount { get; set; }
 
             /// <summary>
-            /// <para>The server ID.</para>
+            /// <para>The instance ID of the server.</para>
             /// 
             /// <b>Example:</b>
             /// <para>i-m5ee8b9nr3h30mhb****</para>
@@ -152,7 +152,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string InstanceId { get; set; }
 
             /// <summary>
-            /// <para>The name of the server.</para>
+            /// <para>The name of the server instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>oracle-win-00****</para>
@@ -182,7 +182,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string IntranetIp { get; set; }
 
             /// <summary>
-            /// <para>The number of <b>low-risk</b> items on the server.</para>
+            /// <para>The number of <b>low-risk</b> check items on the server.</para>
             /// 
             /// <b>Example:</b>
             /// <para>3</para>
@@ -192,7 +192,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? LowWarningCount { get; set; }
 
             /// <summary>
-            /// <para>The number of <b>medium-risk</b> items on the server.</para>
+            /// <para>The number of <b>medium-risk</b> check items on the server.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -202,10 +202,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? MediumWarningCount { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the agent is online. Valid values:</para>
+            /// <para>Specifies whether the client is online. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>true</b></description></item>
-            /// <item><description><b>false</b></description></item>
+            /// <item><description><b>true</b>: Online.</description></item>
+            /// <item><description><b>false</b>: Offline.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -216,7 +216,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public bool? Online { get; set; }
 
             /// <summary>
-            /// <para>The number of the check items that passed the baseline check on the server.</para>
+            /// <para>The number of check items that the server passed.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -226,10 +226,12 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? PassCount { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether a port on the server is accessible over the Internet. Valid values:</para>
+            /// <para>Specifies whether the server has ports exposed to the Internet. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>true</b></description></item>
-            /// <item><description><b>false</b></description></item>
+            /// <item><description><para><b>true</b>: The server has ports exposed to the Internet.</para>
+            /// </description></item>
+            /// <item><description><para><b>false</b>: The server does not have ports exposed to the Internet.</para>
+            /// </description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -240,7 +242,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public bool? PortOpen { get; set; }
 
             /// <summary>
-            /// <para>The ID of the region in which the server is deployed.</para>
+            /// <para>The region ID of the server.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-qingdao</para>
@@ -250,10 +252,12 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string RegionId { get; set; }
 
             /// <summary>
-            /// <para>The verification status of the risk item after the risk item is fixed. Valid values:</para>
+            /// <para>The verification status of the risk item after the baseline check risk item is fixed. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>1</b>: complete</description></item>
-            /// <item><description><b>2</b>: verifying</description></item>
+            /// <item><description><para><b>1</b>: Completed </para>
+            /// </description></item>
+            /// <item><description><para><b>2</b>: Verifying</para>
+            /// </description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

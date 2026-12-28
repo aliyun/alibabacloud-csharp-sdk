@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DescribeStrategyTargetRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the baseline check policy.</para>
+        /// <para>The ID of the baseline check policy to query.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Config { get; set; }
 
         /// <summary>
-        /// <para>The source IP address of the request.</para>
+        /// <para>The source IP address.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1.2.X.X</para>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string SourceIp { get; set; }
 
         /// <summary>
-        /// <para>The type of the policy. Set the value to hc_strategy, which indicates baseline check policies.</para>
+        /// <para>Specifies the query type. Set this parameter to the fixed value hc_strategy to query baseline policies.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

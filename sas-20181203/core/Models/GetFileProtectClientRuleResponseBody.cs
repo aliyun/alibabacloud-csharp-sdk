@@ -19,10 +19,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The alert notification level. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>0: no alert</description></item>
-            /// <item><description>1: reminder</description></item>
-            /// <item><description>2: suspicious</description></item>
-            /// <item><description>3: high-risk</description></item>
+            /// <item><description><para>0: No alert.</para>
+            /// </description></item>
+            /// <item><description><para>1: Notice.</para>
+            /// </description></item>
+            /// <item><description><para>2: Suspicious.</para>
+            /// </description></item>
+            /// <item><description><para>3: High risk.</para>
+            /// </description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -40,7 +44,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public List<string> ExcludeUsers { get; set; }
 
             /// <summary>
-            /// <para>The operations performed on files.</para>
+            /// <para>The operations performed on the file.</para>
             /// </summary>
             [NameInMap("FileOps")]
             [Validation(Required=false)]
@@ -54,7 +58,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public List<string> FilePaths { get; set; }
 
             /// <summary>
-            /// <para>The protected file types.</para>
+            /// <para>The types of protected files.</para>
             /// </summary>
             [NameInMap("FileTypes")]
             [Validation(Required=false)]
@@ -73,8 +77,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The operating system type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>windows</b>: Windows</description></item>
-            /// <item><description><b>linux</b>: Linux</description></item>
+            /// <item><description><b>windows</b>: Windows.</description></item>
+            /// <item><description><b>linux</b>: Linux.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -92,11 +96,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public List<string> ProcPaths { get; set; }
 
             /// <summary>
-            /// <para>The behavior of the rule on the client. Valid values:</para>
+            /// <para>The action of the rule on the client. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>monitor: alert</description></item>
-            /// <item><description>block: block</description></item>
-            /// <item><description>pass: allow</description></item>
+            /// <item><description><para>monitor: Alert.</para>
+            /// </description></item>
+            /// <item><description><para>block: Block.</para>
+            /// </description></item>
+            /// <item><description><para>pass: Allow.</para>
+            /// </description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -119,8 +126,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The rule status. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>0</b>: disabled</description></item>
-            /// <item><description><b>1</b>: enabled</description></item>
+            /// <item><description><b>0</b>: Disabled.</description></item>
+            /// <item><description><b>1</b>: Enabled.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

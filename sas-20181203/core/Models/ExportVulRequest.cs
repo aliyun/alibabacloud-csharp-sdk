@@ -20,10 +20,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string AliasName { get; set; }
 
         /// <summary>
-        /// <para>The asset type where the vulnerability resides. Separate multiple types with commas (,). Valid values:</para>
+        /// <para>The asset type of the vulnerability. Separate multiple types with commas (,). Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>ECS</b>: server asset</description></item>
-        /// <item><description><b>CONTAINER</b>: container asset</description></item>
+        /// <item><description><b>ECS</b>: Server asset</description></item>
+        /// <item><description><b>CONTAINER</b>: Container asset</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -34,9 +34,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string AssetType { get; set; }
 
         /// <summary>
-        /// <para>The additional vulnerability type when you query application vulnerabilities. You must configure this parameter when you query application vulnerabilities, which means the Type parameter is set to app. Set the value to <b>sca</b>.</para>
+        /// <para>The additional vulnerability type used when you query application vulnerabilities. You must set this parameter when you query application vulnerabilities (that is, Type is set to <b>app</b>). Set this parameter to <b>sca</b>.</para>
         /// <remarks>
-        /// <para>If you set this parameter to <b>sca</b>, you can query application vulnerabilities (type <b>app</b>) and software composition analysis (type <b>sca</b>) vulnerabilities. If you do not set this parameter, only application vulnerabilities are queried.</para>
+        /// <para>If this parameter is set to <b>sca</b>, you can query application vulnerabilities (<b>app</b> type) and software composition analysis (<b>sca</b> type) vulnerabilities. If this parameter is not set, only application vulnerabilities are queried.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -59,7 +59,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The end time of the first scan.</para>
         /// <remarks>
-        /// <para>The value is a UNIX timestamp. Unit: milliseconds.</para>
+        /// <para>The value is a timestamp in milliseconds.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -72,7 +72,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The start time of the first scan.</para>
         /// <remarks>
-        /// <para>The value is a UNIX timestamp. Unit: milliseconds.</para>
+        /// <para>The value is a timestamp in milliseconds.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -95,8 +95,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>Specifies whether the vulnerabilities to be queried are fixed. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>y</b>: fixed</description></item>
-        /// <item><description><b>n</b>: unfixed</description></item>
+        /// <item><description><b>y</b>: Fixed.</description></item>
+        /// <item><description><b>n</b>: Unfixed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Dealed { get; set; }
 
         /// <summary>
-        /// <para>The ID of the asset group to which the servers affected by the vulnerabilities to be queried belong.</para>
+        /// <para>The ID of the asset group to which the servers with the vulnerabilities to be queried belong.</para>
         /// <remarks>
         /// <para>You can call the <a href="~~DescribeAllGroups~~">DescribeAllGroups</a> operation to obtain the value of this parameter.</para>
         /// </remarks>
@@ -130,7 +130,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string ImageName { get; set; }
 
         /// <summary>
-        /// <para>Specifies the language of the request and response. Default value: <b>zh</b>. Valid values:</para>
+        /// <para>The language of the request and response. Default value: <b>zh</b>. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>zh: Chinese</description></item>
         /// <item><description>en: English</description></item>
@@ -146,9 +146,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The priorities of the vulnerabilities to be queried. Separate multiple priorities with commas (,). Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>asap</b>: high</description></item>
-        /// <item><description><b>later</b>: medium</description></item>
-        /// <item><description><b>nntf</b>: low</description></item>
+        /// <item><description><b>asap</b>: High</description></item>
+        /// <item><description><b>later</b>: Medium</description></item>
+        /// <item><description><b>nntf</b>: Low</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -171,8 +171,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>Specifies whether Runtime Application Self-Protection (RASP) supports real-time protection against the vulnerability. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>0</b>: not supported</description></item>
-        /// <item><description><b>1</b>: supported</description></item>
+        /// <item><description><b>0</b>: Not supported.</description></item>
+        /// <item><description><b>1</b>: Supported.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -183,10 +183,13 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? RaspDefend { get; set; }
 
         /// <summary>
-        /// <para>The ID of the resource directory account.</para>
+        /// <para>The ID of the member account (Alibaba Cloud account) in the resource directory.</para>
+        /// <remarks>
+        /// <para>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain the value of this parameter.</para>
+        /// </remarks>
         /// 
         /// <b>Example:</b>
-        /// <para>1</para>
+        /// <para>127608589417****</para>
         /// </summary>
         [NameInMap("ResourceDirectoryAccountId")]
         [Validation(Required=false)]
@@ -209,7 +212,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <item><description><b>Remote utilization</b></description></item>
         /// <item><description><b>EXP exists</b></description></item>
         /// <item><description><b>Available</b></description></item>
-        /// <item><description><b>Elevation of privilege</b></description></item>
+        /// <item><description><b>Privilege escalation</b></description></item>
         /// <item><description><b>Code execution</b></description></item>
         /// </list>
         /// 
@@ -226,8 +229,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <item><description><b>cve</b>: Linux software vulnerability</description></item>
         /// <item><description><b>sys</b>: Windows system vulnerability</description></item>
         /// <item><description><b>cms</b>: Web-CMS vulnerability</description></item>
-        /// <item><description><b>app</b>: application vulnerability</description></item>
-        /// <item><description><b>emg</b>: emergency vulnerability</description></item>
+        /// <item><description><b>app</b>: Application vulnerability</description></item>
+        /// <item><description><b>emg</b>: Emergency vulnerability</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -249,7 +252,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Uuids { get; set; }
 
         /// <summary>
-        /// <para>The IDs of the VPC-connected instances where the vulnerabilities to be queried reside. Separate multiple IDs with commas (,).</para>
+        /// <para>The IDs of the VPC-connected instances on which you want to query vulnerabilities. Separate multiple IDs with commas (,).</para>
         /// <remarks>
         /// <para>You can call the <a href="~~DescribeVpcList~~">DescribeVpcList</a> operation to obtain the value of this parameter.</para>
         /// </remarks>
@@ -262,14 +265,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string VpcInstanceIds { get; set; }
 
         /// <summary>
-        /// <para>The list of vulnerability component information.</para>
+        /// <para>The vulnerability component information list.</para>
         /// </summary>
         [NameInMap("VulEntityList")]
         [Validation(Required=false)]
         public List<ExportVulRequestVulEntityList> VulEntityList { get; set; }
         public class ExportVulRequestVulEntityList : TeaModel {
             /// <summary>
-            /// <para>The name of the component.</para>
+            /// <para>The component name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Ollama</para>
@@ -279,7 +282,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string EntityName { get; set; }
 
             /// <summary>
-            /// <para>The version of the component.</para>
+            /// <para>The component version.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1.0.0</para>

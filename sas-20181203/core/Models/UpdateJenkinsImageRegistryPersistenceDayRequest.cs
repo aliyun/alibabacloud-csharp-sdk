@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? PersistenceDay { get; set; }
 
         /// <summary>
-        /// <para>The image repository ID.</para>
+        /// <para>The ID of the image repository.</para>
         /// <remarks>
         /// <para>You can call the <a href="~~PageImageRegistry~~">PageImageRegistry</a> operation to obtain this parameter.</para>
         /// </remarks>
@@ -33,7 +33,20 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? RegistryId { get; set; }
 
         /// <summary>
-        /// <para>The IP address of the access source.</para>
+        /// <para>The ID of the resource folder member accounts (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
+        /// <summary>
+        /// <para>The source IP address.</para>
         /// 
         /// <b>Example:</b>
         /// <para>106.11.XXX.XXX</para>

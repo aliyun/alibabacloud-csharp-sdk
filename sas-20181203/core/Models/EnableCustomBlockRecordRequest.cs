@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class EnableCustomBlockRecordRequest : TeaModel {
         /// <summary>
-        /// <para>The IP address blocked to prevent brute-force attacks.</para>
+        /// <para>The IP address for preventing brute-force attacks.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,10 +21,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string BlockIp { get; set; }
 
         /// <summary>
-        /// <para>The direction of the blocked IP address in the server brute-force attacks blocking policy. Valid values:</para>
+        /// <para>The direction in which IP addresses are blocked by the server brute-force attacks blocking policy. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>in</b>: Inbound.</description></item>
-        /// <item><description><b>out</b>: Outbound.</description></item>
+        /// <item><description><b>in</b>: inbound</description></item>
+        /// <item><description><b>out</b>: outbound</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -35,6 +35,15 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [Validation(Required=false)]
         public string Bound { get; set; }
 
+        /// <summary>
+        /// <para>The ID of the member accounts in the resource folder (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to retrieve this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
         [NameInMap("ResourceDirectoryAccountId")]
         [Validation(Required=false)]
         public long? ResourceDirectoryAccountId { get; set; }

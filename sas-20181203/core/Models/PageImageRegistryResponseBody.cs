@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class PageImageRegistryResponseBody : TeaModel {
         /// <summary>
-        /// <para>The image repository list data.</para>
+        /// <para>The list of image repositories.</para>
         /// </summary>
         [NameInMap("List")]
         [Validation(Required=false)]
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string BlackList { get; set; }
 
             /// <summary>
-            /// <para>The domain name of the repository.</para>
+            /// <para>The domain name of the image repository.</para>
             /// 
             /// <b>Example:</b>
             /// <para>sinochem.com</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string DomainName { get; set; }
 
             /// <summary>
-            /// <para>The creation time, in the yyyy-MM-dd HH:mm:ss format.</para>
+            /// <para>The time when the image repository was created. The time is in the yyyy-MM-dd HH:mm:ss format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2022-08-30 10:23:30</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string GmtCreate { get; set; }
 
             /// <summary>
-            /// <para>The update time, in the yyyy-MM-dd HH:mm:ss format.</para>
+            /// <para>The time when the image repository was updated. The time is in the yyyy-MM-dd HH:mm:ss format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2022-09-30 10:23:30</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? Id { get; set; }
 
             /// <summary>
-            /// <para>The number of images in the repository.</para>
+            /// <para>The number of images contained in the image repository.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -89,8 +89,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The network type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>1</b>: public network</description></item>
-            /// <item><description><b>2</b>: VPC.</description></item>
+            /// <item><description><b>1</b>: Internet</description></item>
+            /// <item><description><b>2</b>: VPC</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -111,7 +111,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Password { get; set; }
 
             /// <summary>
-            /// <para>The number of days that assets are retained.</para>
+            /// <para>The number of days for which assets are retained.</para>
             /// 
             /// <b>Example:</b>
             /// <para>30</para>
@@ -124,7 +124,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <para>The protocol type. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>1</b>: HTTP</description></item>
-            /// <item><description><b>2</b>: HTTPS.</description></item>
+            /// <item><description><b>2</b>: HTTPS</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -135,7 +135,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? ProtocolType { get; set; }
 
             /// <summary>
-            /// <para>The region ID of the repository.</para>
+            /// <para>The region ID of the image repository.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-hangzhou</para>
@@ -145,7 +145,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string RegionId { get; set; }
 
             /// <summary>
-            /// <para>The IP address of the repository.</para>
+            /// <para>The IP address of the image repository.</para>
             /// 
             /// <b>Example:</b>
             /// <para>39.104.XXX.XXX</para>
@@ -170,7 +170,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <item><description><b>acr</b>: ACR</description></item>
             /// <item><description><b>harbor</b>: Harbor</description></item>
             /// <item><description><b>quay</b>: Quay</description></item>
-            /// <item><description><b>CI/CD</b>: Jenkins.</description></item>
+            /// <item><description><b>CI/CD</b>: Jenkins</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -233,14 +233,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The pagination information for the paged query.</para>
+        /// <para>The page information for a paging query.</para>
         /// </summary>
         [NameInMap("PageInfo")]
         [Validation(Required=false)]
         public PageImageRegistryResponseBodyPageInfo PageInfo { get; set; }
         public class PageImageRegistryResponseBodyPageInfo : TeaModel {
             /// <summary>
-            /// <para>The number of entries on the current page.</para>
+            /// <para>The number of entries returned on the current page.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -250,7 +250,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? Count { get; set; }
 
             /// <summary>
-            /// <para>The page number of the current page in a paged query.</para>
+            /// <para>The page number of the current page in a paging query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -260,7 +260,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? CurrentPage { get; set; }
 
             /// <summary>
-            /// <para>The maximum number of entries per page in a paged query.</para>
+            /// <para>The maximum number of entries returned on each page in a paging query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -282,7 +282,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request. The ID is a unique identifier that Alibaba Cloud generates for the request and can be used to troubleshoot issues.</para>
+        /// <para>The ID of the request. The ID is generated by Alibaba Cloud and can be used to troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>FDA9E37C-6114-5945-8FF1-E3D4D397****</para>

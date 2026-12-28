@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DescribeAffectedMaliciousFileImagesRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the container cluster to query.</para>
+        /// <para>Specifies the ID of the container cluster to query.</para>
         /// <remarks>
-        /// <para>Call the <a href="~~DescribeGroupedContainerInstances~~">DescribeGroupedContainerInstances</a> operation to obtain this parameter.</para>
+        /// <para>You can call the <a href="~~DescribeGroupedContainerInstances~~">DescribeGroupedContainerInstances</a> operation to obtain this parameter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -23,7 +23,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string ClusterId { get; set; }
 
         /// <summary>
-        /// <para>The name of the cluster.</para>
+        /// <para>The cluster name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>minikube</para>
@@ -33,7 +33,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string ClusterName { get; set; }
 
         /// <summary>
-        /// <para>The ID of the container.</para>
+        /// <para>The container ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cc20a1024011c44b6a8710d6f8b****</para>
@@ -43,7 +43,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string ContainerId { get; set; }
 
         /// <summary>
-        /// <para>The page number of the current page when using paging. Minimum value: <b>1</b>. Default value: <b>1</b>.</para>
+        /// <para>Specifies the page number of the current page returned for a paging query. Pages start from <b>1</b>. Default value: <b>1</b>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>The name of the container image.</para>
+        /// <para>The container image name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>registry.cn-wulanchabu.aliyuncs.com/sas_test/huxin-test-001:nuxeo6-****</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Image { get; set; }
 
         /// <summary>
-        /// <para>The digest of the image.</para>
+        /// <para>Specifies the image digest.</para>
         /// 
         /// <b>Example:</b>
         /// <para>6a5e103187b31a94592a47a5858617f7a179ead61df7606****</para>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string ImageDigest { get; set; }
 
         /// <summary>
-        /// <para>The layer of the image.</para>
+        /// <para>Specifies the image layer.</para>
         /// 
         /// <b>Example:</b>
         /// <para>27213ad375b53628dd152a5ca****</para>
@@ -84,7 +84,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string ImageLayer { get; set; }
 
         /// <summary>
-        /// <para>The tag of the image.</para>
+        /// <para>Specifies the image tag.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0.2</para>
@@ -94,10 +94,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string ImageTag { get; set; }
 
         /// <summary>
-        /// <para>The language type of the request and response. Valid values:</para>
+        /// <para>Specifies the language of the request and response. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>zh</b>: Chinese</description></item>
-        /// <item><description><b>en</b>: English.</description></item>
+        /// <item><description><b>en</b>: English</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -108,11 +108,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The severity levels. Separate multiple values with commas (,). Valid values:</para>
+        /// <para>The priority levels. Separate multiple values with commas (,). Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>serious</b>: urgent</description></item>
-        /// <item><description><b>suspicious</b>: suspicious</description></item>
-        /// <item><description><b>remind</b>: reminder.</description></item>
+        /// <item><description><b>serious</b>: Urgent</description></item>
+        /// <item><description><b>suspicious</b>: Suspicious</description></item>
+        /// <item><description><b>remind</b>: Reminder</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -123,9 +123,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Levels { get; set; }
 
         /// <summary>
-        /// <para>The MD5 hash of the malicious file.</para>
+        /// <para>Specifies the MD5 hash of the malicious file.</para>
         /// <remarks>
-        /// <para>Call the <a href="~~DescribeGroupedMaliciousFiles~~">DescribeGroupedMaliciousFiles</a> operation to obtain the MD5 hash of the malicious file.</para>
+        /// <para>You can call the <a href="~~DescribeGroupedMaliciousFiles~~">DescribeGroupedMaliciousFiles</a> operation to obtain the MD5 hash of the malicious file.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -146,7 +146,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Namespace { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries per page when using paging. Default value: <b>20</b>.</para>
+        /// <para>Specifies the maximum number of entries to return on each page in a paging query. Default value: <b>20</b>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -167,9 +167,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Pod { get; set; }
 
         /// <summary>
-        /// <para>The ID of the image repository.</para>
+        /// <para>Specifies the ID of the image repository.</para>
         /// <remarks>
-        /// <para>Call the <a href="https://help.aliyun.com/document_detail/145293.html">ListRepository</a> operation of Container Registry. You can obtain the image repository ID from the <b>RepoId</b> response parameter.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/145293.html">ListRepository</a> operation of Container Registry to obtain the repository ID from the <b>RepoId</b> response parameter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -180,9 +180,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RepoId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the container image instance.</para>
+        /// <para>Specifies the ID of the Container Registry instance.</para>
         /// <remarks>
-        /// <para>Call the <a href="https://help.aliyun.com/document_detail/145293.html">ListRepository</a> operation of Container Registry. You can obtain the container image instance ID from the <b>InstanceId</b> response parameter.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/145293.html">ListRepository</a> operation of Container Registry to obtain the instance ID from the <b>InstanceId</b> response parameter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -193,7 +193,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RepoInstanceId { get; set; }
 
         /// <summary>
-        /// <para>The name of the image repository.</para>
+        /// <para>Specifies the name of the image repository.</para>
         /// <remarks>
         /// <para>Fuzzy match is supported.</para>
         /// </remarks>
@@ -206,7 +206,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RepoName { get; set; }
 
         /// <summary>
-        /// <para>The namespace of the image repository.</para>
+        /// <para>Specifies the name of the namespace to which the image repository belongs.</para>
         /// <remarks>
         /// <para>Fuzzy match is supported.</para>
         /// </remarks>
@@ -219,7 +219,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RepoNamespace { get; set; }
 
         /// <summary>
-        /// <para>The region ID of the image repository. Valid values:</para>
+        /// <para>Specifies the region ID of the image repository. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>cn-beijing</b>: China (Beijing)</description></item>
         /// <item><description><b>cn-zhangjiakou</b>: China (Zhangjiakou)</description></item>
@@ -232,7 +232,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <item><description><b>us-east-1</b>: US (Virginia)</description></item>
         /// <item><description><b>us-west-1</b>: US (Silicon Valley)</description></item>
         /// <item><description><b>eu-central-1</b>: Germany (Frankfurt)</description></item>
-        /// <item><description><b>eu-west-1</b>: UK (London).</description></item>
+        /// <item><description><b>eu-west-1</b>: UK (London)</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -242,12 +242,21 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [Validation(Required=false)]
         public string RepoRegionId { get; set; }
 
+        /// <summary>
+        /// <para>The ID of the member accounts in the resource folder (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
         [NameInMap("ResourceDirectoryAccountId")]
         [Validation(Required=false)]
         public long? ResourceDirectoryAccountId { get; set; }
 
         /// <summary>
-        /// <para>The collection of scan ranges.</para>
+        /// <para>The collection of scan scopes.</para>
         /// </summary>
         [NameInMap("ScanRange")]
         [Validation(Required=false)]
@@ -256,10 +265,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The processing status of the malicious image sample. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>0</b>: unhandled</description></item>
-        /// <item><description><b>1</b>: handled</description></item>
-        /// <item><description><b>2</b>: verifying</description></item>
-        /// <item><description><b>3</b>: added to whitelist.</description></item>
+        /// <item><description><b>0</b>: Unhandled</description></item>
+        /// <item><description><b>1</b>: Handled</description></item>
+        /// <item><description><b>2</b>: Verifying</description></item>
+        /// <item><description><b>3</b>: Whitelisted</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

@@ -17,14 +17,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public GetObjectScanEventResponseBodyData Data { get; set; }
         public class GetObjectScanEventResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The file deep analysis information. This field may be empty if no analysis records exist or the query fails.</para>
+            /// <para>The deep file analysis information. This field may be empty if no analysis records exist or the query fails.</para>
             /// </summary>
             [NameInMap("DeepAnalyzeInfo")]
             [Validation(Required=false)]
             public GetObjectScanEventResponseBodyDataDeepAnalyzeInfo DeepAnalyzeInfo { get; set; }
             public class GetObjectScanEventResponseBodyDataDeepAnalyzeInfo : TeaModel {
                 /// <summary>
-                /// <para>The time when the engine reported the analysis result, in the format of a Unix timestamp in milliseconds. If the engine does not provide a time, the server receipt time is used.</para>
+                /// <para>The time when the engine reports the analysis result, in the format of a UNIX timestamp in milliseconds. If the engine does not provide the time, the server receiving time is used.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1796646482017</para>
@@ -34,17 +34,17 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public long? AnalyzedAt { get; set; }
 
                 /// <summary>
-                /// <para>The AI conclusion of the file deep analysis.</para>
+                /// <para>The AI conclusion of the deep file analysis.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>The sample can pull and execute subsequent scripts through PowerShell, potentially causing external code to run on the endpoint</para>
+                /// <para>The sample can pull and execute subsequent scripts by using PowerShell, which may cause external code to run on the terminal</para>
                 /// </summary>
                 [NameInMap("Conclusion")]
                 [Validation(Required=false)]
                 public string Conclusion { get; set; }
 
                 /// <summary>
-                /// <para>The duration of the file deep analysis, in milliseconds.</para>
+                /// <para>The duration of the deep file analysis, in milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>100657</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public long? DurationMs { get; set; }
 
                 /// <summary>
-                /// <para>The temporary access URL for the deep analysis report in the current language. You can call this operation again to obtain a new URL after the link expires.</para>
+                /// <para>The temporary access URL of the deep analysis report for the current language. You can call this operation again to obtain a new URL after the link expires.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para><a href="https://example.com/report.html">https://example.com/report.html</a></para>
@@ -74,10 +74,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string Status { get; set; }
 
                 /// <summary>
-                /// <para>The remediation suggestions for the file deep analysis. English requests prioritize English suggestions and fall back to the original text if no translation is available. This field is empty when the engine provides no suggestions.</para>
+                /// <para>The handling suggestions for the deep file analysis. For English requests, English suggestions are prioritized. If no translation is available, the original text is returned. This field is empty if the engine does not provide suggestions.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Verify the script execution records and corresponding external network access on the endpoint</para>
+                /// <para>Check the script execution records and the corresponding external network access on the terminal</para>
                 /// </summary>
                 [NameInMap("Suggestion")]
                 [Validation(Required=false)]
@@ -86,7 +86,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             }
 
             /// <summary>
-            /// <para>The file deep analysis status, based on the Chinese report. NONE indicates that no analysis has been accepted, ANALYZING indicates that the analysis is in progress, ANALYSIS_FAILED indicates that the analysis failed, EXPORTING indicates that the report is being generated, EXPORT_FAILED indicates that the report generation failed, and READY indicates that the report is ready.</para>
+            /// <para>The deep file analysis status, based on the Chinese report. NONE indicates that no analysis is accepted, ANALYZING indicates that the analysis is in progress, ANALYSIS_FAILED indicates that the analysis failed, EXPORTING indicates that the report is being generated, EXPORT_FAILED indicates that the report generation failed, and READY indicates that the report is ready.</para>
             /// 
             /// <b>Example:</b>
             /// <para>READY</para>
@@ -197,7 +197,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request. The ID is generated by Alibaba Cloud to uniquely identify the request and can be used for troubleshooting.</para>
+        /// <para>The ID of the request, which is generated by Alibaba Cloud to uniquely identify the request and can be used for troubleshooting.</para>
         /// 
         /// <b>Example:</b>
         /// <para>30CBF632-109F-596F-97F2-451C8B2A****</para>

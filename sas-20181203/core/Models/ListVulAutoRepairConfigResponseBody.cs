@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ListVulAutoRepairConfigResponseBody : TeaModel {
         /// <summary>
-        /// <para>The status code. A value of <b>200</b> indicates success, and other values indicate failure. You can use this field to identify the cause of the failure.</para>
+        /// <para>The result code. A value of <b>200</b> indicates success. Other values indicate failure. You can use this field to identify the cause of the failure.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public ListVulAutoRepairConfigResponseBodyPageInfo PageInfo { get; set; }
         public class ListVulAutoRepairConfigResponseBodyPageInfo : TeaModel {
             /// <summary>
-            /// <para>The number of configurations for automatically fixable vulnerabilities on the current page.</para>
+            /// <para>The number of auto-fixable vulnerability configurations returned on the current page.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? CurrentPage { get; set; }
 
             /// <summary>
-            /// <para>The number of configurations for automatically fixable vulnerabilities to return on each page during paging in a paged query. Default value: <b>10</b>, which indicates that 10 configurations for automatically fixable vulnerabilities are displayed on each page.</para>
+            /// <para>The number of auto-fixable vulnerability configurations returned per page during paging in a paged query. Default value: <b>10</b>, which indicates that 10 auto-fixable vulnerability configurations are displayed per page.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? PageSize { get; set; }
 
             /// <summary>
-            /// <para>The total number of configurations for automatically fixable vulnerabilities.</para>
+            /// <para>The total number of auto-fixable vulnerability configurations returned.</para>
             /// 
             /// <b>Example:</b>
             /// <para>11</para>
@@ -99,10 +99,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request is successful. Valid values:</para>
+        /// <para>Indicates whether the request was successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: The request is successful.</description></item>
-        /// <item><description><b>false</b>: The request fails.</description></item>
+        /// <item><description><b>true</b>: The request was successful.</description></item>
+        /// <item><description><b>false</b>: The request failed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -113,7 +113,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public bool? Success { get; set; }
 
         /// <summary>
-        /// <para>The list of configurations for automatically fixable vulnerabilities.</para>
+        /// <para>The list of auto-fixable vulnerability configurations.</para>
         /// </summary>
         [NameInMap("VulAutoRepairConfigList")]
         [Validation(Required=false)]
@@ -130,7 +130,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string AliasName { get; set; }
 
             /// <summary>
-            /// <para>The ID of the configuration for the automatically fixable vulnerability.</para>
+            /// <para>The ID of the auto-fixable vulnerability configuration.</para>
             /// 
             /// <b>Example:</b>
             /// <para>37338</para>
@@ -162,8 +162,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The vulnerability type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>cve</b>: Linux vulnerability.</description></item>
-            /// <item><description><b>sys</b>: Windows vulnerability.</description></item>
+            /// <item><description><b>cve</b>: Linux vulnerability</description></item>
+            /// <item><description><b>sys</b>: Windows vulnerability</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

@@ -10,12 +10,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ModifyImageFixCycleConfigResponseBody : TeaModel {
         /// <summary>
-        /// <para>Indicates whether the configurations of the scheduled image fix are modified.</para>
+        /// <para>The processing result.</para>
         /// <list type="bullet">
-        /// <item><description><para><b>true</b></para>
-        /// </description></item>
-        /// <item><description><para><b>false</b></para>
-        /// </description></item>
+        /// <item><description><b>true</b>: The processing succeeded.</description></item>
+        /// <item><description><b>false</b>: The processing failed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

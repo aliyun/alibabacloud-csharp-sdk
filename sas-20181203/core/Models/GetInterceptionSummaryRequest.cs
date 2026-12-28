@@ -10,10 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class GetInterceptionSummaryRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies the ID of the cluster to query. This parameter takes effect only on the InterceptionCountInDays response parameter.</para>
-        /// <remarks>
-        /// <para>You can call the <a href="~~DescribeGroupedContainerInstances~~">DescribeGroupedContainerInstances</a> operation to obtain this parameter.</para>
-        /// </remarks>
+        /// <para>The ID of the cluster to query. This parameter applies only to the InterceptionCountInDays response parameter. You can call the <a href="~~DescribeGroupedContainerInstances~~">DescribeGroupedContainerInstances</a> operation to obtain the cluster ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>c2999***bb61b</para>
@@ -30,6 +27,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public List<string> ExcludeClusterTypes { get; set; }
 
         /// <summary>
+        /// <para>The ID of the member accounts of the resource folder (Alibaba Cloud account). You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>127608589417****</para>
         /// </summary>

@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class SetBuildRiskDefineRuleConfigRequest : TeaModel {
         /// <summary>
-        /// <para>The risk items in the risk scan configuration for image build instructions. Valid values:</para>
+        /// <para>The risk items for the risk scan configuration of image build instructions. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>classKey</b>: the ClassKey field value from RuleTree</description></item>
-        /// <item><description><b>ruleList</b>: the RuleKey field values under RuleList<remarks>
+        /// <item><description><b>classKey</b>: the value of the ClassKey field in RuleTree</description></item>
+        /// <item><description><b>ruleList</b>: the value of the RuleKey field in RuleList<remarks>
         /// <para>Call the <a href="~~GetBuildRiskDefineRuleConfig~~">GetBuildRiskDefineRuleConfig</a> operation to obtain this parameter.</para>
         /// </remarks>
         /// </description></item>
@@ -33,6 +33,19 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [NameInMap("Config")]
         [Validation(Required=false)]
         public string Config { get; set; }
+
+        /// <summary>
+        /// <para>The ID of the member accounts in the resource folder, which is an Alibaba Cloud account.</para>
+        /// <remarks>
+        /// <para>Invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
 
     }
 

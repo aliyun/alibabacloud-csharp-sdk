@@ -34,11 +34,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public List<DescribeImageEventOperationPageResponseBodyDataList> List { get; set; }
             public class DescribeImageEventOperationPageResponseBodyDataList : TeaModel {
                 /// <summary>
-                /// <para>The rule conditions in JSON format. Valid keys:</para>
+                /// <para>The rule conditions. The value is in JSON format. Valid keys:</para>
                 /// <list type="bullet">
-                /// <item><description><b>condition</b>: the matching condition.</description></item>
-                /// <item><description><b>type</b>: the matching type.</description></item>
-                /// <item><description><b>value</b>: the matching value.</description></item>
+                /// <item><description><b>condition</b>: The matching condition.</description></item>
+                /// <item><description><b>type</b>: The matching type.</description></item>
+                /// <item><description><b>value</b>: The matching value.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -49,7 +49,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string Conditions { get; set; }
 
                 /// <summary>
-                /// <para>The keyword of the alert metric.</para>
+                /// <para>The keyword of the alert item.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>PEM</para>
@@ -59,7 +59,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string EventKey { get; set; }
 
                 /// <summary>
-                /// <para>The name of the alert metric.</para>
+                /// <para>The name of the alert item.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>PEM</para>
@@ -69,9 +69,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string EventName { get; set; }
 
                 /// <summary>
-                /// <para>The alerting type. Valid values:</para>
+                /// <para>The alerting Alarm Metric. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>sensitiveFile</b>: sensitive file tampering.</description></item>
+                /// <item><description><b>sensitiveFile</b>: Sensitive files.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -95,7 +95,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 /// <para>The remarks.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>已检查该告警。</para>
+                /// <para>The alert has been checked</para>
                 /// </summary>
                 [NameInMap("Note")]
                 [Validation(Required=false)]
@@ -104,7 +104,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 /// <summary>
                 /// <para>The operation code. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>whitelist</b>: whitelist.</description></item>
+                /// <item><description><b>whitelist</b>: Whitelist.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -115,10 +115,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string OperationCode { get; set; }
 
                 /// <summary>
-                /// <para>The rule scope in JSON format. Valid keys:</para>
+                /// <para>The rule scope. The value is in JSON format. Valid keys:</para>
                 /// <list type="bullet">
-                /// <item><description><b>type</b>: the scope type.</description></item>
-                /// <item><description><b>value</b>: the scope value.</description></item>
+                /// <item><description><b>type</b>: The scope type.</description></item>
+                /// <item><description><b>value</b>: The scope value.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -131,8 +131,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 /// <summary>
                 /// <para>The source of the alert handling rule. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>default</b>: image</description></item>
-                /// <item><description><b>agentless</b>: agentless.</description></item>
+                /// <item><description><b>default</b>: Image.</description></item>
+                /// <item><description><b>agentless</b>: Agentless.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -145,14 +145,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             }
 
             /// <summary>
-            /// <para>The paged query parameters.</para>
+            /// <para>The query parameter for paging in a paged query.</para>
             /// </summary>
             [NameInMap("PageInfo")]
             [Validation(Required=false)]
             public DescribeImageEventOperationPageResponseBodyDataPageInfo PageInfo { get; set; }
             public class DescribeImageEventOperationPageResponseBodyDataPageInfo : TeaModel {
                 /// <summary>
-                /// <para>The number of the page to return in a paged query.</para>
+                /// <para>The page number of the current page in a paged query with paging.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -162,7 +162,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public int? CurrentPage { get; set; }
 
                 /// <summary>
-                /// <para>The maximum number of entries to return on each page in a paged query.</para>
+                /// <para>The maximum number of entries to return on each page in a paged query with paging.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>20</para>
@@ -196,7 +196,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>A3D7C47D-3F11-57BB-90E8-E5C20C61****</para>
@@ -206,10 +206,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the API call was successful. Valid values:</para>
+        /// <para>Indicates whether the request is successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: The API call was successful.</description></item>
-        /// <item><description><b>false</b>: The API call failed.</description></item>
+        /// <item><description><b>true</b>: The request is successful.</description></item>
+        /// <item><description><b>false</b>: The request fails.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

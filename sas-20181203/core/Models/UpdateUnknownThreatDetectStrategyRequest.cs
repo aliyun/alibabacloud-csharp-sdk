@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class UpdateUnknownThreatDetectStrategyRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies the number of days the model continues to learn after initial creation.</para>
+        /// <para>The number of days to continue learning after the model is initially created.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? DurationDaysAfterInit { get; set; }
 
         /// <summary>
-        /// <para>Specifies the number of days without new processes before the model stops.</para>
+        /// <para>The number of days after which the model stops if no new processes are added.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -49,6 +49,19 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [NameInMap("Name")]
         [Validation(Required=false)]
         public string Name { get; set; }
+
+        /// <summary>
+        /// <para>The ID of the member accounts in the resource folder (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
 
         /// <summary>
         /// <para>The whitelist mode. Valid values:</para>

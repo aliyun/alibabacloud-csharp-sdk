@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public DescribeVpcHoneyPotListResponseBodyPageInfo PageInfo { get; set; }
         public class DescribeVpcHoneyPotListResponseBodyPageInfo : TeaModel {
             /// <summary>
-            /// <para>The number of entries returned on the current page during paging for a paged query.</para>
+            /// <para>The paging information indicating the number of entries returned on the current page in a paged query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? Count { get; set; }
 
             /// <summary>
-            /// <para>The page number of the current page during paging for a paged query.</para>
+            /// <para>The paging information indicating the page number of the current page in a paged query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? CurrentPage { get; set; }
 
             /// <summary>
-            /// <para>The maximum number of entries returned per page during paging for a paged query.</para>
+            /// <para>The paging information indicating the maximum number of entries returned on each page in a paged query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -86,7 +86,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string CidrBlock { get; set; }
 
             /// <summary>
-            /// <para>The time to create a VPC-connected instance. Unit: milliseconds.</para>
+            /// <para>The time when the system starts to create a VPC-connected instance. Unit: milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1607365213000</para>
@@ -137,12 +137,12 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public bool? HoneyPotExistence { get; set; }
 
             /// <summary>
-            /// <para>The cloud honeypot instance status. Valid values:</para>
+            /// <para>The instance status of the cloud honeypot. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>pending</b>: Creating.</description></item>
-            /// <item><description><b>deleting</b>: In delete state.</description></item>
-            /// <item><description><b>off</b>: Shutdown.</description></item>
-            /// <item><description><b>suspending</b>: In pause state.</description></item>
+            /// <item><description><b>deleting</b>: delete</description></item>
+            /// <item><description><b>off</b>: shutdown</description></item>
+            /// <item><description><b>suspending</b>: pause</description></item>
             /// <item><description><b>on</b>: Enabled.</description></item>
             /// </list>
             /// 
@@ -186,7 +186,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The region ID of the VPC where the cloud honeypot instance resides.</para>
             /// <remarks>
-            /// <para>For the mappings between region IDs and region names, see <a href="https://help.aliyun.com/document_detail/40654.html">Regions and zones</a>.</para>
+            /// <para>For the mappings between region IDs and region names, refer to <a href="https://help.aliyun.com/document_detail/40654.html">Regions and zones</a>.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -199,7 +199,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The status of the VPC-connected instance. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>Available</b>: Active (running normally).</description></item>
+            /// <item><description><b>Available</b>: active (Normal operating status).</description></item>
             /// <item><description><b>Pending</b>: Configuring.</description></item>
             /// </list>
             /// 

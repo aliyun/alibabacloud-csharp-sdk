@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ListAgentlessRelateMaliciousResponseBody : TeaModel {
         /// <summary>
-        /// <para>The list of servers associated with the risks.</para>
+        /// <para>The list of servers associated with the risk.</para>
         /// </summary>
         [NameInMap("List")]
         [Validation(Required=false)]
@@ -277,7 +277,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The page information for a paging query.</para>
+        /// <para>The page information for the paging query.</para>
         /// </summary>
         [NameInMap("PageInfo")]
         [Validation(Required=false)]
@@ -294,7 +294,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? Count { get; set; }
 
             /// <summary>
-            /// <para>The page number of the current page in a paging query.</para>
+            /// <para>The page number of the current page for the paging query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -304,7 +304,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? CurrentPage { get; set; }
 
             /// <summary>
-            /// <para>The maximum number of entries to return per page in a paging query.</para>
+            /// <para>The maximum number of entries to return per page for the paging query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>

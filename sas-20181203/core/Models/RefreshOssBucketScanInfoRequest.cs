@@ -10,7 +10,20 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class RefreshOssBucketScanInfoRequest : TeaModel {
         /// <summary>
-        /// <para>The service source. Valid values:</para>
+        /// <para>The ID of the member accounts in the resource folder (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
+        /// <summary>
+        /// <para>The business source. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>OSS</b>: OSS</description></item>
         /// <item><description><b>NAS</b>: NAS</description></item>

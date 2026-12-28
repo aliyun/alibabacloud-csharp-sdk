@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public List<DescribeTaskErrorLogResponseBodyLogs> Logs { get; set; }
         public class DescribeTaskErrorLogResponseBodyLogs : TeaModel {
             /// <summary>
-            /// <para>The text content of the log.</para>
+            /// <para>The text content of the log entry.</para>
             /// 
             /// <b>Example:</b>
             /// <para>mv: cannot move &quot;CentOS-Base.repo&quot; to &quot;CentOS-Base.repo.backup&quot;: Permission denied</para>

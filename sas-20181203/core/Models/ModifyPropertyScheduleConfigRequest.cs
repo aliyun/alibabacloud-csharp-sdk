@@ -10,14 +10,27 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ModifyPropertyScheduleConfigRequest : TeaModel {
         /// <summary>
-        /// <para>The new collection frequency of asset fingerprints. Valid values:</para>
+        /// <para>The ID of the resource folder member accounts (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
+        /// <summary>
+        /// <para>The collection frequency of Asset Fingerprints. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>0</b>: disabled, which indicates that the asset fingerprints are not automatically or periodically collected.</description></item>
-        /// <item><description><b>1</b>: collects asset fingerprints once an hour.</description></item>
-        /// <item><description><b>3</b>: collects asset fingerprints once every 3 hours.</description></item>
-        /// <item><description><b>12</b>: collects asset fingerprints once every 12 hours.</description></item>
-        /// <item><description><b>24</b>: collects asset fingerprints once a day.</description></item>
-        /// <item><description><b>168</b>: collects asset fingerprints once every 7 days.</description></item>
+        /// <item><description><b>0</b>: disabled. No periodic automatic collection of Asset Fingerprints is performed.</description></item>
+        /// <item><description><b>1</b>: collected once every hour</description></item>
+        /// <item><description><b>3</b>: collected once every 3 hours</description></item>
+        /// <item><description><b>12</b>: collected once every 12 hours</description></item>
+        /// <item><description><b>24</b>: collected once a day</description></item>
+        /// <item><description><b>168</b>: collected once every 7 days</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -29,17 +42,17 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string ScheduleTime { get; set; }
 
         /// <summary>
-        /// <para>The type of the asset fingerprints for which you want to modify the collection frequency. Valid values:</para>
+        /// <para>The type of Asset Fingerprints for which the automatic collection frequency is to be modified. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>scheduler_port_period</b>: listening port</description></item>
-        /// <item><description><b>scheduler_process_period</b>: running process</description></item>
-        /// <item><description><b>scheduler_account_period</b>: account</description></item>
-        /// <item><description><b>scheduler_software_period</b>: software</description></item>
-        /// <item><description><b>scheduler_cron_period</b>: scheduled task</description></item>
-        /// <item><description><b>scheduler_sca_period</b>: middleware, database, or web service</description></item>
-        /// <item><description><b>scheduler_autorun_period</b>: startup item</description></item>
-        /// <item><description><b>scheduler_lkm_period</b>: kernel module</description></item>
-        /// <item><description><b>scheduler_sca_proxy_period</b>: website</description></item>
+        /// <item><description><b>scheduler_port_period</b>: listening ports</description></item>
+        /// <item><description><b>scheduler_process_period</b>: running processes</description></item>
+        /// <item><description><b>scheduler_account_period</b>: account assets</description></item>
+        /// <item><description><b>scheduler_software_period</b>: software assets</description></item>
+        /// <item><description><b>scheduler_cron_period</b>: scheduled tasks</description></item>
+        /// <item><description><b>scheduler_sca_period</b>: middleware, databases, and web services</description></item>
+        /// <item><description><b>scheduler_autorun_period</b>: startup items</description></item>
+        /// <item><description><b>scheduler_lkm_period</b>: kernel modules</description></item>
+        /// <item><description><b>scheduler_sca_proxy_period</b>: web sites</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

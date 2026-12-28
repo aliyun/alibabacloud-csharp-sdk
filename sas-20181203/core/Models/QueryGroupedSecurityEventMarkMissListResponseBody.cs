@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class QueryGroupedSecurityEventMarkMissListResponseBody : TeaModel {
         /// <summary>
-        /// <para>The status code returned. The status code <b>200</b> indicates that the request is successful. Other status codes indicate that the request fails. You can identify the cause of the failure based on the status code.</para>
+        /// <para>The status code. A value of <b>200</b> indicates success, whereas other values indicate failure. You can use this field to identify the cause of the failure.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>An array that consists of the whitelist rules.</para>
+        /// <para>The collection of whitelist rules.</para>
         /// </summary>
         [NameInMap("List")]
         [Validation(Required=false)]
         public List<QueryGroupedSecurityEventMarkMissListResponseBodyList> List { get; set; }
         public class QueryGroupedSecurityEventMarkMissListResponseBodyList : TeaModel {
             /// <summary>
-            /// <para>The ID of the user.</para>
+            /// <para>The user ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>31412647</para>
@@ -39,8 +39,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The handling method. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>auto_add_white</b>: Automatically Added to Whitelist</description></item>
-            /// <item><description><b>defense_not_notification</b>: Defense Without Notification</description></item>
+            /// <item><description><b>auto_add_white</b>: automatic whitelisting</description></item>
+            /// <item><description><b>defense_not_notification</b>: defense only without notification</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string DisposalWay { get; set; }
 
             /// <summary>
-            /// <para>The name of the alert event. The value indicates a subtype.</para>
+            /// <para>The name of the alert event (subtype).</para>
             /// 
             /// <b>Example:</b>
             /// <para>Login with unusual location</para>
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string EventName { get; set; }
 
             /// <summary>
-            /// <para>The name of the alert event. The value indicates a type.</para>
+            /// <para>The original name of the alert event (parent type).</para>
             /// 
             /// <b>Example:</b>
             /// <para>login_common_location</para>
@@ -71,7 +71,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string EventNameOriginal { get; set; }
 
             /// <summary>
-            /// <para>The subtype of the alert event.</para>
+            /// <para>The alerting event type (child class).</para>
             /// 
             /// <b>Example:</b>
             /// <para>Unusual Logon</para>
@@ -81,17 +81,17 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string EventType { get; set; }
 
             /// <summary>
-            /// <para>The type of the alert event.</para>
+            /// <para>The original alerting event type (parent type).</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Unusual logon</para>
+            /// <para>Abnormal logon</para>
             /// </summary>
             [NameInMap("EventTypeOriginal")]
             [Validation(Required=false)]
             public string EventTypeOriginal { get; set; }
 
             /// <summary>
-            /// <para>The field that is used in the whitelist rule.</para>
+            /// <para>The whitelisted field.</para>
             /// 
             /// <b>Example:</b>
             /// <para>type</para>
@@ -101,7 +101,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Field { get; set; }
 
             /// <summary>
-            /// <para>The value of the field.</para>
+            /// <para>The whitelisted value.</para>
             /// 
             /// <b>Example:</b>
             /// <para>root</para>
@@ -111,7 +111,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string FieldValue { get; set; }
 
             /// <summary>
-            /// <para>The alias of the field.</para>
+            /// <para>The alias of the whitelisted field.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Logon Time</para>
@@ -125,8 +125,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <list type="bullet">
             /// <item><description><b>contains</b>: contains</description></item>
             /// <item><description><b>notContains</b>: does not contain</description></item>
-            /// <item><description><b>strEqual</b>: equals</description></item>
-            /// <item><description><b>strNotEqual</b>: does not equal</description></item>
+            /// <item><description><b>strEqual</b>: equal to</description></item>
+            /// <item><description><b>strNotEqual</b>: not equal to</description></item>
             /// <item><description><b>regex</b>: regular expression</description></item>
             /// </list>
             /// 
@@ -138,7 +138,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Operate { get; set; }
 
             /// <summary>
-            /// <para>The UUIDs of assets. Multiple UUIDs are separated by commas (,).</para>
+            /// <para>The asset IDs. Separate multiple asset IDs with commas (,).</para>
             /// 
             /// <b>Example:</b>
             /// <para>6985b88c-eb19-4d27-98ad-e4a42312****,5721d503-9b04-4243-89ca-1fb8ca5e****,db2678c3-10e3-4a20-92f1-265f6****</para>
@@ -150,7 +150,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The error message returned.</para>
+        /// <para>The detailed information about the error code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>There was an error with your request.</para>
@@ -167,7 +167,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public QueryGroupedSecurityEventMarkMissListResponseBodyPageInfo PageInfo { get; set; }
         public class QueryGroupedSecurityEventMarkMissListResponseBodyPageInfo : TeaModel {
             /// <summary>
-            /// <para>The number of entries returned on the current page.</para>
+            /// <para>The number of whitelist rules on the current page.</para>
             /// 
             /// <b>Example:</b>
             /// <para>9</para>
@@ -177,7 +177,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? Count { get; set; }
 
             /// <summary>
-            /// <para>The page number of the returned page.</para>
+            /// <para>The page number of the current page during paging in a paged query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -187,7 +187,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? CurrentPage { get; set; }
 
             /// <summary>
-            /// <para>The number of entries returned per page. Default value: <b>20</b>.</para>
+            /// <para>The number of whitelist rules returned per page in a paged query. Default value: <b>20</b>, which indicates that 20 whitelist rules are displayed on each page during paging.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -197,7 +197,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? PageSize { get; set; }
 
             /// <summary>
-            /// <para>The total number of entries returned.</para>
+            /// <para>The total number of whitelist rules returned.</para>
             /// 
             /// <b>Example:</b>
             /// <para>69</para>
@@ -209,7 +209,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request, which is used to locate and troubleshoot issues.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>965F9282-D403-4FA2-B1B9-10F62DC719BF</para>
@@ -219,10 +219,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request is successful. Valid values:</para>
+        /// <para>Indicates whether the request was successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: yes</description></item>
-        /// <item><description><b>false</b>: no</description></item>
+        /// <item><description><b>true</b>: The request was successful.</description></item>
+        /// <item><description><b>false</b>: The request failed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

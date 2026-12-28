@@ -10,14 +10,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ModifyConcernNecessityRequest : TeaModel {
         /// <summary>
-        /// <para>The list of vulnerability fix necessity levels.</para>
+        /// <para>The list of vulnerability priorities. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>asap: High</para>
-        /// </description></item>
-        /// <item><description><para>later: Medium</para>
-        /// </description></item>
-        /// <item><description><para>nntf: Low</para>
-        /// </description></item>
+        /// <item><description>asap: High.</description></item>
+        /// <item><description>later: Medium.</description></item>
+        /// <item><description>nntf: Low.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

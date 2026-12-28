@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? Count { get; set; }
 
             /// <summary>
-            /// <para>The current page number.</para>
+            /// <para>The current page number in a paging query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? CurrentPage { get; set; }
 
             /// <summary>
-            /// <para>The number of restoration tasks displayed on each page. Default value: <b>10</b>, which indicates that 10 restoration tasks are displayed per page.</para>
+            /// <para>The number of restoration tasks to return per page in a paging query. Default value: <b>10</b>, which indicates that 10 restoration tasks are displayed on each page.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -196,7 +196,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? Eta { get; set; }
 
             /// <summary>
-            /// <para>The directories excluded from the files to be restored. These directories are specified when the anti-ransomware protection policy is created, which are the directories that do not need to be protected.</para>
+            /// <para>The directories excluded from the restored files. These directories are specified when the anti-ransomware protection policy is created and represent the directories that do not need to be protected.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[&quot;/home/user&quot;]</para>
@@ -236,7 +236,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string GmtModified { get; set; }
 
             /// <summary>
-            /// <para>The original directory of the files to be restored. This directory is specified when the anti-ransomware protection policy is created, which is the directory to be protected.</para>
+            /// <para>The original directory of the restored files. This directory is specified when the anti-ransomware protection policy is created and represents the directory to be protected.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[&quot;/root/disk-uuid-test&quot;,&quot;/root/install.sh&quot;]</para>
@@ -356,11 +356,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string RestoreName { get; set; }
 
             /// <summary>
-            /// <para>The type of the files to be restored. Valid values:</para>
+            /// <para>The type of the restored file. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>ECS_FILE</b>: files from Elastic Compute Service (ECS) servers.</para>
+            /// <item><description><para><b>ECS_FILE</b>: Files from Elastic Compute Service (ECS) servers.</para>
             /// </description></item>
-            /// <item><description><para><b>FILE</b>: files from on-premises servers.</para>
+            /// <item><description><para><b>FILE</b>: Files from local servers.</para>
             /// </description></item>
             /// </list>
             /// 
@@ -382,7 +382,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string SnapshotHash { get; set; }
 
             /// <summary>
-            /// <para>The ID of the snapshot hash value that stores the backup data when the server data is backed up.</para>
+            /// <para>The ID of the snapshot that stores the backup data when the server data is backed up.</para>
             /// 
             /// <b>Example:</b>
             /// <para>s-000gmcypy5dy54e39yny</para>
@@ -412,7 +412,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Source { get; set; }
 
             /// <summary>
-            /// <para>The ID of the anti-ransomware client that generates the backup data.</para>
+            /// <para>The ID of the anti-ransomware client that generated the backup data.</para>
             /// 
             /// <b>Example:</b>
             /// <para>c-000gmcypy5dyf9ey3uv7</para>
@@ -446,11 +446,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// </description></item>
             /// <item><description><para><b>PARTIAL_COMPLETE</b>: The restoration task is partially completed.</para>
             /// </description></item>
-            /// <item><description><para><b>CREATED</b>: The restoration task is created but has not started.</para>
+            /// <item><description><para><b>CREATED</b>: The restoration task is created but not started.</para>
             /// </description></item>
             /// <item><description><para><b>EXPIRED</b>: The restoration task is not updated.</para>
             /// </description></item>
-            /// <item><description><para><b>QUEUED</b>: The restoration task is queued.</para>
+            /// <item><description><para><b>QUEUED</b>: The restoration task is queued for startup.</para>
             /// </description></item>
             /// <item><description><para><b>CLIENT_DELETED</b>: The anti-ransomware client is deleted, and the task failed.</para>
             /// </description></item>

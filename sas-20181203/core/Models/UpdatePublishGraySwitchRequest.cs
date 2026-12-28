@@ -10,12 +10,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class UpdatePublishGraySwitchRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to enable the canary release feature. Valid values:</para>
+        /// <para>Specifies whether to enable the feature. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>1</b>: enabled.</para>
-        /// </description></item>
-        /// <item><description><para><b>0</b>: disabled.</para>
-        /// </description></item>
+        /// <item><description><b>1</b>: Enabled.</description></item>
+        /// <item><description><b>0</b>: Disabled.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -25,6 +23,19 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [NameInMap("GraySwitchStatus")]
         [Validation(Required=false)]
         public int? GraySwitchStatus { get; set; }
+
+        /// <summary>
+        /// <para>The ID of the member accounts in the resource folder (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
 
     }
 

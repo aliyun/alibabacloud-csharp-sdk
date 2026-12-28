@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DescribeImageEventOperationPageRequest : TeaModel {
         /// <summary>
-        /// <para>The number of the page to return in a paged query.</para>
+        /// <para>The page number of the current page in a paged query with paging.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>The keyword of the alert metric.</para>
+        /// <para>The keyword of the alert item.</para>
         /// 
         /// <b>Example:</b>
         /// <para>PEM</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string EventKey { get; set; }
 
         /// <summary>
-        /// <para>The name of the alert metric.</para>
+        /// <para>The name of the alert item.</para>
         /// 
         /// <b>Example:</b>
         /// <para>PEM</para>
@@ -40,9 +40,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string EventName { get; set; }
 
         /// <summary>
-        /// <para>The alerting type. Valid values:</para>
+        /// <para>The alerting Alarm Metric. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>sensitiveFile</b>: sensitive file tampering.</description></item>
+        /// <item><description><b>sensitiveFile</b>: Sensitive files.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -63,9 +63,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? Id { get; set; }
 
         /// <summary>
-        /// <para>The language of the content in the request and response. Default value: <b>zh</b>. Valid values:</para>
+        /// <para>Specifies the language of the request and response. Default value: <b>zh</b>. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>zh</b>: Chinese</description></item>
+        /// <item><description><b>zh</b>: Chinese.</description></item>
         /// <item><description><b>en</b>: English.</description></item>
         /// </list>
         /// 
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries to return on each page in a paged query.</para>
+        /// <para>The maximum number of entries to return on each page in a paged query with paging.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -86,6 +86,15 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [Validation(Required=false)]
         public int? PageSize { get; set; }
 
+        /// <summary>
+        /// <para>The ID of the member accounts (Alibaba Cloud accounts) in the resource folder.</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
         [NameInMap("ResourceDirectoryAccountId")]
         [Validation(Required=false)]
         public long? ResourceDirectoryAccountId { get; set; }
@@ -93,8 +102,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The source of the alert handling rule. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>default</b>: image</description></item>
-        /// <item><description><b>agentless</b>: agentless detection.</description></item>
+        /// <item><description><b>default</b>: Image.</description></item>
+        /// <item><description><b>agentless</b>: Agentless detection.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

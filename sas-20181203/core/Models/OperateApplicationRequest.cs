@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class OperateApplicationRequest : TeaModel {
         /// <summary>
-        /// <para>The container application that is protected from being tampered with.</para>
+        /// <para>The list of applications for container tamper-proofing.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("ContainerWebDefenseApplicationDTOS")]
@@ -18,9 +18,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public List<OperateApplicationRequestContainerWebDefenseApplicationDTOS> ContainerWebDefenseApplicationDTOS { get; set; }
         public class OperateApplicationRequestContainerWebDefenseApplicationDTOS : TeaModel {
             /// <summary>
-            /// <para>The ID of the cluster to which the container belongs.</para>
+            /// <para>The ID of the container cluster to query.</para>
             /// <remarks>
-            /// <para> You can call the <a href="~~DescribeGroupedContainerInstances~~">DescribeGroupedContainerInstances</a> operation to query the cluster ID.</para>
+            /// <para>You can call the <a href="~~DescribeGroupedContainerInstances~~">DescribeGroupedContainerInstances</a> operation to obtain this parameter.</para>
             /// </remarks>
             /// <para>This parameter is required.</para>
             /// 
@@ -32,10 +32,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string ClusterId { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to apply the configuration to the asset. Valid values:</para>
+            /// <para>The configuration identifier of the application. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>add</b>: applied</description></item>
-            /// <item><description><b>del</b>: not applied</description></item>
+            /// <item><description><b>add</b>: Applies to the asset.</description></item>
+            /// <item><description><b>del</b>: Does not apply to the asset.</description></item>
             /// </list>
             /// <para>This parameter is required.</para>
             /// 
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Flag { get; set; }
 
             /// <summary>
-            /// <para>The application ID. If the application is newly added, you do not need to specify this parameter.</para>
+            /// <para>The unique identifier of the application. This parameter is not required when you add an application.</para>
             /// 
             /// <b>Example:</b>
             /// <para>196</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? Id { get; set; }
 
             /// <summary>
-            /// <para>The value of the application tag.</para>
+            /// <para>The tag value of the application.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -70,7 +70,20 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The ID of the rule.</para>
+        /// <para>The ID of the member accounts in the resource folder (Alibaba Cloud accounts).</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
+        /// <summary>
+        /// <para>The rule ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

@@ -63,7 +63,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string StorageClass { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether detection is supported. Valid values:</para>
+            /// <para>Indicates whether detection is supported. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>true: Supported.</description></item>
             /// <item><description>false: Not supported.</description></item>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public bool? Support { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether configuration is supported. Valid values:</para>
+            /// <para>Indicates whether configuration is supported. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>true: Supported.</description></item>
             /// <item><description>false: Not supported.</description></item>

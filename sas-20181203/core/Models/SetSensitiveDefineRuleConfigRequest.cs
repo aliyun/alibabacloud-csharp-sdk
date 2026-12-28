@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class SetSensitiveDefineRuleConfigRequest : TeaModel {
         /// <summary>
-        /// <para>The configurations of the custom check rule. The value is in the JSON format. Valid values of keys:</para>
+        /// <para>The custom rule configuration. The key can be set to the following values:</para>
         /// <list type="bullet">
-        /// <item><description><b>classKey</b>: the category keyword of the check rule.</description></item>
-        /// <item><description><b>ruleList</b>: the keyword of the check rule.</description></item>
+        /// <item><description><b>classKey</b>: the keyword of the check item category.</description></item>
+        /// <item><description><b>ruleList</b>: the keyword of the rule.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -24,10 +24,12 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Config { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable the new ruled for automatic check only on agentless detection. Valid values:</para>
+        /// <para>Specifies whether to enable automatic checks for new rules. This parameter takes effect only for agentless checks. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>0</b>: no.</description></item>
-        /// <item><description><b>1</b>: yes.</description></item>
+        /// <item><description><para><b>0</b>: disabled.</para>
+        /// </description></item>
+        /// <item><description><para><b>1</b>: enabled.</para>
+        /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -38,10 +40,23 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? EnableNewRule { get; set; }
 
         /// <summary>
-        /// <para>The source of the check rules. Valid values:</para>
+        /// <para>The ID of the member accounts in the resource folder (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
+        /// <summary>
+        /// <para>The source of the sensitive file check item. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>image</b>: image.</description></item>
-        /// <item><description><b>agentless</b>: agentless detection.</description></item>
+        /// <item><description><b>agentless</b>: agentless.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

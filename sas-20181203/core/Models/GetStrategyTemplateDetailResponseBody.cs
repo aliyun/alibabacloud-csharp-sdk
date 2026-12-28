@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class GetStrategyTemplateDetailResponseBody : TeaModel {
         /// <summary>
-        /// <para>The result code. A value of <b>200</b> indicates success, whereas any other value indicates failure. You can use this field to identify the cause of the failure.</para>
+        /// <para>The result code. A value of <b>200</b> indicates success. Other values indicate failure. You can identify the cause of the failure based on this field.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -20,21 +20,21 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The template details.</para>
+        /// <para>The details of the template.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public GetStrategyTemplateDetailResponseBodyData Data { get; set; }
         public class GetStrategyTemplateDetailResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The rule configuration information.</para>
+            /// <para>The configuration information of the rule.</para>
             /// </summary>
             [NameInMap("AlarmDetail")]
             [Validation(Required=false)]
             public GetStrategyTemplateDetailResponseBodyDataAlarmDetail AlarmDetail { get; set; }
             public class GetStrategyTemplateDetailResponseBodyDataAlarmDetail : TeaModel {
                 /// <summary>
-                /// <para>The baseline rule configuration information.</para>
+                /// <para>The configuration information of the baseline rule.</para>
                 /// </summary>
                 [NameInMap("Baseline")]
                 [Validation(Required=false)]
@@ -72,9 +72,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                     /// <summary>
                     /// <para>The list of baseline risk levels. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description><b>high</b>: High risk.</description></item>
-                    /// <item><description><b>medium</b>: Medium risk.</description></item>
-                    /// <item><description><b>low</b>: Low risk.</description></item>
+                    /// <item><description><b>high</b>: High.</description></item>
+                    /// <item><description><b>medium</b>: Medium.</description></item>
+                    /// <item><description><b>low</b>: Low.</description></item>
                     /// </list>
                     /// </summary>
                     [NameInMap("RiskLevel")]
@@ -84,7 +84,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 }
 
                 /// <summary>
-                /// <para>The malicious sample rule configuration information.</para>
+                /// <para>The configuration information of the malicious sample rule.</para>
                 /// </summary>
                 [NameInMap("MaliciousFile")]
                 [Validation(Required=false)]
@@ -129,7 +129,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 }
 
                 /// <summary>
-                /// <para>The vulnerability rule configuration information.</para>
+                /// <para>The configuration information of the vulnerability rule.</para>
                 /// </summary>
                 [NameInMap("Vul")]
                 [Validation(Required=false)]
@@ -153,7 +153,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                         public string Id { get; set; }
 
                         /// <summary>
-                        /// <para>The vulnerability name.</para>
+                        /// <para>The name of the vulnerability.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>ezOffice evoInterfaceServlet Info Leak</para>
@@ -176,7 +176,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             }
 
             /// <summary>
-            /// <para>The cluster ID.</para>
+            /// <para>The ID of the cluster.</para>
             /// 
             /// <b>Example:</b>
             /// <para>c8ca91e0907d94efaba7fb0827eb9****</para>
@@ -220,7 +220,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public List<string> Label { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the rule supports malicious images from the Internet. Valid values:</para>
+            /// <para>Specifies whether the rule supports malicious images from the Internet. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>true</b>: Supported.</description></item>
             /// <item><description><b>false</b>: Not supported.</description></item>
@@ -286,7 +286,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? StrategyTemplateId { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the rule supports unscanned images. Valid values:</para>
+            /// <para>Specifies whether the rule supports unscanned images. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>true</b>: Supported.</description></item>
             /// <item><description><b>false</b>: Not supported.</description></item>
@@ -319,7 +319,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request. The ID is a unique identifier generated by Alibaba Cloud for the request and can be used for troubleshooting.</para>
+        /// <para>The ID of the request. It is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1E36BEEA-0B27-58CC-8319-50279203B048</para>
@@ -329,7 +329,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the API call is successful. Valid values:</para>
+        /// <para>Indicates whether the request is successful. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>true</b>: Successful.</description></item>
         /// <item><description><b>false</b>: Failed.</description></item>

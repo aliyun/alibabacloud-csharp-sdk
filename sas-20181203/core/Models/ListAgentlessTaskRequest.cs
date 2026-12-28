@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ListAgentlessTaskRequest : TeaModel {
         /// <summary>
-        /// <para>The page number of the current page returned for a paging query.</para>
+        /// <para>The page number of the current page during paging in a paged query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>The end timestamp.</para>
+        /// <para>The timestamp of the end time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1635575219000</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The name of the instance.</para>
+        /// <para>The instance name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>oracle-win-001****</para>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string MachineName { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries per page returned for a paging query.</para>
+        /// <para>The maximum number of entries to return on each page during paging in a paged query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -83,15 +83,24 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [Validation(Required=false)]
         public int? PageSize { get; set; }
 
+        /// <summary>
+        /// <para>The ID of the member accounts in the resource folder (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
         [NameInMap("ResourceDirectoryAccountId")]
         [Validation(Required=false)]
         public long? ResourceDirectoryAccountId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to query the root task list. Valid values:</para>
+        /// <para>Specifies whether to query root tasks. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: root task</description></item>
-        /// <item><description><b>false</b>: subtask</description></item>
+        /// <item><description><b>true</b>: root tasks</description></item>
+        /// <item><description><b>false</b>: subtasks</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -112,7 +121,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RootTaskId { get; set; }
 
         /// <summary>
-        /// <para>The start timestamp.</para>
+        /// <para>The timestamp of the start time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1651290987000</para>
@@ -122,9 +131,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? StartTime { get; set; }
 
         /// <summary>
-        /// <para>The scan status. Valid values:</para>
+        /// <para>The detection status. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>1</b>: scanning</description></item>
+        /// <item><description><b>1</b>: detecting</description></item>
         /// <item><description><b>2</b>: completed</description></item>
         /// <item><description><b>3</b>: failed</description></item>
         /// <item><description><b>4</b>: timed out</description></item>
@@ -138,7 +147,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? Status { get; set; }
 
         /// <summary>
-        /// <para>The name of the scan target.</para>
+        /// <para>The name of the detection object.</para>
         /// 
         /// <b>Example:</b>
         /// <para>source-test-obj-0****</para>
@@ -148,7 +157,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string TargetName { get; set; }
 
         /// <summary>
-        /// <para>The object type of the scan target. Valid values:</para>
+        /// <para>The object type of the scanned object. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>1</b>: snapshot </description></item>
         /// <item><description><b>2</b>: image</description></item>
@@ -162,7 +171,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? TargetType { get; set; }
 
         /// <summary>
-        /// <para>The ID of the root task. Specify this parameter to query the subtasks of a root task.</para>
+        /// <para>The ID of the root task. This parameter is required if you query the subtasks under a root task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>d7b2acf8d362742123e4a84e1bf8****</para>
@@ -172,7 +181,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string TaskId { get; set; }
 
         /// <summary>
-        /// <para>The list of task IDs to return. You can specify up to 100 IDs. You must specify RootTask, and you cannot specify this parameter together with TaskId. If RootTask is set to true, root tasks are queried. If RootTask is set to false, subtasks are queried, and cross-root task queries are allowed. If RootTaskId is specified, the intersection is returned.</para>
+        /// <para>The list of task IDs to return. A maximum of 100 IDs can be specified. RootTask must be specified, and this parameter cannot be specified together with TaskId. If RootTask is set to true, root tasks are queried. If RootTask is set to false, subtasks are queried, and cross-root task queries are allowed. If RootTaskId is also specified, the intersection is returned.</para>
         /// </summary>
         [NameInMap("TaskIdList")]
         [Validation(Required=false)]

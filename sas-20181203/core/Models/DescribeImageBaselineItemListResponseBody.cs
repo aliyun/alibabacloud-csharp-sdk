@@ -17,17 +17,17 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public List<DescribeImageBaselineItemListResponseBodyBaselineItemInfos> BaselineItemInfos { get; set; }
         public class DescribeImageBaselineItemListResponseBodyBaselineItemInfos : TeaModel {
             /// <summary>
-            /// <para>The alias of the baseline category.</para>
+            /// <para>The alias of the primary baseline category.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Access key leakage</para>
+            /// <para>AccessKey leak</para>
             /// </summary>
             [NameInMap("BaselineClassAlias")]
             [Validation(Required=false)]
             public string BaselineClassAlias { get; set; }
 
             /// <summary>
-            /// <para>The key of the baseline category.</para>
+            /// <para>The key of the primary baseline category.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ak_leak</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <para>The alias of the baseline sub-item.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Access key leakage</para>
+            /// <para>AccessKey leak</para>
             /// </summary>
             [NameInMap("BaselineItemAlias")]
             [Validation(Required=false)]
@@ -57,17 +57,17 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string BaselineItemKey { get; set; }
 
             /// <summary>
-            /// <para>The alias of the baseline name.</para>
+            /// <para>The alias of the primary baseline name.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Access key leakage</para>
+            /// <para>AccessKey leak</para>
             /// </summary>
             [NameInMap("BaselineNameAlias")]
             [Validation(Required=false)]
             public string BaselineNameAlias { get; set; }
 
             /// <summary>
-            /// <para>The key of the baseline name.</para>
+            /// <para>The key of the primary baseline name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ak_leak</para>
@@ -82,7 +82,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <item><description><b>0</b>: unfixed</description></item>
             /// <item><description><b>1</b>: fixed</description></item>
             /// <item><description><b>2</b>: pending verification</description></item>
-            /// <item><description><b>3</b>: fix failed.</description></item>
+            /// <item><description><b>3</b>: fix failed</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -96,7 +96,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <para>The whitelist status of the baseline check item. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>0</b>: not whitelisted</description></item>
-            /// <item><description><b>1</b>: whitelisted.</description></item>
+            /// <item><description><b>1</b>: whitelisted</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -109,14 +109,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The pagination information of the query results.</para>
+        /// <para>The pagination information of the query result.</para>
         /// </summary>
         [NameInMap("PageInfo")]
         [Validation(Required=false)]
         public DescribeImageBaselineItemListResponseBodyPageInfo PageInfo { get; set; }
         public class DescribeImageBaselineItemListResponseBodyPageInfo : TeaModel {
             /// <summary>
-            /// <para>The number of entries on the current page in a paged query.</para>
+            /// <para>The number of entries returned on the current page in a paging query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -126,7 +126,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? Count { get; set; }
 
             /// <summary>
-            /// <para>The page number of the current page in a paged query.</para>
+            /// <para>The page number of the current page in a paging query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -136,7 +136,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? CurrentPage { get; set; }
 
             /// <summary>
-            /// <para>The maximum number of entries per page in a paged query.</para>
+            /// <para>The maximum number of entries returned per page in a paging query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -146,7 +146,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? PageSize { get; set; }
 
             /// <summary>
-            /// <para>The total number of entries returned.</para>
+            /// <para>The total number of entries.</para>
             /// 
             /// <b>Example:</b>
             /// <para>253</para>

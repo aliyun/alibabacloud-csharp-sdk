@@ -23,7 +23,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? CheckId { get; set; }
 
         /// <summary>
-        /// <para>The page number of the current page in a paging query.</para>
+        /// <para>The page number of the current page returned in a paging query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -35,8 +35,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The language of the request and response. Default value: <b>zh</b>. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>zh</b>: Chinese.</description></item>
-        /// <item><description><b>en</b>: English.</description></item>
+        /// <item><description><b>zh</b>: Chinese</description></item>
+        /// <item><description><b>en</b>: English</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The instance information of the operation tasks to query.</para>
+        /// <para>The instance information of the operation task to query.</para>
         /// </summary>
         [NameInMap("OperationTaskInstances")]
         [Validation(Required=false)]
@@ -96,6 +96,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? PageSize { get; set; }
 
         /// <summary>
+        /// <para>The ID of the member accounts in the resource folder (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
         /// <b>Example:</b>
         /// <para>127608589417****</para>
         /// </summary>
@@ -106,26 +111,26 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The list of task statuses. Separate multiple statuses with commas (,). Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>INIT</b>: Initialized.</description></item>
-        /// <item><description><b>FAIL</b>: Processing failed.</description></item>
-        /// <item><description><b>THROTTLING</b>: Repairing concurrently.</description></item>
-        /// <item><description><b>IN_BACKUP</b>: Backing up.</description></item>
-        /// <item><description><b>BACKED_UP</b>: Backed up.</description></item>
-        /// <item><description><b>BACKUP_FAIL</b>: Backup failed.</description></item>
-        /// <item><description><b>REPAIRING</b>: Repairing.</description></item>
-        /// <item><description><b>REPAIR_SUCCESS</b>: Repair succeeded.</description></item>
-        /// <item><description><b>REPAIR_FAIL</b>: Repair failed.</description></item>
-        /// <item><description><b>REPAIR_SUCCESS_VERIFYING</b>: Verifying repair success.</description></item>
-        /// <item><description><b>REPAIR_SUCCESS_UNVERIFIED</b>: Verification of repair success failed.</description></item>
-        /// <item><description><b>REPAIR_SUCCESS_VERIFIED</b>: Verification of repair success succeeded.</description></item>
-        /// <item><description><b>REPAIR_RE_EXECUTE</b>: Re-executing repair.</description></item>
-        /// <item><description><b>ROLL_BACKING</b>: Rolling back.</description></item>
-        /// <item><description><b>ROLL_BACKED</b>: Rolled back.</description></item>
-        /// <item><description><b>ROLL_BACK_FAIL</b>: Rollback failed.</description></item>
-        /// <item><description><b>ROLL_BACK_INIT</b>: Rollback initiated.</description></item>
-        /// <item><description><b>ROLL_BACK_VERIFYING</b>: Verifying rollback success.</description></item>
-        /// <item><description><b>ROLL_BACK_UNVERIFIED</b>: Verification of rollback success failed.</description></item>
-        /// <item><description><b>ROLL_BACK_VERIFIED</b>: Rollback success verified.</description></item>
+        /// <item><description><b>INIT</b>: initialized</description></item>
+        /// <item><description><b>FAIL</b>: failed</description></item>
+        /// <item><description><b>THROTTLING</b>: throttled</description></item>
+        /// <item><description><b>IN_BACKUP</b>: backing up</description></item>
+        /// <item><description><b>BACKED_UP</b>: backed up</description></item>
+        /// <item><description><b>BACKUP_FAIL</b>: backup failed</description></item>
+        /// <item><description><b>REPAIRING</b>: repairing</description></item>
+        /// <item><description><b>REPAIR_SUCCESS</b>: repair succeeded</description></item>
+        /// <item><description><b>REPAIR_FAIL</b>: repair failed</description></item>
+        /// <item><description><b>REPAIR_SUCCESS_VERIFYING</b>: verifying repair success</description></item>
+        /// <item><description><b>REPAIR_SUCCESS_UNVERIFIED</b>: repair success verification failed</description></item>
+        /// <item><description><b>REPAIR_SUCCESS_VERIFIED</b>: repair success verified</description></item>
+        /// <item><description><b>REPAIR_RE_EXECUTE</b>: re-executing repair</description></item>
+        /// <item><description><b>ROLL_BACKING</b>: rolling back</description></item>
+        /// <item><description><b>ROLL_BACKED</b>: rolled back</description></item>
+        /// <item><description><b>ROLL_BACK_FAIL</b>: rollback failed</description></item>
+        /// <item><description><b>ROLL_BACK_INIT</b>: rollback initiated</description></item>
+        /// <item><description><b>ROLL_BACK_VERIFYING</b>: verifying rollback success</description></item>
+        /// <item><description><b>ROLL_BACK_UNVERIFIED</b>: rollback success verification failed</description></item>
+        /// <item><description><b>ROLL_BACK_VERIFIED</b>: rollback success verified</description></item>
         /// </list>
         /// </summary>
         [NameInMap("Statuses")]
@@ -145,8 +150,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The type of the operation task to query. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>REPAIR: Repair.</description></item>
-        /// <item><description>ROLLBACK: Rollback.</description></item>
+        /// <item><description>REPAIR: repair</description></item>
+        /// <item><description>ROLLBACK: rollback</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

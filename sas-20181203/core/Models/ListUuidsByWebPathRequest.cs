@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ListUuidsByWebPathRequest : TeaModel {
         /// <summary>
-        /// <para>The page number of the current page in a paging query.</para>
+        /// <para>The page number of the current page for paging in a paged query.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries to return on each page in a paging query.</para>
+        /// <para>The maximum number of entries per page for paging in a paged query.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -32,6 +32,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? PageSize { get; set; }
 
         /// <summary>
+        /// <para>The ID of the member accounts in the resource directory folder, which is an Alibaba Cloud account ID.</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
         /// <b>Example:</b>
         /// <para>127608589417****</para>
         /// </summary>
@@ -40,10 +45,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? ResourceDirectoryAccountId { get; set; }
 
         /// <summary>
-        /// <para>The type of the web path. Valid values:</para>
+        /// <para>The web path type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>def</b>: Automatically identified by the system.</description></item>
-        /// <item><description><b>customize</b>: Manually added.</description></item>
+        /// <item><description><b>def</b>: automatically identified by the system</description></item>
+        /// <item><description><b>customize</b>: manually added</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

@@ -12,8 +12,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>Specifies whether to identify and decompress compressed packages. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: Yes.</description></item>
-        /// <item><description><b>false</b>: No.</description></item>
+        /// <item><description><b>true</b>: yes</description></item>
+        /// <item><description><b>false</b>: no</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public bool? Decompress { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of files to decompress. The maximum value is 1000.</para>
+        /// <para>The maximum number of files to decompress. Maximum value: 1000.</para>
         /// <para>This parameter is required when Decompress is set to true.</para>
         /// 
         /// <b>Example:</b>
@@ -35,7 +35,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? DecompressMaxFileCount { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of decompression layers when nested compressed packages exist at multiple levels within a compressed package. The maximum value is 5.</para>
+        /// <para>The maximum number of decompression layers when a compressed package contains nested compressed packages at multiple levels. Maximum value: 5.</para>
         /// <para>This parameter is required when Decompress is set to true.</para>
         /// 
         /// <b>Example:</b>
@@ -46,7 +46,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? DecompressMaxLayer { get; set; }
 
         /// <summary>
-        /// <para>The download URL of the file. You can specify a file download URL (a public URL) to directly trigger file detection without uploading the file in advance.</para>
+        /// <para>The download URL of the file. You can specify a publicly accessible download URL to directly trigger file detection without uploading the file in advance.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="https://xxxxxxxx.oss-cn-hangzhou-1.aliyuncs.com/xxxxx/xxxxxxxxxxxxxx?Expires=1671448125&OSSAccessKeyId=xxx">https://xxxxxxxx.oss-cn-hangzhou-1.aliyuncs.com/xxxxx/xxxxxxxxxxxxxx?Expires=1671448125&amp;OSSAccessKeyId=xxx</a></para>
@@ -56,7 +56,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string DownloadUrl { get; set; }
 
         /// <summary>
-        /// <para>The unique identifier of the file. This parameter is required and must be the MD5 or SHA-256 hash of the file.</para>
+        /// <para>The unique identifier of the file. This parameter is required and must be set to the MD5 or SHA-256 hash value of the file.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0a212417e65c26ff133cfff28f6c****</para>
@@ -67,8 +67,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 
         /// <summary>
         /// <para>The storage key of the file in the OSS bucket.</para>
-        /// <para>If you push the file for detection by using DownloadUrl, you do not need to specify this parameter. You can obtain this parameter by calling the <a href="~~CreateFileDetectUploadUrl~~">CreateFileDetectUploadUrl</a> operation.</para>
-        /// <para>Note: When Type is set to 0 and DownloadUrl is not provided, this parameter is required and must be obtained by calling CreateFileDetectUploadUrl.</para>
+        /// <para>If you submit a file for detection by using a download URL, you do not need to specify this parameter. You can obtain this parameter by calling the <a href="~~CreateFileDetectUploadUrl~~">CreateFileDetectUploadUrl</a> operation.</para>
+        /// <para>Note: If Type is set to 0 and DownloadUrl is not specified, this parameter is required and must be obtained by calling the CreateFileDetectUploadUrl operation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1/2022/06/23/15/41/16559701077444693a0c6-33b2-4cc2-a99f-9f38b8b8****</para>
@@ -78,6 +78,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string OssKey { get; set; }
 
         /// <summary>
+        /// <para>The ID of the member account in the resource directory (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
         /// <b>Example:</b>
         /// <para>127608589417****</para>
         /// </summary>
@@ -86,7 +91,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? ResourceDirectoryAccountId { get; set; }
 
         /// <summary>
-        /// <para>The IP address of the access source.</para>
+        /// <para>The IP address of the request source.</para>
         /// 
         /// <b>Example:</b>
         /// <para>115.213.XX.XX</para>
@@ -98,7 +103,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The type of the file to be detected. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>0</b>: malicious file detection.</description></item>
+        /// <item><description><b>0</b>: malicious file detection</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

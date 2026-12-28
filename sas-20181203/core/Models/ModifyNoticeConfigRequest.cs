@@ -12,7 +12,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The notification configuration type. Default value: SMS, email, and internal message. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>cms</b>: CloudMonitor push.</description></item>
+        /// <item><description><b>cms</b>: CloudMonitor push notification.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -35,9 +35,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>Specifies whether to only precheck the request. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: The request is prechecked, but the actual operation is not performed.</description></item>
-        /// <item><description>false: The request is prechecked and the actual operation is performed.
-        /// Default value: false.</description></item>
+        /// <item><description>true: Only prechecks the request without performing the actual operation.</description></item>
+        /// <item><description>false: Performs the actual operation.</description></item>
         /// </list>
         /// </summary>
         [NameInMap("DryRun")]
@@ -46,7 +45,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 
         /// <summary>
         /// <para>The focus level. Separate multiple levels with commas.</para>
-        /// <para>Valid values when <b>Project</b> is <b>yundun_soar_incident_generate</b> or <b>yundun_soar_incident_update</b>:</para>
+        /// <para>When Project is <b>yundun_soar_incident_generate</b> or <b>yundun_soar_incident_update</b>, valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>CRITICAL</b>: Critical.</description></item>
         /// <item><description><b>HIGH</b>: High.</description></item>
@@ -54,7 +53,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <item><description><b>LOW</b>: Low.</description></item>
         /// <item><description><b>INFO</b>: Info.</description></item>
         /// </list>
-        /// <para>Valid values when <b>Project</b> is <b>yundun_sas_antiransomware_task</b>:</para>
+        /// <para>When Project is <b>yundun_sas_antiransomware_task</b>, valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>Success</b>: Execution succeeded.</description></item>
         /// <item><description><b>Failed</b>: Execution failed.</description></item>
@@ -69,19 +68,19 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 
         /// <summary>
         /// <h3>Project identity</h3>
-        /// <h4>When the BizType field is empty: valid values</h4>
+        /// <h4>When the BizType field is empty: Valid values</h4>
         /// <list type="bullet">
         /// <item><description><b>yundun_security_Weekreport</b>: Security weekly report (email only).</description></item>
         /// <item><description><b>sas_healthcheck</b>: Baseline check.</description></item>
         /// <item><description><b>yundun_defennce_antiRansomware_overflow</b>: Anti-ransomware storage quota exceeded.</description></item>
         /// <item><description><b>yundun_sas_cloudsiem_log</b>: Threat analysis log quota exceeded reminder.</description></item>
-        /// <item><description><b>sas_suspicious</b>: Security alerting.</description></item>
-        /// <item><description><b>yundun_aegis_AV_true</b>: Precise defense.</description></item>
+        /// <item><description><b>sas_suspicious</b>: Security alert.</description></item>
+        /// <item><description><b>yundun_aegis_AV_true</b>: Precision defense.</description></item>
         /// <item><description><b>yundun_sas_ak_leakage AccessKey</b>: AccessKey leak intelligence.</description></item>
         /// <item><description><b>yundun_sas_config_alert</b>: Cloud platform configuration check.</description></item>
         /// <item><description><b>yundun_sas_vul_Emergency</b>: Emergency vulnerability intelligence.</description></item>
         /// <item><description><b>yundun_webguard_event</b>: Web tamper-proofing.</description></item>
-        /// <item><description><b>yundun_sas_cloud_native_firewall</b>: Container firewall anomaly alerting notification (email only).</description></item>
+        /// <item><description><b>yundun_sas_cloud_native_firewall</b>: Container firewall anomaly alert notification (email only).</description></item>
         /// <item><description><b>yundun_sas_cloud_native_firewall_Defense</b>: Container firewall proactive defense notification (email only).</description></item>
         /// <item><description><b>yundun_IP_Blocking</b>: Malicious IP blocking alerting notification.</description></item>
         /// <item><description><b>yundun_sas_anti_virus_config</b>: Virus scan notification.</description></item>
@@ -95,7 +94,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// </description></item>
         /// </list>
         /// <hr>
-        /// <h4>When the BizType field is <c>cms</c>: valid values</h4>
+        /// <h4>When the BizType field is cms: Valid values</h4>
         /// <list type="bullet">
         /// <item><description><b>Vul_event</b>: Vulnerability result details.</description></item>
         /// <item><description><b>Hc_summary</b>: Baseline check result summary.</description></item>
@@ -114,22 +113,35 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Project { get; set; }
 
         /// <summary>
-        /// <h3>Notification method</h3>
+        /// <para>The ID of the member account in the resource folder (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
+        /// <summary>
+        /// <h3>Notification methods</h3>
         /// <h4>When BizType is empty</h4>
         /// <list type="bullet">
-        /// <item><description>0: disabled</description></item>
-        /// <item><description>1: SMS enabled</description></item>
-        /// <item><description>2: email enabled</description></item>
-        /// <item><description>4: internal message enabled</description></item>
-        /// <item><description>3: SMS and email enabled</description></item>
-        /// <item><description>5: SMS and internal message enabled</description></item>
-        /// <item><description>6: email and internal message enabled</description></item>
-        /// <item><description>7: SMS, email, and internal message enabled</description></item>
+        /// <item><description>0: Disabled.</description></item>
+        /// <item><description>1: SMS notifications enabled.</description></item>
+        /// <item><description>2: Email notifications enabled.</description></item>
+        /// <item><description>4: Internal message notifications enabled.</description></item>
+        /// <item><description>3: SMS and email notifications enabled.</description></item>
+        /// <item><description>5: SMS and internal message notifications enabled.</description></item>
+        /// <item><description>6: Email and internal message notifications enabled.</description></item>
+        /// <item><description>7: SMS, email, and internal message notifications enabled.</description></item>
         /// </list>
-        /// <h4>When BizType is <c>cms</c></h4>
+        /// <h4>When BizType is cms</h4>
         /// <list type="bullet">
-        /// <item><description>0: CloudMonitor push disabled</description></item>
-        /// <item><description>1: CloudMonitor push enabled</description></item>
+        /// <item><description>0: cms push notifications disabled.</description></item>
+        /// <item><description>1: cms push notifications enabled.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -151,13 +163,13 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 
         /// <summary>
         /// <h3>Notification time limit</h3>
-        /// <h4>When the BizType field is empty: valid values</h4>
+        /// <h4>When the BizType field is empty: Valid values</h4>
         /// <list type="bullet">
         /// <item><description><b>0</b>: No limit.</description></item>
         /// <item><description><b>1</b>: Send notifications between 08:00 and 22:00.</description></item>
         /// </list>
-        /// <h4>When the BizType field is <c>cms</c>: description</h4>
-        /// <para>Specifies the limit on the push frequency, in seconds. The minimum value is <b>60</b>.</para>
+        /// <h4>When the BizType field is cms: Description</h4>
+        /// <para>Specifies the push frequency limit in seconds. The minimum value is <b>60</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public List<int?> AlertLevels { get; set; }
 
         /// <summary>
-        /// <para>The end time. The value is a UNIX timestamp.</para>
+        /// <para>The end time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1650470399999</para>
@@ -128,11 +128,24 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 
         /// <summary>
         /// <para>The remark.</para>
-        /// <para>This parameter is required when SelectAll is set to true. If this parameter is not provided, the service returns HTTP 500 with the error code -100.</para>
+        /// <para>This parameter is required when SelectAll is set to true. If this parameter is not provided, the service returns an HTTP 500 error with the error code -100.</para>
         /// </summary>
         [NameInMap("Remark")]
         [Validation(Required=false)]
         public List<string> Remark { get; set; }
+
+        /// <summary>
+        /// <para>The ID of the resource folder member accounts (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
 
         /// <summary>
         /// <para>The name of the rule.</para>
@@ -166,7 +179,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? StartTime { get; set; }
 
         /// <summary>
-        /// <para>The event status. Valid values:</para>
+        /// <para>The status of the event. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>0</b>: Unhandled.</description></item>
         /// <item><description><b>1</b>: Handled.</description></item>

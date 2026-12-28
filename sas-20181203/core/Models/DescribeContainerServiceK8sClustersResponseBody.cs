@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DescribeContainerServiceK8sClustersResponseBody : TeaModel {
         /// <summary>
-        /// <para>The information about the clusters.</para>
+        /// <para>The cluster information.</para>
         /// </summary>
         [NameInMap("K8sClusters")]
         [Validation(Required=false)]
@@ -39,7 +39,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20456DD5-5CBF-5015-9173-12CA4246B***</para>

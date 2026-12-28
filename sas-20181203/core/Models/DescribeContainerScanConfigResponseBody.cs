@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? AllCount { get; set; }
 
             /// <summary>
-            /// <para>The container application name.</para>
+            /// <para>The names of the container applications.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[&quot;alicloud-monitor-controller&quot;]</para>

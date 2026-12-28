@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DescribeImageLatestScanTaskResponseBody : TeaModel {
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0B48AB3C-84FC-424D-A01D-B9270EF4****</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? Finish { get; set; }
 
             /// <summary>
-            /// <para>The time when the task ended. This parameter is returned only when the task status is Finished. Otherwise, an empty value is returned. This value is a UNIX timestamp. Unit: milliseconds.</para>
+            /// <para>The end time of the task. This parameter has a value only when the task status is Finished. Otherwise, an empty value is returned. The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1669693430977</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? FinishTime { get; set; }
 
             /// <summary>
-            /// <para>The task ID.</para>
+            /// <para>The ID of the task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>9755662</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Modified { get; set; }
 
             /// <summary>
-            /// <para>The task name.</para>
+            /// <para>The name of the task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>IMAGE_SCAN</para>
@@ -87,10 +87,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The creation method. The task can be created from the console or by calling an API operation. Valid values:</para>
+            /// <para>The creation method. The task can be created in the console or by calling an API operation. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>console_batch</b>: console</description></item>
-            /// <item><description><b>openapi</b>: API</description></item>
+            /// <item><description><b>openapi</b>: OpenAPI</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -101,7 +101,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Source { get; set; }
 
             /// <summary>
-            /// <para>The time when the task started. This value is a UNIX timestamp. Unit: milliseconds.</para>
+            /// <para>The start time of the task. The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1668614400000</para>
@@ -111,13 +111,13 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? StartTime { get; set; }
 
             /// <summary>
-            /// <para>The task status. Valid values:</para>
+            /// <para>The status of the task. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>PROCESSING</b>: The task is being executed.</description></item>
+            /// <item><description><b>PROCESSING</b>: The task is running.</description></item>
             /// <item><description><b>START</b>: The task is starting.</description></item>
-            /// <item><description><b>MESSAGE_SEND</b>: The scan is being distributed.</description></item>
+            /// <item><description><b>MESSAGE_SEND</b>: The detection task is being distributed.</description></item>
             /// <item><description><b>PRE_ANALYZER</b>: The image is being pre-checked.</description></item>
-            /// <item><description><b>SUCCESS</b>: The task is executed.</description></item>
+            /// <item><description><b>SUCCESS</b>: The task succeeded.</description></item>
             /// <item><description><b>FAIL</b>: The task failed.</description></item>
             /// <item><description><b>TIMOUT</b>: The task timed out.</description></item>
             /// </list>
@@ -140,7 +140,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Target { get; set; }
 
             /// <summary>
-            /// <para>The scan target type. Valid values:</para>
+            /// <para>The type of the scan target. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>IMAGE</b>: image</description></item>
             /// </list>
@@ -163,7 +163,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string TaskId { get; set; }
 
             /// <summary>
-            /// <para>The task type. Valid values:</para>
+            /// <para>The type of the task. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>IMAGE_SCAN</b>: image scan</description></item>
             /// </list>

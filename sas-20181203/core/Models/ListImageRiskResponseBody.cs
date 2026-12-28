@@ -43,8 +43,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 /// <summary>
                 /// <para>The type of the endpoint domain name. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>internet</b>: Internet.</description></item>
-                /// <item><description><b>intranet</b>: internal network.</description></item>
+                /// <item><description><b>internet</b>: public network</description></item>
+                /// <item><description><b>intranet</b>: internal network</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Image { get; set; }
 
             /// <summary>
-            /// <para>The registration status of the image repository in Security Center. Valid values:</para>
+            /// <para>The registration status of the image repository. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>IN_SAS</b>: The repository is registered in Security Center.</description></item>
             /// <item><description><b>NOT_IN_SAS</b>: The repository is not registered in Security Center.</description></item>
@@ -111,7 +111,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string InternetURLs { get; set; }
 
             /// <summary>
-            /// <para>The region where the image repository resides.</para>
+            /// <para>The region where the image repository is located.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-hangzhou</para>
@@ -123,10 +123,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The type of the image registry. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>acr</b>: ACR.</description></item>
-            /// <item><description><b>harbor</b>: Harbor.</description></item>
-            /// <item><description><b>quay</b>: Quay.</description></item>
-            /// <item><description><b>CI/CD</b>: Jenkins.</description></item>
+            /// <item><description><b>acr</b>: ACR</description></item>
+            /// <item><description><b>harbor</b>: Harbor</description></item>
+            /// <item><description><b>quay</b>: Quay</description></item>
+            /// <item><description><b>CI/CD</b>: Jenkins</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -169,9 +169,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The type of the repository. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><c>PUBLIC</c>: public.</para>
+            /// <item><description><para><c>PUBLIC</c>: public</para>
             /// </description></item>
-            /// <item><description><para><c>PRIVATE</c>: private.</para>
+            /// <item><description><para><c>PRIVATE</c>: private</para>
             /// </description></item>
             /// </list>
             /// 
@@ -183,7 +183,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string RepoType { get; set; }
 
             /// <summary>
-            /// <para>The statistics on security events.</para>
+            /// <para>The statistics of security events.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{
@@ -207,10 +207,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Tag { get; set; }
 
             /// <summary>
-            /// <para>The immutability of image versions. If immutable, you cannot overwrite image versions other than latest in the repository. Valid values:</para>
+            /// <para>Specifies whether the image version is immutable. If the image version is immutable, you cannot overwrite image versions other than latest in the repository. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>0</b>: mutable.</description></item>
-            /// <item><description><b>1</b>: immutable.</description></item>
+            /// <item><description><b>0</b>: mutable</description></item>
+            /// <item><description><b>1</b>: immutable</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -250,7 +250,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public ListImageRiskResponseBodyPageInfo PageInfo { get; set; }
         public class ListImageRiskResponseBodyPageInfo : TeaModel {
             /// <summary>
-            /// <para>The number of entries returned on the current page in a paging query.</para>
+            /// <para>The number of entries returned on the current page when paging in a paged query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>3</para>
@@ -260,7 +260,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? Count { get; set; }
 
             /// <summary>
-            /// <para>The current page number in a paging query.</para>
+            /// <para>The page number of the current page when paging in a paged query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -270,7 +270,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? CurrentPage { get; set; }
 
             /// <summary>
-            /// <para>The maximum number of entries returned per page in a paging query.</para>
+            /// <para>The maximum number of entries to return on each page when paging in a paged query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -292,7 +292,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The ID of the request, which is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot and locate issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>050ACC7A-D4FD-55C6-B861-BA9569C1****</para>

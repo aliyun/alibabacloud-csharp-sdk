@@ -10,7 +10,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class UpdateTargetListByBatchRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the release batch.</para>
+        /// <para>The ID of the publish batch.</para>
+        /// <remarks>
+        /// <para>You must first call <a href="~~AddPublishBatch~~">AddPublishBatch</a> to create a publish batch and obtain the returned BatchId. The account must also have the BigCustomer qualification, which can be verified by checking the Data.BigCustomer field returned by <a href="~~GetCurrentVersionPublish~~">GetCurrentVersionPublish</a>.</para>
+        /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -69,7 +72,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Uuid { get; set; }
 
             /// <summary>
-            /// <para>The VPC-connected instance ID.</para>
+            /// <para>The ID of the VPC-connected instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>vpc-bp1ow0rm9t92iza******</para>
@@ -79,6 +82,19 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string VpcInstanceId { get; set; }
 
         }
+
+        /// <summary>
+        /// <para>The ID of the member account in the resource directory. The ID is an Alibaba Cloud account ID.</para>
+        /// <remarks>
+        /// <para>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
 
     }
 

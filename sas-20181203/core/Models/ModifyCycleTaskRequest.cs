@@ -10,10 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ModifyCycleTaskRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the configuration.</para>
-        /// <remarks>
-        /// <para>Call the <a href="~~DescribeCycleTaskList~~">DescribeCycleTaskList</a> operation to obtain this parameter.</para>
-        /// </remarks>
+        /// <para>The ID of the configuration. You can call the <a href="~~DescribeCycleTaskList~~">DescribeCycleTaskList</a> operation to query the value of this parameter.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -26,8 +23,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>Specifies whether to enable the task. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>1</b>: enabled.</description></item>
-        /// <item><description><b>0</b>: disabled.</description></item>
+        /// <item><description><b>1</b>: enabled</description></item>
+        /// <item><description><b>0</b>: disabled</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -83,8 +80,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The unit of the scan cycle. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>day</b>: day.</description></item>
-        /// <item><description><b>hour</b>: hour.</description></item>
+        /// <item><description><b>day</b>: day</description></item>
+        /// <item><description><b>hour</b>: hour</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -95,7 +92,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string PeriodUnit { get; set; }
 
         /// <summary>
-        /// <para>The task end time, in hours.</para>
+        /// <para>The end time of the task, in hours.</para>
         /// 
         /// <b>Example:</b>
         /// <para>6</para>
@@ -105,7 +102,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? TargetEndTime { get; set; }
 
         /// <summary>
-        /// <para>The task start time, in hours.</para>
+        /// <para>The start time of the task, in hours.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>
@@ -115,11 +112,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? TargetStartTime { get; set; }
 
         /// <summary>
-        /// <para>The node name. Valid values:</para>
+        /// <para>The name of the node. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>VIRUS_VUL_SCHEDULE_SCAN</b>: virus scan.</description></item>
-        /// <item><description><b>IMAGE_SCAN</b>: image scan.</description></item>
-        /// <item><description><b>EMG_VUL_SCHEDULE_SCAN</b>: emergency vulnerability scanning.</description></item>
+        /// <item><description><b>VIRUS_VUL_SCHEDULE_SCAN</b>: virus scanning</description></item>
+        /// <item><description><b>IMAGE_SCAN</b>: image scanning</description></item>
+        /// <item><description><b>EMG_VUL_SCHEDULE_SCAN</b>: emergency vulnerability scanning</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -130,11 +127,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string TaskName { get; set; }
 
         /// <summary>
-        /// <para>The node type. Valid values:</para>
+        /// <para>The type of the node. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>VIRUS_VUL_SCHEDULE_SCAN</b>: virus scan.</description></item>
-        /// <item><description><b>IMAGE_SCAN</b>: image scan.</description></item>
-        /// <item><description><b>EMG_VUL_SCHEDULE_SCAN</b>: emergency vulnerability scanning.</description></item>
+        /// <item><description><b>VIRUS_VUL_SCHEDULE_SCAN</b>: virus scanning</description></item>
+        /// <item><description><b>IMAGE_SCAN</b>: image scanning</description></item>
+        /// <item><description><b>EMG_VUL_SCHEDULE_SCAN</b>: emergency vulnerability scanning</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

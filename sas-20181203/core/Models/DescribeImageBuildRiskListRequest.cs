@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DescribeImageBuildRiskListRequest : TeaModel {
         /// <summary>
-        /// <para>The <b>rule name</b> or <b>category name</b> of the build risk. You can obtain the value by calling the <a href="~~~~">DescribeImageBuildRiskList</a> operation. This parameter is optional.</para>
+        /// <para>The <b>rule name</b> or <b>category name</b> of the build risk. You can call the <a href="~~~~">DescribeImageBuildRiskList</a> operation to obtain the value. This parameter is optional.</para>
         /// <list type="bullet">
         /// <item><description>If <b>CriteriaType</b> is set to <b>RiskKeyName</b>, the value is the <b>rule name</b> of the build risk.</description></item>
         /// <item><description>If <b>CriteriaType</b> is set to <b>RiskClassName</b>, the value is the <b>category name</b> of the build risk.</description></item>
@@ -38,7 +38,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string CriteriaType { get; set; }
 
         /// <summary>
-        /// <para>The page number of the current page in paging. Default value: <b>1</b>.</para>
+        /// <para>The page number of the current page for paging in a paged query. Default value: <b>1</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -50,8 +50,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The language of the request and response. Default value: <b>zh</b>. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>zh</b>: Chinese.</description></item>
-        /// <item><description><b>en</b>: English.</description></item>
+        /// <item><description><b>zh</b>: Chinese</description></item>
+        /// <item><description><b>en</b>: English</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -62,9 +62,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries to return on each page in paging. Default value: 20. If this parameter is left empty, 20 entries are returned by default.</para>
+        /// <para>The maximum number of entries to return on each page for paging in a paged query. Default value: 20. If this parameter is left empty, 20 entries are returned by default.</para>
         /// <remarks>
-        /// <para>Specify a value for PageSize.</para>
+        /// <para>Do not leave this parameter empty.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -74,6 +74,15 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [Validation(Required=false)]
         public int? PageSize { get; set; }
 
+        /// <summary>
+        /// <para>The ID of the member accounts in the resource folder (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
         [NameInMap("ResourceDirectoryAccountId")]
         [Validation(Required=false)]
         public long? ResourceDirectoryAccountId { get; set; }
@@ -81,9 +90,12 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The risk level. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>high</b>: High risk.</description></item>
-        /// <item><description><b>medium</b>: Medium risk.</description></item>
-        /// <item><description><b>low</b>: Low risk.</description></item>
+        /// <item><description><para><b>high</b>: high risk</para>
+        /// </description></item>
+        /// <item><description><para><b>medium</b>: medium risk</para>
+        /// </description></item>
+        /// <item><description><para><b>low</b>: low risk</para>
+        /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

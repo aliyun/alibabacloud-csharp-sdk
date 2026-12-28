@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string AuthIds { get; set; }
 
         /// <summary>
-        /// <para>The page number of the current page during paging. Default value: 1.</para>
+        /// <para>The page number of the current page in a paging query. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries to return on each page during paging. Default value: 20.</para>
+        /// <para>The maximum number of entries to return on each page in a paging query. Default value: 20.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -68,7 +68,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? Status { get; set; }
 
         /// <summary>
-        /// <para>The username of the sub-account of the cloud service provider to which the AK belongs.</para>
+        /// <para>The username of the sub-account of the cloud provider to which the AK belongs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>AlibabaCloud_***</para>
@@ -78,10 +78,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string SubAccountName { get; set; }
 
         /// <summary>
-        /// <para>The cloud service provider. Valid values:</para>
+        /// <para>The cloud asset provider. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>Tencent</b>: Tencent Cloud.</description></item>
-        /// <item><description><b>HUAWEICLOUD</b>: Huawei Cloud.</description></item>
+        /// <item><description><b>HUAWEICLOUD</b>: HUAWEI CLOUD.</description></item>
         /// <item><description><b>Azure</b>: Azure.</description></item>
         /// <item><description><b>AWS</b>: AWS.</description></item>
         /// <item><description><b>VOLCENGINE</b>: Volcengine.</description></item>

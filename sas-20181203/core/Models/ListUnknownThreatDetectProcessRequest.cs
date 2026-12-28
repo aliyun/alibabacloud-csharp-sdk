@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>The end time of the time range when the process was first detected. The value is a timestamp in milliseconds.</para>
+        /// <para>The end time of the time range for the first detection. The value is a UNIX timestamp in milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1768891966345</para>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? FirstTimeEnd { get; set; }
 
         /// <summary>
-        /// <para>The start time of the time range when the process was first detected. The value is a timestamp in milliseconds.</para>
+        /// <para>The start time of the time range for the first detection. The value is a UNIX timestamp in milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1768891966344</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Md5 { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries per page in a paging query.</para>
+        /// <para>The maximum number of entries to return on each page in a paging query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -103,6 +103,15 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [Validation(Required=false)]
         public string Remark { get; set; }
 
+        /// <summary>
+        /// <para>The ID of the member account (Alibaba Cloud account) in the resource directory.</para>
+        /// <remarks>
+        /// <para>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
         [NameInMap("ResourceDirectoryAccountId")]
         [Validation(Required=false)]
         public long? ResourceDirectoryAccountId { get; set; }
@@ -128,7 +137,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Tag { get; set; }
 
         /// <summary>
-        /// <para>The UUID of the server to query.</para>
+        /// <para>The UUID of the server to be queried.</para>
+        /// <para>This parameter is required. If you do not specify this parameter, the service returns an InvalidUuid error (HTTP 400) with the error message &quot;Invalid Uuid! uuid must not be null!&quot;.</para>
         /// 
         /// <b>Example:</b>
         /// <para>50d213b4-3a35-427a-b8a5-04b0c7e1****</para>

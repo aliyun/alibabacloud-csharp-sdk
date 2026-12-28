@@ -10,16 +10,16 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class OperateImageVulRequest : TeaModel {
         /// <summary>
-        /// <para>The information about the vulnerability to be processed. This parameter is in JSON format and contains the following fields:</para>
+        /// <para>The information about the vulnerabilities to be processed. This parameter is in JSON format and contains the following fields:</para>
         /// <list type="bullet">
         /// <item><description>namespace: the image namespace.</description></item>
         /// <item><description>repoName: the name of the ACR image repository.</description></item>
-        /// <item><description>regionId: the region.</description></item>
+        /// <item><description>regionId: the region ID.</description></item>
         /// <item><description>instanceId: the ID of the ACR instance.</description></item>
         /// <item><description>repoId: the ID of the repository.</description></item>
         /// <item><description>tag: the original tag of the image.</description></item>
         /// <item><description>digest: the digest of the image.</description></item>
-        /// <item><description>newTag: the tag of the image after the fix.</description></item>
+        /// <item><description>newTag: the tag of the image after it is fixed.</description></item>
         /// <item><description>uuid: the UUID of the image.</description></item>
         /// <item><description>ids: the list of primary key IDs of the vulnerabilities.</description></item>
         /// </list>
@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Info { get; set; }
 
         /// <summary>
-        /// <para>The operation type for image vulnerability fix. Set this parameter to vul_fix.</para>
+        /// <para>The operation type. Set the value to vul_fix.</para>
         /// 
         /// <b>Example:</b>
         /// <para>vul_fix</para>
@@ -42,7 +42,20 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string OperateType { get; set; }
 
         /// <summary>
-        /// <para>The vulnerability type. Set this parameter to cve.</para>
+        /// <para>The ID of the member accounts in the resource folder (Alibaba Cloud accounts).</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain the value of this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
+        /// <summary>
+        /// <para>The vulnerability type. Set the value to cve.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cve</para>

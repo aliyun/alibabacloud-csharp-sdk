@@ -10,11 +10,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ModifyLoginSwitchConfigRequest : TeaModel {
         /// <summary>
-        /// <para>The type of the logon security settings that you want to enable or disable. Valid values:</para>
+        /// <para>Specifies the type of the switch to enable or disable. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>login_common_ip</b>: unapproved logon IP addresses</description></item>
-        /// <item><description><b>login_common_time</b>: unapproved logon time ranges</description></item>
-        /// <item><description><b>login_common_account</b>: unapproved logon accounts</description></item>
+        /// <item><description><b>login_common_ip</b>: Unusual logon IP address alerts.</description></item>
+        /// <item><description><b>login_common_time</b>: Unusual logon time alerts.</description></item>
+        /// <item><description><b>login_common_account</b>: Unusual logon account alerts.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -26,10 +26,23 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Item { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable the logon security settings. Valid values:</para>
+        /// <para>The ID of the member accounts in the resource folder (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
+        /// <summary>
+        /// <para>Specifies the status of the switch to configure. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>0</b>: no</description></item>
-        /// <item><description><b>1</b>: yes</description></item>
+        /// <item><description><b>0</b>: Disabled.</description></item>
+        /// <item><description><b>1</b>: Enabled.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

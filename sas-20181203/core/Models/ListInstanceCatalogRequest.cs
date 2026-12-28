@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ListInstanceCatalogRequest : TeaModel {
         /// <summary>
-        /// <para>The language type of the request and response messages. Valid values:</para>
+        /// <para>The language of the request and response. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>zh</b>: Chinese.</description></item>
         /// <item><description><b>en</b>: English.</description></item>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <para>Specifies whether to filter assets that support custom checks. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>true</b>: Filters assets that support custom checks.</description></item>
-        /// <item><description><b>false</b>: All check assets. This is the default value.</description></item>
+        /// <item><description><b>false</b>: All checked assets. This is the default value.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -38,7 +38,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public bool? OnlyCustom { get; set; }
 
         /// <summary>
-        /// <para>The ID of the region where the instance to be queried is located. Valid values:</para>
+        /// <para>The ID of the region where the instances to query reside. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>cn-hangzhou</b>: Center.</description></item>
         /// <item><description><b>ap-southeast-1</b>: Singapore.</description></item>

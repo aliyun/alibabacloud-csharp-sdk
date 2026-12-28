@@ -10,6 +10,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DescribePropertyUsageTopRequest : TeaModel {
         /// <summary>
+        /// <para>The ID of the member accounts in the resource folder, which is an Alibaba Cloud account ID.</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
         /// <b>Example:</b>
         /// <para>127608589417****</para>
         /// </summary>
@@ -18,7 +23,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? ResourceDirectoryAccountId { get; set; }
 
         /// <summary>
-        /// <para>The Asset Fingerprints type. Valid values:</para>
+        /// <para>The type of Asset Fingerprints. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>port</b>: port</description></item>
         /// <item><description><b>process</b>: process</description></item>

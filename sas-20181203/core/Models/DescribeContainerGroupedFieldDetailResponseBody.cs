@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string AppName { get; set; }
 
             /// <summary>
-            /// <para>The version of the current online server in the cluster.</para>
+            /// <para>The current version of the online servers in the cluster.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1.14.8-aliyun.1</para>
@@ -67,16 +67,16 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string ClusterName { get; set; }
 
             /// <summary>
-            /// <para>The cluster status. Valid values:</para>
+            /// <para>The cluster state. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>STARTING: Starting.</description></item>
-            /// <item><description>START_FAILED: Failed to start.</description></item>
-            /// <item><description>BOOTSTRAPPING: Initializing bootstrap actions.</description></item>
+            /// <item><description>START_FAILED: Start failed.</description></item>
+            /// <item><description>BOOTSTRAPPING: Bootstrapping.</description></item>
             /// <item><description>RUNNING: Running.</description></item>
             /// <item><description>TERMINATING: Terminating.</description></item>
             /// <item><description>TERMINATED: Terminated.</description></item>
             /// <item><description>TERMINATED_WITH_ERRORS: Terminated due to an exception.</description></item>
-            /// <item><description>TERMINATE_FAILED: Failed to terminate.</description></item>
+            /// <item><description>TERMINATE_FAILED: Termination failed.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -89,9 +89,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The cluster type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>Kubernetes</b>: dedicated Kubernetes cluster.</description></item>
-            /// <item><description><b>ManagedKubernetes</b>: standard managed cluster (edge cluster).</description></item>
-            /// <item><description><b>Ask</b>: standard serverless cluster.</description></item>
+            /// <item><description><b>Kubernetes</b>: Dedicated Serverless cluster.</description></item>
+            /// <item><description><b>ManagedKubernetes</b>: Managed Serverless cluster (edge cluster).</description></item>
+            /// <item><description><b>Ask</b>: Serverless Serverless cluster.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -152,7 +152,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string NodeName { get; set; }
 
             /// <summary>
-            /// <para>The POD name.</para>
+            /// <para>The pod name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>node-local-dns-zwsxl</para>
@@ -162,7 +162,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Pod { get; set; }
 
             /// <summary>
-            /// <para>The number of PODs.</para>
+            /// <para>The number of pods.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -172,7 +172,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? PodCount { get; set; }
 
             /// <summary>
-            /// <para>The IP address of the POD.</para>
+            /// <para>The pod IP address.</para>
             /// 
             /// <b>Example:</b>
             /// <para>192.168.1.1</para>
@@ -204,7 +204,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The unique request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>7532B7EE-7CE7-5F4D-BF04-B12447DD****</para>

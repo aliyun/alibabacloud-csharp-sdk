@@ -10,20 +10,30 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class StartVirusScanTaskRequest : TeaModel {
         /// <summary>
-        /// <para>The asset on which you want to perform a virus scan task. You can select servers or server groups to scan for viruses. The value is a string that consists of JSON arrays. Each element in a JSON array is a JSON struct that contains the following fields:</para>
+        /// <para>The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
+        /// <summary>
+        /// <para>The assets on which to execute the virus scan. You can select servers or server groups to scan for viruses. This parameter is represented as a character string format converted from a JSON array and contains the following fields:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>type</b>: the type of the asset on which you want to perform a virus scan task. Valid values:</para>
-        /// <list type="bullet">
+        /// <item><description><b>type</b>: The Asset Type on which to execute the virus scan. Valid values:<list type="bullet">
         /// <item><description><b>groupId</b>: server group.</description></item>
         /// <item><description><b>uuid</b>: server.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><para><b>name</b>: the name of the server or server group.</para>
-        /// </description></item>
-        /// <item><description><para><b>target</b>: the asset on which you want to perform a virus scan task. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description>If you set <b>type</b> to <b>groupId</b>, you must set this field to the ID of the server group. You can call the <a href="~~DescribeAllGroups~~">DescribeAllGroups</a> operation to query the IDs of server groups.</description></item>
-        /// <item><description>If you set <b>type</b> to <b>uuid</b>, you must set this field to the UUID of the server. You can call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to query the UUIDs of servers.</description></item>
+        /// <item><description><b>name</b>: The name of the server or server group.</description></item>
+        /// <item><description><b>target</b>: The asset on which to execute the virus scan. Valid values:<list type="bullet">
+        /// <item><description>If <b>type</b> is set to <b>groupId</b>, set this field to the ID of the server group. You can invoke the <a href="~~DescribeAllGroups~~">DescribeAllGroups</a> operation to obtain the server group ID.</description></item>
+        /// <item><description>If <b>type</b> is set to <b>uuid</b>, set this field to the UUID of the server. You can invoke the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to obtain the server UUID.</description></item>
         /// </list>
         /// </description></item>
         /// </list>

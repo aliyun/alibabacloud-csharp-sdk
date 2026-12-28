@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string AlertLevels { get; set; }
 
         /// <summary>
-        /// <para>The number of days to retain false positive alerts.</para>
+        /// <para>The number of days to retain invalid alerts.</para>
         /// 
         /// <b>Example:</b>
         /// <para>7</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? InvalidWarningKeepDays { get; set; }
 
         /// <summary>
-        /// <para>The IP address of the access source.</para>
+        /// <para>The source IP address.</para>
         /// 
         /// <b>Example:</b>
         /// <para>112.48.16.***</para>

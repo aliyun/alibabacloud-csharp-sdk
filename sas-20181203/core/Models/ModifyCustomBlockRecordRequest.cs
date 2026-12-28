@@ -21,10 +21,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string BlockIp { get; set; }
 
         /// <summary>
-        /// <para>The direction of the IP address blocked by the brute-force attacks blocking policy for the server. Valid values:</para>
+        /// <para>The direction of traffic for the IP address blocked by the server brute-force attacks prevention policy. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>in</b>: Inbound.</description></item>
-        /// <item><description><b>out</b>: Outbound.</description></item>
+        /// <item><description><b>in</b>: inbound</description></item>
+        /// <item><description><b>out</b>: outbound</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -46,6 +46,15 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [Validation(Required=false)]
         public long? ExpireTime { get; set; }
 
+        /// <summary>
+        /// <para>The ID of the member accounts in the resource folder (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
         [NameInMap("ResourceDirectoryAccountId")]
         [Validation(Required=false)]
         public long? ResourceDirectoryAccountId { get; set; }

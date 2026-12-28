@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public List<DescribeAffectedMaliciousFileImagesResponseBodyAffectedMaliciousFileImagesResponse> AffectedMaliciousFileImagesResponse { get; set; }
         public class DescribeAffectedMaliciousFileImagesResponseBodyAffectedMaliciousFileImagesResponse : TeaModel {
             /// <summary>
-            /// <para>The ID of the cluster.</para>
+            /// <para>The cluster ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>c08d5fc1a329a4b88950a253d082f1****</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string ClusterId { get; set; }
 
             /// <summary>
-            /// <para>The name of the cluster.</para>
+            /// <para>The cluster name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>docker-law</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string ClusterName { get; set; }
 
             /// <summary>
-            /// <para>The ID of the container.</para>
+            /// <para>The container ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>04d20e98c8e2c93b7b864372084320a15a58c8671e53c972ce3a71d9c163****</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string ContainerId { get; set; }
 
             /// <summary>
-            /// <para>The digest of the image.</para>
+            /// <para>The image digest.</para>
             /// 
             /// <b>Example:</b>
             /// <para>6a5e1031a5858617f7d8a179ead6****</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string DownloadUrl { get; set; }
 
             /// <summary>
-            /// <para>The file path of the image.</para>
+            /// <para>The path of the image file.</para>
             /// 
             /// <b>Example:</b>
             /// <para>/d836968041f7683b5605a****</para>
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string HighLight { get; set; }
 
             /// <summary>
-            /// <para>The ID of the alert event.</para>
+            /// <para>The alert event ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1000040</para>
@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? Id { get; set; }
 
             /// <summary>
-            /// <para>The name of the image.</para>
+            /// <para>The image name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>registry.cn-wulanchabu.aliyuncs.com/sas_test/huxin-test-001:nuxeo6-conta****</para>
@@ -177,7 +177,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? LatestVerifyTimestamp { get; set; }
 
             /// <summary>
-            /// <para>The layer of the image.</para>
+            /// <para>The image layer.</para>
             /// 
             /// <b>Example:</b>
             /// <para>27213ad3447f0209dd152a5cadea****</para>
@@ -187,11 +187,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Layer { get; set; }
 
             /// <summary>
-            /// <para>The severity level of the malicious image sample. Valid values:</para>
+            /// <para>The priority level of the malicious image sample. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>serious</b>: urgent</description></item>
-            /// <item><description><b>suspicious</b>: suspicious</description></item>
-            /// <item><description><b>remind</b>: reminder.</description></item>
+            /// <item><description><b>serious</b>: Urgent</description></item>
+            /// <item><description><b>suspicious</b>: Suspicious</description></item>
+            /// <item><description><b>remind</b>: Reminder</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -274,10 +274,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The processing status of the malicious image sample. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>0</b>: unhandled</description></item>
-            /// <item><description><b>1</b>: handled</description></item>
-            /// <item><description><b>2</b>: verifying</description></item>
-            /// <item><description><b>3</b>: added to whitelist.</description></item>
+            /// <item><description><b>0</b>: Unhandled</description></item>
+            /// <item><description><b>1</b>: Handled</description></item>
+            /// <item><description><b>2</b>: Verifying</description></item>
+            /// <item><description><b>3</b>: Whitelisted</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -288,7 +288,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? Status { get; set; }
 
             /// <summary>
-            /// <para>The tag of the image.</para>
+            /// <para>The image tag.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0.2</para>
@@ -298,7 +298,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Tag { get; set; }
 
             /// <summary>
-            /// <para>The ID of the scan target.</para>
+            /// <para>The ID of the scanned object.</para>
             /// 
             /// <b>Example:</b>
             /// <para>m-bp17m0pc0xprzbwo****</para>
@@ -308,7 +308,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string TargetId { get; set; }
 
             /// <summary>
-            /// <para>The name of the scan target.</para>
+            /// <para>The name of the scanned object.</para>
             /// 
             /// <b>Example:</b>
             /// <para>source-test-obj-9LaLJ</para>
@@ -320,8 +320,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The object type of the scan target. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>ECS_IMAGE</b>: image.</description></item>
-            /// <item><description><b>ECS_SNAPSHOT</b>: snapshot.</description></item>
+            /// <item><description><b>ECS_IMAGE</b>: Image</description></item>
+            /// <item><description><b>ECS_SNAPSHOT</b>: Snapshot</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -361,7 +361,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? Count { get; set; }
 
             /// <summary>
-            /// <para>The page number of the current page when using paging. Minimum value: <b>1</b>. Default value: <b>1</b>.</para>
+            /// <para>Specifies the page number of the current page returned for a paging query. Pages start from <b>1</b>. Default value: <b>1</b>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -371,7 +371,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? CurrentPage { get; set; }
 
             /// <summary>
-            /// <para>The maximum number of entries per page when using paging. Default value: <b>20</b>.</para>
+            /// <para>Specifies the maximum number of entries to return on each page in a paging query. Default value: <b>20</b>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -393,7 +393,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request. Alibaba Cloud generates a unique identifier for each request. You can use this ID to troubleshoot issues.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ACF97412-FD09-4D1F-994F-34DF12BREF20</para>

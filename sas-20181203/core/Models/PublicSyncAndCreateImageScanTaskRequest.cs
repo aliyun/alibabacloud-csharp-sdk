@@ -23,7 +23,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// </list>
         /// </description></item>
         /// <item><description><b>RepoId</b>: The ID of the image repository.</description></item>
-        /// <item><description><b>InstanceId</b>: The ID of the ACR image repository instance, which is the ID of the ACR Enterprise instance (in the cri-xxx format). The server uses this ID to invoke the ACR Enterprise Edition GetRepository operation to verify the image repository. A failed verification returns IllegalParameter (HTTP 400, error code -101). Numeric IDs of other image repository types cannot pass this verification.</description></item>
+        /// <item><description><b>InstanceId</b>: The ID of the ACR image repository instance, which is the ID of the ACR Enterprise instance (in the cri-xxx format). The server uses this ID to invoke the ACR Enterprise Edition GetRepository operation to verify the image repository. If the verification failed, IllegalParameter (HTTP 400, error code -101) is returned. Numeric IDs of other image repository types cannot pass this verification.</description></item>
         /// <item><description><b>RepoNamespace</b>: The namespace of the image repository.</description></item>
         /// <item><description><b>RegionId</b>: The region ID of the image.</description></item>
         /// <item><description><b>RepoName</b>: The name of the image repository.</description></item>
@@ -40,6 +40,19 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [NameInMap("Images")]
         [Validation(Required=false)]
         public string Images { get; set; }
+
+        /// <summary>
+        /// <para>The ID of the member accounts in the resource folder (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
 
         /// <summary>
         /// <para>The IP address of the access source.</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DescribeRiskTypeResponseBody : TeaModel {
         /// <summary>
-        /// <para>The ID of the request, which is used to locate and troubleshoot issues.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>F22037B5-FCE4-5178-A9E7-71798E1F9270</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>An array that consists of the information about baseline types.</para>
+        /// <para>The baseline types.</para>
         /// </summary>
         [NameInMap("RiskTypes")]
         [Validation(Required=false)]
@@ -37,10 +37,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Alias { get; set; }
 
             /// <summary>
-            /// <para>The baseline type flag of the current user version. Valid values:</para>
+            /// <para>Indicates whether the current user edition has permissions on the category. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>true</b>: Have access</description></item>
-            /// <item><description><b>false</b>: No permissions</description></item>
+            /// <item><description><b>true</b>: Yes.</description></item>
+            /// <item><description><b>false</b>: No.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public bool? AuthFlag { get; set; }
 
             /// <summary>
-            /// <para>An array that consists of the information about baseline subtypes.</para>
+            /// <para>The baseline subtypes.</para>
             /// </summary>
             [NameInMap("SubTypes")]
             [Validation(Required=false)]
@@ -68,10 +68,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string Alias { get; set; }
 
                 /// <summary>
-                /// <para>The baseline subtype permission flag of the current user version. Valid values:</para>
+                /// <para>Indicates whether the current user edition has permissions on the baseline. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>true</b>: Have access</description></item>
-                /// <item><description><b>false</b>: No permissions</description></item>
+                /// <item><description><b>true</b>: Yes.</description></item>
+                /// <item><description><b>false</b>: No.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -82,14 +82,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public bool? AuthFlag { get; set; }
 
                 /// <summary>
-                /// <para>An array that consists of the check details about the baseline subtype.</para>
+                /// <para>The check details of the baseline subtype.</para>
                 /// </summary>
                 [NameInMap("CheckDetails")]
                 [Validation(Required=false)]
                 public List<DescribeRiskTypeResponseBodyRiskTypesSubTypesCheckDetails> CheckDetails { get; set; }
                 public class DescribeRiskTypeResponseBodyRiskTypesSubTypesCheckDetails : TeaModel {
                     /// <summary>
-                    /// <para>The description of the baseline.</para>
+                    /// <para>The description of the check item for the baseline subtype.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>Set password expiration time, force regular modification of password, reduce password leakage and guess risk.Use non-password login (e.g. key pair) please ignore this item.</para>
@@ -99,7 +99,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                     public string CheckDesc { get; set; }
 
                     /// <summary>
-                    /// <para>The ID of the baseline.</para>
+                    /// <para>The unique ID of the check item for the baseline subtype.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1299</para>
@@ -109,7 +109,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                     public long? CheckId { get; set; }
 
                     /// <summary>
-                    /// <para>The baseline.</para>
+                    /// <para>The check item of the baseline subtype.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>Ensure password expiration period is set.</para>
@@ -119,17 +119,17 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                     public string CheckItem { get; set; }
 
                     /// <summary>
-                    /// <para>An array that consists of the rule details about the baseline.</para>
+                    /// <para>The rule details of the check item for the baseline subtype.</para>
                     /// </summary>
                     [NameInMap("Rules")]
                     [Validation(Required=false)]
                     public List<DescribeRiskTypeResponseBodyRiskTypesSubTypesCheckDetailsRules> Rules { get; set; }
                     public class DescribeRiskTypeResponseBodyRiskTypesSubTypesCheckDetailsRules : TeaModel {
                         /// <summary>
-                        /// <para>Indicates whether the baseline can be edited. Valid values:</para>
+                        /// <para>Specifies whether the check item of the baseline subtype can be edited. Valid values:</para>
                         /// <list type="bullet">
-                        /// <item><description><b>0</b>: no</description></item>
-                        /// <item><description><b>1</b>: yes</description></item>
+                        /// <item><description><b>0</b>: No.</description></item>
+                        /// <item><description><b>1</b>: Yes.</description></item>
                         /// </list>
                         /// 
                         /// <b>Example:</b>
@@ -140,14 +140,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                         public int? Optional { get; set; }
 
                         /// <summary>
-                        /// <para>An array that consists of the parameters in the rule for the baseline.</para>
+                        /// <para>The rule parameters of the check item for the baseline subtype.</para>
                         /// </summary>
                         [NameInMap("ParamList")]
                         [Validation(Required=false)]
                         public List<DescribeRiskTypeResponseBodyRiskTypesSubTypesCheckDetailsRulesParamList> ParamList { get; set; }
                         public class DescribeRiskTypeResponseBodyRiskTypesSubTypesCheckDetailsRulesParamList : TeaModel {
                             /// <summary>
-                            /// <para>If the value of paramType is 1, this parameter is empty. If the value of paramType is 2, this parameter provides the options that can be selected for paramType.</para>
+                            /// <para>This value is empty when ParamType is set to 1. When ParamType is set to 2, this value indicates the available options.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>0,1,2,3</para>
@@ -157,7 +157,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                             public string EnumValue { get; set; }
 
                             /// <summary>
-                            /// <para>The maximum value of the parameter.</para>
+                            /// <para>The maximum value of the rule parameter for the check item of the baseline subtype.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>999</para>
@@ -167,7 +167,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                             public int? MaxValue { get; set; }
 
                             /// <summary>
-                            /// <para>The minimum value of the parameter.</para>
+                            /// <para>The minimum value of the rule parameter for the check item of the baseline subtype.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>1</para>
@@ -177,7 +177,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                             public int? MinValue { get; set; }
 
                             /// <summary>
-                            /// <para>The default value of the parameter.</para>
+                            /// <para>The default value of the configurable parameter for the custom check item.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>7</para>
@@ -187,7 +187,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                             public string ParamDefaultValue { get; set; }
 
                             /// <summary>
-                            /// <para>The description of the parameter.</para>
+                            /// <para>The description of the rule parameter for the check item of the baseline subtype.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>The setting value is 0 means no definition, 1 means success, 2 means failure, 3 means success and failure</para>
@@ -197,7 +197,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                             public string ParamDesc { get; set; }
 
                             /// <summary>
-                            /// <para>The name of the parameter.</para>
+                            /// <para>The name of the rule parameter for the check item of the baseline subtype.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>range_val</para>
@@ -207,7 +207,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                             public string ParamName { get; set; }
 
                             /// <summary>
-                            /// <para>The configuration type of the parameter. Valid values:</para>
+                            /// <para>The configuration type of the rule parameter for the check item of the baseline subtype. Valid values:</para>
                             /// <list type="bullet">
                             /// <item><description><b>1</b>: input</description></item>
                             /// <item><description><b>2</b>: selection</description></item>
@@ -223,7 +223,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                         }
 
                         /// <summary>
-                        /// <para>The description of the rule for the baseline.</para>
+                        /// <para>The description of the check item rule for the baseline subtype.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>Please customize the password expiration time detection standard as</para>
@@ -233,7 +233,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                         public string RuleDesc { get; set; }
 
                         /// <summary>
-                        /// <para>The ID of the rule for the baseline.</para>
+                        /// <para>The ID of the check item rule for the baseline subtype.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>audit.audit_policy.auditpolicychange.cus</para>
@@ -247,7 +247,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 }
 
                 /// <summary>
-                /// <para>The operating system type of the server. Valid values:</para>
+                /// <para>The supported operating systems. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description><b>windows</b></description></item>
                 /// <item><description><b>linux</b></description></item>

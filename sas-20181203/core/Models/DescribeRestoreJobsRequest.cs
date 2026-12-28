@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>The identifier of the server on which the anti-ransomware restoration task is executed, such as the IP address or name of the server.</para>
+        /// <para>The identifier of the server on which the anti-ransomware restoration task is executed, such as the server IP address or server name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1.1.XX.XX</para>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string MachineRemark { get; set; }
 
         /// <summary>
-        /// <para>The number of restoration tasks displayed on each page. Default value: <b>10</b>, which indicates that 10 restoration tasks are displayed per page.</para>
+        /// <para>The number of restoration tasks to return per page in a paging query. Default value: <b>10</b>, which indicates that 10 restoration tasks are displayed on each page.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -41,6 +41,15 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [Validation(Required=false)]
         public int? PageSize { get; set; }
 
+        /// <summary>
+        /// <para>The ID of the member account in the resource directory (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
         [NameInMap("ResourceDirectoryAccountId")]
         [Validation(Required=false)]
         public long? ResourceDirectoryAccountId { get; set; }
@@ -54,9 +63,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <item><description><b>CANCELING</b>: The restoration task is being canceled.</description></item>
         /// <item><description><b>CANCELED</b>: The restoration task is canceled.</description></item>
         /// <item><description><b>PARTIAL_COMPLETE</b>: The restoration task is partially completed.</description></item>
-        /// <item><description><b>CREATED</b>: The restoration task is created but has not started.</description></item>
+        /// <item><description><b>CREATED</b>: The restoration task is created but not started.</description></item>
         /// <item><description><b>EXPIRED</b>: The restoration task is not updated.</description></item>
-        /// <item><description><b>QUEUED</b>: The restoration task is queued.</description></item>
+        /// <item><description><b>QUEUED</b>: The restoration task is queued for startup.</description></item>
         /// <item><description><b>CLIENT_DELETED</b>: The anti-ransomware client is deleted, and the task failed.</description></item>
         /// </list>
         /// 

@@ -26,8 +26,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The action mode of the rule. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>1</b>: alert</description></item>
-        /// <item><description><b>2</b>: block</description></item>
+        /// <item><description><b>1</b>: Alert</description></item>
+        /// <item><description><b>2</b>: Block</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -37,6 +37,15 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [Validation(Required=false)]
         public int? Mode { get; set; }
 
+        /// <summary>
+        /// <para>The ID of the member accounts in the resource folder (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to query the value of this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
         [NameInMap("ResourceDirectoryAccountId")]
         [Validation(Required=false)]
         public long? ResourceDirectoryAccountId { get; set; }
@@ -68,8 +77,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The rule type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>0</b>: custom</description></item>
-        /// <item><description><b>1</b>: built-in</description></item>
+        /// <item><description><b>0</b>: Custom</description></item>
+        /// <item><description><b>1</b>: Built-in</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

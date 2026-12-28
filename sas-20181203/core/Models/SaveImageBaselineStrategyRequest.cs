@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class SaveImageBaselineStrategyRequest : TeaModel {
         /// <summary>
-        /// <para>The baseline items.</para>
+        /// <para>The list of baseline sub-items.</para>
         /// <remarks>
-        /// <para>You can call the <a href="~~DescribeImageBaselineStrategy~~">DescribeImageBaselineStrategy</a> API to obtain the value of this parameter.</para>
+        /// <para>You can call the <a href="~~DescribeImageBaselineStrategy~~">DescribeImageBaselineStrategy</a> operation to obtain this parameter.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string BaselineItemList { get; set; }
 
         /// <summary>
-        /// <para>The baseline risk retention period, in days.</para>
+        /// <para>The retention period of baseline risks. Unit: days.</para>
         /// 
         /// <b>Example:</b>
         /// <para>90</para>
@@ -34,12 +34,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? ImageVulClean { get; set; }
 
         /// <summary>
-        /// <para>The language of the request and response. Default value: <b>zh</b>. Valid values:</para>
+        /// <para>Specifies the language of the request and response. Default value: <b>zh</b>. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>zh</b>: Chinese.</para>
-        /// </description></item>
-        /// <item><description><para><b>en</b>: English.</para>
-        /// </description></item>
+        /// <item><description><b>zh</b>: Chinese.</description></item>
+        /// <item><description><b>en</b>: English.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -50,12 +48,23 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The data source. If you do not specify this parameter, the operation queries image baseline strategies by default. Valid values:</para>
+        /// <para>The ID of the member accounts in the resource folder (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
+        /// <summary>
+        /// <para>The data source. If this parameter is left empty, image baseline policies are queried by default. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>default</b>: image</para>
-        /// </description></item>
-        /// <item><description><para><b>agentless</b>: agentless</para>
-        /// </description></item>
+        /// <item><description><b>default</b>: image</description></item>
+        /// <item><description><b>agentless</b>: agentless</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -66,9 +75,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Source { get; set; }
 
         /// <summary>
-        /// <para>The ID of the baseline check strategy.</para>
+        /// <para>The ID of the baseline check policy.</para>
         /// <remarks>
-        /// <para>You can call the <a href="~~DescribeImageBaselineStrategy~~">DescribeImageBaselineStrategy</a> API to obtain the value of this parameter.</para>
+        /// <para>You can call the <a href="~~DescribeImageBaselineStrategy~~">DescribeImageBaselineStrategy</a> operation to obtain this parameter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -79,7 +88,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? StrategyId { get; set; }
 
         /// <summary>
-        /// <para>The name of the baseline check strategy.</para>
+        /// <para>The name of the baseline check policy.</para>
         /// 
         /// <b>Example:</b>
         /// <para>default</para>

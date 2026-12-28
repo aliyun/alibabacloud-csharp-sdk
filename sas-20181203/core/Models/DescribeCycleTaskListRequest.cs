@@ -12,7 +12,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The ID of the configuration.</para>
         /// <remarks>
-        /// <para>Call the <a href="~~CreateCycleTask~~">CreateCycleTask</a> operation to obtain this parameter.</para>
+        /// <para>You can obtain this parameter by calling the <a href="~~CreateCycleTask~~">CreateCycleTask</a> operation.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -23,7 +23,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string ConfigId { get; set; }
 
         /// <summary>
-        /// <para>The page number of the current page when using paging.</para>
+        /// <para>The page number of the current page for a paging query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -33,7 +33,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries per page when using paging. Default value: 20.</para>
+        /// <para>The maximum number of entries to return on each page for a paging query. Default value: 20.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -43,9 +43,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The node name. Valid values:</para>
+        /// <para>The task name. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>VIRUS_VUL_SCHEDULE_SCAN</b>: virus scan.</description></item>
+        /// <item><description><b>VIRUS_VUL_SCHEDULE_SCAN</b>: virus scanning.</description></item>
         /// <item><description><b>IMAGE_SCAN</b>: image scan.</description></item>
         /// <item><description><b>EMG_VUL_SCHEDULE_SCAN</b>: emergency vulnerability scanning.</description></item>
         /// </list>
@@ -58,9 +58,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string TaskName { get; set; }
 
         /// <summary>
-        /// <para>The node type. Valid values:</para>
+        /// <para>The task type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>VIRUS_VUL_SCHEDULE_SCAN</b>: virus scan.</description></item>
+        /// <item><description><b>VIRUS_VUL_SCHEDULE_SCAN</b>: virus scanning.</description></item>
         /// <item><description><b>IMAGE_SCAN</b>: image scan.</description></item>
         /// <item><description><b>EMG_VUL_SCHEDULE_SCAN</b>: emergency vulnerability scanning.</description></item>
         /// </list>

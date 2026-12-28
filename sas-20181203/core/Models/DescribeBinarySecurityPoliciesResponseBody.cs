@@ -10,21 +10,21 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DescribeBinarySecurityPoliciesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The information about security policies.</para>
+        /// <para>The security policy information.</para>
         /// </summary>
         [NameInMap("BinarySecurityPolicies")]
         [Validation(Required=false)]
         public List<DescribeBinarySecurityPoliciesResponseBodyBinarySecurityPolicies> BinarySecurityPolicies { get; set; }
         public class DescribeBinarySecurityPoliciesResponseBodyBinarySecurityPolicies : TeaModel {
             /// <summary>
-            /// <para>The information about clusters.</para>
+            /// <para>The cluster information.</para>
             /// </summary>
             [NameInMap("Clusters")]
             [Validation(Required=false)]
             public List<DescribeBinarySecurityPoliciesResponseBodyBinarySecurityPoliciesClusters> Clusters { get; set; }
             public class DescribeBinarySecurityPoliciesResponseBodyBinarySecurityPoliciesClusters : TeaModel {
                 /// <summary>
-                /// <para>The ID of the cluster.</para>
+                /// <para>The cluster ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>c316702acdf5f45e1a9dc7fc52f21****</para>
@@ -43,7 +43,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             }
 
             /// <summary>
-            /// <para>The name of the policy.</para>
+            /// <para>The policy name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>logtail</para>
@@ -53,10 +53,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The content of the policy. The value is in the JSON format. A key supports the following values:</para>
+            /// <para>The policy content in JSON format. Valid keys:</para>
             /// <list type="bullet">
-            /// <item><description><b>policyMode</b>: the type of the policy. Default value: requireAttestor.</description></item>
-            /// <item><description><b>requiredAttestors</b>: the required witnesses.</description></item>
+            /// <item><description><b>policyMode</b>: the policy type. Default value: requireAttestor.</description></item>
+            /// <item><description><b>requiredAttestors</b>: the required attestors.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public Dictionary<string, object> Policy { get; set; }
 
             /// <summary>
-            /// <para>The description.</para>
+            /// <para>The remark.</para>
             /// 
             /// <b>Example:</b>
             /// <para>test</para>
@@ -77,10 +77,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Remark { get; set; }
 
             /// <summary>
-            /// <para>The status of the policy. Valid values:</para>
+            /// <para>The policy status. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>enabled</b></description></item>
-            /// <item><description><b>disabled</b></description></item>
+            /// <item><description><b>enabled</b>: Enabled.</description></item>
+            /// <item><description><b>disabled</b>: Disabled.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public DescribeBinarySecurityPoliciesResponseBodyPageInfo PageInfo { get; set; }
         public class DescribeBinarySecurityPoliciesResponseBodyPageInfo : TeaModel {
             /// <summary>
-            /// <para>The number of entries returned on each page.</para>
+            /// <para>The total number of entries returned in a paging query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -110,7 +110,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? Count { get; set; }
 
             /// <summary>
-            /// <para>The page number.</para>
+            /// <para>The page number of the current page returned in a paging query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -120,7 +120,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? CurrentPage { get; set; }
 
             /// <summary>
-            /// <para>The number of entries per page.</para>
+            /// <para>The maximum number of entries per page returned in a paging query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -130,7 +130,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? PageSize { get; set; }
 
             /// <summary>
-            /// <para>The total number of entries returned.</para>
+            /// <para>The total number of entries returned in a paging query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>218</para>
@@ -142,7 +142,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The unique request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1EE7B150-D67E-53FD-A52D-3E8E669A****</para>

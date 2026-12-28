@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? Count { get; set; }
 
             /// <summary>
-            /// <para>The current page number during paging in a paged query.</para>
+            /// <para>The current page number for paging in a paged query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? CurrentPage { get; set; }
 
             /// <summary>
-            /// <para>The maximum number of data entries returned per page during paging in a paged query.</para>
+            /// <para>The maximum number of data entries returned per page for paging in a paged query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -66,7 +66,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public List<DescribeCustomBlockRecordsResponseBodyRecordList> RecordList { get; set; }
         public class DescribeCustomBlockRecordsResponseBodyRecordList : TeaModel {
             /// <summary>
-            /// <para>The UNIX timestamp when the IP block against brute-force attacks expires.</para>
+            /// <para>The UNIX timestamp when the IP address blocking to prevent brute-force attacks expires.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1671506882063</para>
@@ -86,10 +86,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string BlockIp { get; set; }
 
             /// <summary>
-            /// <para>The direction of the IP address blocked by the server interception policy against brute-force attacks. Valid values:</para>
+            /// <para>The direction of the IP address blocked by the blocking policy against brute-force attacks on the server. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>in</b>: inbound</description></item>
-            /// <item><description><b>out</b>: outbound</description></item>
+            /// <item><description><b>in</b>: Inbound.</description></item>
+            /// <item><description><b>out</b>: Outbound.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Bound { get; set; }
 
             /// <summary>
-            /// <para>The number of servers on which the block takes effect.</para>
+            /// <para>The number of servers on which the blocking policy is successfully applied.</para>
             /// 
             /// <b>Example:</b>
             /// <para>4</para>
@@ -120,7 +120,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? Id { get; set; }
 
             /// <summary>
-            /// <para>The total number of servers on which the IP block is expected to take effect.</para>
+            /// <para>The total number of servers to which the IP blocking record is applied.</para>
             /// 
             /// <b>Example:</b>
             /// <para>6</para>
@@ -130,7 +130,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? ServerCount { get; set; }
 
             /// <summary>
-            /// <para>The source from which the rule was delivered.</para>
+            /// <para>The source of the rule delivery.</para>
             /// 
             /// <b>Example:</b>
             /// <para>UserRule</para>
@@ -142,9 +142,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The status of the defense rule against brute-force attacks. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>0</b>: invalid</description></item>
-            /// <item><description><b>1</b>: enabled</description></item>
-            /// <item><description><b>2</b>: failed</description></item>
+            /// <item><description><b>0</b>: Inactive.</description></item>
+            /// <item><description><b>1</b>: Enabled.</description></item>
+            /// <item><description><b>2</b>: Failed.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -155,7 +155,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? Status { get; set; }
 
             /// <summary>
-            /// <para>The servers on which the rule takes effect.</para>
+            /// <para>The servers to which the rule is applied.</para>
             /// </summary>
             [NameInMap("TargetList")]
             [Validation(Required=false)]
@@ -174,7 +174,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 /// <summary>
                 /// <para>The query type. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>uuid</b>: asset ID</description></item>
+                /// <item><description><b>uuid</b>: The asset ID.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -189,7 +189,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID. The ID is a unique identifier generated by Alibaba Cloud for the request and can be used for troubleshooting.</para>
         /// 
         /// <b>Example:</b>
         /// <para>028CF634-5268-5660-9575-48C9ED6B7T8Y</para>

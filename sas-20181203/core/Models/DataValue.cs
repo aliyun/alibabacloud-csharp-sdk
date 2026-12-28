@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DataValue : TeaModel {
         /// <summary>
-        /// <para>The number of at-risk servers.</para>
+        /// <para>The number of vulnerable servers.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? Vulnerability { get; set; }
 
         /// <summary>
-        /// <para>The timestamp of the last scan, in milliseconds.</para>
+        /// <para>The timestamp of the last scan time, in milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1682577532318</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? ScaVulCount { get; set; }
 
         /// <summary>
-        /// <para>The total number of system vulnerability records.</para>
+        /// <para>The total number of system vulnerability.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? CveVulCount { get; set; }
 
         /// <summary>
-        /// <para>The total number of Windows system vulnerability records.</para>
+        /// <para>The total number of Windows system vulnerability.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -110,7 +110,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? SensitiveFileCount { get; set; }
 
         /// <summary>
-        /// <para>The estimated detection size, in GB. This field is not returned by the batch statistics operation.</para>
+        /// <para>The estimated detection volume, in GB. This field is not returned by the batch statistics operation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -130,7 +130,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? CveNum { get; set; }
 
         /// <summary>
-        /// <para>The number of urgent vulnerabilities. This field is 0 when ImageVul is true.</para>
+        /// <para>The number of emergency vulnerabilities. If ImageVul is set to true, the value of this field is 0.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>
@@ -140,7 +140,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? EmgNum { get; set; }
 
         /// <summary>
-        /// <para>The number of Windows system vulnerability items. This field is 0 when ImageVul is true.</para>
+        /// <para>The number of Windows system vulnerability. If ImageVul is set to true, the value of this field is 0.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>
@@ -150,7 +150,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? SysNum { get; set; }
 
         /// <summary>
-        /// <para>The number of Web-CMS vulnerabilities. This field is 0 when ImageVul is true.</para>
+        /// <para>The number of Web-CMS vulnerabilities. If ImageVul is set to true, the value of this field is 0.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>
@@ -160,7 +160,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? CmsNum { get; set; }
 
         /// <summary>
-        /// <para>The number of application vulnerabilities. This field is 0 when ImageVul is true.</para>
+        /// <para>The number of application vulnerabilities. If ImageVul is set to true, the value of this field is 0.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>
@@ -210,7 +210,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? VulNntfSum { get; set; }
 
         /// <summary>
-        /// <para>The number of high-priority vulnerabilities in the system vulnerability category (Linux software vulnerabilities and Windows system vulnerability items).</para>
+        /// <para>The number of high-priority system vulnerability, including Linux software vulnerabilities and Windows system vulnerability.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

@@ -10,11 +10,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class UpdateImageEventOperationRequest : TeaModel {
         /// <summary>
-        /// <para>The rule conditions. The value is in JSON format. The following keys are supported:</para>
+        /// <para>The conditions of the rule. The value is in JSON format. Valid keys:</para>
         /// <list type="bullet">
-        /// <item><description><b>condition</b>: the matching condition.</description></item>
-        /// <item><description><b>type</b>: the matching type.</description></item>
-        /// <item><description><b>value</b>: the matching value.</description></item>
+        /// <item><description><b>condition</b>: the match condition.</description></item>
+        /// <item><description><b>type</b>: the match type.</description></item>
+        /// <item><description><b>value</b>: the match value.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The ID of the alert handling rule.</para>
         /// <remarks>
-        /// <para>You can call <a href="~~DescribeImageEventOperationPage~~">DescribeImageEventOperationPage</a> to obtain this parameter.</para>
+        /// <para>You can call the <a href="~~DescribeImageEventOperationPage~~">DescribeImageEventOperationPage</a> operation to query this parameter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -38,7 +38,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? Id { get; set; }
 
         /// <summary>
-        /// <para>The remarks to add.</para>
+        /// <para>The note to be added.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test</para>
@@ -48,11 +48,24 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Note { get; set; }
 
         /// <summary>
-        /// <para>The rule scope. The value is in JSON format. The following keys are supported:</para>
+        /// <para>The ID of the member accounts in the resource folder, which is an Alibaba Cloud account ID.</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to query this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
+        /// <summary>
+        /// <para>The scope of the rule. The value is in JSON format. Valid keys:</para>
         /// <list type="bullet">
         /// <item><description><b>type</b>: the scope type.</description></item>
         /// <item><description><b>value</b>: the scope value.<remarks>
-        /// <para>This parameter and Source cannot both be empty. If Source is set to agentless, this parameter does not take effect.</para>
+        /// <para>This parameter and the Source parameter cannot be left empty at the same time. If the Source parameter is set to agentless, this parameter does not take effect.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -65,11 +78,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Scenarios { get; set; }
 
         /// <summary>
-        /// <para>The whitelist source. Valid values:</para>
+        /// <para>The source of the whitelist. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>image</b>: image.</description></item>
         /// <item><description><b>agentless</b>: agentless detection.<remarks>
-        /// <para>This parameter and Scenarios cannot both be empty. If this parameter is set to agentless, the Scenarios parameter does not take effect.</para>
+        /// <para>This parameter and the Scenarios parameter cannot be left empty at the same time. If this parameter is set to agentless, the Scenarios parameter does not take effect.</para>
         /// </remarks>
         /// </description></item>
         /// </list>

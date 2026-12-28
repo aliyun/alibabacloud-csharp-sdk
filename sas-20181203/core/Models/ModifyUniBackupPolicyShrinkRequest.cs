@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ModifyUniBackupPolicyShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The username of the database account.</para>
+        /// <para>The name of the database account.</para>
         /// 
         /// <b>Example:</b>
         /// <para>sa</para>
@@ -35,7 +35,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <item><description><b>start</b>: the backup start time.</description></item>
         /// <item><description><b>interval</b>: the interval.</description></item>
         /// <item><description><b>type</b>: the unit of the interval.</description></item>
-        /// <item><description><b>days</b>: the days of the week on which the backup is performed.</description></item>
+        /// <item><description><b>days</b>: the days of the week when the backup is performed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <item><description><b>start</b>: the backup start time.</description></item>
         /// <item><description><b>interval</b>: the interval.</description></item>
         /// <item><description><b>type</b>: the unit of the interval.</description></item>
-        /// <item><description><b>days</b>: the days of the week on which the backup is performed.</description></item>
+        /// <item><description><b>days</b>: the days of the week when the backup is performed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -62,7 +62,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string IncPlanShrink { get; set; }
 
         /// <summary>
-        /// <para>The ID of the anti-ransomware backup policy for databases.</para>
+        /// <para>The ID of the database anti-ransomware backup policy.</para>
         /// <remarks>
         /// <para>You can call the <a href="~~DescribeUniBackupPolicies~~">DescribeUniBackupPolicies</a> operation to obtain this parameter.</para>
         /// </remarks>
@@ -76,7 +76,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? PolicyId { get; set; }
 
         /// <summary>
-        /// <para>The name of the anti-ransomware backup policy for databases.</para>
+        /// <para>The name of the database anti-ransomware backup policy.</para>
         /// 
         /// <b>Example:</b>
         /// <para>databak</para>
@@ -100,7 +100,20 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string PolicyStatus { get; set; }
 
         /// <summary>
-        /// <para>The number of days for which backup snapshots are retained.</para>
+        /// <para>The ID of the member accounts (Alibaba Cloud account) in the resource folder.</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
+        /// <summary>
+        /// <para>The retention period of backup snapshots, in days.</para>
         /// 
         /// <b>Example:</b>
         /// <para>7</para>
@@ -110,7 +123,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? Retention { get; set; }
 
         /// <summary>
-        /// <para>The network bandwidth throttling for backup network bandwidth. Unit: bytes.</para>
+        /// <para>The network bandwidth throttling for backups. Unit: bytes.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1048576</para>

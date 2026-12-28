@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ListAgentlessRiskUuidRequest : TeaModel {
         /// <summary>
-        /// <para>The page number of the current page for paging.</para>
+        /// <para>The page number of the current page for the paging query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -62,10 +62,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The language of the report. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><c>zh</c>: Chinese</description></item>
-        /// <item><description><c>en</c>: English</description></item>
+        /// <item><description><c>zh</c>: Chinese.</description></item>
+        /// <item><description><c>en</c>: English.</description></item>
         /// </list>
-        /// <para>If this parameter is not specified or is left empty, a Chinese report is returned by default.</para>
+        /// <para>If this parameter is not specified or is left empty, the report is returned in Chinese by default.</para>
         /// 
         /// <b>Example:</b>
         /// <para>en</para>
@@ -85,7 +85,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string MachineName { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries to return on each page for paging.</para>
+        /// <para>The maximum number of entries to return on each page for the paging query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -95,6 +95,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? PageSize { get; set; }
 
         /// <summary>
+        /// <para>The ID of the member account in the Resource Directory (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain the value of this parameter.</para>
+        /// </remarks>
+        /// 
         /// <b>Example:</b>
         /// <para>127608589417****</para>
         /// </summary>
@@ -103,10 +108,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? ResourceDirectoryAccountId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether a risk exists. Valid values:</para>
+        /// <para>Specifies whether risks exist. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: A risk exists.</description></item>
-        /// <item><description><b>false</b>: No risk exists.</description></item>
+        /// <item><description><b>true</b>: Risks exist.</description></item>
+        /// <item><description><b>false</b>: No risks exist.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public List<ListKspmInstancesRequestCloudAssetTypes> CloudAssetTypes { get; set; }
         public class ListKspmInstancesRequestCloudAssetTypes : TeaModel {
             /// <summary>
-            /// <para>The subtype of the product. The asset type and subtype. Valid values:</para>
+            /// <para>The subtype of the asset. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>0</b>: Workload<list type="bullet">
             /// <item><description><b>0</b>: Pod</description></item>
@@ -108,14 +108,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>Specifies the conditions for searching assets. This parameter is in JSON format and is case-sensitive. It includes the following fields:</para>
+        /// <para>Sets the conditions for searching assets. This parameter is in JSON format and is case-sensitive. It includes the following fields:</para>
         /// <list type="bullet">
         /// <item><description><b>name</b>: the search field.</description></item>
         /// <item><description><b>value</b>: the value of the search field.</description></item>
-        /// <item><description><b>logicalExp</b>: the logical relationship between multiple conditions. Valid values:<list type="bullet">
-        /// <item><description><b>OR</b>: The conditions have an <b>OR</b> logical relationship.</description></item>
-        /// <item><description><b>AND</b>: The conditions have an <b>AND</b> logical relationship.<remarks>
-        /// <para>You can search by region, instance name, instance ID, alert status, risk status, and tags.</para>
+        /// <item><description><b>logicalExp</b>: the logical relationship between multiple search conditions. Valid values:<list type="bullet">
+        /// <item><description><b>OR</b>: The conditions are connected by the OR operator.</description></item>
+        /// <item><description><b>AND</b>: The conditions are connected by the AND operator.<remarks>
+        /// <para>You can search for assets by region, instance name, instance ID, alert status, risk status, and tag.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -140,10 +140,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>Specifies the logical relationship between multiple search conditions. Valid values:</para>
+        /// <para>Sets the logical relationship between multiple search conditions. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>OR</b>: The search conditions have an <b>OR</b> logical relationship.</description></item>
-        /// <item><description><b>AND</b>: The search conditions have an <b>AND</b> logical relationship.</description></item>
+        /// <item><description><b>OR</b>: The conditions are connected by the OR operator.</description></item>
+        /// <item><description><b>AND</b>: The conditions are connected by the AND operator.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -154,7 +154,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string LogicalExp { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries to return on each page in a paged query. Default value: 20.</para>
+        /// <para>The maximum number of entries to return on each page for paging in a paged query. Default value: 20.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -173,6 +173,15 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [Validation(Required=false)]
         public string RegionId { get; set; }
 
+        /// <summary>
+        /// <para>The ID of the member accounts of the resource folder (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
         [NameInMap("ResourceDirectoryAccountId")]
         [Validation(Required=false)]
         public long? ResourceDirectoryAccountId { get; set; }

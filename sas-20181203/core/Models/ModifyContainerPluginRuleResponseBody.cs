@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ModifyContainerPluginRuleResponseBody : TeaModel {
         /// <summary>
-        /// <para>The list of escape prevention rules.</para>
+        /// <para>The list of container escape prevention rules.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]

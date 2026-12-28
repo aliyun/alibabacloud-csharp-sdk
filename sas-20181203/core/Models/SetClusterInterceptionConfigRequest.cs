@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class SetClusterInterceptionConfigRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the cluster. Separate multiple cluster IDs with commas (,).</para>
+        /// <para>The cluster IDs. Separate multiple cluster IDs with commas (,).</para>
         /// <remarks>
-        /// <para>You can call the <a href="~~ListClusterInterceptionConfig~~">ListClusterInterceptionConfig</a> operation to query the IDs of clusters.</para>
+        /// <para>You can call the <a href="~~ListClusterInterceptionConfig~~">ListClusterInterceptionConfig</a> operation to retrieve this parameter.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -24,10 +24,23 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string ClusterIds { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to turn on the switch. Valid values:</para>
+        /// <para>The ID of the member accounts in the resource folder (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to retrieve this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
+        /// <summary>
+        /// <para>The operation to perform on the switch. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>1</b>: yes</description></item>
-        /// <item><description><b>0</b>: no</description></item>
+        /// <item><description><b>1</b>: Enable.</description></item>
+        /// <item><description><b>0</b>: Disable.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -39,11 +52,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? SwitchOn { get; set; }
 
         /// <summary>
-        /// <para>The type of the switch that you want to configure. Valid values:</para>
+        /// <para>The type of the switch to configure. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>0</b>: the interception switch</description></item>
-        /// <item><description><b>1</b>: the interception type switch</description></item>
-        /// <item><description><b>2</b>: the interception history switch</description></item>
+        /// <item><description><b>0</b>: Interception feature switch.</description></item>
+        /// <item><description><b>1</b>: Interception type switch.</description></item>
+        /// <item><description><b>2</b>: Interception history switch.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

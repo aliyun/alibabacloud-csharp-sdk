@@ -86,11 +86,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The type of operation performed on the file. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>DELETE</b>: Delete the file.</description></item>
-        /// <item><description><b>WRITE</b>: Write to the file.</description></item>
-        /// <item><description><b>READ</b>: Read the file.</description></item>
-        /// <item><description><b>RENAME</b>: Rename the file.</description></item>
-        /// <item><description><b>CHOWN</b>: Change the file owner and file group.</description></item>
+        /// <item><description><b>DELETE</b>: File deletion.</description></item>
+        /// <item><description><b>WRITE</b>: File write.</description></item>
+        /// <item><description><b>READ</b>: File read.</description></item>
+        /// <item><description><b>RENAME</b>: File rename.</description></item>
+        /// <item><description><b>CHOWN</b>: File owner and group change.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -108,7 +108,20 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public List<string> Remark { get; set; }
 
         /// <summary>
-        /// <para>The rule name.</para>
+        /// <para>The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
+        /// <summary>
+        /// <para>The name of the rule.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test-rule-1</para>

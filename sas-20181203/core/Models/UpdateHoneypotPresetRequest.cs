@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string HoneypotPresetId { get; set; }
 
         /// <summary>
-        /// <para>The language of the request and response. Default value: <b>zh</b>. Valid values:</para>
+        /// <para>Specifies the language type for requests and responses. Default value: <b>zh</b>. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>zh</b>: Chinese</description></item>
         /// <item><description><b>en</b>: English</description></item>
@@ -48,11 +48,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The custom parameters of the honeypot template. The value is a JSON string. It includes the following fields:</para>
+        /// <para>The custom parameters of the honeypot template. The value is a JSON string that contains the following fields:</para>
         /// <list type="bullet">
-        /// <item><description><b>portrait_option</b>: social tracing</description></item>
-        /// <item><description><b>burp</b>: Burp countermeasure</description></item>
-        /// <item><description><b>trojan_git</b>: Git countermeasure</description></item>
+        /// <item><description><b>portrait_option</b>: Social tracing</description></item>
+        /// <item><description><b>burp</b>: Burp countermeasures</description></item>
+        /// <item><description><b>trojan_git</b>: Git countermeasures</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -71,6 +71,19 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [NameInMap("PresetName")]
         [Validation(Required=false)]
         public string PresetName { get; set; }
+
+        /// <summary>
+        /// <para>The ID of the resource folder member accounts (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
 
     }
 

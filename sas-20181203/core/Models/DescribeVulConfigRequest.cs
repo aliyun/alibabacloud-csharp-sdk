@@ -20,16 +20,16 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string SourceIp { get; set; }
 
         /// <summary>
-        /// <para>The type of vulnerability management configuration. By default, all types of configurations are queried. Valid values:</para>
+        /// <para>The type of the vulnerability management configuration. By default, configurations of all types are queried. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>cve</b>: Linux software vulnerability</description></item>
         /// <item><description><b>sys</b>: Windows system vulnerability</description></item>
         /// <item><description><b>cms</b>: Web-CMS vulnerability</description></item>
-        /// <item><description><b>app</b>: application vulnerability (web scanner)</description></item>
-        /// <item><description><b>emg</b>: emergency vulnerability</description></item>
-        /// <item><description><b>scanMode</b>: display real-risk vulnerabilities</description></item>
-        /// <item><description><b>imageVulClean</b>: vulnerability retention period</description></item>
-        /// <item><description><b>yum</b>: prioritize Alibaba Cloud sources for vulnerability fixing.</description></item>
+        /// <item><description><b>app</b>: Application vulnerability (web scanner)</description></item>
+        /// <item><description><b>emg</b>: Emergency vulnerability</description></item>
+        /// <item><description><b>scanMode</b>: Show actual risk vulnerabilities</description></item>
+        /// <item><description><b>imageVulClean</b>: Vulnerability retention period</description></item>
+        /// <item><description><b>yum</b>: Prioritize Alibaba Cloud repositories for vulnerability fixing</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

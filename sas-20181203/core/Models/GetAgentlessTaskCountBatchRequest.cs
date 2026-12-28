@@ -9,12 +9,21 @@ using Tea;
 namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class GetAgentlessTaskCountBatchRequest : TeaModel {
+        /// <summary>
+        /// <para>The ID of the member accounts (Alibaba Cloud account) in the resource folder.</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
         [NameInMap("ResourceDirectoryAccountId")]
         [Validation(Required=false)]
         public long? ResourceDirectoryAccountId { get; set; }
 
         /// <summary>
-        /// <para>The object type for detection. Valid values:</para>
+        /// <para>The detection object type. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>1</b>: host snapshot</description></item>
         /// <item><description><b>2</b>: host image</description></item>

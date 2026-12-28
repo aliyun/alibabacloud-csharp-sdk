@@ -12,10 +12,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The alert notification level. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>0: no alert</description></item>
-        /// <item><description>1: reminder</description></item>
-        /// <item><description>2: suspicious</description></item>
-        /// <item><description>3: high-risk</description></item>
+        /// <item><description><para>0: Does not generate an alert.</para>
+        /// </description></item>
+        /// <item><description><para>1: Reminder.</para>
+        /// </description></item>
+        /// <item><description><para>2: Suspicious.</para>
+        /// </description></item>
+        /// <item><description><para>3: High-risk.</para>
+        /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -52,8 +56,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The operating system type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>windows</b>: Windows</description></item>
-        /// <item><description><b>linux</b>: Linux</description></item>
+        /// <item><description><b>windows</b>: Windows.</description></item>
+        /// <item><description><b>linux</b>: Linux.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -63,6 +67,15 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [Validation(Required=false)]
         public string Platform { get; set; }
 
+        /// <summary>
+        /// <para>The ID of the member accounts in the resource folder (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to retrieve this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
         [NameInMap("ResourceDirectoryAccountId")]
         [Validation(Required=false)]
         public long? ResourceDirectoryAccountId { get; set; }
@@ -70,9 +83,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The action to be performed by the policy. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>monitor</b>: alert</description></item>
-        /// <item><description><b>block</b>: block</description></item>
-        /// <item><description><b>pass</b>: allow</description></item>
+        /// <item><description><b>monitor</b>: Generates an alert.</description></item>
+        /// <item><description><b>block</b>: Blocks the request.</description></item>
+        /// <item><description><b>pass</b>: Allows the request.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -83,7 +96,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RuleAction { get; set; }
 
         /// <summary>
-        /// <para>The name of the rule.</para>
+        /// <para>The name of the configuration rule.</para>
         /// 
         /// <b>Example:</b>
         /// <para>text-001</para>
@@ -93,7 +106,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RuleName { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to select all items.</para>
+        /// <para>Specifies whether to select all.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

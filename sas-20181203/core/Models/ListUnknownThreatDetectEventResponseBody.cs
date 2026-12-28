@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <para>The description of the analysis result.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>The detection result is a normal process</para>
+            /// <para>The detection result indicates a normal process</para>
             /// </summary>
             [NameInMap("AnalyzeDesc")]
             [Validation(Required=false)]
@@ -29,9 +29,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The analysis result. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>black</b>: Malicious process</description></item>
-            /// <item><description><b>white</b>: Normal process</description></item>
-            /// <item><description><b>abnormal</b>: Abnormal process</description></item>
+            /// <item><description><b>black</b>: Malicious process.</description></item>
+            /// <item><description><b>white</b>: Normal process.</description></item>
+            /// <item><description><b>abnormal</b>: Abnormal process.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -82,7 +82,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? FirstTime { get; set; }
 
             /// <summary>
-            /// <para>The remarks on the handling.</para>
+            /// <para>The remarks for the handling action.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Confirmed and handled</para>
@@ -162,7 +162,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? LastTime { get; set; }
 
             /// <summary>
-            /// <para>The MD5 hash value of the file.</para>
+            /// <para>The MD5 hash of the file.</para>
             /// 
             /// <b>Example:</b>
             /// <para>5b394b54ca632fe51c4ab4a6dbaf****</para>
@@ -222,7 +222,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string ProcessPath { get; set; }
 
             /// <summary>
-            /// <para>The SHA-256 hash value of the file.</para>
+            /// <para>The SHA-256 hash of the file.</para>
             /// 
             /// <b>Example:</b>
             /// <para>3a6fed5fc11392b3ee9f81caf017b48640d7458766a8eb0382899a605b41****</para>
@@ -286,7 +286,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? CurrentPage { get; set; }
 
             /// <summary>
-            /// <para>The maximum number of entries returned on each page for paging in a paged query.</para>
+            /// <para>The maximum number of entries returned per page for paging in a paged query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -308,7 +308,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>Id of the request</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>7532B7EE-7CE7-5F4D-BF04-B12447******</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DescribeSasPmAgentListResponseBody : TeaModel {
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>8EF3ACC2-9400-5B64-B72D-4A1D35113750</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The query result list.</para>
+        /// <para>The list of query results.</para>
         /// </summary>
         [NameInMap("SasPmAgentList")]
         [Validation(Required=false)]
@@ -47,13 +47,13 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string AliyunMonitorId { get; set; }
 
             /// <summary>
-            /// <para>The installation execution result of Cloud Assistant. Valid values:</para>
+            /// <para>The execution result of the Cloud Assistant installation. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>0</b>: SUCCESS</description></item>
             /// <item><description><b>1</b>: MISSING_PARAM</description></item>
             /// <item><description><b>2</b>: UNKNOWN_SYSTEM</description></item>
             /// <item><description><b>3</b>: DOWNLOAD_FAILED</description></item>
-            /// <item><description><b>4</b>: INSTALL_FAILED.</description></item>
+            /// <item><description><b>4</b>: INSTALL_FAILED</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -66,10 +66,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The installation status of Cloud Assistant. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>0</b>: Installing.</description></item>
-            /// <item><description><b>1</b>: Installed.</description></item>
-            /// <item><description><b>2</b>: Installation failed.</description></item>
-            /// <item><description><b>3</b>: Installation timed out.</description></item>
+            /// <item><description><b>0</b>: Installing</description></item>
+            /// <item><description><b>1</b>: Installed</description></item>
+            /// <item><description><b>2</b>: Installation failed</description></item>
+            /// <item><description><b>3</b>: Installation timed out</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -80,10 +80,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? AssistInstallStatus { get; set; }
 
             /// <summary>
-            /// <para>The installation execution result of CloudMonitor. Valid values:</para>
+            /// <para>The execution result of the CloudMonitor installation. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>0</b>: Failed.</description></item>
-            /// <item><description><b>1</b>: Succeeded.</description></item>
+            /// <item><description><b>0</b>: Failed</description></item>
+            /// <item><description><b>1</b>: Succeeded</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -96,8 +96,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The installation status of CloudMonitor. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>0</b>: Failed.</description></item>
-            /// <item><description><b>1</b>: Succeeded.</description></item>
+            /// <item><description><b>0</b>: Failed</description></item>
+            /// <item><description><b>1</b>: Succeeded</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

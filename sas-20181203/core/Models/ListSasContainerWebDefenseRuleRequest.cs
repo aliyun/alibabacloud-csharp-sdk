@@ -12,11 +12,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>Sets the conditions for searching assets. This parameter is in JSON format and contains the following fields:</para>
         /// <list type="bullet">
-        /// <item><description><b>name</b>: The search field.</description></item>
-        /// <item><description><b>value</b>: The value of the search field.</description></item>
-        /// <item><description><b>logicalExp</b>: The logical relationship between multiple values of the search field. Valid values:<list type="bullet">
-        /// <item><description><b>OR</b>: The values have an <b>OR</b> relationship.</description></item>
-        /// <item><description><b>AND</b>: The values have an <b>AND</b> relationship.</description></item>
+        /// <item><description><b>name</b>: The search item.</description></item>
+        /// <item><description><b>value</b>: The value of the search item.</description></item>
+        /// <item><description><b>logicalExp</b>: The logical relationship that applies to multiple search item values. Valid values:<list type="bullet">
+        /// <item><description><b>OR</b>: The logical relationship between multiple search item values is OR.</description></item>
+        /// <item><description><b>AND</b>: The logical relationship between multiple search item values is AND.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -29,7 +29,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Criteria { get; set; }
 
         /// <summary>
-        /// <para>The page number of the current page during paging in a paged query. Pages start from 1. Default value: 1.</para>
+        /// <para>Sets the page number of the current page to display during a paged query. Pages start from 1. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -39,10 +39,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>Sets the logical relationship between multiple search conditions. Valid values:</para>
+        /// <para>Sets the logical relationship that applies to multiple search conditions. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>OR</b>: The search conditions have an <b>OR</b> relationship.</description></item>
-        /// <item><description><b>AND</b>: The search conditions have an <b>AND</b> relationship.</description></item>
+        /// <item><description><b>OR</b>: The logical relationship between multiple search conditions is OR.</description></item>
+        /// <item><description><b>AND</b>: The logical relationship between multiple search conditions is AND.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -53,7 +53,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string LogicalExp { get; set; }
 
         /// <summary>
-        /// <para>Settings for paging in a paged query. The number of assets displayed on each page. Default value: <b>20</b>, which indicates that 20 assets are displayed on each page.</para>
+        /// <para>Sets the number of assets to display on each page during a paged query. Default value: <b>20</b>, which indicates that 20 assets are displayed on each page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>50</para>
@@ -63,6 +63,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? PageSize { get; set; }
 
         /// <summary>
+        /// <para>The ID of the member accounts of the resource folder (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
         /// <b>Example:</b>
         /// <para>127608589417****</para>
         /// </summary>

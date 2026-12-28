@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class UpdatePublishBatchRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the release batch.</para>
+        /// <para>The release batch ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>52370</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? BatchId { get; set; }
 
         /// <summary>
-        /// <para>The name of the release batch.</para>
+        /// <para>The release batch name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Batch 1</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string BatchName { get; set; }
 
         /// <summary>
-        /// <para>The interval between release batches.</para>
+        /// <para>The release batch interval.</para>
         /// 
         /// <b>Example:</b>
         /// <para>60</para>
@@ -53,6 +53,19 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [NameInMap("OperationBase")]
         [Validation(Required=false)]
         public int? OperationBase { get; set; }
+
+        /// <summary>
+        /// <para>The ID of the member accounts in the resource folder (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
 
     }
 

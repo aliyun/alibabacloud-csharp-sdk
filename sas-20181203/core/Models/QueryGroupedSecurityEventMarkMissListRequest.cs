@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class QueryGroupedSecurityEventMarkMissListRequest : TeaModel {
         /// <summary>
-        /// <para>The number of the page to return. Default value: <b>1</b>.</para>
+        /// <para>The page number of the page to return. Default value: <b>1</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -22,8 +22,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The handling method. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>1</b>: Automatically Added to Whitelist</description></item>
-        /// <item><description><b>2</b>: Defense Without Notification</description></item>
+        /// <item><description><b>1</b>: automatic whitelisting</description></item>
+        /// <item><description><b>2</b>: defense only without notification</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string DisposalWay { get; set; }
 
         /// <summary>
-        /// <para>The name of the alert event. The value indicates a subtype.</para>
+        /// <para>The name of the alert event (subtype).</para>
         /// 
         /// <b>Example:</b>
         /// <para>Login with unusual location</para>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string EventName { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request source. Set the value to sas.</para>
+        /// <para>The source of the request. Set the value to sas.</para>
         /// 
         /// <b>Example:</b>
         /// <para>sas</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string From { get; set; }
 
         /// <summary>
-        /// <para>The language of the content within the request and response. Default value: <b>zh</b>. Valid values:</para>
+        /// <para>The language of the request and response. Default value: <b>zh</b>. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>zh</b>: Chinese</description></item>
         /// <item><description><b>en</b>: English</description></item>
@@ -68,7 +68,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The number of entries to return on each page. Default value: <b>20</b>.</para>
+        /// <para>The number of whitelist rules to return on each page during paging. Default value: <b>20</b>, which indicates that 20 whitelist rules are displayed on each page in a paged query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -78,12 +78,12 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The condition that is used to query alert events by asset. You can specify a value of the following types:</para>
+        /// <para>The asset search criterion. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>The IP address of the asset.</description></item>
-        /// <item><description>The public IP address of the asset.</description></item>
-        /// <item><description>The private IP address of the asset.</description></item>
-        /// <item><description>The name of the asset.</description></item>
+        /// <item><description>asset IP address</description></item>
+        /// <item><description>public IP address</description></item>
+        /// <item><description>internal IP address</description></item>
+        /// <item><description>asset name</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -92,6 +92,19 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [NameInMap("Remark")]
         [Validation(Required=false)]
         public string Remark { get; set; }
+
+        /// <summary>
+        /// <para>The ID of the member accounts in the resource folder (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
 
         /// <summary>
         /// <para>The source IP address of the request.</para>

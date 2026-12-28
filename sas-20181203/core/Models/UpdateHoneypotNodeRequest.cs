@@ -21,7 +21,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? AvailableProbeNum { get; set; }
 
         /// <summary>
-        /// <para>The ID of the management node. You can call the <a href="~~ListHoneypotNode~~">ListHoneypotNode</a> operation to obtain this parameter.</para>
+        /// <para>The ID of the management node.</para>
+        /// <remarks>
+        /// <para>You can call the <a href="~~ListHoneypotNode~~">ListHoneypotNode</a> operation to obtain this parameter.</para>
+        /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -41,6 +44,19 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [NameInMap("NodeName")]
         [Validation(Required=false)]
         public string NodeName { get; set; }
+
+        /// <summary>
+        /// <para>The ID of the resource folder member accounts (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
 
         /// <summary>
         /// <para>The list of allowed CIDR blocks.</para>

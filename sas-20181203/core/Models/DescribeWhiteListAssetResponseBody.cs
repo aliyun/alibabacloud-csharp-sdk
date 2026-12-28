@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DescribeWhiteListAssetResponseBody : TeaModel {
         /// <summary>
-        /// <para>The information about the servers.</para>
+        /// <para>The list of server information.</para>
         /// </summary>
         [NameInMap("Assets")]
         [Validation(Required=false)]
         public List<DescribeWhiteListAssetResponseBodyAssets> Assets { get; set; }
         public class DescribeWhiteListAssetResponseBodyAssets : TeaModel {
             /// <summary>
-            /// <para>Indicates whether the server can be selected. Valid values:</para>
+            /// <para>Specifies whether the server can be selected. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>0</b>: no</description></item>
             /// <item><description><b>1</b>: yes</description></item>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? AllowSelected { get; set; }
 
             /// <summary>
-            /// <para>The group ID of the server.</para>
+            /// <para>The ID of the server group to which the server belongs.</para>
             /// 
             /// <b>Example:</b>
             /// <para>11028551</para>
@@ -71,7 +71,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string MachineName { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the server is selected. Valid values:</para>
+            /// <para>Specifies whether the server is selected by the policy. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>0</b>: no</description></item>
             /// <item><description><b>1</b>: yes</description></item>
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>A3D7C47D-3F11-57BB-90E8-E5C20C61****</para>

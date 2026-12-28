@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class GetHoneypotNodeResponseBody : TeaModel {
         /// <summary>
-        /// <para>The result code. A value of <b>200</b> indicates success, whereas other values indicate failure. You can use this field to identify the cause of the failure.</para>
+        /// <para>The result code. A value of <b>200</b> indicates success, whereas any other value indicates failure. You can use this field to identify the cause of the failure.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -29,8 +29,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>Specifies whether the honeypot is allowed to access the Internet. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>true</b>: Allowed.</description></item>
-            /// <item><description><b>false</b>: Not allowed.</description></item>
+            /// <item><description><b>true</b>: allowed</description></item>
+            /// <item><description><b>false</b>: not allowed</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -131,7 +131,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? ProbeUsedCount { get; set; }
 
             /// <summary>
-            /// <para>The allowed CIDR blocks.</para>
+            /// <para>The collection of allowed CIDR blocks.</para>
             /// </summary>
             [NameInMap("SecurityGroupProbeIpList")]
             [Validation(Required=false)]
@@ -140,11 +140,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The status of the management node. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>0</b>: Preparing</description></item>
-            /// <item><description><b>1</b>: Running normally</description></item>
-            /// <item><description><b>2</b>: Abnormal</description></item>
-            /// <item><description><b>4</b>: Starting</description></item>
-            /// <item><description><b>5</b>: Upgrading</description></item>
+            /// <item><description><b>0</b>: preparing</description></item>
+            /// <item><description><b>1</b>: running normally</description></item>
+            /// <item><description><b>2</b>: abnormal</description></item>
+            /// <item><description><b>4</b>: starting</description></item>
+            /// <item><description><b>5</b>: upgrading</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -155,10 +155,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? TotalStatus { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether the node can be upgraded to a major version. Valid values:</para>
+            /// <para>Indicates whether the node can be upgraded to a major version. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>true</b>: The node can be upgraded.</description></item>
-            /// <item><description><b>false</b>: The node cannot be upgraded.</description></item>
+            /// <item><description><b>true</b>: upgradable</description></item>
+            /// <item><description><b>false</b>: not upgradable</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -181,7 +181,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The message returned by the request.</para>
+        /// <para>The message returned by the API request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>successful</para>
@@ -201,10 +201,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request is successful. Valid values:</para>
+        /// <para>Indicates whether the API call is successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: The request is successful.</description></item>
-        /// <item><description><b>false</b>: The request fails.</description></item>
+        /// <item><description><b>true</b>: successful</description></item>
+        /// <item><description><b>false</b>: failed</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

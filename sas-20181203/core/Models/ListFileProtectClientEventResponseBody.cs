@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? HandleTime { get; set; }
 
             /// <summary>
-            /// <para>The ID of the event.</para>
+            /// <para>The event ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>3719</para>
@@ -143,7 +143,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <item><description><b>WRITE</b>: File write.</description></item>
             /// <item><description><b>READ</b>: File read.</description></item>
             /// <item><description><b>RENAME</b>: File rename.</description></item>
-            /// <item><description><b>CHOWN</b>: Change of file owner and group.</description></item>
+            /// <item><description><b>CHOWN</b>: File owner and group change.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -154,7 +154,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Operation { get; set; }
 
             /// <summary>
-            /// <para>The type of the operating system. Valid values:</para>
+            /// <para>The operating system type. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>windows</b>: Windows.</description></item>
             /// <item><description><b>linux</b>: Linux.</description></item>
@@ -178,7 +178,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string ProcPath { get; set; }
 
             /// <summary>
-            /// <para>The permissions of the process.</para>
+            /// <para>The process permissions.</para>
             /// 
             /// <b>Example:</b>
             /// <para>rwxr-xr-x</para>
@@ -208,7 +208,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Remark { get; set; }
 
             /// <summary>
-            /// <para>The action of the rule. Valid values:</para>
+            /// <para>The rule action. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><para><b>block</b>: Block.</para>
             /// </description></item>
@@ -234,7 +234,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string RuleName { get; set; }
 
             /// <summary>
-            /// <para>The status of the event. Valid values:</para>
+            /// <para>The event status. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>0: Unhandled. </description></item>
             /// <item><description>1: Handled.</description></item>

@@ -62,8 +62,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The unit of the scan interval. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>day</b>: days.</description></item>
-        /// <item><description><b>hour</b>: hours.</description></item>
+        /// <item><description><b>day</b>: Day.</description></item>
+        /// <item><description><b>hour</b>: Hour.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -74,6 +74,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string PeriodUnit { get; set; }
 
         /// <summary>
+        /// <para>The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.</para>
+        /// <remarks>
+        /// <para>Invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
         /// <b>Example:</b>
         /// <para>127608589417****</para>
         /// </summary>
@@ -84,8 +89,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The usage status. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>0</b>: enabled.</description></item>
-        /// <item><description><b>1</b>: disabled.</description></item>
+        /// <item><description><b>0</b>: Enabled.</description></item>
+        /// <item><description><b>1</b>: Disabled.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -96,7 +101,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? Status { get; set; }
 
         /// <summary>
-        /// <para>The UUIDs of the servers. Separate multiple UUIDs with commas.</para>
+        /// <para>The UUIDs of the servers. Separate multiple UUIDs with commas (,).</para>
         /// <remarks>
         /// <para>Call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to obtain this parameter.</para>
         /// </remarks>

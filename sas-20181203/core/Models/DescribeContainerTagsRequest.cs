@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DescribeContainerTagsRequest : TeaModel {
         /// <summary>
-        /// <para>The name of the application.</para>
+        /// <para>The application name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>node-exporter</para>
@@ -20,9 +20,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string AppName { get; set; }
 
         /// <summary>
-        /// <para>The ID of the cluster to which the container belongs.</para>
+        /// <para>The ID of the container cluster to query.</para>
         /// <remarks>
-        /// <para>You can call the <a href="~~DescribeGroupedContainerInstances~~">DescribeGroupedContainerInstances</a> operation to query the IDs of clusters.</para>
+        /// <para>You can call the <a href="~~DescribeGroupedContainerInstances~~">DescribeGroupedContainerInstances</a> operation to obtain the parameter value.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -44,16 +44,12 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>The name of the attribute that is used for the query. Valid values:</para>
+        /// <para>The search field. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>namespace</b>: the namespace</para>
-        /// </description></item>
-        /// <item><description><para><b>appName</b>: the application name</para>
-        /// </description></item>
-        /// <item><description><para><b>image</b>: the image</para>
-        /// </description></item>
-        /// <item><description><para><b>tag</b>: the tag</para>
-        /// </description></item>
+        /// <item><description><b>namespace</b>: The namespace.</description></item>
+        /// <item><description><b>appName</b>: The application name.</description></item>
+        /// <item><description><b>image</b>: The image.</description></item>
+        /// <item><description><b>tag</b>: The tag.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -65,7 +61,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string FieldName { get; set; }
 
         /// <summary>
-        /// <para>The value of the attribute that is used for the query.</para>
+        /// <para>The value corresponding to the search field.</para>
         /// 
         /// <b>Example:</b>
         /// <para>demo4</para>
@@ -85,7 +81,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Namespace { get; set; }
 
         /// <summary>
-        /// <para>The number of entries to return on each page. Default value: 200.</para>
+        /// <para>The maximum number of entries to return on each page during paging for a paged query. Default value: 200.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -95,6 +91,15 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [Validation(Required=false)]
         public int? PageSize { get; set; }
 
+        /// <summary>
+        /// <para>The ID of the member accounts (Alibaba Cloud account) in the Resource Directory (folder).</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain the parameter value.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
         [NameInMap("ResourceDirectoryAccountId")]
         [Validation(Required=false)]
         public long? ResourceDirectoryAccountId { get; set; }

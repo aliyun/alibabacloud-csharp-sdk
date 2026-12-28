@@ -18,7 +18,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// </description></item>
         /// <item><description><para>2: suspicious</para>
         /// </description></item>
-        /// <item><description><para>3: high-risk.</para>
+        /// <item><description><para>3: high-risk</para>
         /// </description></item>
         /// </list>
         /// 
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public List<string> ExcludeUsers { get; set; }
 
         /// <summary>
-        /// <para>The list of operations performed on the file.</para>
+        /// <para>The list of operations performed on files.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("FileOps")]
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public List<string> FileTypes { get; set; }
 
         /// <summary>
-        /// <para>The unique ID.</para>
+        /// <para>The unique identifier.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -71,7 +71,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? Id { get; set; }
 
         /// <summary>
-        /// <para>The list of process listening paths. Wildcards are supported.</para>
+        /// <para>The list of paths monitored by the process. Wildcards are supported.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("ProcPaths")]
@@ -79,13 +79,26 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public List<string> ProcPaths { get; set; }
 
         /// <summary>
-        /// <para>The action of the rule. Valid values:</para>
+        /// <para>The ID of the member accounts in the resource folder (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
+        /// <summary>
+        /// <para>The rule action. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>block</b>: Block.</para>
+        /// <item><description><para><b>block</b>: Blocks the request.</para>
         /// </description></item>
-        /// <item><description><para><b>monitor</b>: Monitor.</para>
+        /// <item><description><para><b>monitor</b>: Monitors the request.</para>
         /// </description></item>
-        /// <item><description><para><b>pass</b>: Allow.</para>
+        /// <item><description><para><b>pass</b>: Allows the request.</para>
         /// </description></item>
         /// </list>
         /// <para>This parameter is required.</para>
@@ -112,7 +125,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <para>The status of the rule. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>0</b>: disabled</description></item>
-        /// <item><description><b>1</b>: enabled.</description></item>
+        /// <item><description><b>1</b>: enabled</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

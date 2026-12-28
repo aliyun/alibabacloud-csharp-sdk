@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class RefreshRegistryTokenResponseBody : TeaModel {
         /// <summary>
-        /// <para>The returned token.</para>
+        /// <para>The token result.</para>
         /// 
         /// <b>Example:</b>
         /// <para>77ba3bf5-af95-4b77-aa94-***********</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Data { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request, which is used to locate and troubleshoot issues.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>7BC55C8F-226E-5AF5-9A2C-2EC43864****</para>

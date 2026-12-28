@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public DescribePropertyProcItemResponseBodyPageInfo PageInfo { get; set; }
         public class DescribePropertyProcItemResponseBodyPageInfo : TeaModel {
             /// <summary>
-            /// <para>The number of entries returned on the current page for a paging query.</para>
+            /// <para>The number of entries returned on the current page during paging for a paged query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>5</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? Count { get; set; }
 
             /// <summary>
-            /// <para>The current page number for a paging query.</para>
+            /// <para>The page number of the current page returned during paging for a paged query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? CurrentPage { get; set; }
 
             /// <summary>
-            /// <para>The maximum number of entries to return per page for a paging query.</para>
+            /// <para>The maximum number of entries to return per page during paging for a paged query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>5</para>
@@ -88,7 +88,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>BD8AD4C6-A169-4FA3-BA1F-ED40ED52973B</para>

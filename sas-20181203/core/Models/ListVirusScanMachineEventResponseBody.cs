@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public List<ListVirusScanMachineEventResponseBodyData> Data { get; set; }
         public class ListVirusScanMachineEventResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The details of the abnormal event.</para>
+            /// <para>The details of the anomalous event.</para>
             /// </summary>
             [NameInMap("Details")]
             [Validation(Required=false)]
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 /// <para>The display type of valueDisplay.
                 /// Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>download_url</b>: download URL</description></item>
+                /// <item><description><b>download_url</b>: Download URL.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -48,11 +48,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string NameDisplay { get; set; }
 
                 /// <summary>
-                /// <para>The display format of the abnormal event details.</para>
+                /// <para>The display format of the anomalous event details.</para>
                 /// <para>Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>text</b>: text</description></item>
-                /// <item><description><b>html</b>: rich text</description></item>
+                /// <item><description><b>text</b>: Text.</description></item>
+                /// <item><description><b>html</b>: Rich text.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -63,8 +63,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string Type { get; set; }
 
                 /// <summary>
-                /// <para>Other attribute information of the abnormal event.
-                /// Examples: the logon time or location of an unusual logon alert, or the file path or type of a trojan alert.</para>
+                /// <para>Other attribute information of the anomalous event, such as the logon time or location of an unusual logon alert, or the file path or type of a trojan alert.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>getopt</para>
@@ -126,7 +125,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string IntranetIp { get; set; }
 
             /// <summary>
-            /// <para>The timestamp when the alert event last occurred. Unit: milliseconds.</para>
+            /// <para>The timestamp of the last occurrence. Unit: milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1682046733628</para>
@@ -138,9 +137,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The severity level of the alert event. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>serious</b>: urgent</description></item>
-            /// <item><description><b>suspicious</b>: suspicious</description></item>
-            /// <item><description><b>remind</b>: reminder</description></item>
+            /// <item><description><b>serious</b>: Urgent.</description></item>
+            /// <item><description><b>suspicious</b>: Suspicious.</description></item>
+            /// <item><description><b>remind</b>: Reminder.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -160,7 +159,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public ListVirusScanMachineEventResponseBodyPageInfo PageInfo { get; set; }
         public class ListVirusScanMachineEventResponseBodyPageInfo : TeaModel {
             /// <summary>
-            /// <para>The page number of the current page in a paging query.</para>
+            /// <para>The page number of the current page for paging in a paged query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -170,7 +169,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? CurrentPage { get; set; }
 
             /// <summary>
-            /// <para>The maximum number of entries to return on each page in a paging query.</para>
+            /// <para>The maximum number of entries to return on each page for paging in a paged query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -180,7 +179,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? PageSize { get; set; }
 
             /// <summary>
-            /// <para>The total number of alert events returned.</para>
+            /// <para>The total number of queried alert events.</para>
             /// 
             /// <b>Example:</b>
             /// <para>149</para>
@@ -192,7 +191,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The request ID. This ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.</para>
+        /// <para>The ID of the request, which is a unique identifier generated by Alibaba Cloud for the request. You can use this ID to troubleshoot and locate issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2DAEF40F-8E1A-550D-8793-99C61C401DD0</para>

@@ -76,11 +76,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The type of operation performed on the file. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>DELETE</b>: Deletes a file.</description></item>
-        /// <item><description><b>WRITE</b>: Writes to a file.</description></item>
-        /// <item><description><b>READ</b>: Reads a file.</description></item>
-        /// <item><description><b>RENAME</b>: Renames a file.</description></item>
-        /// <item><description><b>CHOWN</b>: Changes the file owner and associated file group.</description></item>
+        /// <item><description><b>DELETE</b>: Deletes the file.</description></item>
+        /// <item><description><b>WRITE</b>: Writes to the file.</description></item>
+        /// <item><description><b>READ</b>: Reads the file.</description></item>
+        /// <item><description><b>RENAME</b>: Renames the file.</description></item>
+        /// <item><description><b>CHOWN</b>: Changes the owner and associated group of the file.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -91,7 +91,20 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Operation { get; set; }
 
         /// <summary>
-        /// <para>The rule name.</para>
+        /// <para>The ID of the member accounts in the resource folder (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
+        /// <summary>
+        /// <para>The name of the rule.</para>
         /// 
         /// <b>Example:</b>
         /// <para>tetsRule</para>
@@ -103,8 +116,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>Specifies whether to select all items across pages. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: Selected.</description></item>
-        /// <item><description><b>false</b>: Not selected.</description></item>
+        /// <item><description><b>true</b>: Yes.</description></item>
+        /// <item><description><b>false</b>: No.</description></item>
         /// </list>
         /// </summary>
         [NameInMap("SelectAllAcrossPages")]
@@ -122,11 +135,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? StartTime { get; set; }
 
         /// <summary>
-        /// <para>The event handling status.</para>
+        /// <para>The processing status of the event. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>0</b>: Unhandled</description></item>
         /// <item><description><b>1</b>: Manually handled</description></item>
-        /// <item><description><b>2</b>: Added to whitelist</description></item>
+        /// <item><description><b>2</b>: Whitelisted</description></item>
         /// <item><description><b>3</b>: Ignored</description></item>
         /// </list>
         /// 

@@ -21,6 +21,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string ClusterName { get; set; }
 
         /// <summary>
+        /// <para>The ID of the member accounts in the resource folder (Alibaba Cloud account). You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>127608589417****</para>
         /// </summary>
@@ -29,7 +31,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? ResourceDirectoryAccountId { get; set; }
 
         /// <summary>
-        /// <para>The UUID of the proxy server to delete. The UUID starts with inet-proxy-.</para>
+        /// <para>The UUID of the proxy server to delete, which starts with inet-proxy-.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

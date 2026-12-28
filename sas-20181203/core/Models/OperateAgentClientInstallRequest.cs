@@ -53,17 +53,17 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Os { get; set; }
 
         /// <summary>
-        /// <para>The region where the server resides. This includes but is not limited to the following regions:</para>
+        /// <para>The region where the server resides. Valid values include but are not limited to:</para>
         /// <list type="bullet">
-        /// <item><description><para>cn-hangzhou: Hangzhou</para>
+        /// <item><description><para>cn-hangzhou: China (Hangzhou)</para>
         /// </description></item>
-        /// <item><description><para>cn-beijing: Beijing</para>
+        /// <item><description><para>cn-beijing: China (Beijing)</para>
         /// </description></item>
-        /// <item><description><para>cn-shanghai: Shanghai</para>
+        /// <item><description><para>cn-shanghai: China (Shanghai)</para>
         /// </description></item>
-        /// <item><description><para>cn-zhangjiakou: Zhangjiakou</para>
+        /// <item><description><para>cn-zhangjiakou: China (Zhangjiakou)</para>
         /// </description></item>
-        /// <item><description><para>cn-shenzhen: Shenzhen</para>
+        /// <item><description><para>cn-shenzhen: China (Shenzhen)</para>
         /// </description></item>
         /// </list>
         /// 

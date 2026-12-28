@@ -12,8 +12,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>Specifies the language of the request and response messages. Default value: <b>zh</b>. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>zh</b>: Chinese.</description></item>
-        /// <item><description><b>en</b>: English.</description></item>
+        /// <item><description><b>zh</b>: Chinese</description></item>
+        /// <item><description><b>en</b>: English</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -22,6 +22,19 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [NameInMap("Lang")]
         [Validation(Required=false)]
         public string Lang { get; set; }
+
+        /// <summary>
+        /// <para>The ID of the member account in the resource directory (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
 
         /// <summary>
         /// <para>The source IP address.</para>
@@ -37,10 +50,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <para>Specifies the protection status of the server. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>on</b>: Enables protection.</description></item>
-        /// <item><description><b>off</b>: Initiates a shutdown of protection.</description></item>
+        /// <item><description><b>off</b>: Disables protection.</description></item>
         /// </list>
         /// <remarks>
-        /// <para>After you initiate a shutdown of web tamper-proofing for the current server, a tamper-proofing authorization quota is released.</para>
+        /// <para>After you disable web tamper-proofing for the current server, a tamper-proofing authorization quota is released.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -52,8 +65,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>The UUID of the server for which you want to modify the protection status against brute-force attacks.
-        /// You can call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to obtain the UUID of the server.</para>
+        /// <para>The UUID of the server whose brute-force attack protection status you want to modify.
+        /// You can call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to obtain the server UUID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

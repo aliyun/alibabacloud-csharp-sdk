@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DeleteBackupSnapshotRequest : TeaModel {
         /// <summary>
-        /// <para>The backup regions.</para>
+        /// <para>The list of backup regions.</para>
         /// </summary>
         [NameInMap("BackupRegionIdList")]
         [Validation(Required=false)]
         public List<string> BackupRegionIdList { get; set; }
 
         /// <summary>
-        /// <para>The backup snapshots.</para>
+        /// <para>The list of backup snapshots.</para>
         /// </summary>
         [NameInMap("BackupSnapshotList")]
         [Validation(Required=false)]
@@ -26,7 +26,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The ID of the backup client.</para>
             /// <remarks>
-            /// <para>You can call the <a href="~~DescribeSnapshots~~">DescribeSnapshots</a> operation to query the value of this parameter.</para>
+            /// <para>You can call the <a href="~~DescribeSnapshots~~">DescribeSnapshots</a> operation to query this parameter.</para>
             /// </remarks>
             /// <para>This parameter is required.</para>
             /// 
@@ -51,9 +51,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The region of the Security Center instance. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>cn-hangzhou</b>: China (Hangzhou)</description></item>
+            /// <item><description><b>cn-hangzhou</b>: Hangzhou</description></item>
             /// <item><description><b>ap-southeast-1</b>: Singapore</description></item>
-            /// <item><description><b>cn-beijing</b>: China (Beijing)</description></item>
+            /// <item><description><b>cn-beijing</b>: Beijing</description></item>
             /// </list>
             /// <para>This parameter is required.</para>
             /// 
@@ -65,9 +65,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string RegionId { get; set; }
 
             /// <summary>
-            /// <para>The ID of the snapshot to delete.</para>
+            /// <para>The ID of the snapshot to be deleted.</para>
             /// <remarks>
-            /// <para>You can call the <a href="~~DescribeSnapshots~~">DescribeSnapshots</a> operation to query the value of this parameter.</para>
+            /// <para>You can call the <a href="~~DescribeSnapshots~~">DescribeSnapshots</a> operation to query this parameter.</para>
             /// </remarks>
             /// <para>This parameter is required.</para>
             /// 
@@ -81,10 +81,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The type of the data source. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>ECS_FILE</b>: backup snapshots of ECS files.</description></item>
-            /// <item><description><b>OSS</b>: backup snapshots of Alibaba Cloud OSS.</description></item>
-            /// <item><description><b>NAS</b>: backup snapshots of Alibaba Cloud NAS.</description></item>
-            /// <item><description><b>OTS_TABLE</b>: backup snapshots of Alibaba Cloud Tablestore.</description></item>
+            /// <item><description><b>ECS_FILE</b>: backup snapshots of ECS files</description></item>
+            /// <item><description><b>OSS</b>: backup snapshots of Alibaba Cloud OSS</description></item>
+            /// <item><description><b>NAS</b>: backup snapshots of Alibaba Cloud NAS</description></item>
+            /// <item><description><b>OTS_TABLE</b>: backup snapshots of Alibaba Cloud Tablestore</description></item>
             /// </list>
             /// <para>This parameter is required.</para>
             /// 
@@ -98,7 +98,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The ID of the backup vault for the restoration task.</para>
             /// <remarks>
-            /// <para>You can call the <a href="~~DescribeSnapshots~~">DescribeSnapshots</a> operation to query the value of this parameter.</para>
+            /// <para>You can call the <a href="~~DescribeSnapshots~~">DescribeSnapshots</a> operation to query this parameter.</para>
             /// </remarks>
             /// <para>This parameter is required.</para>
             /// 
@@ -111,12 +111,21 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 
         }
 
+        /// <summary>
+        /// <para>The ID of the member accounts in the resource folder (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to query this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
         [NameInMap("ResourceDirectoryAccountId")]
         [Validation(Required=false)]
         public long? ResourceDirectoryAccountId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to retain the latest snapshot. Valid values:</para>
+        /// <para>Specifies whether to retain the latest snapshot.</para>
         /// <list type="bullet">
         /// <item><description><b>true</b>: Yes.</description></item>
         /// <item><description><b>false</b>: No.</description></item>

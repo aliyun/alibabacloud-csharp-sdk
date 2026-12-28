@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class IgnoreCheckItemsRequest : TeaModel {
         /// <summary>
-        /// <para>The information about check items.</para>
+        /// <para>The list of check items to ignore. You must specify at least one of CheckIds and CheckAndRiskTypeList. If neither is specified, the service returns HcIllegalParameter (HTTP 400).</para>
         /// </summary>
         [NameInMap("CheckAndRiskTypeList")]
         [Validation(Required=false)]
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? CheckId { get; set; }
 
             /// <summary>
-            /// <para>The baseline type of the check item.</para>
+            /// <para>The baseline risk type.</para>
             /// 
             /// <b>Example:</b>
             /// <para>weak_password</para>
@@ -39,21 +39,21 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The IDs of check items.</para>
+        /// <para>The list of check item IDs. You must specify at least one of CheckIds and CheckAndRiskTypeList. If neither is specified, the service returns HcIllegalParameter (HTTP 400).</para>
         /// </summary>
         [NameInMap("CheckIds")]
         [Validation(Required=false)]
         public List<long?> CheckIds { get; set; }
 
         /// <summary>
-        /// <para>List of container names that need to be whitelisted.</para>
+        /// <para>The list of names of the containers to add to the whitelist.</para>
         /// </summary>
         [NameInMap("ContainerItems")]
         [Validation(Required=false)]
         public List<IgnoreCheckItemsRequestContainerItems> ContainerItems { get; set; }
         public class IgnoreCheckItemsRequestContainerItems : TeaModel {
             /// <summary>
-            /// <para>The names of the containers that need to be whitelisted for the current asset, separated by English commas.</para>
+            /// <para>The names of the containers to add to the whitelist for the current asset, separated by commas.</para>
             /// 
             /// <b>Example:</b>
             /// <para>&quot;anythingllm,ChuanhuChat&quot;</para>
@@ -63,10 +63,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string ContainerNames { get; set; }
 
             /// <summary>
-            /// <para>The UUID of the server.</para>
-            /// <remarks>
-            /// <para>You can call the <a href="https://help.aliyun.com/document_detail/141932.html">DescribeCloudCenterInstances</a> operation to query the UUIDs of servers.</para>
-            /// </remarks>
+            /// <para>The UUID of the asset. You can call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to obtain this parameter.</para>
             /// 
             /// <b>Example:</b>
             /// <para>14eb2fb6-ab02-4869-a1e1-2cdb0f7*****</para>
@@ -78,10 +75,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The language of the content within the request and response. Default value: <b>zh</b>. Valid values:</para>
+        /// <para>The language of the request and response. Default value: <b>zh</b>. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>zh</b>: Chinese</description></item>
-        /// <item><description><b>en</b>: English</description></item>
+        /// <item><description><b>zh</b>: Chinese.</description></item>
+        /// <item><description><b>en</b>: English.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -92,7 +89,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The reason why you add the risk item to the whitelist.</para>
+        /// <para>The reason for whitelisting.</para>
         /// 
         /// <b>Example:</b>
         /// <para>already config in another way</para>
@@ -101,6 +98,12 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [Validation(Required=false)]
         public string Reason { get; set; }
 
+        /// <summary>
+        /// <para>The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID. You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
         [NameInMap("ResourceDirectoryAccountId")]
         [Validation(Required=false)]
         public long? ResourceDirectoryAccountId { get; set; }
@@ -108,8 +111,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The data source. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>default</b>: host baseline</description></item>
-        /// <item><description><b>agentless</b>: agentless baseline</description></item>
+        /// <item><description><b>default</b>: Host baseline.</description></item>
+        /// <item><description><b>agentless</b>: Agentless baseline.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -120,10 +123,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Source { get; set; }
 
         /// <summary>
-        /// <para>The operation that you want to perform on the risk item.Valid values:</para>
+        /// <para>The operation type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>1</b>: adds the risk item to the whitelist</description></item>
-        /// <item><description><b>2</b>: removes the risk item from the whitelist</description></item>
+        /// <item><description><b>1</b>: Ignore.</description></item>
+        /// <item><description><b>2</b>: Cancel ignore.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -135,10 +138,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? Type { get; set; }
 
         /// <summary>
-        /// <para>The UUIDs of the servers.</para>
-        /// <remarks>
-        /// <para>You can call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to query the UUIDs of servers.</para>
-        /// </remarks>
+        /// <para>The list of UUIDs of the servers to ignore. You can call the <a href="https://help.aliyun.com/document_detail/141932.html">DescribeCloudCenterInstances</a> operation to obtain the UUIDs of the servers.</para>
         /// </summary>
         [NameInMap("UuidList")]
         [Validation(Required=false)]

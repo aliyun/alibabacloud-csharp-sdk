@@ -29,8 +29,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>Indicates whether the task is completed. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>0</b>: Not completed.</description></item>
-            /// <item><description><b>1</b>: Completed.</description></item>
+            /// <item><description><b>0</b>: not completed.</description></item>
+            /// <item><description><b>1</b>: completed.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? Finish { get; set; }
 
             /// <summary>
-            /// <para>The number of completed records.</para>
+            /// <para>The number of completed entries.</para>
             /// 
             /// <b>Example:</b>
             /// <para>67</para>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string FinishCount { get; set; }
 
             /// <summary>
-            /// <para>The export progress in percentage.</para>
+            /// <para>The export progress percentage (%).</para>
             /// 
             /// <b>Example:</b>
             /// <para>75</para>
@@ -103,10 +103,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The running status of the task. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>INIT</b>: Pending.</description></item>
-            /// <item><description><b>START</b>: Started.</description></item>
-            /// <item><description><b>SUCCESS</b>: Completed.</description></item>
-            /// <item><description><b>TIMEOUT</b>: Timed out.</description></item>
+            /// <item><description><b>INIT</b>: pending.</description></item>
+            /// <item><description><b>START</b>: started.</description></item>
+            /// <item><description><b>SUCCESS</b>: completed.</description></item>
+            /// <item><description><b>TIMEOUT</b>: timed out.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -117,7 +117,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string StatusText { get; set; }
 
             /// <summary>
-            /// <para>The target of the task.</para>
+            /// <para>The task target.</para>
             /// 
             /// <b>Example:</b>
             /// <para>238cf050a7270dd6940602e70f1e5a11eeaf4e02035f445b7f613ff5e064****</para>
@@ -127,10 +127,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Target { get; set; }
 
             /// <summary>
-            /// <para>The scanned object type. Valid values:</para>
+            /// <para>The object type of the scanned target. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>IMAGE_REPO</b>: Image repository.</description></item>
-            /// <item><description><b>IMAGE</b>: Image.</description></item>
+            /// <item><description><b>IMAGE_REPO</b>: image repository.</description></item>
+            /// <item><description><b>IMAGE</b>: image.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -141,7 +141,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string TargetType { get; set; }
 
             /// <summary>
-            /// <para>The ID of the task.</para>
+            /// <para>The task ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>9fb50f2af8bb67c9fdb684194c83****</para>
@@ -188,18 +188,18 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string ClusterName { get; set; }
 
                 /// <summary>
-                /// <para>The time consumption statistics in JSON format, which displays the end time of each item. The keys are:</para>
+                /// <para>The time consumption statistics in JSON format, which displays the end time of each item. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>vul</b>: System vulnerability.</description></item>
-                /// <item><description><b>scaVul</b>: Application vulnerability.</description></item>
-                /// <item><description><b>baseline</b>: Baseline.</description></item>
-                /// <item><description><b>binary</b>: Binary.</description></item>
-                /// <item><description><b>forbiddenPackageInfo</b>: Forbidden installation.</description></item>
-                /// <item><description><b>identificationInfo</b>: Identity authentication.</description></item>
-                /// <item><description><b>script</b>: Malicious script.</description></item>
-                /// <item><description><b>sensitiveFile</b>: Sensitive file.</description></item>
+                /// <item><description><b>vul</b>: system vulnerability.</description></item>
+                /// <item><description><b>scaVul</b>: application vulnerability.</description></item>
+                /// <item><description><b>baseline</b>: baseline.</description></item>
+                /// <item><description><b>binary</b>: binary.</description></item>
+                /// <item><description><b>forbiddenPackageInfo</b>: forbidden package.</description></item>
+                /// <item><description><b>identificationInfo</b>: identity authentication.</description></item>
+                /// <item><description><b>script</b>: malicious script.</description></item>
+                /// <item><description><b>sensitiveFile</b>: sensitive file.</description></item>
                 /// <item><description><b>sensitiveInfo</b>: AccessKey detection.</description></item>
-                /// <item><description><b>webshell</b>: Web shell.</description></item>
+                /// <item><description><b>webshell</b>: web shell.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -230,7 +230,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string Image { get; set; }
 
                 /// <summary>
-                /// <para>The instance ID of the node.</para>
+                /// <para>The node instance ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>i-0xi5mxvtmfw9****</para>
@@ -282,9 +282,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 /// <summary>
                 /// <para>The type of the image repository. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>acr</b>: ACR.</description></item>
-                /// <item><description><b>harbor</b>: Harbor.</description></item>
-                /// <item><description><b>quay</b>: Quay.</description></item>
+                /// <item><description><b>acr</b>: acr.</description></item>
+                /// <item><description><b>harbor</b>: harbor.</description></item>
+                /// <item><description><b>quay</b>: quay.</description></item>
                 /// <item><description><b>CI/CD</b>: CI/CD repository.</description></item>
                 /// </list>
                 /// 
@@ -358,7 +358,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string TaskName { get; set; }
 
             /// <summary>
-            /// <para>The type of the task.</para>
+            /// <para>The task type.</para>
             /// 
             /// <b>Example:</b>
             /// <para>IMAGE_SCAN</para>
@@ -368,7 +368,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string TaskType { get; set; }
 
             /// <summary>
-            /// <para>The total number of entries. This parameter takes effect when paging in a paged query.</para>
+            /// <para>The total number of entries. This parameter takes effect only in a paging query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>30</para>
@@ -387,7 +387,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public DescribeOnceTaskLeafRecordPageResponseBodyPageInfo PageInfo { get; set; }
         public class DescribeOnceTaskLeafRecordPageResponseBodyPageInfo : TeaModel {
             /// <summary>
-            /// <para>The number of records returned on the current page when paging in a paged query.</para>
+            /// <para>The number of records returned on the current page in a paging query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>6</para>
@@ -397,7 +397,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? Count { get; set; }
 
             /// <summary>
-            /// <para>The page number of the current page when paging in a paged query.</para>
+            /// <para>The page number of the current page in a paging query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -407,7 +407,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? CurrentPage { get; set; }
 
             /// <summary>
-            /// <para>The maximum number of entries returned per page when paging in a paged query.</para>
+            /// <para>The maximum number of entries returned per page in a paging query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -429,7 +429,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request, which is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.</para>
+        /// <para>The ID of the request. The ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>A4EB8B1C-1DEC-5E18-BCD0-D1BBB393****</para>

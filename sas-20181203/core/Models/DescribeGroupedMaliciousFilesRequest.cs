@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DescribeGroupedMaliciousFilesRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the cluster to which the server whose abnormal events you want to query belongs.</para>
+        /// <para>The cluster ID of the server for which you want to query exception events.</para>
         /// 
         /// <b>Example:</b>
         /// <para>c556c8133b5ad4378b7fc533ddbda****</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string ClusterId { get; set; }
 
         /// <summary>
-        /// <para>The page number of the page to return. Pages start from page <b>1</b>. Default value: <b>1</b>.</para>
+        /// <para>The page number of the returned page. Pages start from <b>1</b>. Default value: <b>1</b>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -31,10 +31,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>The name of the malicious file to query.</para>
-        /// <remarks>
-        /// <para>Fuzzy search is supported.</para>
-        /// </remarks>
+        /// <para>The name of the malicious file to query. Fuzzy match is supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Mining</para>
@@ -88,7 +85,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The severity levels of the malicious samples in images to query. You can specify multiple values separated by commas (,). Valid values:</para>
+        /// <para>The severity levels of the malicious image samples to query. You can specify multiple values separated by commas (,). Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>serious</b>: Urgent</description></item>
         /// <item><description><b>suspicious</b>: Suspicious</description></item>
@@ -103,7 +100,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Levels { get; set; }
 
         /// <summary>
-        /// <para>The MD5 hash of the malicious file.</para>
+        /// <para>The MD5 hash value of the malicious file.</para>
         /// 
         /// <b>Example:</b>
         /// <para>d836968041f7683b5459****</para>
@@ -113,7 +110,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string MaliciousMd5 { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries to return on each page during paging in a paged query. Default value: <b>20</b>.</para>
+        /// <para>The maximum number of entries to return on each page. Default value: <b>20</b>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -124,10 +121,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string PageSize { get; set; }
 
         /// <summary>
-        /// <para>The ID of the image repository.</para>
-        /// <remarks>
-        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/145293.html">ListRepository</a> operation of Container Registry to obtain the repository ID from the <b>RepoId</b> response parameter.</para>
-        /// </remarks>
+        /// <para>The ID of the image repository. You can obtain the repository ID by calling the <a href="https://help.aliyun.com/document_detail/145293.html">ListRepository</a> operation of Container Registry and using the value of the <b>RepoId</b> response parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>crr-vridcl4****</para>
@@ -137,10 +131,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RepoId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the Container Registry instance.</para>
-        /// <remarks>
-        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/145293.html">ListRepository</a> operation of Container Registry to obtain the instance ID from the <b>InstanceId</b> response parameter.</para>
-        /// </remarks>
+        /// <para>The ID of the Container Registry instance. You can obtain the instance ID by calling the <a href="https://help.aliyun.com/document_detail/145293.html">ListRepository</a> operation of Container Registry and using the value of the <b>InstanceId</b> response parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cri-datvailb****</para>
@@ -150,10 +141,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RepoInstanceId { get; set; }
 
         /// <summary>
-        /// <para>The name of the image repository.</para>
-        /// <remarks>
-        /// <para>Fuzzy search is supported.</para>
-        /// </remarks>
+        /// <para>The name of the image repository. Fuzzy match is supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>centos</para>
@@ -163,10 +151,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RepoName { get; set; }
 
         /// <summary>
-        /// <para>The name of the namespace to which the image repository belongs.</para>
-        /// <remarks>
-        /// <para>Fuzzy search is supported.</para>
-        /// </remarks>
+        /// <para>The name of the namespace for the image repository. Fuzzy match is supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>hanghai-namespace</para>
@@ -199,12 +184,18 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [Validation(Required=false)]
         public string RepoRegionId { get; set; }
 
+        /// <summary>
+        /// <para>The ID of the member account in the resource directory (Alibaba Cloud account). You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
         [NameInMap("ResourceDirectoryAccountId")]
         [Validation(Required=false)]
         public long? ResourceDirectoryAccountId { get; set; }
 
         /// <summary>
-        /// <para>The scan scopes.</para>
+        /// <para>The scan ranges.</para>
         /// </summary>
         [NameInMap("ScanRange")]
         [Validation(Required=false)]

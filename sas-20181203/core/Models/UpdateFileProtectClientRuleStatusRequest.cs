@@ -18,7 +18,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// </description></item>
         /// <item><description><para>2: Suspicious.</para>
         /// </description></item>
-        /// <item><description><para>3: High risk.</para>
+        /// <item><description><para>3: High-risk.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public List<long?> ExcludeIdList { get; set; }
 
         /// <summary>
-        /// <para>The name of the file.</para>
+        /// <para>The file name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public List<long?> IdList { get; set; }
 
         /// <summary>
-        /// <para>The type of the operating system. Valid values:</para>
+        /// <para>The operating system type. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>windows</b>: Windows.</description></item>
         /// <item><description><b>linux</b>: Linux.</description></item>
@@ -66,6 +66,19 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [NameInMap("Platform")]
         [Validation(Required=false)]
         public string Platform { get; set; }
+
+        /// <summary>
+        /// <para>The ID of the member accounts in the resource folder (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
 
         /// <summary>
         /// <para>The action of the rule. Valid values:</para>

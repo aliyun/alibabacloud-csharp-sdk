@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The detailed information about the vulnerability whitelist.</para>
+        /// <para>The details of the vulnerability whitelist.</para>
         /// </summary>
         [NameInMap("VulWhitelist")]
         [Validation(Required=false)]
@@ -69,10 +69,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The scope of the rule. The value is a JSON string that contains the following fields:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>type</b>: The application type. Valid values:</para>
+            /// <item><description><para><b>type</b>: The applicable type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>Uuid</b>: server</description></item>
-            /// <item><description><b>GroupId</b>: group</description></item>
+            /// <item><description><b>Uuid</b>: Server</description></item>
+            /// <item><description><b>GroupId</b>: Group</description></item>
             /// </list>
             /// </description></item>
             /// <item><description><para><b>groupIds</b>: The IDs of the applicable asset groups.</para>
@@ -117,8 +117,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <item><description><b>cve</b>: Linux vulnerability</description></item>
             /// <item><description><b>sys</b>: Windows vulnerability</description></item>
             /// <item><description><b>cms</b>: Web-CMS vulnerability</description></item>
-            /// <item><description><b>app</b>: application vulnerability</description></item>
-            /// <item><description><b>emg</b>: emergency vulnerability</description></item>
+            /// <item><description><b>app</b>: Application vulnerability</description></item>
+            /// <item><description><b>emg</b>: Emergency vulnerability</description></item>
             /// </list>
             /// </description></item>
             /// <item><description><para><b>AliasName</b>: The alias of the vulnerability.</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DescribeAssetsScaProcessNumResponseBody : TeaModel {
         /// <summary>
-        /// <para>The collection of statistical results.</para>
+        /// <para>The list of statistical results.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
@@ -19,7 +19,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The number of processes.</para>
             /// <remarks>
-            /// <para>If no processes exist under the asset, this statistical result is not returned.</para>
+            /// <para>If no processes exist on the asset, this statistical result is not returned.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The UUID of the asset instance.</para>
             /// <remarks>
-            /// <para>If no processes exist under the asset, this statistical result is not returned.</para>
+            /// <para>If no processes exist on the asset, this statistical result is not returned.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>

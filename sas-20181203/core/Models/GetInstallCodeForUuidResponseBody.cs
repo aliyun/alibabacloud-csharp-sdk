@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class GetInstallCodeForUuidResponseBody : TeaModel {
         /// <summary>
-        /// <para>The status code of the operation.</para>
+        /// <para>The status code returned by the API.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public GetInstallCodeForUuidResponseBodyInstallCode InstallCode { get; set; }
         public class GetInstallCodeForUuidResponseBodyInstallCode : TeaModel {
             /// <summary>
-            /// <para>The verification code for manually installing the Security Center client.</para>
+            /// <para>The verification code used to manually install the Security Center client.</para>
             /// 
             /// <b>Example:</b>
             /// <para>AK1W**</para>
@@ -49,7 +49,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The expiration date of the installation verification code. The value is a 13-digit timestamp.</para>
             /// <remarks>
-            /// <para>The installation verification code can only be used within its validity period. Expired verification codes cannot be used.</para>
+            /// <para>The installation verification code can be used only within its validity period. An expired installation verification code cannot be used.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -128,10 +128,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The status of the returned query result. Valid values:</para>
+        /// <para>The status of the query result. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: The query was successful.</description></item>
-        /// <item><description><b>false</b>: The query failed.</description></item>
+        /// <item><description><b>true</b>: The query is successful.</description></item>
+        /// <item><description><b>false</b>: The query fails.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

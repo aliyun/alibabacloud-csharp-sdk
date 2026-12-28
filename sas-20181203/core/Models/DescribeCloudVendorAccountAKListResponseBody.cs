@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DescribeCloudVendorAccountAKListResponseBody : TeaModel {
         /// <summary>
-        /// <para>The list of AK information.</para>
+        /// <para>The list of AKs.</para>
         /// </summary>
         [NameInMap("CloudVendorAccountAKs")]
         [Validation(Required=false)]
@@ -48,7 +48,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public List<DescribeCloudVendorAccountAKListResponseBodyCloudVendorAccountAKsAuthModules> AuthModules { get; set; }
             public class DescribeCloudVendorAccountAKListResponseBodyCloudVendorAccountAKsAuthModules : TeaModel {
                 /// <summary>
-                /// <para>The exception message of the module.</para>
+                /// <para>The error message of the module.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>ak_domain_error</para>
@@ -132,12 +132,12 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 /// <summary>
                 /// <para>The accessed state of log audit. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>init</b>: Initialization.</description></item>
-                /// <item><description><b>verify</b>: Authenticate.</description></item>
+                /// <item><description><b>init</b>: Initializing.</description></item>
+                /// <item><description><b>verify</b>: Verifying.</description></item>
                 /// <item><description><b>enable</b>: Enabled.</description></item>
                 /// <item><description><b>disable</b>: Disabled.</description></item>
-                /// <item><description><b>error</b>: Error.</description></item>
-                /// <item><description><b>timeout</b>: Timed out.</description></item>
+                /// <item><description><b>error</b>: Abnormal.</description></item>
+                /// <item><description><b>timeout</b>: Verification timed out.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -152,7 +152,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The account ID.</para>
             /// <remarks>
-            /// <para>The account ID of the connected cloud service provider.</para>
+            /// <para>The account ID of the connected cloud provider.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -165,8 +165,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The extended information.</para>
             /// <remarks>
-            /// <para>Used to record the extended information of different vendors.
-            /// Google Cloud is connected through a service account. ExtendInfo stores the service key file in JSON format, excluding the private_key_id and zprivate_key fields. The file contains the following fields: type, project_id, client_email, client_id, auth_uri, token_uri, auth_provider_x509_cert_url, client_x509_cert_url, and universe_domain. When the vendor is <b>OracleCloud</b>, this parameter contains the following keys: <b>fingerprint</b>, which indicates the fingerprint; <b>tenancy</b>, which indicates the tenant; and <b>domain</b>, which indicates the region to which the connected account belongs.</para>
+            /// <para>Used to record the extended information of different providers.
+            /// Google Cloud is connected through a service account. ExtendInfo stores the service key file in JSON format, excluding the private_key_id and zprivate_key fields. The file contains the following fields: type, project_id, client_email, client_id, auth_uri, token_uri, auth_provider_x509_cert_url, client_x509_cert_url, and universe_domain. When the provider is <b>OracleCloud</b>, this parameter contains the following keys: <b>fingerprint</b>, which indicates the fingerprint; <b>tenancy</b>, which indicates the tenant; and <b>domain</b>, which indicates the region to which the connected account belongs.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -177,7 +177,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string ExtendInfo { get; set; }
 
             /// <summary>
-            /// <para>The exception message of the AK.</para>
+            /// <para>The error message of the AK.</para>
             /// 
             /// <b>Example:</b>
             /// <para>The IAM user is forbidden in the currently selected region</para>
@@ -227,10 +227,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? Status { get; set; }
 
             /// <summary>
-            /// <para>The cloud service provider. Valid values:</para>
+            /// <para>The cloud asset provider. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>Tencent</b>: Tencent Cloud.</description></item>
-            /// <item><description><b>HUAWEICLOUD</b>: Huawei Cloud.</description></item>
+            /// <item><description><b>HUAWEICLOUD</b>: HUAWEI CLOUD.</description></item>
             /// <item><description><b>Azure</b>: Azure.</description></item>
             /// <item><description><b>AWS</b>: AWS.</description></item>
             /// <item><description><b>VOLCENGINE</b>: Volcengine.</description></item>
@@ -303,7 +303,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? Count { get; set; }
 
             /// <summary>
-            /// <para>The page number of the current page during paging.</para>
+            /// <para>The page number of the current page in a paging query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -313,7 +313,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? CurrentPage { get; set; }
 
             /// <summary>
-            /// <para>The maximum number of entries returned per page during paging.</para>
+            /// <para>The maximum number of entries returned per page in a paging query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>

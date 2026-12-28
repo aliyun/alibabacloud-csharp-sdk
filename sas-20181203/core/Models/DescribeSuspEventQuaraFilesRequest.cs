@@ -53,7 +53,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? GroupingId { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries to return on each page during paging.</para>
+        /// <para>The maximum number of entries to return on each page during paging for a paged query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -73,6 +73,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string QuaraTag { get; set; }
 
         /// <summary>
+        /// <para>The ID of the member accounts in the resource folder (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
         /// <b>Example:</b>
         /// <para>127608589417****</para>
         /// </summary>
@@ -96,8 +101,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <item><description><b>quaraFailed</b>: Quarantine failed.</description></item>
         /// <item><description><b>quaraDone</b>: Quarantine succeeded.</description></item>
         /// <item><description><b>quaraing</b>: Quarantining.</description></item>
-        /// <item><description><b>rollbackFailed</b>: Restore failed.</description></item>
-        /// <item><description><b>rollbackDone</b>: Restore succeeded.</description></item>
+        /// <item><description><b>rollbackFailed</b>: Restoration failed.</description></item>
+        /// <item><description><b>rollbackDone</b>: Restoration succeeded.</description></item>
         /// <item><description><b>rollbacking</b>: Restoring.</description></item>
         /// </list>
         /// 

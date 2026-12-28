@@ -27,10 +27,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? AlarmCount { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether the image repository has security alerts. Valid values:</para>
+            /// <para>Indicates whether the image repository has security alerts. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>YES</b>: The image repository has security alerts.</description></item>
-            /// <item><description><b>NO</b>: The image repository does not have security alerts.</description></item>
+            /// <item><description><b>YES</b>: Yes.</description></item>
+            /// <item><description><b>NO</b>: No.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string AlarmStatus { get; set; }
 
             /// <summary>
-            /// <para>The endpoint of the image repository.</para>
+            /// <para>The address of the image repository.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Endpoints { get; set; }
 
             /// <summary>
-            /// <para>The number of images at risk in the image repository.</para>
+            /// <para>The number of risky images in the image repository.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -90,10 +90,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? HcCount { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether the image repository has baseline risks. Valid values:</para>
+            /// <para>Indicates whether the image repository has baseline risks. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>NO</b>: The image repository does not have baseline risks.</description></item>
-            /// <item><description><b>YES</b>: The image repository has baseline risks.</description></item>
+            /// <item><description><b>NO</b>: No.</description></item>
+            /// <item><description><b>YES</b>: Yes.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -136,9 +136,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The type of the image repository. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>acr</b>: ACR.</description></item>
-            /// <item><description><b>harbor</b>: Harbor.</description></item>
-            /// <item><description><b>quay</b>: Quay.</description></item>
+            /// <item><description><b>acr</b>: acr.</description></item>
+            /// <item><description><b>harbor</b>: harbor.</description></item>
+            /// <item><description><b>quay</b>: quay.</description></item>
             /// <item><description><b>CI/CD</b>: CI/CD repository.</description></item>
             /// </list>
             /// 
@@ -180,10 +180,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string RepoNamespace { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether the image repository has security risks. Valid values:</para>
+            /// <para>Indicates whether the image repository has security risks. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>YES</b>: The image repository has security risks.</description></item>
-            /// <item><description><b>NO</b>: The image repository does not have security risks.</description></item>
+            /// <item><description><b>YES</b>: Yes.</description></item>
+            /// <item><description><b>NO</b>: No.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -194,7 +194,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string RiskStatus { get; set; }
 
             /// <summary>
-            /// <para>The tag for the business purpose of the image.</para>
+            /// <para>The image business purpose tag.</para>
             /// 
             /// <b>Example:</b>
             /// <para>PAI</para>
@@ -214,10 +214,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? VulCount { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether the image repository has vulnerabilities. Valid values:</para>
+            /// <para>Indicates whether the image repository has vulnerabilities. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>YES</b>: The image repository has vulnerabilities.</description></item>
-            /// <item><description><b>NO</b>: The image repository does not have vulnerabilities.</description></item>
+            /// <item><description><b>YES</b>: Yes.</description></item>
+            /// <item><description><b>NO</b>: No.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -237,7 +237,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public DescribeImageRepoDetailListResponseBodyPageInfo PageInfo { get; set; }
         public class DescribeImageRepoDetailListResponseBodyPageInfo : TeaModel {
             /// <summary>
-            /// <para>The number of entries returned on the current page in paging.</para>
+            /// <para>The number of entries returned on the current page in a paging query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -247,7 +247,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? Count { get; set; }
 
             /// <summary>
-            /// <para>The current page number in paging.</para>
+            /// <para>The current page number in a paging query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -257,7 +257,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? CurrentPage { get; set; }
 
             /// <summary>
-            /// <para>The maximum number of entries returned per page in paging.</para>
+            /// <para>The maximum number of entries returned per page in a paging query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -279,7 +279,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The ID of the request, which is a unique identifier generated by Alibaba Cloud for the request. You can use the ID to troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0B48AB3C-84FC-424D-A01D-B9270EF46038</para>

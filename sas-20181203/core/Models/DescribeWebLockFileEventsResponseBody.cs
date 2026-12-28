@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DescribeWebLockFileEventsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The page number of the returned page.</para>
+        /// <para>The page number of the current page displayed during paging in a paged query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>An array that consists of events on web tamper proofing returned.</para>
+        /// <para>The list of web tamper-proofing events.</para>
         /// </summary>
         [NameInMap("List")]
         [Validation(Required=false)]
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? Count { get; set; }
 
             /// <summary>
-            /// <para>The timestamp at which the event on web tamper proofing was first detected.</para>
+            /// <para>The timestamp when the event first occurred.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1657178400000</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? Ds { get; set; }
 
             /// <summary>
-            /// <para>The name of the event on web tamper proofing.</para>
+            /// <para>The name of the web tamper-proofing event.</para>
             /// 
             /// <b>Example:</b>
             /// <para>modify</para>
@@ -57,14 +57,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string EventName { get; set; }
 
             /// <summary>
-            /// <para>The status of the event on web tamper proofing. Valid values:</para>
+            /// <para>The status. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>1</b>: unhandled</description></item>
             /// <item><description><b>2</b>: ignored</description></item>
-            /// <item><description><b>4</b>: deprecated</description></item>
-            /// <item><description><b>8</b>: marked as false positive</description></item>
-            /// <item><description><b>10</b>: added to the whitelist</description></item>
-            /// <item><description><b>16</b>: handling</description></item>
+            /// <item><description><b>4</b>: offline</description></item>
+            /// <item><description><b>8</b>: false positive</description></item>
+            /// <item><description><b>10</b>: whitelisted</description></item>
+            /// <item><description><b>16</b>: processing</description></item>
             /// <item><description><b>32</b>: defended</description></item>
             /// <item><description><b>64</b>: invalid</description></item>
             /// <item><description><b>128</b>: deleted</description></item>
@@ -79,10 +79,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string EventStatus { get; set; }
 
             /// <summary>
-            /// <para>The prevention mode. Valid values:</para>
+            /// <para>The protection mode. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>audit</b>: Interception Mode</description></item>
-            /// <item><description><b>web_lock</b>: Alert Mode</description></item>
+            /// <item><description><b>audit</b>: Block Mode.</description></item>
+            /// <item><description><b>web_lock</b>: alert mode.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -93,7 +93,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string EventType { get; set; }
 
             /// <summary>
-            /// <para>The timestamp at which the event on web tamper proofing was last detected.</para>
+            /// <para>The timestamp when the event last occurred.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1657178400000</para>
@@ -103,7 +103,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? GmtEvent { get; set; }
 
             /// <summary>
-            /// <para>The ID of the event on web tamper proofing.</para>
+            /// <para>The event ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>3555953980</para>
@@ -113,7 +113,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? Id { get; set; }
 
             /// <summary>
-            /// <para>The name of the asset.</para>
+            /// <para>The name of the asset instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>sql-test-001</para>
@@ -123,7 +123,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string InstanceName { get; set; }
 
             /// <summary>
-            /// <para>The public IP address of the affected asset.</para>
+            /// <para>The public IP address of the affected asset instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>8.210.XX.XX</para>
@@ -133,7 +133,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string InternetIp { get; set; }
 
             /// <summary>
-            /// <para>The private IP address of the asset.</para>
+            /// <para>The private IP address of the current asset.</para>
             /// 
             /// <b>Example:</b>
             /// <para>172.25.XX.XX</para>
@@ -153,7 +153,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Ip { get; set; }
 
             /// <summary>
-            /// <para>The severity of the event on web tamper proofing. Valid values: <b>medium</b></para>
+            /// <para>The urgency level. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description><b>medium</b>: medium-risk</description></item>
+            /// </list>
             /// 
             /// <b>Example:</b>
             /// <para>medium</para>
@@ -173,7 +176,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Path { get; set; }
 
             /// <summary>
-            /// <para>The name of the process.</para>
+            /// <para>The process name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>python3.7</para>
@@ -183,7 +186,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string ProcessName { get; set; }
 
             /// <summary>
-            /// <para>The path to the process.</para>
+            /// <para>The process path.</para>
             /// 
             /// <b>Example:</b>
             /// <para>C:\Windows\explorer.exe</para>
@@ -193,14 +196,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string ProcessPath { get; set; }
 
             /// <summary>
-            /// <para>The status of the event on web tamper proofing. Valid values:</para>
+            /// <para>The status. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>1</b>: unhandled</description></item>
             /// <item><description><b>2</b>: ignored</description></item>
-            /// <item><description><b>4</b>: deprecated</description></item>
-            /// <item><description><b>8</b>: marked as false positive</description></item>
-            /// <item><description><b>10</b>: added to the whitelist</description></item>
-            /// <item><description><b>16</b>: handling</description></item>
+            /// <item><description><b>4</b>: offline</description></item>
+            /// <item><description><b>8</b>: false positive</description></item>
+            /// <item><description><b>10</b>: whitelisted</description></item>
+            /// <item><description><b>16</b>: processing</description></item>
             /// <item><description><b>32</b>: defended</description></item>
             /// <item><description><b>64</b>: invalid</description></item>
             /// <item><description><b>128</b>: deleted</description></item>
@@ -215,7 +218,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The UUID of the asset.</para>
+            /// <para>The UUID of the asset instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>49e25e0f-bb51-4a5a-a1b3-13a4ddaa****</para>
@@ -227,7 +230,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The number of entries returned per page.</para>
+        /// <para>The maximum number of entries displayed per page during paging in a paged query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -237,7 +240,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request, which is used to locate and troubleshoot issues.</para>
+        /// <para>The ID of the request, which is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot and locate issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>79CFF74D-E967-5407-8A78-EE03B925FDAA</para>
@@ -247,7 +250,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of events on web tamper proofing returned.</para>
+        /// <para>The total number of web tamper-proofing events.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>

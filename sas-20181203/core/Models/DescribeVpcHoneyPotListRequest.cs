@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DescribeVpcHoneyPotListRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies the page number of the current page during paging for a paged query.</para>
+        /// <para>The paging parameter that specifies the page number of the current page in a paged query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>
@@ -34,9 +34,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public bool? HoneyPotExistence { get; set; }
 
         /// <summary>
-        /// <para>Specifies the maximum number of entries to return on each page during paging for a paged query. Default value: 20. If this parameter is left empty, 20 entries are returned by default.</para>
+        /// <para>The paging parameter that specifies the maximum number of entries to return on each page in a paged query. Default value: 20. If you leave this parameter empty, 20 entries are returned by default.</para>
         /// <remarks>
-        /// <para>Specify a value for PageSize.</para>
+        /// <para>Do not leave the PageSize parameter empty.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -46,12 +46,21 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [Validation(Required=false)]
         public int? PageSize { get; set; }
 
+        /// <summary>
+        /// <para>The ID of the member accounts in the folder (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
         [NameInMap("ResourceDirectoryAccountId")]
         [Validation(Required=false)]
         public long? ResourceDirectoryAccountId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the VPC where the honeypot instance resides.</para>
+        /// <para>The ID of the VPC where the honeypot instance to be queried resides.</para>
         /// <remarks>
         /// <para>You can call the <a href="~~DescribeVpcList~~">DescribeVpcList</a> operation to obtain the VPC ID.</para>
         /// </remarks>
@@ -64,7 +73,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string VpcId { get; set; }
 
         /// <summary>
-        /// <para>The name of the VPC where the honeypot instance resides.</para>
+        /// <para>The name of the VPC where the honeypot instance to be queried resides.</para>
         /// <remarks>
         /// <para>You can call the <a href="~~DescribeVpcList~~">DescribeVpcList</a> operation to obtain the VPC name.</para>
         /// </remarks>
@@ -77,7 +86,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string VpcName { get; set; }
 
         /// <summary>
-        /// <para>The region ID of the VPC where the honeypot instance resides.</para>
+        /// <para>The region ID of the VPC where the honeypot instance to be queried resides.</para>
         /// <remarks>
         /// <para>You can call the <a href="~~DescribeVpcList~~">DescribeVpcList</a> operation to obtain the region ID of the VPC.</para>
         /// </remarks>

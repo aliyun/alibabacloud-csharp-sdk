@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public DescribeSyncAssetTaskListResponseBodyPageInfo PageInfo { get; set; }
         public class DescribeSyncAssetTaskListResponseBodyPageInfo : TeaModel {
             /// <summary>
-            /// <para>The number of IDC scan tasks on the current page.</para>
+            /// <para>The number of IDC scan tasks displayed on the current page.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? Count { get; set; }
 
             /// <summary>
-            /// <para>The current page number during paging in a paged query.</para>
+            /// <para>The current page number during paging for a paged query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? CurrentPage { get; set; }
 
             /// <summary>
-            /// <para>The number of IDC scan nodes returned per page in a paged query. Default value: 20, which indicates that 20 configurations for automatically fixable vulnerabilities are displayed on each page during paging.</para>
+            /// <para>The number of IDC scan nodes returned per page during paging for a paged query. Default value: 20, which indicates that 20 auto-fixable vulnerability configurations are displayed on each page.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -76,7 +76,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public List<DescribeSyncAssetTaskListResponseBodyTaskRecords> TaskRecords { get; set; }
         public class DescribeSyncAssetTaskListResponseBodyTaskRecords : TeaModel {
             /// <summary>
-            /// <para>The number of assets discovered by the task.</para>
+            /// <para>The number of assets discovered by this task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>100</para>
@@ -106,7 +106,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? ProcessRate { get; set; }
 
             /// <summary>
-            /// <para>The ID of the root task.</para>
+            /// <para>The root task ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>73c392f9c505129a257472a3f911d65d</para>
@@ -126,7 +126,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? TaskEndTime { get; set; }
 
             /// <summary>
-            /// <para>The name of the task.</para>
+            /// <para>The task name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>IDC_PROBE_SCAN-1.1.1..124-lse_ubuntu_test1</para>
@@ -136,7 +136,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string TaskName { get; set; }
 
             /// <summary>
-            /// <para>The actual start timestamp of the task, in milliseconds.</para>
+            /// <para>The actual start timestamp of the task. Unit: milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1633746651715</para>
@@ -164,7 +164,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string TaskStatus { get; set; }
 
             /// <summary>
-            /// <para>The type of the task. The value is fixed as <b>IDC_PROBE_SCAN</b>, which indicates an IDC scan task.</para>
+            /// <para>The task type. The value is fixed as <b>IDC_PROBE_SCAN</b>, which indicates an IDC scan task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>IDC_PROBE_SCAN</para>

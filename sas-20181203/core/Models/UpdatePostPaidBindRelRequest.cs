@@ -12,8 +12,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>Specifies whether to enable automatic binding for newly added assets. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>0</b>: Disable.</description></item>
-        /// <item><description><b>1</b>: Enable.</description></item>
+        /// <item><description><b>0</b>: Disabled.</description></item>
+        /// <item><description><b>1</b>: Enabled.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? AutoBind { get; set; }
 
         /// <summary>
-        /// <para>Specifies the protection edition to automatically bind to newly added assets. Valid values:</para>
+        /// <para>The edition to automatically bind to newly added assets. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>1</b>: Free Edition </description></item>
         /// <item><description><b>3</b>: Enterprise Edition</description></item>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? AutoBindVersion { get; set; }
 
         /// <summary>
-        /// <para>Specifies the action parameters for the binding operation.</para>
+        /// <para>The action parameters for binding.</para>
         /// </summary>
         [NameInMap("BindAction")]
         [Validation(Required=false)]
@@ -62,7 +62,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public bool? BindAll { get; set; }
 
             /// <summary>
-            /// <para>Specifies the type of free quota used for the binding action.</para>
+            /// <para>The type of free quota used for the binding action.</para>
             /// 
             /// <b>Example:</b>
             /// <para>freeEnterprise</para>
@@ -72,14 +72,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string FreeType { get; set; }
 
             /// <summary>
-            /// <para>Specifies the list of server UUIDs.</para>
+            /// <para>The list of server UUIDs.</para>
             /// </summary>
             [NameInMap("UuidList")]
             [Validation(Required=false)]
             public List<string> UuidList { get; set; }
 
             /// <summary>
-            /// <para>Specifies the Security Center protection edition to bind. Valid values:  </para>
+            /// <para>The Security Center protection edition to bind. Valid values:  </para>
             /// <list type="bullet">
             /// <item><description><b>1</b>: Free Edition </description></item>
             /// <item><description><b>3</b>: Enterprise Edition</description></item>
@@ -98,7 +98,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The client token that is used to ensure the idempotence of the request. Different requests must use different tokens. The token can contain only ASCII characters and cannot exceed 64 characters in length.</para>
+        /// <para>The client token that is used to ensure the idempotence of the request. You can use different tokens for different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</para>
         /// 
         /// <b>Example:</b>
         /// <para>02fb3da4-130e-11e9-8e44-0016e04115b</para>
@@ -108,14 +108,19 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to perform a dry run on the request. true: performs a dry run and does not perform the actual operation. false: performs the actual operation. Default value: false.</para>
+        /// <para>Specifies whether to perform a dry run on the request. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>true: performs a dry run only and does not perform the actual operation.</description></item>
+        /// <item><description>false: performs the actual operation.
+        /// Default value: false.</description></item>
+        /// </list>
         /// </summary>
         [NameInMap("DryRun")]
         [Validation(Required=false)]
         public bool? DryRun { get; set; }
 
         /// <summary>
-        /// <para>Specifies the abbreviated name of the cloud service. Valid values:</para>
+        /// <para>The abbreviation of the cloud service. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>sas</b>: Security Center</description></item>
         /// </list>
@@ -126,6 +131,19 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [NameInMap("ProductCode")]
         [Validation(Required=false)]
         public string ProductCode { get; set; }
+
+        /// <summary>
+        /// <para>The ID of the member account in the resource directory. The ID is an Alibaba Cloud account ID.</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
 
         /// <summary>
         /// <para>Specifies whether to forcibly upgrade the edition.</para>

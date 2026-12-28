@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class UpdateStrictEventNameRequest : TeaModel {
         /// <summary>
-        /// <para>The list of strict mode alerts to be updated. This is a full list. Strict mode alerts not included in this list will be subjected to the opposite operation.</para>
+        /// <para>The list of strict mode alerts to be modified. This is a full list. Strict mode alerts not included in the list will be subjected to the opposite operation.</para>
         /// <remarks>
-        /// <h2>You can call <a href="~~DescribeStrictEventName~~">DescribeStrictEventName</a> to obtain the list of all strict mode alerts.</h2>
+        /// <h2>You can call the <a href="~~DescribeStrictEventName~~">DescribeStrictEventName</a> operation to obtain the list of all strict mode alerts.</h2>
         /// </remarks>
         /// </summary>
         [NameInMap("EventNameList")]
@@ -22,8 +22,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>Specifies the language of the request and response. Default value: <b>zh</b>. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>zh</b>: Chinese.</description></item>
-        /// <item><description><b>en</b>: English.</description></item>
+        /// <item><description><b>zh</b>: Chinese</description></item>
+        /// <item><description><b>en</b>: English</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>Specifies the action to perform on the alerts. Valid values:</para>
+        /// <para>The action operator for the rule. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><em>on</em>: enables alerts.</description></item>
         /// <item><description><em>off</em>: disables alerts.</description></item>
@@ -49,6 +49,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Operator { get; set; }
 
         /// <summary>
+        /// <para>The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID.</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain the value of this parameter.</para>
+        /// </remarks>
+        /// 
         /// <b>Example:</b>
         /// <para>1766185894104675</para>
         /// </summary>

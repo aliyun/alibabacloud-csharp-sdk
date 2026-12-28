@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string AssetSelectionType { get; set; }
 
             /// <summary>
-            /// <para>The number of days after the model is initially created before learning ends.</para>
+            /// <para>The number of days the model continues to learn after it is initially created.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? DurationDaysAfterInit { get; set; }
 
             /// <summary>
-            /// <para>The number of days after which the model ends when no new processes are added.</para>
+            /// <para>The number of days after which the model stops if no new processes are added.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public ListUnknownThreatDetectStrategyResponseBodyPageInfo PageInfo { get; set; }
         public class ListUnknownThreatDetectStrategyResponseBodyPageInfo : TeaModel {
             /// <summary>
-            /// <para>The number of entries on the current page.</para>
+            /// <para>The number of entries returned on the current page.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -110,7 +110,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? Count { get; set; }
 
             /// <summary>
-            /// <para>The page number of the current page in a paged query. This is used for paging.</para>
+            /// <para>The page number of the current page when paging in a paged query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -120,7 +120,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? CurrentPage { get; set; }
 
             /// <summary>
-            /// <para>The maximum number of entries per page in a paged query. This is used for paging.</para>
+            /// <para>The maximum number of entries returned per page when paging in a paged query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>

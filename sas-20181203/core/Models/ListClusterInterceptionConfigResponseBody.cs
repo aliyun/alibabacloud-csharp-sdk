@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ListClusterInterceptionConfigResponseBody : TeaModel {
         /// <summary>
-        /// <para>The cluster configurations.</para>
+        /// <para>The list of cluster configuration information.</para>
         /// </summary>
         [NameInMap("ClusterConfigList")]
         [Validation(Required=false)]
@@ -19,10 +19,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The status of the container firewall for the cluster. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>-1</b>: unknown</description></item>
-            /// <item><description><b>0</b>: abnormal</description></item>
-            /// <item><description><b>1</b>: normal</description></item>
-            /// <item><description><b>2</b>: normal and pending confirmation</description></item>
+            /// <item><description><b>-1</b>: Unknown.</description></item>
+            /// <item><description><b>0</b>: Abnormal.</description></item>
+            /// <item><description><b>1</b>: Normal.</description></item>
+            /// <item><description><b>2</b>: Normal and pending confirmation.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -53,13 +53,13 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string ClusterName { get; set; }
 
             /// <summary>
-            /// <para>The cluster type. Valid values:</para>
+            /// <para>The type of the cluster. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>ManagedKubernetes</b>: managed Kubernetes cluster</description></item>
-            /// <item><description><b>NotManagedKubernetes</b>: unmanaged Kubernetes cluster</description></item>
-            /// <item><description><b>PrivateKubernetes</b>: private cluster</description></item>
-            /// <item><description><b>kubernetes</b>: dedicated Kubernetes cluster</description></item>
-            /// <item><description><b>ask</b>: dedicated ASK cluster</description></item>
+            /// <item><description><b>ManagedKubernetes</b>: Managed Kubernetes cluster.</description></item>
+            /// <item><description><b>NotManagedKubernetes</b>: Unmanaged Kubernetes cluster.</description></item>
+            /// <item><description><b>PrivateKubernetes</b>: Private cluster.</description></item>
+            /// <item><description><b>kubernetes</b>: Dedicated Kubernetes cluster.</description></item>
+            /// <item><description><b>ask</b>: Dedicated ASK cluster.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -72,8 +72,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The status of the rule interception switch. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>0</b>: disabled</description></item>
-            /// <item><description><b>1</b>: enabled</description></item>
+            /// <item><description><b>0</b>: Disabled.</description></item>
+            /// <item><description><b>1</b>: Enabled.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -94,7 +94,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? OpenRuleCount { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the container firewall is supported.</para>
+            /// <para>Specifies whether the container firewall is supported.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -116,14 +116,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The page information during paging in a paged query.</para>
+        /// <para>The paging information for a paged query.</para>
         /// </summary>
         [NameInMap("PageInfo")]
         [Validation(Required=false)]
         public ListClusterInterceptionConfigResponseBodyPageInfo PageInfo { get; set; }
         public class ListClusterInterceptionConfigResponseBodyPageInfo : TeaModel {
             /// <summary>
-            /// <para>The number of cluster interception rules on the current page.</para>
+            /// <para>The number of cluster interception rules returned on the current page.</para>
             /// 
             /// <b>Example:</b>
             /// <para>11</para>
@@ -133,7 +133,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? Count { get; set; }
 
             /// <summary>
-            /// <para>The current page number during paging in a paged query.</para>
+            /// <para>The current page number during paging for a paged query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -143,7 +143,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? CurrrentPage { get; set; }
 
             /// <summary>
-            /// <para>The number of cluster interception rules displayed per page during paging in a paged query.</para>
+            /// <para>The number of cluster interception rules returned per page during paging for a paged query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -153,7 +153,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? PageSize { get; set; }
 
             /// <summary>
-            /// <para>The total number of cluster interception rules.</para>
+            /// <para>The total number of cluster interception rules returned.</para>
             /// 
             /// <b>Example:</b>
             /// <para>11</para>
@@ -165,7 +165,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request. The ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>49FDE92F-A0B8-56CC-B7A8-23B17646****</para>

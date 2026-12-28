@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DescribePropertyScaItemRequest : TeaModel {
         /// <summary>
-        /// <para>The type of Asset Fingerprints to query. Default value: <b>sca</b>. Valid values:</para>
+        /// <para>Specifies the type of asset fingerprint to query. Default value: <b>sca</b>. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>sca</b>: middleware</description></item>
         /// <item><description><b>sca_database</b>: database</description></item>
         /// <item><description><b>sca_web</b>: web service</description></item>
         /// </list>
         /// <remarks>
-        /// <para>If you do not specify the Settings for this parameter, the default value <b>sca</b> is used, which indicates that middleware Asset Fingerprints information is queried.</para>
+        /// <para>If you do not specify this parameter, the default value <b>sca</b> is used, which indicates that middleware in Asset Fingerprints is queried.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -28,7 +28,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Biz { get; set; }
 
         /// <summary>
-        /// <para>The number of the page to return. Default value: <b>1</b>.</para>
+        /// <para>Specifies the page number of the page to return. Default value: <b>1</b>, which indicates the first page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -40,8 +40,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>Specifies whether to forcibly refresh the data to be queried. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: Forcibly refreshes the data.</description></item>
-        /// <item><description><b>false</b>: Does not forcibly refresh the data.</description></item>
+        /// <item><description><b>true</b>: forcibly refreshes the data.</description></item>
+        /// <item><description><b>false</b>: does not forcibly refresh the data.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -66,9 +66,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries to return on each page during paging in a paged query.</para>
+        /// <para>Specifies the maximum number of entries to return on each page in a paged query.</para>
         /// <remarks>
-        /// <para>Do not leave PageSize empty.</para>
+        /// <para>We recommend that you specify a value for PageSize during paging.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -78,15 +78,24 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [Validation(Required=false)]
         public int? PageSize { get; set; }
 
+        /// <summary>
+        /// <para>The ID of the member accounts in the resource folder (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
         [NameInMap("ResourceDirectoryAccountId")]
         [Validation(Required=false)]
         public long? ResourceDirectoryAccountId { get; set; }
 
         /// <summary>
-        /// <para>The content to query. The content you need to enter varies based on the value of <b>SearchItem</b>:</para>
+        /// <para>Specifies the search content. You must enter different search content based on the value of <b>SearchItem</b>:</para>
         /// <list type="bullet">
-        /// <item><description>If <b>SearchItem</b> is set to <b>name</b>, enter the name of the asset fingerprint.</description></item>
-        /// <item><description>If <b>SearchItem</b> is set to <b>type</b>, select the type of the asset fingerprint to query. Valid values:   <list type="bullet">
+        /// <item><description>If <b>SearchItem</b> is set to <b>name</b>, you must enter the name of the asset fingerprint.</description></item>
+        /// <item><description>If <b>SearchItem</b> is set to <b>type</b>, you must select the type of the asset fingerprint to query. Valid values:   <list type="bullet">
         /// <item><description><b>system_service</b>: system service</description></item>
         /// <item><description><b>software_library</b>: software library</description></item>
         /// <item><description><b>docker_component</b>: container component</description></item>
@@ -98,7 +107,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// </description></item>
         /// </list>
         /// <remarks>
-        /// <para>The <b>SearchItem</b> and <b>SearchInfo</b> parameters must be used together. By specifying both parameters (specifying only one is invalid), you can view all data of asset fingerprints with a specified name or type.</para>
+        /// <para>You must use <b>SearchItem</b> and <b>SearchInfo</b> together. By specifying both parameters, you can view all data of Asset Fingerprints that match the specified name or type. Specifying only one of the parameters does not take effect.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -109,13 +118,13 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string SearchInfo { get; set; }
 
         /// <summary>
-        /// <para>The type of the search condition. Valid values:</para>
+        /// <para>Specifies the type of the search condition. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>name</b>: the name of the middleware, database, or web service.</description></item>
         /// <item><description><b>type</b>: the type of the middleware, database, or web service.</description></item>
         /// </list>
         /// <remarks>
-        /// <para>The <b>SearchItem</b> and <b>SearchInfo</b> parameters must be used together. By specifying both parameters (specifying only one is invalid), you can view all data of asset fingerprints with a specified name or type.</para>
+        /// <para>You must use <b>SearchItem</b> and <b>SearchInfo</b> together. By specifying both parameters, you can view all data of Asset Fingerprints that match the specified name or type. Specifying only one of the parameters does not take effect.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
