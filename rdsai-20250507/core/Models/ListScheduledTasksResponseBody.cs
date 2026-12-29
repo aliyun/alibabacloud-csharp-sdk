@@ -70,25 +70,32 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             /// <para>The description of the inspection.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Automatically inspects ApsaraDB RDS instances in the production environment at 02:00 every day</para>
+            /// <para>Automatically inspect production ApsaraDB RDS instances at 2:00 AM every day</para>
             /// </summary>
             [NameInMap("Description")]
             [Validation(Required=false)]
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>The new inspection frequency. Separate multiple values with commas (,). Default value: DAILY. Valid values:</para>
+            /// <para>Indicates whether the scheduled inspection is enabled. A value of false indicates that the inspection is paused.</para>
+            /// </summary>
+            [NameInMap("Enabled")]
+            [Validation(Required=false)]
+            public bool? Enabled { get; set; }
+
+            /// <summary>
+            /// <para>The inspection frequency. Separate multiple values with commas (,). Default value: DAILY. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>DAILY: every day</description></item>
-            /// <item><description>Monday: Monday</description></item>
-            /// <item><description>Tuesday: Tuesday</description></item>
-            /// <item><description>Wednesday: Wednesday</description></item>
-            /// <item><description>Thursday: Thursday</description></item>
-            /// <item><description>Friday: Friday</description></item>
-            /// <item><description>Saturday: Saturday</description></item>
-            /// <item><description>Sunday: Sunday</description></item>
+            /// <item><description>DAILY: Every day.</description></item>
+            /// <item><description>Monday: Monday.</description></item>
+            /// <item><description>Tuesday: Tuesday.</description></item>
+            /// <item><description>Wednesday: Wednesday.</description></item>
+            /// <item><description>Thursday: Thursday.</description></item>
+            /// <item><description>Friday: Friday.</description></item>
+            /// <item><description>Saturday: Saturday.</description></item>
+            /// <item><description>Sunday: Sunday.</description></item>
             /// </list>
-            /// <h3>Note: DAILY overrides the days of the week. For example, if you specify DAILY,Monday, the backend uses DAILY as the inspection frequency.</h3>
+            /// <h3>Note: DAILY overrides specific days of the week. For example, if you specify DAILY,Monday, the system uses DAILY as the inspection frequency.</h3>
             /// 
             /// <b>Example:</b>
             /// <para>Monday</para>
@@ -138,7 +145,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             public string RegionId { get; set; }
 
             /// <summary>
-            /// <para>The language used for the report. zh-CN indicates Simplified Chinese, zh-TW indicates Traditional Chinese, en-US indicates English, and ja-JP indicates Japanese.</para>
+            /// <para>The language of the report. zh-CN indicates Simplified Chinese, zh-TW indicates Traditional Chinese, en-US indicates English, and ja-JP indicates Japanese.</para>
             /// 
             /// <b>Example:</b>
             /// <para>zh-CN</para>

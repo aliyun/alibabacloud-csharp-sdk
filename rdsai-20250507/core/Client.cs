@@ -1906,8 +1906,8 @@ namespace AlibabaCloud.SDK.RdsAi20250507
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Write operations support idempotence via ClientToken. If ClientToken is not provided, the backend generates one automatically. Target is an implicit concept — you only need to provide KnowledgeBaseId, and the backend automatically creates or matches the Target.
-        /// On success, the response returns the complete information of the created object. The Id field is active and can be used for subsequent queries or updates.</para>
+        /// <para>You can pass a ClientToken for write operations to ensure idempotence. If not provided, the backend automatically generates one. Target is an implicit concept. To invoke the operation, you only need to pass the KnowledgeBaseId, and the backend performs automatic creation or matching of the Target.
+        /// Upon successful creation, the complete information of the created object is returned, where the Id is active for subsequent queries or updates.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -1925,18 +1925,34 @@ namespace AlibabaCloud.SDK.RdsAi20250507
             AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
             CreateContextDatabaseSyncJobShrinkRequest request = new CreateContextDatabaseSyncJobShrinkRequest();
             AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.CustomMetadataMapping))
+            {
+                request.CustomMetadataMappingShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.CustomMetadataMapping, "CustomMetadataMapping", "json");
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Filters))
             {
                 request.FiltersShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Filters, "Filters", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.JobConfig))
+            {
+                request.JobConfigShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.JobConfig, "JobConfig", "json");
             }
             Dictionary<string, object> query = new Dictionary<string, object>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
             {
                 query["ClientToken"] = request.ClientToken;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CustomMetadataMappingShrink))
+            {
+                query["CustomMetadataMapping"] = request.CustomMetadataMappingShrink;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FiltersShrink))
             {
                 query["Filters"] = request.FiltersShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.JobConfigShrink))
+            {
+                query["JobConfig"] = request.JobConfigShrink;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.KnowledgeBaseId))
             {
@@ -1992,8 +2008,8 @@ namespace AlibabaCloud.SDK.RdsAi20250507
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Write operations support idempotence via ClientToken. If ClientToken is not provided, the backend generates one automatically. Target is an implicit concept — you only need to provide KnowledgeBaseId, and the backend automatically creates or matches the Target.
-        /// On success, the response returns the complete information of the created object. The Id field is active and can be used for subsequent queries or updates.</para>
+        /// <para>You can pass a ClientToken for write operations to ensure idempotence. If not provided, the backend automatically generates one. Target is an implicit concept. To invoke the operation, you only need to pass the KnowledgeBaseId, and the backend performs automatic creation or matching of the Target.
+        /// Upon successful creation, the complete information of the created object is returned, where the Id is active for subsequent queries or updates.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -2011,18 +2027,34 @@ namespace AlibabaCloud.SDK.RdsAi20250507
             AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
             CreateContextDatabaseSyncJobShrinkRequest request = new CreateContextDatabaseSyncJobShrinkRequest();
             AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.CustomMetadataMapping))
+            {
+                request.CustomMetadataMappingShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.CustomMetadataMapping, "CustomMetadataMapping", "json");
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Filters))
             {
                 request.FiltersShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Filters, "Filters", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.JobConfig))
+            {
+                request.JobConfigShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.JobConfig, "JobConfig", "json");
             }
             Dictionary<string, object> query = new Dictionary<string, object>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
             {
                 query["ClientToken"] = request.ClientToken;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CustomMetadataMappingShrink))
+            {
+                query["CustomMetadataMapping"] = request.CustomMetadataMappingShrink;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FiltersShrink))
             {
                 query["Filters"] = request.FiltersShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.JobConfigShrink))
+            {
+                query["JobConfig"] = request.JobConfigShrink;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.KnowledgeBaseId))
             {
@@ -2078,8 +2110,8 @@ namespace AlibabaCloud.SDK.RdsAi20250507
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Write operations support idempotence via ClientToken. If ClientToken is not provided, the backend generates one automatically. Target is an implicit concept — you only need to provide KnowledgeBaseId, and the backend automatically creates or matches the Target.
-        /// On success, the response returns the complete information of the created object. The Id field is active and can be used for subsequent queries or updates.</para>
+        /// <para>You can pass a ClientToken for write operations to ensure idempotence. If not provided, the backend automatically generates one. Target is an implicit concept. To invoke the operation, you only need to pass the KnowledgeBaseId, and the backend performs automatic creation or matching of the Target.
+        /// Upon successful creation, the complete information of the created object is returned, where the Id is active for subsequent queries or updates.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2102,8 +2134,8 @@ namespace AlibabaCloud.SDK.RdsAi20250507
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Write operations support idempotence via ClientToken. If ClientToken is not provided, the backend generates one automatically. Target is an implicit concept — you only need to provide KnowledgeBaseId, and the backend automatically creates or matches the Target.
-        /// On success, the response returns the complete information of the created object. The Id field is active and can be used for subsequent queries or updates.</para>
+        /// <para>You can pass a ClientToken for write operations to ensure idempotence. If not provided, the backend automatically generates one. Target is an implicit concept. To invoke the operation, you only need to pass the KnowledgeBaseId, and the backend performs automatic creation or matching of the Target.
+        /// Upon successful creation, the complete information of the created object is returned, where the Id is active for subsequent queries or updates.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9977,7 +10009,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of an import job.</para>
+        /// <para>Retrieves the details of an import task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -10028,7 +10060,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of an import job.</para>
+        /// <para>Retrieves the details of an import task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -10079,7 +10111,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of an import job.</para>
+        /// <para>Retrieves the details of an import task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -10102,7 +10134,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of an import job.</para>
+        /// <para>Retrieves the details of an import task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -13866,7 +13898,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The list API returns paginated results by default. Page and PageSize are optional parameters.
+        /// <para>By default, the list operation returns paginated results. Page and PageSize are optional parameters.
         /// The Data list field in the response is returned as an array, and Total indicates the total number of matching entries.</para>
         /// </description>
         /// 
@@ -13926,7 +13958,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The list API returns paginated results by default. Page and PageSize are optional parameters.
+        /// <para>By default, the list operation returns paginated results. Page and PageSize are optional parameters.
         /// The Data list field in the response is returned as an array, and Total indicates the total number of matching entries.</para>
         /// </description>
         /// 
@@ -13986,7 +14018,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The list API returns paginated results by default. Page and PageSize are optional parameters.
+        /// <para>By default, the list operation returns paginated results. Page and PageSize are optional parameters.
         /// The Data list field in the response is returned as an array, and Total indicates the total number of matching entries.</para>
         /// </description>
         /// 
@@ -14010,7 +14042,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The list API returns paginated results by default. Page and PageSize are optional parameters.
+        /// <para>By default, the list operation returns paginated results. Page and PageSize are optional parameters.
         /// The Data list field in the response is returned as an array, and Total indicates the total number of matching entries.</para>
         /// </description>
         /// 
@@ -14169,12 +14201,12 @@ namespace AlibabaCloud.SDK.RdsAi20250507
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the run records.</para>
+        /// <para>Lists run records.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>By default, the list operation returns paginated results. Page and PageSize are optional parameters. A run record is a list of RunItems, which displays the processing results of each document in an import run.
+        /// <para>The list operation returns paginated results by default. Page and PageSize are optional parameters. A run record is a list of RunItems that shows the processing results of each document in an import run.
         /// The Data list field in the response is returned as an array, and Total indicates the total number of entries that meet the conditions.</para>
         /// </description>
         /// 
@@ -14229,12 +14261,12 @@ namespace AlibabaCloud.SDK.RdsAi20250507
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the run records.</para>
+        /// <para>Lists run records.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>By default, the list operation returns paginated results. Page and PageSize are optional parameters. A run record is a list of RunItems, which displays the processing results of each document in an import run.
+        /// <para>The list operation returns paginated results by default. Page and PageSize are optional parameters. A run record is a list of RunItems that shows the processing results of each document in an import run.
         /// The Data list field in the response is returned as an array, and Total indicates the total number of entries that meet the conditions.</para>
         /// </description>
         /// 
@@ -14289,12 +14321,12 @@ namespace AlibabaCloud.SDK.RdsAi20250507
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the run records.</para>
+        /// <para>Lists run records.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>By default, the list operation returns paginated results. Page and PageSize are optional parameters. A run record is a list of RunItems, which displays the processing results of each document in an import run.
+        /// <para>The list operation returns paginated results by default. Page and PageSize are optional parameters. A run record is a list of RunItems that shows the processing results of each document in an import run.
         /// The Data list field in the response is returned as an array, and Total indicates the total number of entries that meet the conditions.</para>
         /// </description>
         /// 
@@ -14313,12 +14345,12 @@ namespace AlibabaCloud.SDK.RdsAi20250507
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the run records.</para>
+        /// <para>Lists run records.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>By default, the list operation returns paginated results. Page and PageSize are optional parameters. A run record is a list of RunItems, which displays the processing results of each document in an import run.
+        /// <para>The list operation returns paginated results by default. Page and PageSize are optional parameters. A run record is a list of RunItems that shows the processing results of each document in an import run.
         /// The Data list field in the response is returned as an array, and Total indicates the total number of entries that meet the conditions.</para>
         /// </description>
         /// 
@@ -14510,8 +14542,8 @@ namespace AlibabaCloud.SDK.RdsAi20250507
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The list API returns paginated results by default. Page and PageSize are optional parameters.
-        /// The Data list field in the response is returned as an array, and Total indicates the total number of matching entries.</para>
+        /// <para>By default, the list API returns paginated results. Page and PageSize are optional parameters.
+        /// The Data list field in the response is returned as an array. Total indicates the total number of entries that meet the conditions.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14570,8 +14602,8 @@ namespace AlibabaCloud.SDK.RdsAi20250507
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The list API returns paginated results by default. Page and PageSize are optional parameters.
-        /// The Data list field in the response is returned as an array, and Total indicates the total number of matching entries.</para>
+        /// <para>By default, the list API returns paginated results. Page and PageSize are optional parameters.
+        /// The Data list field in the response is returned as an array. Total indicates the total number of entries that meet the conditions.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14630,8 +14662,8 @@ namespace AlibabaCloud.SDK.RdsAi20250507
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The list API returns paginated results by default. Page and PageSize are optional parameters.
-        /// The Data list field in the response is returned as an array, and Total indicates the total number of matching entries.</para>
+        /// <para>By default, the list API returns paginated results. Page and PageSize are optional parameters.
+        /// The Data list field in the response is returned as an array. Total indicates the total number of entries that meet the conditions.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14654,8 +14686,8 @@ namespace AlibabaCloud.SDK.RdsAi20250507
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The list API returns paginated results by default. Page and PageSize are optional parameters.
-        /// The Data list field in the response is returned as an array, and Total indicates the total number of matching entries.</para>
+        /// <para>By default, the list API returns paginated results. Page and PageSize are optional parameters.
+        /// The Data list field in the response is returned as an array. Total indicates the total number of entries that meet the conditions.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15737,7 +15769,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of basic information about all inspection configurations for a specified user ID.</para>
+        /// <para>Queries a list of basic information for all inspection configurations under a specified user ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15787,7 +15819,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of basic information about all inspection configurations for a specified user ID.</para>
+        /// <para>Queries a list of basic information for all inspection configurations under a specified user ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15837,7 +15869,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of basic information about all inspection configurations for a specified user ID.</para>
+        /// <para>Queries a list of basic information for all inspection configurations under a specified user ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15855,7 +15887,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of basic information about all inspection configurations for a specified user ID.</para>
+        /// <para>Queries a list of basic information for all inspection configurations under a specified user ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18002,6 +18034,10 @@ namespace AlibabaCloud.SDK.RdsAi20250507
             {
                 query["Description"] = request.Description;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Enabled))
+            {
+                query["Enabled"] = request.Enabled;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Frequency))
             {
                 query["Frequency"] = request.Frequency;
@@ -18079,6 +18115,10 @@ namespace AlibabaCloud.SDK.RdsAi20250507
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Description))
             {
                 query["Description"] = request.Description;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Enabled))
+            {
+                query["Enabled"] = request.Enabled;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Frequency))
             {
@@ -21222,7 +21262,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For write operations, you can pass in a ClientToken to ensure idempotency. If it is not provided, the backend automatically generates one. Target is an implicit concept. The invoker only needs to pass in the KnowledgeBaseId, and the backend performs automatic creation or matching of the target.</para>
+        /// <para>For write operations, you can pass ClientToken to ensure idempotence. If it is not passed, the backend automatically generates one. Target is an implicit concept. The invoker only needs to pass KnowledgeBaseId, and the backend performs automatic creation or matching of the Target.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -21240,14 +21280,26 @@ namespace AlibabaCloud.SDK.RdsAi20250507
             AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
             UpdateContextDatabaseSyncJobShrinkRequest request = new UpdateContextDatabaseSyncJobShrinkRequest();
             AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.CustomMetadataMapping))
+            {
+                request.CustomMetadataMappingShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.CustomMetadataMapping, "CustomMetadataMapping", "json");
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Filters))
             {
                 request.FiltersShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Filters, "Filters", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.JobConfig))
+            {
+                request.JobConfigShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.JobConfig, "JobConfig", "json");
             }
             Dictionary<string, object> query = new Dictionary<string, object>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
             {
                 query["ClientToken"] = request.ClientToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CustomMetadataMappingShrink))
+            {
+                query["CustomMetadataMapping"] = request.CustomMetadataMappingShrink;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Enabled))
             {
@@ -21256,6 +21308,10 @@ namespace AlibabaCloud.SDK.RdsAi20250507
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FiltersShrink))
             {
                 query["Filters"] = request.FiltersShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.JobConfigShrink))
+            {
+                query["JobConfig"] = request.JobConfigShrink;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.JobId))
             {
@@ -21303,7 +21359,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For write operations, you can pass in a ClientToken to ensure idempotency. If it is not provided, the backend automatically generates one. Target is an implicit concept. The invoker only needs to pass in the KnowledgeBaseId, and the backend performs automatic creation or matching of the target.</para>
+        /// <para>For write operations, you can pass ClientToken to ensure idempotence. If it is not passed, the backend automatically generates one. Target is an implicit concept. The invoker only needs to pass KnowledgeBaseId, and the backend performs automatic creation or matching of the Target.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -21321,14 +21377,26 @@ namespace AlibabaCloud.SDK.RdsAi20250507
             AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
             UpdateContextDatabaseSyncJobShrinkRequest request = new UpdateContextDatabaseSyncJobShrinkRequest();
             AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.CustomMetadataMapping))
+            {
+                request.CustomMetadataMappingShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.CustomMetadataMapping, "CustomMetadataMapping", "json");
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Filters))
             {
                 request.FiltersShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Filters, "Filters", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.JobConfig))
+            {
+                request.JobConfigShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.JobConfig, "JobConfig", "json");
             }
             Dictionary<string, object> query = new Dictionary<string, object>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
             {
                 query["ClientToken"] = request.ClientToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CustomMetadataMappingShrink))
+            {
+                query["CustomMetadataMapping"] = request.CustomMetadataMappingShrink;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Enabled))
             {
@@ -21337,6 +21405,10 @@ namespace AlibabaCloud.SDK.RdsAi20250507
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FiltersShrink))
             {
                 query["Filters"] = request.FiltersShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.JobConfigShrink))
+            {
+                query["JobConfig"] = request.JobConfigShrink;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.JobId))
             {
@@ -21384,7 +21456,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For write operations, you can pass in a ClientToken to ensure idempotency. If it is not provided, the backend automatically generates one. Target is an implicit concept. The invoker only needs to pass in the KnowledgeBaseId, and the backend performs automatic creation or matching of the target.</para>
+        /// <para>For write operations, you can pass ClientToken to ensure idempotence. If it is not passed, the backend automatically generates one. Target is an implicit concept. The invoker only needs to pass KnowledgeBaseId, and the backend performs automatic creation or matching of the Target.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -21407,7 +21479,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For write operations, you can pass in a ClientToken to ensure idempotency. If it is not provided, the backend automatically generates one. Target is an implicit concept. The invoker only needs to pass in the KnowledgeBaseId, and the backend performs automatic creation or matching of the target.</para>
+        /// <para>For write operations, you can pass ClientToken to ensure idempotence. If it is not passed, the backend automatically generates one. Target is an implicit concept. The invoker only needs to pass KnowledgeBaseId, and the backend performs automatic creation or matching of the Target.</para>
         /// </description>
         /// 
         /// <param name="request">

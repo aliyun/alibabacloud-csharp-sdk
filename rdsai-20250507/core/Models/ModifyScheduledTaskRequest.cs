@@ -20,18 +20,25 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
         public string Description { get; set; }
 
         /// <summary>
+        /// <para>Specifies whether to enable the scheduled inspection. This parameter is valid only when passed together with ScheduledId. Set this parameter to false to pause subsequent schedules and retain the task, or set it to true to resume the task at the next scheduled time. If this parameter is not specified, the original state is retained.</para>
+        /// </summary>
+        [NameInMap("Enabled")]
+        [Validation(Required=false)]
+        public bool? Enabled { get; set; }
+
+        /// <summary>
         /// <para>The new inspection frequency. Separate multiple values with commas (,). Default value: DAILY. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>DAILY: Every day.</description></item>
-        /// <item><description>Monday: Monday.</description></item>
-        /// <item><description>Tuesday: Tuesday.</description></item>
-        /// <item><description>Wednesday: Wednesday.</description></item>
-        /// <item><description>Thursday: Thursday.</description></item>
-        /// <item><description>Friday: Friday.</description></item>
-        /// <item><description>Saturday: Saturday.</description></item>
-        /// <item><description>Sunday: Sunday.</description></item>
+        /// <item><description>DAILY: every day</description></item>
+        /// <item><description>Monday: Monday</description></item>
+        /// <item><description>Tuesday: Tuesday</description></item>
+        /// <item><description>Wednesday: Wednesday</description></item>
+        /// <item><description>Thursday: Thursday</description></item>
+        /// <item><description>Friday: Friday</description></item>
+        /// <item><description>Saturday: Saturday</description></item>
+        /// <item><description>Sunday: Sunday</description></item>
         /// </list>
-        /// <h3>Note: DAILY overrides specific days of the week. For example, if you specify DAILY,Monday, the system uses DAILY as the inspection frequency.</h3>
+        /// <h3>Note: DAILY overrides the days of the week. For example, if you specify DAILY,Monday, the system uses DAILY as the inspection frequency.</h3>
         /// 
         /// <b>Example:</b>
         /// <para>Monday</para>
@@ -41,7 +48,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
         public string Frequency { get; set; }
 
         /// <summary>
-        /// <para>The filter parameter for legacy inspection items. Separate multiple values with commas (,). This parameter takes effect only in the default MySQL template scenario. For custom templates, the inspection is performed based on the template content. If you do not specify this parameter or no valid items are provided, the original settings are retained.</para>
+        /// <para>The filter parameter for legacy inspection items. Separate multiple values with commas (,). This parameter takes effect only in the default MySQL template scenario. For custom templates, the inspection is executed based on the template content. If this parameter is not specified or no valid items are provided, the original settings are retained.</para>
         /// 
         /// <b>Example:</b>
         /// <para>instance_info, resource_usage</para>
@@ -51,7 +58,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
         public string InspectionItems { get; set; }
 
         /// <summary>
-        /// <para>The new list of associated instance IDs. Separate multiple IDs with commas (,).</para>
+        /// <para>The new list of associated instances. Separate multiple values with commas (,).</para>
         /// 
         /// <b>Example:</b>
         /// <para>rm-2ze6mk259v322****,rm-2zef3b65430j0****</para>
@@ -71,7 +78,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The new language of the report. If you do not specify this parameter, the original configuration is retained. Valid values: zh-CN (Simplified Chinese), zh-TW (Traditional Chinese), en-US (English), and ja-JP (Japanese).</para>
+        /// <para>The new language of the report. If this parameter is not specified, the original configuration is retained. Valid values: zh-CN (Simplified Chinese), zh-TW (Traditional Chinese), en-US (English), and ja-JP (Japanese).</para>
         /// 
         /// <b>Example:</b>
         /// <para>zh-CN</para>
@@ -102,7 +109,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
         public string StartTime { get; set; }
 
         /// <summary>
-        /// <para>The new ID of the inspection template. You can call the ListInspectionConfigs operation with ConfigType set to template to query the templates accessible to the current user. If you specify a non-empty and accessible template ID, the original template is replaced. If you do not specify this parameter or leave it empty, the original template is retained.</para>
+        /// <para>The new ID of the inspection template. You can call the ListInspectionConfigs operation with ConfigType set to template to query the templates accessible to the current user. If a non-empty and accessible template ID is specified, the original template is replaced. If this parameter is not specified or is left empty, the original template is retained.</para>
         /// 
         /// <b>Example:</b>
         /// <para>system-default-mysql-template</para>

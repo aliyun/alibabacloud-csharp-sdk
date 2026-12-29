@@ -37,10 +37,10 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             public List<ListContextDatabaseSyncJobsResponseBodyDataJobs> Jobs { get; set; }
             public class ListContextDatabaseSyncJobsResponseBodyDataJobs : TeaModel {
                 /// <summary>
-                /// <para>The auto-pause reason.</para>
+                /// <para>The reason for the automatic pause.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Three consecutive run failures</para>
+                /// <para>3 consecutive run failures</para>
                 /// </summary>
                 [NameInMap("AutoPauseReason")]
                 [Validation(Required=false)]
@@ -65,6 +65,16 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
                 [NameInMap("ConfigVersion")]
                 [Validation(Required=false)]
                 public int? ConfigVersion { get; set; }
+
+                /// <summary>
+                /// <para>The custom metadata mapping part of the job. It is a JSON string where keys are metadata field names. This field is not returned if it is not configured.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>{&quot;Document title&quot;:{&quot;from&quot;:&quot;source.title&quot;}}</para>
+                /// </summary>
+                [NameInMap("CustomMetadataMapping")]
+                [Validation(Required=false)]
+                public string CustomMetadataMapping { get; set; }
 
                 /// <summary>
                 /// <para>Indicates whether the job is enabled.</para>
@@ -117,7 +127,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
                     public List<string> Include { get; set; }
 
                     /// <summary>
-                    /// <para>The size limit in bytes.</para>
+                    /// <para>The size limit, in bytes.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>2147483648</para>
@@ -149,7 +159,67 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
                 public string Id { get; set; }
 
                 /// <summary>
-                /// <para>The destination knowledge base ID.</para>
+                /// <para>The currently effective configuration of the job. Currently, only nodeSync is included.</para>
+                /// </summary>
+                [NameInMap("JobConfig")]
+                [Validation(Required=false)]
+                public ListContextDatabaseSyncJobsResponseBodyDataJobsJobConfig JobConfig { get; set; }
+                public class ListContextDatabaseSyncJobsResponseBodyDataJobsJobConfig : TeaModel {
+                    /// <summary>
+                    /// <para>The source directory node synchronization configuration.</para>
+                    /// </summary>
+                    [NameInMap("NodeSync")]
+                    [Validation(Required=false)]
+                    public ListContextDatabaseSyncJobsResponseBodyDataJobsJobConfigNodeSync NodeSync { get; set; }
+                    public class ListContextDatabaseSyncJobsResponseBodyDataJobsJobConfigNodeSync : TeaModel {
+                        /// <summary>
+                        /// <para>The source deletion policy. Valid values:</para>
+                        /// <list type="bullet">
+                        /// <item><description>keep: Retains the content on the target side after the source node is deleted.</description></item>
+                        /// <item><description>delete-confirmed: Synchronously deletes the corresponding content on the target side after confirming that the source is deleted.</description></item>
+                        /// </list>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>keep</para>
+                        /// </summary>
+                        [NameInMap("SourceDeletion")]
+                        [Validation(Required=false)]
+                        public string SourceDeletion { get; set; }
+
+                        /// <summary>
+                        /// <para>The structure conflict policy on the target side. Valid values:</para>
+                        /// <list type="bullet">
+                        /// <item><description>preserve-user: Retains the node names or locations modified by users on the target side and does not overwrite them with source values.</description></item>
+                        /// <item><description>source-wins: Overwrites target values with source values.</description></item>
+                        /// </list>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>preserve-user</para>
+                        /// </summary>
+                        [NameInMap("StructureConflict")]
+                        [Validation(Required=false)]
+                        public string StructureConflict { get; set; }
+
+                        /// <summary>
+                        /// <para>The directory structure mode. Valid values:</para>
+                        /// <list type="bullet">
+                        /// <item><description>flat: Does not retain the source directory hierarchy. Documents are directly written to the target knowledge base.</description></item>
+                        /// <item><description>source-tree: Creates a folder hierarchy in the target knowledge base based on the source directory structure.</description></item>
+                        /// </list>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>source-tree</para>
+                        /// </summary>
+                        [NameInMap("StructureMode")]
+                        [Validation(Required=false)]
+                        public string StructureMode { get; set; }
+
+                    }
+
+                }
+
+                /// <summary>
+                /// <para>The target knowledge base ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>kb-as1llqmkol****</para>
@@ -157,6 +227,16 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
                 [NameInMap("KnowledgeBaseId")]
                 [Validation(Required=false)]
                 public string KnowledgeBaseId { get; set; }
+
+                /// <summary>
+                /// <para>The complete metadata mapping that finally takes effect for the job, which is the result of merging the source default mapping and the custom mapping. It is a JSON string where keys are metadata field names.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>{&quot;Source platform&quot;:&quot;Feishu&quot;,&quot;create_timestamp&quot;:{&quot;from&quot;:&quot;source.sourceCreatedAt&quot;}}</para>
+                /// </summary>
+                [NameInMap("MetadataMapping")]
+                [Validation(Required=false)]
+                public string MetadataMapping { get; set; }
 
                 /// <summary>
                 /// <para>The name.</para>
@@ -199,7 +279,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
                 public string SourceId { get; set; }
 
                 /// <summary>
-                /// <para>The destination ID, which is a system-generated UUID.</para>
+                /// <para>The target ID, which is a system-generated UUID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>550e8400-e29b-41d4-a716-446655440000</para>

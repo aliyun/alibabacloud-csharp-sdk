@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
 {
     public class ListContextDatabaseSyncJobsRequest : TeaModel {
         /// <summary>
-        /// <para>The destination knowledge base ID.</para>
+        /// <para>The target knowledge base ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>kb-as1llqmkol****</para>

@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             public string CancelRequestedAt { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether the run is a dry run.</para>
+            /// <para>Indicates whether the run is a dry run.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             public string FinishedAt { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether this run is a forced resynchronization. Runs created before the forced resynchronization feature was released return false.</para>
+            /// <para>Indicates whether this run is a forced resynchronization. Runs created before the forced resynchronization feature was released return false.</para>
             /// </summary>
             [NameInMap("Force")]
             [Validation(Required=false)]
@@ -232,6 +232,105 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
                 [NameInMap("MetadataUpdated")]
                 [Validation(Required=false)]
                 public int? MetadataUpdated { get; set; }
+
+                /// <summary>
+                /// <para>The summary statistics of source directory node synchronization. This field is returned only when the job is configured with structureMode=source-tree or sourceDeletion=delete-confirmed.</para>
+                /// </summary>
+                [NameInMap("Nodes")]
+                [Validation(Required=false)]
+                public GetContextDatabaseSyncRunResponseBodyDataSummaryNodes Nodes { get; set; }
+                public class GetContextDatabaseSyncRunResponseBodyDataSummaryNodes : TeaModel {
+                    /// <summary>
+                    /// <para>The number of node operations that were written and confirmed by read-back during this run, including creating folders, creating or binding documents, and updating node names or locations.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>5</para>
+                    /// </summary>
+                    [NameInMap("Applied")]
+                    [Validation(Required=false)]
+                    public int? Applied { get; set; }
+
+                    /// <summary>
+                    /// <para>The number of nodes that failed to synchronize because target-side validation failed or writes were rejected. Each node is counted only once. For specific reasons, see the run details.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>1</para>
+                    /// </summary>
+                    [NameInMap("Blocked")]
+                    [Validation(Required=false)]
+                    public int? Blocked { get; set; }
+
+                    /// <summary>
+                    /// <para>The number of nodes whose names or locations on the target side are inconsistent with the source side, and for which user modifications are retained according to the conflict policy.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>0</para>
+                    /// </summary>
+                    [NameInMap("Conflicts")]
+                    [Validation(Required=false)]
+                    public int? Conflicts { get; set; }
+
+                    /// <summary>
+                    /// <para>The number of documents that are confirmed deleted on the source side, for which deletion has been initiated on the target side and is pending completion.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>1</para>
+                    /// </summary>
+                    [NameInMap("DeletePending")]
+                    [Validation(Required=false)]
+                    public int? DeletePending { get; set; }
+
+                    /// <summary>
+                    /// <para>The number of folders that are confirmed deleted on the source side and have been deleted and confirmed non-existent on the target side.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>2</para>
+                    /// </summary>
+                    [NameInMap("Deleted")]
+                    [Validation(Required=false)]
+                    public int? Deleted { get; set; }
+
+                    /// <summary>
+                    /// <para>The number of source directory nodes observed during this run, deduplicated by source node keys.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>12</para>
+                    /// </summary>
+                    [NameInMap("Observed")]
+                    [Validation(Required=false)]
+                    public int? Observed { get; set; }
+
+                    /// <summary>
+                    /// <para>The number of nodes that are confirmed deleted on the source side but retained on the target side according to the keep policy.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>0</para>
+                    /// </summary>
+                    [NameInMap("Retained")]
+                    [Validation(Required=false)]
+                    public int? Retained { get; set; }
+
+                    /// <summary>
+                    /// <para>Indicates whether the source directory was fully scanned during this run. If this value is false, deletions on the source side are not processed. The related judgments are deferred to the next full scan run, and the run status is partial.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>true</para>
+                    /// </summary>
+                    [NameInMap("ScanComplete")]
+                    [Validation(Required=false)]
+                    public bool? ScanComplete { get; set; }
+
+                    /// <summary>
+                    /// <para>The number of source nodes whose corresponding nodes no longer exist on the target side, usually because they were manually deleted by users. These nodes are not automatically rebuilt.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>1</para>
+                    /// </summary>
+                    [NameInMap("TargetAbsent")]
+                    [Validation(Required=false)]
+                    public int? TargetAbsent { get; set; }
+
+                }
 
                 /// <summary>
                 /// <para>The number of items being processed.</para>
