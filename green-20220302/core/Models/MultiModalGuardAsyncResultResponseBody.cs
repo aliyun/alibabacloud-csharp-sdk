@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
         public MultiModalGuardAsyncResultResponseBodyData Data { get; set; }
         public class MultiModalGuardAsyncResultResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The segmented results of audio moderation.</para>
+            /// <para>The audio moderation segment results.</para>
             /// </summary>
             [NameInMap("AudioResult")]
             [Validation(Required=false)]
@@ -71,7 +71,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                         public List<MultiModalGuardAsyncResultResponseBodyDataAudioResultSliceDetailsDetailResult> Result { get; set; }
                         public class MultiModalGuardAsyncResultResponseBodyDataAudioResultSliceDetailsDetailResult : TeaModel {
                             /// <summary>
-                            /// <para>The confidence score. The value ranges from 0 to 100 and is accurate to two decimal places.</para>
+                            /// <para>The confidence score. Valid values: 0 to 100. The score is accurate to two decimal places.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>90</para>
@@ -129,12 +129,12 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                         }
 
                         /// <summary>
-                        /// <para>The moderation suggestion. Valid values:</para>
+                        /// <para>The moderation suggestion.</para>
                         /// <list type="bullet">
                         /// <item><description>block: Block.</description></item>
                         /// <item><description>pass: Pass.</description></item>
-                        /// <item><description>watch: Monitor.</description></item>
-                        /// <item><description>mask: Redact.</description></item>
+                        /// <item><description>watch: Watch.</description></item>
+                        /// <item><description>mask: Mask.</description></item>
                         /// </list>
                         /// 
                         /// <b>Example:</b>
@@ -150,7 +150,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                         /// <item><description>contentModeration: Content compliance detection.</description></item>
                         /// <item><description>promptAttack: Prompt attack detection.</description></item>
                         /// <item><description>sensitiveData: Sensitive content detection.</description></item>
-                        /// <item><description>modelHallucination: Model hallucination detection.</description></item>
+                        /// <item><description>modelHallucination: Model hallucination.</description></item>
                         /// <item><description>maliciousFile: Malicious file detection.</description></item>
                         /// </list>
                         /// 
@@ -184,12 +184,12 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                     public long? StartTime { get; set; }
 
                     /// <summary>
-                    /// <para>The moderation suggestion. Valid values:</para>
+                    /// <para>The moderation suggestion.</para>
                     /// <list type="bullet">
                     /// <item><description>block: Block.</description></item>
                     /// <item><description>pass: Pass.</description></item>
-                    /// <item><description>watch: Monitor.</description></item>
-                    /// <item><description>mask: Redact.</description></item>
+                    /// <item><description>watch: Watch.</description></item>
+                    /// <item><description>mask: Mask.</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -244,7 +244,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
             }
 
             /// <summary>
-            /// <para>The value of dataId passed in the API request. If this parameter is not passed in the request, this field is not returned.</para>
+            /// <para>The value of the dataId parameter passed in the API request. This field is not returned if the parameter is not passed in the request.</para>
             /// 
             /// <b>Example:</b>
             /// <para>data1234</para>
@@ -298,7 +298,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                         public List<MultiModalGuardAsyncResultResponseBodyDataFrameResultFramesDetailResult> Result { get; set; }
                         public class MultiModalGuardAsyncResultResponseBodyDataFrameResultFramesDetailResult : TeaModel {
                             /// <summary>
-                            /// <para>The confidence score. The value ranges from 0 to 100 and is accurate to two decimal places.</para>
+                            /// <para>The confidence score. Valid values: 0 to 100. The score is accurate to two decimal places.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>80</para>
@@ -356,12 +356,12 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                         }
 
                         /// <summary>
-                        /// <para>The moderation suggestion. Valid values:</para>
+                        /// <para>The moderation suggestion.</para>
                         /// <list type="bullet">
                         /// <item><description>block: Block.</description></item>
                         /// <item><description>pass: Pass.</description></item>
-                        /// <item><description>watch: Monitor.</description></item>
-                        /// <item><description>mask: Redact.</description></item>
+                        /// <item><description>watch: Watch.</description></item>
+                        /// <item><description>mask: Mask.</description></item>
                         /// </list>
                         /// 
                         /// <b>Example:</b>
@@ -377,7 +377,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                         /// <item><description>contentModeration: Content compliance detection.</description></item>
                         /// <item><description>promptAttack: Prompt attack detection.</description></item>
                         /// <item><description>sensitiveData: Sensitive content detection.</description></item>
-                        /// <item><description>modelHallucination: Model hallucination detection.</description></item>
+                        /// <item><description>modelHallucination: Model hallucination.</description></item>
                         /// <item><description>maliciousFile: Malicious file detection.</description></item>
                         /// </list>
                         /// 
@@ -411,7 +411,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                     public string ErrorMsg { get; set; }
 
                     /// <summary>
-                    /// <para>The frame offset.</para>
+                    /// <para>The frame capture position.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1.5</para>
@@ -421,12 +421,12 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                     public float? Offset { get; set; }
 
                     /// <summary>
-                    /// <para>The moderation suggestion. Valid values:</para>
+                    /// <para>The moderation suggestion.</para>
                     /// <list type="bullet">
                     /// <item><description>block: Block.</description></item>
                     /// <item><description>pass: Pass.</description></item>
-                    /// <item><description>watch: Monitor.</description></item>
-                    /// <item><description>mask: Redact.</description></item>
+                    /// <item><description>watch: Watch.</description></item>
+                    /// <item><description>mask: Mask.</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -469,12 +469,12 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                 public int? SliceNum { get; set; }
 
                 /// <summary>
-                /// <para>The moderation suggestion. Valid values:</para>
+                /// <para>The moderation suggestion.</para>
                 /// <list type="bullet">
                 /// <item><description>block: Block.</description></item>
                 /// <item><description>pass: Pass.</description></item>
-                /// <item><description>watch: Monitor.</description></item>
-                /// <item><description>mask: Redact.</description></item>
+                /// <item><description>watch: Watch.</description></item>
+                /// <item><description>mask: Mask.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -512,6 +512,65 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                 [NameInMap("ProcessType")]
                 [Validation(Required=false)]
                 public string ProcessType { get; set; }
+
+                /// <summary>
+                /// <para>The list of specific time periods for masking. If the storage budget is exceeded, the earlier prefixes are retained.</para>
+                /// </summary>
+                [NameInMap("RedactionSegments")]
+                [Validation(Required=false)]
+                public List<MultiModalGuardAsyncResultResponseBodyDataRedactResultRedactionSegments> RedactionSegments { get; set; }
+                public class MultiModalGuardAsyncResultResponseBodyDataRedactResultRedactionSegments : TeaModel {
+                    /// <summary>
+                    /// <para>The end frame number of the redaction segment.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>883</para>
+                    /// </summary>
+                    [NameInMap("EndFrame")]
+                    [Validation(Required=false)]
+                    public long? EndFrame { get; set; }
+
+                    /// <summary>
+                    /// <para>The end time of the redaction segment in seconds.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>29.0</para>
+                    /// </summary>
+                    [NameInMap("EndTime")]
+                    [Validation(Required=false)]
+                    public double? EndTime { get; set; }
+
+                    /// <summary>
+                    /// <para>The ID of the redaction segment.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>seg_0001</para>
+                    /// </summary>
+                    [NameInMap("SegmentId")]
+                    [Validation(Required=false)]
+                    public string SegmentId { get; set; }
+
+                    /// <summary>
+                    /// <para>The start frame number of the redaction segment.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>853</para>
+                    /// </summary>
+                    [NameInMap("StartFrame")]
+                    [Validation(Required=false)]
+                    public long? StartFrame { get; set; }
+
+                    /// <summary>
+                    /// <para>The start time of the redaction segment in seconds.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>28.0</para>
+                    /// </summary>
+                    [NameInMap("StartTime")]
+                    [Validation(Required=false)]
+                    public double? StartTime { get; set; }
+
+                }
 
                 /// <summary>
                 /// <para>The name of the OSS bucket that stores the redacted object.</para>
@@ -554,7 +613,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                 public string ResultUrl { get; set; }
 
                 /// <summary>
-                /// <para>The source URL before redaction.</para>
+                /// <para>The URL before redaction.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para><a href="https://XX">https://XX</a></para>
@@ -573,15 +632,34 @@ namespace AlibabaCloud.SDK.Green20220302.Models
                 [Validation(Required=false)]
                 public string Status { get; set; }
 
+                /// <summary>
+                /// <para>The media information of the redacted output. This field is returned only when the measured frame rate is valid.</para>
+                /// </summary>
+                [NameInMap("Video")]
+                [Validation(Required=false)]
+                public MultiModalGuardAsyncResultResponseBodyDataRedactResultVideo Video { get; set; }
+                public class MultiModalGuardAsyncResultResponseBodyDataRedactResultVideo : TeaModel {
+                    /// <summary>
+                    /// <para>The frames per second (FPS) of the video.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>30</para>
+                    /// </summary>
+                    [NameInMap("Fps")]
+                    [Validation(Required=false)]
+                    public int? Fps { get; set; }
+
+                }
+
             }
 
             /// <summary>
-            /// <para>The suggestion. Valid values:</para>
+            /// <para>The suggestion.</para>
             /// <list type="bullet">
             /// <item><description>block: Block.</description></item>
             /// <item><description>pass: Pass.</description></item>
-            /// <item><description>watch: Monitor.</description></item>
-            /// <item><description>mask: Redact.</description></item>
+            /// <item><description>watch: Watch.</description></item>
+            /// <item><description>mask: Mask.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
