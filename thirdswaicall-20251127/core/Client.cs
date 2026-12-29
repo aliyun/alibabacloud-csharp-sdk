@@ -428,6 +428,10 @@ namespace AlibabaCloud.SDK.ThirdswAicall20251127
             {
                 request.StructuredLabelTagsShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.StructuredLabelTags, "StructuredLabelTags", "json");
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.UnconnectedReasonList))
+            {
+                request.UnconnectedReasonListShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.UnconnectedReasonList, "UnconnectedReasonList", "json");
+            }
             Dictionary<string, object> body = new Dictionary<string, object>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CallEndTimeBegin))
             {
@@ -436,6 +440,10 @@ namespace AlibabaCloud.SDK.ThirdswAicall20251127
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CallEndTimeEnd))
             {
                 body["CallEndTimeEnd"] = request.CallEndTimeEnd;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CallId))
+            {
+                body["CallId"] = request.CallId;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CallStartTimeBegin))
             {
@@ -496,6 +504,10 @@ namespace AlibabaCloud.SDK.ThirdswAicall20251127
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TaskId))
             {
                 body["TaskId"] = request.TaskId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UnconnectedReasonListShrink))
+            {
+                body["UnconnectedReasonList"] = request.UnconnectedReasonListShrink;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UserId))
             {
@@ -556,6 +568,10 @@ namespace AlibabaCloud.SDK.ThirdswAicall20251127
             {
                 request.StructuredLabelTagsShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.StructuredLabelTags, "StructuredLabelTags", "json");
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.UnconnectedReasonList))
+            {
+                request.UnconnectedReasonListShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.UnconnectedReasonList, "UnconnectedReasonList", "json");
+            }
             Dictionary<string, object> body = new Dictionary<string, object>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CallEndTimeBegin))
             {
@@ -564,6 +580,10 @@ namespace AlibabaCloud.SDK.ThirdswAicall20251127
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CallEndTimeEnd))
             {
                 body["CallEndTimeEnd"] = request.CallEndTimeEnd;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CallId))
+            {
+                body["CallId"] = request.CallId;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CallStartTimeBegin))
             {
@@ -624,6 +644,10 @@ namespace AlibabaCloud.SDK.ThirdswAicall20251127
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TaskId))
             {
                 body["TaskId"] = request.TaskId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UnconnectedReasonListShrink))
+            {
+                body["UnconnectedReasonList"] = request.UnconnectedReasonListShrink;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UserId))
             {

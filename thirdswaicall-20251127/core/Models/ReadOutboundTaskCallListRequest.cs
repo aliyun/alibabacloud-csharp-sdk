@@ -27,6 +27,14 @@ namespace AlibabaCloud.SDK.ThirdswAicall20251127.Models
 
         /// <summary>
         /// <b>Example:</b>
+        /// <para>call_123456</para>
+        /// </summary>
+        [NameInMap("CallId")]
+        [Validation(Required=false)]
+        public string CallId { get; set; }
+
+        /// <summary>
+        /// <b>Example:</b>
         /// <para>1735689600000</para>
         /// </summary>
         [NameInMap("CallStartTimeBegin")]
@@ -154,6 +162,14 @@ namespace AlibabaCloud.SDK.ThirdswAicall20251127.Models
         [NameInMap("TaskId")]
         [Validation(Required=false)]
         public string TaskId { get; set; }
+
+        /// <summary>
+        /// <b>Example:</b>
+        /// <para>[&quot;INVALID_NUMBER&quot;,&quot;USER_REJECTED&quot;]</para>
+        /// </summary>
+        [NameInMap("UnconnectedReasonList")]
+        [Validation(Required=false)]
+        public List<string> UnconnectedReasonList { get; set; }
 
         /// <summary>
         /// <b>Example:</b>

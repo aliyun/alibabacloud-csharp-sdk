@@ -201,6 +201,14 @@ namespace AlibabaCloud.SDK.ThirdswAicall20251127.Models
 
             /// <summary>
             /// <b>Example:</b>
+            /// <para>user</para>
+            /// </summary>
+            [NameInMap("HangupDirectionCode")]
+            [Validation(Required=false)]
+            public string HangupDirectionCode { get; set; }
+
+            /// <summary>
+            /// <b>Example:</b>
             /// <para>1</para>
             /// </summary>
             [NameInMap("Id")]
@@ -336,6 +344,14 @@ namespace AlibabaCloud.SDK.ThirdswAicall20251127.Models
             [NameInMap("TtsVoiceDesc")]
             [Validation(Required=false)]
             public string TtsVoiceDesc { get; set; }
+
+            /// <summary>
+            /// <b>Example:</b>
+            /// <para>USER_REJECTED</para>
+            /// </summary>
+            [NameInMap("UnconnectedReason")]
+            [Validation(Required=false)]
+            public string UnconnectedReason { get; set; }
 
             /// <summary>
             /// <b>Example:</b>
