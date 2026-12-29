@@ -517,6 +517,10 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
             {
                 body["mseNamespaceId"] = request.MseNamespaceId;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceGroupId))
+            {
+                body["resourceGroupId"] = request.ResourceGroupId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TrajectoryEmbeddingEnabled))
             {
                 body["trajectoryEmbeddingEnabled"] = request.TrajectoryEmbeddingEnabled;
@@ -589,6 +593,10 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
             {
                 body["mseNamespaceId"] = request.MseNamespaceId;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceGroupId))
+            {
+                body["resourceGroupId"] = request.ResourceGroupId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TrajectoryEmbeddingEnabled))
             {
                 body["trajectoryEmbeddingEnabled"] = request.TrajectoryEmbeddingEnabled;
@@ -658,13 +666,13 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Sends a message to a Loopie conversation and receives the response through Server-Sent Events (SSE).</para>
+        /// <para>Sends a message to a Loopie session and receives responses through Server-Sent Events (SSE).</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before calling this operation, initialize <c>agentloop_bot</c> by using <c>CreateLoopieAgent</c> and call <c>CreateLoopieThread</c> to obtain the <c>threadId</c>. Use <c>action=create</c> for both the first question and follow-up questions. Read the SSE events one by one, parse the JSON in <c>data</c>, and concatenate the text fragments in <c>messages[].contents[]</c> in order. Failures before the stream starts are returned as HTTP error responses. After the stream starts, you must handle <c>error</c> events.
-        /// Sending <c>create</c> concurrently in the same conversation aborts the previous generation. Disconnecting does not actively stop the conversation. To reconnect, set the action to <c>reconnect</c>. To stop the generation, set the action to <c>stop</c>.</para>
+        /// <para>Before calling this operation, initialize <c>agentloop_bot</c> by using <c>CreateLoopieAgent</c> and call <c>CreateLoopieThread</c> to obtain the <c>threadId</c>. Use <c>action=create</c> for both the first question and follow-up questions. Read SSE events one by one, parse the JSON in <c>data</c>, and concatenate the text fragments in <c>messages[].contents[]</c> in order. Failures before the stream starts are returned as HTTP error responses. After the stream starts, you must handle <c>error</c> events.
+        /// Sending concurrent <c>create</c> requests in the same session aborts the previous generation. Disconnecting does not actively stop the conversation. To reconnect, set the action to <c>reconnect</c>. To stop, set the action to <c>stop</c>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -730,13 +738,13 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Sends a message to a Loopie conversation and receives the response through Server-Sent Events (SSE).</para>
+        /// <para>Sends a message to a Loopie session and receives responses through Server-Sent Events (SSE).</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before calling this operation, initialize <c>agentloop_bot</c> by using <c>CreateLoopieAgent</c> and call <c>CreateLoopieThread</c> to obtain the <c>threadId</c>. Use <c>action=create</c> for both the first question and follow-up questions. Read the SSE events one by one, parse the JSON in <c>data</c>, and concatenate the text fragments in <c>messages[].contents[]</c> in order. Failures before the stream starts are returned as HTTP error responses. After the stream starts, you must handle <c>error</c> events.
-        /// Sending <c>create</c> concurrently in the same conversation aborts the previous generation. Disconnecting does not actively stop the conversation. To reconnect, set the action to <c>reconnect</c>. To stop the generation, set the action to <c>stop</c>.</para>
+        /// <para>Before calling this operation, initialize <c>agentloop_bot</c> by using <c>CreateLoopieAgent</c> and call <c>CreateLoopieThread</c> to obtain the <c>threadId</c>. Use <c>action=create</c> for both the first question and follow-up questions. Read SSE events one by one, parse the JSON in <c>data</c>, and concatenate the text fragments in <c>messages[].contents[]</c> in order. Failures before the stream starts are returned as HTTP error responses. After the stream starts, you must handle <c>error</c> events.
+        /// Sending concurrent <c>create</c> requests in the same session aborts the previous generation. Disconnecting does not actively stop the conversation. To reconnect, set the action to <c>reconnect</c>. To stop, set the action to <c>stop</c>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -802,13 +810,13 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Sends a message to a Loopie conversation and receives the response through Server-Sent Events (SSE).</para>
+        /// <para>Sends a message to a Loopie session and receives responses through Server-Sent Events (SSE).</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before calling this operation, initialize <c>agentloop_bot</c> by using <c>CreateLoopieAgent</c> and call <c>CreateLoopieThread</c> to obtain the <c>threadId</c>. Use <c>action=create</c> for both the first question and follow-up questions. Read the SSE events one by one, parse the JSON in <c>data</c>, and concatenate the text fragments in <c>messages[].contents[]</c> in order. Failures before the stream starts are returned as HTTP error responses. After the stream starts, you must handle <c>error</c> events.
-        /// Sending <c>create</c> concurrently in the same conversation aborts the previous generation. Disconnecting does not actively stop the conversation. To reconnect, set the action to <c>reconnect</c>. To stop the generation, set the action to <c>stop</c>.</para>
+        /// <para>Before calling this operation, initialize <c>agentloop_bot</c> by using <c>CreateLoopieAgent</c> and call <c>CreateLoopieThread</c> to obtain the <c>threadId</c>. Use <c>action=create</c> for both the first question and follow-up questions. Read SSE events one by one, parse the JSON in <c>data</c>, and concatenate the text fragments in <c>messages[].contents[]</c> in order. Failures before the stream starts are returned as HTTP error responses. After the stream starts, you must handle <c>error</c> events.
+        /// Sending concurrent <c>create</c> requests in the same session aborts the previous generation. Disconnecting does not actively stop the conversation. To reconnect, set the action to <c>reconnect</c>. To stop, set the action to <c>stop</c>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -827,13 +835,13 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Sends a message to a Loopie conversation and receives the response through Server-Sent Events (SSE).</para>
+        /// <para>Sends a message to a Loopie session and receives responses through Server-Sent Events (SSE).</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before calling this operation, initialize <c>agentloop_bot</c> by using <c>CreateLoopieAgent</c> and call <c>CreateLoopieThread</c> to obtain the <c>threadId</c>. Use <c>action=create</c> for both the first question and follow-up questions. Read the SSE events one by one, parse the JSON in <c>data</c>, and concatenate the text fragments in <c>messages[].contents[]</c> in order. Failures before the stream starts are returned as HTTP error responses. After the stream starts, you must handle <c>error</c> events.
-        /// Sending <c>create</c> concurrently in the same conversation aborts the previous generation. Disconnecting does not actively stop the conversation. To reconnect, set the action to <c>reconnect</c>. To stop the generation, set the action to <c>stop</c>.</para>
+        /// <para>Before calling this operation, initialize <c>agentloop_bot</c> by using <c>CreateLoopieAgent</c> and call <c>CreateLoopieThread</c> to obtain the <c>threadId</c>. Use <c>action=create</c> for both the first question and follow-up questions. Read SSE events one by one, parse the JSON in <c>data</c>, and concatenate the text fragments in <c>messages[].contents[]</c> in order. Failures before the stream starts are returned as HTTP error responses. After the stream starts, you must handle <c>error</c> events.
+        /// Sending concurrent <c>create</c> requests in the same session aborts the previous generation. Disconnecting does not actively stop the conversation. To reconnect, set the action to <c>reconnect</c>. To stop, set the action to <c>stop</c>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2772,12 +2780,12 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>为当前主账号创建 Loopie 智能体。</para>
+        /// <para>Creates a Loopie agent for the current Alibaba Cloud account.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>首次使用全局助手前调用一次，将 <c>name</c> 设为 <c>agentloop_bot</c>。同一主账号使用相同名称重复创建会返回成功并保留已有配置。创建后可调用 <c>GetLoopieAgent</c> 查询，或调用 <c>CreateLoopieThread</c> 创建会话。</para>
+        /// <para>Call this operation once before using the global assistant for the first time, and set name to agentloop_bot. Repeatedly creating an agent with the same name under the same Alibaba Cloud account returns a success response and retains the existing configurations. After creation, you can call GetLoopieAgent to query the agent or call CreateLoopieThread to create a session.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2827,12 +2835,12 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>为当前主账号创建 Loopie 智能体。</para>
+        /// <para>Creates a Loopie agent for the current Alibaba Cloud account.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>首次使用全局助手前调用一次，将 <c>name</c> 设为 <c>agentloop_bot</c>。同一主账号使用相同名称重复创建会返回成功并保留已有配置。创建后可调用 <c>GetLoopieAgent</c> 查询，或调用 <c>CreateLoopieThread</c> 创建会话。</para>
+        /// <para>Call this operation once before using the global assistant for the first time, and set name to agentloop_bot. Repeatedly creating an agent with the same name under the same Alibaba Cloud account returns a success response and retains the existing configurations. After creation, you can call GetLoopieAgent to query the agent or call CreateLoopieThread to create a session.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2882,12 +2890,12 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>为当前主账号创建 Loopie 智能体。</para>
+        /// <para>Creates a Loopie agent for the current Alibaba Cloud account.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>首次使用全局助手前调用一次，将 <c>name</c> 设为 <c>agentloop_bot</c>。同一主账号使用相同名称重复创建会返回成功并保留已有配置。创建后可调用 <c>GetLoopieAgent</c> 查询，或调用 <c>CreateLoopieThread</c> 创建会话。</para>
+        /// <para>Call this operation once before using the global assistant for the first time, and set name to agentloop_bot. Repeatedly creating an agent with the same name under the same Alibaba Cloud account returns a success response and retains the existing configurations. After creation, you can call GetLoopieAgent to query the agent or call CreateLoopieThread to create a session.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2906,12 +2914,12 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>为当前主账号创建 Loopie 智能体。</para>
+        /// <para>Creates a Loopie agent for the current Alibaba Cloud account.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>首次使用全局助手前调用一次，将 <c>name</c> 设为 <c>agentloop_bot</c>。同一主账号使用相同名称重复创建会返回成功并保留已有配置。创建后可调用 <c>GetLoopieAgent</c> 查询，或调用 <c>CreateLoopieThread</c> 创建会话。</para>
+        /// <para>Call this operation once before using the global assistant for the first time, and set name to agentloop_bot. Repeatedly creating an agent with the same name under the same Alibaba Cloud account returns a success response and retains the existing configurations. After creation, you can call GetLoopieAgent to query the agent or call CreateLoopieThread to create a session.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2930,12 +2938,12 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains temporary upload credentials to directly upload files to the Loopie artifact directory.</para>
+        /// <para>Requests temporary upload credentials to directly upload files to the Loopie artifact directory.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before the expire time, submit a form to the host by using OSS PostObject in multipart/form-data format. The file field must be placed at the end. Set the form key to the dir value concatenated with the file name. The artifact path used for subsequent queries and downloads is the artifactPath value concatenated with the file name. The file size cannot exceed maxSize. Files with the same name in the same directory are overwritten. Use a unique subdirectory or file name, keep the upload credentials secure, and do not write them to logs.</para>
+        /// <para>Before the expire time, submit a form to the host by using OSS PostObject in multipart/form-data format, and ensure that the file field is placed at the end. The form key is the dir concatenated with the file name. The artifact path used for subsequent queries and downloads is the artifactPath concatenated with the file name. The file size cannot exceed maxSize. Files with the same name in the same directory are overwritten. Use a unique subdirectory or file name, keep the upload credentials secure, and do not write them to logs.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2985,12 +2993,12 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains temporary upload credentials to directly upload files to the Loopie artifact directory.</para>
+        /// <para>Requests temporary upload credentials to directly upload files to the Loopie artifact directory.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before the expire time, submit a form to the host by using OSS PostObject in multipart/form-data format. The file field must be placed at the end. Set the form key to the dir value concatenated with the file name. The artifact path used for subsequent queries and downloads is the artifactPath value concatenated with the file name. The file size cannot exceed maxSize. Files with the same name in the same directory are overwritten. Use a unique subdirectory or file name, keep the upload credentials secure, and do not write them to logs.</para>
+        /// <para>Before the expire time, submit a form to the host by using OSS PostObject in multipart/form-data format, and ensure that the file field is placed at the end. The form key is the dir concatenated with the file name. The artifact path used for subsequent queries and downloads is the artifactPath concatenated with the file name. The file size cannot exceed maxSize. Files with the same name in the same directory are overwritten. Use a unique subdirectory or file name, keep the upload credentials secure, and do not write them to logs.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3040,12 +3048,12 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains temporary upload credentials to directly upload files to the Loopie artifact directory.</para>
+        /// <para>Requests temporary upload credentials to directly upload files to the Loopie artifact directory.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before the expire time, submit a form to the host by using OSS PostObject in multipart/form-data format. The file field must be placed at the end. Set the form key to the dir value concatenated with the file name. The artifact path used for subsequent queries and downloads is the artifactPath value concatenated with the file name. The file size cannot exceed maxSize. Files with the same name in the same directory are overwritten. Use a unique subdirectory or file name, keep the upload credentials secure, and do not write them to logs.</para>
+        /// <para>Before the expire time, submit a form to the host by using OSS PostObject in multipart/form-data format, and ensure that the file field is placed at the end. The form key is the dir concatenated with the file name. The artifact path used for subsequent queries and downloads is the artifactPath concatenated with the file name. The file size cannot exceed maxSize. Files with the same name in the same directory are overwritten. Use a unique subdirectory or file name, keep the upload credentials secure, and do not write them to logs.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3064,12 +3072,12 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains temporary upload credentials to directly upload files to the Loopie artifact directory.</para>
+        /// <para>Requests temporary upload credentials to directly upload files to the Loopie artifact directory.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before the expire time, submit a form to the host by using OSS PostObject in multipart/form-data format. The file field must be placed at the end. Set the form key to the dir value concatenated with the file name. The artifact path used for subsequent queries and downloads is the artifactPath value concatenated with the file name. The file size cannot exceed maxSize. Files with the same name in the same directory are overwritten. Use a unique subdirectory or file name, keep the upload credentials secure, and do not write them to logs.</para>
+        /// <para>Before the expire time, submit a form to the host by using OSS PostObject in multipart/form-data format, and ensure that the file field is placed at the end. The form key is the dir concatenated with the file name. The artifact path used for subsequent queries and downloads is the artifactPath concatenated with the file name. The file size cannot exceed maxSize. Files with the same name in the same directory are overwritten. Use a unique subdirectory or file name, keep the upload credentials secure, and do not write them to logs.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3088,12 +3096,12 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a Loopie session and returns the session ID for sending messages and querying history.</para>
+        /// <para>Creates a Loopie session and returns the session ID used to send messages and query history.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before using this API for the first time, call CreateLoopieAgent to initialize agentloop_bot. The agentspace, entry_type (fixed to global_assistant), and business_region parameters are required in attributes. Save the returned threadId and reuse it in subsequent conversations. Repeated calls create multiple sessions.</para>
+        /// <para>Before using this operation for the first time, call <c>CreateLoopieAgent</c> to initialize <c>agentloop_bot</c>. In <c>attributes</c>, <c>agentspace</c>, <c>entry_type</c> (fixed to <c>global_assistant</c>), and <c>business_region</c> are required. Save the returned <c>threadId</c> and reuse it in subsequent conversations. Repeated calls create multiple sessions.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3151,12 +3159,12 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a Loopie session and returns the session ID for sending messages and querying history.</para>
+        /// <para>Creates a Loopie session and returns the session ID used to send messages and query history.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before using this API for the first time, call CreateLoopieAgent to initialize agentloop_bot. The agentspace, entry_type (fixed to global_assistant), and business_region parameters are required in attributes. Save the returned threadId and reuse it in subsequent conversations. Repeated calls create multiple sessions.</para>
+        /// <para>Before using this operation for the first time, call <c>CreateLoopieAgent</c> to initialize <c>agentloop_bot</c>. In <c>attributes</c>, <c>agentspace</c>, <c>entry_type</c> (fixed to <c>global_assistant</c>), and <c>business_region</c> are required. Save the returned <c>threadId</c> and reuse it in subsequent conversations. Repeated calls create multiple sessions.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3214,12 +3222,12 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a Loopie session and returns the session ID for sending messages and querying history.</para>
+        /// <para>Creates a Loopie session and returns the session ID used to send messages and query history.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before using this API for the first time, call CreateLoopieAgent to initialize agentloop_bot. The agentspace, entry_type (fixed to global_assistant), and business_region parameters are required in attributes. Save the returned threadId and reuse it in subsequent conversations. Repeated calls create multiple sessions.</para>
+        /// <para>Before using this operation for the first time, call <c>CreateLoopieAgent</c> to initialize <c>agentloop_bot</c>. In <c>attributes</c>, <c>agentspace</c>, <c>entry_type</c> (fixed to <c>global_assistant</c>), and <c>business_region</c> are required. Save the returned <c>threadId</c> and reuse it in subsequent conversations. Repeated calls create multiple sessions.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3238,12 +3246,12 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a Loopie session and returns the session ID for sending messages and querying history.</para>
+        /// <para>Creates a Loopie session and returns the session ID used to send messages and query history.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before using this API for the first time, call CreateLoopieAgent to initialize agentloop_bot. The agentspace, entry_type (fixed to global_assistant), and business_region parameters are required in attributes. Save the returned threadId and reuse it in subsequent conversations. Repeated calls create multiple sessions.</para>
+        /// <para>Before using this operation for the first time, call <c>CreateLoopieAgent</c> to initialize <c>agentloop_bot</c>. In <c>attributes</c>, <c>agentspace</c>, <c>entry_type</c> (fixed to <c>global_assistant</c>), and <c>business_region</c> are required. Save the returned <c>threadId</c> and reuse it in subsequent conversations. Repeated calls create multiple sessions.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6660,7 +6668,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the AgentSpace.</para>
+        /// <para>Queries an AgentSpace.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6700,7 +6708,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the AgentSpace.</para>
+        /// <para>Queries an AgentSpace.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6740,7 +6748,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the AgentSpace.</para>
+        /// <para>Queries an AgentSpace.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6759,7 +6767,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the AgentSpace.</para>
+        /// <para>Queries an AgentSpace.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7185,7 +7193,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>If the version parameter is not specified, this operation queries the current dataset. If an existing version number is provided, it queries the corresponding historical version. You can retrieve the version list by calling ListDatasetVersions. The returned schema describes the field structure of the dataset. To read the data content, call ExecuteQuery.</para>
+        /// <para>If no version is specified, this operation queries the current dataset. If a created version number is provided, it queries the corresponding historical version. You can obtain the version list by calling ListDatasetVersions. The returned schema describes the field structure of the dataset. To read the data content, call ExecuteQuery.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7236,7 +7244,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>If the version parameter is not specified, this operation queries the current dataset. If an existing version number is provided, it queries the corresponding historical version. You can retrieve the version list by calling ListDatasetVersions. The returned schema describes the field structure of the dataset. To read the data content, call ExecuteQuery.</para>
+        /// <para>If no version is specified, this operation queries the current dataset. If a created version number is provided, it queries the corresponding historical version. You can obtain the version list by calling ListDatasetVersions. The returned schema describes the field structure of the dataset. To read the data content, call ExecuteQuery.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7287,7 +7295,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>If the version parameter is not specified, this operation queries the current dataset. If an existing version number is provided, it queries the corresponding historical version. You can retrieve the version list by calling ListDatasetVersions. The returned schema describes the field structure of the dataset. To read the data content, call ExecuteQuery.</para>
+        /// <para>If no version is specified, this operation queries the current dataset. If a created version number is provided, it queries the corresponding historical version. You can obtain the version list by calling ListDatasetVersions. The returned schema describes the field structure of the dataset. To read the data content, call ExecuteQuery.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7311,7 +7319,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>If the version parameter is not specified, this operation queries the current dataset. If an existing version number is provided, it queries the corresponding historical version. You can retrieve the version list by calling ListDatasetVersions. The returned schema describes the field structure of the dataset. To read the data content, call ExecuteQuery.</para>
+        /// <para>If no version is specified, this operation queries the current dataset. If a created version number is provided, it queries the corresponding historical version. You can obtain the version list by calling ListDatasetVersions. The returned schema describes the field structure of the dataset. To read the data content, call ExecuteQuery.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8544,12 +8552,12 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the title, status, and context of a Loopie session by session ID.</para>
+        /// <para>Queries the title, status, and context of a Loopie thread based on the thread ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Obtain the <c>threadId</c> through <c>CreateLoopieThread</c> or <c>ListLoopieThreads</c>. To read historical messages, call <c>GetLoopieThreadData</c>.</para>
+        /// <para>Obtain the threadId from CreateLoopieThread or ListLoopieThreads. To read historical messages, call GetLoopieThreadData.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8589,12 +8597,12 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the title, status, and context of a Loopie session by session ID.</para>
+        /// <para>Queries the title, status, and context of a Loopie thread based on the thread ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Obtain the <c>threadId</c> through <c>CreateLoopieThread</c> or <c>ListLoopieThreads</c>. To read historical messages, call <c>GetLoopieThreadData</c>.</para>
+        /// <para>Obtain the threadId from CreateLoopieThread or ListLoopieThreads. To read historical messages, call GetLoopieThreadData.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8634,12 +8642,12 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the title, status, and context of a Loopie session by session ID.</para>
+        /// <para>Queries the title, status, and context of a Loopie thread based on the thread ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Obtain the <c>threadId</c> through <c>CreateLoopieThread</c> or <c>ListLoopieThreads</c>. To read historical messages, call <c>GetLoopieThreadData</c>.</para>
+        /// <para>Obtain the threadId from CreateLoopieThread or ListLoopieThreads. To read historical messages, call GetLoopieThreadData.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8658,12 +8666,12 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the title, status, and context of a Loopie session by session ID.</para>
+        /// <para>Queries the title, status, and context of a Loopie thread based on the thread ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Obtain the <c>threadId</c> through <c>CreateLoopieThread</c> or <c>ListLoopieThreads</c>. To read historical messages, call <c>GetLoopieThreadData</c>.</para>
+        /// <para>Obtain the threadId from CreateLoopieThread or ListLoopieThreads. To read historical messages, call GetLoopieThreadData.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8687,7 +8695,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Use the threadId returned by CreateLoopieThread or ListLoopieThreads. Omit nextToken in the first request. If a non-empty nextToken is returned, use it to query the next page of the same session. The structure of a single message is consistent with the CreateChat response. The text of a user\&quot;s historical message may start with the <c>&lt;entry_context&gt;...&lt;/entry_context&gt;</c> system context tag, which can be stripped during display as needed.</para>
+        /// <para>Use the <c>threadId</c> returned by <c>CreateLoopieThread</c> or <c>ListLoopieThreads</c>. Omit <c>nextToken</c> in the first request. If a non-empty <c>nextToken</c> is returned, use it to query the next page of the same session. The structure of a single message is consistent with the <c>CreateChat</c> response. The text of a user\&quot;s historical message may start with the <c>&lt;entry_context&gt;...&lt;/entry_context&gt;</c> system context tag, which can be stripped during display as needed.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8742,7 +8750,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Use the threadId returned by CreateLoopieThread or ListLoopieThreads. Omit nextToken in the first request. If a non-empty nextToken is returned, use it to query the next page of the same session. The structure of a single message is consistent with the CreateChat response. The text of a user\&quot;s historical message may start with the <c>&lt;entry_context&gt;...&lt;/entry_context&gt;</c> system context tag, which can be stripped during display as needed.</para>
+        /// <para>Use the <c>threadId</c> returned by <c>CreateLoopieThread</c> or <c>ListLoopieThreads</c>. Omit <c>nextToken</c> in the first request. If a non-empty <c>nextToken</c> is returned, use it to query the next page of the same session. The structure of a single message is consistent with the <c>CreateChat</c> response. The text of a user\&quot;s historical message may start with the <c>&lt;entry_context&gt;...&lt;/entry_context&gt;</c> system context tag, which can be stripped during display as needed.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8797,7 +8805,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Use the threadId returned by CreateLoopieThread or ListLoopieThreads. Omit nextToken in the first request. If a non-empty nextToken is returned, use it to query the next page of the same session. The structure of a single message is consistent with the CreateChat response. The text of a user\&quot;s historical message may start with the <c>&lt;entry_context&gt;...&lt;/entry_context&gt;</c> system context tag, which can be stripped during display as needed.</para>
+        /// <para>Use the <c>threadId</c> returned by <c>CreateLoopieThread</c> or <c>ListLoopieThreads</c>. Omit <c>nextToken</c> in the first request. If a non-empty <c>nextToken</c> is returned, use it to query the next page of the same session. The structure of a single message is consistent with the <c>CreateChat</c> response. The text of a user\&quot;s historical message may start with the <c>&lt;entry_context&gt;...&lt;/entry_context&gt;</c> system context tag, which can be stripped during display as needed.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8821,7 +8829,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Use the threadId returned by CreateLoopieThread or ListLoopieThreads. Omit nextToken in the first request. If a non-empty nextToken is returned, use it to query the next page of the same session. The structure of a single message is consistent with the CreateChat response. The text of a user\&quot;s historical message may start with the <c>&lt;entry_context&gt;...&lt;/entry_context&gt;</c> system context tag, which can be stripped during display as needed.</para>
+        /// <para>Use the <c>threadId</c> returned by <c>CreateLoopieThread</c> or <c>ListLoopieThreads</c>. Omit <c>nextToken</c> in the first request. If a non-empty <c>nextToken</c> is returned, use it to query the next page of the same session. The structure of a single message is consistent with the <c>CreateChat</c> response. The text of a user\&quot;s historical message may start with the <c>&lt;entry_context&gt;...&lt;/entry_context&gt;</c> system context tag, which can be stripped during display as needed.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9975,6 +9983,10 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
             {
                 query["regionId"] = request.RegionId;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceGroupId))
+            {
+                query["resourceGroupId"] = request.ResourceGroupId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TagShrink))
             {
                 query["tag"] = request.TagShrink;
@@ -10047,6 +10059,10 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
             {
                 query["regionId"] = request.RegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceGroupId))
+            {
+                query["resourceGroupId"] = request.ResourceGroupId;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TagShrink))
             {
@@ -11976,12 +11992,12 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paged query for Loopie artifact files and subdirectory in a specified folder with paging.</para>
+        /// <para>Queries the Loopie artifact files and subdirectory in a specified folder by using paging.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The session artifact folder uses <c>threads/{threadId}/</c>, and the upload folder uses <c>upload/</c> (replace the placeholder with the actual session ID). The path must not contain <c>..</c>, backslashes, or control characters. When downloading a file, pass the returned file <c>path</c> to <c>GetLoopieArtifactDownloadUrl</c>.</para>
+        /// <para>The session artifact directory uses <c>threads/{threadId}/</c>, and the upload directory uses <c>upload/</c> (replace the placeholder with the actual session ID). The path must not contain <c>..</c>, backslashes, or control characters. When downloading a file, pass the returned file <c>path</c> to <c>GetLoopieArtifactDownloadUrl</c>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12035,12 +12051,12 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paged query for Loopie artifact files and subdirectory in a specified folder with paging.</para>
+        /// <para>Queries the Loopie artifact files and subdirectory in a specified folder by using paging.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The session artifact folder uses <c>threads/{threadId}/</c>, and the upload folder uses <c>upload/</c> (replace the placeholder with the actual session ID). The path must not contain <c>..</c>, backslashes, or control characters. When downloading a file, pass the returned file <c>path</c> to <c>GetLoopieArtifactDownloadUrl</c>.</para>
+        /// <para>The session artifact directory uses <c>threads/{threadId}/</c>, and the upload directory uses <c>upload/</c> (replace the placeholder with the actual session ID). The path must not contain <c>..</c>, backslashes, or control characters. When downloading a file, pass the returned file <c>path</c> to <c>GetLoopieArtifactDownloadUrl</c>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12094,12 +12110,12 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paged query for Loopie artifact files and subdirectory in a specified folder with paging.</para>
+        /// <para>Queries the Loopie artifact files and subdirectory in a specified folder by using paging.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The session artifact folder uses <c>threads/{threadId}/</c>, and the upload folder uses <c>upload/</c> (replace the placeholder with the actual session ID). The path must not contain <c>..</c>, backslashes, or control characters. When downloading a file, pass the returned file <c>path</c> to <c>GetLoopieArtifactDownloadUrl</c>.</para>
+        /// <para>The session artifact directory uses <c>threads/{threadId}/</c>, and the upload directory uses <c>upload/</c> (replace the placeholder with the actual session ID). The path must not contain <c>..</c>, backslashes, or control characters. When downloading a file, pass the returned file <c>path</c> to <c>GetLoopieArtifactDownloadUrl</c>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12118,12 +12134,12 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paged query for Loopie artifact files and subdirectory in a specified folder with paging.</para>
+        /// <para>Queries the Loopie artifact files and subdirectory in a specified folder by using paging.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The session artifact folder uses <c>threads/{threadId}/</c>, and the upload folder uses <c>upload/</c> (replace the placeholder with the actual session ID). The path must not contain <c>..</c>, backslashes, or control characters. When downloading a file, pass the returned file <c>path</c> to <c>GetLoopieArtifactDownloadUrl</c>.</para>
+        /// <para>The session artifact directory uses <c>threads/{threadId}/</c>, and the upload directory uses <c>upload/</c> (replace the placeholder with the actual session ID). The path must not contain <c>..</c>, backslashes, or control characters. When downloading a file, pass the returned file <c>path</c> to <c>GetLoopieArtifactDownloadUrl</c>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12142,12 +12158,12 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paging query on the list of Loopie sessions to retrieve information such as session IDs, titles, and statuses.</para>
+        /// <para>Queries the Loopie session list by paging to retrieve information such as session IDs, titles, and statuses.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Omit <c>nextToken</c> in the first request. If a non-empty <c>nextToken</c> is returned, keep the filter conditions unchanged and continue to paginate, even if the <c>threads</c> array on the current page is empty. When filtering for global assistant sessions, filter by <c>attributes.entry_type</c> being <c>global_assistant</c> in the returned items.</para>
+        /// <para>Omit nextToken in the first request. If a non-empty nextToken is returned, continue pagination with the same filter conditions, even if the threads array on the current page is empty. When filtering for global assistant sessions, filter by attributes.entry_type equal to global_assistant in the returned items.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12221,12 +12237,12 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paging query on the list of Loopie sessions to retrieve information such as session IDs, titles, and statuses.</para>
+        /// <para>Queries the Loopie session list by paging to retrieve information such as session IDs, titles, and statuses.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Omit <c>nextToken</c> in the first request. If a non-empty <c>nextToken</c> is returned, keep the filter conditions unchanged and continue to paginate, even if the <c>threads</c> array on the current page is empty. When filtering for global assistant sessions, filter by <c>attributes.entry_type</c> being <c>global_assistant</c> in the returned items.</para>
+        /// <para>Omit nextToken in the first request. If a non-empty nextToken is returned, continue pagination with the same filter conditions, even if the threads array on the current page is empty. When filtering for global assistant sessions, filter by attributes.entry_type equal to global_assistant in the returned items.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12300,12 +12316,12 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paging query on the list of Loopie sessions to retrieve information such as session IDs, titles, and statuses.</para>
+        /// <para>Queries the Loopie session list by paging to retrieve information such as session IDs, titles, and statuses.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Omit <c>nextToken</c> in the first request. If a non-empty <c>nextToken</c> is returned, keep the filter conditions unchanged and continue to paginate, even if the <c>threads</c> array on the current page is empty. When filtering for global assistant sessions, filter by <c>attributes.entry_type</c> being <c>global_assistant</c> in the returned items.</para>
+        /// <para>Omit nextToken in the first request. If a non-empty nextToken is returned, continue pagination with the same filter conditions, even if the threads array on the current page is empty. When filtering for global assistant sessions, filter by attributes.entry_type equal to global_assistant in the returned items.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12324,12 +12340,12 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paging query on the list of Loopie sessions to retrieve information such as session IDs, titles, and statuses.</para>
+        /// <para>Queries the Loopie session list by paging to retrieve information such as session IDs, titles, and statuses.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Omit <c>nextToken</c> in the first request. If a non-empty <c>nextToken</c> is returned, keep the filter conditions unchanged and continue to paginate, even if the <c>threads</c> array on the current page is empty. When filtering for global assistant sessions, filter by <c>attributes.entry_type</c> being <c>global_assistant</c> in the returned items.</para>
+        /// <para>Omit nextToken in the first request. If a non-empty nextToken is returned, continue pagination with the same filter conditions, even if the threads array on the current page is empty. When filtering for global assistant sessions, filter by attributes.entry_type equal to global_assistant in the returned items.</para>
         /// </description>
         /// 
         /// <param name="request">

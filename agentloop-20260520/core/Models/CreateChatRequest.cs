@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
 {
     public class CreateChatRequest : TeaModel {
         /// <summary>
-        /// <para>The action type. Set to create to send a new message (default), reconnect to reconnect to a running conversation, stop to stop generation, or interact to submit interaction results and continue execution.</para>
+        /// <para>The operation type. create sends a new message (default), reconnect reconnects to a running conversation, stop stops generation, and interact submits interaction results and continues execution.</para>
         /// 
         /// <b>Example:</b>
         /// <para>create</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string Action { get; set; }
 
         /// <summary>
-        /// <para><b>[Deprecated]</b> Use name.</para>
+        /// <para><b>[Deprecated]</b> Use name instead.</para>
         /// 
         /// <b>Example:</b>
         /// <para>agentloop_bot</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string DigitalEmployeeName { get; set; }
 
         /// <summary>
-        /// <para>The messages to be sent in this request. When the action is create, you must pass at least one user text message. For other actions, you do not need to send messages repeatedly.</para>
+        /// <para>The messages to be sent in this request. At least one user text message must be provided when the action is create. You do not need to resend messages for other operations.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[{&quot;role&quot;:&quot;user&quot;,&quot;contents&quot;:[{&quot;type&quot;:&quot;text&quot;,&quot;value&quot;:&quot;List the datasets in the current workspace&quot;}]}]</para>
@@ -82,7 +82,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public string MessageId { get; set; }
 
             /// <summary>
-            /// <para>The role of the sender. Set this parameter to user when sending a user message.</para>
+            /// <para>The role of the sender. Set this parameter to user when sending user messages.</para>
             /// 
             /// <b>Example:</b>
             /// <para>user</para>
@@ -104,7 +104,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         }
 
         /// <summary>
-        /// <para>The business name of the Loopie assistant. Currently, set this parameter to agentloop_bot, which must be the same as the name used when creating the conversation.</para>
+        /// <para>The business name of the Loopie assistant. Currently, this parameter is fixed to agentloop_bot and must be the same as the name used when creating the session.</para>
         /// 
         /// <b>Example:</b>
         /// <para>agentloop_bot</para>
@@ -114,7 +114,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The conversation ID. Required when using a global assistant.</para>
+        /// <para>The session ID. Required when using the global assistant.</para>
         /// 
         /// <b>Example:</b>
         /// <para>thread-abc123</para>
@@ -124,7 +124,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string ThreadId { get; set; }
 
         /// <summary>
-        /// <para>The conversation variables. This parameter can be omitted for regular conversations. The server automatically uses the workspace and region bound to the conversation. If you specify agentspace or region, they must match the conversation. Otherwise, a 403 error is returned. When the action is interact, pass the interaction results serialized as a JSON string through userInteractive.</para>
+        /// <para>The conversation variables. This parameter can be omitted for regular conversations. The server automatically uses the workspace and region bound to the session. If you specify agentspace or region, the values must match those of the session. Otherwise, a 403 error is returned. When the action is interact, pass the interaction result serialized as a JSON string by using userInteractive.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;agentspace&quot;:&quot;demo-space&quot;,&quot;region&quot;:&quot;cn-beijing&quot;}</para>

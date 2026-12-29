@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string Dir { get; set; }
 
         /// <summary>
-        /// <para>The expiration time of the upload credential. The value is a UNIX timestamp in seconds.</para>
+        /// <para>The expiration time of the upload credential, which is a UNIX timestamp in seconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1796115900</para>

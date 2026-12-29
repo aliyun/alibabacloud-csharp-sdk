@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
 {
     public class ListLoopieArtifactsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The list of files and subdirectories in the current folder.</para>
+        /// <para>The list of files and subdirectories in the current directory.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[{&quot;path&quot;:&quot;threads/thread-abc123/report.md&quot;,&quot;size&quot;:2048,&quot;lastModified&quot;:&quot;2026-12-01T08:05:00Z&quot;,&quot;isDirectory&quot;:false}]</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public List<ListLoopieArtifactsResponseBodyArtifacts> Artifacts { get; set; }
         public class ListLoopieArtifactsResponseBodyArtifacts : TeaModel {
             /// <summary>
-            /// <para>Indicates whether the item is a folder. A value of true indicates a folder, and a value of false indicates a file.</para>
+            /// <para>Indicates whether the item is a directory. A value of true indicates a directory, and a value of false indicates a file.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public bool? IsDirectory { get; set; }
 
             /// <summary>
-            /// <para>The last modified time of the file. An empty string may be returned for a folder.</para>
+            /// <para>The last modified time of the file. An empty string may be returned for a directory.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-12-01T08:05:00Z</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public string LastModified { get; set; }
 
             /// <summary>
-            /// <para>The relative path of the file or folder. When downloading a file, pass the file path as artifactPath.</para>
+            /// <para>The relative path of the file or directory. When downloading a file, pass the file path as the artifactPath parameter.</para>
             /// 
             /// <b>Example:</b>
             /// <para>threads/thread-abc123/report.md</para>
@@ -62,7 +62,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         }
 
         /// <summary>
-        /// <para>The maximum number of files and folders to return per page.</para>
+        /// <para>The maximum number of files and directories to return per page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -72,7 +72,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination token for the next page. If this parameter is not returned or is empty, the last page is reached.</para>
+        /// <para>The pagination token for the next page. If this parameter is not returned or is empty, it indicates that the last page is reached.</para>
         /// 
         /// <b>Example:</b>
         /// <para>token-example-002</para>

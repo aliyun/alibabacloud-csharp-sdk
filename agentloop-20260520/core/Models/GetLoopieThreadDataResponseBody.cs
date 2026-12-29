@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public long? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination token for the next page. If this parameter is not empty, use it as the nextToken for the next request. If this parameter is not returned or is empty, stop pagination.</para>
+        /// <para>The pagination token for the next page. If this value is not empty, use it as the nextToken parameter in the next request. If this value is not returned or is empty, stop pagination.</para>
         /// 
         /// <b>Example:</b>
         /// <para>token-example-002</para>

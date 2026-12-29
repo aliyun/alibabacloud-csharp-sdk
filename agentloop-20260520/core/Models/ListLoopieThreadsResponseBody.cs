@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public List<ListLoopieThreadsResponseBodyThreads> Threads { get; set; }
         public class ListLoopieThreadsResponseBodyThreads : TeaModel {
             /// <summary>
-            /// <para>The session attributes. For global assistant sessions, the entry_type is global_assistant. The agentspace and business_region attributes represent the business workspace and region, respectively.</para>
+            /// <para>The session attributes. For global assistant sessions, the entry_type attribute is global_assistant. The agentspace and business_region attributes indicate the business workspace and region, respectively.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;agentspace&quot;:&quot;demo-space&quot;,&quot;entry_type&quot;:&quot;global_assistant&quot;,&quot;business_region&quot;:&quot;cn-beijing&quot;}</para>
@@ -120,7 +120,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public string UpdateTime { get; set; }
 
             /// <summary>
-            /// <para>The project and workspace information associated with the session.</para>
+            /// <para>The information about the project and workspace associated with the session.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;project&quot;:&quot;demo-project&quot;,&quot;workspace&quot;:&quot;demo-workspace&quot;}</para>
@@ -152,7 +152,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             }
 
             /// <summary>
-            /// <para>The session version number. The server generates this value when creating or updating a session. It may be a 19-digit integer. Read it as a 64-bit signed integer.</para>
+            /// <para>The session version number. The server generates this value when creating or updating a session. The value may be a 19-digit integer. Read this value as a 64-bit signed integer.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1796112300000000000</para>

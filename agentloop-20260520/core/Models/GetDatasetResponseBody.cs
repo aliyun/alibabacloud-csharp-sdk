@@ -20,13 +20,15 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string AgentSpace { get; set; }
 
         /// <summary>
-        /// <para>复制自数据广场时的开源许可证与来源归属快照信息。</para>
+        /// <para>The snapshot information of the open-source license and source attribution when copied from the data marketplace.</para>
         /// </summary>
         [NameInMap("attribution")]
         [Validation(Required=false)]
         public GetDatasetResponseBodyAttribution Attribution { get; set; }
         public class GetDatasetResponseBodyAttribution : TeaModel {
             /// <summary>
+            /// <para>The author or publisher of the dataset.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>Datacurve AI</para>
             /// </summary>
@@ -35,6 +37,8 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public string Author { get; set; }
 
             /// <summary>
+            /// <para>The ID of the source entry in the data marketplace.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>deepswe</para>
             /// </summary>
@@ -43,6 +47,8 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public string CatalogId { get; set; }
 
             /// <summary>
+            /// <para>The SPDX identifier of the open-source license.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>Apache-2.0</para>
             /// </summary>
@@ -51,6 +57,8 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public string License { get; set; }
 
             /// <summary>
+            /// <para>The full text of the open-source license.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>Apache License, Version 2.0</para>
             /// </summary>
@@ -59,6 +67,8 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public string LicenseText { get; set; }
 
             /// <summary>
+            /// <para>The name of the source dataset.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>DeepSWE</para>
             /// </summary>
@@ -67,6 +77,8 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public string Name { get; set; }
 
             /// <summary>
+            /// <para>The content of the open-source attribution notice.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>DeepSWE by Datacurve AI, licensed under Apache-2.0</para>
             /// </summary>
@@ -75,6 +87,8 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public string Notice { get; set; }
 
             /// <summary>
+            /// <para>The version identifier of the source dataset.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>2026-12-21</para>
             /// </summary>
@@ -83,6 +97,8 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public string ReleaseId { get; set; }
 
             /// <summary>
+            /// <para>The SHA-256 checksum of the source data package.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef</para>
             /// </summary>
@@ -91,6 +107,8 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public string Sha256 { get; set; }
 
             /// <summary>
+            /// <para>The URL of the upstream open-source repository.</para>
+            /// 
             /// <b>Example:</b>
             /// <para><a href="https://github.com/datacurve-ai/deep-swe">https://github.com/datacurve-ai/deep-swe</a></para>
             /// </summary>
@@ -99,6 +117,8 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public string SourceUrl { get; set; }
 
             /// <summary>
+            /// <para>The variant identifier of the source dataset.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>sample-20</para>
             /// </summary>
@@ -109,7 +129,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         }
 
         /// <summary>
-        /// <para>The time when the resource was created in RFC 3339 format.</para>
+        /// <para>The time when the resource was created, in RFC 3339 format.</para>
         /// <para>Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ</para>
         /// 
         /// <b>Example:</b>
@@ -172,7 +192,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>D17DE39E-6C62-50E3-9EB7-FDE41BB0D43D</para>
@@ -214,7 +234,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public int? TtlDays { get; set; }
 
         /// <summary>
-        /// <para>The time when the resource was last updated in RFC 3339 format.</para>
+        /// <para>The time when the resource was last updated, in RFC 3339 format.</para>
         /// <para>Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ</para>
         /// 
         /// <b>Example:</b>

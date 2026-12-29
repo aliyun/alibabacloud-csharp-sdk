@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
 {
     public class CreateChatResponseBody : TeaModel {
         /// <summary>
-        /// <para>The messages contained in the current event. The text may be partial, so you must continue to read subsequent events.</para>
+        /// <para>The messages contained in the current event. It may contain only partial text, so you must continue to read subsequent events.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>[{&quot;role&quot;:&quot;assistant&quot;,&quot;version&quot;:&quot;v0.1.0&quot;,&quot;contents&quot;:[{&quot;type&quot;:&quot;text&quot;,&quot;value&quot;:&quot;There is a dataset in the current workspace.&quot;}]}]</para>
+        /// <para>[{&quot;role&quot;:&quot;assistant&quot;,&quot;version&quot;:&quot;v0.1.0&quot;,&quot;contents&quot;:[{&quot;type&quot;:&quot;text&quot;,&quot;value&quot;:&quot;There is one dataset in the current workspace.&quot;}]}]</para>
         /// </summary>
         [NameInMap("messages")]
         [Validation(Required=false)]
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public List<Dictionary<string, object>> Artifacts { get; set; }
 
             /// <summary>
-            /// <para>The current call ID.</para>
+            /// <para>The ID of the current call.</para>
             /// 
             /// <b>Example:</b>
             /// <para>call-abc123</para>
@@ -50,17 +50,17 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public string CallId { get; set; }
 
             /// <summary>
-            /// <para>The list of message contents. Read the value field in segments where the type is text to obtain the text.</para>
+            /// <para>The list of message contents. Read the value field in the fragment where type is text to obtain the text.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>[{&quot;type&quot;:&quot;text&quot;,&quot;value&quot;:&quot;There is a dataset in the current workspace.&quot;}]</para>
+            /// <para>[{&quot;type&quot;:&quot;text&quot;,&quot;value&quot;:&quot;There is one dataset in the current workspace.&quot;}]</para>
             /// </summary>
             [NameInMap("contents")]
             [Validation(Required=false)]
             public List<Dictionary<string, object>> Contents { get; set; }
 
             /// <summary>
-            /// <para>The supplementary description of the message. This field may not be returned.</para>
+            /// <para>The supplementary description of the message, which may not be returned.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Query completed</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public List<Dictionary<string, object>> Events { get; set; }
 
             /// <summary>
-            /// <para>The parent call ID.</para>
+            /// <para>The ID of the parent call.</para>
             /// 
             /// <b>Example:</b>
             /// <para>call-parent-01</para>
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public string Role { get; set; }
 
             /// <summary>
-            /// <para>The legacy message sequence number. This field may not be returned. Process messages in the order they arrive.</para>
+            /// <para>The legacy message sequence number, which may not be returned. Process messages in the order they arrive.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -110,7 +110,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public int? Seq { get; set; }
 
             /// <summary>
-            /// <para>The message timestamp as a string in nanoseconds.</para>
+            /// <para>The message timestamp, represented as a string in nanoseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1796112000000000000</para>
@@ -130,7 +130,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public List<Dictionary<string, object>> Tools { get; set; }
 
             /// <summary>
-            /// <para>The message type. This field may not be returned. Determine the content type based on the type field in contents.</para>
+            /// <para>The message type, which may not be returned. Determine the content type based on the type field in contents.</para>
             /// 
             /// <b>Example:</b>
             /// <para>message</para>
@@ -152,7 +152,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the current request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>7B6B5D4C-3F28-4AE2-9BCF-98B4A7A3C211</para>

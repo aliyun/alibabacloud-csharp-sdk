@@ -68,7 +68,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public GetAgentSpaceResponseBodyMseNamespace MseNamespace { get; set; }
         public class GetAgentSpaceResponseBodyMseNamespace : TeaModel {
             /// <summary>
-            /// <para>The attach type of the MSE namespace. AutoCreated indicates automatic creation by AgentLoop. UserSelected indicates that you select and attach an existing namespace when creating the AgentSpace.</para>
+            /// <para>The attach type of the MSE namespace. AutoCreated indicates automatic creation by AgentLoop. UserSelected indicates that an existing namespace is selected and attached when the AgentSpace is created.</para>
             /// 
             /// <b>Example:</b>
             /// <para>AutoCreated</para>
@@ -118,6 +118,16 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         [NameInMap("requestId")]
         [Validation(Required=false)]
         public string RequestId { get; set; }
+
+        /// <summary>
+        /// <para>The ID of the resource group.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>rg-acfmzmhzoaad5oq</para>
+        /// </summary>
+        [NameInMap("resourceGroupId")]
+        [Validation(Required=false)]
+        public string ResourceGroupId { get; set; }
 
         /// <summary>
         /// <para>The name of the Simple Log Service project.</para>

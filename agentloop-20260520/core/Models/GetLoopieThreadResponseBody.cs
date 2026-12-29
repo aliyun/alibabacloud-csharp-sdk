@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
 {
     public class GetLoopieThreadResponseBody : TeaModel {
         /// <summary>
-        /// <para>The session attributes. For a global assistant session, the entry_type is global_assistant. The agentspace and business_region represent the business space and region, respectively.</para>
+        /// <para>The thread attributes. For a global assistant thread, the entry_type is global_assistant. The agentspace and business_region fields represent the business workspace and region, respectively.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;agentspace&quot;:&quot;demo-space&quot;,&quot;entry_type&quot;:&quot;global_assistant&quot;,&quot;business_region&quot;:&quot;cn-beijing&quot;}</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public Dictionary<string, string> Attributes { get; set; }
 
         /// <summary>
-        /// <para>The time when the session was created.</para>
+        /// <para>The time when the thread was created.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2026-12-01T08:00:00Z</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The session status, such as active or archived. The status of a completed session may be archived. This field can be empty if it is not set.</para>
+        /// <para>The thread status, such as active or archived. The status of a thread with completed conversations may be archived. If the status is not set, this field may be empty.</para>
         /// 
         /// <b>Example:</b>
         /// <para>active</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>The session ID.</para>
+        /// <para>The thread ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>thread-abc123</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string ThreadId { get; set; }
 
         /// <summary>
-        /// <para>The session title.</para>
+        /// <para>The thread title.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Query dataset</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string Title { get; set; }
 
         /// <summary>
-        /// <para>The time when the session was last updated.</para>
+        /// <para>The time when the thread was last updated.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2026-12-01T08:05:00Z</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string UpdateTime { get; set; }
 
         /// <summary>
-        /// <para>The project and workspace information associated with the session.</para>
+        /// <para>The project and workspace information associated with the thread.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;project&quot;:&quot;demo-project&quot;,&quot;workspace&quot;:&quot;demo-workspace&quot;}</para>
@@ -112,7 +112,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         }
 
         /// <summary>
-        /// <para>The session version number. The server generates this value when a session is created or updated. It may be a 19-digit integer. Read this value as a 64-bit signed integer.</para>
+        /// <para>The thread version number. The server generates this value when a thread is created or updated. The value may be a 19-digit integer. Read this value as a 64-bit signed integer.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1796112300000000000</para>

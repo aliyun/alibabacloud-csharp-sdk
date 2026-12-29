@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
 {
     public class ListLoopieArtifactsRequest : TeaModel {
         /// <summary>
-        /// <para>The path of the folder to list. You can specify threads/{threadId}/ or upload/ and their subdirectories. The maximum length of the path is 1,024 bytes.</para>
+        /// <para>The directory path to list. You can specify threads/{threadId}/ or upload/ and their subdirectories. The path can be up to 1024 bytes in length.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string ArtifactPath { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of files and folders to return per page.</para>
+        /// <para>The maximum number of files and directories to return per page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination token. Omit this parameter for the first query. For subsequent queries in the same folder, pass the nextToken value from the previous response.</para>
+        /// <para>The pagination token. Omit this parameter for the first query. For subsequent queries of the same directory, pass the nextToken value from the previous response.</para>
         /// 
         /// <b>Example:</b>
         /// <para>token-example-001</para>

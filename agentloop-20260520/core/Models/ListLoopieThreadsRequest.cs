@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination token. Omit this parameter in the first query. In subsequent queries, pass the nextToken value from the previous response and keep the filter conditions unchanged.</para>
+        /// <para>The pagination token. Omit this parameter in the first query. For subsequent queries, pass the nextToken value from the previous response and keep the filter conditions unchanged.</para>
         /// 
         /// <b>Example:</b>
         /// <para>token-example-001</para>

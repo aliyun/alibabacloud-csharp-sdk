@@ -10,14 +10,18 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
 {
     public class CreateLoopieAgentRequest : TeaModel {
         /// <summary>
+        /// <para>The description of the agent. The existing description is not updated when you repeatedly create the agent.</para>
+        /// 
         /// <b>Example:</b>
-        /// <para>AgentLoop 全局助手</para>
+        /// <para>AgentLoop global assistant</para>
         /// </summary>
         [NameInMap("description")]
         [Validation(Required=false)]
         public string Description { get; set; }
 
         /// <summary>
+        /// <para>The business name of the Loopie assistant. This parameter is required. Set this parameter to agentloop_bot.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>agentloop_bot</para>
         /// </summary>

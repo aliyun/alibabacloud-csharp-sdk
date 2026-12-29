@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the new session. Pass this value when you call CreateChat to send messages.</para>
+        /// <para>The ID of the new session. Pass this value when you call CreateChat to send a message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>thread-abc123</para>
