@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string SampleIndex { get; set; }
 
         /// <summary>
-        /// <para>The total number of returned events.</para>
+        /// <para>The number of returned events.</para>
         /// 
         /// <b>Example:</b>
         /// <para>116</para>

@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string GmtCreated { get; set; }
 
         /// <summary>
-        /// <para>The update time.</para>
+        /// <para>The modification time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2026-03-18T10:02:04+08:00</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string JobId { get; set; }
 
         /// <summary>
-        /// <para>The <b>status description</b>, which includes a summary for each pod, such as the number of successful deliveries and the names of failed or pending pods.</para>
+        /// <para><b>Status description</b>, which includes a summary for each pod, such as the number of successful deliveries and the names of failed or pending pods.</para>
         /// 
         /// <b>Example:</b>
         /// <para>signal delivered to 1 pods</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public List<string> PodNames { get; set; }
 
         /// <summary>
-        /// <para>The <b>status reason code</b>, such as <c>Completed</c>, <c>SignalFailed</c>, or <c>StoppedByJobEnded</c>.</para>
+        /// <para><b>Status reason code</b>, such as <c>Completed</c>, <c>SignalFailed</c>, or <c>StoppedByJobEnded</c>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Completed</para>

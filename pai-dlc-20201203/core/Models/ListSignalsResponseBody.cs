@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The list of signal records for the job. The structure of each element is the same as that returned by GetSignal.</para>
+        /// <para>The list of signal records for the job. The structure of each element is the same as the response of GetSignal.</para>
         /// </summary>
         [NameInMap("Signals")]
         [Validation(Required=false)]
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
             public string GmtCreated { get; set; }
 
             /// <summary>
-            /// <para>The modification time.</para>
+            /// <para>The update time.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2025-12-30T14:07:38+08:00</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
             public string GmtModified { get; set; }
 
             /// <summary>
-            /// <para>The prompt message for the returned result.</para>
+            /// <para>The message returned in the result.</para>
             /// 
             /// <b>Example:</b>
             /// <para>signal delivered to 1 pods</para>

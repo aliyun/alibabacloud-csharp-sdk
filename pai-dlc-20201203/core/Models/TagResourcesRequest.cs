@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The resource IDs. You can specify up to 50 resource IDs.</para>
+        /// <para>The IDs of the resources. You can specify up to 50 resource IDs.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("ResourceId")]
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public List<TagResourcesRequestTag> Tag { get; set; }
         public class TagResourcesRequestTag : TeaModel {
             /// <summary>
-            /// <para>The tag key of the resource. The key can be up to 128 characters in length, cannot start with aliyun or acs:, and cannot contain http:// or https://.</para>
+            /// <para>The tag key of the resource. The tag key can be up to 128 characters in length, and cannot start with aliyun or acs: or contain http:// or https://.</para>
             /// 
             /// <b>Example:</b>
             /// <para>key</para>

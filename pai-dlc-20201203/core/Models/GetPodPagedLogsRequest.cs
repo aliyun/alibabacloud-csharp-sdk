@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string Containers { get; set; }
 
         /// <summary>
-        /// <para>The end time of the time range for the query. Logs within the [StartTime, EndTime) range are queried. The time is in UTC. If the task is running, the default value is the current time. If the task has finished or stopped, the default value is the end time of the task.</para>
+        /// <para>The end time of the time range for the query. Logs within the [StartTime, EndTime) range are queried. The time is in UTC. If the job is running, the default value is the current time. If the job has finished or stopped, the default value is the end time of the job.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2026-11-09T16:00:00Z</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string EndTime { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to ignore log truncation. If you set this parameter to false, single log entries that exceed a specific length threshold are truncated in the response. If you set this parameter to true, no log entries are truncated, but the logs may be returned in advance.</para>
+        /// <para>Specifies whether to ignore log truncation. If this parameter is set to false, single log entries that exceed a specific length threshold are truncated in the response. If this parameter is set to true, no log entries are truncated, but the logs may be returned early.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public bool? IgnoreTruncate { get; set; }
 
         /// <summary>
-        /// <para>The search keyword. If this parameter is specified, only logs that contain the keyword are returned. By default, this parameter is left empty and all logs are retrieved. For more information about search rules, see <a href="https://www.alibabacloud.com/help/en/pai/view-training-jobs#2d60e12b946si">View task logs</a>.</para>
+        /// <para>The keyword for search. If this parameter is not empty, only logs that contain the keyword are returned. By default, this parameter is empty, and all logs are returned. For more information about search rules, see <a href="https://www.alibabacloud.com/help/en/pai/view-training-jobs#2d60e12b946si">View job logs</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Error</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string KeyWords { get; set; }
 
         /// <summary>
-        /// <para>The number of log lines to return for the paging query of logs. Valid values: 0 to 500. Default value: 100. A larger value results in a longer response time. Recommended value: 100.</para>
+        /// <para>The number of log lines to return in a paginated log query. Valid values: 0 to 500. Default value: 100. A larger value results in a longer response time. The recommended value is 100.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public int? MaxLines { get; set; }
 
         /// <summary>
-        /// <para>The offset for the paging query of logs. The starting value is 0. Default value: 0.</para>
+        /// <para>The offset for paginated log queries. The starting value is 0. Default value: 0.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string PodUids { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to search logs in reverse order. If you set this parameter to true, logs with an offset less than the specified value are searched, and the returned logs are sorted in reverse chronological order. If you set this parameter to false, logs are returned in normal chronological order.</para>
+        /// <para>Specifies whether to search logs in reverse order. If this parameter is set to true, logs with an offset less than the specified value are searched, and the returned logs are sorted in reverse chronological order. If this parameter is set to false, logs are returned in normal order.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -90,12 +90,10 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public bool? Reverse { get; set; }
 
         /// <summary>
-        /// <para>The log source. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description>stdout: Standard output. </description></item>
-        /// <item><description>stderr: Standard error.
-        /// If this parameter is left empty, logs from all sources are queried.</description></item>
-        /// </list>
+        /// <para>The log source. Valid values:
+        ///      - stdout: standard output. 
+        ///      - stderr: standard error.
+        ///      If this parameter is left empty, logs from all sources are returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>stderr</para>
@@ -105,7 +103,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string Source { get; set; }
 
         /// <summary>
-        /// <para>The start time of the time range for the query. Logs within the [StartTime, EndTime) range are queried. If this parameter is left empty, the start time of the task is used by default.</para>
+        /// <para>The start time of the time range for the query. Logs within the [StartTime, EndTime) range are queried. If this parameter is left empty, the start time of the job is used by default.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2026-11-08T16:00:00Z</para>

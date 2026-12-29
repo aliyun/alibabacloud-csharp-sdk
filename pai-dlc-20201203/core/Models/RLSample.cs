@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string LatestStage { get; set; }
 
         /// <summary>
-        /// <para>The latest sample_status.</para>
+        /// <para>The latest sample status.</para>
         /// 
         /// <b>Example:</b>
         /// <para>COMPLETE</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string LatestStatus { get; set; }
 
         /// <summary>
-        /// <para>The millisecond timestamp of the latest event.</para>
+        /// <para>The timestamp of the latest event in milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1787293215480</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string PromptUid { get; set; }
 
         /// <summary>
-        /// <para>The trajectory ordinal number (numeric string).</para>
+        /// <para>The trajectory index (numeric string).</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string SampleIndex { get; set; }
 
         /// <summary>
-        /// <para>The desired state. Valid values: trained (training completed) and empty string (in progress). The current frame does not perform oversampling, so discarded and cancelled do not occur.</para>
+        /// <para>A value of trained indicates that training is complete, eval indicates an evaluation trajectory, discarded indicates that the trajectory is discarded, and cancelled indicates that the trajectory is canceled. An empty string indicates that the terminal state has not been recorded.</para>
         /// 
         /// <b>Example:</b>
         /// <para>trained</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string TerminalState { get; set; }
 
         /// <summary>
-        /// <para>The number of trace rows for the trajectory, including B/C type allocations.</para>
+        /// <para>The number of event records associated with the trajectory.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>

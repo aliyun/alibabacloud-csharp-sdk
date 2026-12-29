@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
 {
     public class GetJobPagedLogsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The information about the containers that may be associated with the node.</para>
+        /// <para>The information about containers that may be associated with the node.</para>
         /// </summary>
         [NameInMap("ContainerInfo")]
         [Validation(Required=false)]
         public ContainerInfo ContainerInfo { get; set; }
 
         /// <summary>
-        /// <para>The names of the containers whose logs are filtered. Separate multiple container names with commas (,).</para>
+        /// <para>The names of the containers used to filter logs. Separate multiple container names with commas (,).</para>
         /// 
         /// <b>Example:</b>
         /// <para>pytorch,aimaster-worker</para>
@@ -81,7 +81,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public List<string> Pods { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The ID of the request, which is used for diagnostics and troubleshooting.</para>
         /// 
         /// <b>Example:</b>
         /// <para>473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E</para>
@@ -91,7 +91,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the logs are sorted in descending order. Valid values:</para>
+        /// <para>Indicates whether the logs are sorted in descending order. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>true</b>: The logs are sorted in descending order.</description></item>
         /// <item><description><b>false</b>: The logs are sorted in ascending order.</description></item>

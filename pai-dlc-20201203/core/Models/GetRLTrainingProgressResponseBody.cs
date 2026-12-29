@@ -43,14 +43,14 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public RLProgressEval Eval { get; set; }
 
         /// <summary>
-        /// <para>The fatal errors. Up to 5 errors are included, and sandbox business noise is excluded.</para>
+        /// <para>The fatal errors. A maximum of 5 errors are returned, and sandbox business noise is excluded.</para>
         /// </summary>
         [NameInMap("Fatal")]
         [Validation(Required=false)]
         public List<RLProgressFatal> Fatal { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether master-0 has logs within the window. If the value is false, other fields use default values.</para>
+        /// <para>Indicates whether master-0 has logs within the query window. If the value is false, other fields use default values.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public bool? Found { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether no fatal errors are found. If Fatal is empty, the value is true.</para>
+        /// <para>Indicates whether no fatal errors are found. The value is true if the Fatal field is empty.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -130,7 +130,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public RLProgressRollout Rollout { get; set; }
 
         /// <summary>
-        /// <para>The current server time in UNIX seconds, used by the frontend to calculate the time since the last log.</para>
+        /// <para>The current server time in UNIX seconds, used by the frontend to calculate the time elapsed since the last log.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1787475398</para>
@@ -140,7 +140,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public long? ServerNow { get; set; }
 
         /// <summary>
-        /// <para>The soft alerts for slow inference. Up to 20 details are included.</para>
+        /// <para>The soft alerts for slow inference. A maximum of 20 details are returned.</para>
         /// 
         /// <b>if can be null:</b>
         /// <c>true</c>
@@ -163,7 +163,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public RLProgressStages Stages { get; set; }
 
         /// <summary>
-        /// <para>The step progress. Pace is calculated based on the difference between two adjacent step markers. ETA = (Total - Current) × Pace.</para>
+        /// <para>The step progress. Pace is calculated by the difference between two adjacent step markers. ETA = (Total - Current) × Pace.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -196,7 +196,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string TrainMode { get; set; }
 
         /// <summary>
-        /// <para>The internal status of the trainer, such as mini-batch, micro-batch, or parameter synchronization.</para>
+        /// <para>The internal status of the trainer, including mini-batch, micro-batch, and parameter synchronization.</para>
         /// 
         /// <b>if can be null:</b>
         /// <c>true</c>

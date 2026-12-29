@@ -842,7 +842,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
         /// <h2>Request description</h2>
         /// <list type="bullet">
         /// <item><description>This API operation sends a specific signal to one or more pods of a specified job.</description></item>
-        /// <item><description>After the signal is sent, the API immediately returns a <c>SignalId</c>. The actual signal delivery is processed by a background worker.</description></item>
+        /// <item><description>After the signal is sent, the API operation immediately returns a <c>SignalId</c>. The actual signal delivery is processed by background workers.</description></item>
         /// <item><description>You can query the signal status by calling the <c>GetSignal</c> or <c>ListSignals</c> operation.</description></item>
         /// </list>
         /// </description>
@@ -902,7 +902,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
         /// <h2>Request description</h2>
         /// <list type="bullet">
         /// <item><description>This API operation sends a specific signal to one or more pods of a specified job.</description></item>
-        /// <item><description>After the signal is sent, the API immediately returns a <c>SignalId</c>. The actual signal delivery is processed by a background worker.</description></item>
+        /// <item><description>After the signal is sent, the API operation immediately returns a <c>SignalId</c>. The actual signal delivery is processed by background workers.</description></item>
         /// <item><description>You can query the signal status by calling the <c>GetSignal</c> or <c>ListSignals</c> operation.</description></item>
         /// </list>
         /// </description>
@@ -962,7 +962,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
         /// <h2>Request description</h2>
         /// <list type="bullet">
         /// <item><description>This API operation sends a specific signal to one or more pods of a specified job.</description></item>
-        /// <item><description>After the signal is sent, the API immediately returns a <c>SignalId</c>. The actual signal delivery is processed by a background worker.</description></item>
+        /// <item><description>After the signal is sent, the API operation immediately returns a <c>SignalId</c>. The actual signal delivery is processed by background workers.</description></item>
         /// <item><description>You can query the signal status by calling the <c>GetSignal</c> or <c>ListSignals</c> operation.</description></item>
         /// </list>
         /// </description>
@@ -991,7 +991,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
         /// <h2>Request description</h2>
         /// <list type="bullet">
         /// <item><description>This API operation sends a specific signal to one or more pods of a specified job.</description></item>
-        /// <item><description>After the signal is sent, the API immediately returns a <c>SignalId</c>. The actual signal delivery is processed by a background worker.</description></item>
+        /// <item><description>After the signal is sent, the API operation immediately returns a <c>SignalId</c>. The actual signal delivery is processed by background workers.</description></item>
         /// <item><description>You can query the signal status by calling the <c>GetSignal</c> or <c>ListSignals</c> operation.</description></item>
         /// </list>
         /// </description>
@@ -2585,9 +2585,9 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/171758.html">pricing</a> of PAI-DLC.</para>
+        /// <para>Before calling this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/171758.html">pricing</a> of PAI-DLC.</para>
         /// <remarks>
-        /// <para>Notice: The total length of the CreateJob request parameters, including system-generated parameters, cannot exceed 65,536 bytes.</para>
+        /// <para>Notice: The total length of parameters in the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -2679,9 +2679,9 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/171758.html">pricing</a> of PAI-DLC.</para>
+        /// <para>Before calling this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/171758.html">pricing</a> of PAI-DLC.</para>
         /// <remarks>
-        /// <para>Notice: The total length of the CreateJob request parameters, including system-generated parameters, cannot exceed 65,536 bytes.</para>
+        /// <para>Notice: The total length of parameters in the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -2773,9 +2773,9 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/171758.html">pricing</a> of PAI-DLC.</para>
+        /// <para>Before calling this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/171758.html">pricing</a> of PAI-DLC.</para>
         /// <remarks>
-        /// <para>Notice: The total length of the CreateJob request parameters, including system-generated parameters, cannot exceed 65,536 bytes.</para>
+        /// <para>Notice: The total length of parameters in the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -2800,9 +2800,9 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/171758.html">pricing</a> of PAI-DLC.</para>
+        /// <para>Before calling this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/171758.html">pricing</a> of PAI-DLC.</para>
         /// <remarks>
-        /// <para>Notice: The total length of the CreateJob request parameters, including system-generated parameters, cannot exceed 65,536 bytes.</para>
+        /// <para>Notice: The total length of parameters in the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -3506,7 +3506,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the context logs of a specific log entry.</para>
+        /// <para>Queries the context logs of a specified log entry.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3568,7 +3568,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the context logs of a specific log entry.</para>
+        /// <para>Queries the context logs of a specified log entry.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3630,7 +3630,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the context logs of a specific log entry.</para>
+        /// <para>Queries the context logs of a specified log entry.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3649,7 +3649,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the context logs of a specific log entry.</para>
+        /// <para>Queries the context logs of a specified log entry.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4178,7 +4178,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves paginated logs for a specified pod.</para>
+        /// <para>Retrieves a segment of logs for a specified pod in a paginated manner.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4264,7 +4264,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves paginated logs for a specified pod.</para>
+        /// <para>Retrieves a segment of logs for a specified pod in a paginated manner.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4350,7 +4350,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves paginated logs for a specified pod.</para>
+        /// <para>Retrieves a segment of logs for a specified pod in a paginated manner.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4369,7 +4369,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves paginated logs for a specified pod.</para>
+        /// <para>Retrieves a segment of logs for a specified pod in a paginated manner.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4388,12 +4388,12 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the RL trajectory flow analysis of a DLC job.</para>
+        /// <para>Retrieves the reinforcement learning (RL) trajectory flow analysis for a Deep Learning Containers (DLC) job.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Retrieves the RL trajectory flow analysis of a DLC job.</para>
+        /// <para>Retrieves the reinforcement learning (RL) trajectory flow analysis for a Deep Learning Containers (DLC) job.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4421,6 +4421,10 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
             {
                 query["StartTime"] = request.StartTime;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TrajectoryKind))
+            {
+                query["TrajectoryKind"] = request.TrajectoryKind;
+            }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Headers = headers,
@@ -4443,12 +4447,12 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the RL trajectory flow analysis of a DLC job.</para>
+        /// <para>Retrieves the reinforcement learning (RL) trajectory flow analysis for a Deep Learning Containers (DLC) job.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Retrieves the RL trajectory flow analysis of a DLC job.</para>
+        /// <para>Retrieves the reinforcement learning (RL) trajectory flow analysis for a Deep Learning Containers (DLC) job.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4476,6 +4480,10 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
             {
                 query["StartTime"] = request.StartTime;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TrajectoryKind))
+            {
+                query["TrajectoryKind"] = request.TrajectoryKind;
+            }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Headers = headers,
@@ -4498,12 +4506,12 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the RL trajectory flow analysis of a DLC job.</para>
+        /// <para>Retrieves the reinforcement learning (RL) trajectory flow analysis for a Deep Learning Containers (DLC) job.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Retrieves the RL trajectory flow analysis of a DLC job.</para>
+        /// <para>Retrieves the reinforcement learning (RL) trajectory flow analysis for a Deep Learning Containers (DLC) job.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4522,12 +4530,12 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the RL trajectory flow analysis of a DLC job.</para>
+        /// <para>Retrieves the reinforcement learning (RL) trajectory flow analysis for a Deep Learning Containers (DLC) job.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Retrieves the RL trajectory flow analysis of a DLC job.</para>
+        /// <para>Retrieves the reinforcement learning (RL) trajectory flow analysis for a Deep Learning Containers (DLC) job.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4712,12 +4720,12 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a single reinforcement learning (RL) trajectory and sample-level events for the same sample based on the job ID, prompt UID, and sample index, and returns an event stream sorted by event time and collection time.</para>
+        /// <para>Queries a single RL trajectory and sample-level events of the same sample based on JobId, PromptUid, and SampleIndex, and returns an event stream sorted by event time and collection time.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries a single reinforcement learning (RL) trajectory and sample-level events for the same sample based on the job ID, prompt UID, and sample index, and returns an event stream sorted by event time and collection time.</para>
+        /// <para>Queries a single RL trajectory and sample-level events of the same sample based on JobId, PromptUid, and SampleIndex, and returns an event stream sorted by event time and collection time.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4775,12 +4783,12 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a single reinforcement learning (RL) trajectory and sample-level events for the same sample based on the job ID, prompt UID, and sample index, and returns an event stream sorted by event time and collection time.</para>
+        /// <para>Queries a single RL trajectory and sample-level events of the same sample based on JobId, PromptUid, and SampleIndex, and returns an event stream sorted by event time and collection time.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries a single reinforcement learning (RL) trajectory and sample-level events for the same sample based on the job ID, prompt UID, and sample index, and returns an event stream sorted by event time and collection time.</para>
+        /// <para>Queries a single RL trajectory and sample-level events of the same sample based on JobId, PromptUid, and SampleIndex, and returns an event stream sorted by event time and collection time.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4838,12 +4846,12 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a single reinforcement learning (RL) trajectory and sample-level events for the same sample based on the job ID, prompt UID, and sample index, and returns an event stream sorted by event time and collection time.</para>
+        /// <para>Queries a single RL trajectory and sample-level events of the same sample based on JobId, PromptUid, and SampleIndex, and returns an event stream sorted by event time and collection time.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries a single reinforcement learning (RL) trajectory and sample-level events for the same sample based on the job ID, prompt UID, and sample index, and returns an event stream sorted by event time and collection time.</para>
+        /// <para>Queries a single RL trajectory and sample-level events of the same sample based on JobId, PromptUid, and SampleIndex, and returns an event stream sorted by event time and collection time.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4862,12 +4870,12 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a single reinforcement learning (RL) trajectory and sample-level events for the same sample based on the job ID, prompt UID, and sample index, and returns an event stream sorted by event time and collection time.</para>
+        /// <para>Queries a single RL trajectory and sample-level events of the same sample based on JobId, PromptUid, and SampleIndex, and returns an event stream sorted by event time and collection time.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries a single reinforcement learning (RL) trajectory and sample-level events for the same sample based on the job ID, prompt UID, and sample index, and returns an event stream sorted by event time and collection time.</para>
+        /// <para>Queries a single RL trajectory and sample-level events of the same sample based on JobId, PromptUid, and SampleIndex, and returns an event stream sorted by event time and collection time.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4886,7 +4894,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the RL training progress of a DLC job.</para>
+        /// <para>Retrieves the reinforcement learning (RL) training progress of a Deep Learning Containers (DLC) job.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -4941,7 +4949,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the RL training progress of a DLC job.</para>
+        /// <para>Retrieves the reinforcement learning (RL) training progress of a Deep Learning Containers (DLC) job.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -4996,7 +5004,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the RL training progress of a DLC job.</para>
+        /// <para>Retrieves the reinforcement learning (RL) training progress of a Deep Learning Containers (DLC) job.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -5020,7 +5028,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the RL training progress of a DLC job.</para>
+        /// <para>Retrieves the reinforcement learning (RL) training progress of a Deep Learning Containers (DLC) job.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -5520,7 +5528,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request description</h2>
-        /// <para>You can use this API to retrieve the details of a signal specified by JobId and SignalId, including the signal status and delivery scope. Note that the returned results no longer contain the raw result structure for each pod. Instead, the overall signal processing status is indicated by the Status, Reason, and Message fields.</para>
+        /// <para>This API allows you to retrieve the details of a signal specified by <c>JobId</c> and <c>SignalId</c>, including the signal status and delivery scope. Note that the returned result no longer contains the raw result structure for each pod. Instead, it uses the <c>Status</c>, <c>Reason</c>, and <c>Message</c> fields to indicate the overall signal processing status.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5572,7 +5580,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request description</h2>
-        /// <para>You can use this API to retrieve the details of a signal specified by JobId and SignalId, including the signal status and delivery scope. Note that the returned results no longer contain the raw result structure for each pod. Instead, the overall signal processing status is indicated by the Status, Reason, and Message fields.</para>
+        /// <para>This API allows you to retrieve the details of a signal specified by <c>JobId</c> and <c>SignalId</c>, including the signal status and delivery scope. Note that the returned result no longer contains the raw result structure for each pod. Instead, it uses the <c>Status</c>, <c>Reason</c>, and <c>Message</c> fields to indicate the overall signal processing status.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5624,7 +5632,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request description</h2>
-        /// <para>You can use this API to retrieve the details of a signal specified by JobId and SignalId, including the signal status and delivery scope. Note that the returned results no longer contain the raw result structure for each pod. Instead, the overall signal processing status is indicated by the Status, Reason, and Message fields.</para>
+        /// <para>This API allows you to retrieve the details of a signal specified by <c>JobId</c> and <c>SignalId</c>, including the signal status and delivery scope. Note that the returned result no longer contains the raw result structure for each pod. Instead, it uses the <c>Status</c>, <c>Reason</c>, and <c>Message</c> fields to indicate the overall signal processing status.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5649,7 +5657,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request description</h2>
-        /// <para>You can use this API to retrieve the details of a signal specified by JobId and SignalId, including the signal status and delivery scope. Note that the returned results no longer contain the raw result structure for each pod. Instead, the overall signal processing status is indicated by the Status, Reason, and Message fields.</para>
+        /// <para>This API allows you to retrieve the details of a signal specified by <c>JobId</c> and <c>SignalId</c>, including the signal status and delivery scope. Note that the returned result no longer contains the raw result structure for each pod. Instead, it uses the <c>Status</c>, <c>Reason</c>, and <c>Message</c> fields to indicate the overall signal processing status.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6746,7 +6754,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of jobs with support for pagination, sorting, and conditional filtering.</para>
+        /// <para>Queries a list of jobs with support for pagination, sorting, and conditional filtering.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -6942,7 +6950,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of jobs with support for pagination, sorting, and conditional filtering.</para>
+        /// <para>Queries a list of jobs with support for pagination, sorting, and conditional filtering.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -7138,7 +7146,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of jobs with support for pagination, sorting, and conditional filtering.</para>
+        /// <para>Queries a list of jobs with support for pagination, sorting, and conditional filtering.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7157,7 +7165,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of jobs with support for pagination, sorting, and conditional filtering.</para>
+        /// <para>Queries a list of jobs with support for pagination, sorting, and conditional filtering.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7216,6 +7224,10 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StartTime))
             {
                 query["StartTime"] = request.StartTime;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TrajectoryKind))
+            {
+                query["TrajectoryKind"] = request.TrajectoryKind;
             }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
@@ -7279,6 +7291,10 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StartTime))
             {
                 query["StartTime"] = request.StartTime;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TrajectoryKind))
+            {
+                query["TrajectoryKind"] = request.TrajectoryKind;
             }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
@@ -7350,12 +7366,12 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a paginated list of RL trajectories for a specific UID in a DLC job.</para>
+        /// <para>Retrieves a paginated list of RL trajectories for a specified sample UID in a DLC job.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Retrieves a paginated list of RL trajectories for a specific UID in a DLC job.</para>
+        /// <para>Retrieves a paginated list of RL trajectories for a specified sample UID in a DLC job.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7417,12 +7433,12 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a paginated list of RL trajectories for a specific UID in a DLC job.</para>
+        /// <para>Retrieves a paginated list of RL trajectories for a specified sample UID in a DLC job.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Retrieves a paginated list of RL trajectories for a specific UID in a DLC job.</para>
+        /// <para>Retrieves a paginated list of RL trajectories for a specified sample UID in a DLC job.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7484,12 +7500,12 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a paginated list of RL trajectories for a specific UID in a DLC job.</para>
+        /// <para>Retrieves a paginated list of RL trajectories for a specified sample UID in a DLC job.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Retrieves a paginated list of RL trajectories for a specific UID in a DLC job.</para>
+        /// <para>Retrieves a paginated list of RL trajectories for a specified sample UID in a DLC job.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7508,12 +7524,12 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a paginated list of RL trajectories for a specific UID in a DLC job.</para>
+        /// <para>Retrieves a paginated list of RL trajectories for a specified sample UID in a DLC job.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Retrieves a paginated list of RL trajectories for a specific UID in a DLC job.</para>
+        /// <para>Retrieves a paginated list of RL trajectories for a specified sample UID in a DLC job.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7810,13 +7826,13 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries all signal records for a specified job.</para>
+        /// <para>Queries all signal records of a specified job.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Request description</h2>
-        /// <para>You can use this API to retrieve the details of all signal records for a specific job, including the signal ID, status, and creation time. You can further filter or sort the results by using query parameters.</para>
+        /// <h2>Operation description</h2>
+        /// <para>You can use this API to retrieve the details of all signal records for a specific job, including the signal ID, status, and creation time. You can also use query parameters to further filter or sort the results.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7882,13 +7898,13 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries all signal records for a specified job.</para>
+        /// <para>Queries all signal records of a specified job.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Request description</h2>
-        /// <para>You can use this API to retrieve the details of all signal records for a specific job, including the signal ID, status, and creation time. You can further filter or sort the results by using query parameters.</para>
+        /// <h2>Operation description</h2>
+        /// <para>You can use this API to retrieve the details of all signal records for a specific job, including the signal ID, status, and creation time. You can also use query parameters to further filter or sort the results.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7954,13 +7970,13 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries all signal records for a specified job.</para>
+        /// <para>Queries all signal records of a specified job.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Request description</h2>
-        /// <para>You can use this API to retrieve the details of all signal records for a specific job, including the signal ID, status, and creation time. You can further filter or sort the results by using query parameters.</para>
+        /// <h2>Operation description</h2>
+        /// <para>You can use this API to retrieve the details of all signal records for a specific job, including the signal ID, status, and creation time. You can also use query parameters to further filter or sort the results.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7979,13 +7995,13 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries all signal records for a specified job.</para>
+        /// <para>Queries all signal records of a specified job.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Request description</h2>
-        /// <para>You can use this API to retrieve the details of all signal records for a specific job, including the signal ID, status, and creation time. You can further filter or sort the results by using query parameters.</para>
+        /// <h2>Operation description</h2>
+        /// <para>You can use this API to retrieve the details of all signal records for a specific job, including the signal ID, status, and creation time. You can also use query parameters to further filter or sort the results.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8282,6 +8298,144 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             Dictionary<string, string> headers = new Dictionary<string, string>(){};
             return await ListTensorboardsWithOptionsAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Restarts a DLC job in place.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// RestartJobRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// RestartJobResponse
+        /// </returns>
+        public RestartJobResponse RestartJobWithOptions(RestartJobRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.JobId))
+            {
+                body["JobId"] = request.JobId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Reason))
+            {
+                body["Reason"] = request.Reason;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "RestartJob",
+                Version = "2020-12-03",
+                Protocol = "HTTPS",
+                Pathname = "/api/v1/jobs/restart",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<RestartJobResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Restarts a DLC job in place.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// RestartJobRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// RestartJobResponse
+        /// </returns>
+        public async Task<RestartJobResponse> RestartJobWithOptionsAsync(RestartJobRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.JobId))
+            {
+                body["JobId"] = request.JobId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Reason))
+            {
+                body["Reason"] = request.Reason;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "RestartJob",
+                Version = "2020-12-03",
+                Protocol = "HTTPS",
+                Pathname = "/api/v1/jobs/restart",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<RestartJobResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Restarts a DLC job in place.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// RestartJobRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// RestartJobResponse
+        /// </returns>
+        public RestartJobResponse RestartJob(RestartJobRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return RestartJobWithOptions(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Restarts a DLC job in place.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// RestartJobRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// RestartJobResponse
+        /// </returns>
+        public async Task<RestartJobResponse> RestartJobAsync(RestartJobRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await RestartJobWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -9078,12 +9232,12 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds tags to resources.</para>
+        /// <para>Creates and attaches tags to resources.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before attaching tags, Alibaba Cloud verifies the number of existing tags on the resources. If the limit is exceeded, an error message is returned.</para>
+        /// <para>Before attaching tags, Alibaba Cloud checks the number of existing tags on the resources. If the limit is exceeded, an error message is returned.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9141,12 +9295,12 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds tags to resources.</para>
+        /// <para>Creates and attaches tags to resources.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before attaching tags, Alibaba Cloud verifies the number of existing tags on the resources. If the limit is exceeded, an error message is returned.</para>
+        /// <para>Before attaching tags, Alibaba Cloud checks the number of existing tags on the resources. If the limit is exceeded, an error message is returned.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9204,12 +9358,12 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds tags to resources.</para>
+        /// <para>Creates and attaches tags to resources.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before attaching tags, Alibaba Cloud verifies the number of existing tags on the resources. If the limit is exceeded, an error message is returned.</para>
+        /// <para>Before attaching tags, Alibaba Cloud checks the number of existing tags on the resources. If the limit is exceeded, an error message is returned.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9228,12 +9382,12 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds tags to resources.</para>
+        /// <para>Creates and attaches tags to resources.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before attaching tags, Alibaba Cloud verifies the number of existing tags on the resources. If the limit is exceeded, an error message is returned.</para>
+        /// <para>Before attaching tags, Alibaba Cloud checks the number of existing tags on the resources. If the limit is exceeded, an error message is returned.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9252,7 +9406,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disassociates tags from the specified resources.</para>
+        /// <para>Removes tags from a specified list of resources.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -9320,7 +9474,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disassociates tags from the specified resources.</para>
+        /// <para>Removes tags from a specified list of resources.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -9388,7 +9542,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disassociates tags from the specified resources.</para>
+        /// <para>Removes tags from a specified list of resources.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9407,7 +9561,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disassociates tags from the specified resources.</para>
+        /// <para>Removes tags from a specified list of resources.</para>
         /// </summary>
         /// 
         /// <param name="request">

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
 {
     public class GetRLLogContextResponseBody : TeaModel {
         /// <summary>
-        /// <para>The index of the anchor line in Lines. This value is empty if the fallback path does not match the anchor line, and Lines contains all lines in the window.</para>
+        /// <para>The index of the anchor line in Lines. This value is empty if the fallback path does not match the anchor line, in which case Lines contains all lines in the window.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>
@@ -30,14 +30,14 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string JobId { get; set; }
 
         /// <summary>
-        /// <para>The context log lines in ascending order of time.</para>
+        /// <para>The context lines in ascending order of time.</para>
         /// </summary>
         [NameInMap("Lines")]
         [Validation(Required=false)]
         public List<RLLogContextLine> Lines { get; set; }
 
         /// <summary>
-        /// <para>The log location mode, which can be agent_collect_time for the exact path or raw_time_cluster for the fallback path.</para>
+        /// <para>The log location method, which can be agent_collect_time for the exact path or raw_time_cluster for the fallback path.</para>
         /// 
         /// <b>Example:</b>
         /// <para>agent_collect_time</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the number of raw lines in the fallback path reaches the upper limit of 5,000.</para>
+        /// <para>Specifies whether the number of original lines in the fallback path has reached the upper limit of 5,000.</para>
         /// 
         /// <b>Example:</b>
         /// <para>False</para>

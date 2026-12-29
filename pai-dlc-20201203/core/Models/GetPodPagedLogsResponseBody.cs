@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string Container { get; set; }
 
         /// <summary>
-        /// <para>The information about the containers that may be involved in the node.</para>
+        /// <para>The container information associated with the node.</para>
         /// </summary>
         [NameInMap("ContainerInfo")]
         [Validation(Required=false)]
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public int? LatestLogOffset { get; set; }
 
         /// <summary>
-        /// <para>The list of DLC job logs returned in the current query.</para>
+        /// <para>The list of DLC job logs returned in this query.</para>
         /// </summary>
         [NameInMap("Logs")]
         [Validation(Required=false)]
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public int? MaxLines { get; set; }
 
         /// <summary>
-        /// <para>The ID of the task node to which the queried logs belong.</para>
+        /// <para>The ID of the task node to which the logs to be queried belong.</para>
         /// 
         /// <b>Example:</b>
         /// <para>dlcxxxxxx-master-0</para>
@@ -91,7 +91,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public List<string> PodUids { get; set; }
 
         /// <summary>
-        /// <para>The request ID used for troubleshooting and diagnostics.</para>
+        /// <para>The request ID, which is used for troubleshooting and diagnostics.</para>
         /// 
         /// <b>Example:</b>
         /// <para>473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E</para>
@@ -101,7 +101,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the logs are sorted in descending order. Valid values:</para>
+        /// <para>Indicates whether the logs are sorted in descending order. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>true</b>: The logs are sorted in descending order.</description></item>
         /// <item><description><b>false</b>: The logs are sorted in ascending order.</description></item>

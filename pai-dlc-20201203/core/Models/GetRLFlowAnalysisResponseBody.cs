@@ -10,7 +10,17 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
 {
     public class GetRLFlowAnalysisResponseBody : TeaModel {
         /// <summary>
-        /// <para>Indicates whether trajectory data exists within the query window.</para>
+        /// <para>Indicates whether the result uses the evaluation process. If TrajectoryKind is set to eval, this parameter is true even if no matching trajectories are found. If TrajectoryKind is omitted or left empty, this parameter is true only when the query window contains only evaluation trajectories.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>true</para>
+        /// </summary>
+        [NameInMap("EvalOnly")]
+        [Validation(Required=false)]
+        public bool? EvalOnly { get; set; }
+
+        /// <summary>
+        /// <para>Indicates whether trajectory data exists within the window.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -20,7 +30,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public bool? Found { get; set; }
 
         /// <summary>
-        /// <para>The 6-level funnel: traj → dispatch → run → push → selected → trained.</para>
+        /// <para>The trajectory flow funnel with six levels: traj, dispatch, run, push, selected, and trained.</para>
         /// </summary>
         [NameInMap("Funnel")]
         [Validation(Required=false)]
@@ -44,7 +54,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string JobId { get; set; }
 
         /// <summary>
-        /// <para>The offset of the Megatron global_step relative to the FORM_BATCH batch_id. Valid values: 0 or 1.</para>
+        /// <para>The offset of the Megatron global_step relative to the FORM_BATCH batch_id. Valid values: 0 and 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>
@@ -84,7 +94,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public RLFlowSankey Sankey { get; set; }
 
         /// <summary>
-        /// <para>The time source of steps. A value of progress indicates that the time is extracted from the step markers in the task logs. A value of trace indicates that the time is grouped by global_step in the trace. An empty value indicates that no step data is available.</para>
+        /// <para>The time source for steps. A value of progress indicates that the time is obtained from the step markers in the node logs. A value of trace indicates that the time is aligned with the global_step in the trace. An empty value indicates that no step data is available.</para>
         /// 
         /// <b>Example:</b>
         /// <para>progress</para>
@@ -101,7 +111,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public List<RLFlowStep> Steps { get; set; }
 
         /// <summary>
-        /// <para>The top 100 in-flight stuck points, sorted by IdleSec in descending order.</para>
+        /// <para>The top 100 in-flight bottlenecks sorted by IdleSec in descending order.</para>
         /// </summary>
         [NameInMap("Stuck")]
         [Validation(Required=false)]
@@ -121,14 +131,14 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public RLFlowTotals Totals { get; set; }
 
         /// <summary>
-        /// <para>The percentile statistics for the duration in seconds of 8 stages.</para>
+        /// <para>The percentile statistics for the duration in seconds of eight stages.</para>
         /// </summary>
         [NameInMap("Transitions")]
         [Validation(Required=false)]
         public List<RLFlowTransition> Transitions { get; set; }
 
         /// <summary>
-        /// <para>The distribution of generation turns.</para>
+        /// <para>The generation turn distribution.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;Count&quot;: 0, &quot;Max&quot;: None, &quot;Avg&quot;: None, &quot;P50&quot;: None, &quot;P90&quot;: None}</para>

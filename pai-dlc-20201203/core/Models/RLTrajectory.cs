@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
 {
     public class RLTrajectory : TeaModel {
         /// <summary>
-        /// <para>The latest event millisecond UNIX timestamp.</para>
+        /// <para>The timestamp of the latest event in milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1787293215480</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public long? LatestTimestampMs { get; set; }
 
         /// <summary>
-        /// <para>The trajectory ordinal number.</para>
+        /// <para>The trajectory index.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>
@@ -30,12 +30,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string SampleIndex { get; set; }
 
         /// <summary>
-        /// <para>The desired state. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description>trained: Training is complete.</description></item>
-        /// <item><description>Empty string: In progress.</description></item>
-        /// </list>
-        /// <para>The current frame does not perform oversampling, so discarded and cancelled do not occur.</para>
+        /// <para>A value of trained indicates that training is complete, eval indicates an evaluation trajectory, discarded indicates a discarded trajectory, and cancelled indicates a canceled trajectory. An empty string indicates that the terminal state is not yet recorded.</para>
         /// 
         /// <b>Example:</b>
         /// <para>trained</para>
@@ -45,7 +40,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string TerminalState { get; set; }
 
         /// <summary>
-        /// <para>The number of trace rows.</para>
+        /// <para>The number of trace lines.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
