@@ -163,16 +163,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                         public string CredentialNum { get; set; }
 
                         /// <summary>
-                        /// <para>The credential type. Valid values:</para>
-                        /// <list type="bullet">
-                        /// <item><description>0: ID card.</description></item>
-                        /// <item><description>1: passport.</description></item>
-                        /// <item><description>4: Home Return Permit.</description></item>
-                        /// <item><description>5: Mainland Travel Permit for Taiwan Residents.</description></item>
-                        /// <item><description>6: Exit-Entry Permit for Hong Kong and Macao Residents.</description></item>
-                        /// <item><description>12: Taiwan Travel Permit.</description></item>
-                        /// <item><description>19: no credential.</description></item>
-                        /// </list>
+                        /// <para>The credential type. Valid values: 0: ID card. 1: Passport. 4: Home Return Permit. 5: Mainland Travel Permit for Taiwan Residents. 6: Exit-Entry Permit for Travelling to and from Hong Kong and Macao. 12: Exit-Entry Permit for Travelling to and from Taiwan. 19: No credential.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>1</para>
@@ -454,16 +445,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                         public string CredentialNum { get; set; }
 
                         /// <summary>
-                        /// <para>The credential type. Valid values:</para>
-                        /// <list type="bullet">
-                        /// <item><description>0: ID card.</description></item>
-                        /// <item><description>1: passport.</description></item>
-                        /// <item><description>4: Home Return Permit.</description></item>
-                        /// <item><description>5: Mainland Travel Permit for Taiwan Residents.</description></item>
-                        /// <item><description>6: Exit-Entry Permit for Hong Kong and Macao Residents.</description></item>
-                        /// <item><description>12: Taiwan Travel Permit.</description></item>
-                        /// <item><description>19: no credential.</description></item>
-                        /// </list>
+                        /// <para>The credential type. Valid values: 0: ID card. 1: Passport. 4: Home Return Permit. 5: Mainland Travel Permit for Taiwan Residents. 6: Exit-Entry Permit for Travelling to and from Hong Kong and Macao. 12: Exit-Entry Permit for Travelling to and from Taiwan. 19: No credential.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>1</para>
@@ -595,14 +577,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
             public long? OrderNum { get; set; }
 
             /// <summary>
-            /// <para>The order status. Valid values:</para>
-            /// <list type="bullet">
-            /// <item><description>1: Booking in progress.</description></item>
-            /// <item><description>2: Booking succeeded.</description></item>
-            /// <item><description>3: Order paid.</description></item>
-            /// <item><description>4: Order succeeded.</description></item>
-            /// <item><description>5: Order closed.</description></item>
-            /// </list>
+            /// <para>The order status. Valid values: 1: Booking in progress. 2: Booking successful. 3: Order paid. 4: Order successful. 5: Order closed.</para>
             /// 
             /// <b>Example:</b>
             /// <para>4</para>
@@ -666,16 +641,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                     public string CredentialNum { get; set; }
 
                     /// <summary>
-                    /// <para>The credential type. Valid values:</para>
-                    /// <list type="bullet">
-                    /// <item><description>0: ID card.</description></item>
-                    /// <item><description>1: passport.</description></item>
-                    /// <item><description>4: Home Return Permit.</description></item>
-                    /// <item><description>5: Mainland Travel Permit for Taiwan Residents.</description></item>
-                    /// <item><description>6: Exit-Entry Permit for Hong Kong and Macao Residents.</description></item>
-                    /// <item><description>12: Taiwan Travel Permit.</description></item>
-                    /// <item><description>19: no credential.</description></item>
-                    /// </list>
+                    /// <para>The credential type. Valid values: 0: ID card. 1: Passport. 4: Home Return Permit. 5: Mainland Travel Permit for Taiwan Residents. 6: Exit-Entry Permit for Travelling to and from Hong Kong and Macao. 12: Exit-Entry Permit for Travelling to and from Taiwan. 19: No credential.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1</para>
@@ -778,13 +744,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
             }
 
             /// <summary>
-            /// <para>The payment status. Valid values:</para>
-            /// <list type="bullet">
-            /// <item><description>0: Initialized.</description></item>
-            /// <item><description>1: Created.</description></item>
-            /// <item><description>2: Payment succeeded.</description></item>
-            /// <item><description>4: Transaction closed.</description></item>
-            /// </list>
+            /// <para>The payment status. Valid values: 0: Initialized. 1: Created. 2: Payment successful. 4: Transaction closed.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -962,7 +922,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                         public string ArrivalTime { get; set; }
 
                         /// <summary>
-                        /// <para>The number of remaining seats.</para>
+                        /// <para>The number of available seats. Valid values: 1, 2, 3, 4, 5, 6, 7, 8, 9, and A. A indicates that more than 9 seats are available.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>7</para>
@@ -1233,24 +1193,39 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
 
                 }
 
+                /// <summary>
+                /// <para>The quote attributes.</para>
+                /// </summary>
                 [NameInMap("solution_attribute")]
                 [Validation(Required=false)]
                 public OrderDetailResponseBodyDataSolutionSolutionAttribute SolutionAttribute { get; set; }
                 public class OrderDetailResponseBodyDataSolutionSolutionAttribute : TeaModel {
+                    /// <summary>
+                    /// <para>The ticketing time information.</para>
+                    /// </summary>
                     [NameInMap("issue_time_info")]
                     [Validation(Required=false)]
                     public OrderDetailResponseBodyDataSolutionSolutionAttributeIssueTimeInfo IssueTimeInfo { get; set; }
                     public class OrderDetailResponseBodyDataSolutionSolutionAttributeIssueTimeInfo : TeaModel {
+                        /// <summary>
+                        /// <para>The ticketing type. Valid values: 1: After payment. 2: Before departure. -1: Unknown.</para>
+                        /// </summary>
                         [NameInMap("issue_ticket_type")]
                         [Validation(Required=false)]
                         public int? IssueTicketType { get; set; }
 
+                        /// <summary>
+                        /// <para>The estimated ticketing time in minutes.</para>
+                        /// </summary>
                         [NameInMap("issue_time_limit")]
                         [Validation(Required=false)]
                         public int? IssueTimeLimit { get; set; }
 
                     }
 
+                    /// <summary>
+                    /// <para>The type of the supply source. Valid values: 1: Self-operated. 2: Agent. 3: Flagship store.</para>
+                    /// </summary>
                     [NameInMap("supply_source_type")]
                     [Validation(Required=false)]
                     public string SupplySourceType { get; set; }

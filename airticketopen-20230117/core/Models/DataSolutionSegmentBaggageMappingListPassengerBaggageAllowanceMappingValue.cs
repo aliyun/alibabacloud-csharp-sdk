@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
 {
     public class DataSolutionSegmentBaggageMappingListPassengerBaggageAllowanceMappingValue : TeaModel {
         /// <summary>
-        /// <para>The number of checked baggage pieces.</para>
+        /// <para>The number of pieces of checked baggage</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
         public int? BaggageAmount { get; set; }
 
         /// <summary>
-        /// <para>The weight of checked baggage.</para>
+        /// <para>The weight of checked baggage</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
         public int? BaggageWeight { get; set; }
 
         /// <summary>
-        /// <para>The unit of the weight of checked baggage.</para>
+        /// <para>The unit of weight for checked baggage.</para>
         /// 
         /// <b>Example:</b>
         /// <para>KG</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
         public string BaggageWeightUnit { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the weight applies to all checked baggage.</para>
+        /// <para>Indicates whether this is the weight of all checked baggage</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
         public bool? IsAllWeight { get; set; }
 
         /// <summary>
-        /// <para>The number of carry-on baggage pieces.</para>
+        /// <para>The number of pieces of carry-on baggage</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
         public int? CarryOnAmount { get; set; }
 
         /// <summary>
-        /// <para>The weight of carry-on baggage.</para>
+        /// <para>The weight of carry-on baggage</para>
         /// 
         /// <b>Example:</b>
         /// <para>5</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
         public int? CarryOnWeight { get; set; }
 
         /// <summary>
-        /// <para>The unit of the weight of carry-on baggage.</para>
+        /// <para>The unit of weight for carry-on baggage.</para>
         /// 
         /// <b>Example:</b>
         /// <para>KG</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
         public string CarryOnWeightUnit { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the weight applies to all carry-on baggage.</para>
+        /// <para>Indicates whether this is the weight of all carry-on baggage</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -90,6 +90,8 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
         public bool? IsAllCarryOnWeight { get; set; }
 
         /// <summary>
+        /// <para>The length limit for carry-on baggage in centimeters.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>55</para>
         /// </summary>
@@ -98,6 +100,8 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
         public int? CarryLength { get; set; }
 
         /// <summary>
+        /// <para>The width limit for carry-on baggage in centimeters.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>40</para>
         /// </summary>
@@ -106,6 +110,8 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
         public int? CarryWidth { get; set; }
 
         /// <summary>
+        /// <para>The height limit for carry-on baggage in centimeters.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>20</para>
         /// </summary>
@@ -114,6 +120,8 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
         public int? CarryHeight { get; set; }
 
         /// <summary>
+        /// <para>The sum of the length, width, and height limits for carry-on baggage in centimeters.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>115</para>
         /// </summary>
@@ -122,6 +130,8 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
         public int? CarrySumOfLengthWidthHeight { get; set; }
 
         /// <summary>
+        /// <para>The length limit for checked baggage in centimeters.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>60</para>
         /// </summary>
@@ -130,6 +140,8 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
         public int? Length { get; set; }
 
         /// <summary>
+        /// <para>The width limit for checked baggage in centimeters.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>40</para>
         /// </summary>
@@ -138,6 +150,8 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
         public int? Width { get; set; }
 
         /// <summary>
+        /// <para>The height limit for checked baggage in centimeters.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>60</para>
         /// </summary>
@@ -146,6 +160,8 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
         public int? Height { get; set; }
 
         /// <summary>
+        /// <para>The sum of the length, width, and height limits for checked baggage in centimeters.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>200</para>
         /// </summary>

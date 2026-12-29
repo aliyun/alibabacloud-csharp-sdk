@@ -98,7 +98,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                 public string ArriveTerminal { get; set; }
 
                 /// <summary>
-                /// <para>(Deprecated) The arrival date and time of the flight. The value is a UTC timestamp.</para>
+                /// <para>(This attribute is deprecated) The arrival date and time of the flight, in UTC timestamp.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1677232999000</para>
@@ -108,7 +108,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                 public long? ArriveTime { get; set; }
 
                 /// <summary>
-                /// <para>(Required) The arrival date and time of the flight. Format: yyyy-MM-dd HH:mm:ss.</para>
+                /// <para>(Required) The arrival date and time of the flight (the travel time of the flight), in the yyyy-MM-dd HH:mm:ss format.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2024-03-20 12:30:00</para>
@@ -149,11 +149,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                 public string DepartureCity { get; set; }
 
                 /// <summary>
-                /// <para>The departure date (for example, yyyyMMdd).
-                /// <a href="Deprecated">_single.params.changed_journeys.items.segment_list.items.departure_time.desc</a> The departure date and time of the flight, in UTC timestamp.
-                /// <a href="Required">_single.params.changed_journeys.items.segment_list.items.departure_time_str.desc</a> The departure date and time of the flight, in local travel time. Format: yyyy-MM-dd HH:mm:ss.
-                /// <a href="Deprecated">_single.params.changed_journeys.items.segment_list.items.arrive_time.desc</a> The arrival date and time of the flight, in UTC timestamp.
-                /// <a href="Required">_single.params.changed_journeys.items.segment_list.items.arrive_time_str.desc</a> The arrival date and time of the flight, in local travel time. Format: yyyy-MM-dd HH:mm:ss.</para>
+                /// <para>The departure date (for example, yyyyMMdd).</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -174,7 +170,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                 public string DepartureTerminal { get; set; }
 
                 /// <summary>
-                /// <para>(Deprecated) The departure date of the flight. The value is a UTC timestamp.</para>
+                /// <para>(This attribute is deprecated) The departure date of the flight, in UTC timestamp.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1677232998000</para>
@@ -184,7 +180,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                 public long? DepartureTime { get; set; }
 
                 /// <summary>
-                /// <para>(Required) The departure date and time of the flight. Format: yyyy-MM-dd HH:mm:ss.</para>
+                /// <para>(Required) The departure date and time of the flight (the travel time of the flight), in the yyyy-MM-dd HH:mm:ss format.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2024-03-20 09:30:00</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
 {
     public class TicketPageQueryProductRequest : TeaModel {
         /// <summary>
-        /// <para>The account number of the distributor.</para>
+        /// <para>The distributor account.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
         public int? PageNo { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page.</para>
+        /// <para>The page size.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The ID of the scenic spot.</para>
+        /// <para>The scenic spot ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>123456</para>

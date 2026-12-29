@@ -1799,7 +1799,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Collects lowest-price flight information.</para>
+        /// <para>The data collection for low-cost flight information.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -1869,7 +1869,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Collects lowest-price flight information.</para>
+        /// <para>The data collection for low-cost flight information.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -1939,7 +1939,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Collects lowest-price flight information.</para>
+        /// <para>The data collection for low-cost flight information.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1963,7 +1963,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Collects lowest-price flight information.</para>
+        /// <para>The data collection for low-cost flight information.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2673,7 +2673,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries luggage through-check information for an itinerary. Provide itinerary information as input, and the API returns whether luggage through-check is supported for the itinerary. Luggage through-check applies to transfer and stopover scenarios.</para>
+        /// <para>Queries baggage through-check information for an itinerary. The operation takes itinerary details as input and returns whether the itinerary supports baggage through-check. Baggage through-check applies to transit and stopover scenarios.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -2743,7 +2743,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries luggage through-check information for an itinerary. Provide itinerary information as input, and the API returns whether luggage through-check is supported for the itinerary. Luggage through-check applies to transfer and stopover scenarios.</para>
+        /// <para>Queries baggage through-check information for an itinerary. The operation takes itinerary details as input and returns whether the itinerary supports baggage through-check. Baggage through-check applies to transit and stopover scenarios.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -2813,7 +2813,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries luggage through-check information for an itinerary. Provide itinerary information as input, and the API returns whether luggage through-check is supported for the itinerary. Luggage through-check applies to transfer and stopover scenarios.</para>
+        /// <para>Queries baggage through-check information for an itinerary. The operation takes itinerary details as input and returns whether the itinerary supports baggage through-check. Baggage through-check applies to transit and stopover scenarios.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2837,7 +2837,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries luggage through-check information for an itinerary. Provide itinerary information as input, and the API returns whether luggage through-check is supported for the itinerary. Luggage through-check applies to transfer and stopover scenarios.</para>
+        /// <para>Queries baggage through-check information for an itinerary. The operation takes itinerary details as input and returns whether the itinerary supports baggage through-check. Baggage through-check applies to transit and stopover scenarios.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5008,7 +5008,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries ticket products by paging.</para>
+        /// <para>Performs a paging query of ticket products.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5066,7 +5066,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries ticket products by paging.</para>
+        /// <para>Performs a paging query of ticket products.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5124,7 +5124,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries ticket products by paging.</para>
+        /// <para>Performs a paging query of ticket products.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5143,7 +5143,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries ticket products by paging.</para>
+        /// <para>Performs a paging query of ticket products.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11116,6 +11116,1804 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             Dictionary<string, string> headers = new Dictionary<string, string>(){};
             return await SearchHotelListWithOptionsAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>创建预订·验价预占</para>
+        /// </summary>
+        /// 
+        /// <param name="tmpReq">
+        /// TravelokaBookRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// TravelokaBookResponse
+        /// </returns>
+        public TravelokaBookResponse TravelokaBookWithOptions(TravelokaBookRequest tmpReq, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            TravelokaBookShrinkRequest request = new TravelokaBookShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.ChildrenAges))
+            {
+                request.ChildrenAgesShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.ChildrenAges, "childrenAges", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Contact))
+            {
+                request.ContactShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Contact, "contact", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Guests))
+            {
+                request.GuestsShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Guests, "guests", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.RoomSpecs))
+            {
+                request.RoomSpecsShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.RoomSpecs, "roomSpecs", "json");
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CheckInDate))
+            {
+                body["checkInDate"] = request.CheckInDate;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CheckOutDate))
+            {
+                body["checkOutDate"] = request.CheckOutDate;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ChildrenAgesShrink))
+            {
+                body["childrenAges"] = request.ChildrenAgesShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ContactShrink))
+            {
+                body["contact"] = request.ContactShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.GuestsShrink))
+            {
+                body["guests"] = request.GuestsShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NumAdults))
+            {
+                body["numAdults"] = request.NumAdults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NumChildren))
+            {
+                body["numChildren"] = request.NumChildren;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NumRooms))
+            {
+                body["numRooms"] = request.NumRooms;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ProviderHotelId))
+            {
+                body["providerHotelId"] = request.ProviderHotelId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RoomSpecsShrink))
+            {
+                body["roomSpecs"] = request.RoomSpecsShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SpecialRequest))
+            {
+                body["specialRequest"] = request.SpecialRequest;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UniqueId))
+            {
+                body["uniqueId"] = request.UniqueId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "travelokaBook",
+                Version = "2023-01-17",
+                Protocol = "HTTPS",
+                Pathname = "/traveloka/book",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<TravelokaBookResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>创建预订·验价预占</para>
+        /// </summary>
+        /// 
+        /// <param name="tmpReq">
+        /// TravelokaBookRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// TravelokaBookResponse
+        /// </returns>
+        public async Task<TravelokaBookResponse> TravelokaBookWithOptionsAsync(TravelokaBookRequest tmpReq, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            TravelokaBookShrinkRequest request = new TravelokaBookShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.ChildrenAges))
+            {
+                request.ChildrenAgesShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.ChildrenAges, "childrenAges", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Contact))
+            {
+                request.ContactShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Contact, "contact", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Guests))
+            {
+                request.GuestsShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Guests, "guests", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.RoomSpecs))
+            {
+                request.RoomSpecsShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.RoomSpecs, "roomSpecs", "json");
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CheckInDate))
+            {
+                body["checkInDate"] = request.CheckInDate;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CheckOutDate))
+            {
+                body["checkOutDate"] = request.CheckOutDate;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ChildrenAgesShrink))
+            {
+                body["childrenAges"] = request.ChildrenAgesShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ContactShrink))
+            {
+                body["contact"] = request.ContactShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.GuestsShrink))
+            {
+                body["guests"] = request.GuestsShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NumAdults))
+            {
+                body["numAdults"] = request.NumAdults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NumChildren))
+            {
+                body["numChildren"] = request.NumChildren;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NumRooms))
+            {
+                body["numRooms"] = request.NumRooms;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ProviderHotelId))
+            {
+                body["providerHotelId"] = request.ProviderHotelId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RoomSpecsShrink))
+            {
+                body["roomSpecs"] = request.RoomSpecsShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SpecialRequest))
+            {
+                body["specialRequest"] = request.SpecialRequest;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UniqueId))
+            {
+                body["uniqueId"] = request.UniqueId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "travelokaBook",
+                Version = "2023-01-17",
+                Protocol = "HTTPS",
+                Pathname = "/traveloka/book",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<TravelokaBookResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>创建预订·验价预占</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// TravelokaBookRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// TravelokaBookResponse
+        /// </returns>
+        public TravelokaBookResponse TravelokaBook(TravelokaBookRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return TravelokaBookWithOptions(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>创建预订·验价预占</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// TravelokaBookRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// TravelokaBookResponse
+        /// </returns>
+        public async Task<TravelokaBookResponse> TravelokaBookAsync(TravelokaBookRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await TravelokaBookWithOptionsAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>预订摘要</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// TravelokaBookingSummaryRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// TravelokaBookingSummaryResponse
+        /// </returns>
+        public TravelokaBookingSummaryResponse TravelokaBookingSummaryWithOptions(TravelokaBookingSummaryRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AvailabilityToken))
+            {
+                body["availabilityToken"] = request.AvailabilityToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BookingToken))
+            {
+                body["bookingToken"] = request.BookingToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IssuanceId))
+            {
+                body["issuanceId"] = request.IssuanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UniqueId))
+            {
+                body["uniqueId"] = request.UniqueId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "travelokaBookingSummary",
+                Version = "2023-01-17",
+                Protocol = "HTTPS",
+                Pathname = "/traveloka/booking-summary",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<TravelokaBookingSummaryResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>预订摘要</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// TravelokaBookingSummaryRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// TravelokaBookingSummaryResponse
+        /// </returns>
+        public async Task<TravelokaBookingSummaryResponse> TravelokaBookingSummaryWithOptionsAsync(TravelokaBookingSummaryRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AvailabilityToken))
+            {
+                body["availabilityToken"] = request.AvailabilityToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BookingToken))
+            {
+                body["bookingToken"] = request.BookingToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IssuanceId))
+            {
+                body["issuanceId"] = request.IssuanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UniqueId))
+            {
+                body["uniqueId"] = request.UniqueId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "travelokaBookingSummary",
+                Version = "2023-01-17",
+                Protocol = "HTTPS",
+                Pathname = "/traveloka/booking-summary",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<TravelokaBookingSummaryResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>预订摘要</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// TravelokaBookingSummaryRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// TravelokaBookingSummaryResponse
+        /// </returns>
+        public TravelokaBookingSummaryResponse TravelokaBookingSummary(TravelokaBookingSummaryRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return TravelokaBookingSummaryWithOptions(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>预订摘要</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// TravelokaBookingSummaryRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// TravelokaBookingSummaryResponse
+        /// </returns>
+        public async Task<TravelokaBookingSummaryResponse> TravelokaBookingSummaryAsync(TravelokaBookingSummaryRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await TravelokaBookingSummaryWithOptionsAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>批量房型搜索</para>
+        /// </summary>
+        /// 
+        /// <param name="tmpReq">
+        /// TravelokaBulkRoomListRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// TravelokaBulkRoomListResponse
+        /// </returns>
+        public TravelokaBulkRoomListResponse TravelokaBulkRoomListWithOptions(TravelokaBulkRoomListRequest tmpReq, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            TravelokaBulkRoomListShrinkRequest request = new TravelokaBulkRoomListShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.ChildrenAges))
+            {
+                request.ChildrenAgesShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.ChildrenAges, "childrenAges", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.ProviderHotelIds))
+            {
+                request.ProviderHotelIdsShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.ProviderHotelIds, "providerHotelIds", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.RateTypes))
+            {
+                request.RateTypesShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.RateTypes, "rateTypes", "json");
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Cache))
+            {
+                body["cache"] = request.Cache;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CheapestOnly))
+            {
+                body["cheapestOnly"] = request.CheapestOnly;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CheckInDate))
+            {
+                body["checkInDate"] = request.CheckInDate;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CheckOutDate))
+            {
+                body["checkOutDate"] = request.CheckOutDate;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ChildrenAgesShrink))
+            {
+                body["childrenAges"] = request.ChildrenAgesShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Currency))
+            {
+                body["currency"] = request.Currency;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.HotelRatePlanType))
+            {
+                body["hotelRatePlanType"] = request.HotelRatePlanType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Locale))
+            {
+                body["locale"] = request.Locale;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NumAdults))
+            {
+                body["numAdults"] = request.NumAdults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NumChildren))
+            {
+                body["numChildren"] = request.NumChildren;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NumRooms))
+            {
+                body["numRooms"] = request.NumRooms;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ProviderHotelIdsShrink))
+            {
+                body["providerHotelIds"] = request.ProviderHotelIdsShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RateTypesShrink))
+            {
+                body["rateTypes"] = request.RateTypesShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SourceMarket))
+            {
+                body["sourceMarket"] = request.SourceMarket;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "travelokaBulkRoomList",
+                Version = "2023-01-17",
+                Protocol = "HTTPS",
+                Pathname = "/traveloka/bulk-room-list",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<TravelokaBulkRoomListResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>批量房型搜索</para>
+        /// </summary>
+        /// 
+        /// <param name="tmpReq">
+        /// TravelokaBulkRoomListRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// TravelokaBulkRoomListResponse
+        /// </returns>
+        public async Task<TravelokaBulkRoomListResponse> TravelokaBulkRoomListWithOptionsAsync(TravelokaBulkRoomListRequest tmpReq, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            TravelokaBulkRoomListShrinkRequest request = new TravelokaBulkRoomListShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.ChildrenAges))
+            {
+                request.ChildrenAgesShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.ChildrenAges, "childrenAges", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.ProviderHotelIds))
+            {
+                request.ProviderHotelIdsShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.ProviderHotelIds, "providerHotelIds", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.RateTypes))
+            {
+                request.RateTypesShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.RateTypes, "rateTypes", "json");
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Cache))
+            {
+                body["cache"] = request.Cache;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CheapestOnly))
+            {
+                body["cheapestOnly"] = request.CheapestOnly;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CheckInDate))
+            {
+                body["checkInDate"] = request.CheckInDate;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CheckOutDate))
+            {
+                body["checkOutDate"] = request.CheckOutDate;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ChildrenAgesShrink))
+            {
+                body["childrenAges"] = request.ChildrenAgesShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Currency))
+            {
+                body["currency"] = request.Currency;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.HotelRatePlanType))
+            {
+                body["hotelRatePlanType"] = request.HotelRatePlanType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Locale))
+            {
+                body["locale"] = request.Locale;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NumAdults))
+            {
+                body["numAdults"] = request.NumAdults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NumChildren))
+            {
+                body["numChildren"] = request.NumChildren;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NumRooms))
+            {
+                body["numRooms"] = request.NumRooms;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ProviderHotelIdsShrink))
+            {
+                body["providerHotelIds"] = request.ProviderHotelIdsShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RateTypesShrink))
+            {
+                body["rateTypes"] = request.RateTypesShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SourceMarket))
+            {
+                body["sourceMarket"] = request.SourceMarket;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "travelokaBulkRoomList",
+                Version = "2023-01-17",
+                Protocol = "HTTPS",
+                Pathname = "/traveloka/bulk-room-list",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<TravelokaBulkRoomListResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>批量房型搜索</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// TravelokaBulkRoomListRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// TravelokaBulkRoomListResponse
+        /// </returns>
+        public TravelokaBulkRoomListResponse TravelokaBulkRoomList(TravelokaBulkRoomListRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return TravelokaBulkRoomListWithOptions(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>批量房型搜索</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// TravelokaBulkRoomListRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// TravelokaBulkRoomListResponse
+        /// </returns>
+        public async Task<TravelokaBulkRoomListResponse> TravelokaBulkRoomListAsync(TravelokaBulkRoomListRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await TravelokaBulkRoomListWithOptionsAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>取消预订</para>
+        /// </summary>
+        /// 
+        /// <param name="tmpReq">
+        /// TravelokaCancelRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// TravelokaCancelResponse
+        /// </returns>
+        public TravelokaCancelResponse TravelokaCancelWithOptions(TravelokaCancelRequest tmpReq, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            TravelokaCancelShrinkRequest request = new TravelokaCancelShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.HotelBooking))
+            {
+                request.HotelBookingShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.HotelBooking, "hotelBooking", "json");
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.HotelBookingShrink))
+            {
+                body["hotelBooking"] = request.HotelBookingShrink;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "travelokaCancel",
+                Version = "2023-01-17",
+                Protocol = "HTTPS",
+                Pathname = "/traveloka/cancel",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<TravelokaCancelResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>取消预订</para>
+        /// </summary>
+        /// 
+        /// <param name="tmpReq">
+        /// TravelokaCancelRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// TravelokaCancelResponse
+        /// </returns>
+        public async Task<TravelokaCancelResponse> TravelokaCancelWithOptionsAsync(TravelokaCancelRequest tmpReq, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            TravelokaCancelShrinkRequest request = new TravelokaCancelShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.HotelBooking))
+            {
+                request.HotelBookingShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.HotelBooking, "hotelBooking", "json");
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.HotelBookingShrink))
+            {
+                body["hotelBooking"] = request.HotelBookingShrink;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "travelokaCancel",
+                Version = "2023-01-17",
+                Protocol = "HTTPS",
+                Pathname = "/traveloka/cancel",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<TravelokaCancelResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>取消预订</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// TravelokaCancelRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// TravelokaCancelResponse
+        /// </returns>
+        public TravelokaCancelResponse TravelokaCancel(TravelokaCancelRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return TravelokaCancelWithOptions(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>取消预订</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// TravelokaCancelRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// TravelokaCancelResponse
+        /// </returns>
+        public async Task<TravelokaCancelResponse> TravelokaCancelAsync(TravelokaCancelRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await TravelokaCancelWithOptionsAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>酒店列表搜索</para>
+        /// </summary>
+        /// 
+        /// <param name="tmpReq">
+        /// TravelokaHotelListRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// TravelokaHotelListResponse
+        /// </returns>
+        public TravelokaHotelListResponse TravelokaHotelListWithOptions(TravelokaHotelListRequest tmpReq, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            TravelokaHotelListShrinkRequest request = new TravelokaHotelListShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.ChildrenAges))
+            {
+                request.ChildrenAgesShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.ChildrenAges, "childrenAges", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.ProviderHotelIds))
+            {
+                request.ProviderHotelIdsShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.ProviderHotelIds, "providerHotelIds", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.RateTypes))
+            {
+                request.RateTypesShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.RateTypes, "rateTypes", "json");
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Cache))
+            {
+                body["cache"] = request.Cache;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CheckInDate))
+            {
+                body["checkInDate"] = request.CheckInDate;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CheckOutDate))
+            {
+                body["checkOutDate"] = request.CheckOutDate;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ChildrenAgesShrink))
+            {
+                body["childrenAges"] = request.ChildrenAgesShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Currency))
+            {
+                body["currency"] = request.Currency;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.HotelRatePlanType))
+            {
+                body["hotelRatePlanType"] = request.HotelRatePlanType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Locale))
+            {
+                body["locale"] = request.Locale;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NumAdults))
+            {
+                body["numAdults"] = request.NumAdults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NumChildren))
+            {
+                body["numChildren"] = request.NumChildren;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NumRooms))
+            {
+                body["numRooms"] = request.NumRooms;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ProviderHotelIdsShrink))
+            {
+                body["providerHotelIds"] = request.ProviderHotelIdsShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RateTypesShrink))
+            {
+                body["rateTypes"] = request.RateTypesShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SourceMarket))
+            {
+                body["sourceMarket"] = request.SourceMarket;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "travelokaHotelList",
+                Version = "2023-01-17",
+                Protocol = "HTTPS",
+                Pathname = "/traveloka/hotel-list",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<TravelokaHotelListResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>酒店列表搜索</para>
+        /// </summary>
+        /// 
+        /// <param name="tmpReq">
+        /// TravelokaHotelListRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// TravelokaHotelListResponse
+        /// </returns>
+        public async Task<TravelokaHotelListResponse> TravelokaHotelListWithOptionsAsync(TravelokaHotelListRequest tmpReq, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            TravelokaHotelListShrinkRequest request = new TravelokaHotelListShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.ChildrenAges))
+            {
+                request.ChildrenAgesShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.ChildrenAges, "childrenAges", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.ProviderHotelIds))
+            {
+                request.ProviderHotelIdsShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.ProviderHotelIds, "providerHotelIds", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.RateTypes))
+            {
+                request.RateTypesShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.RateTypes, "rateTypes", "json");
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Cache))
+            {
+                body["cache"] = request.Cache;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CheckInDate))
+            {
+                body["checkInDate"] = request.CheckInDate;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CheckOutDate))
+            {
+                body["checkOutDate"] = request.CheckOutDate;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ChildrenAgesShrink))
+            {
+                body["childrenAges"] = request.ChildrenAgesShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Currency))
+            {
+                body["currency"] = request.Currency;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.HotelRatePlanType))
+            {
+                body["hotelRatePlanType"] = request.HotelRatePlanType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Locale))
+            {
+                body["locale"] = request.Locale;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NumAdults))
+            {
+                body["numAdults"] = request.NumAdults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NumChildren))
+            {
+                body["numChildren"] = request.NumChildren;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NumRooms))
+            {
+                body["numRooms"] = request.NumRooms;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ProviderHotelIdsShrink))
+            {
+                body["providerHotelIds"] = request.ProviderHotelIdsShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RateTypesShrink))
+            {
+                body["rateTypes"] = request.RateTypesShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SourceMarket))
+            {
+                body["sourceMarket"] = request.SourceMarket;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "travelokaHotelList",
+                Version = "2023-01-17",
+                Protocol = "HTTPS",
+                Pathname = "/traveloka/hotel-list",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<TravelokaHotelListResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>酒店列表搜索</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// TravelokaHotelListRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// TravelokaHotelListResponse
+        /// </returns>
+        public TravelokaHotelListResponse TravelokaHotelList(TravelokaHotelListRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return TravelokaHotelListWithOptions(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>酒店列表搜索</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// TravelokaHotelListRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// TravelokaHotelListResponse
+        /// </returns>
+        public async Task<TravelokaHotelListResponse> TravelokaHotelListAsync(TravelokaHotelListRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await TravelokaHotelListWithOptionsAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>静态数据导入V2</para>
+        /// </summary>
+        /// 
+        /// <param name="tmpReq">
+        /// TravelokaHotelOperationV2Request
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// TravelokaHotelOperationV2Response
+        /// </returns>
+        public TravelokaHotelOperationV2Response TravelokaHotelOperationV2WithOptions(TravelokaHotelOperationV2Request tmpReq, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            TravelokaHotelOperationV2ShrinkRequest request = new TravelokaHotelOperationV2ShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.CountryISOs))
+            {
+                request.CountryISOsShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.CountryISOs, "countryISOs", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Fields))
+            {
+                request.FieldsShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Fields, "fields", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.ProviderHotelIds))
+            {
+                request.ProviderHotelIdsShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.ProviderHotelIds, "providerHotelIds", "json");
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CountryISOsShrink))
+            {
+                body["countryISOs"] = request.CountryISOsShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FieldsShrink))
+            {
+                body["fields"] = request.FieldsShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.From))
+            {
+                body["from"] = request.From;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LastUpdateTime))
+            {
+                body["lastUpdateTime"] = request.LastUpdateTime;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Locale))
+            {
+                body["locale"] = request.Locale;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ProviderHotelIdsShrink))
+            {
+                body["providerHotelIds"] = request.ProviderHotelIdsShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.To))
+            {
+                body["to"] = request.To;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "travelokaHotelOperationV2",
+                Version = "2023-01-17",
+                Protocol = "HTTPS",
+                Pathname = "/traveloka/hotel-operation-v2",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<TravelokaHotelOperationV2Response>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>静态数据导入V2</para>
+        /// </summary>
+        /// 
+        /// <param name="tmpReq">
+        /// TravelokaHotelOperationV2Request
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// TravelokaHotelOperationV2Response
+        /// </returns>
+        public async Task<TravelokaHotelOperationV2Response> TravelokaHotelOperationV2WithOptionsAsync(TravelokaHotelOperationV2Request tmpReq, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            TravelokaHotelOperationV2ShrinkRequest request = new TravelokaHotelOperationV2ShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.CountryISOs))
+            {
+                request.CountryISOsShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.CountryISOs, "countryISOs", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Fields))
+            {
+                request.FieldsShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Fields, "fields", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.ProviderHotelIds))
+            {
+                request.ProviderHotelIdsShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.ProviderHotelIds, "providerHotelIds", "json");
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CountryISOsShrink))
+            {
+                body["countryISOs"] = request.CountryISOsShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FieldsShrink))
+            {
+                body["fields"] = request.FieldsShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.From))
+            {
+                body["from"] = request.From;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LastUpdateTime))
+            {
+                body["lastUpdateTime"] = request.LastUpdateTime;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Locale))
+            {
+                body["locale"] = request.Locale;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ProviderHotelIdsShrink))
+            {
+                body["providerHotelIds"] = request.ProviderHotelIdsShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.To))
+            {
+                body["to"] = request.To;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "travelokaHotelOperationV2",
+                Version = "2023-01-17",
+                Protocol = "HTTPS",
+                Pathname = "/traveloka/hotel-operation-v2",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<TravelokaHotelOperationV2Response>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>静态数据导入V2</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// TravelokaHotelOperationV2Request
+        /// </param>
+        /// 
+        /// <returns>
+        /// TravelokaHotelOperationV2Response
+        /// </returns>
+        public TravelokaHotelOperationV2Response TravelokaHotelOperationV2(TravelokaHotelOperationV2Request request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return TravelokaHotelOperationV2WithOptions(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>静态数据导入V2</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// TravelokaHotelOperationV2Request
+        /// </param>
+        /// 
+        /// <returns>
+        /// TravelokaHotelOperationV2Response
+        /// </returns>
+        public async Task<TravelokaHotelOperationV2Response> TravelokaHotelOperationV2Async(TravelokaHotelOperationV2Request request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await TravelokaHotelOperationV2WithOptionsAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>出票确认·正式创单</para>
+        /// </summary>
+        /// 
+        /// <param name="tmpReq">
+        /// TravelokaIssueRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// TravelokaIssueResponse
+        /// </returns>
+        public TravelokaIssueResponse TravelokaIssueWithOptions(TravelokaIssueRequest tmpReq, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            TravelokaIssueShrinkRequest request = new TravelokaIssueShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.HotelBooking))
+            {
+                request.HotelBookingShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.HotelBooking, "hotelBooking", "json");
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.HotelBookingShrink))
+            {
+                body["hotelBooking"] = request.HotelBookingShrink;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "travelokaIssue",
+                Version = "2023-01-17",
+                Protocol = "HTTPS",
+                Pathname = "/traveloka/issue",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<TravelokaIssueResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>出票确认·正式创单</para>
+        /// </summary>
+        /// 
+        /// <param name="tmpReq">
+        /// TravelokaIssueRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// TravelokaIssueResponse
+        /// </returns>
+        public async Task<TravelokaIssueResponse> TravelokaIssueWithOptionsAsync(TravelokaIssueRequest tmpReq, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            TravelokaIssueShrinkRequest request = new TravelokaIssueShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.HotelBooking))
+            {
+                request.HotelBookingShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.HotelBooking, "hotelBooking", "json");
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.HotelBookingShrink))
+            {
+                body["hotelBooking"] = request.HotelBookingShrink;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "travelokaIssue",
+                Version = "2023-01-17",
+                Protocol = "HTTPS",
+                Pathname = "/traveloka/issue",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<TravelokaIssueResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>出票确认·正式创单</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// TravelokaIssueRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// TravelokaIssueResponse
+        /// </returns>
+        public TravelokaIssueResponse TravelokaIssue(TravelokaIssueRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return TravelokaIssueWithOptions(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>出票确认·正式创单</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// TravelokaIssueRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// TravelokaIssueResponse
+        /// </returns>
+        public async Task<TravelokaIssueResponse> TravelokaIssueAsync(TravelokaIssueRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await TravelokaIssueWithOptionsAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>出票状态检查</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// TravelokaIssueCheckRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// TravelokaIssueCheckResponse
+        /// </returns>
+        public TravelokaIssueCheckResponse TravelokaIssueCheckWithOptions(TravelokaIssueCheckRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UniqueId))
+            {
+                body["uniqueId"] = request.UniqueId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "travelokaIssueCheck",
+                Version = "2023-01-17",
+                Protocol = "HTTPS",
+                Pathname = "/traveloka/issue-check",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<TravelokaIssueCheckResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>出票状态检查</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// TravelokaIssueCheckRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// TravelokaIssueCheckResponse
+        /// </returns>
+        public async Task<TravelokaIssueCheckResponse> TravelokaIssueCheckWithOptionsAsync(TravelokaIssueCheckRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UniqueId))
+            {
+                body["uniqueId"] = request.UniqueId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "travelokaIssueCheck",
+                Version = "2023-01-17",
+                Protocol = "HTTPS",
+                Pathname = "/traveloka/issue-check",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<TravelokaIssueCheckResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>出票状态检查</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// TravelokaIssueCheckRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// TravelokaIssueCheckResponse
+        /// </returns>
+        public TravelokaIssueCheckResponse TravelokaIssueCheck(TravelokaIssueCheckRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return TravelokaIssueCheckWithOptions(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>出票状态检查</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// TravelokaIssueCheckRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// TravelokaIssueCheckResponse
+        /// </returns>
+        public async Task<TravelokaIssueCheckResponse> TravelokaIssueCheckAsync(TravelokaIssueCheckRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await TravelokaIssueCheckWithOptionsAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>房型列表搜索</para>
+        /// </summary>
+        /// 
+        /// <param name="tmpReq">
+        /// TravelokaRoomListRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// TravelokaRoomListResponse
+        /// </returns>
+        public TravelokaRoomListResponse TravelokaRoomListWithOptions(TravelokaRoomListRequest tmpReq, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            TravelokaRoomListShrinkRequest request = new TravelokaRoomListShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.ChildrenAges))
+            {
+                request.ChildrenAgesShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.ChildrenAges, "childrenAges", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.RateTypes))
+            {
+                request.RateTypesShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.RateTypes, "rateTypes", "json");
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AccountNo))
+            {
+                body["AccountNo"] = request.AccountNo;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AvailabilityToken))
+            {
+                body["availabilityToken"] = request.AvailabilityToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Cache))
+            {
+                body["cache"] = request.Cache;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CheckInDate))
+            {
+                body["checkInDate"] = request.CheckInDate;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CheckOutDate))
+            {
+                body["checkOutDate"] = request.CheckOutDate;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ChildrenAgesShrink))
+            {
+                body["childrenAges"] = request.ChildrenAgesShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Currency))
+            {
+                body["currency"] = request.Currency;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Locale))
+            {
+                body["locale"] = request.Locale;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NumAdults))
+            {
+                body["numAdults"] = request.NumAdults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NumChildren))
+            {
+                body["numChildren"] = request.NumChildren;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NumRooms))
+            {
+                body["numRooms"] = request.NumRooms;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ProviderHotelId))
+            {
+                body["providerHotelId"] = request.ProviderHotelId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ProviderHotelRoomId))
+            {
+                body["providerHotelRoomId"] = request.ProviderHotelRoomId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RateTypesShrink))
+            {
+                body["rateTypes"] = request.RateTypesShrink;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "travelokaRoomList",
+                Version = "2023-01-17",
+                Protocol = "HTTPS",
+                Pathname = "/traveloka/room-list",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<TravelokaRoomListResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>房型列表搜索</para>
+        /// </summary>
+        /// 
+        /// <param name="tmpReq">
+        /// TravelokaRoomListRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// TravelokaRoomListResponse
+        /// </returns>
+        public async Task<TravelokaRoomListResponse> TravelokaRoomListWithOptionsAsync(TravelokaRoomListRequest tmpReq, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            TravelokaRoomListShrinkRequest request = new TravelokaRoomListShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.ChildrenAges))
+            {
+                request.ChildrenAgesShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.ChildrenAges, "childrenAges", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.RateTypes))
+            {
+                request.RateTypesShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.RateTypes, "rateTypes", "json");
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AccountNo))
+            {
+                body["AccountNo"] = request.AccountNo;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AvailabilityToken))
+            {
+                body["availabilityToken"] = request.AvailabilityToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Cache))
+            {
+                body["cache"] = request.Cache;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CheckInDate))
+            {
+                body["checkInDate"] = request.CheckInDate;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CheckOutDate))
+            {
+                body["checkOutDate"] = request.CheckOutDate;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ChildrenAgesShrink))
+            {
+                body["childrenAges"] = request.ChildrenAgesShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Currency))
+            {
+                body["currency"] = request.Currency;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Locale))
+            {
+                body["locale"] = request.Locale;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NumAdults))
+            {
+                body["numAdults"] = request.NumAdults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NumChildren))
+            {
+                body["numChildren"] = request.NumChildren;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NumRooms))
+            {
+                body["numRooms"] = request.NumRooms;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ProviderHotelId))
+            {
+                body["providerHotelId"] = request.ProviderHotelId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ProviderHotelRoomId))
+            {
+                body["providerHotelRoomId"] = request.ProviderHotelRoomId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RateTypesShrink))
+            {
+                body["rateTypes"] = request.RateTypesShrink;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "travelokaRoomList",
+                Version = "2023-01-17",
+                Protocol = "HTTPS",
+                Pathname = "/traveloka/room-list",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<TravelokaRoomListResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>房型列表搜索</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// TravelokaRoomListRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// TravelokaRoomListResponse
+        /// </returns>
+        public TravelokaRoomListResponse TravelokaRoomList(TravelokaRoomListRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return TravelokaRoomListWithOptions(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>房型列表搜索</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// TravelokaRoomListRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// TravelokaRoomListResponse
+        /// </returns>
+        public async Task<TravelokaRoomListResponse> TravelokaRoomListAsync(TravelokaRoomListRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await TravelokaRoomListWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>

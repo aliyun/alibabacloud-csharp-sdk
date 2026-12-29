@@ -10,6 +10,8 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
 {
     public class ChangeDetailListOfOrderNumResponseBody : TeaModel {
         /// <summary>
+        /// <para>The request ID.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>51593418-8C73-5E47-8BA8-3F1D4A00CC0B</para>
         /// </summary>
@@ -55,6 +57,9 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                         [Validation(Required=false)]
                         public double? ServiceFee { get; set; }
 
+                        /// <summary>
+                        /// <para>The Suez change service fee.</para>
+                        /// </summary>
                         [NameInMap("suez_service_fee")]
                         [Validation(Required=false)]
                         public double? SuezServiceFee { get; set; }

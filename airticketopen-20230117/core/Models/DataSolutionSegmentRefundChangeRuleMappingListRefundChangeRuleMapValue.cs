@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
 {
     public class DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapValue : TeaModel {
         /// <summary>
-        /// <para>The refund rules for the entirely unused trip.</para>
+        /// <para>The refund rules for a fully unused journey</para>
         /// </summary>
         [NameInMap("refund_rule_all_unused_list")]
         [Validation(Required=false)]
         public List<DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapValueRefundRuleAllUnusedList> RefundRuleAllUnusedList { get; set; }
         public class DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapValueRefundRuleAllUnusedList : TeaModel {
             /// <summary>
-            /// <para>The trip usage type to which the refund rule applies. Valid values: 0: entire trip unused; 1: partially unused.</para>
+            /// <para>The journey usage type to which the refund rule applies. Valid values: 0: fully unused; 1: partially used</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
             public int? Type { get; set; }
 
             /// <summary>
-            /// <para>The unit of time: day/hour.</para>
+            /// <para>The time unit: day/hour</para>
             /// 
             /// <b>Example:</b>
             /// <para>hour</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
             public string TimeUnit { get; set; }
 
             /// <summary>
-            /// <para>The start time of the refund time range to which the refund rule applies. Unit: day/hour.</para>
+            /// <para>The start of the refund time range to which the refund rule applies. Unit: days or hours</para>
             /// 
             /// <b>Example:</b>
             /// <para>36</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
             public int? RuleStartTime { get; set; }
 
             /// <summary>
-            /// <para>The end time of the refund time range to which the refund rule applies. Unit: day/hour.</para>
+            /// <para>The end of the refund time range to which the refund rule applies. Unit: days or hours</para>
             /// 
             /// <b>Example:</b>
             /// <para>12</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
             public int? RuleEndTime { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the ticket can be refunded within X-Y hours (days) before departure.</para>
+            /// <para>Indicates whether the ticket can be refunded X to Y hours (days) before departure</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
             public bool? CanRefund { get; set; }
 
             /// <summary>
-            /// <para>The refund handling fee within X-Y hours (days) before departure.</para>
+            /// <para>The refund handling fee X to Y hours (days) before departure</para>
             /// 
             /// <b>Example:</b>
             /// <para>200</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
             public double? RefundFee { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the full tax amount can be refunded within X-Y hours (days) before departure.</para>
+            /// <para>Indicates whether the tax is fully refundable X to Y hours (days) before departure</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
             public bool? CanReturnAllTax { get; set; }
 
             /// <summary>
-            /// <para>The partially refundable tax amount within X-Y hours (days) before departure.</para>
+            /// <para>The partially refundable tax amount X to Y hours (days) before departure</para>
             /// 
             /// <b>Example:</b>
             /// <para>100</para>
@@ -99,14 +99,14 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
         }
 
         /// <summary>
-        /// <para>The refund rules for the partially unused trip.</para>
+        /// <para>The refund rules for a partially used journey</para>
         /// </summary>
         [NameInMap("refund_rule_part_unused_list")]
         [Validation(Required=false)]
         public List<DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapValueRefundRulePartUnusedList> RefundRulePartUnusedList { get; set; }
         public class DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapValueRefundRulePartUnusedList : TeaModel {
             /// <summary>
-            /// <para>The trip usage type to which the refund rule applies. Valid values: 0: entire trip unused; 1: partially unused.</para>
+            /// <para>The journey usage type to which the refund rule applies. Valid values: 0: fully unused; 1: partially used</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -116,7 +116,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
             public int? Type { get; set; }
 
             /// <summary>
-            /// <para>The unit of time: day/hour.</para>
+            /// <para>The time unit: day/hour</para>
             /// 
             /// <b>Example:</b>
             /// <para>hour</para>
@@ -126,7 +126,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
             public string TimeUnit { get; set; }
 
             /// <summary>
-            /// <para>The start time of the refund time range to which the refund rule applies. Unit: day/hour.</para>
+            /// <para>The start of the refund time range to which the refund rule applies. Unit: days or hours</para>
             /// 
             /// <b>Example:</b>
             /// <para>36</para>
@@ -136,7 +136,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
             public int? RuleStartTime { get; set; }
 
             /// <summary>
-            /// <para>The end time of the refund time range to which the refund rule applies. Unit: day/hour.</para>
+            /// <para>The end of the refund time range to which the refund rule applies. Unit: days or hours</para>
             /// 
             /// <b>Example:</b>
             /// <para>12</para>
@@ -146,7 +146,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
             public int? RuleEndTime { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the ticket can be refunded within X-Y hours (days) before departure.</para>
+            /// <para>Indicates whether the ticket can be refunded X to Y hours (days) before departure</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -156,7 +156,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
             public bool? CanRefund { get; set; }
 
             /// <summary>
-            /// <para>The refund handling fee within X-Y hours (days) before departure.</para>
+            /// <para>The refund handling fee X to Y hours (days) before departure</para>
             /// 
             /// <b>Example:</b>
             /// <para>200</para>
@@ -166,7 +166,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
             public double? RefundFee { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the full tax amount can be refunded within X-Y hours (days) before departure.</para>
+            /// <para>Indicates whether the tax is fully refundable X to Y hours (days) before departure</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -176,7 +176,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
             public bool? CanReturnAllTax { get; set; }
 
             /// <summary>
-            /// <para>The partially refundable tax amount within X-Y hours (days) before departure.</para>
+            /// <para>The partially refundable tax amount X to Y hours (days) before departure</para>
             /// 
             /// <b>Example:</b>
             /// <para>100</para>
@@ -188,14 +188,14 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
         }
 
         /// <summary>
-        /// <para>The change rules for the unused return trip.</para>
+        /// <para>The change rules for an unused return trip</para>
         /// </summary>
         [NameInMap("change_rule_in_unused_list")]
         [Validation(Required=false)]
         public List<DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapValueChangeRuleInUnusedList> ChangeRuleInUnusedList { get; set; }
         public class DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapValueChangeRuleInUnusedList : TeaModel {
             /// <summary>
-            /// <para>The trip usage type to which the change rule applies. Valid values: 2: outbound trip unused; 3: return trip unused.</para>
+            /// <para>The journey usage type to which the change rule applies. Valid values: 2: unused outbound trip; 3: unused return trip</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -205,7 +205,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
             public int? Type { get; set; }
 
             /// <summary>
-            /// <para>The unit of time: day/hour.</para>
+            /// <para>The time unit: day/hour</para>
             /// 
             /// <b>Example:</b>
             /// <para>hour</para>
@@ -215,7 +215,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
             public string TimeUnit { get; set; }
 
             /// <summary>
-            /// <para>The start time of the refund time range to which the refund rule applies. Unit: day/hour.</para>
+            /// <para>The start of the refund time range to which the refund rule applies. Unit: days or hours</para>
             /// 
             /// <b>Example:</b>
             /// <para>36</para>
@@ -225,7 +225,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
             public int? RuleStartTime { get; set; }
 
             /// <summary>
-            /// <para>The end time of the refund time range to which the refund rule applies. Unit: day/hour.</para>
+            /// <para>The end of the refund time range to which the refund rule applies. Unit: days or hours</para>
             /// 
             /// <b>Example:</b>
             /// <para>12</para>
@@ -235,7 +235,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
             public int? RuleEndTime { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the ticket can be changed within X-Y hours (days) before departure.</para>
+            /// <para>Indicates whether the ticket can be changed X to Y hours (days) before departure</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -245,7 +245,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
             public bool? CanChange { get; set; }
 
             /// <summary>
-            /// <para>The change fee within X-Y hours (days) before departure.</para>
+            /// <para>The change fee X to Y hours (days) before departure</para>
             /// 
             /// <b>Example:</b>
             /// <para>100</para>
@@ -257,14 +257,14 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
         }
 
         /// <summary>
-        /// <para>The change rules for the unused outbound trip.</para>
+        /// <para>The change rules for an unused outbound trip</para>
         /// </summary>
         [NameInMap("change_rule_out_unused_list")]
         [Validation(Required=false)]
         public List<DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapValueChangeRuleOutUnusedList> ChangeRuleOutUnusedList { get; set; }
         public class DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapValueChangeRuleOutUnusedList : TeaModel {
             /// <summary>
-            /// <para>The trip usage type to which the change rule applies. Valid values: 2: outbound trip unused; 3: return trip unused.</para>
+            /// <para>The journey usage type to which the change rule applies. Valid values: 2: unused outbound trip; 3: unused return trip</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -274,7 +274,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
             public int? Type { get; set; }
 
             /// <summary>
-            /// <para>The unit of time: day/hour.</para>
+            /// <para>The time unit: day/hour</para>
             /// 
             /// <b>Example:</b>
             /// <para>hour</para>
@@ -284,7 +284,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
             public string TimeUnit { get; set; }
 
             /// <summary>
-            /// <para>The start time of the refund time range to which the refund rule applies. Unit: day/hour.</para>
+            /// <para>The start of the refund time range to which the refund rule applies. Unit: days or hours</para>
             /// 
             /// <b>Example:</b>
             /// <para>36</para>
@@ -294,7 +294,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
             public int? RuleStartTime { get; set; }
 
             /// <summary>
-            /// <para>The end time of the refund time range to which the refund rule applies. Unit: day/hour.</para>
+            /// <para>The end of the refund time range to which the refund rule applies. Unit: days or hours</para>
             /// 
             /// <b>Example:</b>
             /// <para>12</para>
@@ -304,7 +304,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
             public int? RuleEndTime { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the ticket can be changed within X-Y hours (days) before departure.</para>
+            /// <para>Indicates whether the ticket can be changed X to Y hours (days) before departure</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -314,7 +314,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
             public bool? CanChange { get; set; }
 
             /// <summary>
-            /// <para>The change fee within X-Y hours (days) before departure.</para>
+            /// <para>The change fee X to Y hours (days) before departure</para>
             /// 
             /// <b>Example:</b>
             /// <para>100</para>

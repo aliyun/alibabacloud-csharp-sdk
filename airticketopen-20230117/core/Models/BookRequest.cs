@@ -161,27 +161,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                     public string CredentialNum { get; set; }
 
                     /// <summary>
-                    /// <para>The credential type. Valid values:</para>
-                    /// <list type="bullet">
-                    /// <item><description>0: ID card</description></item>
-                    /// <item><description>1: Passport</description></item>
-                    /// <item><description>2: Student ID card</description></item>
-                    /// <item><description>3: Military ID card</description></item>
-                    /// <item><description>4: Home Return Permit</description></item>
-                    /// <item><description>5: Mainland Travel Permit for Taiwan Residents</description></item>
-                    /// <item><description>6: Exit-Entry Permit for Hong Kong and Macao</description></item>
-                    /// <item><description>7: International seafarer</description></item>
-                    /// <item><description>8: Foreign permanent resident ID card</description></item>
-                    /// <item><description>10: Police officer ID card</description></item>
-                    /// <item><description>11: Soldier ID card</description></item>
-                    /// <item><description>12: Travel permit to Taiwan</description></item>
-                    /// <item><description>13: Entry permit for Taiwan</description></item>
-                    /// <item><description>14: Household register</description></item>
-                    /// <item><description>15: Birth certificate</description></item>
-                    /// <item><description>16: Driver&quot;s license</description></item>
-                    /// <item><description>17: Residence permit for Hong Kong and Macao residents</description></item>
-                    /// <item><description>18: Residence permit for Taiwan residents</description></item>
-                    /// </list>
+                    /// <para>The credential type. Valid values: 1: Passport; 4: Home Return Permit; 5: Mainland Travel Permit for Taiwan Residents; 6: Exit-Entry Permit for Travelling to and from Hong Kong and Macao; 12: Mainland Travel Permit for Taiwan Residents; 19: No credential; 20: Local ID card.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1</para>
@@ -327,7 +307,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                 public string CredentialNum { get; set; }
 
                 /// <summary>
-                /// <para>The credential type. Valid values: 0: ID card; 1: passport; 4: Home Return Permit; 5: Mainland Travel Permit for Taiwan Residents; 6: Exit-Entry Permit for Travelling to and from Hong Kong and Macao; 12: Exit-Entry Permit for Travelling to and from Taiwan; 19: no document.</para>
+                /// <para>The credential type. Valid values: 1: Passport; 4: Home Return Permit; 5: Mainland Travel Permit for Taiwan Residents; 6: Exit-Entry Permit for Travelling to and from Hong Kong and Macao; 12: Mainland Travel Permit for Taiwan Residents; 19: No credential; 20: Local ID card.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>

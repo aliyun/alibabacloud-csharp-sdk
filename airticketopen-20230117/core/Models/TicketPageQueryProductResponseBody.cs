@@ -10,21 +10,21 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
 {
     public class TicketPageQueryProductResponseBody : TeaModel {
         /// <summary>
-        /// <para>The response data.</para>
+        /// <para>The data.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public TicketPageQueryProductResponseBodyData Data { get; set; }
         public class TicketPageQueryProductResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The list of products.</para>
+            /// <para>The product list.</para>
             /// </summary>
             [NameInMap("Products")]
             [Validation(Required=false)]
             public List<TicketPageQueryProductResponseBodyDataProducts> Products { get; set; }
             public class TicketPageQueryProductResponseBodyDataProducts : TeaModel {
                 /// <summary>
-                /// <para>The booking type. Valid values: 1: validity period type. 2: reservation type.</para>
+                /// <para>The booking type. Valid values: 1: Validity period type. 2: Reservation type.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2</para>
@@ -41,20 +41,14 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                 public TicketPageQueryProductResponseBodyDataProductsBuyRule BuyRule { get; set; }
                 public class TicketPageQueryProductResponseBodyDataProductsBuyRule : TeaModel {
                     /// <summary>
-                    /// <para>The advance purchase time point rule.</para>
+                    /// <para>The advance purchase time rule.</para>
                     /// </summary>
                     [NameInMap("AheadBuyTimePointRule")]
                     [Validation(Required=false)]
                     public TicketPageQueryProductResponseBodyDataProductsBuyRuleAheadBuyTimePointRule AheadBuyTimePointRule { get; set; }
                     public class TicketPageQueryProductResponseBodyDataProductsBuyRuleAheadBuyTimePointRule : TeaModel {
                         /// <summary>
-                        /// <para>The anchor type. Valid values:</para>
-                        /// <list type="bullet">
-                        /// <item><description>1: fixed time</description></item>
-                        /// <item><description>2: selected travel date</description></item>
-                        /// <item><description>3: ticket issuance time</description></item>
-                        /// <item><description>4: expiration date</description></item>
-                        /// </list>
+                        /// <para>The anchor type. Valid values: 1: Fixed time. 2: Selected travel date. 3: Ticketing time. 4: Expiration date.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>1</para>
@@ -64,7 +58,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                         public int? Anchor { get; set; }
 
                         /// <summary>
-                        /// <para>The fixed time. Required when anchor=1. Format: yyyy-MM-dd.</para>
+                        /// <para>The fixed time. This parameter is required when Anchor is set to 1. Format: yyyy-MM-dd.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>2026-01-01</para>
@@ -74,7 +68,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                         public string FixedTime { get; set; }
 
                         /// <summary>
-                        /// <para>The time of day corresponding to the offset day, in HH:MM format.</para>
+                        /// <para>The time of the day for the offset. Format: HH:MM.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>18:00</para>
@@ -84,12 +78,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                         public string OffsetDayOfTime { get; set; }
 
                         /// <summary>
-                        /// <para>The offset unit. An empty value indicates no offset. Valid values:</para>
-                        /// <list type="bullet">
-                        /// <item><description>1: days</description></item>
-                        /// <item><description>2: hours</description></item>
-                        /// <item><description>3: minutes</description></item>
-                        /// </list>
+                        /// <para>The offset unit. An empty value indicates no offset. Valid values: 1: Days. 2: Hours. 3: Minutes.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>1</para>
@@ -111,21 +100,21 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                     }
 
                     /// <summary>
-                    /// <para>The contact rule.</para>
+                    /// <para>The contact rules.</para>
                     /// </summary>
                     [NameInMap("ContactRule")]
                     [Validation(Required=false)]
                     public TicketPageQueryProductResponseBodyDataProductsBuyRuleContactRule ContactRule { get; set; }
                     public class TicketPageQueryProductResponseBodyDataProductsBuyRuleContactRule : TeaModel {
                         /// <summary>
-                        /// <para>The contact field rule.</para>
+                        /// <para>The contact field rules.</para>
                         /// </summary>
                         [NameInMap("ContactFieldRule")]
                         [Validation(Required=false)]
                         public TicketPageQueryProductResponseBodyDataProductsBuyRuleContactRuleContactFieldRule ContactFieldRule { get; set; }
                         public class TicketPageQueryProductResponseBodyDataProductsBuyRuleContactRuleContactFieldRule : TeaModel {
                             /// <summary>
-                            /// <para>Specifies whether a certificate is required.</para>
+                            /// <para>Specifies whether an identity document is required.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>true</para>
@@ -135,28 +124,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                             public bool? Certificate { get; set; }
 
                             /// <summary>
-                            /// <para>The supported certificate types. Valid values:</para>
-                            /// <list type="bullet">
-                            /// <item><description>1: national ID card</description></item>
-                            /// <item><description>2: passport</description></item>
-                            /// <item><description>3: student ID card</description></item>
-                            /// <item><description>4: military ID card</description></item>
-                            /// <item><description>5: home return permit</description></item>
-                            /// <item><description>6: Taiwan compatriot permit</description></item>
-                            /// <item><description>7: Hong Kong and Macao travel permit</description></item>
-                            /// <item><description>8: international seafarer&quot;s certificate</description></item>
-                            /// <item><description>9: permanent residence permit for foreigners</description></item>
-                            /// <item><description>10: police officer ID card</description></item>
-                            /// <item><description>11: soldier ID card</description></item>
-                            /// <item><description>12: Taiwan travel permit</description></item>
-                            /// <item><description>13: Taiwan entry permit</description></item>
-                            /// <item><description>14: household register</description></item>
-                            /// <item><description>15: birth certificate</description></item>
-                            /// <item><description>16: driver&quot;s license</description></item>
-                            /// <item><description>17: Hong Kong and Macao resident permit</description></item>
-                            /// <item><description>18: Taiwan resident permit</description></item>
-                            /// <item><description>1000: other</description></item>
-                            /// </list>
+                            /// <para>The supported identity document types. Valid values: 1: ID card. 2: Passport. 3: Student ID card. 4: Military ID card. 5: Home Return Permit. 6: Mainland Travel Permit for Taiwan Residents. 7: Exit-Entry Permit for Travelling to and from Hong Kong and Macao. 8: International Seafarer Certificate. 9: Foreign Permanent Resident ID Card. 10: Police Officer Certificate. 11: Soldier Certificate. 12: Exit-Entry Permit for Travelling to and from Taiwan. 13: Entry Permit for Taiwan. 14: Household Register. 15: Birth Certificate. 16: Driver&quot;s License. 17: Residence Permit for Hong Kong and Macao Residents. 18: Residence Permit for Taiwan Residents. 1000: Other.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>[1, 2]</para>
@@ -186,7 +154,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                             public bool? Email { get; set; }
 
                             /// <summary>
-                            /// <para>Specifies whether the last name (English) is required.</para>
+                            /// <para>Specifies whether the last name in English is required.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>false</para>
@@ -196,7 +164,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                             public bool? FirstName { get; set; }
 
                             /// <summary>
-                            /// <para>Specifies whether the first name (English) is required.</para>
+                            /// <para>Specifies whether the first name in English is required.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>false</para>
@@ -206,7 +174,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                             public bool? LastName { get; set; }
 
                             /// <summary>
-                            /// <para>Specifies whether the mobile number is required.</para>
+                            /// <para>Specifies whether the mobile phone number is required.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>true</para>
@@ -237,7 +205,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                     public List<TicketPageQueryProductResponseBodyDataProductsBuyRuleCrossOrderBuyQuantityLimitRules> CrossOrderBuyQuantityLimitRules { get; set; }
                     public class TicketPageQueryProductResponseBodyDataProductsBuyRuleCrossOrderBuyQuantityLimitRules : TeaModel {
                         /// <summary>
-                        /// <para>The limit day type. Valid values: 1: order date. 2: travel date.</para>
+                        /// <para>The limit day type. Valid values: 1: Order date. 2: Travel date.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>1</para>
@@ -247,7 +215,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                         public int? LimitDayType { get; set; }
 
                         /// <summary>
-                        /// <para>The number of days for the purchase limit. This field is required when the limit period is set to custom number of days.</para>
+                        /// <para>The number of limit days, specified when the limit period is set to custom days.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>7</para>
@@ -257,7 +225,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                         public int? LimitDays { get; set; }
 
                         /// <summary>
-                        /// <para>The purchase limit period. Valid values: 1: current day. 2: current week. 3: current month. 4: current quarter. 5: current year. 6: custom number of days.</para>
+                        /// <para>The limit period. Valid values: 1: Current day. 2: Current week. 3: Current month. 4: Current quarter. 5: Current year. 6: Custom days.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>1</para>
@@ -267,7 +235,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                         public int? LimitPeriod { get; set; }
 
                         /// <summary>
-                        /// <para>The limit quantity type. Valid values: 1: number of orders. 2: number of units.</para>
+                        /// <para>The limit quantity type. Valid values: 1: Number of orders. 2: Number of copies.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>1</para>
@@ -277,7 +245,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                         public int? LimitQuantityType { get; set; }
 
                         /// <summary>
-                        /// <para>The limit type. Valid values: 1: ID card. 2: phone number.</para>
+                        /// <para>The limit type. Valid values: 1: ID card. 2: Mobile phone number.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>1</para>
@@ -328,25 +296,21 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                     }
 
                     /// <summary>
-                    /// <para>The traveler rule.</para>
+                    /// <para>The traveler rules.</para>
                     /// </summary>
                     [NameInMap("TravelerRule")]
                     [Validation(Required=false)]
                     public TicketPageQueryProductResponseBodyDataProductsBuyRuleTravelerRule TravelerRule { get; set; }
                     public class TicketPageQueryProductResponseBodyDataProductsBuyRuleTravelerRule : TeaModel {
                         /// <summary>
-                        /// <para>The crowd limit rules.</para>
+                        /// <para>The passenger group restriction rules.</para>
                         /// </summary>
                         [NameInMap("CrowdLimitRules")]
                         [Validation(Required=false)]
                         public List<TicketPageQueryProductResponseBodyDataProductsBuyRuleTravelerRuleCrowdLimitRules> CrowdLimitRules { get; set; }
                         public class TicketPageQueryProductResponseBodyDataProductsBuyRuleTravelerRuleCrowdLimitRules : TeaModel {
                             /// <summary>
-                            /// <para>The age reference time type. Valid values:</para>
-                            /// <list type="bullet">
-                            /// <item><description>1: order date</description></item>
-                            /// <item><description>2: travel date</description></item>
-                            /// </list>
+                            /// <para>The base time type for age calculation. Valid values: 1: Order placement date. 2: Travel date.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>2</para>
@@ -356,11 +320,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                             public int? AgeBaseTimeType { get; set; }
 
                             /// <summary>
-                            /// <para>The age calculation method. Valid values:</para>
-                            /// <list type="bullet">
-                            /// <item><description>1: by birthday</description></item>
-                            /// <item><description>2: by year</description></item>
-                            /// </list>
+                            /// <para>The age calculation method. Valid values: 1: By birthday. 2: By year.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>1</para>
@@ -370,7 +330,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                             public int? AgeCalculateType { get; set; }
 
                             /// <summary>
-                            /// <para>The maximum age of the restriction range. A null value indicates no limit.</para>
+                            /// <para>The maximum age for the restriction range. A null value indicates no limit.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>65</para>
@@ -380,7 +340,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                             public int? AgeMax { get; set; }
 
                             /// <summary>
-                            /// <para>The minimum age of the restriction range. A null value indicates no limit.</para>
+                            /// <para>The minimum age for the restriction range. A null value indicates no limit.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>18</para>
@@ -390,10 +350,10 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                             public int? AgeMin { get; set; }
 
                             /// <summary>
-                            /// <para>The crowd name.</para>
+                            /// <para>The name of the passenger group.</para>
                             /// 
                             /// <b>Example:</b>
-                            /// <para>Adult Ticket</para>
+                            /// <para>Adult ticket</para>
                             /// </summary>
                             [NameInMap("Name")]
                             [Validation(Required=false)]
@@ -402,24 +362,24 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                         }
 
                         /// <summary>
-                        /// <para>The crowd quantity limits.</para>
+                        /// <para>The quantity limits for passenger groups.</para>
                         /// </summary>
                         [NameInMap("CrowdQuantityLimits")]
                         [Validation(Required=false)]
                         public List<TicketPageQueryProductResponseBodyDataProductsBuyRuleTravelerRuleCrowdQuantityLimits> CrowdQuantityLimits { get; set; }
                         public class TicketPageQueryProductResponseBodyDataProductsBuyRuleTravelerRuleCrowdQuantityLimits : TeaModel {
                             /// <summary>
-                            /// <para>The crowd name.</para>
+                            /// <para>The name of the passenger group.</para>
                             /// 
                             /// <b>Example:</b>
-                            /// <para>Adult Ticket</para>
+                            /// <para>Adult ticket</para>
                             /// </summary>
                             [NameInMap("Name")]
                             [Validation(Required=false)]
                             public string Name { get; set; }
 
                             /// <summary>
-                            /// <para>The crowd quantity limits.</para>
+                            /// <para>The quantity limits for passenger groups.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>2</para>
@@ -441,14 +401,14 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                         public bool? NeedFillTraveler { get; set; }
 
                         /// <summary>
-                        /// <para>The traveler field rule.</para>
+                        /// <para>The traveler field rules.</para>
                         /// </summary>
                         [NameInMap("TravelerFieldRule")]
                         [Validation(Required=false)]
                         public TicketPageQueryProductResponseBodyDataProductsBuyRuleTravelerRuleTravelerFieldRule TravelerFieldRule { get; set; }
                         public class TicketPageQueryProductResponseBodyDataProductsBuyRuleTravelerRuleTravelerFieldRule : TeaModel {
                             /// <summary>
-                            /// <para>Specifies whether the traveler&quot;s date of birth is required.</para>
+                            /// <para>Specifies whether the date of birth is required.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>false</para>
@@ -458,7 +418,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                             public bool? Birthday { get; set; }
 
                             /// <summary>
-                            /// <para>Specifies whether a certificate is required.</para>
+                            /// <para>Specifies whether an identity document is required.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>true</para>
@@ -468,28 +428,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                             public bool? Certificate { get; set; }
 
                             /// <summary>
-                            /// <para>The supported certificate types. Valid values:</para>
-                            /// <list type="bullet">
-                            /// <item><description>1: national ID card</description></item>
-                            /// <item><description>2: passport</description></item>
-                            /// <item><description>3: student ID card</description></item>
-                            /// <item><description>4: military ID card</description></item>
-                            /// <item><description>5: home return permit</description></item>
-                            /// <item><description>6: Taiwan compatriot permit</description></item>
-                            /// <item><description>7: Hong Kong and Macao travel permit</description></item>
-                            /// <item><description>8: international seafarer&quot;s certificate</description></item>
-                            /// <item><description>9: permanent residence permit for foreigners</description></item>
-                            /// <item><description>10: police officer ID card</description></item>
-                            /// <item><description>11: soldier ID card</description></item>
-                            /// <item><description>12: Taiwan travel permit</description></item>
-                            /// <item><description>13: Taiwan entry permit</description></item>
-                            /// <item><description>14: household register</description></item>
-                            /// <item><description>15: birth certificate</description></item>
-                            /// <item><description>16: driver&quot;s license</description></item>
-                            /// <item><description>17: Hong Kong and Macao resident permit</description></item>
-                            /// <item><description>18: Taiwan resident permit</description></item>
-                            /// <item><description>1000: other</description></item>
-                            /// </list>
+                            /// <para>The supported identity document types. Valid values: 1: ID card. 2: Passport. 3: Student ID card. 4: Military ID card. 5: Home Return Permit. 6: Mainland Travel Permit for Taiwan Residents. 7: Exit-Entry Permit for Travelling to and from Hong Kong and Macao. 8: International Seafarer Certificate. 9: Foreign Permanent Resident ID Card. 10: Police Officer Certificate. 11: Soldier Certificate. 12: Exit-Entry Permit for Travelling to and from Taiwan. 13: Entry Permit for Taiwan. 14: Household Register. 15: Birth Certificate. 16: Driver&quot;s License. 17: Residence Permit for Hong Kong and Macao Residents. 18: Residence Permit for Taiwan Residents. 1000: Other.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>[1, 2]</para>
@@ -509,7 +448,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                             public bool? DialingCode { get; set; }
 
                             /// <summary>
-                            /// <para>Specifies whether the traveler&quot;s email address is required.</para>
+                            /// <para>Specifies whether the traveler email address is required.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>false</para>
@@ -519,7 +458,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                             public bool? Email { get; set; }
 
                             /// <summary>
-                            /// <para>Specifies whether the traveler&quot;s last name (English) is required.</para>
+                            /// <para>Specifies whether the traveler last name in English is required.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>false</para>
@@ -539,7 +478,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                             public bool? Gender { get; set; }
 
                             /// <summary>
-                            /// <para>Specifies whether the traveler&quot;s first name (English) is required.</para>
+                            /// <para>Specifies whether the traveler first name in English is required.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>false</para>
@@ -549,7 +488,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                             public bool? LastName { get; set; }
 
                             /// <summary>
-                            /// <para>Specifies whether the traveler&quot;s mobile number is required.</para>
+                            /// <para>Specifies whether the traveler mobile phone number is required.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>true</para>
@@ -559,7 +498,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                             public bool? Mobile { get; set; }
 
                             /// <summary>
-                            /// <para>Specifies whether the traveler&quot;s name is required.</para>
+                            /// <para>Specifies whether the traveler name is required.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>true</para>
@@ -581,11 +520,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                         }
 
                         /// <summary>
-                        /// <para>The dimension for filling in traveler information. Valid values:</para>
-                        /// <list type="bullet">
-                        /// <item><description>1: order level</description></item>
-                        /// <item><description>2: unit level</description></item>
-                        /// </list>
+                        /// <para>The dimension for filling in traveler information. Valid values: 1: Order dimension. 2: Copy dimension.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>2</para>
@@ -609,17 +544,17 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                 }
 
                 /// <summary>
-                /// <para>The supplementary remarks on what is included in the cost.</para>
+                /// <para>The cost inclusion remark.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Includes one scenic area entrance ticket</para>
+                /// <para>Includes one main admission ticket to the scenic area</para>
                 /// </summary>
                 [NameInMap("CostIncludeRemark")]
                 [Validation(Required=false)]
                 public string CostIncludeRemark { get; set; }
 
                 /// <summary>
-                /// <para>The ticket delivery guarantee period, in minutes.</para>
+                /// <para>The ticket issuance guarantee duration in minutes.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>120</para>
@@ -629,8 +564,10 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                 public int? DeliverGuaranteeMinutes { get; set; }
 
                 /// <summary>
+                /// <para>The product description.</para>
+                /// 
                 /// <b>Example:</b>
-                /// <para>西湖游船成人票，含茶点</para>
+                /// <para>West Lake cruise adult ticket, including tea and snacks</para>
                 /// </summary>
                 [NameInMap("Description")]
                 [Validation(Required=false)]
@@ -647,7 +584,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                 public List<string> Images { get; set; }
 
                 /// <summary>
-                /// <para>The invoice issuer type. Valid values: 1: Alibaba Travel. 2: merchant.</para>
+                /// <para>The invoice issuer type. Valid values: 1: Alitrip. 2: Merchant.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2</para>
@@ -657,7 +594,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                 public int? InvoiceIssuerType { get; set; }
 
                 /// <summary>
-                /// <para>The payment time limit, in minutes.</para>
+                /// <para>The payment time limit in minutes.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>20</para>
@@ -680,7 +617,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                 /// <para>The product name.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>West Lake Boat Ride Adult Ticket</para>
+                /// <para>West Lake Cruise Adult Ticket</para>
                 /// </summary>
                 [NameInMap("ProductName")]
                 [Validation(Required=false)]
@@ -694,14 +631,14 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                 public TicketPageQueryProductResponseBodyDataProductsRefundRule RefundRule { get; set; }
                 public class TicketPageQueryProductResponseBodyDataProductsRefundRule : TeaModel {
                     /// <summary>
-                    /// <para>The tiered refund rules.</para>
+                    /// <para>The refund rules.</para>
                     /// </summary>
                     [NameInMap("RefundStageRules")]
                     [Validation(Required=false)]
                     public List<TicketPageQueryProductResponseBodyDataProductsRefundRuleRefundStageRules> RefundStageRules { get; set; }
                     public class TicketPageQueryProductResponseBodyDataProductsRefundRuleRefundStageRules : TeaModel {
                         /// <summary>
-                        /// <para>The service fee value. The meaning is determined by feeType:</para>
+                        /// <para>The fee value. The semantics are determined by the feeType parameter.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>0.2056</para>
@@ -711,7 +648,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                         public double? Fee { get; set; }
 
                         /// <summary>
-                        /// <para>The billing basis. Valid values: 1 (per ticket), 2 (per order).</para>
+                        /// <para>The fee base. Valid values: 1 for single ticket and 2 for order.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>1</para>
@@ -721,7 +658,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                         public int? FeeBase { get; set; }
 
                         /// <summary>
-                        /// <para>The refund service fee type. Valid values: 1 (percentage), 2 (fixed amount).</para>
+                        /// <para>The refund fee type. Valid values: 1 for percentage and 2 for fixed amount.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>1</para>
@@ -731,20 +668,14 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                         public int? FeeType { get; set; }
 
                         /// <summary>
-                        /// <para>The tier start time. A null value means no restriction.</para>
+                        /// <para>The tier start time. A value of null indicates no limit.</para>
                         /// </summary>
                         [NameInMap("From")]
                         [Validation(Required=false)]
                         public TicketPageQueryProductResponseBodyDataProductsRefundRuleRefundStageRulesFrom From { get; set; }
                         public class TicketPageQueryProductResponseBodyDataProductsRefundRuleRefundStageRulesFrom : TeaModel {
                             /// <summary>
-                            /// <para>The anchor type. Valid values:</para>
-                            /// <list type="bullet">
-                            /// <item><description>1: fixed time</description></item>
-                            /// <item><description>2: selected travel date</description></item>
-                            /// <item><description>3: ticket issuance time</description></item>
-                            /// <item><description>4: expiration date</description></item>
-                            /// </list>
+                            /// <para>The anchor type. Valid values: 1: Fixed time. 2: Selected travel date. 3: Ticketing time. 4: Expiration date.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>1</para>
@@ -754,7 +685,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                             public int? Anchor { get; set; }
 
                             /// <summary>
-                            /// <para>The fixed time. Required when anchor=1. Format: yyyy-MM-dd.</para>
+                            /// <para>The fixed time. This parameter is required when Anchor is set to 1. Format: yyyy-MM-dd.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>2026-01-01</para>
@@ -764,7 +695,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                             public string FixedTime { get; set; }
 
                             /// <summary>
-                            /// <para>The time of day corresponding to the offset day, in HH:MM format.</para>
+                            /// <para>The time of the day for the offset. Format: HH:MM.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>18:00</para>
@@ -774,12 +705,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                             public string OffsetDayOfTime { get; set; }
 
                             /// <summary>
-                            /// <para>The offset unit. An empty value indicates no offset. Valid values:</para>
-                            /// <list type="bullet">
-                            /// <item><description>1: days</description></item>
-                            /// <item><description>2: hours</description></item>
-                            /// <item><description>3: minutes</description></item>
-                            /// </list>
+                            /// <para>The offset unit. An empty value indicates no offset. Valid values: 1: Days. 2: Hours. 3: Minutes.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>1</para>
@@ -801,20 +727,14 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                         }
 
                         /// <summary>
-                        /// <para>The tier end time. A null value means no restriction.</para>
+                        /// <para>The tier end time. A value of null indicates no limit.</para>
                         /// </summary>
                         [NameInMap("To")]
                         [Validation(Required=false)]
                         public TicketPageQueryProductResponseBodyDataProductsRefundRuleRefundStageRulesTo To { get; set; }
                         public class TicketPageQueryProductResponseBodyDataProductsRefundRuleRefundStageRulesTo : TeaModel {
                             /// <summary>
-                            /// <para>The anchor type. Valid values:</para>
-                            /// <list type="bullet">
-                            /// <item><description>1: fixed time</description></item>
-                            /// <item><description>2: selected travel date</description></item>
-                            /// <item><description>3: ticket issuance time</description></item>
-                            /// <item><description>4: expiration date</description></item>
-                            /// </list>
+                            /// <para>The anchor type. Valid values: 1: Fixed time. 2: Selected travel date. 3: Ticketing time. 4: Expiration date.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>1</para>
@@ -824,7 +744,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                             public int? Anchor { get; set; }
 
                             /// <summary>
-                            /// <para>The fixed time. Required when anchor=1. Format: yyyy-MM-dd.</para>
+                            /// <para>The fixed time. This parameter is required when Anchor is set to 1. Format: yyyy-MM-dd.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>2026-01-01</para>
@@ -834,7 +754,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                             public string FixedTime { get; set; }
 
                             /// <summary>
-                            /// <para>The time of day corresponding to the offset day, in HH:MM format.</para>
+                            /// <para>The time of the day for the offset. Format: HH:MM.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>18:00</para>
@@ -844,12 +764,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                             public string OffsetDayOfTime { get; set; }
 
                             /// <summary>
-                            /// <para>The offset unit. An empty value indicates no offset. Valid values:</para>
-                            /// <list type="bullet">
-                            /// <item><description>1: days</description></item>
-                            /// <item><description>2: hours</description></item>
-                            /// <item><description>3: minutes</description></item>
-                            /// </list>
+                            /// <para>The offset unit. An empty value indicates no offset. Valid values: 1: Days. 2: Hours. 3: Minutes.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>1</para>
@@ -873,7 +788,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                     }
 
                     /// <summary>
-                    /// <para>The refund type. Valid values: 1 (anytime refund), 2 (conditional refund), 3 (non-refundable).</para>
+                    /// <para>The refund type. Valid values: 1 for anytime refund, 2 for conditional refund, and 3 for non-refundable.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>2</para>
@@ -885,17 +800,17 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                 }
 
                 /// <summary>
-                /// <para>The region.</para>
+                /// <para>The area.</para>
                 /// </summary>
                 [NameInMap("Region")]
                 [Validation(Required=false)]
                 public TicketPageQueryProductResponseBodyDataProductsRegion Region { get; set; }
                 public class TicketPageQueryProductResponseBodyDataProductsRegion : TeaModel {
                     /// <summary>
-                    /// <para>The region name.</para>
+                    /// <para>The area name.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>General Area</para>
+                    /// <para>Standard area</para>
                     /// </summary>
                     [NameInMap("Name")]
                     [Validation(Required=false)]
@@ -904,7 +819,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                 }
 
                 /// <summary>
-                /// <para>The ID of the scenic spot.</para>
+                /// <para>The scenic spot ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>123456</para>
@@ -924,14 +839,14 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                     /// <para>The store name.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>Fliggy Scenic Spots &amp; Theme Parks Flagship Store</para>
+                    /// <para>Fliggy Scenic Spot and Theme Park Flagship Store</para>
                     /// </summary>
                     [NameInMap("AgentName")]
                     [Validation(Required=false)]
                     public string AgentName { get; set; }
 
                     /// <summary>
-                    /// <para>The store type. Valid values: 1 (self-operated), 2 (official flagship), 3 (third-party). A null value means the type is not specified.</para>
+                    /// <para>The store type. Valid values: 1 for self-operated, 2 for official flagship, and 3 for third-party. A value of null indicates empty.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1</para>
@@ -943,7 +858,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                 }
 
                 /// <summary>
-                /// <para>The session information.</para>
+                /// <para>The session.</para>
                 /// </summary>
                 [NameInMap("Session")]
                 [Validation(Required=false)]
@@ -982,7 +897,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                 }
 
                 /// <summary>
-                /// <para>The settlement price calculation method. Valid values: 1: suggested retail price. 2: distribution price.</para>
+                /// <para>The settlement price calculation method. Valid values: 1: Suggested retail price. 2: Distribution price.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -992,7 +907,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                 public int? SettlePriceCalculateType { get; set; }
 
                 /// <summary>
-                /// <para>The chargeable item.</para>
+                /// <para>The charge item.</para>
                 /// </summary>
                 [NameInMap("Spu")]
                 [Validation(Required=false)]
@@ -1002,7 +917,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                     /// <para>The primary type name.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>Admission Ticket</para>
+                    /// <para>Admission ticket</para>
                     /// </summary>
                     [NameInMap("PrimaryTypeName")]
                     [Validation(Required=false)]
@@ -1012,7 +927,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                     /// <para>The reservation details.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>Ticket-level calendar details</para>
+                    /// <para>Ticket level calendar details</para>
                     /// </summary>
                     [NameInMap("ReserveDetail")]
                     [Validation(Required=false)]
@@ -1022,7 +937,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                     /// <para>The reservation title.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>Ticket-level calendar description</para>
+                    /// <para>Ticket level calendar description</para>
                     /// </summary>
                     [NameInMap("ReserveTitle")]
                     [Validation(Required=false)]
@@ -1032,14 +947,14 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                     /// <para>The secondary type name.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>First Gate Ticket</para>
+                    /// <para>Primary admission ticket</para>
                     /// </summary>
                     [NameInMap("SecondaryTypeName")]
                     [Validation(Required=false)]
                     public string SecondaryTypeName { get; set; }
 
                     /// <summary>
-                    /// <para>The chargeable item ID.</para>
+                    /// <para>The charge item ID.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>3507</para>
@@ -1049,10 +964,10 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                     public long? SpuId { get; set; }
 
                     /// <summary>
-                    /// <para>The chargeable item name.</para>
+                    /// <para>The charge item name.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>1-Day Pass</para>
+                    /// <para>1-Day Ticket</para>
                     /// </summary>
                     [NameInMap("SpuName")]
                     [Validation(Required=false)]
@@ -1071,7 +986,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                     /// <para>The description.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>Applicable to visitors aged 18 (inclusive) to 59 (inclusive)</para>
+                    /// <para>Applicable to visitors aged 18 to 59, inclusive</para>
                     /// </summary>
                     [NameInMap("Description")]
                     [Validation(Required=false)]
@@ -1091,7 +1006,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                     /// <para>The ticket type name.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>Adult Ticket</para>
+                    /// <para>Adult ticket</para>
                     /// </summary>
                     [NameInMap("Name")]
                     [Validation(Required=false)]
@@ -1100,27 +1015,21 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                 }
 
                 /// <summary>
-                /// <para>The product use rules.</para>
+                /// <para>The product usage rules.</para>
                 /// </summary>
                 [NameInMap("UseRule")]
                 [Validation(Required=false)]
                 public TicketPageQueryProductResponseBodyDataProductsUseRule UseRule { get; set; }
                 public class TicketPageQueryProductResponseBodyDataProductsUseRule : TeaModel {
                     /// <summary>
-                    /// <para>The effective period rule.</para>
+                    /// <para>The effective period point rule.</para>
                     /// </summary>
                     [NameInMap("EffectTimePointRule")]
                     [Validation(Required=false)]
                     public TicketPageQueryProductResponseBodyDataProductsUseRuleEffectTimePointRule EffectTimePointRule { get; set; }
                     public class TicketPageQueryProductResponseBodyDataProductsUseRuleEffectTimePointRule : TeaModel {
                         /// <summary>
-                        /// <para>The anchor type. Valid values:</para>
-                        /// <list type="bullet">
-                        /// <item><description>1: fixed time</description></item>
-                        /// <item><description>2: selected travel date</description></item>
-                        /// <item><description>3: ticket issuance time</description></item>
-                        /// <item><description>4: expiration date</description></item>
-                        /// </list>
+                        /// <para>The anchor type. Valid values: 1: Fixed time. 2: Selected travel date. 3: Ticketing time. 4: Expiration date.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>1</para>
@@ -1130,7 +1039,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                         public int? Anchor { get; set; }
 
                         /// <summary>
-                        /// <para>The fixed time. Required when anchor=1. Format: yyyy-MM-dd.</para>
+                        /// <para>The fixed time. This parameter is required when Anchor is set to 1. Format: yyyy-MM-dd.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>2026-01-01</para>
@@ -1140,7 +1049,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                         public string FixedTime { get; set; }
 
                         /// <summary>
-                        /// <para>The time of day corresponding to the offset day, in HH:MM format.</para>
+                        /// <para>The time of the day for the offset. Format: HH:MM.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>18:00</para>
@@ -1150,12 +1059,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                         public string OffsetDayOfTime { get; set; }
 
                         /// <summary>
-                        /// <para>The offset unit. An empty value indicates no offset. Valid values:</para>
-                        /// <list type="bullet">
-                        /// <item><description>1: days</description></item>
-                        /// <item><description>2: hours</description></item>
-                        /// <item><description>3: minutes</description></item>
-                        /// </list>
+                        /// <para>The offset unit. An empty value indicates no offset. Valid values: 1: Days. 2: Hours. 3: Minutes.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>1</para>
@@ -1187,10 +1091,10 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                     public string EntryAddress { get; set; }
 
                     /// <summary>
-                    /// <para>The park entry instructions.</para>
+                    /// <para>The entry instructions.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>Please visit the manual service counter next to the ticket office at Hong Kong Disneyland Resort at least 2 hours before entry to collect and reserve your tickets. Service hours: 10:00 AM to 8:30 PM</para>
+                    /// <para>Make a ticket collection reservation at the manual service station next to the Hong Kong Disneyland Resort ticket office 2 hours before entry. Service hours are from 10:00 AM to 8:30 PM</para>
                     /// </summary>
                     [NameInMap("EntryRemark")]
                     [Validation(Required=false)]
@@ -1226,7 +1130,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                     }
 
                     /// <summary>
-                    /// <para>The entry type. Valid values: 1: ticket collection entry. 2: voucher entry.</para>
+                    /// <para>The entry method. Valid values: 1: Ticket collection. 2: Voucher entry.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1</para>
@@ -1246,7 +1150,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                         /// <para>The supplementary information for the voucher.</para>
                         /// 
                         /// <b>Example:</b>
-                        /// <para>Enter with QR code</para>
+                        /// <para>Enter with a QR code</para>
                         /// </summary>
                         [NameInMap("VoucherRemark")]
                         [Validation(Required=false)]
@@ -1265,7 +1169,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                     }
 
                     /// <summary>
-                    /// <para>Specifies whether group assembly is required for park entry.</para>
+                    /// <para>Specifies whether group assembly is required for entry.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>true</para>
@@ -1275,7 +1179,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                     public bool? NeedAssemble { get; set; }
 
                     /// <summary>
-                    /// <para>Specifies whether advance reservation is required for park entry.</para>
+                    /// <para>Specifies whether advance booking is required for entry.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>true</para>
@@ -1288,7 +1192,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                     /// <para>Other precautions.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>Bring a valid ID document</para>
+                    /// <para>Bring a valid ID card</para>
                     /// </summary>
                     [NameInMap("OtherNote")]
                     [Validation(Required=false)]
@@ -1315,7 +1219,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                         /// <para>The supplementary information for the voucher.</para>
                         /// 
                         /// <b>Example:</b>
-                        /// <para>Collect ticket with SMS confirmation</para>
+                        /// <para>Collect tickets with SMS</para>
                         /// </summary>
                         [NameInMap("VoucherRemark")]
                         [Validation(Required=false)]
@@ -1341,7 +1245,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                     public TicketPageQueryProductResponseBodyDataProductsUseRuleValidityPeriodRule ValidityPeriodRule { get; set; }
                     public class TicketPageQueryProductResponseBodyDataProductsUseRuleValidityPeriodRule : TeaModel {
                         /// <summary>
-                        /// <para>The available days per week. Valid values: 1 (Monday) through 7 (Sunday).</para>
+                        /// <para>The available days of the week. Valid values: 1 to 7, where 1 represents Monday and 7 represents Sunday.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>[1, 2, 3, 4, 5, 6, 7]</para>
@@ -1358,13 +1262,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                         public TicketPageQueryProductResponseBodyDataProductsUseRuleValidityPeriodRuleFrom From { get; set; }
                         public class TicketPageQueryProductResponseBodyDataProductsUseRuleValidityPeriodRuleFrom : TeaModel {
                             /// <summary>
-                            /// <para>The anchor type. Valid values:</para>
-                            /// <list type="bullet">
-                            /// <item><description>1: fixed time</description></item>
-                            /// <item><description>2: selected travel date</description></item>
-                            /// <item><description>3: ticket issuance time</description></item>
-                            /// <item><description>4: expiration date</description></item>
-                            /// </list>
+                            /// <para>The anchor type. Valid values: 1: Fixed time. 2: Selected travel date. 3: Ticketing time. 4: Expiration date.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>1</para>
@@ -1374,7 +1272,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                             public int? Anchor { get; set; }
 
                             /// <summary>
-                            /// <para>The fixed time. Required when anchor=1. Format: yyyy-MM-dd.</para>
+                            /// <para>The fixed time. This parameter is required when Anchor is set to 1. Format: yyyy-MM-dd.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>2026-01-01</para>
@@ -1384,7 +1282,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                             public string FixedTime { get; set; }
 
                             /// <summary>
-                            /// <para>The time of day corresponding to the offset day, in HH:MM format.</para>
+                            /// <para>The time of the day for the offset. Format: HH:MM.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>18:00</para>
@@ -1394,12 +1292,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                             public string OffsetDayOfTime { get; set; }
 
                             /// <summary>
-                            /// <para>The offset unit. An empty value indicates no offset. Valid values:</para>
-                            /// <list type="bullet">
-                            /// <item><description>1: days</description></item>
-                            /// <item><description>2: hours</description></item>
-                            /// <item><description>3: minutes</description></item>
-                            /// </list>
+                            /// <para>The offset unit. An empty value indicates no offset. Valid values: 1: Days. 2: Hours. 3: Minutes.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>1</para>
@@ -1428,13 +1321,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                         public TicketPageQueryProductResponseBodyDataProductsUseRuleValidityPeriodRuleTo To { get; set; }
                         public class TicketPageQueryProductResponseBodyDataProductsUseRuleValidityPeriodRuleTo : TeaModel {
                             /// <summary>
-                            /// <para>The anchor type. Valid values:</para>
-                            /// <list type="bullet">
-                            /// <item><description>1: fixed time</description></item>
-                            /// <item><description>2: selected travel date</description></item>
-                            /// <item><description>3: ticket issuance time</description></item>
-                            /// <item><description>4: expiration date</description></item>
-                            /// </list>
+                            /// <para>The anchor type. Valid values: 1: Fixed time. 2: Selected travel date. 3: Ticketing time. 4: Expiration date.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>1</para>
@@ -1444,7 +1331,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                             public int? Anchor { get; set; }
 
                             /// <summary>
-                            /// <para>The fixed time. Required when anchor=1. Format: yyyy-MM-dd.</para>
+                            /// <para>The fixed time. This parameter is required when Anchor is set to 1. Format: yyyy-MM-dd.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>2026-01-01</para>
@@ -1454,7 +1341,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                             public string FixedTime { get; set; }
 
                             /// <summary>
-                            /// <para>The time of day corresponding to the offset day, in HH:MM format.</para>
+                            /// <para>The time of the day for the offset. Format: HH:MM.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>18:00</para>
@@ -1464,12 +1351,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                             public string OffsetDayOfTime { get; set; }
 
                             /// <summary>
-                            /// <para>The offset unit. An empty value indicates no offset. Valid values:</para>
-                            /// <list type="bullet">
-                            /// <item><description>1: days</description></item>
-                            /// <item><description>2: hours</description></item>
-                            /// <item><description>3: minutes</description></item>
-                            /// </list>
+                            /// <para>The offset unit. An empty value indicates no offset. Valid values: 1: Days. 2: Hours. 3: Minutes.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>1</para>
@@ -1491,7 +1373,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                         }
 
                         /// <summary>
-                        /// <para>The unavailable dates in yyyy-MM-dd format.</para>
+                        /// <para>The unavailable dates in the yyyy-MM-dd format.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>[&quot;2026-01-01&quot;]</para>
@@ -1507,7 +1389,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
             }
 
             /// <summary>
-            /// <para>The total number of records.</para>
+            /// <para>The total count.</para>
             /// 
             /// <b>Example:</b>
             /// <para>100</para>
@@ -1532,7 +1414,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
         /// <para>The error message.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>ScenicId is invalid</para>
+        /// <para>Invalid ScenicId</para>
         /// </summary>
         [NameInMap("ErrorMsg")]
         [Validation(Required=false)]
@@ -1549,7 +1431,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request succeeded.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

@@ -50,6 +50,9 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                     [Validation(Required=false)]
                     public double? ServiceFee { get; set; }
 
+                    /// <summary>
+                    /// <para>The Suez rescheduling service fee.</para>
+                    /// </summary>
                     [NameInMap("suez_service_fee")]
                     [Validation(Required=false)]
                     public double? SuezServiceFee { get; set; }
