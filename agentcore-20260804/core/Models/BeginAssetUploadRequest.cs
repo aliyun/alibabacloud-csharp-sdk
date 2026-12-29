@@ -213,16 +213,6 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             [Validation(Required=false)]
             public string SourceUri { get; set; }
 
-            /// <summary>
-            /// <para>当前资产的标签，最多 64 个，每个为 1 至 128 个字符。重复标签会去重。覆盖上传时省略则保留已发布的标签。</para>
-            /// 
-            /// <b>Example:</b>
-            /// <para>[&quot;设备维护&quot;]</para>
-            /// </summary>
-            [NameInMap("tags")]
-            [Validation(Required=false)]
-            public List<string> Tags { get; set; }
-
         }
 
         /// <summary>

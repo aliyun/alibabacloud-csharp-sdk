@@ -37,14 +37,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public List<ListIdentityProvidersResponseBodyItems> Items { get; set; }
         public class ListIdentityProvidersResponseBodyItems : TeaModel {
             /// <summary>
-            /// <para>The actual SAML configuration is read back on demand only by GetIdentityProvider. SCIM queries and preparations return the actual receiving status and URL.</para>
+            /// <para>The actual SAML configuration is read back on demand only by the GetIdentityProvider operation. SCIM queries and preparations return the actual received status and URL.</para>
             /// </summary>
             [NameInMap("configuration")]
             [Validation(Required=false)]
             public ListIdentityProvidersResponseBodyItemsConfiguration Configuration { get; set; }
             public class ListIdentityProvidersResponseBodyItemsConfiguration : TeaModel {
                 /// <summary>
-                /// <para>Valid values: HTTP-Redirect and HTTP-POST. This field is required for manual input. Queries return the short name.</para>
+                /// <para>Valid values: HTTP-Redirect and HTTP-POST. This field is required for manual entry. The query returns the short name.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>HTTP-Redirect</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string BindingType { get; set; }
 
                 /// <summary>
-                /// <para>Required when manually entered. It must be non-empty and no more than 2048 characters. Existing configurations do not support replacement. It is different from our Entity ID queried by the SP.</para>
+                /// <para>Required when manually filled in. It must be non-empty and no more than 2,048 characters. Existing configurations do not support replacement. It is different from our Entity ID queried by the SP.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para><a href="https://idp.example.com/entity">https://idp.example.com/entity</a></para>
@@ -64,7 +64,17 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string EntityId { get; set; }
 
                 /// <summary>
-                /// <para>Required when manually entered. It must be an absolute HTTPS URL without user credentials and fragments.</para>
+                /// <para>The actual upstream status. Valid values: Enabled and Disabled.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>Enabled</para>
+                /// </summary>
+                [NameInMap("jitProvisionStatus")]
+                [Validation(Required=false)]
+                public string JitProvisionStatus { get; set; }
+
+                /// <summary>
+                /// <para>Required when manually filled in. It must be an absolute HTTPS URL and must not contain user credentials or fragments.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para><a href="https://idp.example.com/sso">https://idp.example.com/sso</a></para>
@@ -86,7 +96,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             }
 
             /// <summary>
-            /// <para>The creation time in UTC format compliant with RFC 3339.</para>
+            /// <para>The creation time in UTC format based on RFC 3339.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-08-12T03:04:05Z</para>
@@ -96,7 +106,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string CreatedAt { get; set; }
 
             /// <summary>
-            /// <para>The event subscription callback URL. You must configure this URL in the application of the external identity provider to receive organization change events. An empty string is returned when the user pool is not activated.</para>
+            /// <para>The event subscription callback URL. You must configure this URL in the application of the external identity provider to receive organization change events. An empty string is returned if the user pool is not activated.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="http://auth.cn-hangzhou.agentteams.aliyuncs.com/roa/dingtalk/event/up-123456">http://auth.cn-hangzhou.agentteams.aliyuncs.com/roa/dingtalk/event/up-123456</a></para>
@@ -116,7 +126,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string IdentityProviderType { get; set; }
 
             /// <summary>
-            /// <para>The login callback URL. You must configure this URL in the application of the external identity provider. An empty string is returned when the user pool is not activated.</para>
+            /// <para>The logon callback URL. You must configure this URL in the application of the external identity provider. An empty string is returned if the user pool is not activated.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="https://signin-cn-hangzhou.aliyunagentid.com/up-123456/dingtalk/callback">https://signin-cn-hangzhou.aliyunagentid.com/up-123456/dingtalk/callback</a></para>
@@ -170,7 +180,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string AppKey { get; set; }
 
                 /// <summary>
-                /// <para>The SAML Binding URI in the historical metadata snapshot. Use saml.bindingType for CustomSSO updates.</para>
+                /// <para>The SAML Binding URI in the historical metadata snapshot. For CustomSSO updates, use saml.bindingType.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect</para>
@@ -180,7 +190,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string Binding { get; set; }
 
                 /// <summary>
-                /// <para>The certificate string in the historical metadata snapshot. Use saml.x509Certificates to edit the configuration, and do not submit the old metadata.</para>
+                /// <para>The certificate string in the historical metadata snapshot. To edit the configuration, use saml.x509Certificates and do not submit the old metadata.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>MIICwDCCAaigAwIBAgIULlsHLfcADyBax5ZtFlj+YGzZVo0wDQYJKoZIhvcNAQELBQAwGjEYMBYGA1UEAwwPaWRwLmV4YW1wbGUuY29tMB4XDTI2MDEwMTAwMDAwMFoXDTM2MDEwMTAwMDAwMFowGjEYMBYGA1UEAwwPaWRwLmV4YW1wbGUuY29tMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAto0DN0W1CrPRzK9QZ9A1aApb4Lg8oGlp2c0PbN3LokXe/HzwxCMXx65IDnrenttxzTwp9BgUnUN/3LRzWaOL2UQ/vNYNW9LFLkI1T64UPyI7eyi28YlALhb41xkYhEp7rz+MjqifBzVZeTDUxBYtbK2hAhbYEL1+udwsXEx0KB7xuQ/rbI2OKeqAEAD1tfYg7T/SM2wrXNYhx+o1HtchM4/0I8Okkk27JQ4y3ofzC5sTySmFF1Y7XcpSd+5WSyazedhkAieo8AB01DkJV6nnKfH8sH0EBsnH3FP8FhqCLrIeEkjX9B9OcIRLGjiZqx4u/ryW1QhMldnv+pFfNjWy/wIDAQABMA0GCSqGSIb3DQEBCwUAA4IBAQC1hSQG8AwtGOoX2gKBK4Hi5XBrBreij8WlLTUWld0FINQ0Rg84f/27CjDthywj6wgxCesCuOVFhpxQa1UacsP/Gcai1aKABtLWImcaWECRYK5gDkwhTMFKM9mXA26hH1l4v/UR2iTpEK9H78egC4W7bs2LDTpPryuaNKTqP2O0tMbNkAHB8yecz5LxHXnxadL9Egow25g2RClvpifWqDnuS9TSbKkIWLcPLjocJj2K9ILpBwhXiXi/BiSgyYTLiYvVvih9vX4s+hKGZNJc0j92YLiOHDF0XH1oxgdVjfTmRiedeb2VZJZElptD92z0AqFR7z2d5B+OqpPA2gjuMLV5</para>
@@ -200,7 +210,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string CorpId { get; set; }
 
                 /// <summary>
-                /// <para>Required when manually entered. It must be non-empty and no more than 2048 characters. Existing configurations do not support replacement. It is different from our Entity ID queried by the SP.</para>
+                /// <para>Required when manually filled in. It must be non-empty and no more than 2,048 characters. Existing configurations do not support replacement. It is different from our Entity ID queried by the SP.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para><a href="https://idp.example.com/entity">https://idp.example.com/entity</a></para>
@@ -210,7 +220,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string EntityId { get; set; }
 
                 /// <summary>
-                /// <para>Required when manually entered. It must be an absolute HTTPS URL without user credentials and fragments.</para>
+                /// <para>Required when manually filled in. It must be an absolute HTTPS URL and must not contain user credentials or fragments.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para><a href="https://idp.example.com/sso">https://idp.example.com/sso</a></para>
@@ -220,7 +230,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string LoginUrl { get; set; }
 
                 /// <summary>
-                /// <para>The HTTP or HTTPS address of the customer&quot;s self-built proxy, used to call WeCom APIs.</para>
+                /// <para>The HTTP or HTTPS address of the customer&quot;s self-built proxy, used to call the WeCom API.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para><a href="https://proxy.example.com">https://proxy.example.com</a></para>
@@ -239,7 +249,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public ListIdentityProvidersResponseBodyItemsOidc Oidc { get; set; }
             public class ListIdentityProvidersResponseBodyItemsOidc : TeaModel {
                 /// <summary>
-                /// <para>The absolute HTTPS URL required for manual mode. Do not specify this parameter in discovery mode.</para>
+                /// <para>The absolute HTTPS URL required for manual mode. Do not specify this field in discovery mode.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para><a href="https://idp.example.com/authorize">https://idp.example.com/authorize</a></para>
@@ -249,7 +259,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string AuthorizationEndpoint { get; set; }
 
                 /// <summary>
-                /// <para>Default value: client_secret_post. If the value is none, PKCE must be enabled.</para>
+                /// <para>The client authentication method. Default value: client_secret_post. If the value is none, PKCE must be enabled.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>client_secret_post</para>
@@ -269,7 +279,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string ClientId { get; set; }
 
                 /// <summary>
-                /// <para>The absolute HTTPS discovery endpoint. This is mutually exclusive with manually entered endpoints.</para>
+                /// <para>The absolute HTTPS discovery endpoint. This field is mutually exclusive with manually entered endpoints.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para><a href="https://idp.example.com/.well-known/openid-configuration">https://idp.example.com/.well-known/openid-configuration</a></para>
@@ -289,7 +299,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string Issuer { get; set; }
 
                 /// <summary>
-                /// <para>The absolute HTTPS URL required for manual mode. Do not specify this parameter in discovery mode.</para>
+                /// <para>The switch is disabled by default during initial configuration. If omitted during an update, the saved value is retained.</para>
+                /// </summary>
+                [NameInMap("jitProvisionEnabled")]
+                [Validation(Required=false)]
+                public bool? JitProvisionEnabled { get; set; }
+
+                /// <summary>
+                /// <para>The absolute HTTPS URL required for manual mode. Do not specify this field in discovery mode.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para><a href="https://idp.example.com/jwks">https://idp.example.com/jwks</a></para>
@@ -299,7 +316,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string JwksUri { get; set; }
 
                 /// <summary>
-                /// <para>Default value: true. This parameter must be set to true when no client authentication is used.</para>
+                /// <para>Specifies whether PKCE is enabled. Default value: true. This parameter must be set to true when no client authentication is used.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -309,7 +326,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public bool? PkceRequired { get; set; }
 
                 /// <summary>
-                /// <para>An array of strings that must include openid. Default values: openid, profile, and email.</para>
+                /// <para>The array of strings. The array must contain openid. Default values: openid, profile, and email.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>[&quot;openid&quot;,&quot;profile&quot;,&quot;email&quot;]</para>
@@ -319,7 +336,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public List<string> Scopes { get; set; }
 
                 /// <summary>
-                /// <para>The name of the claim in the ID token used to match the SCIM externalId. If omitted during initial configuration, the default value sub is used. If omitted during an update, the saved value is retained. For Azure, you can enter oid. The value must be non-empty and cannot contain whitespace characters. In queries, the oidc field returns the saved value, and the oidcConfiguration field returns the actual upstream value, which may be empty.</para>
+                /// <para>The claim name in the ID token used to match the SCIM externalId. If omitted during initial configuration, the default value sub is used. If omitted during an update, the saved value is retained. For Azure, you can enter oid. The value must be non-empty and cannot contain whitespace characters. When you query oidc, the saved value is returned. When you query oidcConfiguration, the actual upstream value is returned, which may be empty.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>oid</para>
@@ -329,7 +346,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string SsoMappingClaim { get; set; }
 
                 /// <summary>
-                /// <para>The absolute HTTPS URL required for manual mode. Do not specify this parameter in discovery mode.</para>
+                /// <para>The absolute HTTPS URL required for manual mode. Do not specify this field in discovery mode.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para><a href="https://idp.example.com/token">https://idp.example.com/token</a></para>
@@ -339,7 +356,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string TokenEndpoint { get; set; }
 
                 /// <summary>
-                /// <para>The absolute HTTPS URL optional for manual mode. Do not specify this parameter in discovery mode.</para>
+                /// <para>The optional absolute HTTPS URL for manual mode. Do not specify this field in discovery mode.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para><a href="https://idp.example.com/userinfo">https://idp.example.com/userinfo</a></para>
@@ -351,7 +368,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             }
 
             /// <summary>
-            /// <para>Currently, only SAML is supported. It may not be returned when no valid configuration is saved. OIDC placeholder initialization is not supported.</para>
+            /// <para>Currently, only SAML is supported. This field may not be returned if no valid configuration is saved. OIDC placeholder initialization is not supported.</para>
             /// 
             /// <b>Example:</b>
             /// <para>SAML</para>
@@ -361,14 +378,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string Protocol { get; set; }
 
             /// <summary>
-            /// <para>Supports either XML input or complete manual input. Queries return the standardized configuration and do not echo the original XML. This field can be omitted if not configured.</para>
+            /// <para>The input supports either XML or full manual entry. The query returns the standardized configuration and does not return the original XML. This field can be omitted if it is not configured.</para>
             /// </summary>
             [NameInMap("saml")]
             [Validation(Required=false)]
             public ListIdentityProvidersResponseBodyItemsSaml Saml { get; set; }
             public class ListIdentityProvidersResponseBodyItemsSaml : TeaModel {
                 /// <summary>
-                /// <para>Valid values: HTTP-Redirect and HTTP-POST. This field is required for manual input. Queries return the short name.</para>
+                /// <para>Valid values: HTTP-Redirect and HTTP-POST. This field is required for manual entry. The query returns the short name.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>HTTP-Redirect</para>
@@ -378,7 +395,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string BindingType { get; set; }
 
                 /// <summary>
-                /// <para>Required when manually entered. It must be non-empty and no more than 2048 characters. Existing configurations do not support replacement. It is different from our Entity ID queried by the SP.</para>
+                /// <para>Required when manually filled in. It must be non-empty and no more than 2,048 characters. Existing configurations do not support replacement. It is different from our Entity ID queried by the SP.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para><a href="https://idp.example.com/entity">https://idp.example.com/entity</a></para>
@@ -388,7 +405,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string EntityId { get; set; }
 
                 /// <summary>
-                /// <para>Required when manually entered. It must be an absolute HTTPS URL without user credentials and fragments.</para>
+                /// <para>The switch is disabled by default during initial configuration. If omitted during an update, the saved value is retained.</para>
+                /// </summary>
+                [NameInMap("jitProvisionEnabled")]
+                [Validation(Required=false)]
+                public bool? JitProvisionEnabled { get; set; }
+
+                /// <summary>
+                /// <para>Required when manually filled in. It must be an absolute HTTPS URL and must not contain user credentials or fragments.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para><a href="https://idp.example.com/sso">https://idp.example.com/sso</a></para>
@@ -398,7 +422,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string LoginUrl { get; set; }
 
                 /// <summary>
-                /// <para>A non-empty array is required for manual input. Use PEM X.509 certificate text. The current validity period is verified. A maximum of two certificates are allowed after deduplication.</para>
+                /// <para>A non-empty array is required for manual entry. Use PEM X.509 certificate text. The current validity period is verified. A maximum of two certificates are allowed after deduplication.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>[&quot;-----BEGIN CERTIFICATE-----\nMIICwDCCAaigAwIBAgIULlsHLfcADyBax5ZtFlj+YGzZVo0wDQYJKoZIhvcNAQEL\nBQAwGjEYMBYGA1UEAwwPaWRwLmV4YW1wbGUuY29tMB4XDTI2MDEwMTAwMDAwMFoX\nDTM2MDEwMTAwMDAwMFowGjEYMBYGA1UEAwwPaWRwLmV4YW1wbGUuY29tMIIBIjAN\nBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAto0DN0W1CrPRzK9QZ9A1aApb4Lg8\noGlp2c0PbN3LokXe/HzwxCMXx65IDnrenttxzTwp9BgUnUN/3LRzWaOL2UQ/vNYN\nW9LFLkI1T64UPyI7eyi28YlALhb41xkYhEp7rz+MjqifBzVZeTDUxBYtbK2hAhbY\nEL1+udwsXEx0KB7xuQ/rbI2OKeqAEAD1tfYg7T/SM2wrXNYhx+o1HtchM4/0I8Ok\nkk27JQ4y3ofzC5sTySmFF1Y7XcpSd+5WSyazedhkAieo8AB01DkJV6nnKfH8sH0E\nBsnH3FP8FhqCLrIeEkjX9B9OcIRLGjiZqx4u/ryW1QhMldnv+pFfNjWy/wIDAQAB\nMA0GCSqGSIb3DQEBCwUAA4IBAQC1hSQG8AwtGOoX2gKBK4Hi5XBrBreij8WlLTUW\nld0FINQ0Rg84f/27CjDthywj6wgxCesCuOVFhpxQa1UacsP/Gcai1aKABtLWImca\nWECRYK5gDkwhTMFKM9mXA26hH1l4v/UR2iTpEK9H78egC4W7bs2LDTpPryuaNKTq\nP2O0tMbNkAHB8yecz5LxHXnxadL9Egow25g2RClvpifWqDnuS9TSbKkIWLcPLjoc\nJj2K9ILpBwhXiXi/BiSgyYTLiYvVvih9vX4s+hKGZNJc0j92YLiOHDF0XH1oxgdV\njfTmRiedeb2VZJZElptD92z0AqFR7z2d5B+OqpPA2gjuMLV5\n-----END CERTIFICATE-----&quot;]</para>
@@ -410,7 +434,18 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             }
 
             /// <summary>
-            /// <para>The binding status. Valid values: CONFIGURED (the configuration is accepted and waiting for the user pool to be activated), SYNCING (synchronizing organization members), SYNCED (organization member synchronization is completed), READY (the binding is in effect), SYNC_FAILED (organization member synchronization failed), UPDATING (updating the configuration), UPDATE_FAILED (configuration update failed), DISCONNECTING (disconnecting), and DISCONNECT_FAILED (disconnection failed).</para>
+            /// <para>The binding status. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description>CONFIGURED: The configuration is accepted and waiting for the user pool to be activated.</description></item>
+            /// <item><description>SYNCING: Organization members are being synchronized.</description></item>
+            /// <item><description>SYNCED: The synchronization of organization members is completed.</description></item>
+            /// <item><description>READY: The binding is in effect.</description></item>
+            /// <item><description>SYNC_FAILED: The synchronization of organization members failed.</description></item>
+            /// <item><description>UPDATING: The configuration is being updated.</description></item>
+            /// <item><description>UPDATE_FAILED: The configuration update failed.</description></item>
+            /// <item><description>DISCONNECTING: The unbinding is in progress.</description></item>
+            /// <item><description>DISCONNECT_FAILED: The unbinding failed.</description></item>
+            /// </list>
             /// 
             /// <b>Example:</b>
             /// <para>READY</para>
@@ -420,21 +455,21 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether organization member synchronization is enabled. When enabled, organization members are synchronized as workspace users by this external identity provider.</para>
+            /// <para>Specifies whether to enable organization member synchronization. When enabled, organization members are synchronized as workspace users from this external identity provider.</para>
             /// </summary>
             [NameInMap("syncEnabled")]
             [Validation(Required=false)]
             public bool? SyncEnabled { get; set; }
 
             /// <summary>
-            /// <para>Follows the department-based sync scope definition. If omitted during creation, it defaults to AllAuthorized, and the first vendor synchronization is determined by syncOnBind. If omitted or set to null during an update, the original value is retained. Updating and saving the scope does not automatically trigger full synchronization.</para>
+            /// <para>Follows the department-based synchronization scope definition. If omitted during creation, the default value is AllAuthorized, and the first vendor synchronization is determined by syncOnBind. If omitted or set to null during an update, the original value is retained. Updating and saving the scope does not automatically trigger a full synchronization.</para>
             /// </summary>
             [NameInMap("syncScope")]
             [Validation(Required=false)]
             public ListIdentityProvidersResponseBodyItemsSyncScope SyncScope { get; set; }
             public class ListIdentityProvidersResponseBodyItemsSyncScope : TeaModel {
                 /// <summary>
-                /// <para>When set to SelectedDepartments, it must contain at least one non-empty department ID, which should be obtained from ListIdentityProviderDepartments. When set to AllAuthorized, pass an empty array or omit this parameter.</para>
+                /// <para>When the mode is SelectedDepartments, at least one non-empty department ID must be included, which should be obtained from ListIdentityProviderDepartments. When the mode is AllAuthorized, pass an empty array or omit this parameter.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>[&quot;10001&quot;]</para>
@@ -444,7 +479,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public List<string> DepartmentIds { get; set; }
 
                 /// <summary>
-                /// <para>AllAuthorized: the full authorization scope, limited by the application address book authorization. SelectedDepartments: the selected departments and all their sub-departments. A valid mode must be provided and verified by the backend when syncScope is explicitly submitted.</para>
+                /// <para>The scope mode. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description>AllAuthorized: all authorized scope, limited by the application address book authorization</description></item>
+                /// <item><description>SelectedDepartments: selected departments and all their sub-departments
+                /// When explicitly submitting syncScope, a valid mode must be provided and is verified by the backend.</description></item>
+                /// </list>
                 /// 
                 /// <b>Example:</b>
                 /// <para>SelectedDepartments</para>
@@ -456,7 +496,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             }
 
             /// <summary>
-            /// <para>The time of the last modification in UTC format compliant with RFC 3339.</para>
+            /// <para>The time of the last modification in UTC format based on RFC 3339.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-08-12T03:04:05Z</para>
@@ -478,7 +518,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         }
 
         /// <summary>
-        /// <para>The maximum number of records per page that takes effect in this query.</para>
+        /// <para>The maximum number of records per page for the current query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -488,7 +528,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The response message. Returns an error description when the request fails.</para>
+        /// <para>The response message. Returns an error description if the request fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>
@@ -498,7 +538,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The cursor for the next page. Empty when there is no next page.</para>
+        /// <para>The token for the next page. Empty if there is no next page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>aWRlbnRpdHktcHJvdmlkZXItb2Zmc2V0OjEw</para>

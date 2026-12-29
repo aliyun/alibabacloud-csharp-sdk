@@ -54,6 +54,16 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string EntityId { get; set; }
 
                 /// <summary>
+                /// <para>上游实际状态，取值为 Enabled 或 Disabled。</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>Enabled</para>
+                /// </summary>
+                [NameInMap("jitProvisionStatus")]
+                [Validation(Required=false)]
+                public string JitProvisionStatus { get; set; }
+
+                /// <summary>
                 /// <para>Required for manual entry. It must be an absolute HTTPS URL and cannot contain user credentials or fragments.</para>
                 /// 
                 /// <b>Example:</b>
@@ -148,6 +158,13 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 [NameInMap("issuer")]
                 [Validation(Required=false)]
                 public string Issuer { get; set; }
+
+                /// <summary>
+                /// <para>首次配置默认关闭，更新省略时保留已保存的值。</para>
+                /// </summary>
+                [NameInMap("jitProvisionEnabled")]
+                [Validation(Required=false)]
+                public bool? JitProvisionEnabled { get; set; }
 
                 /// <summary>
                 /// <para>The absolute HTTPS URL required for manual mode. Do not specify this parameter in discovery mode.</para>
@@ -247,6 +264,13 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 [NameInMap("entityId")]
                 [Validation(Required=false)]
                 public string EntityId { get; set; }
+
+                /// <summary>
+                /// <para>首次配置默认关闭，更新省略时保留已保存的值。</para>
+                /// </summary>
+                [NameInMap("jitProvisionEnabled")]
+                [Validation(Required=false)]
+                public bool? JitProvisionEnabled { get; set; }
 
                 /// <summary>
                 /// <para>Required for manual entry. It must be an absolute HTTPS URL and cannot contain user credentials or fragments.</para>

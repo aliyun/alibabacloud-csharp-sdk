@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public int? ChunkSeq { get; set; }
 
                 /// <summary>
-                /// <para>The opaque token passed back as-is during updates. It is validated against the current published results at the beginning of the request, and an error is reported if it has expired. After a simple start-stop operation, it does not follow newly published concurrent results, and must not be parsed or generated manually.</para>
+                /// <para>The opaque token passed back as-is during updates. It is verified against the current published results at the beginning of the request, and an error is reported if it has expired. After a simple start/stop operation, it does not follow newly published concurrent results, and must not be parsed or generated manually.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>ct-0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef</para>
@@ -84,7 +84,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string ChunkType { get; set; }
 
                 /// <summary>
-                /// <para>The chunk content that has passed the permission, enablement status, and published version validations.</para>
+                /// <para>The chunk content that has passed the permission, enablement status, and published version verification.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Welcome to the product</para>
@@ -94,7 +94,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string Content { get; set; }
 
                 /// <summary>
-                /// <para>The source of the text. Valid values: OCR for recognized text, CAPTION for image captions, OCR_AND_CAPTION for a combination of both, ASR for transcribed text, SUBTITLE for subtitles, MIXED for multiple sources, and NONE for no text.</para>
+                /// <para>The source of the text. OCR indicates recognized text, CAPTION indicates image captions, OCR_AND_CAPTION indicates a combination of both, ASR indicates transcription, SUBTITLE indicates subtitles, MIXED indicates multiple sources, and NONE indicates no text.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>OCR</para>
@@ -124,7 +124,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string ExpiresAt { get; set; }
 
                 /// <summary>
-                /// <para>The file name that matches the published original file, which is not affected by changes to the asset display name.</para>
+                /// <para>The file name consistent with the published original file, which is not affected by changes to the asset display name.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>guide.pdf</para>
@@ -171,7 +171,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public int? Figure { get; set; }
 
                     /// <summary>
-                    /// <para>The location type, where page indicates a page, slide indicates a slide, paragraph indicates a paragraph, image indicates a full image, and time indicates a time interval.</para>
+                    /// <para>The type of location. page indicates a page, slide indicates a slide, paragraph indicates a paragraph, image indicates a full image, and time indicates a time interval.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>page</para>
@@ -243,7 +243,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 }
 
                 /// <summary>
-                /// <para>The token is valid for 15 minutes. Users with the agentcore:GetChunkMediaUrl permission on the target knowledge base can pass this token as-is to GetChunkMediaUrl to obtain the signed media URL for the chunk. Query again after the token expires.</para>
+                /// <para>The token is valid for 15 minutes. Users with the agentcore:GetChunkMediaUrl permission for the target knowledge base can pass this token as-is to GetChunkMediaUrl to obtain the signed media URL for the chunk. Query again after the token expires.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>mt-example</para>
@@ -253,7 +253,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string MediaToken { get; set; }
 
                 /// <summary>
-                /// <para>The signed media URL returned directly in URL mode. It is valid for 15 minutes, subject to the expiresAt field. Do not persist or log this URL.</para>
+                /// <para>The signed media URL returned directly in URL mode. It is valid for 15 minutes, subject to expiresAt. Do not persist or log this URL.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para><a href="https://example.com/media/clip.mp4">https://example.com/media/clip.mp4</a></para>
@@ -280,7 +280,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public SearchKnowledgeBaseResponseBodyDataChunksScores Scores { get; set; }
                 public class SearchKnowledgeBaseResponseBodyDataChunksScores : TeaModel {
                     /// <summary>
-                    /// <para>The normalized score of the fusion stage. This score is not returned if the stage is not involved.</para>
+                    /// <para>The normalized score of the fusion stage. This score is not returned if the stage is not used.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>0.85</para>
@@ -290,7 +290,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public double? Fusion { get; set; }
 
                     /// <summary>
-                    /// <para>The normalized score of the keyword channel. This score is not returned if the channel is not involved.</para>
+                    /// <para>The normalized score of the keyword channel. This score is not returned if the channel is not used.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>0.8</para>
@@ -300,7 +300,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public double? Keyword { get; set; }
 
                     /// <summary>
-                    /// <para>The normalized score of the reranking stage. This score is not returned if the stage is not involved.</para>
+                    /// <para>The normalized score of the reranking stage. This score is not returned if the stage is not used.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>0.92</para>
@@ -310,7 +310,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public double? Rerank { get; set; }
 
                     /// <summary>
-                    /// <para>The normalized score of the vector channel. This field is not returned if the vector stage is not involved.</para>
+                    /// <para>The normalized score for the vector channel. This field is not returned if the vector channel is not involved.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>0.9</para>
@@ -354,7 +354,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             }
 
             /// <summary>
-            /// <para>The actual final ranking stage, which can be keyword, vector, rrf, weighted, or rerank. This does not replace the score details.</para>
+            /// <para>The actual final ranking stage, such as keyword, vector, rrf, weighted, or rerank. This does not replace the detailed scores.</para>
             /// 
             /// <b>Example:</b>
             /// <para>rrf</para>
