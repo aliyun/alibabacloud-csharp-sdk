@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.OssSddp20240222.Models
         public string BucketName { get; set; }
 
         /// <summary>
-        /// <para>The ID of the region where the OSS bucket resides. Specify this region when you call the operation.</para>
+        /// <para>The ID of the region where the bucket resides. Specify this region when you call the operation.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -42,21 +42,21 @@ namespace AlibabaCloud.SDK.OssSddp20240222.Models
         public int? Concurrency { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to scan based on an incremental window. Set this parameter to true if the periodic task only needs to check new or modified objects within the window. Set this parameter to false or leave it empty if you want to scan the configured scope in each run. The sampling rate and directory depth specified in <c>UnStructIdentifyRange</c> still apply.</para>
+        /// <para>Specifies whether to scan based on an incremental window. Set this parameter to true if the periodic task only needs to check new or modified objects within the window. Set this parameter to false or leave it empty if you want to scan the configured scope in each run. The sampling rate and directory depth specified in UnStructIdentifyRange still apply.</para>
         /// </summary>
         [NameInMap("IncrementScan")]
         [Validation(Required=false)]
         public bool? IncrementScan { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to start the first scan as soon as possible. Set this parameter to true if you enable the identification feature for the first time and want to obtain results as soon as possible. Set this parameter to false or leave it empty if you want the scan to start at the scheduled time.</para>
+        /// <para>Specifies whether to start the first scan as soon as possible. Set this parameter to true if you enable the detection feature for the first time and want to obtain results as soon as possible. Set this parameter to false or leave it empty if you want the scan to start at the scheduled time.</para>
         /// </summary>
         [NameInMap("InstantlyScan")]
         [Validation(Required=false)]
         public bool? InstantlyScan { get; set; }
 
         /// <summary>
-        /// <para>The language of the localizable text in the response. Common values include zh_cn for Simplified Chinese and en_us for English.</para>
+        /// <para>The language of the localizable text in the response. Common values are zh_cn for Simplified Chinese and en_us for English.</para>
         /// 
         /// <b>Example:</b>
         /// <para>zh_cn</para>
@@ -86,13 +86,13 @@ namespace AlibabaCloud.SDK.OssSddp20240222.Models
         /// <td><c>runHour</c></td>
         /// <td>integer</td>
         /// <td>Yes</td>
-        /// <td>The hour for the scheduled run, ranging from 0 to 23.</td>
+        /// <td>The hour for the scheduled run, from 0 to 23.</td>
         /// </tr>
         /// <tr>
         /// <td><c>runMinute</c></td>
         /// <td>integer</td>
         /// <td>Yes</td>
-        /// <td>The minute for the scheduled run, ranging from 0 to 59.</td>
+        /// <td>The minute for the scheduled run, from 0 to 59.</td>
         /// </tr>
         /// <tr>
         /// <td><c>intervalDate</c></td>
@@ -102,11 +102,11 @@ namespace AlibabaCloud.SDK.OssSddp20240222.Models
         /// </tr>
         /// </tbody></table>
         /// <list type="bullet">
-        /// <item><description><c>EveryDay</c>: Schedules the task at the specified time every day. This is suitable for buckets with high-frequency updates. You can omit <c>intervalDate</c>.</description></item>
-        /// <item><description><c>EveryWeek</c>: Schedules the task on the selected day of the week. This is suitable for weekly aggregated objects. <c>intervalDate</c> ranges from 1 to 7, which correspond to Monday through Sunday.</description></item>
-        /// <item><description><c>EveryMonth</c>: Schedules the task on the selected day of the month. This is suitable for monthly archiving. <c>intervalDate</c> ranges from 1 to 28.</description></item>
+        /// <item><description><c>EveryDay</c>: Schedules the task at the specified time every day. This is suitable for buckets with high-frequency updates. You can omit intervalDate.</description></item>
+        /// <item><description><c>EveryWeek</c>: Schedules the task on the selected day of the week. This is suitable for weekly aggregated objects. The intervalDate ranges from 1 to 7, which correspond to Monday to Sunday.</description></item>
+        /// <item><description><c>EveryMonth</c>: Schedules the task on the selected day of the month. This is suitable for monthly archiving. The intervalDate ranges from 1 to 28.</description></item>
         /// </list>
-        /// <para>For example, schedule the task to run at 02:00 every Monday.</para>
+        /// <para>For example, to schedule the task at 02:00 every Monday:</para>
         /// <pre><code class="language-json">{
         ///   &quot;intervalType&quot;: &quot;EveryWeek&quot;,
         ///   &quot;intervalDate&quot;: &quot;1&quot;,
@@ -124,7 +124,7 @@ namespace AlibabaCloud.SDK.OssSddp20240222.Models
         public string ScanPeriodConfig { get; set; }
 
         /// <summary>
-        /// <para>The scan scope. Pass a serialized JSON object string when you call the operation. For <c>bucketList</c>, specify only the bucket defined by <c>BucketName</c>.</para>
+        /// <para>The scan scope. Pass a serialized JSON object string when you call the operation. For bucketList, specify only the bucket defined by BucketName.</para>
         /// <table>
         /// <thead>
         /// <tr>
@@ -138,7 +138,7 @@ namespace AlibabaCloud.SDK.OssSddp20240222.Models
         /// <td><c>type</c></td>
         /// <td>integer</td>
         /// <td>Yes</td>
-        /// <td><c>0</c>: Scans the entire bucket. This is suitable for unified identification by bucket. <c>1</c>: Selects objects based on <c>include</c> and <c>exclude</c>. This is suitable for limiting business directories or excluding archive directories.</td>
+        /// <td><c>0</c>: Scans the entire bucket. This is suitable for unified detection by bucket. <c>1</c>: Selects objects based on include and exclude rules. This is suitable for limiting business directories or excluding archive directories.</td>
         /// </tr>
         /// <tr>
         /// <td><c>bucketList</c></td>
@@ -150,28 +150,28 @@ namespace AlibabaCloud.SDK.OssSddp20240222.Models
         /// <td><c>include</c></td>
         /// <td>object</td>
         /// <td>No</td>
-        /// <td>Optional when <c>type</c> is set to <c>1</c>. Retains only objects that meet the configured inclusion conditions. If omitted, the inclusion scope is not limited.</td>
+        /// <td>Optional when <c>type=1</c>. Retains only objects that meet the configured inclusion conditions. If omitted, the inclusion scope is not limited.</td>
         /// </tr>
         /// <tr>
         /// <td><c>exclude</c></td>
         /// <td>object</td>
         /// <td>No</td>
-        /// <td>Optional when <c>type</c> is set to <c>1</c>. Excludes objects that match any of the configured exclusion conditions. If omitted, no objects are excluded.</td>
+        /// <td>Optional when <c>type=1</c>. Excludes objects that match any of the configured exclusion conditions. If omitted, no objects are excluded.</td>
         /// </tr>
         /// <tr>
         /// <td><c>sampleRate</c></td>
         /// <td>integer</td>
         /// <td>No</td>
-        /// <td>The denominator of the sampling ratio. Valid values: <c>10</c>, <c>100</c>, <c>1000</c>, and <c>10000</c>, which correspond to sampling rates of 1/10, 1/100, 1/1000, and 1/10000. If omitted, a full scan is performed.</td>
+        /// <td>The denominator of the sampling rate. Valid values: <c>10</c>, <c>100</c>, <c>1000</c>, and <c>10000</c>, which correspond to sampling rates of 1/10, 1/100, 1/1000, and 1/10000. If omitted, a full scan is performed.</td>
         /// </tr>
         /// <tr>
         /// <td><c>depth</c></td>
         /// <td>integer</td>
         /// <td>No</td>
-        /// <td>The maximum scan depth, ranging from 1 to 10. The depth of root-level objects is 1, and the depth of <c>reports/a.pdf</c> is 2. If omitted, all levels are scanned.</td>
+        /// <td>The maximum scan depth, from 1 to 10. The depth of root-level objects is 1, and the depth of <c>reports/a.pdf</c> is 2. If omitted, all levels are scanned.</td>
         /// </tr>
         /// </tbody></table>
-        /// <para><c>include</c> and <c>exclude</c> use the same filtering structure. The following three keys are optional strings. Separate multiple values with commas, such as <c>&quot;.pdf,.csv&quot;</c>.</para>
+        /// <para>The include and exclude parameters use the same filtering structure. The following three keys are optional strings. Separate multiple values with commas, such as <c>&quot;.pdf,.csv&quot;</c>.</para>
         /// <table>
         /// <thead>
         /// <tr>
@@ -196,7 +196,7 @@ namespace AlibabaCloud.SDK.OssSddp20240222.Models
         /// <td><c>&quot;.pdf,.csv&quot;</c></td>
         /// </tr>
         /// </tbody></table>
-        /// <para>For example, scan PDF and CSV files in the <c>reports</c> directory, exclude the <c>reports/archive</c> directory and its subdirectories, sample 1/100 of the files, and read up to the third level.</para>
+        /// <para>For example, to scan PDF and CSV files in the reports directory, exclude the reports/archive directory and its subdirectories, sample 1/100 of the files, and read up to the third level:</para>
         /// <pre><code class="language-json">{
         ///   &quot;type&quot;: 1,
         ///   &quot;bucketList&quot;: [

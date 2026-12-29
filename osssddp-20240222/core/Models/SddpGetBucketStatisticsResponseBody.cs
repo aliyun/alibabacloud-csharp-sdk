@@ -59,14 +59,14 @@ namespace AlibabaCloud.SDK.OssSddp20240222.Models
         }
 
         /// <summary>
-        /// <para>The number of objects in the bucket counted by model tags and sensitive data recognition results.</para>
+        /// <para>The number of objects in the bucket, counted by model tags and sensitive data recognition results.</para>
         /// </summary>
         [NameInMap("Stat")]
         [Validation(Required=false)]
         public SddpGetBucketStatisticsResponseBodyStat Stat { get; set; }
         public class SddpGetBucketStatisticsResponseBodyStat : TeaModel {
             /// <summary>
-            /// <para>The number of objects based on the tag statistics for model labels. A single object can hit multiple labels.</para>
+            /// <para>The tag statistics of objects by model label. A single object can hit multiple labels.</para>
             /// </summary>
             [NameInMap("ModelTagStat")]
             [Validation(Required=false)]
@@ -146,7 +146,17 @@ namespace AlibabaCloud.SDK.OssSddp20240222.Models
         }
 
         /// <summary>
-        /// <para>The OSS recognition usage of the bucket, returned as a JSON object string. It can be used to compare the cumulative total of the current month with the previous full calendar month.</para>
+        /// <para>The status of the asynchronous query. Processing indicates that the query is in progress, and Completed indicates that the results are ready.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>Completed</para>
+        /// </summary>
+        [NameInMap("SyncStatus")]
+        [Validation(Required=false)]
+        public string SyncStatus { get; set; }
+
+        /// <summary>
+        /// <para>The OSS recognition usage of the bucket, returned as a JSON object string. You can use it to compare the cumulative usage of the current month with that of the previous full calendar month.</para>
         /// <table>
         /// <thead>
         /// <tr>
@@ -161,37 +171,37 @@ namespace AlibabaCloud.SDK.OssSddp20240222.Models
         /// <td>Specifies whether the usage data is obtained. If the value is false, only this flag is returned. You can query the data later.</td>
         /// </tr>
         /// <tr>
-        /// <td><c>currentStartDate</c>, <c>currentEndDate</c></td>
+        /// <td><c>currentStartDate</c> and <c>currentEndDate</c></td>
         /// <td>string</td>
         /// <td>The first day of the current month and the day of the query.</td>
         /// </tr>
         /// <tr>
-        /// <td><c>previousStartDate</c>, <c>previousEndDate</c></td>
+        /// <td><c>previousStartDate</c> and <c>previousEndDate</c></td>
         /// <td>string</td>
         /// <td>The first and last days of the previous full calendar month.</td>
         /// </tr>
         /// <tr>
-        /// <td><c>current</c>, <c>previous</c></td>
+        /// <td><c>current</c> and <c>previous</c></td>
         /// <td>object</td>
-        /// <td>The cumulative usage of the current month and the full usage of the previous month.</td>
+        /// <td>The cumulative usage of the current month and the usage of the previous full month.</td>
         /// </tr>
         /// <tr>
-        /// <td><c>current.textDetectSize</c>, <c>previous.textDetectSize</c></td>
+        /// <td><c>current.textDetectSize</c> and <c>previous.textDetectSize</c></td>
         /// <td>integer</td>
         /// <td>The amount of data for text recognition, in bytes.</td>
         /// </tr>
         /// <tr>
-        /// <td><c>current.aiTextUsed</c>, <c>previous.aiTextUsed</c></td>
+        /// <td><c>current.aiTextUsed</c> and <c>previous.aiTextUsed</c></td>
         /// <td>integer</td>
         /// <td>The AI text recognition usage, in the number of calls.</td>
         /// </tr>
         /// <tr>
-        /// <td><c>current.aiImageUsed</c>, <c>previous.aiImageUsed</c></td>
+        /// <td><c>current.aiImageUsed</c> and <c>previous.aiImageUsed</c></td>
         /// <td>integer</td>
         /// <td>The AI image recognition usage, in the number of calls.</td>
         /// </tr>
         /// </tbody></table>
-        /// <para>The four date fields use the <c>YYYY-MM-DD</c> format in UTC+8. The following is an example when available is true.</para>
+        /// <para>The four date fields use the <c>YYYY-MM-DD</c> format in UTC+8. The following example shows the response when available is true.</para>
         /// <pre><code class="language-json">{
         ///   &quot;available&quot;: true,
         ///   &quot;currentStartDate&quot;: &quot;2026-12-01&quot;,

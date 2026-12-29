@@ -73,7 +73,7 @@ namespace AlibabaCloud.SDK.OssSddp20240222.Models
                 }
 
                 /// <summary>
-                /// <para>The risk level of the rule hits. The risk level ID. An ID of <c>1</c> corresponds to <c>S0</c>, and IDs <c>2</c> to <c>11</c> correspond to <c>S1</c> to <c>S10</c> respectively. A larger number indicates a higher risk level.</para>
+                /// <para>The risk level of the rule hits. The risk level ID. An ID of <c>1</c> corresponds to <c>S0</c>, and IDs <c>2</c> to <c>11</c> correspond to <c>S1</c> to <c>S10</c> in sequence. A larger number indicates a higher risk level.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>3</para>
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.OssSddp20240222.Models
                 public List<string> SampleList { get; set; }
 
                 /// <summary>
-                /// <para>The raw JSON array string of hit samples. When parsed, it becomes a string array where each string represents a sample. For example, the following array contains one email sample. You can directly use the parsed SampleList field.</para>
+                /// <para>The original JSON array string of the hit samples. After parsing, it becomes a string array where each string represents a sample. For example, the following array contains one email sample. You can directly use the parsed SampleList field.</para>
                 /// <pre><code class="language-json">[
                 ///   &quot;name@example.com&quot;
                 /// ]
@@ -118,7 +118,7 @@ namespace AlibabaCloud.SDK.OssSddp20240222.Models
         }
 
         /// <summary>
-        /// <para>The unique ID of the request. You can use this ID to query call records.</para>
+        /// <para>The unique identifier of the request. You can use this ID to query call records.</para>
         /// 
         /// <b>Example:</b>
         /// <para>7C1D2A98-8B6C-4213-9139-861EDF84EE39</para>

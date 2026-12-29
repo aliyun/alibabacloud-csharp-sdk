@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.OssSddp20240222.Models
 {
     public class SddpListObjectsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The page number of the returned page.</para>
+        /// <para>The current page number.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.OssSddp20240222.Models
             public string BucketName { get; set; }
 
             /// <summary>
-            /// <para>The file category code. You can call the SddpListFileCategories operation to obtain it.</para>
+            /// <para>The file category code. You can call the SddpListFileCategories operation to obtain the code.</para>
             /// 
             /// <b>Example:</b>
             /// <para>3</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.OssSddp20240222.Models
             public string FileCategoryName { get; set; }
 
             /// <summary>
-            /// <para>The object identifier, which is the same as Name.</para>
+            /// <para>The object identifier. The value is the same as the value of Name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>reports/2026/summary.pdf</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.OssSddp20240222.Models
             public string Id { get; set; }
 
             /// <summary>
-            /// <para>The latest scan time of the object, which is a UNIX timestamp in milliseconds.</para>
+            /// <para>The time when the object was last scanned. The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1797552000000</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.OssSddp20240222.Models
             public long? LastScanTime { get; set; }
 
             /// <summary>
-            /// <para>The full name of the object, which is the object key. It includes the directory prefix and is case-sensitive.</para>
+            /// <para>The full name of the object, also known as the object key. The name includes the directory prefix and is case-sensitive.</para>
             /// 
             /// <b>Example:</b>
             /// <para>reports/2026/summary.pdf</para>
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.OssSddp20240222.Models
             public string RegionId { get; set; }
 
             /// <summary>
-            /// <para>The risk level of the object recognition result. ID <c>1</c> corresponds to <c>S0</c>, and IDs <c>2</c> to <c>11</c> correspond to <c>S1</c> to <c>S10</c> in sequence. A larger number indicates a higher risk level.</para>
+            /// <para>The risk level of the object recognition result. ID 1 corresponds to S0, and IDs 2 to 11 correspond to S1 to S10 in sequence. A larger number indicates a higher risk level.</para>
             /// 
             /// <b>Example:</b>
             /// <para>3</para>
@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.OssSddp20240222.Models
             public long? RiskLevelId { get; set; }
 
             /// <summary>
-            /// <para>The number of recognition rules hit by the object.</para>
+            /// <para>The number of recognition rules matched by the object.</para>
             /// 
             /// <b>Example:</b>
             /// <para>3</para>
@@ -117,7 +117,7 @@ namespace AlibabaCloud.SDK.OssSddp20240222.Models
             public long? RuleCount { get; set; }
 
             /// <summary>
-            /// <para>The number of sensitive data entries hit in the object.</para>
+            /// <para>The number of sensitive data entries matched in the object.</para>
             /// 
             /// <b>Example:</b>
             /// <para>12</para>
@@ -139,7 +139,7 @@ namespace AlibabaCloud.SDK.OssSddp20240222.Models
         }
 
         /// <summary>
-        /// <para>The number of records per page used for the current pagination.</para>
+        /// <para>The number of entries returned per page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -149,7 +149,7 @@ namespace AlibabaCloud.SDK.OssSddp20240222.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The unique identifier of the request, which can be used to query call records.</para>
+        /// <para>The unique identifier of the request. You can use this ID to query call records.</para>
         /// 
         /// <b>Example:</b>
         /// <para>7C1D2A98-8B6C-4213-9139-861EDF84EE39</para>
@@ -159,7 +159,7 @@ namespace AlibabaCloud.SDK.OssSddp20240222.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether there is a next page under the current filter conditions. A value of true indicates that more data is available, and a value of false indicates that the last page is returned.</para>
+        /// <para>Indicates whether more pages are available under the current filter conditions. A value of true indicates that more data is available. A value of false indicates that the last page is returned.</para>
         /// </summary>
         [NameInMap("Truncated")]
         [Validation(Required=false)]

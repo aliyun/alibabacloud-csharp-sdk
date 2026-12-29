@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.OssSddp20240222.Models
         public string BucketName { get; set; }
 
         /// <summary>
-        /// <para>The region hint used to query bucket metadata. If you omit this parameter, the region where the service is deployed is used.</para>
+        /// <para>The region hint used to query bucket metadata. If omitted, the region where the service is deployed is used.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou</para>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.OssSddp20240222.Models
         public string BucketRegionId { get; set; }
 
         /// <summary>
-        /// <para>The language for localizable text in the response. Common values are zh_cn (Simplified Chinese) and en_us (English).</para>
+        /// <para>The language for localizable text in the response. Common values are zh_cn for Simplified Chinese and en_us for English.</para>
         /// 
         /// <b>Example:</b>
         /// <para>zh_cn</para>

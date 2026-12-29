@@ -10,6 +10,13 @@ namespace AlibabaCloud.SDK.OssSddp20240222.Models
 {
     public class SddpGetBucketStatisticsRequest : TeaModel {
         /// <summary>
+        /// <para>Specifies whether to query asynchronously. The default value is synchronous query. If you set this parameter to true and the SyncStatus is Processing, poll the operation with the same parameters.</para>
+        /// </summary>
+        [NameInMap("AsyncQuery")]
+        [Validation(Required=false)]
+        public bool? AsyncQuery { get; set; }
+
+        /// <summary>
         /// <para>The name of the OSS bucket.</para>
         /// <para>This parameter is required.</para>
         /// 

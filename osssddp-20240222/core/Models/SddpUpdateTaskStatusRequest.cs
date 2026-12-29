@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.OssSddp20240222.Models
         public long? Id { get; set; }
 
         /// <summary>
-        /// <para>The language of the localizable text in the response. Common values are zh_cn (Simplified Chinese) and en_us (English).</para>
+        /// <para>The language of the localizable text in the response. Common values include zh_cn for Simplified Chinese and en_us for English.</para>
         /// 
         /// <b>Example:</b>
         /// <para>zh_cn</para>
@@ -52,7 +52,7 @@ namespace AlibabaCloud.SDK.OssSddp20240222.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>Sets the scheduling status of the periodic task. A value of <c>1</c> indicates enabling or resuming, and subsequent tasks are scheduled based on the original cycle. A value of <c>2</c> indicates pausing, which temporarily stops scanning. Pausing prevents subsequent periodic scheduling and stops subtasks that are still being created or running.</para>
+        /// <para>Sets the scheduling status of the periodic task. A value of <c>1</c> indicates that the task is enabled or resumed, and subsequent tasks are scheduled based on the original cycle. A value of <c>2</c> indicates that the task is paused to temporarily stop scanning. Pausing prevents subsequent periodic runs and stops subtasks that are still being created or running.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

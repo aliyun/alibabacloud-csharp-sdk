@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.OssSddp20240222.Models
         public string BucketName { get; set; }
 
         /// <summary>
-        /// <para>The ID of the region where the OSS bucket resides. Select this region when you call the operation.</para>
+        /// <para>The ID of the region where the OSS bucket resides. Specify this region when you call the API operation.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.OssSddp20240222.Models
         public long? Id { get; set; }
 
         /// <summary>
-        /// <para>The language of the localized text in the response. Common values are zh_cn for Simplified Chinese and en_us for English.</para>
+        /// <para>The language of the localizable text in the response. Common values are zh_cn (Simplified Chinese) and en_us (English).</para>
         /// 
         /// <b>Example:</b>
         /// <para>zh_cn</para>

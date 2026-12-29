@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.OssSddp20240222.Models
 {
     public class SddpDetectOssObjectResponseBody : TeaModel {
         /// <summary>
-        /// <para>The cause returned when the identification task fails.</para>
+        /// <para>The cause returned when the recognition task fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>The file scan timed out. Please submit a new scan.</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.OssSddp20240222.Models
         public string ErrorMessage { get; set; }
 
         /// <summary>
-        /// <para>The unique identifier of the request. You can use the ID to query call records.</para>
+        /// <para>The unique identifier of the request. You can use this ID to query call records.</para>
         /// 
         /// <b>Example:</b>
         /// <para>7C1D2A98-8B6C-4213-9139-861EDF84EE39</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.OssSddp20240222.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The single-file identification results. This parameter is returned only when State is SUCCESS.</para>
+        /// <para>The single-file recognition results. This parameter is returned only when State is SUCCESS.</para>
         /// </summary>
         [NameInMap("Result")]
         [Validation(Required=false)]
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.OssSddp20240222.Models
             public string BucketName { get; set; }
 
             /// <summary>
-            /// <para>The file format ID determined by the identification engine.</para>
+            /// <para>The file format ID determined by the recognition engine.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.OssSddp20240222.Models
             public long? Category { get; set; }
 
             /// <summary>
-            /// <para>The file category code. You can call SddpListFileCategories to obtain this code.</para>
+            /// <para>The file category code. You can obtain this code by calling the SddpListFileCategories operation.</para>
             /// 
             /// <b>Example:</b>
             /// <para>3</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.OssSddp20240222.Models
             public string FileMd5 { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether sensitive data is identified. A value of true indicates that sensitive data is identified.</para>
+            /// <para>Indicates whether sensitive data is recognized. A value of true indicates that sensitive data is recognized.</para>
             /// </summary>
             [NameInMap("IsSensitive")]
             [Validation(Required=false)]
@@ -114,7 +114,7 @@ namespace AlibabaCloud.SDK.OssSddp20240222.Models
             public long? RiskLevelId { get; set; }
 
             /// <summary>
-            /// <para>The number of identification rules hit by the object.</para>
+            /// <para>The number of recognition rules hit by the object.</para>
             /// 
             /// <b>Example:</b>
             /// <para>3</para>
@@ -134,7 +134,7 @@ namespace AlibabaCloud.SDK.OssSddp20240222.Models
             public int? SensitiveCount { get; set; }
 
             /// <summary>
-            /// <para>The hit sensitive data entries, including the identification rules and hit information.</para>
+            /// <para>The sensitive data entries that are hit, including the recognition rules and hit information.</para>
             /// </summary>
             [NameInMap("SensitiveData")]
             [Validation(Required=false)]
@@ -178,7 +178,7 @@ namespace AlibabaCloud.SDK.OssSddp20240222.Models
                 public string Description { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the identification rule associated with the hit entry.</para>
+                /// <para>The ID of the recognition rule associated with the hit entry.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2601</para>
@@ -200,7 +200,7 @@ namespace AlibabaCloud.SDK.OssSddp20240222.Models
             }
 
             /// <summary>
-            /// <para>The size of the object. Unit: bytes.</para>
+            /// <para>The size of the object, in bytes.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1048576</para>
@@ -210,7 +210,7 @@ namespace AlibabaCloud.SDK.OssSddp20240222.Models
             public long? Size { get; set; }
 
             /// <summary>
-            /// <para>The ID of the identification template used for OSS.</para>
+            /// <para>The ID of the recognition template used by OSS.</para>
             /// 
             /// <b>Example:</b>
             /// <para>99</para>
@@ -222,7 +222,7 @@ namespace AlibabaCloud.SDK.OssSddp20240222.Models
         }
 
         /// <summary>
-        /// <para>The result ID of the identification task. Pass this ID back as the ResultId request parameter when you query the results.</para>
+        /// <para>The result ID of the recognition task. Pass this value back as the ResultId request parameter when you query the results.</para>
         /// 
         /// <b>Example:</b>
         /// <para>6ba7b811-9dad-41d1-80b4-00c04fd430c8</para>
@@ -232,11 +232,11 @@ namespace AlibabaCloud.SDK.OssSddp20240222.Models
         public string ResultId { get; set; }
 
         /// <summary>
-        /// <para>The asynchronous status of the single-file identification task. This status determines whether to continue querying the results. Valid values:</para>
+        /// <para>The asynchronous status of the single-file recognition task. This parameter determines whether to continue querying the results. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><c>PROCESSING</c>: The task is submitted or being processed. Retain the ResultId and continue to query the results by using the same region, bucket, and object name.</description></item>
-        /// <item><description><c>SUCCESS</c>: The identification task is complete. Read Result to obtain the hit data and risk level.</description></item>
-        /// <item><description><c>FAILED</c>: The identification task failed. Read ErrorMessage and check object access or file format, or resubmit the task based on the cause.</description></item>
+        /// <item><description><c>SUCCESS</c>: The recognition task is complete. Read Result to obtain the hit data and risk level.</description></item>
+        /// <item><description><c>FAILED</c>: The recognition task failed. Read ErrorMessage to check object access and file format, or resubmit the task based on the cause.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

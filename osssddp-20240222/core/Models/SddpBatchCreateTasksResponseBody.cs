@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.OssSddp20240222.Models
             public string BucketName { get; set; }
 
             /// <summary>
-            /// <para>The error code returned when the processing of the bucket fails.</para>
+            /// <para>The error code returned when the bucket fails to be processed.</para>
             /// 
             /// <b>Example:</b>
             /// <para>oss_task_create_failed</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.OssSddp20240222.Models
             public string Code { get; set; }
 
             /// <summary>
-            /// <para>The error message returned when the processing of the bucket fails.</para>
+            /// <para>The error message returned when the bucket fails to be processed.</para>
             /// 
             /// <b>Example:</b>
             /// <para>The OSS task could not be created. Please retry.</para>
@@ -57,14 +57,14 @@ namespace AlibabaCloud.SDK.OssSddp20240222.Models
             public string Message { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the bucket is processed. A value of true indicates that a task ID is returned. A value of false indicates that the processing failed.</para>
+            /// <para>Indicates whether the bucket was successfully processed. A value of true indicates that a task ID is returned. A value of false indicates that the processing failed.</para>
             /// </summary>
             [NameInMap("Success")]
             [Validation(Required=false)]
             public bool? Success { get; set; }
 
             /// <summary>
-            /// <para>The task ID returned when the processing is successful. You can use this ID to query or manage the task for the bucket.</para>
+            /// <para>The task ID returned when the processing is successful. You can use it to query or manage the task for the bucket.</para>
             /// 
             /// <b>Example:</b>
             /// <para>452801</para>
@@ -76,7 +76,7 @@ namespace AlibabaCloud.SDK.OssSddp20240222.Models
         }
 
         /// <summary>
-        /// <para>The unique identifier of the request. You can use this ID to query the call records.</para>
+        /// <para>The unique identifier of the request, which can be used to query the call history.</para>
         /// 
         /// <b>Example:</b>
         /// <para>7C1D2A98-8B6C-4213-9139-861EDF84EE39</para>
@@ -86,7 +86,7 @@ namespace AlibabaCloud.SDK.OssSddp20240222.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The number of successfully processed buckets, including buckets for which an existing task ID is returned.</para>
+        /// <para>The number of buckets that were successfully processed, including buckets for which an existing task ID is returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.OssSddp20240222.Models
         public int? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>The language of the localizable text in the response. Common values include zh_cn for Simplified Chinese and en_us for English.</para>
+        /// <para>The language of the localizable text in the response. Common values are zh_cn (Simplified Chinese) and en_us (English).</para>
         /// 
         /// <b>Example:</b>
         /// <para>zh_cn</para>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.OssSddp20240222.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The task name used for fuzzy match. The task name typically corresponds to the bucket name.</para>
+        /// <para>The keyword used to filter tasks by fuzzy match on the task name. The task name usually corresponds to the bucket name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>example</para>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.OssSddp20240222.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The number of entries to return per page. Valid values: 1 to 100. Default value: 10.</para>
+        /// <para>The maximum number of entries to return per page. Valid values: 1 to 100. Default value: 10.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>

@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.OssSddp20240222.Models
         public int? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>The OSS identification tasks on the current page.</para>
+        /// <para>The list of OSS identification tasks on the current page.</para>
         /// </summary>
         [NameInMap("Items")]
         [Validation(Required=false)]
@@ -47,14 +47,18 @@ namespace AlibabaCloud.SDK.OssSddp20240222.Models
             public long? Id { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether incremental scan is enabled for the task. A value of true indicates that incremental scan is enabled, and a value of false indicates that it is disabled.</para>
+            /// <para>Indicates whether incremental scan is enabled for the task. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description>true: Enabled.</description></item>
+            /// <item><description>false: Disabled.</description></item>
+            /// </list>
             /// </summary>
             [NameInMap("IncrementScan")]
             [Validation(Required=false)]
             public bool? IncrementScan { get; set; }
 
             /// <summary>
-            /// <para>The ID of the data asset instance. This operation returns the name of the bucket associated with the task.</para>
+            /// <para>The ID of the data asset instance. This operation returns the name of the bucket that corresponds to the task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>example-archive</para>
@@ -81,7 +85,7 @@ namespace AlibabaCloud.SDK.OssSddp20240222.Models
             public long? LastEndTime { get; set; }
 
             /// <summary>
-            /// <para>The end time of the last run, which corresponds to LastEndTime. The value is a UNIX timestamp in milliseconds. This parameter is empty if the end time is not recorded.</para>
+            /// <para>The completion time of the last run, which corresponds to LastEndTime. The value is a UNIX timestamp in milliseconds. This parameter is empty if the end time is not recorded.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1797555600000</para>
@@ -91,7 +95,7 @@ namespace AlibabaCloud.SDK.OssSddp20240222.Models
             public long? LastFinishTime { get; set; }
 
             /// <summary>
-            /// <para>The start time of the last run. The value is a UNIX timestamp in milliseconds. This parameter is empty if no run records are available.</para>
+            /// <para>The start time of the last run. The value is a UNIX timestamp in milliseconds. This parameter is empty if no run records exist.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1797552000000</para>
@@ -101,7 +105,7 @@ namespace AlibabaCloud.SDK.OssSddp20240222.Models
             public long? LastStartTime { get; set; }
 
             /// <summary>
-            /// <para>The name of the identification task. The task name is the bucket name.</para>
+            /// <para>The name of the identification task, which is the bucket name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>example-archive</para>
@@ -121,7 +125,7 @@ namespace AlibabaCloud.SDK.OssSddp20240222.Models
             public string RegionId { get; set; }
 
             /// <summary>
-            /// <para>The saved periodic scheduling configuration, returned as a JSON object string. After parsing, intervalType is a string and can be <c>EveryDay</c> (daily), <c>EveryWeek</c> (weekly), or <c>EveryMonth</c> (monthly). runHour and runMinute are integers. intervalDate is the day value within the period, ranging from 1 to 7 for weekly and 1 to 28 for monthly. For complete rules, see ScanPeriodConfig in SddpCreateTask.</para>
+            /// <para>The saved periodic scheduling configuration, returned as a JSON string. After parsing, intervalType is a string and can be EveryDay (daily), EveryWeek (weekly), or EveryMonth (monthly). runHour and runMinute are integers. intervalDate is the day value within the period, ranging from 1 to 7 for weekly and 1 to 28 for monthly. For complete rules, see ScanPeriodConfig in SddpCreateTask.</para>
             /// <pre><code class="language-json">{
             ///   &quot;intervalType&quot;: &quot;EveryWeek&quot;,
             ///   &quot;intervalDate&quot;: &quot;1&quot;,
@@ -138,7 +142,12 @@ namespace AlibabaCloud.SDK.OssSddp20240222.Models
             public string ScanPeriodConfig { get; set; }
 
             /// <summary>
-            /// <para>The scheduling status of the identification task. Valid values: <c>1</c> (Enabled, which allows periodic scheduling) and <c>2</c> (Paused, during which no subsequent periodic tasks are generated). You can call the SddpUpdateTaskStatus operation to modify the status.</para>
+            /// <para>The scheduling status of the identification task. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description>1: Enabled. Periodic scheduling is allowed.</description></item>
+            /// <item><description>2: Paused. Subsequent periodic tasks are not generated during the pause period.
+            /// You can modify the status by calling SddpUpdateTaskStatus.</description></item>
+            /// </list>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -148,7 +157,7 @@ namespace AlibabaCloud.SDK.OssSddp20240222.Models
             public int? Status { get; set; }
 
             /// <summary>
-            /// <para>The saved scan scope, returned as a JSON object string. After parsing, type is an integer. A value of <c>0</c> indicates the entire bucket, and <c>1</c> indicates filtering by condition. bucketList is a string array. include and exclude are optional objects that contain the string keys path, prefix, and fileType. sampleRate and depth are optional integers. instantlyScan and incrementScan are booleans that record the immediate scan and incremental scan settings saved when the task is created or updated. For complete rules, see UnStructIdentifyRange in SddpCreateTask.</para>
+            /// <para>The saved scan scope, returned as a JSON string. After parsing, type is an integer. 0 indicates the entire bucket, and 1 indicates filtering by condition. bucketList is a string array. include and exclude are optional objects that contain the string keys path, prefix, and fileType. sampleRate and depth are optional integers. instantlyScan and incrementScan are booleans that record the immediate scan and incremental scan settings saved when the task is created or updated. For complete rules, see UnStructIdentifyRange in SddpCreateTask.</para>
             /// <pre><code class="language-json">{
             ///   &quot;type&quot;: 1,
             ///   &quot;bucketList&quot;: [
@@ -188,7 +197,7 @@ namespace AlibabaCloud.SDK.OssSddp20240222.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The unique identifier of the request. You can use this ID to query call records.</para>
         /// 
         /// <b>Example:</b>
         /// <para>7C1D2A98-8B6C-4213-9139-861EDF84EE39</para>

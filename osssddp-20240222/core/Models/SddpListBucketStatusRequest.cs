@@ -10,7 +10,12 @@ namespace AlibabaCloud.SDK.OssSddp20240222.Models
 {
     public class SddpListBucketStatusRequest : TeaModel {
         /// <summary>
-        /// <para>Filters buckets by the Data Security Center authorization status. A value of <c>1</c> queries buckets for which recognition tasks are created, which is suitable for verifying covered assets. A value of <c>0</c> queries buckets for which no recognition tasks are created, which is suitable for identifying coverage gaps. If omitted, all statuses are queried.</para>
+        /// <para>Filters buckets by Data Security Center authorization status. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>1: Queries buckets for which an identification task is created. This is suitable for verifying covered assets.</description></item>
+        /// <item><description>0: Queries buckets for which no identification task is created. This is suitable for identifying coverage gaps.
+        /// If this parameter is not specified, all statuses are queried.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -20,7 +25,7 @@ namespace AlibabaCloud.SDK.OssSddp20240222.Models
         public int? AuthStatus { get; set; }
 
         /// <summary>
-        /// <para>Filters buckets by inclusion matching on the bucket name. If left empty, all status records in the region are queried.</para>
+        /// <para>Filters buckets by name using partial match. If this parameter is left empty, all status records in the region are queried.</para>
         /// 
         /// <b>Example:</b>
         /// <para>example</para>
@@ -30,7 +35,7 @@ namespace AlibabaCloud.SDK.OssSddp20240222.Models
         public string BucketName { get; set; }
 
         /// <summary>
-        /// <para>The ID of the OSS region to which the bucket belongs. Select this region when you call the operation.</para>
+        /// <para>The OSS region ID of the bucket. Select this region when you call the operation.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -51,7 +56,7 @@ namespace AlibabaCloud.SDK.OssSddp20240222.Models
         public int? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>The language of the localized text in the response. Common values are zh_cn for Simplified Chinese and en_us for English.</para>
+        /// <para>The language of the localized text in the response. Common values are zh_cn (Simplified Chinese) and en_us (English).</para>
         /// 
         /// <b>Example:</b>
         /// <para>zh_cn</para>
@@ -61,7 +66,7 @@ namespace AlibabaCloud.SDK.OssSddp20240222.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of records to return per page. Valid values: 1 to 100. Default value: 20.</para>
+        /// <para>The maximum number of entries to return per page. Valid values: 1 to 100. Default value: 20.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>

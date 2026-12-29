@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.OssSddp20240222.Models
 {
     public class SddpUpdateTemplateRuleStatusRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the recognition model. You can obtain the ID by calling SddpGetTemplate.</para>
+        /// <para>The ID of the recognition model. You can obtain this ID by calling SddpGetTemplate.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.OssSddp20240222.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The AI recognition switch. A value of <c>1</c> indicates that AI recognition is enabled for the model, and a value of <c>0</c> indicates that AI recognition is disabled. The model switch is managed separately by Status. If you only want to modify the model switch, you can omit this parameter to retain the existing setting.</para>
+        /// <para>The AI recognition switch. A value of <c>1</c> indicates that AI recognition is enabled for the model, and a value of <c>0</c> indicates that AI recognition is disabled. The model switch is managed separately by Status. If you only modify the model switch, you can omit this field to retain the existing setting.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.OssSddp20240222.Models
         public int? LlmStatus { get; set; }
 
         /// <summary>
-        /// <para>The model switch. A value of <c>1</c> indicates that the model is enabled for recognition, and a value of <c>0</c> indicates that the model is disabled. This parameter can be used to adjust the data categories covered by the fixed recognition template for OSS. If you only want to modify the AI recognition switch, you can omit this parameter to retain the existing setting.</para>
+        /// <para>The model switch. A value of <c>1</c> indicates that the model is enabled for recognition, and a value of <c>0</c> indicates that the model is disabled. You can use this parameter to adjust the data categories covered by the fixed recognition template for OSS. If you only modify the AI recognition switch, you can omit this field to retain the existing setting.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

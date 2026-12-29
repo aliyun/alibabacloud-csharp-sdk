@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.OssSddp20240222.Models
         public string BucketName { get; set; }
 
         /// <summary>
-        /// <para>The ID of the OSS region to which the bucket belongs. Specify this region when you call the operation.</para>
+        /// <para>The ID of the OSS region to which the bucket belongs. Select this region when you call the operation.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.OssSddp20240222.Models
         public string BucketRegionId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the recognition task. If specified, it must match the task in the specified region and bucket.</para>
+        /// <para>The ID of the recognition task. If specified, the ID must match the task in the specified region and bucket.</para>
         /// 
         /// <b>Example:</b>
         /// <para>452801</para>

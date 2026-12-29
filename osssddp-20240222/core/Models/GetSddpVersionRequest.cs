@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.OssSddp20240222.Models
 {
     public class GetSddpVersionRequest : TeaModel {
         /// <summary>
-        /// <para>The idempotency parameter. <b>[Deprecated]</b></para>
+        /// <para>The idempotence parameter. <b>[Deprecated]</b></para>
         /// 
         /// <b>Example:</b>
         /// <list type="bullet">

@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.OssSddp20240222.Models
         public bool? Deleted { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request. You can use the ID to query call records.</para>
+        /// <para>The unique ID of the request. You can use this ID to query call records.</para>
         /// 
         /// <b>Example:</b>
         /// <para>7C1D2A98-8B6C-4213-9139-861EDF84EE39</para>

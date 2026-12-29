@@ -10,7 +10,14 @@ namespace AlibabaCloud.SDK.OssSddp20240222.Models
 {
     public class SddpGetDataDashboardRequest : TeaModel {
         /// <summary>
-        /// <para>A compatibility parameter. The region-level dashboard queries the entire region by default. Passing this value does not filter the results by bucket.</para>
+        /// <para>Specifies whether to query asynchronously. The default value is synchronous query. If you set this parameter to true and the SyncStatus is Processing, poll the API with the same parameters.</para>
+        /// </summary>
+        [NameInMap("AsyncQuery")]
+        [Validation(Required=false)]
+        public bool? AsyncQuery { get; set; }
+
+        /// <summary>
+        /// <para>A compatibility parameter. The region-level dashboard queries the entire region by default. Passing this value does not filter results by bucket.</para>
         /// 
         /// <b>Example:</b>
         /// <para>example-archive</para>
@@ -31,7 +38,7 @@ namespace AlibabaCloud.SDK.OssSddp20240222.Models
         public string BucketRegionId { get; set; }
 
         /// <summary>
-        /// <para>The language of the localizable text in the response. Common values are zh_cn (Simplified Chinese) and en_us (English).</para>
+        /// <para>The language of the localizable text in the response. Common values are zh_cn for Simplified Chinese and en_us for English.</para>
         /// 
         /// <b>Example:</b>
         /// <para>zh_cn</para>

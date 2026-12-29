@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.OssSddp20240222.Models
 {
     public class UpgradeSddpVersionResponseBody : TeaModel {
         /// <summary>
-        /// <para>The Sensitive Data Discovery and Protection version number.</para>
+        /// <para>The version number of Sensitive Data Protection.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.OssSddp20240222.Models
         public List<SddpGetDataDashboardResponseBodyContent> Content { get; set; }
         public class SddpGetDataDashboardResponseBodyContent : TeaModel {
             /// <summary>
-            /// <para>The JSON string of the dashboard item. After parsing it once, use the ItemKey of the same record to select the following structures.</para>
+            /// <para>The JSON string of the dashboard item. After parsing, use the ItemKey of the same record to select the following structures.</para>
             /// <table>
             /// <thead>
             /// <tr>
@@ -27,27 +27,27 @@ namespace AlibabaCloud.SDK.OssSddp20240222.Models
             /// </thead>
             /// <tbody><tr>
             /// <td><c>assetCount</c></td>
-            /// <td>Object. The root key is oss. oss.totalCount and oss.sensitiveCount represent the number of objects. oss.riskCountList is an array of risk levels containing id, name, and count. oss.tagCountList is an array of model tags containing id and count.</td>
+            /// <td>object. The root key is oss. oss.totalCount and oss.sensitiveCount represent the number of objects. oss.riskCountList is an array of risk levels containing id, name, and count. oss.tagCountList is an array of model tags containing id and count.</td>
             /// </tr>
             /// <tr>
             /// <td><c>assetTopRule</c></td>
-            /// <td>Array. The id of each element is the rule ID, name is the rule name, and count is the number of hits.</td>
+            /// <td>array. The id of each element is the rule ID, name is the rule name, and count is the number of hits.</td>
             /// </tr>
             /// <tr>
             /// <td><c>assetTopSensitiveRule</c></td>
-            /// <td>Array. The elements are the same as those in assetTopRule, but the scope is sensitive rules.</td>
+            /// <td>array. The elements are the same as assetTopRule, but the scope is sensitive rules.</td>
             /// </tr>
             /// <tr>
             /// <td><c>assetTopFileCategory</c></td>
-            /// <td>Array. The id of each element is the file category code, name is the category name, and count is the number of objects in the category.</td>
+            /// <td>array. The id of each element is the file category code, name is the category name, and count is the number of objects in the category.</td>
             /// </tr>
             /// <tr>
             /// <td><c>assetCountTrend</c></td>
-            /// <td>Array. The date of each element is the UNIX timestamp in milliseconds corresponding to 00:00:00 of the day in UTC+8. value.totalCount and value.sensitiveCount represent the number of objects and the number of sensitive objects, respectively.</td>
+            /// <td>array. The date of each element is the UNIX timestamp in milliseconds corresponding to 00:00:00 UTC+8 on the current day. value.totalCount and value.sensitiveCount are the number of objects and the number of sensitive objects, respectively.</td>
             /// </tr>
             /// <tr>
             /// <td><c>usageStatistics</c></td>
-            /// <td>Object. The root key available is a Boolean value. If it is true, the dates and usage for the current month and the previous full month are also returned. <c>current</c> and <c>previous</c> contain textDetectSize (the number of bytes for text recognition), aiTextUsed (the number of AI text calls), and aiImageUsed (the number of AI image calls).</td>
+            /// <td>object. The root key available is a boolean. If it is true, the dates and usage for the current month and the previous full month are also returned. <c>current</c> and <c>previous</c> contain the number of text recognition bytes textDetectSize, the number of AI text calls aiTextUsed, and the number of AI image calls aiImageUsed.</td>
             /// </tr>
             /// </tbody></table>
             /// <para><b>assetCount</b></para>
@@ -112,7 +112,7 @@ namespace AlibabaCloud.SDK.OssSddp20240222.Models
             /// <tbody><tr>
             /// <td><c>available</c></td>
             /// <td>boolean</td>
-            /// <td>Specifies whether the usage data is obtained. If the value is false, only this flag is returned. You can query it later.</td>
+            /// <td>Specifies whether usage data is obtained. If the value is false, only this flag is returned. You can query again later.</td>
             /// </tr>
             /// <tr>
             /// <td><c>currentStartDate</c> and <c>currentEndDate</c></td>
@@ -122,12 +122,12 @@ namespace AlibabaCloud.SDK.OssSddp20240222.Models
             /// <tr>
             /// <td><c>previousStartDate</c> and <c>previousEndDate</c></td>
             /// <td>string</td>
-            /// <td>The first and last days of the previous full calendar month.</td>
+            /// <td>The first and last dates of the previous full calendar month.</td>
             /// </tr>
             /// <tr>
             /// <td><c>current</c> and <c>previous</c></td>
             /// <td>object</td>
-            /// <td>The cumulative usage of the current month and the full usage of the previous month.</td>
+            /// <td>The cumulative usage of the current month and the usage of the previous full month.</td>
             /// </tr>
             /// <tr>
             /// <td><c>current.textDetectSize</c> and <c>previous.textDetectSize</c></td>
@@ -137,12 +137,12 @@ namespace AlibabaCloud.SDK.OssSddp20240222.Models
             /// <tr>
             /// <td><c>current.aiTextUsed</c> and <c>previous.aiTextUsed</c></td>
             /// <td>integer</td>
-            /// <td>The AI text recognition usage, in the number of calls.</td>
+            /// <td>The AI text recognition usage, in API calls.</td>
             /// </tr>
             /// <tr>
             /// <td><c>current.aiImageUsed</c> and <c>previous.aiImageUsed</c></td>
             /// <td>integer</td>
-            /// <td>The AI image recognition usage, in the number of calls.</td>
+            /// <td>The AI image recognition usage, in API calls.</td>
             /// </tr>
             /// </tbody></table>
             /// <para>The four date fields use the <c>YYYY-MM-DD</c> format in UTC+8. The following example shows the response when available is true.</para>
@@ -173,7 +173,7 @@ namespace AlibabaCloud.SDK.OssSddp20240222.Models
             public string Content { get; set; }
 
             /// <summary>
-            /// <para>The identifier of the dashboard data item. Use this field to determine how to parse Content.</para>
+            /// <para>The identifier of the dashboard data item. Select the parsing method for Content based on this field.</para>
             /// <list type="bullet">
             /// <item><description><c>assetCount</c>: Displays the total number of objects, the number of sensitive objects, risk distribution, and tag distribution.</description></item>
             /// <item><description><c>assetTopRule</c>: Displays the most frequently matched recognition rules.</description></item>
@@ -193,7 +193,7 @@ namespace AlibabaCloud.SDK.OssSddp20240222.Models
         }
 
         /// <summary>
-        /// <para>The unique identifier of the request. You can use it to query the call records.</para>
+        /// <para>The unique identifier of the request, which can be used to query call records.</para>
         /// 
         /// <b>Example:</b>
         /// <para>7C1D2A98-8B6C-4213-9139-861EDF84EE39</para>
@@ -201,6 +201,16 @@ namespace AlibabaCloud.SDK.OssSddp20240222.Models
         [NameInMap("RequestId")]
         [Validation(Required=false)]
         public string RequestId { get; set; }
+
+        /// <summary>
+        /// <para>The status of the asynchronous query. Processing indicates that the query is in progress. Completed indicates that the results are ready.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>Completed</para>
+        /// </summary>
+        [NameInMap("SyncStatus")]
+        [Validation(Required=false)]
+        public string SyncStatus { get; set; }
 
     }
 
