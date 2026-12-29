@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
 {
     public class GetJobResponseBody : TeaModel {
         /// <summary>
-        /// <para>The visibility of the task. Valid values:</para>
+        /// <para>The visibility of the job. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>PUBLIC: The task is visible to all users in the workspace.</description></item>
-        /// <item><description>PRIVATE: The task is visible only to you and administrators in the workspace. This is the default value.</description></item>
+        /// <item><description>PUBLIC: Visible to all users in the workspace.</description></item>
+        /// <item><description>PRIVATE (default): Visible only to you and administrators in the workspace.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
             public string Branch { get; set; }
 
             /// <summary>
-            /// <para>The code source ID.</para>
+            /// <para>The ID of the code source.</para>
             /// 
             /// <b>Example:</b>
             /// <para>code******</para>
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
             public string CodeSourceId { get; set; }
 
             /// <summary>
-            /// <para>The code commit ID.</para>
+            /// <para>The commit ID of the code.</para>
             /// 
             /// <b>Example:</b>
             /// <para>44da109b59f8596152987eaa8f3b2487xxxxxx</para>
@@ -136,7 +136,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public List<GetJobResponseBodyDataSources> DataSources { get; set; }
         public class GetJobResponseBodyDataSources : TeaModel {
             /// <summary>
-            /// <para>The data source ID.</para>
+            /// <para>The ID of the data source.</para>
             /// 
             /// <b>Example:</b>
             /// <para>d*******</para>
@@ -156,7 +156,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
             public string MountPath { get; set; }
 
             /// <summary>
-            /// <para>The data source URI.</para>
+            /// <para>The path of the data source.</para>
             /// 
             /// <b>Example:</b>
             /// <para>oss://bucket.oss-cn-hangzhou-internal.aliyuncs.com/path/</para>
@@ -188,7 +188,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string DisplayName { get; set; }
 
         /// <summary>
-        /// <para>The job duration, in seconds.</para>
+        /// <para>The job runtime, in seconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>3602</para>
@@ -198,14 +198,14 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public long? Duration { get; set; }
 
         /// <summary>
-        /// <para>The elastic task parameters.</para>
+        /// <para>The elastic job parameters.</para>
         /// </summary>
         [NameInMap("ElasticSpec")]
         [Validation(Required=false)]
         public JobElasticSpec ElasticSpec { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the debugger task is enabled.</para>
+        /// <para>Indicates whether the debugger job is enabled.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -255,7 +255,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string GmtFailedTime { get; set; }
 
         /// <summary>
-        /// <para>The end time of the task in UTC.</para>
+        /// <para>The end time of the job in UTC.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2021-01-12T15:36:08Z</para>
@@ -295,7 +295,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string GmtSubmittedTime { get; set; }
 
         /// <summary>
-        /// <para>The time when the job ended normally (UTC).</para>
+        /// <para>The time when the job completed successfully (UTC).</para>
         /// 
         /// <b>Example:</b>
         /// <para>2021-01-12T15:36:08Z</para>
@@ -329,7 +329,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public List<JobSpec> JobSpecs { get; set; }
 
         /// <summary>
-        /// <para>The job type. This is specified by the JobType parameter in the <a href="https://help.aliyun.com/document_detail/459672.html">CreateJob</a> API.</para>
+        /// <para>The job type. It is specified by the JobType parameter in the <a href="https://help.aliyun.com/document_detail/459672.html">CreateJob</a> API.</para>
         /// 
         /// <b>Example:</b>
         /// <para>TFJob</para>
@@ -339,7 +339,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string JobType { get; set; }
 
         /// <summary>
-        /// <para>All nodes in the running job.</para>
+        /// <para>All nodes running the job.</para>
         /// </summary>
         [NameInMap("Pods")]
         [Validation(Required=false)]
@@ -500,7 +500,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
                 public string Status { get; set; }
 
                 /// <summary>
-                /// <para>The sub-status of the pod, such as the preemption status. Valid values:</para>
+                /// <para>The pod substatus, such as the preemption status. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description>Normal</description></item>
                 /// <item><description>Evicted</description></item>
@@ -613,7 +613,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The sub-status of the pod, such as the preemption status. Valid values:</para>
+            /// <para>The pod substatus, such as the preemption status. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>Normal</description></item>
             /// <item><description>Evicted</description></item>
@@ -652,7 +652,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         }
 
         /// <summary>
-        /// <para>The priority of the task. Valid values: 1 to 9.</para>
+        /// <para>The priority of the job. Valid values: 1 to 9.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -676,7 +676,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
             public List<GetJobResponseBodyProfileSpecModules> Modules { get; set; }
             public class GetJobResponseBodyProfileSpecModules : TeaModel {
                 /// <summary>
-                /// <para>Valid values: gpucuda-metric, cpu-stack, and gpu-kernel. GpuKernel is an alias for gpu-kernel.</para>
+                /// <para>The name of the collection module. Valid values: gpucuda-metric, cpu-stack, and gpu-kernel. GpuKernel is an alias for gpu-kernel.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>gpu-kernel</para>
@@ -686,7 +686,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
                 public string Name { get; set; }
 
                 /// <summary>
-                /// <para>The gpu-kernel module supports parameter configurations.</para>
+                /// <para>The gpu-kernel module supports parameter configuration.</para>
                 /// </summary>
                 [NameInMap("Params")]
                 [Validation(Required=false)]
@@ -703,7 +703,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
                     public string Key { get; set; }
 
                     /// <summary>
-                    /// <para>The value corresponding to the Key parameter. The value constraints for the collection configuration are verified by DLC Service.</para>
+                    /// <para>The value of the module parameter corresponding to the key. The value constraints of the collection configuration are verified by DLC Service.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>NonCupti</para>
@@ -729,7 +729,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         }
 
         /// <summary>
-        /// <para>The status detail code, which classifies the sub-status under the current status.</para>
+        /// <para>The reason code, which categorizes the sub-status under the current status.</para>
         /// 
         /// <b>Example:</b>
         /// <para>JobStoppedByUser</para>
@@ -749,7 +749,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string ReasonMessage { get; set; }
 
         /// <summary>
-        /// <para>The amount of CPU resources required by the job.</para>
+        /// <para>The amount of CPU resources requested by the job.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -759,7 +759,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public int? RequestCPU { get; set; }
 
         /// <summary>
-        /// <para>The amount of GPU resources required by the job.</para>
+        /// <para>The amount of GPU resources requested by the job.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -769,7 +769,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public double? RequestGPU { get; set; }
 
         /// <summary>
-        /// <para>The request ID, which is used for diagnostics and troubleshooting.</para>
+        /// <para>The request ID, which is used for troubleshooting and diagnostics.</para>
         /// 
         /// <b>Example:</b>
         /// <para>473469C7-AA6F-4DC5-B3DB-xxxxxxxx</para>
@@ -779,7 +779,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The amount of memory resources required by the job.</para>
+        /// <para>The amount of memory resources requested by the job.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -956,7 +956,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
             public string Reason { get; set; }
 
             /// <summary>
-            /// <para>The restart duration.</para>
+            /// <para>The restart duration in seconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -1079,7 +1079,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         /// <list type="bullet">
         /// <item><description>Creating</description></item>
         /// <item><description>Queuing</description></item>
-        /// <item><description>Bidding (currently only for Lingjun spot jobs)</description></item>
+        /// <item><description>Bidding (currently only applicable to Lingjun spot jobs)</description></item>
         /// <item><description>EnvPreparing</description></item>
         /// <item><description>SanityChecking</description></item>
         /// <item><description>Running</description></item>
@@ -1107,7 +1107,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public List<StatusTransitionItem> StatusHistory { get; set; }
 
         /// <summary>
-        /// <para>The sub-status of the job, such as the preemption retry status.</para>
+        /// <para>The substatus of the job, such as the preemption retry status.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Restarting</para>
@@ -1188,9 +1188,9 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public GetJobResponseBodyUserVpc UserVpc { get; set; }
         public class GetJobResponseBodyUserVpc : TeaModel {
             /// <summary>
-            /// <para>The default route. This parameter is valid only for general compute resources. Valid values:</para>
+            /// <para>The default route. This parameter is valid only for general-purpose compute resources. Valid values:</para>
             /// <para>eth0: Uses the default network interface controller (NIC) to access external networks through the public gateway.
-            /// eth1: Uses the user elastic network interface (ENI) to access external networks through the private gateway.</para>
+            /// eth1: Uses the user elastic network interfaces (ENIs) to access external networks through the private gateway.</para>
             /// 
             /// <b>Example:</b>
             /// <para>eth0</para>

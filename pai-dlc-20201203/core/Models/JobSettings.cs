@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public bool? AllocateAllRDMADevices { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to allow the job to be scheduled to nodes that are marked as unschedulable or included in the workspace blacklist. If enabled, node status checks are skipped and corresponding bypass configurations are applied.</para>
+        /// <para>Specifies whether to allow the job to be scheduled to nodes that are marked as unschedulable or included in the workspace blacklist. When enabled, node status checks are skipped and the corresponding bypass configurations are applied.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public bool? AllowUnschedulableNodes { get; set; }
 
         /// <summary>
-        /// <para>The ID of the user associated with the job.</para>
+        /// <para>The ID of the business user associated with the job.</para>
         /// 
         /// <b>Example:</b>
         /// <para>16****</para>
@@ -68,7 +68,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         ///     &quot;VpcId&quot;: &quot;vpc-xxx&quot;,
         ///     &quot;SwitchId&quot;: &quot;vsw-xxx&quot;,
         ///     &quot;SecurityGroupId&quot;: &quot;sg-xxx&quot;,
-        ///     &quot;RoleChain&quot;: &quot;[{&quot;roleType&quot;:&quot;service&quot;,&quot;roleArn&quot;:&quot;acs:ram::BailianResourceAccountUID:role/bailiantodlcrole&quot;,&quot;assumeRoleFor&quot;:&quot;BailianResourceAccountUID&quot;},{&quot;roleType&quot;:&quot;user&quot;,&quot;roleArn&quot;:&quot;acs:ram::BailianServiceAccountUID:role/roletoassumecustomerrole&quot;},{&quot;roleType&quot;:&quot;service&quot;,&quot;roleArn&quot;:&quot;acs:ram::EndUserUID:role/user-role&quot;,&quot;assumeRoleFor&quot;:&quot;EndUserUID&quot;}]&quot;,
+        ///     &quot;RoleChain&quot;: &quot;[{&quot;roleType&quot;:&quot;service&quot;,&quot;roleArn&quot;:&quot;acs:ram::Bailian resource account UID:role/bailiantodlcrole&quot;,&quot;assumeRoleFor&quot;:&quot;Bailian resource account UID&quot;},{&quot;roleType&quot;:&quot;user&quot;,&quot;roleArn&quot;:&quot;acs:ram::Bailian service account UID:role/roletoassumecustomerrole&quot;},{&quot;roleType&quot;:&quot;service&quot;,&quot;roleArn&quot;:&quot;acs:ram::End user UID:role/user-role&quot;,&quot;assumeRoleFor&quot;:&quot;End user UID&quot;}]&quot;,
         ///     &quot;ExtendedCIDRs&quot;: [
         ///       &quot;192.168.0.0/24&quot;,
         ///       &quot;192.168.1.0/24&quot;
@@ -132,7 +132,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public bool? EnableCPUAffinity { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable the DSW development mode for the job. If enabled, a sidecar container is injected into the pod.</para>
+        /// <para>Specifies whether to enable the DSW development mode for the job. When enabled, a sidecar container is injected into the pod.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -236,7 +236,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string ErrorMonitoringArgs { get; set; }
 
         /// <summary>
-        /// <para>The retention duration after the job ends, in minutes.</para>
+        /// <para>The retention duration after the job is completed, in minutes.</para>
         /// 
         /// <b>Example:</b>
         /// <para>30</para>
@@ -246,7 +246,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public int? JobReservedMinutes { get; set; }
 
         /// <summary>
-        /// <para>The retention policy after the job ends.</para>
+        /// <para>The retention policy after the job is completed.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Always</para>
@@ -263,7 +263,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public ModelConfig ModelConfig { get; set; }
 
         /// <summary>
-        /// <para>The oversold resource usage mode for the job, such as not accepted, accepted, or only accepted.</para>
+        /// <para>The oversold resource usage mode for the job (not accepted, accepted, or only accepted).</para>
         /// 
         /// <b>Example:</b>
         /// <para>AcceptQuotaOverSold</para>
@@ -271,6 +271,52 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         [NameInMap("OversoldType")]
         [Validation(Required=false)]
         public string OversoldType { get; set; }
+
+        /// <summary>
+        /// <para>The performance collection configuration for training jobs, which is used to control whether to enable PerfTracker and configure the collection step range and other collection parameters. Only PyTorchJob-type jobs are supported.</para>
+        /// </summary>
+        [NameInMap("PerfTracker")]
+        [Validation(Required=false)]
+        public JobSettingsPerfTracker PerfTracker { get; set; }
+        public class JobSettingsPerfTracker : TeaModel {
+            /// <summary>
+            /// <para>Specifies whether to enable PerfTracker performance collection. A value of true indicates that the collection is enabled, and a value of false indicates that the collection is disabled. Default value: false. If the collection is enabled but no collection policy is configured, you can manually trigger the collection during job execution.</para>
+            /// </summary>
+            [NameInMap("Enabled")]
+            [Validation(Required=false)]
+            public bool? Enabled { get; set; }
+
+            /// <summary>
+            /// <para>The training step at which performance collection ends, excluding this step. The value must be greater than the actual start step of the collection. This parameter is not required in continuous collection mode.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>13</para>
+            /// </summary>
+            [NameInMap("EndStep")]
+            [Validation(Required=false)]
+            public long? EndStep { get; set; }
+
+            /// <summary>
+            /// <para>The additional startup parameters for PerfTracker. Separate multiple parameters with spaces. You can use this parameter to specify the rank for collection, continuous collection mode, and more. You cannot use this parameter to repeatedly specify the start and end steps for collection.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>--rank=0</para>
+            /// </summary>
+            [NameInMap("Params")]
+            [Validation(Required=false)]
+            public string Params { get; set; }
+
+            /// <summary>
+            /// <para>The training step at which performance collection starts, including this step. The value must be an integer greater than or equal to 1. If this parameter is set to 1, the collection actually starts from step 2.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>8</para>
+            /// </summary>
+            [NameInMap("StartStep")]
+            [Validation(Required=false)]
+            public long? StartStep { get; set; }
+
+        }
 
         /// <summary>
         /// <para>The pipeline ID.</para>
@@ -293,7 +339,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string SanityCheckArgs { get; set; }
 
         /// <summary>
-        /// <para>The shell used to execute job commands. Valid values: /bin/sh and /bin/bash.</para>
+        /// <para>The shell used to execute job commands, which can be /bin/sh or /bin/bash.</para>
         /// 
         /// <b>Example:</b>
         /// <para>/bin/bash</para>

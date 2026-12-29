@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string JobId { get; set; }
 
         /// <summary>
-        /// <para>The restart reason.</para>
+        /// <para>The reason for the restart.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Suspected node failure, manual restart</para>
