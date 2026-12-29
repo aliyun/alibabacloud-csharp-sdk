@@ -7322,7 +7322,7 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a disk pool.</para>
+        /// <para>Retrieves the information of a disk pool.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7374,7 +7374,7 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a disk pool.</para>
+        /// <para>Retrieves the information of a disk pool.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7426,7 +7426,7 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a disk pool.</para>
+        /// <para>Retrieves the information of a disk pool.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7444,7 +7444,7 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a disk pool.</para>
+        /// <para>Retrieves the information of a disk pool.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7610,7 +7610,7 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of DiskPool instances.</para>
+        /// <para>Queries a list of DiskPool instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7690,7 +7690,7 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of DiskPool instances.</para>
+        /// <para>Queries a list of DiskPool instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7770,7 +7770,7 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of DiskPool instances.</para>
+        /// <para>Queries a list of DiskPool instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7788,7 +7788,7 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of DiskPool instances.</para>
+        /// <para>Queries a list of DiskPool instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8678,6 +8678,178 @@ namespace AlibabaCloud.SDK.Ebs20210730
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await ModifyDedicatedBlockStorageClusterAttributeWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Modifies the configuration of a disk pool.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ModifyDiskPoolAttributeRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ModifyDiskPoolAttributeResponse
+        /// </returns>
+        public ModifyDiskPoolAttributeResponse ModifyDiskPoolAttributeWithOptions(ModifyDiskPoolAttributeRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DiskPoolId))
+            {
+                body["DiskPoolId"] = request.DiskPoolId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DiskPoolName))
+            {
+                body["DiskPoolName"] = request.DiskPoolName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EnableAutoExpand))
+            {
+                body["EnableAutoExpand"] = request.EnableAutoExpand;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExpandTargetThreshold))
+            {
+                body["ExpandTargetThreshold"] = request.ExpandTargetThreshold;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExpandTriggerFreeThreshold))
+            {
+                body["ExpandTriggerFreeThreshold"] = request.ExpandTriggerFreeThreshold;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                body["RegionId"] = request.RegionId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ModifyDiskPoolAttribute",
+                Version = "2021-07-30",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ModifyDiskPoolAttributeResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Modifies the configuration of a disk pool.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ModifyDiskPoolAttributeRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ModifyDiskPoolAttributeResponse
+        /// </returns>
+        public async Task<ModifyDiskPoolAttributeResponse> ModifyDiskPoolAttributeWithOptionsAsync(ModifyDiskPoolAttributeRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DiskPoolId))
+            {
+                body["DiskPoolId"] = request.DiskPoolId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DiskPoolName))
+            {
+                body["DiskPoolName"] = request.DiskPoolName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EnableAutoExpand))
+            {
+                body["EnableAutoExpand"] = request.EnableAutoExpand;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExpandTargetThreshold))
+            {
+                body["ExpandTargetThreshold"] = request.ExpandTargetThreshold;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExpandTriggerFreeThreshold))
+            {
+                body["ExpandTriggerFreeThreshold"] = request.ExpandTriggerFreeThreshold;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                body["RegionId"] = request.RegionId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ModifyDiskPoolAttribute",
+                Version = "2021-07-30",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ModifyDiskPoolAttributeResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Modifies the configuration of a disk pool.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ModifyDiskPoolAttributeRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ModifyDiskPoolAttributeResponse
+        /// </returns>
+        public ModifyDiskPoolAttributeResponse ModifyDiskPoolAttribute(ModifyDiskPoolAttributeRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return ModifyDiskPoolAttributeWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Modifies the configuration of a disk pool.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ModifyDiskPoolAttributeRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ModifyDiskPoolAttributeResponse
+        /// </returns>
+        public async Task<ModifyDiskPoolAttributeResponse> ModifyDiskPoolAttributeAsync(ModifyDiskPoolAttributeRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await ModifyDiskPoolAttributeWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>

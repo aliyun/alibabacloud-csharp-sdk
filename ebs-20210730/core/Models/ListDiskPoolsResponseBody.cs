@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         public List<ListDiskPoolsResponseBodyDiskPools> DiskPools { get; set; }
         public class ListDiskPoolsResponseBodyDiskPools : TeaModel {
             /// <summary>
-            /// <para>The Alibaba Cloud account ID.</para>
+            /// <para>The user ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1295858888******</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
             public string AutoResizePolicy { get; set; }
 
             /// <summary>
-            /// <para>The performance density, which is the throughput provisioned per GiB.</para>
+            /// <para>The performance density, which indicates the throughput provisioned per GiB.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0.1</para>
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
             public long? DeviceCreatedSizeGb { get; set; }
 
             /// <summary>
-            /// <para>Currently unused.</para>
+            /// <para>The currently unused capacity.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -234,7 +234,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         }
 
         /// <summary>
-        /// <para>The maximum number of results returned for the current request.</para>
+        /// <para>The maximum number of results returned for this request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -244,7 +244,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The query token. The value is the NextToken value returned by the previous API call.</para>
+        /// <para>The query token. The value is the NextToken value returned from the previous API call.</para>
         /// 
         /// <b>Example:</b>
         /// <para>NextToken</para>

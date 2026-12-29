@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
 {
     public class CreateDiskPoolResponseBody : TeaModel {
         /// <summary>
-        /// <para>The ID of the disk pool.</para>
+        /// <para>The ID of the disk pool instance.</para>
         /// 
         /// <b>Example:</b>
         /// <para>dp-xdsssafsda</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         public long? OrderId { get; set; }
 
         /// <summary>
-        /// <para>The request ID. This ID is returned regardless of whether the API call is successful.</para>
+        /// <para>The request ID. This parameter is returned regardless of whether the call is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>17EE62D8-064E-5404-8B0D-72122478****</para>

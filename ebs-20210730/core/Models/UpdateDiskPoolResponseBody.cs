@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         public long? OrderId { get; set; }
 
         /// <summary>
-        /// <para>The request ID. This ID is returned regardless of whether the API call is successful.</para>
+        /// <para>The request ID. A request ID is returned regardless of whether the API call is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>C123F94F-4E38-19AE-942A-A8D6F44F****</para>
