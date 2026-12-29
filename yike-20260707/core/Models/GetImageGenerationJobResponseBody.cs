@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
             public string AspectRatio { get; set; }
 
             /// <summary>
-            /// <para>The error message. The value is a string. This field is returned when the job status is Failed.</para>
+            /// <para>The error message. The value is a string and is returned when the job status is Failed.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Input file not found.</para>
@@ -37,10 +37,20 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
             public string ErrorMessage { get; set; }
 
             /// <summary>
+            /// <para>The extended response fields.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>{&quot;ErrorCode&quot;:&quot;InvalidParameter&quot;,&quot;ErrorMessage&quot;:&quot;media[1]: model error &quot;</para>
+            /// </summary>
+            [NameInMap("ExtendData")]
+            [Validation(Required=false)]
+            public string ExtendData { get; set; }
+
+            /// <summary>
             /// <para>The job input.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>{&quot;Prompt&quot;:&quot;Image 1 is on the basketball court, performing a slam dunk using Image 2&quot;}</para>
+            /// <para>{&quot;Prompt&quot;:&quot;Image 1 is on the basketball court, performing a slam dunk with Image 2&quot;}</para>
             /// </summary>
             [NameInMap("Input")]
             [Validation(Required=false)]
@@ -57,7 +67,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
             public string JobId { get; set; }
 
             /// <summary>
-            /// <para>The job feature configurations. No configuration is required at this time.</para>
+            /// <para>The job feature configurations. No configuration is required.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{}</para>
@@ -137,8 +147,8 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
             /// <para>The job status. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>Created: The job is created.</description></item>
-            /// <item><description>Queuing: The job is queuing.</description></item>
-            /// <item><description>Executing: The job is executing.</description></item>
+            /// <item><description>Queuing: The job is queued.</description></item>
+            /// <item><description>Executing: The job is being executed.</description></item>
             /// <item><description>Finished: The job succeeded.</description></item>
             /// <item><description>Failed: The job failed.</description></item>
             /// </list>

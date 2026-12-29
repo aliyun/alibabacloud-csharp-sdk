@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
         public string AppVersion { get; set; }
 
         /// <summary>
-        /// <para>Ensures the idempotence of the request. You can generate the value on the client side and ensure that it is unique across different requests. The ClientToken parameter supports only ASCII characters and can be up to 64 characters in length.</para>
+        /// <para>Ensures the idempotence of the request. You can generate a parameter value on your client to ensure that the value is unique across different requests. The ClientToken parameter supports only ASCII characters and can be up to 64 characters in length.</para>
         /// 
         /// <b>Example:</b>
         /// <para>***<em><b>20b48fb04</b></em></para>

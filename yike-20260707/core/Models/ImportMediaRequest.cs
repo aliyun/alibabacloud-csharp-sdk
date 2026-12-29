@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
         public string EntityId { get; set; }
 
         /// <summary>
-        /// <para>The source of the media asset. Set this parameter to url.</para>
+        /// <para>The source of the media asset. Set the value to url.</para>
         /// 
         /// <b>Example:</b>
         /// <para>url</para>
@@ -128,6 +128,16 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
         [NameInMap("ProjectId")]
         [Validation(Required=false)]
         public string ProjectId { get; set; }
+
+        /// <summary>
+        /// <para>The user-defined unique identifier.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>md435****36754</para>
+        /// </summary>
+        [NameInMap("ReferenceId")]
+        [Validation(Required=false)]
+        public string ReferenceId { get; set; }
 
         /// <summary>
         /// <para>The configuration for registering the media asset.</para>

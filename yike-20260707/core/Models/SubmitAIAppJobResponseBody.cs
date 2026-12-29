@@ -10,7 +10,17 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
 {
     public class SubmitAIAppJobResponseBody : TeaModel {
         /// <summary>
-        /// <para>The job ID.</para>
+        /// <para>Indicates whether the history is pending write-back.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>true</para>
+        /// </summary>
+        [NameInMap("HistoryPending")]
+        [Validation(Required=false)]
+        public bool? HistoryPending { get; set; }
+
+        /// <summary>
+        /// <para>The task ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>68ca759e798b40b4903b255*******</para>
@@ -28,6 +38,16 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
         [NameInMap("RequestId")]
         [Validation(Required=false)]
         public string RequestId { get; set; }
+
+        /// <summary>
+        /// <para>The node run record identifier.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>job-example</para>
+        /// </summary>
+        [NameInMap("RunId")]
+        [Validation(Required=false)]
+        public string RunId { get; set; }
 
     }
 

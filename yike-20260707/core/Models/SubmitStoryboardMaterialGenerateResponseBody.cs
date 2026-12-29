@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
 {
     public class SubmitStoryboardMaterialGenerateResponseBody : TeaModel {
         /// <summary>
-        /// <para>The list of assets.</para>
+        /// <para>The list of artifacts.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[{
@@ -22,7 +22,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
         public List<SubmitStoryboardMaterialGenerateResponseBodyArtifacts> Artifacts { get; set; }
         public class SubmitStoryboardMaterialGenerateResponseBodyArtifacts : TeaModel {
             /// <summary>
-            /// <para>The asset ID, which is the media asset ID obtained after registration.</para>
+            /// <para>The artifact ID, which is the media asset ID obtained after registration.</para>
             /// 
             /// <b>Example:</b>
             /// <para>xxxx77i16crgqtn96ip914bmixxxx</para>
@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
             public string AssetId { get; set; }
 
             /// <summary>
-            /// <para>The asset name. The name of the same asset must remain consistent across calls.</para>
+            /// <para>The artifact name. The name of the same artifact must remain consistent across consecutive calls.</para>
             /// 
             /// <b>Example:</b>
             /// <para>test_00x</para>
@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The asset status. Valid values: generating, completed, and failed.</para>
+            /// <para>The artifact status. Valid values: generating, completed, failed.</para>
             /// 
             /// <b>Example:</b>
             /// <para>generating</para>
@@ -52,7 +52,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The asset type. Valid values: image, audio, video, document, mainBody, and editing.</para>
+            /// <para>The asset type. Valid values: image, audio, video, document, mainBody, editing.</para>
             /// 
             /// <b>Example:</b>
             /// <para>image</para>

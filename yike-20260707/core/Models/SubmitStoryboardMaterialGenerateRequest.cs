@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
         public string GenerateType { get; set; }
 
         /// <summary>
-        /// <para>The list of target material IDs in the form of a JSON array string. All specified IDs must exist in the materials[] array of the storyboard. Only materials whose sourceType is ai_generated and that have a description or prompt can be submitted. Materials of the asset type are rejected. The operation is idempotent per object: materials that are already being generated are not resubmitted.</para>
+        /// <para>The list of target material IDs as a JSON array string. All IDs must exist in the materials[] array of the storyboard. Only materials with sourceType set to ai_generated and containing a description or prompt can be submitted. Materials of the asset type are rejected. The operation is idempotent for each object: materials that are already being generated are not submitted again.</para>
         /// 
         /// <b>Example:</b>
         /// <para>&quot;[&quot;mat_001&quot;,&quot;mat_002&quot;]&quot;</para>

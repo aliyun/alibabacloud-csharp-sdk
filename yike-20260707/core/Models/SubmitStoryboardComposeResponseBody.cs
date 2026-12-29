@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
         public List<SubmitStoryboardComposeResponseBodyArtifacts> Artifacts { get; set; }
         public class SubmitStoryboardComposeResponseBodyArtifacts : TeaModel {
             /// <summary>
-            /// <para>The asset ID, which is the media asset ID obtained after registration.</para>
+            /// <para>The ID of the asset, which is the media asset ID obtained after registration.</para>
             /// 
             /// <b>Example:</b>
             /// <para>xxxx77i16crgqtn96ip914bmixxxx</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
             public string AssetId { get; set; }
 
             /// <summary>
-            /// <para>The asset name. The name of the same asset must remain consistent across consecutive calls.</para>
+            /// <para>The name of the asset. The name of the same asset must remain consistent across calls.</para>
             /// 
             /// <b>Example:</b>
             /// <para>test_pre</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The asset status. Valid values: generating, completed, and failed.</para>
+            /// <para>The status of the asset. Valid values: generating, completed, and failed.</para>
             /// 
             /// <b>Example:</b>
             /// <para>generating</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The asset type. Valid values: image, audio, video, document, mainBody, and editing.</para>
+            /// <para>The Asset Type. Valid values: image, audio, video, document, mainBody, and editing.</para>
             /// 
             /// <b>Example:</b>
             /// <para>editing</para>

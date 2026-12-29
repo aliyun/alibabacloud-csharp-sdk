@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
         public List<SubmitStoryboardShotGenerateResponseBodyArtifacts> Artifacts { get; set; }
         public class SubmitStoryboardShotGenerateResponseBodyArtifacts : TeaModel {
             /// <summary>
-            /// <para>The asset ID. This is the media asset ID obtained after registration.</para>
+            /// <para>The asset ID, which is the media asset ID obtained after registration.</para>
             /// 
             /// <b>Example:</b>
             /// <para>xxxx77i16crgqtn96ip914bmixxxx</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
             public string AssetId { get; set; }
 
             /// <summary>
-            /// <para>The asset name. The name must remain consistent for the same asset across calls.</para>
+            /// <para>The asset name. The name of the same asset must remain consistent across consecutive calls.</para>
             /// 
             /// <b>Example:</b>
             /// <para>test_00x</para>

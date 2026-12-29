@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
 {
     public class GetMediaRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies the validity period, in seconds, for accessing file URLs that require authentication.</para>
+        /// <para>Specifies the validity period, in seconds, of the file URL that requires authentication for access.</para>
         /// 
         /// <b>Example:</b>
         /// <para>3600</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
         public long? AuthTimeout { get; set; }
 
         /// <summary>
-        /// <para>The business configuration. The value is a JSON string.</para>
+        /// <para>The business configuration, which is a JSON string.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;UrlType&quot;:&quot;raw&quot;}</para>
@@ -40,7 +40,17 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
         public string InputURL { get; set; }
 
         /// <summary>
-        /// <para>The ID of the media asset. If this parameter is not empty, the system queries based on the ID and verifies whether it is a valid MediaId.</para>
+        /// <para>Specifies whether to query public media assets.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>false</para>
+        /// </summary>
+        [NameInMap("IsPublicAsset")]
+        [Validation(Required=false)]
+        public bool? IsPublicAsset { get; set; }
+
+        /// <summary>
+        /// <para>The media asset ID. If specified, the system queries based on this ID and verifies whether it is a valid MediaId.</para>
         /// 
         /// <b>Example:</b>
         /// <para><b><b>20b48fb04483915d4f2cd8ac</b></b></para>
@@ -48,6 +58,26 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
         [NameInMap("MediaId")]
         [Validation(Required=false)]
         public string MediaId { get; set; }
+
+        /// <summary>
+        /// <para>The project ID, used to filter media assets under a specified project. If both this parameter and ProductionId in BizConfig are specified, ProjectId takes precedence.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>pd_123456</para>
+        /// </summary>
+        [NameInMap("ProjectId")]
+        [Validation(Required=false)]
+        public string ProjectId { get; set; }
+
+        /// <summary>
+        /// <para>The custom unique identifier.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>md435****36754</para>
+        /// </summary>
+        [NameInMap("ReferenceId")]
+        [Validation(Required=false)]
+        public string ReferenceId { get; set; }
 
     }
 

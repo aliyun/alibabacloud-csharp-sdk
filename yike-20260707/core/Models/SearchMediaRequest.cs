@@ -34,6 +34,16 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
         public long? CategoryId { get; set; }
 
         /// <summary>
+        /// <para>Specifies whether to query public media assets.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>false</para>
+        /// </summary>
+        [NameInMap("IsPublicAsset")]
+        [Validation(Required=false)]
+        public bool? IsPublicAsset { get; set; }
+
+        /// <summary>
         /// <para>The filter conditions. For syntax rules, see <a href="https://www.alibabacloud.com/help/en/ims/developer-reference/media-asset-search-filter-description">Media asset search protocol</a>.</para>
         /// 
         /// <b>Example:</b>

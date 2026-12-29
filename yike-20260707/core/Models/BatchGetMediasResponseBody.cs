@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
         public List<string> IgnoredList { get; set; }
 
         /// <summary>
-        /// <para>The collection of media assets that meet the requirements.</para>
+        /// <para>The collection of matching media assets.</para>
         /// </summary>
         [NameInMap("MediaInfos")]
         [Validation(Required=false)]
@@ -31,14 +31,14 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
             public List<BatchGetMediasResponseBodyMediaInfosFileInfoList> FileInfoList { get; set; }
             public class BatchGetMediasResponseBodyMediaInfosFileInfoList : TeaModel {
                 /// <summary>
-                /// <para>The audio stream information. A media asset may contain multiple audio streams.</para>
+                /// <para>The information about the audio streams. A media asset may contain multiple audio streams.</para>
                 /// </summary>
                 [NameInMap("AudioStreamInfoList")]
                 [Validation(Required=false)]
                 public List<BatchGetMediasResponseBodyMediaInfosFileInfoListAudioStreamInfoList> AudioStreamInfoList { get; set; }
                 public class BatchGetMediasResponseBodyMediaInfosFileInfoListAudioStreamInfoList : TeaModel {
                     /// <summary>
-                    /// <para>The bitrate.</para>
+                    /// <para>The bitrate of the file.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>48236800</para>
@@ -118,7 +118,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
                     public string CodecTimeBase { get; set; }
 
                     /// <summary>
-                    /// <para>The duration.</para>
+                    /// <para>The duration of the file.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>15</para>
@@ -208,7 +208,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
                     public string StartTime { get; set; }
 
                     /// <summary>
-                    /// <para>The timebase.</para>
+                    /// <para>The time base.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1/48000</para>
@@ -220,14 +220,14 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
                 }
 
                 /// <summary>
-                /// <para>The basic information about the file, including the duration and size.</para>
+                /// <para>The basic information of the file, including duration and size.</para>
                 /// </summary>
                 [NameInMap("FileBasicInfo")]
                 [Validation(Required=false)]
                 public BatchGetMediasResponseBodyMediaInfosFileInfoListFileBasicInfo FileBasicInfo { get; set; }
                 public class BatchGetMediasResponseBodyMediaInfosFileInfoListFileBasicInfo : TeaModel {
                     /// <summary>
-                    /// <para>The bitrate.</para>
+                    /// <para>The bitrate of the file.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>30</para>
@@ -237,7 +237,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
                     public string Bitrate { get; set; }
 
                     /// <summary>
-                    /// <para>The duration.</para>
+                    /// <para>The duration of the file.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>200</para>
@@ -257,7 +257,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
                     public string FileName { get; set; }
 
                     /// <summary>
-                    /// <para>The size of the file, in bytes.</para>
+                    /// <para>The size of the file in bytes.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>191</para>
@@ -297,7 +297,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
                     public string FileUrl { get; set; }
 
                     /// <summary>
-                    /// <para>The container format.</para>
+                    /// <para>The container format of the file.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>jpg</para>
@@ -307,7 +307,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
                     public string FormatName { get; set; }
 
                     /// <summary>
-                    /// <para>The height.</para>
+                    /// <para>The height of the video.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>416</para>
@@ -327,7 +327,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
                     public string Region { get; set; }
 
                     /// <summary>
-                    /// <para>The width.</para>
+                    /// <para>The width of the video.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>640</para>
@@ -396,7 +396,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
                     public string CodecTimeBase { get; set; }
 
                     /// <summary>
-                    /// <para>The duration.</para>
+                    /// <para>The duration of the file.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>6</para>
@@ -436,7 +436,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
                     public string StartTime { get; set; }
 
                     /// <summary>
-                    /// <para>The timebase.</para>
+                    /// <para>The time base.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1/1000000</para>
@@ -465,7 +465,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
                     public string AvgFPS { get; set; }
 
                     /// <summary>
-                    /// <para>The bitrate.</para>
+                    /// <para>The bitrate of the file.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>23736607</para>
@@ -535,7 +535,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
                     public string Dar { get; set; }
 
                     /// <summary>
-                    /// <para>The duration.</para>
+                    /// <para>The duration of the file.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>6</para>
@@ -555,7 +555,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
                     public string Fps { get; set; }
 
                     /// <summary>
-                    /// <para>Indicates whether the video stream contains B-frames.</para>
+                    /// <para>Specifies whether B-frames are present.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>2</para>
@@ -565,7 +565,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
                     public string HasBFrames { get; set; }
 
                     /// <summary>
-                    /// <para>The height.</para>
+                    /// <para>The height of the video.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>0</para>
@@ -575,7 +575,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
                     public string Height { get; set; }
 
                     /// <summary>
-                    /// <para>The index of the video stream.</para>
+                    /// <para>The video stream index.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1</para>
@@ -675,7 +675,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
                     public string StartTime { get; set; }
 
                     /// <summary>
-                    /// <para>The timebase.</para>
+                    /// <para>The time base.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1/10240</para>
@@ -685,7 +685,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
                     public string Timebase { get; set; }
 
                     /// <summary>
-                    /// <para>The width.</para>
+                    /// <para>The width of the video.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>720</para>
@@ -699,7 +699,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
             }
 
             /// <summary>
-            /// <para>The basic information about the media asset.</para>
+            /// <para>The basic information of the media asset.</para>
             /// </summary>
             [NameInMap("MediaBasicInfo")]
             [Validation(Required=false)]
@@ -746,7 +746,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
                 public string CreateTime { get; set; }
 
                 /// <summary>
-                /// <para>The description.</para>
+                /// <para>The description of the media asset.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>sample_description</para>
@@ -776,7 +776,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
                 public string MediaId { get; set; }
 
                 /// <summary>
-                /// <para>The tags.</para>
+                /// <para>The tags of the media asset.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>tag1，tag2</para>
@@ -796,7 +796,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
                 public string MediaType { get; set; }
 
                 /// <summary>
-                /// <para>The time when the media asset was modified.</para>
+                /// <para>The time when the media asset was last modified.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2021-01-08T16:52:04Z</para>
@@ -804,6 +804,16 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
                 [NameInMap("ModifiedTime")]
                 [Validation(Required=false)]
                 public string ModifiedTime { get; set; }
+
+                /// <summary>
+                /// <para>The custom unique identifiers defined by the customer.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>md435****36754</para>
+                /// </summary>
+                [NameInMap("ReferenceId")]
+                [Validation(Required=false)]
+                public string ReferenceId { get; set; }
 
                 /// <summary>
                 /// <para>The snapshots.</para>
@@ -816,7 +826,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
                 public string Snapshots { get; set; }
 
                 /// <summary>
-                /// <para>The source.</para>
+                /// <para>The source of the media asset.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>oss</para>
@@ -836,7 +846,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
                 public string SpriteImages { get; set; }
 
                 /// <summary>
-                /// <para>The status of the resource.</para>
+                /// <para>The status of the media asset.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Normal</para>
@@ -846,7 +856,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
                 public string Status { get; set; }
 
                 /// <summary>
-                /// <para>The title.</para>
+                /// <para>The title of the media asset.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>title</para>
