@@ -11049,6 +11049,126 @@ namespace AlibabaCloud.SDK.ICE20201109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Deletes a user\&quot;s custom voice.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteCustomizedVoiceRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteCustomizedVoiceResponse
+        /// </returns>
+        public DeleteCustomizedVoiceResponse DeleteCustomizedVoiceWithOptions(DeleteCustomizedVoiceRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.VoiceId))
+            {
+                query["VoiceId"] = request.VoiceId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DeleteCustomizedVoice",
+                Version = "2020-11-09",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DeleteCustomizedVoiceResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes a user\&quot;s custom voice.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteCustomizedVoiceRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteCustomizedVoiceResponse
+        /// </returns>
+        public async Task<DeleteCustomizedVoiceResponse> DeleteCustomizedVoiceWithOptionsAsync(DeleteCustomizedVoiceRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.VoiceId))
+            {
+                query["VoiceId"] = request.VoiceId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DeleteCustomizedVoice",
+                Version = "2020-11-09",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DeleteCustomizedVoiceResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes a user\&quot;s custom voice.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteCustomizedVoiceRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteCustomizedVoiceResponse
+        /// </returns>
+        public DeleteCustomizedVoiceResponse DeleteCustomizedVoice(DeleteCustomizedVoiceRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return DeleteCustomizedVoiceWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes a user\&quot;s custom voice.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteCustomizedVoiceRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteCustomizedVoiceResponse
+        /// </returns>
+        public async Task<DeleteCustomizedVoiceResponse> DeleteCustomizedVoiceAsync(DeleteCustomizedVoiceRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await DeleteCustomizedVoiceWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Deletes a voice cloning task that is not in the &quot;Training&quot; or &quot;Training Succeeded&quot; state.</para>
         /// </summary>
         /// 
@@ -16524,7 +16644,7 @@ namespace AlibabaCloud.SDK.ICE20201109
         /// <description>
         /// <list type="bullet">
         /// <item><description><b>Feature description</b>: This operation queries the details of a specified agent instance.</description></item>
-        /// <item><description><b>Scenarios</b>: You can call this operation to obtain required data when you need to monitor or analyze the performance of an agent during a call, or debug the configuration effects of the agent.</description></item>
+        /// <item><description><b>Scenarios</b>: Call this operation to obtain the required data when you need to monitor or analyze the performance of an agent during a call, or debug the agent configuration.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -16574,7 +16694,7 @@ namespace AlibabaCloud.SDK.ICE20201109
         /// <description>
         /// <list type="bullet">
         /// <item><description><b>Feature description</b>: This operation queries the details of a specified agent instance.</description></item>
-        /// <item><description><b>Scenarios</b>: You can call this operation to obtain required data when you need to monitor or analyze the performance of an agent during a call, or debug the configuration effects of the agent.</description></item>
+        /// <item><description><b>Scenarios</b>: Call this operation to obtain the required data when you need to monitor or analyze the performance of an agent during a call, or debug the agent configuration.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -16624,7 +16744,7 @@ namespace AlibabaCloud.SDK.ICE20201109
         /// <description>
         /// <list type="bullet">
         /// <item><description><b>Feature description</b>: This operation queries the details of a specified agent instance.</description></item>
-        /// <item><description><b>Scenarios</b>: You can call this operation to obtain required data when you need to monitor or analyze the performance of an agent during a call, or debug the configuration effects of the agent.</description></item>
+        /// <item><description><b>Scenarios</b>: Call this operation to obtain the required data when you need to monitor or analyze the performance of an agent during a call, or debug the agent configuration.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -16650,7 +16770,7 @@ namespace AlibabaCloud.SDK.ICE20201109
         /// <description>
         /// <list type="bullet">
         /// <item><description><b>Feature description</b>: This operation queries the details of a specified agent instance.</description></item>
-        /// <item><description><b>Scenarios</b>: You can call this operation to obtain required data when you need to monitor or analyze the performance of an agent during a call, or debug the configuration effects of the agent.</description></item>
+        /// <item><description><b>Scenarios</b>: Call this operation to obtain the required data when you need to monitor or analyze the performance of an agent during a call, or debug the agent configuration.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -29345,14 +29465,14 @@ namespace AlibabaCloud.SDK.ICE20201109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of AI agent instances. You can retrieve all agent instances or those that meet specified conditions.</para>
+        /// <para>Queries a list of AI agent instances. You can retrieve all instances or filter them based on specified conditions.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries a list of AI agent instances based on a specified agent ID (<c>AIAgentId</c>), an optional time range (<c>StartTime</c> and <c>EndTime</c>), page size (<c>PageSize</c>), and page number (<c>PageNumber</c>). The response includes the status, runtime configuration, template configuration, user-defined data, and the download URL for the conversation call log of each instance.</para>
+        /// <para>This operation allows you to query a list of AI agent instances based on a specified agent ID (AIAgentId), and optional time range (StartTime and EndTime), page size (PageSize), and page number (PageNumber). The response includes the status, runtime configuration, template configuration, user-defined data, and the download URL for the conversation call log of each instance.</para>
         /// <remarks>
-        /// <para>Notice: Default values for pagination parameters: PageSize is 10 and PageNumber is 1.</notice></para>
+        /// <para>Notice: Default values for pagination parameters: PageSize is 10, and PageNumber is 1.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -29411,14 +29531,14 @@ namespace AlibabaCloud.SDK.ICE20201109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of AI agent instances. You can retrieve all agent instances or those that meet specified conditions.</para>
+        /// <para>Queries a list of AI agent instances. You can retrieve all instances or filter them based on specified conditions.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries a list of AI agent instances based on a specified agent ID (<c>AIAgentId</c>), an optional time range (<c>StartTime</c> and <c>EndTime</c>), page size (<c>PageSize</c>), and page number (<c>PageNumber</c>). The response includes the status, runtime configuration, template configuration, user-defined data, and the download URL for the conversation call log of each instance.</para>
+        /// <para>This operation allows you to query a list of AI agent instances based on a specified agent ID (AIAgentId), and optional time range (StartTime and EndTime), page size (PageSize), and page number (PageNumber). The response includes the status, runtime configuration, template configuration, user-defined data, and the download URL for the conversation call log of each instance.</para>
         /// <remarks>
-        /// <para>Notice: Default values for pagination parameters: PageSize is 10 and PageNumber is 1.</notice></para>
+        /// <para>Notice: Default values for pagination parameters: PageSize is 10, and PageNumber is 1.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -29477,14 +29597,14 @@ namespace AlibabaCloud.SDK.ICE20201109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of AI agent instances. You can retrieve all agent instances or those that meet specified conditions.</para>
+        /// <para>Queries a list of AI agent instances. You can retrieve all instances or filter them based on specified conditions.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries a list of AI agent instances based on a specified agent ID (<c>AIAgentId</c>), an optional time range (<c>StartTime</c> and <c>EndTime</c>), page size (<c>PageSize</c>), and page number (<c>PageNumber</c>). The response includes the status, runtime configuration, template configuration, user-defined data, and the download URL for the conversation call log of each instance.</para>
+        /// <para>This operation allows you to query a list of AI agent instances based on a specified agent ID (AIAgentId), and optional time range (StartTime and EndTime), page size (PageSize), and page number (PageNumber). The response includes the status, runtime configuration, template configuration, user-defined data, and the download URL for the conversation call log of each instance.</para>
         /// <remarks>
-        /// <para>Notice: Default values for pagination parameters: PageSize is 10 and PageNumber is 1.</notice></para>
+        /// <para>Notice: Default values for pagination parameters: PageSize is 10, and PageNumber is 1.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -29503,14 +29623,14 @@ namespace AlibabaCloud.SDK.ICE20201109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of AI agent instances. You can retrieve all agent instances or those that meet specified conditions.</para>
+        /// <para>Queries a list of AI agent instances. You can retrieve all instances or filter them based on specified conditions.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries a list of AI agent instances based on a specified agent ID (<c>AIAgentId</c>), an optional time range (<c>StartTime</c> and <c>EndTime</c>), page size (<c>PageSize</c>), and page number (<c>PageNumber</c>). The response includes the status, runtime configuration, template configuration, user-defined data, and the download URL for the conversation call log of each instance.</para>
+        /// <para>This operation allows you to query a list of AI agent instances based on a specified agent ID (AIAgentId), and optional time range (StartTime and EndTime), page size (PageSize), and page number (PageNumber). The response includes the status, runtime configuration, template configuration, user-defined data, and the download URL for the conversation call log of each instance.</para>
         /// <remarks>
-        /// <para>Notice: Default values for pagination parameters: PageSize is 10 and PageNumber is 1.</notice></para>
+        /// <para>Notice: Default values for pagination parameters: PageSize is 10, and PageNumber is 1.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -50347,8 +50467,8 @@ namespace AlibabaCloud.SDK.ICE20201109
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>During training, you can call the <a href="https://help.aliyun.com/document_detail/2384473.html">GetCustomizedVoiceJob - Query a voice cloning job</a> operation to check the job completion and training status.</description></item>
-        /// <item><description>This operation is an <a href="https://help.aliyun.com/document_detail/3027141.html">asynchronous operation</a>. After you submit the job, a job ID is returned. The job is not completed immediately and is queued for asynchronous execution in the background. You can call <a href="https://help.aliyun.com/document_detail/2384473.html">Query a voice cloning job</a> to query the job status and obtain the final result.</description></item>
+        /// <item><description>During training, you can call the <a href="https://help.aliyun.com/document_detail/2384473.html">GetCustomizedVoiceJob - Query voice cloning jobs</a> operation to check whether the current job is completed and obtain information such as the training status.</description></item>
+        /// <item><description>This operation is an <a href="https://help.aliyun.com/document_detail/3027141.html">asynchronous operation</a>. After you submit a job, a job ID is returned. The job is not completed at this point and enters the background queue for asynchronous execution. You can query the job status by calling <a href="https://help.aliyun.com/document_detail/2384473.html">Query voice cloning jobs</a> to obtain the final result.</description></item>
         /// <item><description>Note that each account supports a maximum of 30 cloned voices per region. Quota increases are not supported at this time.</description></item>
         /// </list>
         /// </description>
@@ -50414,8 +50534,8 @@ namespace AlibabaCloud.SDK.ICE20201109
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>During training, you can call the <a href="https://help.aliyun.com/document_detail/2384473.html">GetCustomizedVoiceJob - Query a voice cloning job</a> operation to check the job completion and training status.</description></item>
-        /// <item><description>This operation is an <a href="https://help.aliyun.com/document_detail/3027141.html">asynchronous operation</a>. After you submit the job, a job ID is returned. The job is not completed immediately and is queued for asynchronous execution in the background. You can call <a href="https://help.aliyun.com/document_detail/2384473.html">Query a voice cloning job</a> to query the job status and obtain the final result.</description></item>
+        /// <item><description>During training, you can call the <a href="https://help.aliyun.com/document_detail/2384473.html">GetCustomizedVoiceJob - Query voice cloning jobs</a> operation to check whether the current job is completed and obtain information such as the training status.</description></item>
+        /// <item><description>This operation is an <a href="https://help.aliyun.com/document_detail/3027141.html">asynchronous operation</a>. After you submit a job, a job ID is returned. The job is not completed at this point and enters the background queue for asynchronous execution. You can query the job status by calling <a href="https://help.aliyun.com/document_detail/2384473.html">Query voice cloning jobs</a> to obtain the final result.</description></item>
         /// <item><description>Note that each account supports a maximum of 30 cloned voices per region. Quota increases are not supported at this time.</description></item>
         /// </list>
         /// </description>
@@ -50481,8 +50601,8 @@ namespace AlibabaCloud.SDK.ICE20201109
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>During training, you can call the <a href="https://help.aliyun.com/document_detail/2384473.html">GetCustomizedVoiceJob - Query a voice cloning job</a> operation to check the job completion and training status.</description></item>
-        /// <item><description>This operation is an <a href="https://help.aliyun.com/document_detail/3027141.html">asynchronous operation</a>. After you submit the job, a job ID is returned. The job is not completed immediately and is queued for asynchronous execution in the background. You can call <a href="https://help.aliyun.com/document_detail/2384473.html">Query a voice cloning job</a> to query the job status and obtain the final result.</description></item>
+        /// <item><description>During training, you can call the <a href="https://help.aliyun.com/document_detail/2384473.html">GetCustomizedVoiceJob - Query voice cloning jobs</a> operation to check whether the current job is completed and obtain information such as the training status.</description></item>
+        /// <item><description>This operation is an <a href="https://help.aliyun.com/document_detail/3027141.html">asynchronous operation</a>. After you submit a job, a job ID is returned. The job is not completed at this point and enters the background queue for asynchronous execution. You can query the job status by calling <a href="https://help.aliyun.com/document_detail/2384473.html">Query voice cloning jobs</a> to obtain the final result.</description></item>
         /// <item><description>Note that each account supports a maximum of 30 cloned voices per region. Quota increases are not supported at this time.</description></item>
         /// </list>
         /// </description>
@@ -50508,8 +50628,8 @@ namespace AlibabaCloud.SDK.ICE20201109
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>During training, you can call the <a href="https://help.aliyun.com/document_detail/2384473.html">GetCustomizedVoiceJob - Query a voice cloning job</a> operation to check the job completion and training status.</description></item>
-        /// <item><description>This operation is an <a href="https://help.aliyun.com/document_detail/3027141.html">asynchronous operation</a>. After you submit the job, a job ID is returned. The job is not completed immediately and is queued for asynchronous execution in the background. You can call <a href="https://help.aliyun.com/document_detail/2384473.html">Query a voice cloning job</a> to query the job status and obtain the final result.</description></item>
+        /// <item><description>During training, you can call the <a href="https://help.aliyun.com/document_detail/2384473.html">GetCustomizedVoiceJob - Query voice cloning jobs</a> operation to check whether the current job is completed and obtain information such as the training status.</description></item>
+        /// <item><description>This operation is an <a href="https://help.aliyun.com/document_detail/3027141.html">asynchronous operation</a>. After you submit a job, a job ID is returned. The job is not completed at this point and enters the background queue for asynchronous execution. You can query the job status by calling <a href="https://help.aliyun.com/document_detail/2384473.html">Query voice cloning jobs</a> to obtain the final result.</description></item>
         /// <item><description>Note that each account supports a maximum of 30 cloned voices per region. Quota increases are not supported at this time.</description></item>
         /// </list>
         /// </description>

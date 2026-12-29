@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class ListAIAgentInstanceResponseBody : TeaModel {
         /// <summary>
-        /// <para>The list of agent instance structs.</para>
+        /// <para>The list of agent instances.</para>
         /// </summary>
         [NameInMap("Instances")]
         [Validation(Required=false)]
@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public AIAgentConfig AgentConfig { get; set; }
 
             /// <summary>
-            /// <para>The URL of the conversation call log file for the agent. The file contains the CallLog struct in JSON format.</para>
+            /// <para>The URL of the agent conversation call log file. The file contains the CallLog struct in JSON format.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="https://example.com/call_logs/12345.json">https://example.com/call_logs/12345.json</a></para>
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string CallLogUrl { get; set; }
 
             /// <summary>
-            /// <para>The runtime configuration required for the agent.</para>
+            /// <para>The configuration required for the agent runtime.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;VoiceChat&quot;:{&quot;AgentUserId&quot;:&quot;voice_agent_001&quot;,&quot;ChannelId&quot;:&quot;voice_channel_001&quot;,&quot;AuthToken&quot;:&quot;your_voice_chat_auth_token&quot;}}</para>
@@ -46,11 +46,11 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             /// <summary>
             /// <para>The instance status. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>Created: The call is initiated, but the connection between the two parties is not established.</para>
+            /// <item><description><para>Created: The call is initiated but the connection between both ends is not established.</para>
             /// </description></item>
-            /// <item><description><para>Executing: The call is being executed, and the connection between the two parties is established.</para>
+            /// <item><description><para>Executing: The call is in progress and the connection between both ends is established.</para>
             /// </description></item>
-            /// <item><description><para>Finished: The call is finished.</para>
+            /// <item><description><para>Finished: The call is ended.</para>
             /// </description></item>
             /// </list>
             /// 

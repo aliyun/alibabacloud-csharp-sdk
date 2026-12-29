@@ -32,9 +32,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         /// <summary>
         /// <para>The voice type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>Basic: Basic edition.</description></item>
-        /// <item><description>Standard: Standard edition.
-        /// Default value: Basic. If you do not specify this parameter, voices of the basic edition are queried.</description></item>
+        /// <item><description>Basic: Basic Edition.</description></item>
+        /// <item><description>Standard: Standard Edition.</description></item>
+        /// <item><description>CosyVoice: CosyVoice Edition.
+        /// Default value: Basic. If this parameter is not specified, voices of the Basic Edition are queried.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class Channel : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to enable access control.</para>
+        /// <para>Specifies whether access control is enabled.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -20,17 +20,19 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public bool? AccessPolicy { get; set; }
 
         /// <summary>
-        /// <para>The token for accessing the channel.</para>
+        /// <para>The authentication token for channel playback.
+        /// This field takes effect when access control is enabled (AccessPolicy is set to <b>true</b>). The token carried in the playback request must exactly match this field. Otherwise, authentication fails. If AccessPolicy is set to <b>false</b>, no validation is performed.
+        /// Limits: The value cannot be empty. It supports only uppercase and lowercase letters, digits, and the following characters: - . : + @ = % _. The length cannot exceed 64 characters.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxxxx</para>
+        /// <para>token-xxxxx</para>
         /// </summary>
         [NameInMap("AccessToken")]
         [Validation(Required=false)]
         public string AccessToken { get; set; }
 
         /// <summary>
-        /// <para>The ARN of the channel.</para>
+        /// <para>The ARN of the resource.</para>
         /// 
         /// <b>Example:</b>
         /// <para>acs:ims:mediaweaver:<regionId>:<userId>:channel/myChannel</para>
@@ -40,7 +42,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Arn { get; set; }
 
         /// <summary>
-        /// <para>The name of the channel.</para>
+        /// <para>The channel name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>MyChannel</para>
@@ -50,7 +52,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string ChannelName { get; set; }
 
         /// <summary>
-        /// <para>The tier of the channel.</para>
+        /// <para>The channel tier.</para>
         /// 
         /// <b>Example:</b>
         /// <para>basic</para>
@@ -60,7 +62,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string ChannelTier { get; set; }
 
         /// <summary>
-        /// <para>The source location of the filler slate.</para>
+        /// <para>The filler source location name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>MySourceLocation</para>
@@ -70,7 +72,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string FillerSourceLocationName { get; set; }
 
         /// <summary>
-        /// <para>The source name of the filler slate.</para>
+        /// <para>The filler source name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>MySource</para>
@@ -90,7 +92,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string GmtCreate { get; set; }
 
         /// <summary>
-        /// <para>The modification time.</para>
+        /// <para>The modification date.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2024-09-01T10:09Z</para>
@@ -100,14 +102,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string GmtModified { get; set; }
 
         /// <summary>
-        /// <para>The output configurations.</para>
+        /// <para>The output configuration list.</para>
         /// </summary>
         [NameInMap("OutPutConfigList")]
         [Validation(Required=false)]
         public List<ChannelOutPutConfigList> OutPutConfigList { get; set; }
         public class ChannelOutPutConfigList : TeaModel {
             /// <summary>
-            /// <para>The name of the channel.</para>
+            /// <para>The channel name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>MyChannel</para>
@@ -157,7 +159,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string PlaybackUrl { get; set; }
 
             /// <summary>
-            /// <para>The name of the source group.</para>
+            /// <para>The source group name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>group1</para>
@@ -179,7 +181,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string PlaybackMode { get; set; }
 
         /// <summary>
-        /// <para>The state of the channel.</para>
+        /// <para>The channel state.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>

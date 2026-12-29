@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class AddAdInsertionRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to pass through ad markers. Default value: OFF.</para>
+        /// <para>Specifies whether ad marker passthrough is enabled. Valid values: ON and OFF. Default value: OFF.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ON</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string AdMarkerPassthrough { get; set; }
 
         /// <summary>
-        /// <para>The URL of the ad decision server. The URL supports the HTTP and HTTPS protocols. It can be up to 2,048 characters in length.</para>
+        /// <para>The ad decision server URL. It supports the HTTP and HTTPS protocols and can be up to 2,048 characters in length.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string AdsUrl { get; set; }
 
         /// <summary>
-        /// <para>The CDN prefix for ad segments. The URL supports the HTTP and HTTPS protocols. It can be up to 512 characters in length.</para>
+        /// <para>The CDN prefix for ad segments. It supports the HTTP and HTTPS protocols and can be up to 512 characters in length.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="http://cdn.com/">http://cdn.com/</a></para>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string CdnAdSegmentUrlPrefix { get; set; }
 
         /// <summary>
-        /// <para>The CDN prefix for video content segments. The URL supports the HTTP and HTTPS protocols. It can be up to 512 characters in length.</para>
+        /// <para>The CDN prefix for video content segments. It supports the HTTP and HTTPS protocols and can be up to 512 characters in length.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="http://cdn.com/">http://cdn.com/</a></para>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string CdnContentSegmentUrlPrefix { get; set; }
 
         /// <summary>
-        /// <para>The client token that is used to ensure idempotence. The token must be unique for each request to prevent duplicate submissions. It can be up to 200 characters in length.</para>
+        /// <para>The client token that is used to ensure idempotency. Each submission must use a unique token to prevent duplicate form submissions. It can be up to 200 characters in length.</para>
         /// 
         /// <b>Example:</b>
         /// <para><b><b>0311a423d11a5f7dee713535</b></b></para>
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>The dynamic configuration aliases. The value is a JSON string. You can add up to 20 player_params.{name} entries. The name part can be up to 150 characters in length. Under each player_params.xxx, you can add up to 50 key-value pairs. The key can be up to 150 characters in length, and the value can be up to 500 characters in length. Example:
+        /// <para>The dynamic configuration aliases. This parameter is a JSON string. You can add up to 20 player_params.{name} entries. The name part can be up to 150 characters in length. Under each player_params.xxx, you can add up to 50 key-value pairs. The key can be up to 150 characters in length, and the value can be up to 500 characters in length. Example:
         /// {
         ///   &quot;player_params.{name}&quot;: {
         ///     &quot;{key}&quot;: &quot;{value}&quot;
@@ -76,7 +76,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string ConfigAliases { get; set; }
 
         /// <summary>
-        /// <para>The prefix of the content URL. The URL supports the HTTP and HTTPS protocols. It can be up to 512 characters in length.</para>
+        /// <para>The content URL prefix. It supports the HTTP and HTTPS protocols and can be up to 512 characters in length.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string ContentUrlPrefix { get; set; }
 
         /// <summary>
-        /// <para>The name of the configuration. The name must be unique within the same account. It can be up to 128 characters in length and must match the regular expression [A-Za-z0-9_-]+.</para>
+        /// <para>The configuration name. The name must be unique within the same account. It can be up to 128 characters in length and can contain only letters, digits, underscores (_), and hyphens (-).</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -98,7 +98,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The personalization threshold. Unit: seconds. Default value: 8.</para>
+        /// <para>The personalization configuration threshold. Unit: seconds. Default value: 8.</para>
         /// 
         /// <b>Example:</b>
         /// <para>5</para>
@@ -108,7 +108,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public int? PersonalizationThreshold { get; set; }
 
         /// <summary>
-        /// <para>The URL of the slate ad. The URL supports the HTTP and HTTPS protocols and only MP4 files (.mp4). It can be up to 2,048 characters in length.</para>
+        /// <para>The slate ad URL. It supports the HTTP and HTTPS protocols and only MP4 files (.mp4). It can be up to 2,048 characters in length.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="http://storage.com/slate1.mp4">http://storage.com/slate1.mp4</a></para>

@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public AIAgentConfig AgentConfig { get; set; }
 
             /// <summary>
-            /// <para>The PSTN call details. This parameter may be empty if the call has not ended.</para>
+            /// <para>The PSTN call details. This may be empty if the call has not ended.</para>
             /// </summary>
             [NameInMap("CallInfo")]
             [Validation(Required=false)]
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string GmtCreate { get; set; }
 
             /// <summary>
-            /// <para>The modification time (UTC).</para>
+            /// <para>The update time (UTC).</para>
             /// 
             /// <b>Example:</b>
             /// <para>2025-07-18T06:40:12.000+00:00</para>
@@ -81,7 +81,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string SessionId { get; set; }
 
             /// <summary>
-            /// <para>The status of the agent instance, such as Finished and Executing.</para>
+            /// <para>The status of the agent instance, such as Finished or Executing.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Finished</para>

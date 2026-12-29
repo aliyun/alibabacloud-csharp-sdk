@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public AddAdInsertionResponseBodyConfig Config { get; set; }
         public class AddAdInsertionResponseBodyConfig : TeaModel {
             /// <summary>
-            /// <para>Indicates whether ad markers are passed through.</para>
+            /// <para>Indicates whether ad marker passthrough is enabled.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ON</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string AdMarkerPassthrough { get; set; }
 
             /// <summary>
-            /// <para>The URL of the ad decision server.</para>
+            /// <para>The ad decision server URL.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="http://ads.com/ad1?param1=%5Bpalyer_params.p1%5D">http://ads.com/ad1?param1=[palyer_params.p1]</a></para>
@@ -76,7 +76,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string ConfigAliases { get; set; }
 
             /// <summary>
-            /// <para>The prefix of the content URL.</para>
+            /// <para>The content URL prefix.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="https://source.com/">https://source.com/</a></para>
@@ -86,7 +86,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string ContentUrlPrefix { get; set; }
 
             /// <summary>
-            /// <para>The time when the configuration was created. The time follows the ISO 8601 standard and is in UTC (ending with Z).</para>
+            /// <para>The creation time. The time follows the ISO 8601 standard and is displayed in UTC (ending with Z).</para>
             /// 
             /// <b>Example:</b>
             /// <para>2024-06-13T08:26:09Z</para>
@@ -96,7 +96,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The time when the configuration was last modified.</para>
+            /// <para>The last modified time.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2024-06-13T08:26:09Z</para>
@@ -139,7 +139,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The personalization threshold.</para>
+            /// <para>The personalization configuration threshold.</para>
             /// 
             /// <b>Example:</b>
             /// <para>5</para>
@@ -149,7 +149,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public int? PersonalizationThreshold { get; set; }
 
             /// <summary>
-            /// <para>The URL of the slate ad.</para>
+            /// <para>The slate ad URL.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="http://storage.com/slate1.mp4">http://storage.com/slate1.mp4</a></para>

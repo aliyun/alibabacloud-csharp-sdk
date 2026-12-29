@@ -26,7 +26,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 /// <summary>
                 /// <para>The time when the task was created.</para>
                 /// <list type="bullet">
-                /// <item><description>The time is in UTC.</description></item>
+                /// <item><description>The time is displayed in UTC.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -96,12 +96,12 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string Scenario { get; set; }
 
                 /// <summary>
-                /// <para>The task status. Valid values:</para>
+                /// <para>The status of the task. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description>Initialization: Initialized.</description></item>
-                /// <item><description>AudioDetecting: Audio detection in progress.</description></item>
-                /// <item><description>PreTraining: Submitted and pending training.</description></item>
-                /// <item><description>Training: Training in progress.</description></item>
+                /// <item><description>AudioDetecting: Detecting audio.</description></item>
+                /// <item><description>PreTraining: Submitted for training and pending.</description></item>
+                /// <item><description>Training: Training.</description></item>
                 /// <item><description>Success: Training succeeded.</description></item>
                 /// <item><description>Fail: Training failed.</description></item>
                 /// </list>
@@ -114,10 +114,11 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string Status { get; set; }
 
                 /// <summary>
-                /// <para>The voice type. Valid values:</para>
+                /// <para>The type of the voice. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description>Basic: Basic Edition.</description></item>
                 /// <item><description>Standard: Standard Edition.</description></item>
+                /// <item><description>CosyVoice: CosyVoice Edition.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -166,7 +167,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             }
 
             /// <summary>
-            /// <para>The total number of records.</para>
+            /// <para>The total number of entries.</para>
             /// 
             /// <b>Example:</b>
             /// <para>271</para>
@@ -188,7 +189,11 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the operation is successful. Valid values: true: Successful. false: Failed.</para>
+        /// <para>Indicates whether the operation is successful. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>true: Successful.</description></item>
+        /// <item><description>false: Failed.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

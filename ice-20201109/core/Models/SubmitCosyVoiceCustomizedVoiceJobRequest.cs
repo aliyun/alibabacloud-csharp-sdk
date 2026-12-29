@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class SubmitCosyVoiceCustomizedVoiceJobRequest : TeaModel {
         /// <summary>
-        /// <para>The media asset ID of the audio material for training. Currently, only one audio material is supported for training.</para>
+        /// <para>The media asset ID of the voice training material. Currently, only one audio material is supported for training.</para>
         /// 
         /// <b>Example:</b>
         /// <para><b><b>571c704445f9a0ee011406c2</b></b></para>
@@ -20,13 +20,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Audios { get; set; }
 
         /// <summary>
-        /// <para>The sample audio output URL.  </para>
-        /// <list type="bullet">
-        /// <item><description>If you specify this parameter, a sample audio file is generated at the specified OSS URL after the training job succeeds.  <remarks>
-        /// <para>Notice: The URL must be a valid public OSS URL under your account.</notice></para>
-        /// </remarks>
-        /// </description></item>
-        /// </list>
+        /// <para><b>[Deprecated]</b> This field is no longer valid and does not need to be specified. To preview the voice, initiate a text-to-speech (TTS) synthesis task.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="https://your-bucket.oss-cn-shanghai.aliyuncs.com/demo.MP3">https://your-bucket.oss-cn-shanghai.aliyuncs.com/demo.MP3</a></para>
@@ -38,8 +32,8 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         /// <summary>
         /// <para>The gender. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>female: Female.</description></item>
-        /// <item><description>male: Male.</description></item>
+        /// <item><description>female: female</description></item>
+        /// <item><description>male: male</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

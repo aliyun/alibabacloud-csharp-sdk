@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class ListCustomizedVoicesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The returned result.</para>
+        /// <para>The returned data.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public List<ListCustomizedVoicesResponseBodyDataCustomizedVoiceList> CustomizedVoiceList { get; set; }
             public class ListCustomizedVoicesResponseBodyDataCustomizedVoiceList : TeaModel {
                 /// <summary>
-                /// <para>The ID of the demo audio media asset.</para>
+                /// <para>The media asset ID of the demo audio.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para><b><b>4d5e829d498aaf966b119348</b></b></para>
@@ -75,8 +75,9 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 /// <summary>
                 /// <para>The voice type. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>Basic: Basic edition.</description></item>
-                /// <item><description>Standard: Standard edition.</description></item>
+                /// <item><description>Basic: Basic Edition.</description></item>
+                /// <item><description>Standard: Standard Edition.</description></item>
+                /// <item><description>CosyVoice: CosyVoice Edition.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -119,7 +120,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             }
 
             /// <summary>
-            /// <para>The total number of entries.</para>
+            /// <para>The total number of records.</para>
             /// 
             /// <b>Example:</b>
             /// <para>41</para>

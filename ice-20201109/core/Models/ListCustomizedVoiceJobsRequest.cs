@@ -30,13 +30,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The type (edition) of the voice cloning task. Valid values:</para>
+        /// <para>The type of the voice cloning task. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>Basic: Basic Edition.</description></item>
         /// <item><description>Standard: Standard Edition.</description></item>
+        /// <item><description>CosyVoice: CosyVoice Edition.</description></item>
         /// </list>
         /// <remarks>
-        /// <para>Notice: If you leave this parameter empty, Basic Edition tasks are queried by default.</para>
+        /// <para>Notice: If you do not specify this parameter, Basic Edition tasks are queried by default.</notice></para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
