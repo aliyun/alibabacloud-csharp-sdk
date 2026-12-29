@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
 {
     public class ListModelCardsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The response status code.</para>
+        /// <para>The response status code. Returns OK when the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Ok</para>
@@ -20,21 +20,21 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The response data.</para>
+        /// <para>The response data, which contains the list of model cards.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
         public List<ListModelCardsResponseBodyData> Data { get; set; }
         public class ListModelCardsResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The list of available paths for the model card. Each element consists of the path and type members. The API definition does not specify the criteria for availability.</para>
+            /// <para>The list of available paths for the model card. Each element consists of the path and type members. The API definition does not specify the criteria for determining availability.</para>
             /// </summary>
             [NameInMap("availablePaths")]
             [Validation(Required=false)]
             public List<ListModelCardsResponseBodyDataAvailablePaths> AvailablePaths { get; set; }
             public class ListModelCardsResponseBodyDataAvailablePaths : TeaModel {
                 /// <summary>
-                /// <para>Specifies /v1/chat/completions only when converting new Messages.</para>
+                /// <para>Specify /v1/chat/completions only when converting to the new Messages format.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>/v1/chat/completions</para>
@@ -54,10 +54,10 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public string Path { get; set; }
 
                 /// <summary>
-                /// <para>The type identifier of the available paths record. The set of valid values is not declared in the API definition.</para>
+                /// <para>The type identifier of the available path record. The set of valid values is not declared in the API definition.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>type-xxxxxxxx</para>
+                /// <para>OpenAICompatible</para>
                 /// </summary>
                 [NameInMap("type")]
                 [Validation(Required=false)]
@@ -66,7 +66,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             }
 
             /// <summary>
-            /// <para>The endpoint declaration version. The default value or 1 follows the original rules, and 2 uses the confirmed invocation method.</para>
+            /// <para>The endpoint declaration version. A default value or 1 follows the original rules, and 2 uses the confirmed invocation method.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -96,7 +96,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 /// <para>The description text of the model card.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>The sample description text of the model card</para>
+                /// <para>Sample description text for the model card</para>
                 /// </summary>
                 [NameInMap("description")]
                 [Validation(Required=false)]
@@ -105,7 +105,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             }
 
             /// <summary>
-            /// <para>The model name.</para>
+            /// <para>The model name, such as qwen-plus.</para>
             /// 
             /// <b>Example:</b>
             /// <para>qwen-plus</para>
@@ -138,14 +138,14 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             /// <para>The model provider identifier corresponding to the model card.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>provider-xxxxxxxx</para>
+            /// <para>qwen</para>
             /// </summary>
             [NameInMap("provider")]
             [Validation(Required=false)]
             public string Provider { get; set; }
 
             /// <summary>
-            /// <para>The list of snapshots for the model card. The array items are mapping structures with undeclared members. The API definition does not specify the snapshot content and generation rules.</para>
+            /// <para>The list of snapshots for the model card. Array items are mapping structures with undeclared members. The API definition does not specify the snapshot content and generation rules.</para>
             /// </summary>
             [NameInMap("snapshots")]
             [Validation(Required=false)]
@@ -155,7 +155,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             /// <para>The source identifier of the model card. The set of valid values is not declared in the API definition.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>source-xxxxxxxx</para>
+            /// <para>user</para>
             /// </summary>
             [NameInMap("source")]
             [Validation(Required=false)]
@@ -164,7 +164,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         }
 
         /// <summary>
-        /// <para>The response message.</para>
+        /// <para>The response message that describes the request processing result.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>
@@ -174,7 +174,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The request ID used to track the call.</para>
         /// 
         /// <b>Example:</b>
         /// <para>393E2630-DBE7-5221-AB35-9E740675491A</para>

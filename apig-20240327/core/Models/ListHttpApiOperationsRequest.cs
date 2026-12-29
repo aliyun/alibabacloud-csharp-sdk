@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
 {
     public class ListHttpApiOperationsRequest : TeaModel {
         /// <summary>
-        /// <para>Filters the API operations by a specific consumer authorization rule ID. The API operations in the response include only authorized API operations.</para>
+        /// <para>The ID of the consumer authorization rule used to filter API operations. The response only includes authorized API operations.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cas-xxx</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public bool? ForDeploy { get; set; }
 
         /// <summary>
-        /// <para>The gateway ID used for filtering.</para>
+        /// <para>The ID of the gateway used to filter API operations.</para>
         /// 
         /// <b>Example:</b>
         /// <para>gw-001</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string GatewayId { get; set; }
 
         /// <summary>
-        /// <para>The request method used to filter API operations.</para>
+        /// <para>The HTTP method used to filter API operations.</para>
         /// 
         /// <b>Example:</b>
         /// <para>GET</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The name prefix used to search for API operations.</para>
+        /// <para>The name prefix used to filter API operations.</para>
         /// 
         /// <b>Example:</b>
         /// <para>GetUser</para>
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The path prefix used to search for API operations.</para>
+        /// <para>The path prefix used to filter API operations.</para>
         /// 
         /// <b>Example:</b>
         /// <para>/v1</para>
@@ -112,7 +112,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         /// <term><b>Obsolete</b></term>
         /// 
         /// <summary>
-        /// <para>Includes the authorization rules of a specified consumer in a specified environment in the response for each API operation. You must also specify the withConsumerInfoById field.</para>
+        /// <para>The environment ID. The response includes the authorization rules of the specified consumer in this environment for each API operation. You must also specify the withConsumerInfoById parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>env-xxx</para>
@@ -123,7 +123,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string WithConsumerInEnvironmentId { get; set; }
 
         /// <summary>
-        /// <para>Includes the authorization rules of a specified consumer in a specified environment in the response for each API operation. You must also specify the withConsumerInEnvironmentId field.</para>
+        /// <para>The consumer ID. The response includes the authorization rules of this consumer in the specified environment for each API operation. You must also specify the withConsumerInEnvironmentId parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cs-xxx</para>
@@ -133,7 +133,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string WithConsumerInfoById { get; set; }
 
         /// <summary>
-        /// <para>The plug-in ID used to retrieve the plug-in release information.</para>
+        /// <para>The ID of the plugin used to retrieve plugin publication information.</para>
         /// 
         /// <b>Example:</b>
         /// <para>pl-xxx</para>

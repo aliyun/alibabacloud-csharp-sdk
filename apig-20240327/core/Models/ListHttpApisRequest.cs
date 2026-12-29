@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string GatewayType { get; set; }
 
         /// <summary>
-        /// <para>The search keyword. Supports fuzzy match by API name or exact match by API ID.</para>
+        /// <para>The search keyword. Fuzzy search by API name and exact search by API ID are supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test-</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string Keyword { get; set; }
 
         /// <summary>
-        /// <para>The name used for exact match.</para>
+        /// <para>The API name for exact search.</para>
         /// 
         /// <b>Example:</b>
         /// <para>login</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string ResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>The types of the HTTP APIs. You can specify multiple types separated by commas (,). Valid values:</para>
+        /// <para>The type of the HTTP API. You can specify multiple types separated by commas (,). Valid values:</para>
         /// <list type="bullet">
         /// <item><description>Http</description></item>
         /// <item><description>Rest</description></item>
@@ -96,7 +96,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string Types { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to return the API information published to the specified environment.</para>
+        /// <para>Specifies whether to return the information of APIs published to the specified environment.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -108,7 +108,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         /// <term><b>Obsolete</b></term>
         /// 
         /// <summary>
-        /// <para>Specifies whether to include consumer authentication policy information in the specified environment ID for each API in the response.</para>
+        /// <para>The consumer authentication policy information under the specified environment ID is included in the information of each API in the response.</para>
         /// 
         /// <b>Example:</b>
         /// <para>env-xxx</para>
@@ -129,7 +129,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public bool? WithAuthPolicyList { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to include the list of authorization rules for the specified consumer ID for each API in the response.</para>
+        /// <para>The list of authorization rules for the specified consumer ID is included in the information of each API in the response.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cs-xxx</para>
@@ -139,7 +139,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string WithConsumerInfoById { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to include the environment context.</para>
+        /// <para>The environment context.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -162,7 +162,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string WithEnvironmentInfoById { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to include Ingress information.</para>
+        /// <para>Specifies whether to include ingress information.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -172,7 +172,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public bool? WithIngressInfo { get; set; }
 
         /// <summary>
-        /// <para>The ID of the plug-in used to retrieve the plug-in publication information.</para>
+        /// <para>The plugin ID. The plugin release information is retrieved based on this plugin ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>pl-ct9qn3um1hktue8dqol0</para>

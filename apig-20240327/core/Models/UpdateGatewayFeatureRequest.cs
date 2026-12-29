@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
 {
     public class UpdateGatewayFeatureRequest : TeaModel {
         /// <summary>
-        /// <para>The parameter value.</para>
+        /// <para>The configuration value. The model-card-default-currency parameter supports CNY or USD. After it is set, it only affects subsequently created model cards.</para>
         /// 
         /// <b>Example:</b>
         /// <para>&quot;true&quot;</para>

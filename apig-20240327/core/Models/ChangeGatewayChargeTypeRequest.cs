@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
 {
     public class ChangeGatewayChargeTypeRequest : TeaModel {
         /// <summary>
-        /// <para>The target billing method. Only PREPAY is supported. The subscription period is fixed at one month and auto-renewal is disabled.</para>
+        /// <para>The target billing method. Only PREPAY is supported. The subscription is fixed for one month and auto-renewal is disabled.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public GetGatewayQuotaRuleSubjectUsageResponseBodyData Data { get; set; }
         public class GetGatewayQuotaRuleSubjectUsageResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The total number of cached tokens consumed.</para>
+            /// <para>The total cached token consumption.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public double? CachedAmountDecimal { get; set; }
 
             /// <summary>
-            /// <para>The paginated consumption details.</para>
+            /// <para>The pagination of consumption details.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;totalSize&quot;:100}</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public List<GetGatewayQuotaRuleSubjectUsageResponseBodyDataDetailsItems> Items { get; set; }
                 public class GetGatewayQuotaRuleSubjectUsageResponseBodyDataDetailsItems : TeaModel {
                     /// <summary>
-                    /// <para>The number of cached tokens consumed.</para>
+                    /// <para>The cached token consumption.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>10</para>
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                     public string Consumer { get; set; }
 
                     /// <summary>
-                    /// <para>The number of input tokens consumed.</para>
+                    /// <para>The input token consumption.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>120</para>
@@ -130,7 +130,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                     public string Model { get; set; }
 
                     /// <summary>
-                    /// <para>The ID of the executed model card.</para>
+                    /// <para>The ID of the model card that is actually executed.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>msc-d00000000000000000000</para>
@@ -140,7 +140,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                     public string ModelCardId { get; set; }
 
                     /// <summary>
-                    /// <para>The ID of the model source at execution. This field is empty for legacy records.</para>
+                    /// <para>The ID of the model source during execution. This field is empty for legacy records.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>ms-d00000000000000000000</para>
@@ -150,7 +150,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                     public string ModelSourceId { get; set; }
 
                     /// <summary>
-                    /// <para>The snapshot of the model source name at execution.</para>
+                    /// <para>The snapshot of the model source name during execution.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>Model Studio model source</para>
@@ -160,7 +160,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                     public string ModelSourceName { get; set; }
 
                     /// <summary>
-                    /// <para>The number of output tokens consumed.</para>
+                    /// <para>The output token consumption.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>80</para>
@@ -190,7 +190,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                     public string RequestId { get; set; }
 
                     /// <summary>
-                    /// <para>The ID of the executed service.</para>
+                    /// <para>The ID of the service that is actually executed.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>svc-d00000000000000000000</para>
@@ -242,7 +242,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public int? PageNumber { get; set; }
 
                 /// <summary>
-                /// <para>The current page size.</para>
+                /// <para>The number of entries per page.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>10</para>
@@ -264,7 +264,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             }
 
             /// <summary>
-            /// <para>The total number of input tokens consumed.</para>
+            /// <para>The total input token consumption.</para>
             /// 
             /// <b>Example:</b>
             /// <para>300</para>
@@ -284,7 +284,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public double? InputAmountDecimal { get; set; }
 
             /// <summary>
-            /// <para>The total number of output tokens consumed.</para>
+            /// <para>The total output token consumption.</para>
             /// 
             /// <b>Example:</b>
             /// <para>180</para>
@@ -304,7 +304,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public double? OutputAmountDecimal { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the quota is exceeded.</para>
+            /// <para>Specifies whether the limit is exceeded.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -314,7 +314,254 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public bool? OverLimit { get; set; }
 
             /// <summary>
-            /// <para>The quota dimension. Valid values: token or credit.</para>
+            /// <para>The current bound period credit usage and one-time top-up conditions. This field is not returned for token rules.</para>
+            /// </summary>
+            [NameInMap("periodCredit")]
+            [Validation(Required=false)]
+            public GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCredit PeriodCredit { get; set; }
+            public class GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCredit : TeaModel {
+                /// <summary>
+                /// <para>The sum of the remaining base quota and the remaining top-up package quota for this rule, in credits. This field is not returned when the value cannot be confirmed. A missing field does not indicate 0.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>11.6</para>
+                /// </summary>
+                [NameInMap("available")]
+                [Validation(Required=false)]
+                public string Available { get; set; }
+
+                /// <summary>
+                /// <para>The base quota and its usage for the current period, excluding the usage covered by the top-up package.</para>
+                /// </summary>
+                [NameInMap("base")]
+                [Validation(Required=false)]
+                public GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditBase Base { get; set; }
+                public class GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditBase : TeaModel {
+                    /// <summary>
+                    /// <para>The amount by which the base usage exceeds the base quota, in credits. The value is 0 if there is no overage.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>0</para>
+                    /// </summary>
+                    [NameInMap("overage")]
+                    [Validation(Required=false)]
+                    public string Overage { get; set; }
+
+                    /// <summary>
+                    /// <para>The base quota configured for the period rule, in credits, excluding the top-up package quota.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>50</para>
+                    /// </summary>
+                    [NameInMap("quota")]
+                    [Validation(Required=false)]
+                    public string Quota { get; set; }
+
+                    /// <summary>
+                    /// <para>The remaining amount of the base quota, in credits. The value is 0 if the quota is exhausted or exceeded.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>0</para>
+                    /// </summary>
+                    [NameInMap("remaining")]
+                    [Validation(Required=false)]
+                    public string Remaining { get; set; }
+
+                    /// <summary>
+                    /// <para>The actual credit usage covered by the base quota in the current period, including the overage of the base quota.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>50</para>
+                    /// </summary>
+                    [NameInMap("used")]
+                    [Validation(Required=false)]
+                    public string Used { get; set; }
+
+                }
+
+                /// <summary>
+                /// <para>Indicates whether the current gateway and binding are eligible for a top-up.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>true</para>
+                /// </summary>
+                [NameInMap("canRecharge")]
+                [Validation(Required=false)]
+                public bool? CanRecharge { get; set; }
+
+                /// <summary>
+                /// <para>The configuration and usage of the top-up package for the current period. This field is not returned if there is no active package.</para>
+                /// </summary>
+                [NameInMap("package")]
+                [Validation(Required=false)]
+                public GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditPackage Package { get; set; }
+                public class GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditPackage : TeaModel {
+                    /// <summary>
+                    /// <para>The cumulative configured quota accepted for the top-up package, which may include top-ups that are not yet confirmed and delivered.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>70</para>
+                    /// </summary>
+                    [NameInMap("configuredQuota")]
+                    [Validation(Required=false)]
+                    public string ConfiguredQuota { get; set; }
+
+                    /// <summary>
+                    /// <para>The amount by which the top-up package usage exceeds the confirmed quota, in credits. The value is 0 if there is no overage.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>0</para>
+                    /// </summary>
+                    [NameInMap("overage")]
+                    [Validation(Required=false)]
+                    public string Overage { get; set; }
+
+                    /// <summary>
+                    /// <para>The confirmed and delivered quota of the top-up package, in credits. If a subsequent top-up is pending confirmation, the previously confirmed quota is displayed. This field may not be returned if the initial top-up or reset is not yet confirmed.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>50</para>
+                    /// </summary>
+                    [NameInMap("quota")]
+                    [Validation(Required=false)]
+                    public string Quota { get; set; }
+
+                    /// <summary>
+                    /// <para>The remaining quota of the top-up package, in credits. The value is 0 if the quota is exhausted or exceeded.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>11.6</para>
+                    /// </summary>
+                    [NameInMap("remaining")]
+                    [Validation(Required=false)]
+                    public string Remaining { get; set; }
+
+                    /// <summary>
+                    /// <para>The start time of the top-up package. The value is a UNIX timestamp in seconds. It is recorded during the initial top-up, remains unchanged for subsequent top-ups, and is updated to the reset time when a reset and period switch occur.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>1797314400</para>
+                    /// </summary>
+                    [NameInMap("startTime")]
+                    [Validation(Required=false)]
+                    public long? StartTime { get; set; }
+
+                    /// <summary>
+                    /// <para>The delivery status of the top-up package configuration. Valid values: Pending (to be delivered), Unknown (result to be verified), and Effective (confirmed and delivered).</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>Pending</para>
+                    /// </summary>
+                    [NameInMap("status")]
+                    [Validation(Required=false)]
+                    public string Status { get; set; }
+
+                    /// <summary>
+                    /// <para>The actual credit usage covered by the top-up package in the current period, including the amount that exceeds the top-up package quota.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>38.4</para>
+                    /// </summary>
+                    [NameInMap("used")]
+                    [Validation(Required=false)]
+                    public string Used { get; set; }
+
+                }
+
+                /// <summary>
+                /// <para>Indicates whether the current top-up package has an accepted top-up operation that is not yet confirmed and delivered.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>false</para>
+                /// </summary>
+                [NameInMap("pendingRecharge")]
+                [Validation(Required=false)]
+                public bool? PendingRecharge { get; set; }
+
+                /// <summary>
+                /// <para>The period type. Valid values: day, week, and month.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>day</para>
+                /// </summary>
+                [NameInMap("periodType")]
+                [Validation(Required=false)]
+                public string PeriodType { get; set; }
+
+                /// <summary>
+                /// <para>The validation value that identifies the current binding and metering period. Pass this value as-is in the top-up request to lock the top-up target.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>opaque-window-context</para>
+                /// </summary>
+                [NameInMap("rechargeContext")]
+                [Validation(Required=false)]
+                public string RechargeContext { get; set; }
+
+                /// <summary>
+                /// <para>The time zone used by the rule.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>UTC+8</para>
+                /// </summary>
+                [NameInMap("timezone")]
+                [Validation(Required=false)]
+                public string Timezone { get; set; }
+
+                /// <summary>
+                /// <para>The total amount of credits actually consumed in the current period, including the usage and overage covered by the base quota and the top-up package.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>88.4</para>
+                /// </summary>
+                [NameInMap("totalUsed")]
+                [Validation(Required=false)]
+                public string TotalUsed { get; set; }
+
+                /// <summary>
+                /// <para>The usage status. If the usage data is abnormal, such as a format error, Invalid is returned. In this case, available is not returned, and canRecharge is false. This field is not returned when the usage is normal.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>Invalid</para>
+                /// </summary>
+                [NameInMap("usageStatus")]
+                [Validation(Required=false)]
+                public string UsageStatus { get; set; }
+
+                /// <summary>
+                /// <para>The period alignment method. Valid values: calendar for natural periods and epoch for custom periods.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>calendar</para>
+                /// </summary>
+                [NameInMap("windowAlignment")]
+                [Validation(Required=false)]
+                public string WindowAlignment { get; set; }
+
+                /// <summary>
+                /// <para>The end time of the metering period. The value is a UNIX timestamp in seconds. The top-up package expires at this time.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>1797350400</para>
+                /// </summary>
+                [NameInMap("windowEnd")]
+                [Validation(Required=false)]
+                public long? WindowEnd { get; set; }
+
+                /// <summary>
+                /// <para>The start time of the metering period. The value is a UNIX timestamp in seconds.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>1797264000</para>
+                /// </summary>
+                [NameInMap("windowStart")]
+                [Validation(Required=false)]
+                public long? WindowStart { get; set; }
+
+            }
+
+            /// <summary>
+            /// <para>The quota dimension. Valid values: token and credit.</para>
             /// 
             /// <b>Example:</b>
             /// <para>token</para>
@@ -324,7 +571,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string QuotaDimension { get; set; }
 
             /// <summary>
-            /// <para>The subject type. Valid values: consumer or consumer_group.</para>
+            /// <para>The subject type. Valid values: consumer and consumer_group.</para>
             /// 
             /// <b>Example:</b>
             /// <para>consumer_group</para>
