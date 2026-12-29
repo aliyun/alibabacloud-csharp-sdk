@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
 {
     public class GetStackTriggerResultResponseBody : TeaModel {
         /// <summary>
-        /// <para>The unique identifier of the request. It is used for troubleshooting.</para>
+        /// <para>The unique identifier of the request, which is used for troubleshooting.</para>
         /// 
         /// <b>Example:</b>
         /// <para>B39B62C5-3A20-5AA3-8A1C-DBCFD50C9142</para>
@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The execution results of the specified stack in this trigger operation.</para>
+        /// <para>The execution results of the specified stack in the current trigger operation.</para>
         /// </summary>
         [NameInMap("stackResult")]
         [Validation(Required=false)]
         public GetStackTriggerResultResponseBodyStackResult StackResult { get; set; }
         public class GetStackTriggerResultResponseBodyStackResult : TeaModel {
             /// <summary>
-            /// <para>The list of deployment details for the current stack. This list may be empty if deployment records have not been generated.</para>
+            /// <para>The list of deployment details for the current stack. This list may be empty if the deployment records have not been generated.</para>
             /// </summary>
             [NameInMap("deployments")]
             [Validation(Required=false)]
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
                 public string Status { get; set; }
 
                 /// <summary>
-                /// <para>The URL to view the execution details of the deployment.</para>
+                /// <para>The URL used to view the execution details of the deployment.</para>
                 /// </summary>
                 [NameInMap("url")]
                 [Validation(Required=false)]
@@ -73,7 +73,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
             }
 
             /// <summary>
-            /// <para>The error code returned when the execution of the current stack fails. For example, <c>StackDeployment.NotFound</c> may be returned if no deployment record is found.</para>
+            /// <para>The error code returned when the execution of the current stack fails. For example, <c>StackDeployment.NotFound</c> may be returned if no deployment records are found.</para>
             /// 
             /// <b>Example:</b>
             /// <para>StackDeployment.NotFound</para>
@@ -83,7 +83,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
             public string ErrorCode { get; set; }
 
             /// <summary>
-            /// <para>The description of the execution result of the current stack. If the execution fails, you can troubleshoot the issue based on the error code and deployment details.</para>
+            /// <para>The description of the execution results for the current stack. If the execution fails, you can troubleshoot the cause by checking the error code and deployment details.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Stack execution failed</para>
@@ -113,7 +113,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
             public string StackName { get; set; }
 
             /// <summary>
-            /// <para>The execution status of the current stack. For example, <c>Waiting</c> indicates that the execution is pending, <c>Deploying</c> indicates that the execution is in progress, <c>Deployed</c> indicates that the current operation is completed, and <c>Errored</c> indicates that the execution failed. <c>Deployed</c> may also be returned when a plan is completed. Refer to the deployment details to determine whether the resource changes have been applied.</para>
+            /// <para>The execution status of the current stack. For example, <c>Waiting</c> indicates that the execution is pending, <c>Deploying</c> indicates that the execution is in progress, <c>Deployed</c> indicates that the current operation is complete, and <c>Errored</c> indicates that the execution failed. <c>Deployed</c> may also be returned when a plan is complete. Check the deployment details to determine whether the resource changes have been executed.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Deployed</para>
@@ -123,7 +123,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
             public string StackStatus { get; set; }
 
             /// <summary>
-            /// <para>The overall status of the trigger event. For example, <c>Running</c> indicates that the execution is in progress, <c>Success</c> indicates success, <c>Errored</c> indicates that the event failed, and <c>Canceled</c> indicates that the event is canceled. This field may not be returned in history records.</para>
+            /// <para>The overall status of the trigger event. For example, <c>Running</c> indicates that the event continues to execute, <c>Success</c> indicates success, <c>Errored</c> indicates that the event failed, and <c>Canceled</c> indicates that the event was canceled. This field may not be returned for a historical record.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Success</para>
@@ -135,7 +135,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
         }
 
         /// <summary>
-        /// <para>The ID of the trigger operation. It is used together with the stack ID to query the execution results of this operation.</para>
+        /// <para>The ID of the trigger operation. This ID is used together with the stack ID to query the execution results.</para>
         /// 
         /// <b>Example:</b>
         /// <para>event-as151av2iadc5f6c2k0****</para>

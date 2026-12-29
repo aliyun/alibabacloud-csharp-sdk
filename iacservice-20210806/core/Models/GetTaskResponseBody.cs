@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
         public GetTaskResponseBodyTask Task { get; set; }
         public class GetTaskResponseBodyTask : TeaModel {
             /// <summary>
-            /// <para>Indicates whether the task is automatically executed.</para>
+            /// <para>Specifies whether the task is automatically executed.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
             public bool? AutoApply { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether automatic deletion is enabled. When enabled, resources are automatically destroyed after the task is completed.</para>
+            /// <para>Specifies whether resources are automatically destroyed when the task execution is complete.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
             public bool? AutoDestroy { get; set; }
 
             /// <summary>
-            /// <para>The time when the task was created, in UTC in the ISO 8601 format of YYYY-MM-DDTHH:mm:ssZ.</para>
+            /// <para>The time when the task was created. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2022-06-15T02:44:37Z</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
             public string CurrentJobStatus { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether deletion protection is enabled.</para>
+            /// <para>Specifies whether deletion protection is enabled.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -95,6 +95,16 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
             [NameInMap("description")]
             [Validation(Required=false)]
             public string Description { get; set; }
+
+            /// <summary>
+            /// <para>The execution engine used by the current task. Valid values: Terraform and OpenTofu.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>OpenTofu</para>
+            /// </summary>
+            [NameInMap("engineType")]
+            [Validation(Required=false)]
+            public string EngineType { get; set; }
 
             /// <summary>
             /// <para>The group information.</para>
@@ -146,7 +156,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
             }
 
             /// <summary>
-            /// <para>Specifies whether to use a state file. Default value: false. This parameter applies to templates that originate from resource export. Only one task can use this parameter at a time.</para>
+            /// <para>Specifies whether to use the state file. Default value: false. This parameter applies to templates that are sourced from resource exports. Only one task can use the state file.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -206,7 +216,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The list of resource protection strategies.</para>
+            /// <para>The list of resource protection policies.</para>
             /// </summary>
             [NameInMap("protectionStrategy")]
             [Validation(Required=false)]
@@ -223,7 +233,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
             public string RamRole { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to skip enumeration value validation. Default value: false.</para>
+            /// <para>Specifies whether to skip enum value validation. Default value: false.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -233,7 +243,11 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
             public bool? SkipPropertyValidation { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to skip region validation. Valid values: true and false.</para>
+            /// <para>Specifies whether to skip region validation. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description>true: Region validation is skipped.</description></item>
+            /// <item><description>false: Region validation is not skipped.</description></item>
+            /// </list>
             /// </summary>
             [NameInMap("skipRegionValidation")]
             [Validation(Required=false)]
@@ -242,8 +256,8 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
             /// <summary>
             /// <para>The task status. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>Available: the task is available and no job is running.</description></item>
-            /// <item><description>Running: the task is running and a job is in progress.</description></item>
+            /// <item><description>Available: The task is available and no jobs are running.</description></item>
+            /// <item><description>Running: The task is running and a job is currently running.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -283,14 +297,14 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
             }
 
             /// <summary>
-            /// <para>The task backend configuration. After this parameter is configured, runtime log information is saved to the specified OSS bucket.</para>
+            /// <para>The task backend configuration. After this parameter is configured, runtime logs are saved to the specified OSS bucket.</para>
             /// </summary>
             [NameInMap("taskBackend")]
             [Validation(Required=false)]
             public GetTaskResponseBodyTaskTaskBackend TaskBackend { get; set; }
             public class GetTaskResponseBodyTaskTaskBackend : TeaModel {
                 /// <summary>
-                /// <para>The endpoint information.</para>
+                /// <para>The endpoint.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>ss-cn-beijing.aliyuncs.com</para>
@@ -354,10 +368,10 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
             /// <summary>
             /// <para>The job trigger method. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>Manual: manually triggered (default).</description></item>
-            /// <item><description>NewVersion: triggered when a new template version is published.</description></item>
-            /// <item><description>ParameterSetUpdated: triggered when the parameter set content changes or the parameter set attach relationship changes.</description></item>
-            /// <item><description>Auto: automatically triggered when the task properties change, such as task creation, execution version change, or job trigger policy change (when changed from another value to Auto).</description></item>
+            /// <item><description>Manual: The job is manually triggered. This is the default value.</description></item>
+            /// <item><description>NewVersion: The job is triggered when a new version of the template is published.</description></item>
+            /// <item><description>ParameterSetUpdated: The job is triggered when the parameter content of the parameter set or the association of the parameter set changes.</description></item>
+            /// <item><description>Auto: The job is automatically triggered when a property of the task itself changes, such as task creation, version execution, or the job trigger policy (when changed to Auto from another value).</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

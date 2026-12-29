@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
 {
     public class TriggerStackResponseBody : TeaModel {
         /// <summary>
-        /// <para>The unique identifier of the request. You can use this ID to troubleshoot issues.</para>
+        /// <para>The unique identifier of the request. This parameter is used for troubleshooting.</para>
         /// 
         /// <b>Example:</b>
         /// <para>5FE84246-BB17-54BF-9F7A-F496270AC6DA</para>

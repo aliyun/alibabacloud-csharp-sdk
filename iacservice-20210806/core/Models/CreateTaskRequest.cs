@@ -12,8 +12,8 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
         /// <summary>
         /// <para>Specifies whether to automatically execute the task. Default value: false.</para>
         /// <list type="bullet">
-        /// <item><description>true: After the preview is complete (terraform plan), the execution (terraform apply) is automatically performed without manual confirmation.</description></item>
-        /// <item><description>false: After the preview is complete (terraform plan), manual confirmation is required before the execution (terraform apply) starts.</description></item>
+        /// <item><description>true: Automatically executes the task (terraform apply) after the preview (terraform plan) is completed, without requiring manual confirmation.</description></item>
+        /// <item><description>false: Requires manual confirmation to start the execution (terraform apply) after the preview (terraform plan) is completed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -24,10 +24,10 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
         public bool? AutoApply { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to automatically destroy resources after creation. Default value: false.</para>
+        /// <para>Specifies whether to delete the resources after creation. Default value: false.</para>
         /// <list type="bullet">
-        /// <item><description>true: After the execution is complete (terraform apply), the destroy operation (terraform destroy) is automatically performed without manual confirmation.</description></item>
-        /// <item><description>false: After the execution is complete (terraform apply), no further action is taken.</description></item>
+        /// <item><description>true: Automatically executes the destroy operation (terraform destroy) after the execution (terraform apply) is completed, without requiring manual confirmation.</description></item>
+        /// <item><description>false: Performs no operation after the execution (terraform apply) is completed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -38,7 +38,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
         public bool? AutoDestroy { get; set; }
 
         /// <summary>
-        /// <para>The idempotency token. Format: [0-9a-zA-Z-]{1,64}. We recommend that you use a UUID.</para>
+        /// <para>The idempotency token. Format: [0-9a-zA-Z-]{1,64}. Use a UUID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -49,7 +49,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>The task description.</para>
+        /// <para>The description of the task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>this is description</para>
@@ -57,6 +57,16 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
         [NameInMap("description")]
         [Validation(Required=false)]
         public string Description { get; set; }
+
+        /// <summary>
+        /// <para>The task execution engine. Valid values: Terraform and OpenTofu. Default value: Terraform.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>Terraform</para>
+        /// </summary>
+        [NameInMap("engineType")]
+        [Validation(Required=false)]
+        public string EngineType { get; set; }
 
         /// <summary>
         /// <para>The project group information.</para>
@@ -88,7 +98,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
         }
 
         /// <summary>
-        /// <para>Specifies whether to use a state file. Default value: false. This parameter applies to templates that originate from resource export. Only one task can use this parameter at a time.</para>
+        /// <para>Specifies whether to use a state file. Default value: false. This parameter applies to templates sourced from resource exports. Only one task can use the state file.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -123,8 +133,8 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
         /// <para>The task name. The name must meet the following requirements:</para>
         /// <list type="bullet">
         /// <item><description>The name must be 2 to 128 characters in length.</description></item>
-        /// <item><description>The name can contain letters, digits, Chinese characters, hyphens (-), underscores (_), and periods (.). The name cannot start or end with a hyphen, underscore, or period.</description></item>
-        /// <item><description>The name must be unique among all tasks under the current account.</description></item>
+        /// <item><description>The name can contain letters, digits, Chinese characters, hyphens (-), underscores (_), and periods (.). It cannot start or end with a hyphen, underscore, or period.</description></item>
+        /// <item><description>The name must be unique among the task resources within the current account.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -136,14 +146,14 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The collection of associated parameter set IDs.</para>
+        /// <para>The associated parameter sets.</para>
         /// </summary>
         [NameInMap("parameterSetIds")]
         [Validation(Required=false)]
         public List<string> ParameterSetIds { get; set; }
 
         /// <summary>
-        /// <para>The list of resource protection strategies.</para>
+        /// <para>The list of resource protection policies.</para>
         /// </summary>
         [NameInMap("protectionStrategy")]
         [Validation(Required=false)]
@@ -160,7 +170,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
         public string RamRole { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to skip enumeration value validation. Default value: false.</para>
+        /// <para>Specifies whether to skip enum value validation. Default value: false.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -170,7 +180,11 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
         public bool? SkipPropertyValidation { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to skip region validation. Valid values: true (skip) and false (do not skip).</para>
+        /// <para>Specifies whether to skip region validation. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>true: Skips the validation.</description></item>
+        /// <item><description>false: Does not skip the validation.</description></item>
+        /// </list>
         /// </summary>
         [NameInMap("skipRegionValidation")]
         [Validation(Required=false)]
@@ -206,7 +220,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
         }
 
         /// <summary>
-        /// <para>The task configuration. After this parameter is configured, runtime log information is saved to the specified OSS bucket.</para>
+        /// <para>The task backend configuration. After this parameter is configured, the runtime log information is saved to the specified Object Storage Service (OSS) bucket.</para>
         /// </summary>
         [NameInMap("taskBackend")]
         [Validation(Required=false)]
@@ -245,7 +259,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
         }
 
         /// <summary>
-        /// <para>The Terraform Provider version. You can call the <b>ListTerraformProviderVersions</b> operation to obtain the list of supported versions.</para>
+        /// <para>The Terraform provider version. You can call the <b>ListTerraformProviderVersions</b> operation to query the supported versions.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1.248.0</para>
@@ -255,7 +269,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
         public string TerraformProviderVersion { get; set; }
 
         /// <summary>
-        /// <para>The Terraform version. You can call the <b>ListAvailableTerraformVersions</b> operation to obtain the list of supported versions. Default value: 1.5.7.</para>
+        /// <para>The Terraform version. You can call the <b>ListAvailableTerraformVersions</b> operation to query the supported versions. Default value: 1.5.7.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1.5.7</para>
@@ -267,12 +281,12 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
         /// <summary>
         /// <para>The job trigger method. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>Manual: Manual trigger (default).</description></item>
-        /// <item><description>NewVersion: Triggered when a new template version is published.</description></item>
-        /// <item><description>ParameterSetUpdated: Triggered when the parameter set content changes or the parameter set binding relationship changes.</description></item>
-        /// <item><description>Auto: Automatically triggered when the task&quot;s own properties change, such as task creation, execution version change, or job trigger strategy change (when changed from another value to Auto).</description></item>
+        /// <item><description>Manual: Manual trigger. This is the default value.</description></item>
+        /// <item><description>NewVersion: Triggered when a new version of the template is published.</description></item>
+        /// <item><description>ParameterSetUpdated: Triggered when the parameter content of the parameter set or the association relationship of the parameter set changes.</description></item>
+        /// <item><description>Auto: Automatically triggered when a property of the task itself changes, such as task creation, execution version, or job trigger policy (when changed from other values to Auto).</description></item>
         /// </list>
-        /// <para>The <b>ramRole</b> parameter is required when the trigger method is not manual.</para>
+        /// <para>The <b>ramRole</b> parameter is required when the trigger method is not Manual.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Manual</para>

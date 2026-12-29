@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of results returned per page. Default value: 20. Minimum value: 1. Maximum value: 100.</para>
+        /// <para>The number of results to return per page. Default value: 20. Minimum value: 1. Maximum value: 100.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
         public List<ListTasksResponseBodyTasks> Tasks { get; set; }
         public class ListTasksResponseBodyTasks : TeaModel {
             /// <summary>
-            /// <para>Indicates whether the task is automatically executed.</para>
+            /// <para>Specifies whether to automatically execute the task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
             public bool? AutoApply { get; set; }
 
             /// <summary>
-            /// <para>The time when the task was created, in UTC in the ISO 8601 format of YYYY-MM-DDTHH:mm:ssZ.</para>
+            /// <para>The time when the task was created. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2022-07-11T15:09:53Z</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
             public string CurrentJobId { get; set; }
 
             /// <summary>
-            /// <para>The status of the current job.</para>
+            /// <para>The current job status.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Pending</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
             public string CurrentJobStatus { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether deletion protection is enabled. Deletion protection is automatically enabled when managed resources exist.</para>
+            /// <para>Specifies whether deletion protection is enabled. Deletion protection is automatically enabled when managed resources are involved.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -97,7 +97,17 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
             public bool? DeletionProtection { get; set; }
 
             /// <summary>
-            /// <para>The task group information.</para>
+            /// <para>The execution engine used by the task. Valid values: Terraform and OpenTofu.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>Terraform</para>
+            /// </summary>
+            [NameInMap("engineType")]
+            [Validation(Required=false)]
+            public string EngineType { get; set; }
+
+            /// <summary>
+            /// <para>The group information of the task.</para>
             /// </summary>
             [NameInMap("groupInfo")]
             [Validation(Required=false)]
@@ -146,7 +156,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
             }
 
             /// <summary>
-            /// <para>The latest version number of the template.</para>
+            /// <para>The latest version number of the module.</para>
             /// 
             /// <b>Example:</b>
             /// <para>v3</para>
@@ -156,7 +166,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
             public string LatestModuleVersion { get; set; }
 
             /// <summary>
-            /// <para>The template ID.</para>
+            /// <para>The module ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>mod-518855d9a058c331e9c60bc0ce</para>
@@ -166,7 +176,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
             public string ModuleId { get; set; }
 
             /// <summary>
-            /// <para>The template name.</para>
+            /// <para>The module name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>mod-name</para>
@@ -176,7 +186,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
             public string ModuleName { get; set; }
 
             /// <summary>
-            /// <para>The template version.</para>
+            /// <para>The module version.</para>
             /// 
             /// <b>Example:</b>
             /// <para>v1</para>
@@ -198,8 +208,8 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
             /// <summary>
             /// <para>The task status. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>Available: The task is in an available state with no job running.</description></item>
-            /// <item><description>Running: The task is in a running state with a current job in progress.</description></item>
+            /// <item><description>Available: The task is available and no jobs are running.</description></item>
+            /// <item><description>Running: The task is running and a job is currently running.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -217,7 +227,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
             public List<ListTasksResponseBodyTasksTags> Tags { get; set; }
             public class ListTasksResponseBodyTasksTags : TeaModel {
                 /// <summary>
-                /// <para>The task tag key.</para>
+                /// <para>The tag key of the task.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>name</para>
@@ -227,7 +237,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
                 public string Key { get; set; }
 
                 /// <summary>
-                /// <para>The tag key of the template.</para>
+                /// <para>The tag key of the module.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>name</para>
@@ -247,7 +257,7 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
                 public string TagValue { get; set; }
 
                 /// <summary>
-                /// <para>The task tag value.</para>
+                /// <para>The tag value of the task.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>iac-demo</para>
@@ -267,6 +277,16 @@ namespace AlibabaCloud.SDK.IaCService20210806.Models
             [NameInMap("taskId")]
             [Validation(Required=false)]
             public string TaskId { get; set; }
+
+            /// <summary>
+            /// <para>The execution engine version used by the task. You can use this parameter in combination with engineType to determine whether the version belongs to Terraform or OpenTofu.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>1.5.7</para>
+            /// </summary>
+            [NameInMap("terraformVersion")]
+            [Validation(Required=false)]
+            public string TerraformVersion { get; set; }
 
         }
 
