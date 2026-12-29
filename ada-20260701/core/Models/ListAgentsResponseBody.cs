@@ -10,7 +10,10 @@ namespace AlibabaCloud.SDK.Ada20260701.Models
 {
     public class ListAgentsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The list of agent summaries. For field details of each element, see the supplementary description of response parameters.</para>
+        /// <para>The list of agent summaries. For element fields, refer to the supplementary description of response parameters.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>[{&quot;name&quot;:&quot;agent-a&quot;,&quot;tags&quot;:[&quot;flink&quot;,&quot;sql&quot;]}]</para>
         /// </summary>
         [NameInMap("Agents")]
         [Validation(Required=false)]
@@ -27,7 +30,7 @@ namespace AlibabaCloud.SDK.Ada20260701.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The next token. An empty string is returned if there are no more pages.</para>
+        /// <para>The next page token. An empty string is returned if no next page exists.</para>
         /// 
         /// <b>Example:</b>
         /// <para>eyJwYWdlIjoyfQ.example</para>
@@ -67,7 +70,7 @@ namespace AlibabaCloud.SDK.Ada20260701.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of agents that match the filter conditions.</para>
+        /// <para>The total number of agents that meet the conditions.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

@@ -3422,7 +3422,7 @@ namespace AlibabaCloud.SDK.Ada20260701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries agents visible to the current identity by name.</para>
+        /// <para>Queries the agents visible to the current identity by name.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -3471,7 +3471,7 @@ namespace AlibabaCloud.SDK.Ada20260701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries agents visible to the current identity by name.</para>
+        /// <para>Queries the agents visible to the current identity by name.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -3520,7 +3520,7 @@ namespace AlibabaCloud.SDK.Ada20260701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries agents visible to the current identity by name.</para>
+        /// <para>Queries the agents visible to the current identity by name.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -3545,7 +3545,7 @@ namespace AlibabaCloud.SDK.Ada20260701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries agents visible to the current identity by name.</para>
+        /// <para>Queries the agents visible to the current identity by name.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -5386,15 +5386,15 @@ namespace AlibabaCloud.SDK.Ada20260701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the agents visible to the current identity by using paging.</para>
+        /// <para>Performs a paged query for agents visible to the current identity by using paging.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>By default, the API returns the official agents provided by the platform and the tenant agents visible to the current identity.</description></item>
-        /// <item><description>If Scope is set to SYSTEM, only official agents are queried. If Scope is set to CUSTOM, only custom agents are queried.</description></item>
-        /// <item><description>Supports both cursor-based pagination and page number-based pagination. When using cursor-based pagination, pass the NextToken value exactly as returned in the next request, and keep the calling identity, filter conditions, and MaxResults unchanged.</description></item>
+        /// <item><description>By default, returns official agents provided by the platform and tenant agents visible to the current identity.</description></item>
+        /// <item><description>If <c>Scope=SYSTEM</c>, only official agents are queried. If <c>Scope=CUSTOM</c>, only custom agents are queried.</description></item>
+        /// <item><description>Supports both cursor-based pagination and page number-based pagination. When using cursor-based pagination, pass the <c>NextToken</c> value exactly as returned in the next request, and keep the calling identity, filter conditions, and <c>MaxResults</c> unchanged.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -5444,6 +5444,10 @@ namespace AlibabaCloud.SDK.Ada20260701
             {
                 query["Scope"] = request.Scope;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Tag))
+            {
+                query["Tag"] = request.Tag;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Visibility))
             {
                 query["Visibility"] = request.Visibility;
@@ -5469,15 +5473,15 @@ namespace AlibabaCloud.SDK.Ada20260701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the agents visible to the current identity by using paging.</para>
+        /// <para>Performs a paged query for agents visible to the current identity by using paging.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>By default, the API returns the official agents provided by the platform and the tenant agents visible to the current identity.</description></item>
-        /// <item><description>If Scope is set to SYSTEM, only official agents are queried. If Scope is set to CUSTOM, only custom agents are queried.</description></item>
-        /// <item><description>Supports both cursor-based pagination and page number-based pagination. When using cursor-based pagination, pass the NextToken value exactly as returned in the next request, and keep the calling identity, filter conditions, and MaxResults unchanged.</description></item>
+        /// <item><description>By default, returns official agents provided by the platform and tenant agents visible to the current identity.</description></item>
+        /// <item><description>If <c>Scope=SYSTEM</c>, only official agents are queried. If <c>Scope=CUSTOM</c>, only custom agents are queried.</description></item>
+        /// <item><description>Supports both cursor-based pagination and page number-based pagination. When using cursor-based pagination, pass the <c>NextToken</c> value exactly as returned in the next request, and keep the calling identity, filter conditions, and <c>MaxResults</c> unchanged.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -5527,6 +5531,10 @@ namespace AlibabaCloud.SDK.Ada20260701
             {
                 query["Scope"] = request.Scope;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Tag))
+            {
+                query["Tag"] = request.Tag;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Visibility))
             {
                 query["Visibility"] = request.Visibility;
@@ -5552,15 +5560,15 @@ namespace AlibabaCloud.SDK.Ada20260701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the agents visible to the current identity by using paging.</para>
+        /// <para>Performs a paged query for agents visible to the current identity by using paging.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>By default, the API returns the official agents provided by the platform and the tenant agents visible to the current identity.</description></item>
-        /// <item><description>If Scope is set to SYSTEM, only official agents are queried. If Scope is set to CUSTOM, only custom agents are queried.</description></item>
-        /// <item><description>Supports both cursor-based pagination and page number-based pagination. When using cursor-based pagination, pass the NextToken value exactly as returned in the next request, and keep the calling identity, filter conditions, and MaxResults unchanged.</description></item>
+        /// <item><description>By default, returns official agents provided by the platform and tenant agents visible to the current identity.</description></item>
+        /// <item><description>If <c>Scope=SYSTEM</c>, only official agents are queried. If <c>Scope=CUSTOM</c>, only custom agents are queried.</description></item>
+        /// <item><description>Supports both cursor-based pagination and page number-based pagination. When using cursor-based pagination, pass the <c>NextToken</c> value exactly as returned in the next request, and keep the calling identity, filter conditions, and <c>MaxResults</c> unchanged.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -5579,15 +5587,15 @@ namespace AlibabaCloud.SDK.Ada20260701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the agents visible to the current identity by using paging.</para>
+        /// <para>Performs a paged query for agents visible to the current identity by using paging.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>By default, the API returns the official agents provided by the platform and the tenant agents visible to the current identity.</description></item>
-        /// <item><description>If Scope is set to SYSTEM, only official agents are queried. If Scope is set to CUSTOM, only custom agents are queried.</description></item>
-        /// <item><description>Supports both cursor-based pagination and page number-based pagination. When using cursor-based pagination, pass the NextToken value exactly as returned in the next request, and keep the calling identity, filter conditions, and MaxResults unchanged.</description></item>
+        /// <item><description>By default, returns official agents provided by the platform and tenant agents visible to the current identity.</description></item>
+        /// <item><description>If <c>Scope=SYSTEM</c>, only official agents are queried. If <c>Scope=CUSTOM</c>, only custom agents are queried.</description></item>
+        /// <item><description>Supports both cursor-based pagination and page number-based pagination. When using cursor-based pagination, pass the <c>NextToken</c> value exactly as returned in the next request, and keep the calling identity, filter conditions, and <c>MaxResults</c> unchanged.</description></item>
         /// </list>
         /// </description>
         /// 

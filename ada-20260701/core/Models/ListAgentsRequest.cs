@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ada20260701.Models
 {
     public class ListAgentsRequest : TeaModel {
         /// <summary>
-        /// <para>Filters agents by the exact creator ID.</para>
+        /// <para>Filters the results by the exact creator ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>example-user</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Ada20260701.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The next token returned in the previous response.</para>
+        /// <para>The next page token returned in the previous response.</para>
         /// 
         /// <b>Example:</b>
         /// <para>eyJwYWdlIjoyfQ.example</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Ada20260701.Models
         public string Q { get; set; }
 
         /// <summary>
-        /// <para>Filters agents by the runtime tag.</para>
+        /// <para>Filters the results by runtime tag.</para>
         /// 
         /// <b>Example:</b>
         /// <para>qwen</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.Ada20260701.Models
         public string RequiredRuntime { get; set; }
 
         /// <summary>
-        /// <para>The query scope. Valid values: SYSTEM and CUSTOM.</para>
+        /// <para>The query scope. Valid values: <c>SYSTEM</c> and <c>CUSTOM</c>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>CUSTOM</para>
@@ -90,7 +90,17 @@ namespace AlibabaCloud.SDK.Ada20260701.Models
         public string Scope { get; set; }
 
         /// <summary>
-        /// <para>Filters agents by visibility scope. Valid values: user and tenant.</para>
+        /// <para>Optional. Specifies a single tag for exact match. Leading and trailing spaces are removed, and the match is case-sensitive, such as flink. A blank value causes a parameter error. This condition intersects with other existing filter conditions such as Q, CreatorId, Visibility, Scope, and RequiredRuntime. If this parameter is not specified, agents are not filtered by tag.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>flink</para>
+        /// </summary>
+        [NameInMap("Tag")]
+        [Validation(Required=false)]
+        public string Tag { get; set; }
+
+        /// <summary>
+        /// <para>Filters the results by visibility scope. Valid values: <c>user</c> and <c>tenant</c>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>user</para>
