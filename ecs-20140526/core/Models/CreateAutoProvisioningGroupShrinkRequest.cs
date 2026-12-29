@@ -61,14 +61,13 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             }
 
             /// <summary>
-            /// <para>The automatic release time of the pay-as-you-go instance. Specify the time in the ISO 8601 standard in the <c>yyyy-MM-ddTHH:mm:ssZ</c> format. The time must be in UTC.</para>
+            /// <para>The automatic release time of the pay-as-you-go instance. Specify the time in the <a href="https://help.aliyun.com/document_detail/25696.html">ISO 8601</a> standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</para>
             /// <list type="bullet">
-            /// <item><description><para>If the value of the second (<c>ss</c>) is not <c>00</c>, the time is automatically rounded down to the current minute (<c>mm</c>).</para>
+            /// <item><description><para>If the value of the seconds (ss) is not 00, the time is automatically rounded down to the current minute (mm).</para>
             /// </description></item>
-            /// <item><description><para>The release time must be at least 30 minutes later than the current time.</para>
+            /// <item><description><para>The earliest release time is 30 minutes after the current time.</para>
             /// </description></item>
-            /// <item><description><para>The release time cannot be more than three years later than the current time.
-            /// <a href="https://help.aliyun.com/document_detail/25696.html">ISO 8601</a></para>
+            /// <item><description><para>The latest release time cannot be more than three years after the current time.</para>
             /// </description></item>
             /// </list>
             /// 
@@ -82,8 +81,8 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             /// <summary>
             /// <para>The performance mode of the burstable instance. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>Standard: standard mode. For more information about the instance performance, see the &quot;Standard mode&quot; section in <a href="https://help.aliyun.com/document_detail/59977.html">Overview of burstable instances</a>.</description></item>
-            /// <item><description>Unlimited: unlimited mode. For more information about the instance performance, see the &quot;Unlimited mode&quot; section in <a href="https://help.aliyun.com/document_detail/59977.html">Overview of burstable instances</a>.</description></item>
+            /// <item><description>Standard: standard mode. For more information about instance performance, see the &quot;Standard mode&quot; section in <a href="https://help.aliyun.com/document_detail/59977.html">Overview of burstable instances</a>.</description></item>
+            /// <item><description>Unlimited: unlimited mode. For more information about instance performance, see the &quot;Unlimited mode&quot; section in <a href="https://help.aliyun.com/document_detail/59977.html">Overview of burstable instances</a>.</description></item>
             /// </list>
             /// <para>Default value: null.</para>
             /// <para>If you specify both a launch template and launch configurations, the system preferentially uses the launch template.</para>
@@ -104,9 +103,9 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public class CreateAutoProvisioningGroupShrinkRequestLaunchConfigurationDataDisk : TeaModel {
                 /// <summary>
                 /// <para>The ID of the automatic snapshot policy applied to the data disk.</para>
-                /// <para>Note the following when you configure this parameter:</para>
+                /// <para>Note the following limits when you configure this parameter:</para>
                 /// <list type="bullet">
-                /// <item><description>This parameter takes effect only when you create an auto provisioning group of the one-time synchronous delivery type (<c>AutoProvisioningGroupType=instant</c>).</description></item>
+                /// <item><description>This parameter takes effect only when you create an auto provisioning group of the instant delivery type (AutoProvisioningGroupType=instant).</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -117,10 +116,10 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
                 public string AutoSnapshotPolicyId { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether to enable the performance burst feature. Valid values:</para>
+                /// <para>Specifies whether to enable performance burst. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>true: Yes.</description></item>
-                /// <item><description>false: No.</description></item>
+                /// <item><description>true: yes.</description></item>
+                /// <item><description>false: no.</description></item>
                 /// </list>
                 /// <remarks>
                 /// <para>This parameter is supported only when the DiskCategory parameter is set to cloud_auto. For more information, see <a href="https://help.aliyun.com/document_detail/368372.html">ESSD AutoPL disks</a>.</para>
@@ -168,7 +167,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
                 public bool? DeleteWithInstance { get; set; }
 
                 /// <summary>
-                /// <para>The description of the data disk. The description must be 2 to 256 characters in length and cannot start with <c>http://</c> or <c>https://</c>. When both the launch template and launch configurations are specified, the launch template takes precedence.</para>
+                /// <para>The description of the data disk. The description must be 2 to 256 characters in length and cannot start with http:// or https://. When both the launch template and launch configurations are specified, the launch template takes precedence.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>DataDisk_Description</para>
@@ -188,9 +187,9 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
                 public string Device { get; set; }
 
                 /// <summary>
-                /// <para>The name of the data disk. The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character and cannot start with <c>http://</c> or <c>https://</c>. It can contain digits, periods (.), colons (:), underscores (_), and hyphens (-).</para>
-                /// <para>Default value: empty.</para>
-                /// <para>If both a launch template and launch configuration information are specified, the launch template takes precedence.</para>
+                /// <para>The name of the data disk. The name must be 2 to 128 characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, periods (.), colons (:), underscores (_), and hyphens (-).</para>
+                /// <para>Default value: null.</para>
+                /// <para>When both the launch template and launch configurations are specified, the launch template takes precedence.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>cloud_ssdData</para>
@@ -214,8 +213,8 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
                 /// <summary>
                 /// <para>Specifies whether to encrypt data disk N. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>true: The disk is encrypted.</description></item>
-                /// <item><description>false: The disk is not encrypted.</description></item>
+                /// <item><description>true: The data disk is encrypted.</description></item>
+                /// <item><description>false: The data disk is not encrypted.</description></item>
                 /// </list>
                 /// <para>Default value: false.</para>
                 /// <para>When both the launch template and launch configurations are specified, the launch template takes precedence.</para>
@@ -238,14 +237,14 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
                 public string KmsKeyId { get; set; }
 
                 /// <summary>
-                /// <para>The Settings for the performance level of the ESSD when it is used as a data disk. The value of N must be the same as the value of N in <c>LaunchConfiguration.DataDisk.N.Category</c>. Valid values:</para>
+                /// <para>The performance level settings of the ESSD when it is used as a data disk. The value of N must be the same as the value of N in LaunchConfiguration.DataDisk.N.Category. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>PL0: A single disk delivers up to 10,000 random read/write IOPS.</description></item>
-                /// <item><description>PL1 (default): A single disk delivers up to 50,000 random read/write IOPS.</description></item>
-                /// <item><description>PL2: A single disk delivers up to 100,000 random read/write IOPS.</description></item>
-                /// <item><description>PL3: A single disk delivers up to 1,000,000 random read/write IOPS.</description></item>
+                /// <item><description>PL0: A single ESSD can deliver up to 10,000 random read/write IOPS.</description></item>
+                /// <item><description>PL1 (default): A single ESSD can deliver up to 50,000 random read/write IOPS.</description></item>
+                /// <item><description>PL2: A single ESSD can deliver up to 100,000 random read/write IOPS.</description></item>
+                /// <item><description>PL3: A single ESSD can deliver up to 1,000,000 random read/write IOPS.</description></item>
                 /// </list>
-                /// <para>For more information about how to select the performance level of an ESSD, see <a href="https://help.aliyun.com/document_detail/122389.html">Enterprise SSDs</a>.</para>
+                /// <para>For more information about how to select an ESSD performance level, see <a href="https://help.aliyun.com/document_detail/122389.html">ESSDs</a>.</para>
                 /// <para>When both the launch template and launch configurations are specified, the launch template takes precedence.</para>
                 /// 
                 /// <b>Example:</b>
@@ -274,7 +273,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
                 /// <list type="bullet">
                 /// <item><description>cloud_efficiency: 20 to 32768.</description></item>
                 /// <item><description>cloud_ssd: 20 to 32768.</description></item>
-                /// <item><description>cloud_essd: The valid values are subject to the value of <c>LaunchConfiguration.DataDisk.N.PerformanceLevel</c>.<list type="bullet">
+                /// <item><description>cloud_essd: The valid values are related to the value of LaunchConfiguration.DataDisk.N.PerformanceLevel.<list type="bullet">
                 /// <item><description>PL0: 40 to 32768.</description></item>
                 /// <item><description>PL1: 20 to 32768.</description></item>
                 /// <item><description>PL2: 461 to 32768.</description></item>
@@ -284,7 +283,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
                 /// <item><description>cloud: 5 to 2000.</description></item>
                 /// </list>
                 /// <remarks>
-                /// <para>The value of this parameter must be greater than or equal to the size of the snapshot specified by the <c>LaunchConfiguration.DataDisk.N.SnapshotId</c> parameter.</para>
+                /// <para>The value of this parameter must be greater than or equal to the size of the snapshot specified by the LaunchConfiguration.DataDisk.N.SnapshotId parameter.</para>
                 /// </remarks>
                 /// <para>When both the launch template and launch configurations are specified, the launch template takes precedence.</para>
                 /// 
@@ -297,7 +296,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
 
                 /// <summary>
                 /// <para>The ID of the snapshot used to create data disk N. Valid values of N: 1 to 16.</para>
-                /// <para>If this parameter is specified, the <c>LaunchConfiguration.DataDisk.N.Size</c> parameter is ignored, and the size of the created disk is equal to the size of the specified snapshot. You cannot use snapshots that were created on or before July 15, 2013. Otherwise, the request is rejected and an error is returned.</para>
+                /// <para>If this parameter is specified, the LaunchConfiguration.DataDisk.N.Size parameter is ignored, and the size of the created disk is the same as the size of the specified snapshot. You cannot use snapshots that were created on or before July 15, 2013. Otherwise, the request is rejected and an error is returned.</para>
                 /// <para>When both the launch template and launch configurations are specified, the launch template takes precedence.</para>
                 /// 
                 /// <b>Example:</b>
@@ -323,9 +322,9 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             /// <para>The hostname of the instance. Limits:</para>
             /// <list type="bullet">
             /// <item><description>Periods (.) and hyphens (-) cannot be used as the first or last character and cannot be used consecutively.</description></item>
-            /// <item><description>Windows instances: The hostname must be 2 to 15 characters in length. Periods (.) are not supported. The hostname cannot contain only digits. It can contain letters, digits, and hyphens (-).</description></item>
-            /// <item><description>Other instances (such as Linux instances): The hostname must be 2 to 64 characters in length. Multiple periods (.) are supported. The characters between two periods are considered a segment. Each segment can contain letters, digits, and hyphens (-).</description></item>
-            /// <item><description>You cannot specify both LaunchConfiguration.HostName and LaunchConfiguration.HostNames.N. Otherwise, an error is returned.</description></item>
+            /// <item><description>Windows instances: The hostname must be 2 to 15 characters in length and cannot contain periods (.). It cannot contain only digits. It can contain letters, digits, and hyphens (-).</description></item>
+            /// <item><description>Other instances such as Linux instances: The hostname must be 2 to 64 characters in length and can contain multiple periods (.). The string between two periods is a segment, which can contain letters, digits, and hyphens (-).</description></item>
+            /// <item><description>You cannot specify both LaunchConfiguration.HostName and LaunchConfiguration.HostNames.N at the same time. Otherwise, an error is returned.</description></item>
             /// <item><description>If you specify both a launch template and launch configurations, the system preferentially uses the launch template.</description></item>
             /// </list>
             /// 
@@ -339,9 +338,9 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             /// <summary>
             /// <para>The list of hostnames for one or more instances. Limits:</para>
             /// <list type="bullet">
-            /// <item><description>This parameter takes effect only when you create an auto provisioning group of the one-time synchronous delivery type (<c>AutoProvisioningGroupType=instant</c>).</description></item>
+            /// <item><description>This parameter takes effect only when you create an auto provisioning group of the instant delivery type (AutoProvisioningGroupType=instant).</description></item>
             /// <item><description>N indicates the number of instances. Valid values of N: 1 to 1000. The value of N must be the same as the value of the TotalTargetCapacity parameter.</description></item>
-            /// <item><description>Periods (.) and hyphens (-) cannot be used as the first or last character and cannot be used consecutively.</description></item>
+            /// <item><description>Periods (.) and hyphens (-) cannot be used as the first or last characters and cannot be used consecutively.</description></item>
             /// <item><description>When both the launch template and launch configurations are specified, the launch template takes precedence.</description></item>
             /// </list>
             /// 
@@ -353,7 +352,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public List<string> HostNames { get; set; }
 
             /// <summary>
-            /// <para>The name of the image family. The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character. It cannot start with <c>aliyun</c> or <c>acs:</c>, and cannot contain <c>http://</c> or <c>https://</c>. It can contain digits, colons (:), underscores (_), and hyphens (-).</para>
+            /// <para>The name of the image family. The name must be 2 to 128 characters in length. It must start with a letter and cannot start with aliyun or acs:. It cannot contain http:// or https://. It can contain letters, digits, colons (:), underscores (_), and hyphens (-).</para>
             /// 
             /// <b>Example:</b>
             /// <para>hangzhou-daily-update</para>
@@ -373,7 +372,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public string ImageId { get; set; }
 
             /// <summary>
-            /// <para>The description of the instance. The description must be 2 to 256 characters in length and cannot start with <c>http://</c> or <c>https://</c>. If you specify both a launch template and launch configurations, the system preferentially uses the launch template.</para>
+            /// <para>The instance description. The description must be 2 to 256 characters in length and cannot start with http:// or https://. If you specify both a launch template and launch configurations, the system preferentially uses the launch template.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Instance_Description</para>
@@ -383,10 +382,10 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public string InstanceDescription { get; set; }
 
             /// <summary>
-            /// <para>The instance name. It must be 2 to 128 characters in length and start with an uppercase or lowercase letter or a Chinese character. It cannot start with <c>http://</c> or <c>https://</c>. It can contain Chinese characters, English letters, digits, colons (:), underscores (_), periods (.), and hyphens (-).</para>
-            /// <para>Default value: the <c>InstanceId</c> of the instance.</para>
-            /// <para>When you create multiple ECS instances, you can specify sequential instance names in batches. For more information, see <a href="https://help.aliyun.com/document_detail/196048.html">Specify sequential instance names or hostnames</a>.</para>
-            /// <para>If both a launch template and launch configurations are specified, the launch template takes precedence.</para>
+            /// <para>The instance name. The name must be 2 to 128 characters in length, and can contain letters, digits, colons (:), underscores (_), periods (.), and hyphens (-). It must start with a letter and cannot start with http:// or https://.</para>
+            /// <para>Default value: the InstanceId of the instance.</para>
+            /// <para>When you create multiple ECS instances, you can batch configure sequential instance names. For more information, see <a href="https://help.aliyun.com/document_detail/196048.html">Batch configure sequential instance names or hostnames</a>.</para>
+            /// <para>If you specify both a launch template and launch configurations, the system preferentially uses the launch template.</para>
             /// 
             /// <b>Example:</b>
             /// <para>k8s-node-[1,4]-alibabacloud</para>
@@ -402,7 +401,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             /// <item><description>PayByTraffic: pay-by-traffic.</description></item>
             /// </list>
             /// <remarks>
-            /// <para>In pay-by-traffic mode, the peak inbound and outbound bandwidths are upper limits and not guaranteed service metrics. When resource contention occurs, the peak bandwidths may be limited. If your business requires guaranteed bandwidth, use the pay-by-bandwidth mode.</para>
+            /// <para>In pay-by-traffic mode, the peak inbound and outbound bandwidths are upper limits and are not guaranteed. When resource contention occurs, the peak bandwidths may be limited. If your business requires guaranteed bandwidth, use the pay-by-bandwidth mode.</para>
             /// </remarks>
             /// <para>If you specify both a launch template and launch configurations, the system preferentially uses the launch template.</para>
             /// 
@@ -416,8 +415,8 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             /// <summary>
             /// <para>The maximum inbound public bandwidth. Unit: Mbit/s. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>When the outbound public bandwidth is less than or equal to 10 Mbit/s: 1 to 10. Default value: 10.</description></item>
-            /// <item><description>When the outbound public bandwidth is greater than 10 Mbit/s: 1 to the value of LaunchConfiguration.InternetMaxBandwidthOut. Default value: the value of LaunchConfiguration.InternetMaxBandwidthOut.</description></item>
+            /// <item><description>If the outbound public bandwidth is less than or equal to 10 Mbit/s: 1 to 10. Default value: 10.</description></item>
+            /// <item><description>If the outbound public bandwidth is greater than 10 Mbit/s: 1 to the value of LaunchConfiguration.InternetMaxBandwidthOut. Default value: the value of LaunchConfiguration.InternetMaxBandwidthOut.</description></item>
             /// </list>
             /// <para>If you specify both a launch template and launch configurations, the system preferentially uses the launch template.</para>
             /// 
@@ -441,12 +440,12 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public int? InternetMaxBandwidthOut { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether the instance is an I/O optimized instance. Valid values:</para>
+            /// <para>Specifies whether the instance is an I/O optimization instance. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>none: non-I/O optimized.</description></item>
-            /// <item><description>optimized: I/O optimized.</description></item>
+            /// <item><description>none: The instance is not I/O optimization.</description></item>
+            /// <item><description>optimized: The instance is I/O optimization.</description></item>
             /// </list>
-            /// <para>The default value is none for retired instance types and optimized for other instance types.</para>
+            /// <para>The default value is cloud for retired instance types that are not I/O optimization instances, and cloud_efficiency for other instance types.</para>
             /// <para>If you specify both a launch template and launch configurations, the system preferentially uses the launch template.</para>
             /// 
             /// <b>Example:</b>
@@ -457,7 +456,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public string IoOptimized { get; set; }
 
             /// <summary>
-            /// <para>The name of the key pair.</para>
+            /// <para>The name of the SSH key pair.</para>
             /// <list type="bullet">
             /// <item><description>For Windows instances, this parameter is ignored. Default value: null.</description></item>
             /// <item><description>For Linux instances, password logon is disabled by default.</description></item>
@@ -485,7 +484,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public string Password { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to use the password preset in the image. Valid values:</para>
+            /// <para>Specifies whether to use the preset password of the image. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>true: uses the preset password.</description></item>
             /// <item><description>false: does not use the preset password.</description></item>
@@ -560,9 +559,9 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public class CreateAutoProvisioningGroupShrinkRequestLaunchConfigurationSystemDisk : TeaModel {
                 /// <summary>
                 /// <para>The ID of the automatic snapshot policy applied to the system disk.</para>
-                /// <para>Note the following when you configure this parameter:</para>
+                /// <para>Note the following limits when you configure this parameter:</para>
                 /// <list type="bullet">
-                /// <item><description>This parameter takes effect only when you create an auto provisioning group of the one-time synchronous delivery type (<c>AutoProvisioningGroupType=instant</c>).</description></item>
+                /// <item><description>This parameter takes effect only when you create an auto provisioning group of the instant delivery type (AutoProvisioningGroupType=instant).</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -573,13 +572,13 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
                 public string AutoSnapshotPolicyId { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether to enable the performance burst feature. Valid values:</para>
+                /// <para>Specifies whether to enable performance burst. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>true: Yes.</description></item>
-                /// <item><description>false: No.</description></item>
+                /// <item><description>true: yes.</description></item>
+                /// <item><description>false: no.</description></item>
                 /// </list>
                 /// <remarks>
-                /// <para>This parameter is supported only when the <c>SystemDisk.Category</c> parameter is set to <c>cloud_auto</c>. For more information, see <a href="https://help.aliyun.com/document_detail/368372.html">ESSD AutoPL disks</a>.</para>
+                /// <para>This parameter is supported only when the SystemDisk.Category parameter is set to cloud_auto. For more information, see <a href="https://help.aliyun.com/document_detail/368372.html">ESSD AutoPL disks</a>.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -590,7 +589,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
                 public bool? BurstingEnabled { get; set; }
 
                 /// <summary>
-                /// <para>The encryption algorithm of the system disk. Valid values:</para>
+                /// <para>The encryption algorithm for the system disk. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description><para>aes-256.</para>
                 /// </description></item>
@@ -613,9 +612,9 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
                 /// <summary>
                 /// <para>Specifies whether to encrypt system disk N. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para>true: The disk is encrypted.</para>
+                /// <item><description><para>true: The system disk is encrypted.</para>
                 /// </description></item>
-                /// <item><description><para>false: The disk is not encrypted.</para>
+                /// <item><description><para>false: The system disk is not encrypted.</para>
                 /// </description></item>
                 /// </list>
                 /// <para>Default value: false.</para>
@@ -663,7 +662,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             /// <item><description>cloud_essd: enterprise SSD.</description></item>
             /// <item><description>cloud: basic disk.</description></item>
             /// </list>
-            /// <para>The default value is cloud for retired instance types that do not support I/O optimization, and cloud_efficiency for other instance types.</para>
+            /// <para>The default value is cloud for retired instance types that are not I/O optimization instances, and cloud_efficiency for other instance types.</para>
             /// <para>If you specify both a launch template and launch configurations, the system preferentially uses the launch template.</para>
             /// 
             /// <b>Example:</b>
@@ -674,7 +673,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public string SystemDiskCategory { get; set; }
 
             /// <summary>
-            /// <para>The description of the system disk. The description must be 2 to 256 characters in length and cannot start with <c>http://</c> or <c>https://</c>.</para>
+            /// <para>The description of the system disk. The description must be 2 to 256 characters in length and cannot start with http:// or https://.</para>
             /// <para>If you specify both a launch template and launch configurations, the system preferentially uses the launch template.</para>
             /// 
             /// <b>Example:</b>
@@ -685,7 +684,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public string SystemDiskDescription { get; set; }
 
             /// <summary>
-            /// <para>The name of the system disk. The name must be 2 to 128 characters in length. It must start with a letter and cannot start with <c>http://</c> or <c>https://</c>. It can contain letters, digits, periods (.), colons (:), underscores (_), and hyphens (-).</para>
+            /// <para>The name of the system disk. The name must be 2 to 128 characters in length, and can contain letters, digits, periods (.), colons (:), underscores (_), and hyphens (-). It must start with a letter and cannot start with http:// or https://.</para>
             /// <para>Default value: null.</para>
             /// <para>If you specify both a launch template and launch configurations, the system preferentially uses the launch template.</para>
             /// 
@@ -697,14 +696,14 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public string SystemDiskName { get; set; }
 
             /// <summary>
-            /// <para>The performance level of the enterprise SSD used as the system disk. Valid values:</para>
+            /// <para>The performance level of the standard SSD that is used as the system disk. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>PL0: A single ESSD can deliver up to 10,000 random read/write IOPS.</description></item>
-            /// <item><description>PL1 (default): A single ESSD can deliver up to 50,000 random read/write IOPS.</description></item>
-            /// <item><description>PL2: A single ESSD can deliver up to 100,000 random read/write IOPS.</description></item>
-            /// <item><description>PL3: A single ESSD can deliver up to 1,000,000 random read/write IOPS.</description></item>
+            /// <item><description>PL0: A single standard SSD can deliver up to 10,000 random read/write IOPS.</description></item>
+            /// <item><description>PL1 (default): A single standard SSD can deliver up to 50,000 random read/write IOPS.</description></item>
+            /// <item><description>PL2: A single standard SSD can deliver up to 100,000 random read/write IOPS.</description></item>
+            /// <item><description>PL3: A single standard SSD can deliver up to 1,000,000 random read/write IOPS.</description></item>
             /// </list>
-            /// <para>For more information about how to select the performance level of an enterprise SSD, see <a href="https://help.aliyun.com/document_detail/122389.html">enterprise SSDs</a>.</para>
+            /// <para>For more information about how to select a standard SSD performance level, see <a href="https://help.aliyun.com/document_detail/122389.html">standard SSDs</a>.</para>
             /// <para>If you specify both a launch template and launch configurations, the system preferentially uses the launch template.</para>
             /// 
             /// <b>Example:</b>
@@ -734,7 +733,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public List<CreateAutoProvisioningGroupShrinkRequestLaunchConfigurationTag> Tag { get; set; }
             public class CreateAutoProvisioningGroupShrinkRequestLaunchConfigurationTag : TeaModel {
                 /// <summary>
-                /// <para>The key of tag N of the instance. Valid values of N: 1 to 20. The tag key cannot be an empty string. The tag key can be up to 128 characters in length, cannot start with <c>aliyun</c> or <c>acs:</c>, and cannot contain <c>http://</c> or <c>https://</c>. When both the launch template and launch configurations are specified, the launch template takes precedence.</para>
+                /// <para>The key of tag N of the instance. Valid values of N: 1 to 20. If this parameter is specified, it cannot be left empty. The tag key can be up to 128 characters in length and cannot start with aliyun or acs:. It cannot contain http:// or https://. When both the launch template and launch configurations are specified, the launch template takes precedence.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>TestKey</para>
@@ -744,7 +743,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
                 public string Key { get; set; }
 
                 /// <summary>
-                /// <para>The value of tag N of the instance. Valid values of N: 1 to 20. The tag value can be an empty string. The tag value can be up to 128 characters in length, cannot start with <c>acs:</c>, and cannot contain <c>http://</c> or <c>https://</c>. When both the launch template and launch configurations are specified, the launch template takes precedence.</para>
+                /// <para>The value of tag N of the instance. Valid values of N: 1 to 20. If this parameter is specified, it can be left empty. The tag value can be up to 128 characters in length and cannot start with acs:. It cannot contain http:// or https://. When both the launch template and launch configurations are specified, the launch template takes precedence.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>TestValue</para>
@@ -817,7 +816,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
                 /// <summary>
                 /// <para>The number of threads per core. The number of vCPUs of the ECS instance = the value of CpuOptions.Core × the value of CpuOptions.ThreadsPerCore.</para>
                 /// <para>A value of 1 for CpuOptions.ThreadsPerCore indicates that CPU hyper-threading is disabled.</para>
-                /// <para>Only specific instance types support the configuration of the number of threads per core.</para>
+                /// <para>Only specific instance types support configuring the number of threads per core.</para>
                 /// <para>Valid values and default value: For more information, see <a href="https://www.alibabacloud.com/help/en/ecs/user-guide/specify-and-view-cpu-options">Customize CPU options</a>.</para>
                 /// 
                 /// <b>Example:</b>
@@ -831,9 +830,9 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
 
             /// <summary>
             /// <para>The image-related properties.</para>
-            /// <para>Note the following when you configure this parameter:</para>
+            /// <para>Note the following limits when you configure this parameter:</para>
             /// <list type="bullet">
-            /// <item><description>This parameter takes effect only when you create an auto provisioning group of the one-time synchronous delivery type (<c>AutoProvisioningGroupType=instant</c>).</description></item>
+            /// <item><description>This parameter takes effect only when you create an auto provisioning group of the instant delivery type (AutoProvisioningGroupType=instant).</description></item>
             /// </list>
             /// </summary>
             [NameInMap("ImageOptions")]
@@ -843,8 +842,8 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
                 /// <summary>
                 /// <para>Specifies whether the instance that uses this image supports logon as the ecs-user user. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>true: Yes.</description></item>
-                /// <item><description>false: No.</description></item>
+                /// <item><description>true: yes.</description></item>
+                /// <item><description>false: no.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -857,7 +856,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             }
 
             /// <summary>
-            /// <para>The subscription period of the resource. The unit is specified by <c>PeriodUnit</c>. This parameter is required and takes effect only when you create a subscription instance. Valid values:</para>
+            /// <para>The subscription period of the resource. The unit is specified by PeriodUnit. This parameter is required and takes effect only when you create a subscription instance. Valid values:</para>
             /// <para>&lt;props=&quot;china&quot;&gt;</para>
             /// <list type="bullet">
             /// <item><description>When PeriodUnit is set to Week, valid values of Period are 1, 2, 3, and 4.</description></item>
@@ -874,7 +873,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public int? Period { get; set; }
 
             /// <summary>
-            /// <para>The time unit for the subscription Billable methods. Valid values: </para>
+            /// <para>The unit of the subscription billing period. Valid values: </para>
             /// <para>&lt;props=&quot;china&quot;&gt;</para>
             /// <list type="bullet">
             /// <item><description>Week.</description></item>
@@ -919,7 +918,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             }
 
             /// <summary>
-            /// <para>The security options of the instance.</para>
+            /// <para>The security options for the instance.</para>
             /// </summary>
             [NameInMap("SecurityOptions")]
             [Validation(Required=false)]
@@ -940,13 +939,13 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             /// <summary>
             /// <para>The protection period of the spot instance. Unit: hours. Default value: 1. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>1: Alibaba Cloud guarantees that the instance is not subject to automatic release within 1 hour after it is created. After 1 hour, the system automatically compares your bid with the marketplace price and checks resource inventory to determine whether to retain or revoke the instance.</description></item>
-            /// <item><description>0: Alibaba Cloud does not guarantee that the instance is retained for 1 hour after it is created. The system automatically compares your bid with the marketplace price and checks resource inventory to determine whether to retain or revoke the instance.</description></item>
+            /// <item><description>1: Alibaba Cloud guarantees that the instance is not subject to automatic release within 1 hour after it is created. After 1 hour, the system automatically compares the bid price with the marketplace price and checks resource inventory to determine whether to retain or revoke the instance.</description></item>
+            /// <item><description>0: Alibaba Cloud does not guarantee that the instance is retained for 1 hour after it is created. The system automatically compares the bid price with the marketplace price and checks resource inventory to determine whether to retain or revoke the instance.</description></item>
             /// </list>
-            /// <para>Alibaba Cloud sends you a notification through an ECS system event 5 minutes before the instance is revoked. Spot instances use billing by the second. Select an appropriate protection period based on the time it takes to execute your specific tasks.</para>
-            /// <para>Note the following when you configure the Settings for this parameter:</para>
+            /// <para>Alibaba Cloud sends you a notification through an ECS system event 5 minutes before the instance is revoked. Spot instances are billed by the second. We recommend that you select an appropriate protection period based on the execution duration of your specific tasks.</para>
+            /// <para>Note the following limits when you configure this parameter:</para>
             /// <list type="bullet">
-            /// <item><description>This parameter takes effect only when you create an auto provisioning group of the one-time synchronous delivery type (<c>AutoProvisioningGroupType=instant</c>).</description></item>
+            /// <item><description>This parameter takes effect only when you create an auto provisioning group of the one-time synchronization delivery type (AutoProvisioningGroupType=instant).</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -966,9 +965,9 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             /// </list>
             /// <para>For more information about economical mode, see <a href="https://help.aliyun.com/document_detail/63353.html">Economical mode</a>.</para>
             /// <para>Default value: Terminate.</para>
-            /// <para>Note the following when you configure the Settings for this parameter:</para>
+            /// <para>Note the following limits when you configure this parameter:</para>
             /// <list type="bullet">
-            /// <item><description>This parameter takes effect only when you create an auto provisioning group of the one-time synchronous delivery type (<c>AutoProvisioningGroupType=instant</c>).</description></item>
+            /// <item><description>This parameter takes effect only when you create an auto provisioning group of the one-time synchronization delivery type (AutoProvisioningGroupType=instant).</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -981,7 +980,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         }
 
         /// <summary>
-        /// <para>The name of the auto-provisioning group. The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character and cannot start with <c>http://</c> or <c>https://</c>. It can contain digits, colons (:), underscores (_), and hyphens (-).</para>
+        /// <para>The name of the auto provisioning group. The name must be 2 to 128 characters in length, and can contain letters, digits, colons (:), underscores (_), and hyphens (-). It must start with a letter and cannot start with http:// or https://.</para>
         /// 
         /// <b>Example:</b>
         /// <para>apg-test</para>
@@ -993,11 +992,11 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <summary>
         /// <para>The delivery type of the auto provisioning group. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>request: one-time asynchronous delivery. The auto provisioning group asynchronously delivers the instance cluster only at startup and does not retry if the scheduling failed.</para>
+        /// <item><description><para>request: one-time asynchronous delivery. The auto provisioning group asynchronously delivers the instance cluster only at startup and does not retry if the scheduling fails.</para>
         /// </description></item>
-        /// <item><description><para>instant: one-time synchronous delivery. The auto provisioning group creates instances synchronously only at startup and returns the list of created instances and the causes of creation failures in the response.</para>
+        /// <item><description><para>instant: one-time synchronous delivery. The auto provisioning group synchronously creates instances only at startup and returns the list of successfully created instances and the causes of failed creation in the response.</para>
         /// </description></item>
-        /// <item><description><para>maintain: continuous delivery. The auto provisioning group attempts to deliver the instance cluster at startup, monitors the real-time capacity, and continues to create ECS instances if the target capacity is not reached.</para>
+        /// <item><description><para>maintain: continuous delivery. The auto provisioning group attempts to deliver the instance cluster at startup, monitoring the real-time capacity, and continues to create ECS instances if the target capacity is not reached.</para>
         /// </description></item>
         /// </list>
         /// <para>Default value: maintain.</para>
@@ -1024,7 +1023,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public bool? Evaluate { get; set; }
 
             /// <summary>
-            /// <para>The timeout period for the auto provisioning group to attempt to scale-out instances to the target capacity. After the timeout period expires, no further scale-out attempts are made. Unit: minutes.</para>
+            /// <para>The timeout period for the auto provisioning group to attempt to scale out instances to the target capacity. After the timeout period expires, no further scale-out attempts are made. Unit: minutes.</para>
             /// 
             /// <b>Example:</b>
             /// <para>60</para>
@@ -1036,7 +1035,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         }
 
         /// <summary>
-        /// <para>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must ensure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">How to ensure idempotence</a>.</para>
+        /// <para>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can only contain ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">Ensure idempotence</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0c593ea1-3bea-11e9-b96b-88e9fe637760</para>
@@ -1053,7 +1052,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public List<CreateAutoProvisioningGroupShrinkRequestDataDiskConfig> DataDiskConfig { get; set; }
         public class CreateAutoProvisioningGroupShrinkRequestDataDiskConfig : TeaModel {
             /// <summary>
-            /// <para>The category of the data disk for the instance. You can use this parameter to specify multiple candidate disk categories. The specified order determines the priority of the disk categories. If a disk category is not active, the system automatically switches to the next disk category. Valid values:</para>
+            /// <para>The data disk type of the instance. You can use this parameter to specify multiple candidate disk types. The specified order determines the priority of the disk types. If a disk type is not active, the system automatically switches to the next active disk type. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>cloud_efficiency: ultra disk.</description></item>
             /// <item><description>cloud_ssd: standard SSD.</description></item>
@@ -1096,10 +1095,10 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to release the instances that are removed during a scale-in event when the real-time capacity of the auto provisioning group exceeds the target capacity and triggers scale-in. Valid values:</para>
+        /// <para>Specifies whether to release the instances that are removed during a scale-down event when the real-time capacity of the auto provisioning group exceeds the target capacity and triggers a scale-down. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>termination: releases the instances.</description></item>
-        /// <item><description>no-termination: only removes the instances from the auto provisioning group.</description></item>
+        /// <item><description>termination: releases the removed instances.</description></item>
+        /// <item><description>no-termination: only removes the instances from the auto provisioning group without releasing them.</description></item>
         /// </list>
         /// <para>Default value: no-termination.</para>
         /// 
@@ -1158,7 +1157,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             /// <summary>
             /// <para>Specifies whether the instance type is a burstable instance type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>Exclude: excludes burstable instance types.</description></item>
+            /// <item><description>Exclude: does not include burstable instance types.</description></item>
             /// <item><description>Include: includes burstable instance types.</description></item>
             /// <item><description>Required: includes only burstable instance types.</description></item>
             /// </list>
@@ -1172,14 +1171,14 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public string BurstablePerformance { get; set; }
 
             /// <summary>
-            /// <para>The list of vCPU counts for the instance types.</para>
+            /// <para>The list of vCPU counts for instance types.</para>
             /// </summary>
             [NameInMap("Cores")]
             [Validation(Required=false)]
             public List<int?> Cores { get; set; }
 
             /// <summary>
-            /// <para>The list of instance types to be excluded.</para>
+            /// <para>The list of instance types to exclude.</para>
             /// </summary>
             [NameInMap("ExcludedInstanceTypes")]
             [Validation(Required=false)]
@@ -1197,11 +1196,11 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public string ImageId { get; set; }
 
             /// <summary>
-            /// <para>The level of the instance family, which is used to filter the instance types that meet the requirements. Valid values:</para>
+            /// <para>The level of the instance family, which is used to filter instance types that meet the requirements. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>EntryLevel: entry-level, which refers to shared instance types. These instance types are more cost-effective but cannot guarantee stable computing performance. They are suitable for business scenarios with low CPU utilization. For more information, see <a href="https://help.aliyun.com/document_detail/108489.html">Shared instance families</a>.</description></item>
+            /// <item><description>EntryLevel: entry-level, which refers to shared instance types. These instance types are more cost-effective but do not guarantee stable computing performance. They are suitable for business scenarios with low CPU utilization. For more information, see <a href="https://help.aliyun.com/document_detail/108489.html">Shared instance families</a>.</description></item>
             /// <item><description>EnterpriseLevel: enterprise-level. These instance types provide stable performance and dedicated resources, and are suitable for business scenarios that require high stability. For more information, see <a href="https://help.aliyun.com/document_detail/25378.html">Instance families</a>.</description></item>
-            /// <item><description>CreditEntryLevel: credit entry-level, which refers to burstable instances. These instance types use CPU credits to ensure computing performance and are suitable for scenarios with low baseline CPU utilization and occasional CPU spikes. For more information, see <a href="https://help.aliyun.com/document_detail/59977.html">Overview of burstable instances</a>.</description></item>
+            /// <item><description>CreditEntryLevel: credit-based entry-level, which refers to burstable instances. These instance types use CPU credits to ensure computing performance and are suitable for business scenarios with low baseline CPU utilization and occasional CPU usage spikes. For more information, see <a href="https://help.aliyun.com/document_detail/59977.html">Burstable instances</a>.</description></item>
             /// </list>
             /// <para>Valid values of N: 1 to 10.</para>
             /// 
@@ -1213,7 +1212,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public string InstanceFamilyLevel { get; set; }
 
             /// <summary>
-            /// <para>The instance type specified in the extended launch template. Valid values of N: 1 to 20. For more information about valid values, see <a href="https://help.aliyun.com/document_detail/25378.html">Instance families</a>.</para>
+            /// <para>The instance type specified in the extended launch template. Valid values of N: 1 to 20. For more information about valid values, see <a href="https://help.aliyun.com/document_detail/25378.html">instance family</a>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ecs.g5.large</para>
@@ -1223,7 +1222,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public string InstanceType { get; set; }
 
             /// <summary>
-            /// <para>The maximum price of the spot instance in the extended launch template.</para>
+            /// <para>The maximum price of spot instances in the extended launch template.</para>
             /// <remarks>
             /// <para>After LaunchTemplateConfig is specified, LaunchTemplateConfig.N.MaxPrice is required.</para>
             /// </remarks>
@@ -1248,7 +1247,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public int? MaxQuantity { get; set; }
 
             /// <summary>
-            /// <para>The list of memory sizes for the instance types.</para>
+            /// <para>The list of memory sizes for instance types.</para>
             /// </summary>
             [NameInMap("Memories")]
             [Validation(Required=false)]
@@ -1281,8 +1280,8 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             /// <para>The weight of the instance type in the extended launch template. A higher weight indicates that a single instance has more computing power and fewer instances are required. Valid values: greater than 0.</para>
             /// <para>You can determine the weight based on the computing power of the specified instance type and the minimum computing power of a single node in the cluster. For example, if the minimum computing power of a single node is 8 vCPUs and 60 GiB of memory:</para>
             /// <list type="bullet">
-            /// <item><description>The weight of an instance type with 8 vCPUs and 60 GiB of memory can be set to 1.</description></item>
-            /// <item><description>The weight of an instance type with 16 vCPUs and 120 GiB of memory can be set to 2.</description></item>
+            /// <item><description>You can set the weight to 1 for an instance type that has 8 vCPUs and 60 GiB of memory.</description></item>
+            /// <item><description>You can set the weight to 2 for an instance type that has 16 vCPUs and 120 GiB of memory.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -1295,7 +1294,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         }
 
         /// <summary>
-        /// <para>The ID of the launch template associated with the auto provisioning group. You can invoke the <a href="https://help.aliyun.com/document_detail/73759.html">DescribeLaunchTemplates</a> operation to query active instance launch templates. If you specify both a launch template and launch configurations (LaunchConfiguration.*), the system preferentially uses the launch template.</para>
+        /// <para>The ID of the instance launch template associated with the auto provisioning group. You can call the <a href="https://help.aliyun.com/document_detail/73759.html">DescribeLaunchTemplates</a> operation to query active instance launch templates. If you specify both a launch template and launch configurations (LaunchConfiguration.*), the system preferentially uses the launch template.</para>
         /// 
         /// <b>Example:</b>
         /// <para>lt-bp1fgzds4bdogu03****</para>
@@ -1305,7 +1304,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public string LaunchTemplateId { get; set; }
 
         /// <summary>
-        /// <para>The version of the launch template associated with the auto provisioning group. You can invoke the <a href="https://help.aliyun.com/document_detail/73761.html">DescribeLaunchTemplateVersions</a> operation to query active instance launch template versions.</para>
+        /// <para>The version of the instance launch template associated with the auto provisioning group. You can call the <a href="https://help.aliyun.com/document_detail/73761.html">DescribeLaunchTemplateVersions</a> operation to query active instance launch template versions.</para>
         /// <para>Default value: the default version of the launch template.</para>
         /// 
         /// <b>Example:</b>
@@ -1329,12 +1328,12 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public float? MaxSpotPrice { get; set; }
 
         /// <summary>
-        /// <para>The minimum target capacity of the auto provisioning group. The value must be a positive integer.</para>
-        /// <para>Note the following when you configure this parameter:</para>
+        /// <para>The minimum target capacity of the auto provisioning group. Valid values: positive integers.</para>
+        /// <para>Note the following limits when you configure this parameter:</para>
         /// <list type="bullet">
-        /// <item><description>This parameter takes effect only when you create an auto provisioning group of the one-time synchronous delivery type (<c>AutoProvisioningGroupType=instant</c>).</description></item>
+        /// <item><description>This parameter takes effect only when you create an auto provisioning group of the instant delivery type (AutoProvisioningGroupType=instant).</description></item>
         /// <item><description>If the instance inventory in the current region is less than the value of this parameter, the API call fails and no instances are created.</description></item>
-        /// <item><description>If the instance inventory in the current region is greater than the value of this parameter, instances are created based on the values of other specified parameters.</description></item>
+        /// <item><description>If the instance inventory in the current region is greater than the value of this parameter, instances are created based on the values of other configured parameters.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -1355,9 +1354,9 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <summary>
         /// <para>The policy for creating pay-as-you-go instances. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>lowest-price: the cost optimization policy. The instance type with the lowest price is selected.</para>
+        /// <item><description><para>lowest-price: cost optimization policy. The instance type with the lowest price is selected.</para>
         /// </description></item>
-        /// <item><description><para>prioritized: the priority policy. Instances are created based on the priority specified by LaunchTemplateConfig.N.Priority.</para>
+        /// <item><description><para>prioritized: priority-based policy. Instances are created based on the priority specified by LaunchTemplateConfig.N.Priority.</para>
         /// </description></item>
         /// </list>
         /// <para>Default value: lowest-price.</para>
@@ -1370,7 +1369,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public string PayAsYouGoAllocationStrategy { get; set; }
 
         /// <summary>
-        /// <para>The target capacity of pay-as-you-go instances in the auto provisioning group. Valid values: an integer less than or equal to the value of TotalTargetCapacity.</para>
+        /// <para>The target capacity of pay-as-you-go instances in the auto provisioning group. Valid values: less than or equal to the parameter value of TotalTargetCapacity.</para>
         /// 
         /// <b>Example:</b>
         /// <para>30</para>
@@ -1380,14 +1379,14 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public string PayAsYouGoTargetCapacity { get; set; }
 
         /// <summary>
-        /// <para>The detailed capacity configurations for subscription instances.</para>
+        /// <para>The detailed capacity configurations for the subscription instance.</para>
         /// </summary>
         [NameInMap("PrePaidOptions")]
         [Validation(Required=false)]
         public CreateAutoProvisioningGroupShrinkRequestPrePaidOptions PrePaidOptions { get; set; }
         public class CreateAutoProvisioningGroupShrinkRequestPrePaidOptions : TeaModel {
             /// <summary>
-            /// <para>The set of minimum capacities for different instance types. This parameter is supported only when <c>AutoProvisioningGroupType</c> is set to <c>request</c>.</para>
+            /// <para>The minimum capacity set for different instance types. This parameter is supported only when AutoProvisioningGroupType is set to request.</para>
             /// </summary>
             [NameInMap("SpecifyCapacityDistribution")]
             [Validation(Required=false)]
@@ -1401,9 +1400,9 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
                 public List<string> InstanceTypes { get; set; }
 
                 /// <summary>
-                /// <para>The minimum number of instances to be delivered within the scope of <c>InstanceTypes</c>.</para>
+                /// <para>The minimum number of instances to be delivered within the scope of InstanceTypes.</para>
                 /// <remarks>
-                /// <para><c>sum(MinTargetCapacity) &lt;= TotalTargetCapacity</c>. The sum of MinTargetCapacity for all instance type sets cannot exceed TotalTargetCapacity. If any instance type set fails to meet the MinTargetCapacity requirement due to inventory or other reasons, the entire request fails.</para>
+                /// <para>sum(MinTargetCapacity) &lt;= TotalTargetCapacity. The sum of MinTargetCapacity for all instance type sets cannot exceed TotalTargetCapacity. If any instance type set fails to meet the MinTargetCapacity requirement due to inventory or other reasons, the entire request fails.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -1418,7 +1417,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         }
 
         /// <summary>
-        /// <para>The ID of the region where the auto provisioning group resides. You can invoke the <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> operation to query the most recent region list.</para>
+        /// <para>The ID of the region where the auto provisioning group resides. You can call the <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> operation to query the most recent region list.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -1447,10 +1446,10 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The resource pool policy used when creating instances. Note the following when you configure this parameter:</para>
+        /// <para>The resource pool policy used when creating instances. Note the following limits when you configure this parameter:</para>
         /// <list type="bullet">
         /// <item><description>This parameter takes effect only when you create pay-as-you-go instances.</description></item>
-        /// <item><description>This parameter takes effect only when you create an auto provisioning group of the one-time synchronous delivery type (<c>AutoProvisioningGroupType=instant</c>).</description></item>
+        /// <item><description>This parameter takes effect only when you create an auto provisioning group of the instant delivery type (AutoProvisioningGroupType=instant).</description></item>
         /// </list>
         /// </summary>
         [NameInMap("ResourcePoolOptions")]
@@ -1460,11 +1459,11 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <summary>
         /// <para>The policy for creating spot instances. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>lowest-price: the cost optimization policy. The instance type with the lowest price is selected.</para>
+        /// <item><description><para>lowest-price: cost optimization policy. The instance type with the lowest price is selected.</para>
         /// </description></item>
-        /// <item><description><para>diversified: the balanced zone distribution policy. Instances are created in the zones specified by the extended launch template and evenly distributed across the zones.</para>
+        /// <item><description><para>diversified: zone distribution balancing policy. Instances are created in the zones specified by the extended launch template and evenly distributed across the zones.</para>
         /// </description></item>
-        /// <item><description><para>capacity-optimized: the capacity optimization distribution policy. The optimal instance type and zone are selected based on inventory.</para>
+        /// <item><description><para>capacity-optimized: capacity optimization policy. The optimal instance type and zone are selected based on inventory.</para>
         /// </description></item>
         /// </list>
         /// <para>Default value: lowest-price.</para>
@@ -1495,7 +1494,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
 
         /// <summary>
         /// <para>The number of instance types with the lowest prices that are selected by the auto provisioning group to create instances. This parameter takes effect only when SpotAllocationStrategy is set to lowest-price.</para>
-        /// <para>Valid values: an integer less than the value of N in LaunchTemplateConfig.N.</para>
+        /// <para>Valid values: less than the value of N in LaunchTemplateConfig.N.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>
@@ -1505,7 +1504,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public int? SpotInstancePoolsToUseCount { get; set; }
 
         /// <summary>
-        /// <para>The target capacity of spot instances in the auto provisioning group. Valid values: an integer less than or equal to the value of TotalTargetCapacity.</para>
+        /// <para>The target capacity of spot instances in the auto provisioning group. Valid values: less than or equal to the parameter value of TotalTargetCapacity.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -1522,7 +1521,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public List<CreateAutoProvisioningGroupShrinkRequestSystemDiskConfig> SystemDiskConfig { get; set; }
         public class CreateAutoProvisioningGroupShrinkRequestSystemDiskConfig : TeaModel {
             /// <summary>
-            /// <para>The category of the system disk for the instance. You can use this parameter to specify multiple candidate disk categories. The specified order determines the priority of the disk categories. If a disk category is not active, the system automatically switches to the next disk category. Valid values:</para>
+            /// <para>The system disk type of the instance. You can use this parameter to specify multiple candidate disk types. The specified order determines the priority of the disk types. If a disk type is not active, the system automatically switches to the next active disk type. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>cloud_efficiency: ultra disk.</description></item>
             /// <item><description>cloud_ssd: standard SSD.</description></item>
@@ -1548,7 +1547,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public class CreateAutoProvisioningGroupShrinkRequestTag : TeaModel {
             /// <summary>
             /// <para>The key of tag N of the auto provisioning group.</para>
-            /// <para>Valid values of N: 1 to 20. The tag key cannot be an empty string. The tag key can be up to 128 characters in length, cannot start with <c>aliyun</c> or <c>acs:</c>, and cannot contain <c>http://</c> or <c>https://</c>.</para>
+            /// <para>Valid values of N: 1 to 20. If this parameter is specified, it cannot be left empty. The tag key can be up to 128 characters in length and cannot start with aliyun or acs:. It cannot contain http:// or https://.</para>
             /// 
             /// <b>Example:</b>
             /// <para>TestKey</para>
@@ -1559,7 +1558,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
 
             /// <summary>
             /// <para>The value of tag N of the auto provisioning group.</para>
-            /// <para>Valid values of N: 1 to 20. The tag value can be an empty string. The tag value can be up to 128 characters in length and cannot contain <c>http://</c> or <c>https://</c>.</para>
+            /// <para>Valid values of N: 1 to 20. If this parameter is specified, it can be left empty. The tag value can be up to 128 characters in length and cannot contain http:// or https://.</para>
             /// 
             /// <b>Example:</b>
             /// <para>TestValue</para>
@@ -1589,7 +1588,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <para>Specifies whether to release the instances in the auto provisioning group when the group expires. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>true: releases the instances in the group.</description></item>
-        /// <item><description>false: only removes the instances from the group.</description></item>
+        /// <item><description>false: only removes the instances from the auto provisioning group without releasing them.</description></item>
         /// </list>
         /// <para>Default value: false.</para>
         /// 
@@ -1614,9 +1613,8 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
 
         /// <summary>
         /// <para>The time when the auto provisioning group starts. This parameter and ValidUntil determine the valid period.</para>
-        /// <para>Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</para>
-        /// <para>Default value: the UNIX timestamp when the API operation takes effect.
-        /// <a href="https://help.aliyun.com/document_detail/25696.html">ISO 8601</a></para>
+        /// <para>Specify the time in the <a href="https://help.aliyun.com/document_detail/25696.html">ISO 8601</a> standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</para>
+        /// <para>Default value: the UNIX timestamp when the API operation takes effect.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2019-04-01T15:10:20Z</para>
@@ -1627,9 +1625,8 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
 
         /// <summary>
         /// <para>The time when the auto provisioning group expires. This parameter and ValidFrom determine the valid period.</para>
-        /// <para>Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</para>
-        /// <para>Default value: 2099-12-31T23:59:59Z.
-        /// <a href="https://help.aliyun.com/document_detail/25696.html">ISO 8601</a></para>
+        /// <para>Specify the time in the <a href="https://help.aliyun.com/document_detail/25696.html">ISO 8601</a> standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</para>
+        /// <para>Default value: 2099-12-31T23:59:59Z.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2019-06-01T15:10:20Z</para>

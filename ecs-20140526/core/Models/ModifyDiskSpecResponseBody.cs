@@ -12,7 +12,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <summary>
         /// <para>The ID of the generated order.</para>
         /// <remarks>
-        /// <para>This parameter is returned only when you change the specifications of a subscription disk.</para>
+        /// <para>This parameter is returned only when you modify a subscription cloud disk.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -33,9 +33,9 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The task ID of the disk specification change.</para>
+        /// <para>The ID of the disk upgrade or downgrade task.</para>
         /// <remarks>
-        /// <para>This parameter is not returned if you only modify the performance level (PL) of an enterprise SSD disk (not a standard SSD).</para>
+        /// <para>This parameter is not returned if you only modify the performance level (PL) of an enterprise SSD.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

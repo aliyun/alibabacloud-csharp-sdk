@@ -12,7 +12,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <summary>
         /// <para>The ID of the cluster to which the instance belongs.</para>
         /// <remarks>
-        /// <para>This parameter will be deprecated. To improve compatibility, use other parameters instead.</para>
+        /// <para>This parameter is about to be deprecated. To improve compatibility, use other parameters.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -33,6 +33,35 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public int? Cpu { get; set; }
 
         /// <summary>
+        /// <para>The CPU options.</para>
+        /// </summary>
+        [NameInMap("CpuOptions")]
+        [Validation(Required=false)]
+        public DescribeInstanceAttributeResponseBodyCpuOptions CpuOptions { get; set; }
+        public class DescribeInstanceAttributeResponseBodyCpuOptions : TeaModel {
+            [NameInMap("AllowedCpuPlatforms")]
+            [Validation(Required=false)]
+            public DescribeInstanceAttributeResponseBodyCpuOptionsAllowedCpuPlatforms AllowedCpuPlatforms { get; set; }
+            public class DescribeInstanceAttributeResponseBodyCpuOptionsAllowedCpuPlatforms : TeaModel {
+                [NameInMap("AllowedCpuPlatform")]
+                [Validation(Required=false)]
+                public List<string> AllowedCpuPlatform { get; set; }
+
+            }
+
+            /// <summary>
+            /// <para>The actual CPU platform on which the instance is running, such as intel. This parameter is valid only for instances of cross-platform instance types, which currently include only e instances.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>intel</para>
+            /// </summary>
+            [NameInMap("CpuPlatform")]
+            [Validation(Required=false)]
+            public string CpuPlatform { get; set; }
+
+        }
+
+        /// <summary>
         /// <para>The time when the instance was created. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mmZ format. For more information, see <a href="https://help.aliyun.com/document_detail/25696.html">ISO 8601</a>.</para>
         /// 
         /// <b>Example:</b>
@@ -43,10 +72,10 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public string CreationTime { get; set; }
 
         /// <summary>
-        /// <para>The operating pattern of the burstable instance. Valid values:</para>
+        /// <para>The running mode of the burstable instance. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>Standard: Standard pattern. For more information about instance performance, see <a href="~~59977#section-svb-w9d-dju~~">performance schema</a>. </description></item>
-        /// <item><description>Unlimited: Unlimited pattern. For more information about instance performance, see <a href="~~59977#section-svb-w9d-dju~~">performance schema</a>.</description></item>
+        /// <item><description>Standard: Standard mode. For more information about instance performance, see <a href="~~59977#section-svb-w9d-dju~~">Performance schema</a>. </description></item>
+        /// <item><description>Unlimited: Unlimited mode. For more information about instance performance, see <a href="~~59977#section-svb-w9d-dju~~">Performance schema</a>.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -96,7 +125,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The Elastic IP Address (EIP) binding information.</para>
+        /// <para>The EIP information.</para>
         /// </summary>
         [NameInMap("EipAddress")]
         [Validation(Required=false)]
@@ -113,7 +142,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public string AllocationId { get; set; }
 
             /// <summary>
-            /// <para>The public bandwidth limit of the EIP. Unit: Mbit/s.</para>
+            /// <para>The Internet bandwidth limit of the EIP. Unit: Mbit/s.</para>
             /// 
             /// <b>Example:</b>
             /// <para>8</para>
@@ -129,7 +158,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             /// <item><description>PayByTraffic: Pay-by-traffic.</description></item>
             /// </list>
             /// <remarks>
-            /// <para>In the <b>pay-by-traffic</b> pattern, the peak inbound and outbound bandwidth values are upper limits and are not guaranteed. During resource contention, the peak bandwidth may be limited. If your business requires guaranteed bandwidth, use the <b>pay-by-bandwidth</b> pattern.</para>
+            /// <para>In the <b>pay-by-traffic</b> mode, the peak inbound and outbound bandwidth values are upper limits and are not guaranteed. During resource contention, the peak bandwidth may be limited. If your business requires guaranteed bandwidth, use the <b>pay-by-bandwidth</b> mode.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -152,7 +181,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         }
 
         /// <summary>
-        /// <para>Specifies whether the jumbo frame feature is enabled for the ECS instance. Valid values:</para>
+        /// <para>Indicates whether the jumbo frame feature is enabled for the ECS instance. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><para>true: Enabled.</para>
         /// </description></item>
@@ -169,7 +198,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public bool? EnableJumboFrame { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether VPC network traffic encryption is enabled for the instance. Valid values:</para>
+        /// <para>Indicates whether VPC network traffic encryption is enabled for the instance. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>true: Enabled.</description></item>
         /// <item><description>false: Disabled.<remarks>
@@ -290,7 +319,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <item><description>PayByTraffic: Pay-by-traffic.</description></item>
         /// </list>
         /// <remarks>
-        /// <para>In the <b>pay-by-traffic</b> pattern, the peak inbound and outbound bandwidth values are upper limits and are not guaranteed. During resource contention, the peak bandwidth may be limited. If your business requires guaranteed bandwidth, use the <b>pay-by-bandwidth</b> pattern.</para>
+        /// <para>In the <b>pay-by-traffic</b> mode, the peak inbound and outbound bandwidth values are upper limits and are not guaranteed. During resource contention, the peak bandwidth may be limited. If your business requires guaranteed bandwidth, use the <b>pay-by-bandwidth</b> mode.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -355,7 +384,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public class DescribeInstanceAttributeResponseBodyNetworkOptions : TeaModel {
             /// <summary>
             /// <para>The bandwidth weight.</para>
-            /// <para>The supported values vary by instance type. You can call the <a href="https://help.aliyun.com/document_detail/2679699.html">DescribeInstanceTypes</a> operation to query the supported bandwidth weights for the current instance type.</para>
+            /// <para>The supported values vary by instance type. You can call the <a href="https://help.aliyun.com/document_detail/2679699.html">DescribeInstanceTypes</a> operation to query the supported bandwidth weight values for the current instance type.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Vpc-L1</para>
@@ -365,7 +394,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public string BandwidthWeighting { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether the jumbo frame feature is enabled for the instance. Valid values:</para>
+            /// <para>Indicates whether the jumbo frame feature is enabled for the instance. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><para>true: Enabled.</para>
             /// </description></item>
@@ -382,7 +411,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public bool? EnableJumboFrame { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether VPC network traffic encryption is enabled for the instance. Valid values:</para>
+            /// <para>Indicates whether VPC network traffic encryption is enabled for the instance. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>true: Enabled.</description></item>
             /// <item><description>false: Disabled.</description></item>
@@ -461,7 +490,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public DescribeInstanceAttributeResponseBodySecurityOptions SecurityOptions { get; set; }
         public class DescribeInstanceAttributeResponseBodySecurityOptions : TeaModel {
             /// <summary>
-            /// <para>Specifies whether UEFI Secure Boot is enabled.</para>
+            /// <para>Indicates whether UEFI Secure Boot is enabled.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -504,7 +533,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <list type="bullet">
         /// <item><description>KeepCharging: The instance continues to be billed after it is stopped, and inventory resources are reserved for you.</description></item>
         /// <item><description>StopCharging: The instance is not billed after it is stopped. After the instance is stopped, resources such as vCPUs, memory, and public IP addresses are released. Whether the instance can be successfully restarted depends on the availability of resources in the current region.</description></item>
-        /// <item><description>Not-applicable: The instance does not support the economical mode.</description></item>
+        /// <item><description>Not-applicable: The instance does not support economical mode.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -517,7 +546,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <summary>
         /// <para>The VLAN ID of the instance.</para>
         /// <remarks>
-        /// <para>This parameter will be deprecated. To improve compatibility, use other parameters instead.</para>
+        /// <para>This parameter is about to be deprecated. To improve compatibility, use other parameters.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         }
 
         /// <summary>
-        /// <para>The order ID. This parameter is returned only when you create a subscription ECS instance by setting the InstanceChargeType request parameter to PrePaid.</para>
+        /// <para>The order ID. This parameter is returned only when a subscription ECS instance is created (the InstanceChargeType request parameter is set to PrePaid).</para>
         /// 
         /// <b>Example:</b>
         /// <para>123456****</para>

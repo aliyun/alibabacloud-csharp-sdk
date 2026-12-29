@@ -69,9 +69,27 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
                 [Validation(Required=false)]
                 public DescribeInstancesResponseBodyInstancesInstanceCpuOptions CpuOptions { get; set; }
                 public class DescribeInstancesResponseBodyInstancesInstanceCpuOptions : TeaModel {
+                    [NameInMap("AllowedCpuPlatforms")]
+                    [Validation(Required=false)]
+                    public DescribeInstancesResponseBodyInstancesInstanceCpuOptionsAllowedCpuPlatforms AllowedCpuPlatforms { get; set; }
+                    public class DescribeInstancesResponseBodyInstancesInstanceCpuOptionsAllowedCpuPlatforms : TeaModel {
+                        [NameInMap("AllowedCpuPlatform")]
+                        [Validation(Required=false)]
+                        public List<string> AllowedCpuPlatform { get; set; }
+
+                    }
+
                     [NameInMap("CoreCount")]
                     [Validation(Required=false)]
                     public int? CoreCount { get; set; }
+
+                    /// <summary>
+                    /// <b>Example:</b>
+                    /// <para>intel</para>
+                    /// </summary>
+                    [NameInMap("CpuPlatform")]
+                    [Validation(Required=false)]
+                    public string CpuPlatform { get; set; }
 
                     [NameInMap("EnableVISST")]
                     [Validation(Required=false)]
@@ -662,7 +680,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         }
 
         /// <summary>
-        /// <para>The query token returned by the current call.</para>
+        /// <para>The pagination token returned by this call.</para>
         /// 
         /// <b>Example:</b>
         /// <para>caeba0bbb2be03f84eb48b699f0a4883</para>
@@ -704,7 +722,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <summary>
         /// <para>The total number of instances queried.</para>
         /// <remarks>
-        /// <para>When you use the MaxResults and NextToken parameters for paging, the returned value of the TotalCount parameter is meaningless.</para>
+        /// <para>When you use the MaxResults and NextToken parameters for paging, the returned value of the TotalCount parameter is invalid.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

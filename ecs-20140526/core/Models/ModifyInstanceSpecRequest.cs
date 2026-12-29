@@ -22,7 +22,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             /// </description></item>
             /// </list>
             /// <remarks>
-            /// <para>This parameter is valid only when you upgrade from a <a href="https://help.aliyun.com/document_detail/55263.html">retired instance type</a> to an <a href="https://help.aliyun.com/document_detail/25378.html">available instance family</a> and change a non-I/O optimized instance type to an I/O optimized instance type.</para>
+            /// <para>This parameter is valid only when you upgrade an instance from a <a href="https://help.aliyun.com/document_detail/55263.html">retired instance type</a> to a <a href="https://help.aliyun.com/document_detail/25378.html">regular instance family</a> and change a non-I/O optimized instance type to an I/O optimized instance type.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -77,21 +77,21 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         }
 
         /// <summary>
-        /// <para>Specifies whether to allow cross-cluster instance type upgrades. Valid values:</para>
+        /// <para>Specifies whether to support cross-cluster instance type upgrades.</para>
         /// <list type="bullet">
-        /// <item><description>true: yes.</description></item>
-        /// <item><description>false: no.</description></item>
+        /// <item><description>true: Yes.</description></item>
+        /// <item><description>false: No.</description></item>
         /// </list>
         /// <para>Default value: false.</para>
-        /// <para>If you set the <c>AllowMigrateAcrossZone</c> parameter to true and upgrade the server based on the returned information, take note of the following precautions:</para>
+        /// <para>When the <c>AllowMigrateAcrossZone</c> parameter is set to true, once you upgrade the Elastic Compute Service based on the returned information, take note of the following items:</para>
         /// <para>Instances of the classic network type:</para>
         /// <list type="bullet">
-        /// <item><description><para>For <a href="https://help.aliyun.com/document_detail/55263.html">retired instance types</a>, when a non-I/O optimized instance is upgraded to an I/O optimized instance, the private IP address, disk device names, and software authorization codes of the instance change. For Linux instances, basic disks (<c>cloud</c>) are identified as <b>xvda</b> or <b>xvdb</b>, and ultra disks (<c>cloud_efficiency</c>) and standard SSDs (<c>cloud_ssd</c>) are identified as <b>vda</b> or <b>vdb</b>.</para>
+        /// <item><description><para>For <a href="https://help.aliyun.com/document_detail/55263.html">retired instance types</a>, when a non-I/O optimized instance is upgraded to an I/O optimized instance, the private IP address, disk device names, and software authorization code of the instance change. For Linux instances, basic disks (<c>cloud</c>) are identified as <b>xvda</b> or <b>xvdb</b>, and ultra disks (<c>cloud_efficiency</c>) and standard SSDs (<c>cloud_ssd</c>) are identified as <b>vda</b> or <b>vdb</b>.</para>
         /// </description></item>
-        /// <item><description><para>For <a href="https://help.aliyun.com/document_detail/25378.html">available instance family</a>, the private IP address of the instance changes.</para>
+        /// <item><description><para>For <a href="https://help.aliyun.com/document_detail/25378.html">regular instance families</a>, the private IP address of the instance changes.</para>
         /// </description></item>
         /// </list>
-        /// <para>Instances of the VPC network type: For <a href="https://help.aliyun.com/document_detail/55263.html">retired instance types</a>, when a non-I/O optimized instance is upgraded to an I/O optimized instance, the server disk device names and software authorization codes change. For Linux instances, basic disks (<c>cloud</c>) are identified as <b>xvda</b> or <b>xvdb</b>, and ultra disks (<c>cloud_efficiency</c>) and standard SSDs (<c>cloud_ssd</c>) are identified as <b>vda</b> or <b>vdb</b>.</para>
+        /// <para>Instances of the VPC network type: For <a href="https://help.aliyun.com/document_detail/55263.html">retired instance types</a>, when a non-I/O optimized instance is upgraded to an I/O optimized instance, the Elastic Compute Service server disk device names and software authorization code change. For Linux instances, basic disks (<c>cloud</c>) are identified as <b>xvda</b> or <b>xvdb</b>, and ultra disks (<c>cloud_efficiency</c>) and standard SSDs (<c>cloud_ssd</c>) are identified as <b>vda</b> or <b>vdb</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -103,8 +103,8 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <summary>
         /// <para>Specifies whether to submit an asynchronous request. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: yes.</description></item>
-        /// <item><description>false: no.</description></item>
+        /// <item><description>true: Yes.</description></item>
+        /// <item><description>false: No.</description></item>
         /// </list>
         /// <para>Default value: false.</para>
         /// 
@@ -116,7 +116,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public bool? Async { get; set; }
 
         /// <summary>
-        /// <para>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The <b>ClientToken</b> parameter can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">How to ensure idempotence</a>.</para>
+        /// <para>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must make sure that the value is unique among different requests. The token can only contain ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">How to ensure idempotence</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0c593ea1-3bea-11e9-b96b-88e9fe637760</para>
@@ -175,8 +175,8 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <summary>
         /// <para>Specifies whether to only precheck the request. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: The request is prechecked but not executed. The instance type and public bandwidth of the instance are not modified. The system checks whether required parameters are specified, the request format, service limits, and ECS inventory. If the check fails, the corresponding error is returned. If the check succeeds, the <c>DryRunOperation</c> error code is returned.</description></item>
-        /// <item><description>false (default): The request is prechecked and executed. If the check succeeds, the instance type and public bandwidth of the instance are modified.</description></item>
+        /// <item><description>true: The request is prechecked but the instance type and public bandwidth of the instance are not modified. The system checks whether required parameters are specified, the request format, service limits, and ECS inventory. If the check fails, the corresponding error is returned. If the check succeeds, the <c>DryRunOperation</c> error code is returned.</description></item>
+        /// <item><description>false (default): The request is sent. If the check succeeds, the instance type and public bandwidth of the instance are directly modified.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -187,7 +187,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public bool? DryRun { get; set; }
 
         /// <summary>
-        /// <para>The ID of the instance.</para>
+        /// <para>The specified instance ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -198,7 +198,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The target instance type. For more information, see <a href="https://help.aliyun.com/document_detail/25378.html">instance family</a>. You can also call the <a href="https://help.aliyun.com/document_detail/25620.html">DescribeInstanceTypes</a> operation to obtain the latest instance family list.</para>
+        /// <para>The target instance type of the instance. For more information, see <a href="https://help.aliyun.com/document_detail/25378.html">instance family</a>. You can also invoke the <a href="https://help.aliyun.com/document_detail/25620.html">DescribeInstanceTypes</a> operation to obtain the latest instance type list.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ecs.g6.large</para>
@@ -214,7 +214,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <item><description>If the purchased outbound public bandwidth is greater than 10 Mbit/s: 1 to the value of <c>InternetMaxBandwidthOut</c>. Default value: the value of <c>InternetMaxBandwidthOut</c>.</description></item>
         /// </list>
         /// <remarks>
-        /// <para>In the <b>pay-by-traffic</b> billing method, the peak inbound and outbound bandwidth values are the upper limits of bandwidth and are not guaranteed service level indicators. When resource contention occurs, the peak bandwidth values may be limited. If your business requires guaranteed bandwidth, use the <b>pay-by-bandwidth</b> billing method.</para>
+        /// <para>When the <b>pay-by-traffic</b> billing method is used, the peak inbound and outbound bandwidth values are upper limits and are not guaranteed. When resource contention occurs, the peak bandwidth values may be limited. If your business requires guaranteed bandwidth, use the <b>pay-by-bandwidth</b> billing method.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -227,7 +227,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <summary>
         /// <para>The maximum outbound public bandwidth. Unit: Mbit/s. Valid values: 0 to 100.</para>
         /// <remarks>
-        /// <para>In the <b>pay-by-traffic</b> billing method, the peak inbound and outbound bandwidth values are the upper limits of bandwidth and are not guaranteed service level indicators. When resource contention occurs, the peak bandwidth values may be limited. If your business requires guaranteed bandwidth, use the <b>pay-by-bandwidth</b> billing method.</para>
+        /// <para>When the <b>pay-by-traffic</b> billing method is used, the peak inbound and outbound bandwidth values are upper limits and are not guaranteed. When resource contention occurs, the peak bandwidth values may be limited. If your business requires guaranteed bandwidth, use the <b>pay-by-bandwidth</b> billing method.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
