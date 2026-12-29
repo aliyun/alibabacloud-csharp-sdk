@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
         public ListDeliveryResponseBodyData Data { get; set; }
         public class ListDeliveryResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The URL for dashboard display on the log analysis page.</para>
+            /// <para>The URL for dashboard display on the Log Analysis page.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="https://sls4service.console.aliyun.com/lognext/project/aliyun-cloudsiem-data-127608589417****-cn-shanghai">https://sls4service.console.aliyun.com/lognext/project/aliyun-cloudsiem-data-127608589417****-cn-shanghai</a>
@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
             public bool? DisplaySwitchOrNot { get; set; }
 
             /// <summary>
-            /// <para>The name of the Logstore on the user side of Threat Analysis. Format: cloud_siem.</para>
+            /// <para>The name of the user-side Logstore for Threat Analysis. Format: cloud_siem.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cloud-siem</para>
@@ -139,7 +139,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
                     public string LogNameEn { get; set; }
 
                     /// <summary>
-                    /// <para>The language code of the log, which is used to display multilingual names.</para>
+                    /// <para>The log language code used to display multilingual names.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>${sas.cloudsiem.prod.cloud_siem_aegis_crack_from_beaver}</para>
@@ -151,8 +151,8 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
                     /// <summary>
                     /// <para>The log delivery status. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description>true: Delivery is in progress.  </description></item>
-                    /// <item><description>false: Delivery is disabled.</description></item>
+                    /// <item><description>true: Delivering.  </description></item>
+                    /// <item><description>false: Delivery disabled.</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -175,7 +175,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
                 }
 
                 /// <summary>
-                /// <para>The list of logs that have categories. For example, Security Center has groups such as host and network. The group information is the key, and the logs included in the group are the value.</para>
+                /// <para>The list of logs that have categories. For example, Security Center has groups such as host and network. The group information is the key, and the logs contained in the group are the value.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>{&quot;key&quot;:[{&quot;LogCode&quot;:&quot;cloud_siem_config_log&quot;,&quot;LogName&quot;:&quot;audit log&quot;,&quot;LogNameEn&quot;:&quot;audit log&quot;,&quot;LogNameKey&quot;:&quot;${sas.cloudsiem.prod.cloud_siem_aegis_crack_from_beaver}&quot;,&quot;Status&quot;:true,&quot;CanOperateOrNot&quot;:true,&quot;Topic&quot;:&quot;sas_login_event&quot;,&quot;ExtraParameters&quot;:[{&quot;Key&quot;:&quot;flag&quot;,&quot;Value&quot;:&quot;value&quot;}]}]}</para>
@@ -232,7 +232,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
             }
 
             /// <summary>
-            /// <para>The name of the Log Service project on the user side of Threat Analysis. Format: aliyun-cloudsiem-data-${aliUid}-${region}.</para>
+            /// <para>The name of the user-side Simple Log Service project for Threat Analysis. Format: aliyun-cloudsiem-data-${aliUid}-${region}.</para>
             /// 
             /// <b>Example:</b>
             /// <para>aliyun-cloudsiem-data-127608589417****-cn-shanghai</para>
@@ -242,7 +242,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
             public string ProjectName { get; set; }
 
             /// <summary>
-            /// <para>The URL for query and analysis on the log analysis page.</para>
+            /// <para>The URL for query and analysis on the Log Analysis page.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="https://sls4service.console.aliyun.com/lognext/project/aliyun-cloudsiem-data-127608589417****-cn-shanghai">https://sls4service.console.aliyun.com/lognext/project/aliyun-cloudsiem-data-127608589417****-cn-shanghai</a>

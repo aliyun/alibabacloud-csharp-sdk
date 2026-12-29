@@ -23,7 +23,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
         /// <para>The data returned in the response.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>123456</para>
+        /// <para>{&quot;PageInfo&quot;:{&quot;CurrentPage&quot;:1,&quot;PageSize&quot;:10,&quot;TotalCount&quot;:0},&quot;ResponseData&quot;:[]}</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
             public ListAutomateResponseConfigsResponseBodyDataPageInfo PageInfo { get; set; }
             public class ListAutomateResponseConfigsResponseBodyDataPageInfo : TeaModel {
                 /// <summary>
-                /// <para>The current page number.</para>
+                /// <para>The number of the current page.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -76,7 +76,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
             public List<ListAutomateResponseConfigsResponseBodyDataResponseData> ResponseData { get; set; }
             public class ListAutomateResponseConfigsResponseBodyDataResponseData : TeaModel {
                 /// <summary>
-                /// <para>The action configuration of the automated response rule, in JSON array format.</para>
+                /// <para>The action configuration of the automated response rule in JSON array format.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>[
@@ -92,11 +92,11 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
                 public string ActionConfig { get; set; }
 
                 /// <summary>
-                /// <para>The types of the actions. Multiple values are separated by commas. Valid values:</para>
+                /// <para>The type of the action. Multiple values are separated by commas. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description><b>doPlaybook</b>: Execute a playbook.</description></item>
                 /// <item><description><b>changeEventStatus</b>: Change the event status.</description></item>
-                /// <item><description><b>changeThreatLevel</b>: Change the event threat level.</description></item>
+                /// <item><description><b>changeThreatLevel</b>: Change the threat level of the event.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
                 public string ActionType { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the primary Alibaba Cloud account associated with the SIEM rule.</para>
+                /// <para>The ID of the primary account associated with the SIEM rule.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>127608589417****</para>
@@ -141,7 +141,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
                 public int? DataType { get; set; }
 
                 /// <summary>
-                /// <para>The cause of the automated response rule, in JSON format.</para>
+                /// <para>The trigger condition of the automated response rule, in JSON format.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>[{&quot;left&quot;:{&quot;value&quot;:&quot;alert_name&quot;},&quot;operator&quot;:&quot;containsString&quot;,&quot;right&quot;:{&quot;value&quot;:&quot;webshell_online&quot;}}]</para>
@@ -161,7 +161,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
                 public string GmtCreate { get; set; }
 
                 /// <summary>
-                /// <para>The time when the rule was last modified.</para>
+                /// <para>The time when the rule was modified.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2021-01-06 16:37:29</para>
@@ -233,7 +233,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
         }
 
         /// <summary>
-        /// <para>The message returned for the request.</para>
+        /// <para>The message returned in the response.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>

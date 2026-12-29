@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
         public List<ListAccountAccessIdResponseBodyData> Data { get; set; }
         public class ListAccountAccessIdResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The bound AccessKeyId.</para>
+            /// <para>The bound AccessKey ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ABCXXXXXXXX</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
             public string AccessId { get; set; }
 
             /// <summary>
-            /// <para>The MD5 value of the multi-cloud AccessKeyId.</para>
+            /// <para>The MD5 hash value of the multi-cloud AccessKey ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>abcXXXXXXXX</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
             public string AccountId { get; set; }
 
             /// <summary>
-            /// <para>The account information of the multi-cloud AccessKeyId. The format is Alibaba Cloud account ID|Alibaba Cloud account name|multi-cloud AccessKeyId.</para>
+            /// <para>The account information to which the multi-cloud AccessKey ID belongs. The format is Alibaba Cloud account ID|Alibaba Cloud account name|multi-cloud AccessKey ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>123xxxxxx|xxxx|ABCXXXXX</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
             public string AccountStr { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the AccessKeyId is bound to threat detection and response. Valid values:</para>
+            /// <para>Indicates whether the AccessKey ID is bound to CTDR. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>0: Not bound.</description></item>
             /// <item><description>1: Bound.</description></item>
@@ -81,7 +81,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
             public int? Bound { get; set; }
 
             /// <summary>
-            /// <para>The code of the multi-cloud provider.</para>
+            /// <para>The multi-cloud code.</para>
             /// 
             /// <b>Example:</b>
             /// <para>hcloud</para>
@@ -91,10 +91,10 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
             public string CloudCode { get; set; }
 
             /// <summary>
-            /// <para>The Alibaba Cloud account ID that corresponds to the multi-cloud AccessKeyId.</para>
+            /// <para>The Alibaba Cloud account ID corresponding to the multi-cloud AccessKey ID.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>ABCXXXXXXXX</para>
+            /// <para>123456</para>
             /// </summary>
             [NameInMap("SubUserId")]
             [Validation(Required=false)]
@@ -103,7 +103,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
         }
 
         /// <summary>
-        /// <para>The returned message description.</para>
+        /// <para>The returned message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>
@@ -123,10 +123,10 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful. Valid values:</para>
+        /// <para>Indicates whether the request is successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: Successful.</description></item>
-        /// <item><description>false: Failed.</description></item>
+        /// <item><description>true: The request is successful.</description></item>
+        /// <item><description>false: The request fails.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

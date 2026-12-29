@@ -20,10 +20,10 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
         public int? Code { get; set; }
 
         /// <summary>
-        /// <para>The return value of the request.</para>
+        /// <para>The response data.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>123456</para>
+        /// <para>{&quot;High&quot;:25,&quot;Medium&quot;:25,&quot;Low&quot;:25,&quot;All&quot;:75,&quot;ProductNum&quot;:3}</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
             public long? All { get; set; }
 
             /// <summary>
-            /// <para>The counts by severity level.</para>
+            /// <para>The count for each severity level.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;key&quot;:12}</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
             public Dictionary<string, long?> CountMap { get; set; }
 
             /// <summary>
-            /// <para>The number of high-risk alerts.</para>
+            /// <para>The number of high-severity alerts.</para>
             /// 
             /// <b>Example:</b>
             /// <para>25</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
             public long? High { get; set; }
 
             /// <summary>
-            /// <para>The number of low-risk alerts.</para>
+            /// <para>The number of low-severity alerts.</para>
             /// 
             /// <b>Example:</b>
             /// <para>25</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
             public long? Low { get; set; }
 
             /// <summary>
-            /// <para>The number of medium-risk alerts.</para>
+            /// <para>The number of medium-severity alerts.</para>
             /// 
             /// <b>Example:</b>
             /// <para>25</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
             public long? Medium { get; set; }
 
             /// <summary>
-            /// <para>The number of connected products.</para>
+            /// <para>The number of onboarded products.</para>
             /// 
             /// <b>Example:</b>
             /// <para>3</para>
@@ -92,7 +92,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
         }
 
         /// <summary>
-        /// <para>The response message.</para>
+        /// <para>The message returned by the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>
@@ -114,8 +114,8 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
         /// <summary>
         /// <para>Indicates whether the request is successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: The request is successful.</description></item>
-        /// <item><description>false: The request fails.</description></item>
+        /// <item><description>true: Successful.</description></item>
+        /// <item><description>false: Failed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

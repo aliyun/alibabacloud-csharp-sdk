@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
 {
     public class PostCustomizeRuleRequest : TeaModel {
         /// <summary>
-        /// <para>The threat type.</para>
+        /// <para>The type of the threat.</para>
         /// 
         /// <b>Example:</b>
         /// <para>WEBSHELL</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
         public string AlertType { get; set; }
 
         /// <summary>
-        /// <para>The Medusa code of the threat type.</para>
+        /// <para>The Medusa code for the threat type.</para>
         /// 
         /// <b>Example:</b>
         /// <para>${siem_rule_type_process_abnormal_command}</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
         public string AlertTypeMds { get; set; }
 
         /// <summary>
-        /// <para>The ATT\&amp;CK technique.</para>
+        /// <para>The MITRE ATT&amp;CK attack techniques associated with the custom rule.</para>
         /// 
         /// <b>Example:</b>
         /// <para>T1595.002 Vulnerability Scanning</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
         public string AttCk { get; set; }
 
         /// <summary>
-        /// <para>The extended information for event generation. This parameter is returned only when EventTransferType is set to allToSingle. The value indicates the length and unit of the alert aggregation window.</para>
+        /// <para>The extended information for event generation. This field has a value only when EventTransferType is set to allToSingle. It specifies the cycle length and cycle unit of the alert aggregation window.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;time&quot;:&quot;1&quot;,&quot;unit&quot;:&quot;MINUTE&quot;}</para>
@@ -52,10 +52,8 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
         /// <summary>
         /// <para>Specifies whether to convert alerts into events. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>0: no</para>
-        /// </description></item>
-        /// <item><description><para>1: yes</para>
-        /// </description></item>
+        /// <item><description>0: Do not convert.</description></item>
+        /// <item><description>1: Convert.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -66,14 +64,11 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
         public int? EventTransferSwitch { get; set; }
 
         /// <summary>
-        /// <para>The event generation method. Valid values:</para>
+        /// <para>The method used to generate events. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>default: the default method</para>
-        /// </description></item>
-        /// <item><description><para>singleToSingle: An event is generated for each alert.</para>
-        /// </description></item>
-        /// <item><description><para>allToSingle: An event is generated for all alerts in a period.</para>
-        /// </description></item>
+        /// <item><description>default: Default built-in method.</description></item>
+        /// <item><description>singleToSingle: Generate one event for each alert.</description></item>
+        /// <item><description>allToSingle: Generate one event for all alerts within a cycle.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -94,7 +89,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
         public long? Id { get; set; }
 
         /// <summary>
-        /// <para>The log source of the rule.</para>
+        /// <para>The log source corresponding to the rule.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cloud_siem_aegis_sas_alert</para>
@@ -104,7 +99,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
         public string LogSource { get; set; }
 
         /// <summary>
-        /// <para>The Medusa code of the log source.</para>
+        /// <para>The Medusa code for the log source corresponding to the rule.</para>
         /// 
         /// <b>Example:</b>
         /// <para>${sas.cloudsiem.prod.cloud_siem_aegis_sas_alert}</para>
@@ -114,7 +109,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
         public string LogSourceMds { get; set; }
 
         /// <summary>
-        /// <para>The log type of the rule.</para>
+        /// <para>The log type corresponding to the rule.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ALERT_ACTIVITY</para>
@@ -124,7 +119,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
         public string LogType { get; set; }
 
         /// <summary>
-        /// <para>The Medusa code of the log type.</para>
+        /// <para>The Medusa code for the log type corresponding to the rule.</para>
         /// 
         /// <b>Example:</b>
         /// <para>${security_event_config.event_name.webshellName_clientav}</para>
@@ -144,12 +139,10 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
         public string QueryCycle { get; set; }
 
         /// <summary>
-        /// <para>The region where the data management center of Threat Analysis is located. Select the region where your assets are located. Valid values:</para>
+        /// <para>The region of the data management center for Threat Analysis. You must select the region of the management center based on the region where your assets are located. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>cn-hangzhou: assets in the Chinese mainland and China (Hong Kong)</para>
-        /// </description></item>
-        /// <item><description><para>ap-southeast-1: assets outside China</para>
-        /// </description></item>
+        /// <item><description>cn-hangzhou: Assets are located in the Chinese mainland and Hong Kong (China).</description></item>
+        /// <item><description>ap-southeast-1: Assets are located outside China.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -160,7 +153,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The user ID that is used to switch the administrator\&quot;s perspective to a member\&quot;s perspective.</para>
+        /// <para>The ID of the user whose perspective the administrator switches to.</para>
         /// 
         /// <b>Example:</b>
         /// <para>113091674488****</para>
@@ -170,12 +163,10 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
         public long? RoleFor { get; set; }
 
         /// <summary>
-        /// <para>The view type.</para>
+        /// <para>The view type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>0: the view of the current Alibaba Cloud account.</para>
-        /// </description></item>
-        /// <item><description><para>1: the view of all accounts that are managed by the administrator.</para>
-        /// </description></item>
+        /// <item><description>0: Current Alibaba Cloud account view.</description></item>
+        /// <item><description>1: View of all accounts under the enterprise.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -186,7 +177,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
         public int? RoleType { get; set; }
 
         /// <summary>
-        /// <para>The query condition of the rule. The value is a JSON string.</para>
+        /// <para>The JSON string of the query conditions for the rule.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[[{&quot;not&quot;:false,&quot;left&quot;:&quot;alert_name&quot;,&quot;operator&quot;:&quot;=&quot;,&quot;right&quot;:&quot;WEBSHELL&quot;}]]</para>
@@ -206,7 +197,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
         public string RuleDesc { get; set; }
 
         /// <summary>
-        /// <para>The fields that are used to group logs. The value is a JSON array.</para>
+        /// <para>The log aggregation fields in JSON array format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[&quot;asset_id&quot;]</para>
@@ -226,7 +217,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
         public string RuleName { get; set; }
 
         /// <summary>
-        /// <para>The threshold configuration of the rule. The value is a JSON string.</para>
+        /// <para>The JSON string of the threshold configuration for the rule.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;aggregateFunction&quot;:&quot;count&quot;,&quot;aggregateFunctionName&quot;:&quot;count&quot;,&quot;field&quot;:&quot;activity_name&quot;,&quot;operator&quot;:&quot;&lt;=&quot;,&quot;value&quot;:1}</para>
@@ -238,12 +229,9 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
         /// <summary>
         /// <para>The threat level. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>serious: high</para>
-        /// </description></item>
-        /// <item><description><para>suspicious: medium</para>
-        /// </description></item>
-        /// <item><description><para>remind: low</para>
-        /// </description></item>
+        /// <item><description>serious: High-risk.</description></item>
+        /// <item><description>suspicious: Medium-risk.</description></item>
+        /// <item><description>remind: Low-risk.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

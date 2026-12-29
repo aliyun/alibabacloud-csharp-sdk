@@ -11,13 +11,16 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
     public class ListDisposeStrategyRequest : TeaModel {
         /// <summary>
         /// <para>The UUID of the alert.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>sas_71e24437d2797ce8fc59692905a4****</para>
         /// </summary>
         [NameInMap("AlertUuid")]
         [Validation(Required=false)]
         public string AlertUuid { get; set; }
 
         /// <summary>
-        /// <para>The number of the current page. The value must be greater than or equal to 1.</para>
+        /// <para>The page number of the current page. The value must be greater than or equal to 1.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -28,10 +31,10 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
         public int? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>The status of the policy. Valid values:</para>
+        /// <para>The policy status. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>0: invalid</description></item>
-        /// <item><description>1: valid</description></item>
+        /// <item><description>0: Invalid.</description></item>
+        /// <item><description>1: Valid.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -53,7 +56,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
         public long? EndTime { get; set; }
 
         /// <summary>
-        /// <para>The identity value of the entity. You can use this parameter to perform a fuzzy search for response entities.</para>
+        /// <para>The identity value of the entity. You can perform a fuzzy search for the entity to be handled.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test22.php</para>
@@ -63,11 +66,11 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
         public string EntityIdentity { get; set; }
 
         /// <summary>
-        /// <para>The type of the entity. Valid values:</para>
+        /// <para>The entity type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>ip: IP address</description></item>
-        /// <item><description>process: process</description></item>
-        /// <item><description>file: file</description></item>
+        /// <item><description>ip: IP address.</description></item>
+        /// <item><description>process: Process.</description></item>
+        /// <item><description>file: File.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -95,7 +98,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
         public string GroupBy { get; set; }
 
         /// <summary>
-        /// <para>The grouping key value.</para>
+        /// <para>The grouping key.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0123456789abcdef0123456789abcdef</para>
@@ -116,13 +119,19 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
 
         /// <summary>
         /// <para>The maximum number of records to return in a single query.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>10</para>
         /// </summary>
         [NameInMap("MaxResults")]
         [Validation(Required=false)]
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The token used to query the next page.</para>
+        /// <para>The pagination token for the next page.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>AAAAAGrq****</para>
         /// </summary>
         [NameInMap("NextToken")]
         [Validation(Required=false)]
@@ -131,8 +140,8 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
         /// <summary>
         /// <para>The sort order. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>desc: descending order</description></item>
-        /// <item><description>asc: ascending order</description></item>
+        /// <item><description>desc: Descending order.</description></item>
+        /// <item><description>asc: Ascending order.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -143,11 +152,11 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
         public string Order { get; set; }
 
         /// <summary>
-        /// <para>The field used for sorting. Valid values:</para>
+        /// <para>The sort field. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>GmtModified: sort by update time</description></item>
-        /// <item><description>GmtCreate: sort by creation time</description></item>
-        /// <item><description>FinishTime: sort by policy end time</description></item>
+        /// <item><description>GmtModified: Sort by update time.</description></item>
+        /// <item><description>GmtCreate: Sort by creation time.</description></item>
+        /// <item><description>FinishTime: Sort by policy end time.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -179,13 +188,13 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
         public string PlaybookName { get; set; }
 
         /// <summary>
-        /// <para>The type of the playbook. Valid values:</para>
+        /// <para>The playbook type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>system: manual response</description></item>
-        /// <item><description>custom: event-triggered playbook</description></item>
-        /// <item><description>custom_alert: alert-triggered playbook</description></item>
-        /// <item><description>soar-manual: manually run playbook</description></item>
-        /// <item><description>soar-mdr: MDR-run playbook</description></item>
+        /// <item><description>system: Manual response.</description></item>
+        /// <item><description>custom: Event-triggered playbook.</description></item>
+        /// <item><description>custom_alert: Alert-triggered playbook.</description></item>
+        /// <item><description>soar-manual: Manually run playbook.</description></item>
+        /// <item><description>soar-mdr: MDR-run playbook.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -216,10 +225,10 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
         public string QueryMode { get; set; }
 
         /// <summary>
-        /// <para>The region where the data management center of Cloud Threat Detection and Response (CTDR) is located. You must select the region of the management center based on the region where your assets reside. Valid values:</para>
+        /// <para>The region where the data management center of Threat Analysis and Response is located. You must select the region of the management center based on the region where your assets are located. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>cn-hangzhou: assets reside in the Chinese mainland and Hong Kong (China)</description></item>
-        /// <item><description>ap-southeast-1: assets reside in regions outside China</description></item>
+        /// <item><description>cn-hangzhou: Assets are located in the Chinese mainland and Hong Kong (China).</description></item>
+        /// <item><description>ap-southeast-1: Assets are located outside the Chinese mainland.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -231,13 +240,16 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
 
         /// <summary>
         /// <para>The ID of the response rule.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>709276</para>
         /// </summary>
         [NameInMap("ResponseRuleId")]
         [Validation(Required=false)]
         public string ResponseRuleId { get; set; }
 
         /// <summary>
-        /// <para>The Alibaba Cloud account ID of the member whose perspective the administrator switches to.</para>
+        /// <para>The Alibaba Cloud account ID of the member whose view the administrator switches to.</para>
         /// 
         /// <b>Example:</b>
         /// <para>113091674488****</para>
@@ -247,10 +259,10 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
         public long? RoleFor { get; set; }
 
         /// <summary>
-        /// <para>The type of the view. Valid values:</para>
+        /// <para>The view type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>0: view of the current Alibaba Cloud account</description></item>
-        /// <item><description>1: view of all accounts in the enterprise</description></item>
+        /// <item><description>0: Current Alibaba Cloud account view.</description></item>
+        /// <item><description>1: View of all accounts in the enterprise.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -293,6 +305,9 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
 
         /// <summary>
         /// <para>The ID of the response policy.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>577bbf90-a770-44a7-8154-586aa2d3****</para>
         /// </summary>
         [NameInMap("StrategyId")]
         [Validation(Required=false)]

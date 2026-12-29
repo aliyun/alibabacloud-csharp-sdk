@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
         public long? EntityId { get; set; }
 
         /// <summary>
-        /// <para>The feature value of the entity. You can use this parameter to perform a fuzzy search for handled entities.</para>
+        /// <para>The feature value of the entity. You can use this parameter to perform a fuzzy search for the entity to be handled.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test22.php</para>
@@ -66,8 +66,8 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
         /// <summary>
         /// <para>The view type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>0: the view of the current Alibaba Cloud account</description></item>
-        /// <item><description>1: the view of all accounts in the enterprise</description></item>
+        /// <item><description>0: the view of the current Alibaba Cloud account.</description></item>
+        /// <item><description>1: the view of all accounts in the enterprise.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

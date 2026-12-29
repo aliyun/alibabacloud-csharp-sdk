@@ -1,3 +1,7 @@
+2026-12-29 Version: 6.3.3
+- Update API DescribeDisposeAndPlaybook: add request parameters AlertUuid.
+
+
 2026-11-13 Version: 6.3.2
 - Update API DescribeAlertsWithEvent: add request parameters GroupBy.
 - Update API DescribeAlertsWithEvent: add request parameters GroupByValue.

@@ -110,7 +110,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The user ID that is used to switch the administrator\&quot;s view to the view of a member.</para>
+        /// <para>The user ID that is used to switch the administrator&quot;s view to the view of a member.</para>
         /// 
         /// <b>Example:</b>
         /// <para>113091674488****</para>

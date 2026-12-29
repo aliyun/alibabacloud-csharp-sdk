@@ -20,10 +20,66 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
         public int? Code { get; set; }
 
         /// <summary>
-        /// <para>The response data.</para>
+        /// <para>The data returned in the response.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>123456</para>
+        /// <para>{
+        ///   &quot;PageInfo&quot;: {
+        ///     &quot;CurrentPage&quot;: 1,
+        ///     &quot;PageSize&quot;: 10,
+        ///     &quot;TotalCount&quot;: 100
+        ///   },
+        ///   &quot;ResponseData&quot;: [
+        ///     {
+        ///       &quot;Id&quot;: 123,
+        ///       &quot;GmtCreate&quot;: &quot;2021-01-06 16:37:29&quot;,
+        ///       &quot;GmtModified&quot;: &quot;2021-01-06 16:37:29&quot;,
+        ///       &quot;Aliuid&quot;: 0,
+        ///       &quot;SubAliuid&quot;: 0,
+        ///       &quot;IncidentName&quot;: &quot;Multiple type of alerts, including Miner Network, Command line download and run malicious files, Backdoor Process, etc&quot;,
+        ///       &quot;Scope&quot;: [
+        ///         &quot;[{ aliUid: 176618589410**** }]&quot;
+        ///       ],
+        ///       &quot;IncidentUuid&quot;: &quot;85ea4241-798f-4684-a876-65d4f0c3****&quot;,
+        ///       &quot;AlertUuid&quot;: &quot;sas_71e24437d2797ce8fc59692905a4****&quot;,
+        ///       &quot;SophonTaskId&quot;: &quot;577bbf90-a770-44a7-8154-586aa2d3****&quot;,
+        ///       &quot;PlaybookName&quot;: &quot;WafBlockIP&quot;,
+        ///       &quot;PlaybookUuid&quot;: &quot;system_aliyun_clb_process_book&quot;,
+        ///       &quot;PlaybookType&quot;: &quot;system&quot;,
+        ///       &quot;TaskUrl&quot;: &quot;{&quot;playbookUuid&quot;:&quot;system_aliyun_aegis_stop_container_book&quot;,&quot;requestUuid&quot;:&quot;e8924356-448b-4301-aee9-<em><b><b><b>&quot;}&quot;,
+        ///       &quot;EntityId&quot;: 123456789,
+        ///       &quot;Entity&quot;: [
+        ///         &quot;[{&quot;ip&quot;:&quot;1.1.XX.XX&quot;}]&quot;
+        ///       ],
+        ///       &quot;EntityType&quot;: &quot;ip&quot;,
+        ///       &quot;TaskParam&quot;: &quot;{\n      &quot;file&quot;: {\n            &quot;op_code&quot;: &quot;2&quot;,\n            &quot;file_path&quot;: &quot;/root/alert0913/a886.jsp&quot;,\n            &quot;entity_type&quot;: &quot;file&quot;,\n            &quot;entity_name&quot;: &quot;a886.jsp&quot;,\n            &quot;file_name&quot;: &quot;a886.jsp&quot;,\n            &quot;file_owner&quot;: &quot;USER:,GROUP:&quot;,\n            &quot;hash_value&quot;: &quot;5def10c9a4287d0920d86b42420b20b0&quot;,\n            &quot;op_level&quot;: &quot;2&quot;,\n            &quot;entity_id&quot;: &quot;/root/alert0913/a886.jsp&quot;,\n            &quot;host_uuid&quot;: {\n                  &quot;entity_type&quot;: &quot;host&quot;,\n                  &quot;entity_name&quot;: &quot;N/A&quot;,\n                  &quot;is_comprised&quot;: &quot;1&quot;,\n                  &quot;os_type&quot;: &quot;linux&quot;,\n                  &quot;entity_id&quot;: &quot;5f58ef67-8803-4314-8d67-c87dc92b</b></b>&quot;,\n                  &quot;host_uuid&quot;: &quot;5f58ef67-8803-4314-8d67-c87dc92b</b></em><em>&quot;,\n                  &quot;host_name&quot;: &quot;N/A&quot;\n            },\n            &quot;malware_type&quot;: &quot;${aliyun.siem.sas.alert_tag.webshell}&quot;\n      },\n      &quot;_sys_siem&quot;: {\n            &quot;cloudCode&quot;: &quot;aliyun&quot;,\n            &quot;alertId&quot;: &quot;89416745494</em><em><b>&quot;\n      },\n      &quot;scope&quot;: [\n            {\n                  &quot;aliUid&quot;: 1766185894104</b></em>*\n            }\n      ]\n}&quot;,
+        ///       &quot;ErrorMessage&quot;: &quot;DisposalEntity failed which description is Aegis Quarantine File , return_info failed which description is Check Aegis Process Result , [ERROR DETAIL] *******.php:file not found&quot;,
+        ///       &quot;FinishTime&quot;: &quot;2021-08-10 21:34:07&quot;,
+        ///       &quot;EffectiveStatus&quot;: 0,
+        ///       &quot;Status&quot;: 10,
+        ///       &quot;AlertName&quot;: &quot;Try SNMP weak password&quot;,
+        ///       &quot;ErrorCode&quot;: &quot;python.Internal.Params&quot;
+        ///     }
+        ///   ],
+        ///   &quot;Groups&quot;: [
+        ///     {
+        ///       &quot;GroupBy&quot;: &quot;Strategy&quot;,
+        ///       &quot;GroupKey&quot;: &quot;fedcba9876543210fedcba9876543210&quot;,
+        ///       &quot;GroupName&quot;: &quot;Automatic response rule&quot;,
+        ///       &quot;TotalCount&quot;: 10,
+        ///       &quot;SuccessCount&quot;: 6,
+        ///       &quot;RunningCount&quot;: 2,
+        ///       &quot;FailedCount&quot;: 2,
+        ///       &quot;FirstOccurrenceTime&quot;: 0,
+        ///       &quot;LastOccurrenceTime&quot;: 0,
+        ///       &quot;LatestModifiedTime&quot;: 0,
+        ///       &quot;GroupTitle&quot;: &quot;Automatic response rule&quot;,
+        ///       &quot;GroupMeta&quot;: {
+        ///         &quot;GroupInfo&quot;: &quot;{&quot;entityType&quot;:&quot;process&quot;}&quot;
+        ///       }
+        ///     }
+        ///   ]
+        /// }</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
@@ -37,7 +93,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
             public List<ListDisposeStrategyResponseBodyDataGroups> Groups { get; set; }
             public class ListDisposeStrategyResponseBodyDataGroups : TeaModel {
                 /// <summary>
-                /// <para>The number of failed response records in the group.</para>
+                /// <para>The number of failed handling records in the group.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2</para>
@@ -47,7 +103,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
                 public long? FailedCount { get; set; }
 
                 /// <summary>
-                /// <para>The first occurrence time of the response records in the group.</para>
+                /// <para>The first occurrence time of the handling records in the group. The value is a UNIX timestamp in milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -67,7 +123,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
                 public string GroupBy { get; set; }
 
                 /// <summary>
-                /// <para>The grouping key value.</para>
+                /// <para>The grouping key.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>fedcba9876543210fedcba9876543210</para>
@@ -77,14 +133,17 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
                 public string GroupKey { get; set; }
 
                 /// <summary>
-                /// <para>The group metadata.</para>
+                /// <para>The metadata of the group.</para>
                 /// </summary>
                 [NameInMap("GroupMeta")]
                 [Validation(Required=false)]
                 public ListDisposeStrategyResponseBodyDataGroupsGroupMeta GroupMeta { get; set; }
                 public class ListDisposeStrategyResponseBodyDataGroupsGroupMeta : TeaModel {
                     /// <summary>
-                    /// <para>The group information.</para>
+                    /// <para>The information about the group.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>{&quot;entityType&quot;:&quot;process&quot;}</para>
                     /// </summary>
                     [NameInMap("GroupInfo")]
                     [Validation(Required=false)]
@@ -103,14 +162,17 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
                 public string GroupName { get; set; }
 
                 /// <summary>
-                /// <para>The group title.</para>
+                /// <para>The title of the group.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>Automatic response rule</para>
                 /// </summary>
                 [NameInMap("GroupTitle")]
                 [Validation(Required=false)]
                 public string GroupTitle { get; set; }
 
                 /// <summary>
-                /// <para>The last occurrence time of handling records in the group.</para>
+                /// <para>The last occurrence time of the handling records in the group. The value is a UNIX timestamp in milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -120,7 +182,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
                 public long? LastOccurrenceTime { get; set; }
 
                 /// <summary>
-                /// <para>The latest modification time of handling records in the group.</para>
+                /// <para>The latest modification time of the handling records in the group. The value is a UNIX timestamp in milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -130,7 +192,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
                 public long? LatestModifiedTime { get; set; }
 
                 /// <summary>
-                /// <para>The number of in-progress response records in the group.</para>
+                /// <para>The number of running response records in the group.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2</para>
@@ -179,7 +241,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
                 public int? CurrentPage { get; set; }
 
                 /// <summary>
-                /// <para>The number of records per page.</para>
+                /// <para>The number of entries returned per page.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>10</para>
@@ -189,7 +251,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
                 public int? PageSize { get; set; }
 
                 /// <summary>
-                /// <para>The total number of records.</para>
+                /// <para>The total number of entries.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>100</para>
@@ -218,7 +280,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
                 public string AlertName { get; set; }
 
                 /// <summary>
-                /// <para>The alert UUID.</para>
+                /// <para>The UUID of the alert.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>sas_71e24437d2797ce8fc59692905a4****</para>
@@ -228,7 +290,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
                 public string AlertUuid { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the SIEM primary account associated with the policy.</para>
+                /// <para>The ID of the primary account associated with the policy in Security Information and Event Management (SIEM).</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>127608589417****</para>
@@ -238,10 +300,10 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
                 public long? Aliuid { get; set; }
 
                 /// <summary>
-                /// <para>The status of the policy. Valid values:</para>
+                /// <para>The policy status. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>0: invalid</description></item>
-                /// <item><description>1: valid</description></item>
+                /// <item><description>0: Invalid.</description></item>
+                /// <item><description>1: Valid.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -272,11 +334,11 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
                 public long? EntityId { get; set; }
 
                 /// <summary>
-                /// <para>The type of the entity. Valid values:</para>
+                /// <para>The entity type. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>ip: IP address</description></item>
-                /// <item><description>process: process</description></item>
-                /// <item><description>file: file</description></item>
+                /// <item><description>ip: IP address.</description></item>
+                /// <item><description>process: Process.</description></item>
+                /// <item><description>file: File.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -307,7 +369,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
                 public string ErrorMessage { get; set; }
 
                 /// <summary>
-                /// <para>The end time of the task. Format: YYYY-MM-DD HH:mm:ss.</para>
+                /// <para>The end time of the task. The time is in the YYYY-MM-DD HH:mm:ss format.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2021-08-10 21:34:07</para>
@@ -327,7 +389,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
                 public string GmtCreate { get; set; }
 
                 /// <summary>
-                /// <para>The update time.</para>
+                /// <para>The modification time.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2021-01-06 16:37:29</para>
@@ -357,7 +419,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
                 public string IncidentName { get; set; }
 
                 /// <summary>
-                /// <para>The globally unique UUID of the incident.</para>
+                /// <para>The globally unique identifier (UUID) of the incident.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>85ea4241-798f-4684-a876-65d4f0c3****</para>
@@ -377,13 +439,13 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
                 public string PlaybookName { get; set; }
 
                 /// <summary>
-                /// <para>The type of the playbook. Valid values:</para>
+                /// <para>The playbook type. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>system: manual response</description></item>
-                /// <item><description>custom: event-triggered playbook</description></item>
-                /// <item><description>custom_alert: alert-triggered playbook</description></item>
-                /// <item><description>soar-manual: manually run playbook</description></item>
-                /// <item><description>soar-mdr: MDR-run playbook</description></item>
+                /// <item><description>system: Manual response.</description></item>
+                /// <item><description>custom: Event-triggered playbook.</description></item>
+                /// <item><description>custom_alert: Alert-triggered playbook.</description></item>
+                /// <item><description>soar-manual: Manually run playbook.</description></item>
+                /// <item><description>soar-mdr: MDR-run playbook.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -407,7 +469,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
                 /// <para>The response scope.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>[{ aliUid: 1766185894104675 }]</para>
+                /// <para>[&quot;[{ aliUid: 176618589410**** }]&quot;]</para>
                 /// </summary>
                 [NameInMap("Scope")]
                 [Validation(Required=false)]
@@ -426,10 +488,10 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
                 /// <summary>
                 /// <para>The playbook invocation status. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>200: successful</description></item>
-                /// <item><description>10: deleted</description></item>
-                /// <item><description>5: failed</description></item>
-                /// <item><description>0: initial status</description></item>
+                /// <item><description>200: Successful.</description></item>
+                /// <item><description>10: Deleted.</description></item>
+                /// <item><description>5: Failed.</description></item>
+                /// <item><description>0: Initial status.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -450,7 +512,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
                 public long? SubAliuid { get; set; }
 
                 /// <summary>
-                /// <para>The playbook trigger parameters in JSON format.</para>
+                /// <para>The parameters used to trigger the playbook in JSON format.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>{
@@ -505,7 +567,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
         }
 
         /// <summary>
-        /// <para>The response message.</para>
+        /// <para>The message returned for the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>
@@ -527,8 +589,8 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
         /// <summary>
         /// <para>Indicates whether the request is successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: successful</description></item>
-        /// <item><description>false: failed</description></item>
+        /// <item><description>true: Successful.</description></item>
+        /// <item><description>false: Failed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

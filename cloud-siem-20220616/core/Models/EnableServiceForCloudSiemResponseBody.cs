@@ -12,10 +12,8 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
         /// <summary>
         /// <para>The return value. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>true: The service is enabled.</para>
-        /// </description></item>
-        /// <item><description><para>false: The service failed to be enabled.</para>
-        /// </description></item>
+        /// <item><description>true: The authorization is granted.</description></item>
+        /// <item><description>false: The authorization fails to be granted.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -26,7 +24,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
         public bool? Data { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>6276D891-*****-55B2-87B9-74D413F7****</para>

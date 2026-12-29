@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
 
             /// <summary>
             /// <para>The storage region.</para>
-            /// <para>If the Data Management hub is in the <b>cn-hangzhou</b> region, the default value of <b>Region</b> is \<c>cn-shanghai\\</c>. If the Data Management hub is in the <b>ap-southeast-1</b> region, the default value of <b>Region</b> is \<c>ap-southeast-1\\</c>.</para>
+            /// <para>If the Data Management hub is in the <b>cn-hangzhou</b> region, the default value of <b>Region</b> is `cn-shanghai`. If the Data Management hub is in the <b>ap-southeast-1</b> region, the default value of <b>Region</b> is `ap-southeast-1`.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-shanghai</para>

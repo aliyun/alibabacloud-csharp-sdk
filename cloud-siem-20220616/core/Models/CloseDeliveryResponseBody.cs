@@ -12,8 +12,8 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
         /// <summary>
         /// <para>The result of disabling the service in Threat Analysis. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: The service is disabled.</description></item>
-        /// <item><description>false: The service fails to be disabled.</description></item>
+        /// <item><description>true: The delivery is disabled.</description></item>
+        /// <item><description>false: The delivery fails to be disabled.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

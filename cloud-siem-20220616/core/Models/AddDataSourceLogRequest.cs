@@ -52,7 +52,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>[{&quot;LogCode&quot;:&quot;cloud_siem_qcloud_waf_alert_log&quot;,&quot;LogParas&quot;:&quot;[{\&quot;ParaCode\&quot;:\&quot;api_name\&quot;,\&quot;ParaValue\&quot;:\&quot;GetAttackDownloadRecords\&quot;}]&quot;}]</para>
+        /// <para>[{&quot;LogCode&quot;:&quot;cloud_siem_qcloud_waf_alert_log&quot;,&quot;LogParas&quot;:&quot;[{&quot;ParaCode&quot;:&quot;api_name&quot;,&quot;ParaValue&quot;:&quot;GetAttackDownloadRecords&quot;}]&quot;}]</para>
         /// </summary>
         [NameInMap("DataSourceInstanceLogs")]
         [Validation(Required=false)]

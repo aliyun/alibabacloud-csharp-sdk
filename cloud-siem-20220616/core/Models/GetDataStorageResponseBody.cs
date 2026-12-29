@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
             /// <para>The details of storage used by the user for log management.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>{\&quot;purchasedHotStorageCapacity\&quot;:1000,\&quot;usedHotStorageCapacity\&quot;:4.2,\&quot;usedHotStorageCapacityDetail\&quot;:{\&quot;ap-southeast-1\&quot;:4.2,\&quot;cn-shenzhen\&quot;:0.0,\&quot;cn-shanghai\&quot;:0.0}}</para>
+            /// <para>{&quot;purchasedHotStorageCapacity&quot;:1000,&quot;usedHotStorageCapacity&quot;:4.2,&quot;usedHotStorageCapacityDetail&quot;:{&quot;ap-southeast-1&quot;:4.2,&quot;cn-shenzhen&quot;:0.0,&quot;cn-shanghai&quot;:0.0}}</para>
             /// </summary>
             [NameInMap("DataStorageUsedCapacityDetail")]
             [Validation(Required=false)]
@@ -167,7 +167,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
                 /// <para>JSON Array [&quot;key&quot;:&quot;product_code&quot;, &quot;value&quot;:&quot;ctdr&quot;]</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>[{\&quot;SCHEMA\&quot;:\&quot;AZURE_ACTIVE_DIRECTORY_AUDIT_ACTIVITY\&quot;}]</para>
+                /// <para>[{&quot;SCHEMA&quot;:&quot;AZURE_ACTIVE_DIRECTORY_AUDIT_ACTIVITY&quot;}]</para>
                 /// </summary>
                 [NameInMap("LogSearchConditions")]
                 [Validation(Required=false)]
@@ -292,7 +292,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
                 /// <para>JSON Array [&quot;key&quot;:&quot;product_code&quot;, &quot;value&quot;:&quot;ctdr&quot;]</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>[{\&quot;<b>topic</b>\&quot;:\&quot;sas-net-block\&quot;}]</para>
+                /// <para>[{&quot;<b>topic</b>&quot;:&quot;sas-net-block&quot;}]</para>
                 /// </summary>
                 [NameInMap("LogSearchConditions")]
                 [Validation(Required=false)]

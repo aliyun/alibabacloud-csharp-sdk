@@ -14,7 +14,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
         /// <list type="bullet">
         /// <item><description><b>doPlaybook</b>: Execute a playbook.</description></item>
         /// <item><description><b>changeEventStatus</b>: Change the event status.</description></item>
-        /// <item><description><b>changeThreatLevel</b>: Change the event threat level.</description></item>
+        /// <item><description><b>changeThreatLevel</b>: Change the threat level of the event.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -39,7 +39,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
         public string AutoResponseType { get; set; }
 
         /// <summary>
-        /// <para>The current page number. The value must be greater than or equal to 1.</para>
+        /// <para>The number of the current page. The value must be greater than or equal to 1.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -81,10 +81,10 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
         public string PlaybookUuid { get; set; }
 
         /// <summary>
-        /// <para>The region where the data management center of Threat Analysis is located. Select the region based on the region where your assets are located. Valid values:</para>
+        /// <para>The region of the data management center for Threat Analysis. Select the region based on the region of your assets. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>cn-hangzhou</b>: Assets are located in the Chinese mainland and Hong Kong (China).</description></item>
-        /// <item><description><b>ap-southeast-1</b>: Assets are located outside the Chinese mainland.</description></item>
+        /// <item><description><b>cn-hangzhou</b>: Assets in the Chinese mainland and Hong Kong (China).</description></item>
+        /// <item><description><b>ap-southeast-1</b>: Assets outside China.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -109,7 +109,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
         public string ResponseRuleType { get; set; }
 
         /// <summary>
-        /// <para>The ID of the user whose perspective the administrator switches to.</para>
+        /// <para>The ID of the user whose perspective the administrator assumes.</para>
         /// 
         /// <b>Example:</b>
         /// <para>113091674488****</para>
@@ -121,7 +121,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
         /// <summary>
         /// <para>The view type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>0: Current Alibaba Cloud account view.</description></item>
+        /// <item><description>0: View of the current Alibaba Cloud account.</description></item>
         /// <item><description>1: View of all accounts in the enterprise.</description></item>
         /// </list>
         /// 

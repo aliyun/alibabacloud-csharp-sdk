@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
 {
     public class BindAccountRequest : TeaModel {
         /// <summary>
-        /// <para>The AccessKey ID of the cloud account.</para>
+        /// <para>The AccessKey ID of the cloud account. The AccessKey ID must belong to a third-party cloud vendor whose multi-cloud asset authorization is configured in Security Center. To configure the authorization, call the AddCloudVendorAccountAK operation of Security Center to register the AccessKey ID. Set the Vendor parameter to HUAWEICLOUD or Tencent, and set the SecretId parameter to the value of this parameter. Then, call this operation to associate the corresponding multi-cloud account with threat analysis.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -45,8 +45,8 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
         /// <summary>
         /// <para>The code of the multi-cloud provider. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>hcloud: Huawei Cloud</description></item>
-        /// <item><description>qcloud: Tencent Cloud</description></item>
+        /// <item><description>hcloud: Huawei Cloud.</description></item>
+        /// <item><description>qcloud: Tencent Cloud.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -58,7 +58,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
         public string CloudCode { get; set; }
 
         /// <summary>
-        /// <para>The region of the data management center for Threat Analysis. Select the region of the management center based on the region of your assets. Valid values:</para>
+        /// <para>The region of the data management center for threat analysis. Select the region of the management center based on the region where your assets are located. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>cn-hangzhou: Assets are located in the Chinese mainland and Hong Kong (China).</description></item>
         /// <item><description>ap-southeast-1: Assets are located outside the Chinese mainland.</description></item>

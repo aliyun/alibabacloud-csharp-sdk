@@ -23,14 +23,65 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
         /// <para>The response data.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>123456</para>
+        /// <para>{
+        ///   &quot;PageInfo&quot;: {
+        ///     &quot;CurrentPage&quot;: 1,
+        ///     &quot;PageSize&quot;: 10,
+        ///     &quot;TotalCount&quot;: 100
+        ///   },
+        ///   &quot;ResponseData&quot;: [
+        ///     {
+        ///       &quot;EntityId&quot;: 0,
+        ///       &quot;EntityType&quot;: &quot;ip&quot;,
+        ///       &quot;OpcodeMap&quot;: {
+        ///         &quot;key&quot;: &quot;{&quot;7&quot;,&quot;2&quot;}&quot;
+        ///       },
+        ///       &quot;OpcodeSet&quot;: [
+        ///         &quot;7&quot;
+        ///       ],
+        ///       &quot;EntityInfo&quot;: {
+        ///         &quot;file_path&quot;: &quot;c:/www/leixi.jsp&quot;,
+        ///         &quot;file_hash&quot;: &quot;aa0ca926ad948cd820e0a3d9a18c****&quot;,
+        ///         &quot;host_uuid&quot;: &quot;efed2cf7-0b77-45d9-a97b-d2cf246b****&quot;,
+        ///         &quot;malware_type&quot;: &quot;${aliyun.siem.sas.alert_tag.webshell}&quot;,
+        ///         &quot;host_name&quot;: &quot;launch-advisor-2023****&quot;
+        ///       },
+        ///       &quot;Dispose&quot;: &quot;192.168.<em>.</em>&quot;,
+        ///       &quot;Scope&quot;: [
+        ///         &quot;[127608589417****]&quot;
+        ///       ],
+        ///       &quot;PlaybookList&quot;: [
+        ///         {
+        ///           &quot;OpCode&quot;: &quot;7&quot;,
+        ///           &quot;OpLevel&quot;: &quot;2&quot;,
+        ///           &quot;Description&quot;: &quot;WafBlockIP&quot;,
+        ///           &quot;DisplayName&quot;: &quot;WafBlockIP&quot;,
+        ///           &quot;TaskConfig&quot;: &quot;{&quot;opCode&quot;:&quot;3&quot;}&quot;,
+        ///           &quot;Name&quot;: &quot;kill_process_isolate_file&quot;,
+        ///           &quot;Uuid&quot;: &quot;kill_process_isolate_file&quot;,
+        ///           &quot;ParamConfig&quot;: [
+        ///             &quot;{\n\t&quot;ParamConfig&quot;: [\n\t\t{\n\t\t\t&quot;Field&quot;: &quot;dispose&quot;,\n\t\t\t&quot;Necessary&quot;: true,\n\t\t\t&quot;CheckField&quot;: &quot;[{&quot;fieldPath&quot;:&quot;$.ip&quot;,&quot;fieldName&quot;:&quot;ip&quot;}]&quot;\n\t\t},\n\t\t{\n\t\t\t&quot;Field&quot;: &quot;alert&quot;,\n\t\t\t&quot;Necessary&quot;: true,\n\t\t\t&quot;CheckField&quot;: &quot;[{&quot;fieldPath&quot;:&quot;$.host_uuid&quot;,&quot;fieldName&quot;:&quot;host_uuid&quot;}]&quot;\n\t\t},\n\t\t{\n\t\t\t&quot;Field&quot;: &quot;scope&quot;,\n\t\t\t&quot;Necessary&quot;: true,\n\t\t\t&quot;Value&quot;: &quot;$.main_user_id&quot;\n\t\t},\n\t\t{\n\t\t\t&quot;Field&quot;: &quot;startTime&quot;,\n\t\t\t&quot;Necessary&quot;: true\n\t\t},\n\t\t{\n\t\t\t&quot;Field&quot;: &quot;endTime&quot;,\n\t\t\t&quot;Necessary&quot;: true\n\t\t}\n\t]\n}&quot;
+        ///           ],
+        ///           &quot;WafPlaybook&quot;: false,
+        ///           &quot;Available&quot;: &quot;1&quot;,
+        ///           &quot;UnAvailableCode&quot;: &quot;PARAM_INVALID&quot;,
+        ///           &quot;DisposeStatus&quot;: &quot;200&quot;,
+        ///           &quot;ErrorMessage&quot;: &quot;DisposalEntity failed which description is Aegis Quarantine File , return_info failed which description is Check Aegis Process Result , [ERROR DETAIL] *******.php:file not found&quot;
+        ///         }
+        ///       ],
+        ///       &quot;AlertNum&quot;: 1,
+        ///       &quot;EntityUuid&quot;: &quot;85ea4241-798f-4684-a876-65d4f0c3****&quot;
+        ///     }
+        ///   ],
+        ///   &quot;Available&quot;: true
+        /// }</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public DescribeDisposeAndPlaybookResponseBodyData Data { get; set; }
         public class DescribeDisposeAndPlaybookResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>Indicates whether an available playbook for processing exists.</para>
+            /// <para>Indicates whether an available handling playbook exists.</para>
             /// </summary>
             [NameInMap("Available")]
             [Validation(Required=false)]
@@ -54,7 +105,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
                 public int? CurrentPage { get; set; }
 
                 /// <summary>
-                /// <para>The number of entries returned per page.</para>
+                /// <para>The number of entries per page.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>10</para>
@@ -93,7 +144,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
                 public int? AlertNum { get; set; }
 
                 /// <summary>
-                /// <para>The object to be processed.</para>
+                /// <para>The target object.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>192.168.<em>.</em></para>
@@ -126,11 +177,11 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
                 /// <para>The entity type. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description>ip: IP address.</description></item>
-                /// <item><description>domain: Domain name.</description></item>
+                /// <item><description>domain: domain name.</description></item>
                 /// <item><description>url: URL.</description></item>
-                /// <item><description>process: Process.</description></item>
-                /// <item><description>file: File.</description></item>
-                /// <item><description>host: Host.</description></item>
+                /// <item><description>process: process.</description></item>
+                /// <item><description>file: file.</description></item>
+                /// <item><description>host: host.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -154,14 +205,14 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
                 /// <para>The key-value pairs of opcode and opLevel.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>{&quot;key&quot;:&quot;{\&quot;7\&quot;,\&quot;2\&quot;}&quot;}</para>
+                /// <para>{&quot;key&quot;:&quot;{&quot;7&quot;,&quot;2&quot;}&quot;}</para>
                 /// </summary>
                 [NameInMap("OpcodeMap")]
                 [Validation(Required=false)]
                 public Dictionary<string, string> OpcodeMap { get; set; }
 
                 /// <summary>
-                /// <para>The recommended playbook code for processing the entity.</para>
+                /// <para>The recommended playbook code for entity handling.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>[1,3]</para>
@@ -171,17 +222,17 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
                 public List<string> OpcodeSet { get; set; }
 
                 /// <summary>
-                /// <para>The list of playbooks that can process the entity.</para>
+                /// <para>The list of playbooks that can handle the entity.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>[{&quot;name&quot;:&quot;Security Center-ECS security&quot;,&quot;code&quot;:&quot;1&quot;}]</para>
+                /// <para>[{&quot;name&quot;:&quot;Security Center-ECS Security&quot;,&quot;code&quot;:&quot;1&quot;}]</para>
                 /// </summary>
                 [NameInMap("PlaybookList")]
                 [Validation(Required=false)]
                 public List<DescribeDisposeAndPlaybookResponseBodyDataResponseDataPlaybookList> PlaybookList { get; set; }
                 public class DescribeDisposeAndPlaybookResponseBodyDataResponseDataPlaybookList : TeaModel {
                     /// <summary>
-                    /// <para>Specifies whether the playbook is available. Valid values:</para>
+                    /// <para>Indicates whether the playbook is available. Valid values:</para>
                     /// <list type="bullet">
                     /// <item><description>1: Available.</description></item>
                     /// <item><description>0: Unavailable.</description></item>
@@ -215,14 +266,17 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
                     public string DisplayName { get; set; }
 
                     /// <summary>
-                    /// <para>The processing status.</para>
+                    /// <para>The handling status.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>200</para>
                     /// </summary>
                     [NameInMap("DisposeStatus")]
                     [Validation(Required=false)]
                     public string DisposeStatus { get; set; }
 
                     /// <summary>
-                    /// <para>The processing error message.</para>
+                    /// <para>The error message for the handling operation.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>DisposalEntity failed which description is Aegis Quarantine File , return_info failed which description is Check Aegis Process Result , [ERROR DETAIL] *******.php:file not found</para>
@@ -242,7 +296,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
                     public string Name { get; set; }
 
                     /// <summary>
-                    /// <para>The playbook opcode, which corresponds to the recommended playbook opcode for processing the entity.</para>
+                    /// <para>The playbook opcode, which corresponds to the recommended playbook opcode for handling the entity.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>7</para>
@@ -252,10 +306,10 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
                     public string OpCode { get; set; }
 
                     /// <summary>
-                    /// <para>Specifies whether the one-click processing for the event is selected by default. Valid values:</para>
+                    /// <para>Indicates whether one-click event handling is selected by default. Valid values:</para>
                     /// <list type="bullet">
                     /// <item><description>2: Selected. </description></item>
-                    /// <item><description>1: Displayed but not selected.</description></item>
+                    /// <item><description>1: Displayed only.</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -266,7 +320,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
                     public string OpLevel { get; set; }
 
                     /// <summary>
-                    /// <para>The list of parameters and the corresponding parameter attributes of the playbook.</para>
+                    /// <para>The parameter list of the playbook and the corresponding parameter properties.</para>
                     /// </summary>
                     [NameInMap("ParamConfig")]
                     [Validation(Required=false)]
@@ -285,8 +339,8 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
                     /// <summary>
                     /// <para>The code indicating why the playbook is unavailable. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description>PARAM_INVALID: The input parameters are invalid. </description></item>
-                    /// <item><description>NO_INGESTION: The corresponding service is not connected.</description></item>
+                    /// <item><description>PARAM_INVALID: Invalid input parameters. </description></item>
+                    /// <item><description>NO_INGESTION: The corresponding product is not integrated.</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -307,7 +361,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
                     public string Uuid { get; set; }
 
                     /// <summary>
-                    /// <para>Specifies whether the playbook is a WAF playbook. Valid values:</para>
+                    /// <para>Indicates whether the playbook is a WAF playbook. Valid values:</para>
                     /// <list type="bullet">
                     /// <item><description>true: Yes.</description></item>
                     /// <item><description>false: No.</description></item>
@@ -323,10 +377,10 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
                 }
 
                 /// <summary>
-                /// <para>The processing scope and the list of user IDs that can be processed.</para>
+                /// <para>The handling scope, which is a list of user IDs available for handling.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>176618589410****</para>
+                /// <para>[&quot;[127608589417****]&quot;]</para>
                 /// </summary>
                 [NameInMap("Scope")]
                 [Validation(Required=false)]

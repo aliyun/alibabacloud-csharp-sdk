@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
 {
     public class PostCustomizeRuleResponseBody : TeaModel {
         /// <summary>
-        /// <para>The HTTP status code.</para>
+        /// <para>The status code of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
         public int? Code { get; set; }
 
         /// <summary>
-        /// <para>The data returned.</para>
+        /// <para>The response data.</para>
         /// 
         /// <b>Example:</b>
         /// <para>123456</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
         public PostCustomizeRuleResponseBodyData Data { get; set; }
         public class PostCustomizeRuleResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The threat type.</para>
+            /// <para>The type of the threat.</para>
             /// 
             /// <b>Example:</b>
             /// <para>WEBSHELL</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
             public string AlertType { get; set; }
 
             /// <summary>
-            /// <para>The Medusa code of the threat type.</para>
+            /// <para>The Medusa code for the threat type.</para>
             /// 
             /// <b>Example:</b>
             /// <para>${siem_rule_type_process_abnormal_command}</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
             public string AlertTypeMds { get; set; }
 
             /// <summary>
-            /// <para>The ID of the Alibaba Cloud account that is used to purchase Threat Analysis.</para>
+            /// <para>The Alibaba Cloud account ID that purchased the threat analysis product.</para>
             /// 
             /// <b>Example:</b>
             /// <para>127608589417****</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
             public long? Aliuid { get; set; }
 
             /// <summary>
-            /// <para>The ATT\&amp;CK attack technique.</para>
+            /// <para>The ATT&amp;CK additional field for the alert.</para>
             /// 
             /// <b>Example:</b>
             /// <para>T1595.002 Vulnerability Scanning</para>
@@ -70,17 +70,17 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
             public string AttCk { get; set; }
 
             /// <summary>
-            /// <para>The data type of the condition field in the automated response rule.</para>
+            /// <para>The data type of the condition field for the automated response rule.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>varchar</para>
+            /// <para>0</para>
             /// </summary>
             [NameInMap("DataType")]
             [Validation(Required=false)]
             public int? DataType { get; set; }
 
             /// <summary>
-            /// <para>The extended information for event generation. This parameter is returned only when EventTransferType is set to allToSingle. The value indicates the length and unit of the alert aggregation window. You must unescape the HTML escape characters.</para>
+            /// <para>The extended information for event generation. This field has a value only when EventTransferType is set to allToSingle. It specifies the period length and unit of the alert aggregation window. HTML escape characters must be unescaped.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;time&quot;:&quot;1&quot;,&quot;unit&quot;:&quot;MINUTE&quot;}</para>
@@ -90,12 +90,10 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
             public string EventTransferExt { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether alerts are converted into events. Valid values:</para>
+            /// <para>Specifies whether to convert alerts into events. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>0: no</para>
-            /// </description></item>
-            /// <item><description><para>1: yes</para>
-            /// </description></item>
+            /// <item><description>0: Do not convert.</description></item>
+            /// <item><description>1: Convert.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -106,14 +104,11 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
             public int? EventTransferSwitch { get; set; }
 
             /// <summary>
-            /// <para>The event generation method. Valid values:</para>
+            /// <para>The method used to generate events. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>default: the default method</para>
-            /// </description></item>
-            /// <item><description><para>singleToSingle: An event is generated for each alert.</para>
-            /// </description></item>
-            /// <item><description><para>allToSingle: An event is generated for all alerts in a period.</para>
-            /// </description></item>
+            /// <item><description>default: Default built-in method.</description></item>
+            /// <item><description>singleToSingle: Generate one event for each alert.</description></item>
+            /// <item><description>allToSingle: Generate one event for all alerts within a cycle.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -154,7 +149,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
             public long? Id { get; set; }
 
             /// <summary>
-            /// <para>The log source of the rule.</para>
+            /// <para>The log source corresponding to the rule.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cloud_siem_aegis_sas_alert</para>
@@ -164,7 +159,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
             public string LogSource { get; set; }
 
             /// <summary>
-            /// <para>The Medusa code of the log source.</para>
+            /// <para>The Medusa code of the log source associated with the rule.</para>
             /// 
             /// <b>Example:</b>
             /// <para>${sas.cloudsiem.prod.cloud_siem_aegis_sas_alert}</para>
@@ -174,7 +169,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
             public string LogSourceMds { get; set; }
 
             /// <summary>
-            /// <para>The log type of the rule.</para>
+            /// <para>The log type corresponding to the rule.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ALERT_ACTIVITY</para>
@@ -184,7 +179,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
             public string LogType { get; set; }
 
             /// <summary>
-            /// <para>The Medusa code of the log type.</para>
+            /// <para>The Medusa code for the log type corresponding to the rule.</para>
             /// 
             /// <b>Example:</b>
             /// <para>${security_event_config.event_name.webshellName_clientav}</para>
@@ -194,7 +189,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
             public string LogTypeMds { get; set; }
 
             /// <summary>
-            /// <para>The length of the rule window. You must unescape the HTML escape characters.</para>
+            /// <para>The length of the rule window. HTML escape characters must be unescaped.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;time&quot;:&quot;1&quot;,&quot;unit&quot;:&quot;HOUR&quot;}</para>
@@ -204,7 +199,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
             public string QueryCycle { get; set; }
 
             /// <summary>
-            /// <para>The query condition of the rule in the JSON format. You must unescape the HTML escape characters.</para>
+            /// <para>The JSON-formatted rule query conditions. HTML escape characters must be unescaped.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[[{&quot;not&quot;:false,&quot;left&quot;:&quot;alert_name&quot;,&quot;operator&quot;:&quot;=&quot;,&quot;right&quot;:&quot;WEBSHELL&quot;}]]</para>
@@ -224,7 +219,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
             public string RuleDesc { get; set; }
 
             /// <summary>
-            /// <para>The fields that are used to group logs. The value is a JSON array. You must unescape the HTML escape characters.</para>
+            /// <para>The JSON array of log aggregation fields. HTML escape characters must be unescaped.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[&quot;asset_id&quot;]</para>
@@ -244,7 +239,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
             public string RuleName { get; set; }
 
             /// <summary>
-            /// <para>The threshold configuration of the rule in the JSON format. You must unescape the HTML escape characters.</para>
+            /// <para>The JSON-formatted rule threshold configuration. HTML escape characters must be unescaped.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;aggregateFunction&quot;:&quot;count&quot;,&quot;aggregateFunctionName&quot;:&quot;count&quot;,&quot;field&quot;:&quot;activity_name&quot;,&quot;operator&quot;:&quot;&lt;=&quot;,&quot;value&quot;:1}</para>
@@ -256,10 +251,8 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
             /// <summary>
             /// <para>The rule type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>predefine: predefined</para>
-            /// </description></item>
-            /// <item><description><para>customize: custom</para>
-            /// </description></item>
+            /// <item><description>predefine: Predefined.</description></item>
+            /// <item><description>customize: Custom.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -270,18 +263,13 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
             public string RuleType { get; set; }
 
             /// <summary>
-            /// <para>The status of the rule. Valid values:</para>
+            /// <para>The rule status. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>0: initial</para>
-            /// </description></item>
-            /// <item><description><para>10: testing with simulated data</para>
-            /// </description></item>
-            /// <item><description><para>15: testing with business data</para>
-            /// </description></item>
-            /// <item><description><para>20: test with business data ends</para>
-            /// </description></item>
-            /// <item><description><para>100: published</para>
-            /// </description></item>
+            /// <item><description>0: Initial status.</description></item>
+            /// <item><description>10: Simulated data testing.</description></item>
+            /// <item><description>15: Analog data testing in progress.</description></item>
+            /// <item><description>20: Analog data testing completed.</description></item>
+            /// <item><description>100: Rule online.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -294,12 +282,9 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
             /// <summary>
             /// <para>The threat level. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>serious: high</para>
-            /// </description></item>
-            /// <item><description><para>suspicious: medium</para>
-            /// </description></item>
-            /// <item><description><para>remind: low</para>
-            /// </description></item>
+            /// <item><description>serious: High-risk.</description></item>
+            /// <item><description>suspicious: Medium-risk.</description></item>
+            /// <item><description>remind: Low-risk.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -312,7 +297,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
         }
 
         /// <summary>
-        /// <para>The returned message.</para>
+        /// <para>The response message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>
@@ -322,7 +307,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>9AAA9ED9-78F4-5021-86DC-D51C7511****</para>
@@ -332,12 +317,10 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful. Valid values:</para>
+        /// <para>Indicates whether the request is successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>true: The request was successful.</para>
-        /// </description></item>
-        /// <item><description><para>false: The request failed.</para>
-        /// </description></item>
+        /// <item><description>true: Successful.</description></item>
+        /// <item><description>false: Failed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

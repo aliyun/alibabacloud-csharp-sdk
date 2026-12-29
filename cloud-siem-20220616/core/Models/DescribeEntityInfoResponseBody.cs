@@ -23,7 +23,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
         /// <para>The response data.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>123456</para>
+        /// <para>{&quot;EntityType&quot;:&quot;ip&quot;}</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
             public long? EntityId { get; set; }
 
             /// <summary>
-            /// <para>The entity information.</para>
+            /// <para>The information about the entity.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;location&quot;: &quot;xian&quot;, &quot;net_connect_dir&quot;: &quot;in&quot;, &quot;malware_type&quot;: &quot;${aliyun.siem.sas.alert_tag.login_unusual_account}&quot;}</para>
@@ -50,14 +50,14 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
             public Dictionary<string, object> EntityInfo { get; set; }
 
             /// <summary>
-            /// <para>The entity type. Valid values:</para>
+            /// <para>The type of the entity. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>ip: IP address</description></item>
-            /// <item><description>domain: Domain name</description></item>
+            /// <item><description>domain: domain name</description></item>
             /// <item><description>url: URL</description></item>
-            /// <item><description>process: Process</description></item>
-            /// <item><description>file: File</description></item>
-            /// <item><description>host: Host</description></item>
+            /// <item><description>process: process</description></item>
+            /// <item><description>file: file</description></item>
+            /// <item><description>host: host</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -89,7 +89,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
         }
 
         /// <summary>
-        /// <para>The response message.</para>
+        /// <para>The message returned for the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>
@@ -99,7 +99,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>9AAA9ED9-78F4-5021-86DC-D51C7511****</para>
@@ -109,10 +109,10 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request is successful. Valid values:</para>
+        /// <para>Indicates whether the request was successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: successful</description></item>
-        /// <item><description>false: failed</description></item>
+        /// <item><description>true: Successful.</description></item>
+        /// <item><description>false: Failed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

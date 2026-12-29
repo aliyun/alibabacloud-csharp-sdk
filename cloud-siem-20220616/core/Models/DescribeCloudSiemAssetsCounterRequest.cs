@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The UID of the member. An administrator can use this parameter to switch to the member\&quot;s view.</para>
+        /// <para>The UID of the member. An administrator can use this parameter to switch to the member&quot;s view.</para>
         /// 
         /// <b>Example:</b>
         /// <para>113091674488****</para>

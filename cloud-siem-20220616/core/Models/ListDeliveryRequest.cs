@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
 {
     public class ListDeliveryRequest : TeaModel {
         /// <summary>
-        /// <para>The region of the data management center for Threat Analysis. Select the region of the management center based on the region of your assets. Valid values:</para>
+        /// <para>The region of the data management center for Threat Analysis. Select the region of the management center based on the region where your assets are located. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>cn-hangzhou: Select this value if your assets are in the Chinese mainland and Hong Kong (China).</description></item>
-        /// <item><description>ap-southeast-1: Select this value if your assets are outside China.</description></item>
+        /// <item><description>cn-hangzhou: Select this value if your assets are located in the Chinese mainland and Hong Kong (China).</description></item>
+        /// <item><description>ap-southeast-1: Select this value if your assets are located outside China.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

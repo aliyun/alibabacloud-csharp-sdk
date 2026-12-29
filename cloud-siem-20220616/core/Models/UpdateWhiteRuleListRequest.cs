@@ -10,40 +10,22 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
 {
     public class UpdateWhiteRuleListRequest : TeaModel {
         /// <summary>
-        /// <para>The alert whitelist rule. This is a JSON object.</para>
+        /// <para>The alert whitelist rule. Encode the following content as a JSON string.</para>
+        /// <list type="bullet">
+        /// <item><description>To update an existing rule, set WhiteRuleId to the ID of the existing rule and set Expression to a single expression object. You can use the Expression object returned by DescribeWhiteRuleList and retain the capitalization of fields such as Logic and Conditions.</description></item>
+        /// <item><description>To create a rule, set WhiteRuleId to 0 and set Expression to an array of rule objects. The expression field of each rule object contains an expression object.</description></item>
+        /// </list>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>[
-        ///       {
-        ///             &quot;alertName&quot;: &quot;webshell&quot;,
-        ///             &quot;alertNameId&quot;: &quot;webshell&quot;,
-        ///             &quot;alertType&quot;: &quot;command&quot;,
-        ///             &quot;alertTypeId&quot;: &quot;command&quot;,
-        ///             &quot;expression&quot;: {
-        ///                   &quot;status&quot;: 1,
-        ///                   &quot;conditions&quot;: [
-        ///                         {
-        ///                               &quot;isNot&quot;: false,
-        ///                               &quot;left&quot;: {
-        ///                                     &quot;value&quot;: &quot;file_path&quot;
-        ///                               },
-        ///                               &quot;operator&quot;: &quot;gt&quot;,
-        ///                               &quot;right&quot;: {
-        ///                                     &quot;value&quot;: &quot;cp&quot;
-        ///                               }
-        ///                         }
-        ///                   ]
-        ///             }
-        ///       }
-        /// ]</para>
+        /// <para>{&quot;Logic&quot;:&quot;1&quot;,&quot;Conditions&quot;:[{&quot;ItemId&quot;:1,&quot;Operator&quot;:&quot;=&quot;,&quot;IsNot&quot;:false,&quot;Left&quot;:{&quot;Value&quot;:&quot;ip&quot;,&quot;IsVar&quot;:true},&quot;Right&quot;:{&quot;Value&quot;:&quot;192.0.2.1&quot;,&quot;IsVar&quot;:false,&quot;Type&quot;:&quot;String&quot;}}]}</para>
         /// </summary>
         [NameInMap("Expression")]
         [Validation(Required=false)]
         public string Expression { get; set; }
 
         /// <summary>
-        /// <para>The global unique ID of the event.</para>
+        /// <para>The globally unique ID of the incident.</para>
         /// 
         /// <b>Example:</b>
         /// <para>85ea4241-798f-4684-a876-65d4f0c3****</para>
@@ -53,12 +35,10 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
         public string IncidentUuid { get; set; }
 
         /// <summary>
-        /// <para>The region of the Data Management center for threat analysis. Select a region for the Data Management center based on the region of your assets. Valid values:</para>
+        /// <para>The region where the data management center for Threat Analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>cn-hangzhou: Your assets are in the Chinese mainland or China (Hong Kong).</para>
-        /// </description></item>
-        /// <item><description><para>ap-southeast-1: Your assets are outside China.</para>
-        /// </description></item>
+        /// <item><description>cn-hangzhou: Assets are located in the Chinese mainland and Hong Kong (China).</description></item>
+        /// <item><description>ap-southeast-1: Assets are located outside the Chinese mainland.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -69,7 +49,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The user ID of the member. This parameter is used when an administrator switches to the perspective of a member.</para>
+        /// <para>The ID of the user whose perspective the administrator switches to.</para>
         /// 
         /// <b>Example:</b>
         /// <para>113091674488****</para>
@@ -79,12 +59,10 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
         public long? RoleFor { get; set; }
 
         /// <summary>
-        /// <para>The view type.</para>
+        /// <para>The view type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>0: The view of the current Alibaba Cloud account.</para>
-        /// </description></item>
-        /// <item><description><para>1: The view of all accounts that belong to the enterprise.</para>
-        /// </description></item>
+        /// <item><description>0: The view of the current Alibaba Cloud account.</description></item>
+        /// <item><description>1: The view of all accounts in the enterprise.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

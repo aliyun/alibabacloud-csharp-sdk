@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
         public string QueryType { get; set; }
 
         /// <summary>
-        /// <para>The region of the data management center for Threat Analysis. You must select the region of the management center based on the region where your assets are located. Valid values:</para>
+        /// <para>The region where the data management center of Threat Analysis is located. Select the region of the management center based on the region of your assets. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>cn-hangzhou: Assets are located in the Chinese mainland and Hong Kong (China).</description></item>
         /// <item><description>ap-southeast-1: Assets are located outside China.</description></item>
@@ -56,8 +56,8 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
         /// <summary>
         /// <para>The view type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>0: The view of the current Alibaba Cloud account.</description></item>
-        /// <item><description>1: The view of all accounts in the enterprise.</description></item>
+        /// <item><description>0: Current Alibaba Cloud account view.</description></item>
+        /// <item><description>1: View of all accounts in the enterprise.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

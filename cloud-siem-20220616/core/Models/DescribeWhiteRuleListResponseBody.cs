@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
 {
     public class DescribeWhiteRuleListResponseBody : TeaModel {
         /// <summary>
-        /// <para>The status code of the request.</para>
+        /// <para>The request status code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -20,10 +20,10 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
         public int? Code { get; set; }
 
         /// <summary>
-        /// <para>The data returned in the response.</para>
+        /// <para>The response data.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>123456</para>
+        /// <para>{&quot;PageInfo&quot;:{&quot;CurrentPage&quot;:1,&quot;PageSize&quot;:10,&quot;TotalCount&quot;:0},&quot;ResponseData&quot;:[]}</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
                 public int? CurrentPage { get; set; }
 
                 /// <summary>
-                /// <para>The number of entries returned per page.</para>
+                /// <para>The number of records per page.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>10</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
                 public int? PageSize { get; set; }
 
                 /// <summary>
-                /// <para>The total number of entries.</para>
+                /// <para>The total number of records.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>100</para>
@@ -86,7 +86,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
                 public string AlertName { get; set; }
 
                 /// <summary>
-                /// <para>The identifier of the alert name.</para>
+                /// <para>The alert name identifier.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Try SNMP weak password</para>
@@ -116,7 +116,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
                 public string AlertTypeId { get; set; }
 
                 /// <summary>
-                /// <para>The UUID of the alert.</para>
+                /// <para>The alert UUID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>sas_71e24437d2797ce8fc59692905a4****</para>
@@ -139,7 +139,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
                 /// <para>The rule set in JSON array format.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>[{&quot;conditions&quot;:[{&quot;isNot&quot;:false,&quot;itemId&quot;:0,&quot;left&quot;:{&quot;value&quot;:&quot;host_uuid.host_name&quot;},&quot;operator&quot;:&quot;containsString&quot;,&quot;right&quot;:{&quot;value&quot;:&quot;Cloud-MCH&quot;}}]}]</para>
+                /// <para>{&quot;Logic&quot;:&quot;1&quot;,&quot;Conditions&quot;:[{&quot;ItemId&quot;:1,&quot;Operator&quot;:&quot;=&quot;,&quot;IsNot&quot;:false,&quot;Left&quot;:{&quot;Value&quot;:&quot;ip&quot;,&quot;IsVar&quot;:true},&quot;Right&quot;:{&quot;Value&quot;:&quot;192.0.2.1&quot;,&quot;IsVar&quot;:false,&quot;Type&quot;:&quot;String&quot;}}]}</para>
                 /// </summary>
                 [NameInMap("Expression")]
                 [Validation(Required=false)]
@@ -155,8 +155,8 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
                         /// <summary>
                         /// <para>Specifies whether to negate the result. Valid values:</para>
                         /// <list type="bullet">
-                        /// <item><description>true: Negated.</description></item>
-                        /// <item><description>false: Not negated.</description></item>
+                        /// <item><description>true: negated</description></item>
+                        /// <item><description>false: not negated</description></item>
                         /// </list>
                         /// 
                         /// <b>Example:</b>
@@ -186,8 +186,8 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
                             /// <summary>
                             /// <para>Specifies whether the left value is a variable. Valid values:</para>
                             /// <list type="bullet">
-                            /// <item><description>true: Variable.</description></item>
-                            /// <item><description>false: Constant.</description></item>
+                            /// <item><description>true: variable</description></item>
+                            /// <item><description>false: constant</description></item>
                             /// </list>
                             /// 
                             /// <b>Example:</b>
@@ -198,7 +198,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
                             public bool? IsVar { get; set; }
 
                             /// <summary>
-                            /// <para>The remark.</para>
+                            /// <para>The remarks.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>length</para>
@@ -208,10 +208,10 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
                             public string Modifier { get; set; }
 
                             /// <summary>
-                            /// <para>The key-value pair for the remark.</para>
+                            /// <para>The key-value pairs of the remarks.</para>
                             /// 
                             /// <b>Example:</b>
-                            /// <para>{&quot;key&quot;:&quot;{\&quot;tage\&quot;:\&quot;description\&quot;}&quot;}</para>
+                            /// <para>{&quot;key&quot;:&quot;{&quot;tage&quot;:&quot;description&quot;}&quot;}</para>
                             /// </summary>
                             [NameInMap("ModifierParam")]
                             [Validation(Required=false)]
@@ -220,8 +220,8 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
                             /// <summary>
                             /// <para>Specifies whether the left value is a constant. Valid values:</para>
                             /// <list type="bullet">
-                            /// <item><description>true: Yes.</description></item>
-                            /// <item><description>false: No.</description></item>
+                            /// <item><description>true: yes</description></item>
+                            /// <item><description>false: no</description></item>
                             /// </list>
                             /// 
                             /// <b>Example:</b>
@@ -244,14 +244,14 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
                         }
 
                         /// <summary>
-                        /// <para>The aggregation method for dispatch rule conditions. Valid values:</para>
+                        /// <para>The operator for the dispatch rule conditions. Valid values:</para>
                         /// <list type="bullet">
-                        /// <item><description><c>=</c>: Equal to.</description></item>
-                        /// <item><description><c>&lt;&gt;</c>: Not equal to.</description></item>
-                        /// <item><description><c>in</c>: Included in.</description></item>
-                        /// <item><description><c>not in</c>: Not included in.</description></item>
-                        /// <item><description><c>REGEXP</c>: Matches the regular expression.</description></item>
-                        /// <item><description><c>NOT REGEXP</c>: Does not match the regular expression.</description></item>
+                        /// <item><description><c>=</c>: equal to</description></item>
+                        /// <item><description><c>&lt;&gt;</c>: not equal to</description></item>
+                        /// <item><description><c>in</c>: contains</description></item>
+                        /// <item><description><c>not in</c>: does not contain</description></item>
+                        /// <item><description><c>REGEXP</c>: matches the regular expression</description></item>
+                        /// <item><description><c>NOT REGEXP</c>: does not match the regular expression</description></item>
                         /// </list>
                         /// 
                         /// <b>Example:</b>
@@ -271,8 +271,8 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
                             /// <summary>
                             /// <para>Specifies whether the right value is a constant or a runtime variable that obtains its value from the runtime context. Valid values:</para>
                             /// <list type="bullet">
-                            /// <item><description>true: Runtime variable.</description></item>
-                            /// <item><description>false: Constant.</description></item>
+                            /// <item><description>true: runtime variable</description></item>
+                            /// <item><description>false: constant</description></item>
                             /// </list>
                             /// 
                             /// <b>Example:</b>
@@ -283,7 +283,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
                             public bool? IsVar { get; set; }
 
                             /// <summary>
-                            /// <para>The remark.</para>
+                            /// <para>The remarks.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>length</para>
@@ -293,10 +293,10 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
                             public string Modifier { get; set; }
 
                             /// <summary>
-                            /// <para>The key-value pair for the remark.</para>
+                            /// <para>The key-value pairs of the remarks.</para>
                             /// 
                             /// <b>Example:</b>
-                            /// <para>{&quot;key&quot;:&quot;{\&quot;tage\&quot;:\&quot;description\&quot;}&quot;}</para>
+                            /// <para>{&quot;key&quot;:&quot;{&quot;tage&quot;:&quot;description&quot;}&quot;}</para>
                             /// </summary>
                             [NameInMap("ModifierParam")]
                             [Validation(Required=false)]
@@ -339,7 +339,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
                 }
 
                 /// <summary>
-                /// <para>The time when the rule was created.</para>
+                /// <para>The creation time.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2021-01-06 16:37:29</para>
@@ -349,7 +349,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
                 public string GmtCreate { get; set; }
 
                 /// <summary>
-                /// <para>The time when the rule was updated.</para>
+                /// <para>The update time.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2021-01-06 16:37:29</para>
@@ -381,8 +381,8 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
                 /// <summary>
                 /// <para>The enabled status of the rule. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>1: Enabled.</description></item>
-                /// <item><description>0: Disabled.</description></item>
+                /// <item><description>1: enabled</description></item>
+                /// <item><description>0: disabled</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -407,7 +407,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
         }
 
         /// <summary>
-        /// <para>The message returned for the request.</para>
+        /// <para>The response message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>
@@ -429,8 +429,8 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
         /// <summary>
         /// <para>Indicates whether the request is successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: Successful.</description></item>
-        /// <item><description>false: Failed.</description></item>
+        /// <item><description>true: successful</description></item>
+        /// <item><description>false: failed</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

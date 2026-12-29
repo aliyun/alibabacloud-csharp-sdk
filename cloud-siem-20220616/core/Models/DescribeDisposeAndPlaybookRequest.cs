@@ -10,7 +10,17 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
 {
     public class DescribeDisposeAndPlaybookRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to return only available playbooks.</para>
+        /// <para>The alert ID.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>sas_71e24437d2797ce8fc59692905a4****</para>
+        /// </summary>
+        [NameInMap("AlertUuid")]
+        [Validation(Required=false)]
+        public string AlertUuid { get; set; }
+
+        /// <summary>
+        /// <para>Specifies whether to return only available remediation playbooks.</para>
         /// </summary>
         [NameInMap("AvailableOnly")]
         [Validation(Required=false)]
@@ -42,7 +52,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
         public string EntityType { get; set; }
 
         /// <summary>
-        /// <para>The UUID of the entity.</para>
+        /// <para>The entity UUID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>85ea4241-798f-4684-a876-65d4f0c3****</para>
@@ -52,7 +62,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
         public string EntityUuid { get; set; }
 
         /// <summary>
-        /// <para>The list of entity UUIDs. Separate multiple UUIDs with commas (,).</para>
+        /// <para>The list of entity UUIDs. Separate multiple UUIDs with commas.</para>
         /// 
         /// <b>Example:</b>
         /// <para>6c740667-80b2-476d-8924-2e706feb****,6c740667-80b2-476d-8924-2e706feb****</para>
@@ -62,7 +72,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
         public string EntityUuidList { get; set; }
 
         /// <summary>
-        /// <para>The UUID of the incident.</para>
+        /// <para>The incident UUID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>85ea4241-798f-4684-a876-65d4f0c3****</para>
@@ -82,7 +92,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The region where the data management center of Threat Analysis is located. You must select the region of the management center based on the region where your assets are located. Valid values:</para>
+        /// <para>The region where the data management center of Threat Analysis is located. You must select the region based on the location of your assets. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>cn-hangzhou: Assets are located in the Chinese mainland and Hong Kong (China).</description></item>
         /// <item><description>ap-southeast-1: Assets are located outside China.</description></item>
@@ -96,7 +106,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the user whose view the administrator switches to.</para>
+        /// <para>The ID of the user whose perspective the administrator switches to.</para>
         /// 
         /// <b>Example:</b>
         /// <para>113091674488****</para>
@@ -108,8 +118,8 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
         /// <summary>
         /// <para>The view type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>0: Current Alibaba Cloud account view.</description></item>
-        /// <item><description>1: View of all accounts in the enterprise.</description></item>
+        /// <item><description>0: The view of the current Alibaba Cloud account.</description></item>
+        /// <item><description>1: The view of all accounts in the enterprise.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

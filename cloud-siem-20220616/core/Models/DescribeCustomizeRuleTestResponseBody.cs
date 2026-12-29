@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
 {
     public class DescribeCustomizeRuleTestResponseBody : TeaModel {
         /// <summary>
-        /// <para>The HTTP status code returned.</para>
+        /// <para>The request status code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
         public int? Code { get; set; }
 
         /// <summary>
-        /// <para>The data returned.</para>
+        /// <para>The response data.</para>
         /// 
         /// <b>Example:</b>
         /// <para>123456</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
         public DescribeCustomizeRuleTestResponseBodyData Data { get; set; }
         public class DescribeCustomizeRuleTestResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The ID of the custom rule.</para>
+            /// <para>The custom rule ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>123456789</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
             public long? Id { get; set; }
 
             /// <summary>
-            /// <para>The historical data of the simulated test case.</para>
+            /// <para>The historical test case data for simulation.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[{&quot;key1&quot;:&quot;value1&quot;,&quot;key2&quot;:&quot;value2&quot;,&quot;key3&quot;:&quot;value3&quot;,&quot;key4&quot;:&quot;value4&quot;,&quot;key5&quot;:&quot;value5&quot;}]</para>
@@ -50,18 +50,13 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
             public string SimulateData { get; set; }
 
             /// <summary>
-            /// <para>The status of the rule. Valid values:</para>
+            /// <para>The rule status. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>0: initial</para>
-            /// </description></item>
-            /// <item><description><para>10: simulated data test</para>
-            /// </description></item>
-            /// <item><description><para>15: real-time data test in progress</para>
-            /// </description></item>
-            /// <item><description><para>20: real-time data test complete</para>
-            /// </description></item>
-            /// <item><description><para>100: published</para>
-            /// </description></item>
+            /// <item><description>0: Initial state.</description></item>
+            /// <item><description>10: Simulated data testing.</description></item>
+            /// <item><description>15: Analog data testing in progress.</description></item>
+            /// <item><description>20: Analog data testing completed.</description></item>
+            /// <item><description>100: Rule online.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -74,7 +69,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
         }
 
         /// <summary>
-        /// <para>The returned message.</para>
+        /// <para>The response message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>
@@ -94,12 +89,10 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful. Valid values:</para>
+        /// <para>Indicates whether the request is successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>true: The request was successful.</para>
-        /// </description></item>
-        /// <item><description><para>false: The request failed.</para>
-        /// </description></item>
+        /// <item><description>true: The request is successful.</description></item>
+        /// <item><description>false: The request fails.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

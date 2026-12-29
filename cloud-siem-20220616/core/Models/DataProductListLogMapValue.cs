@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
         public string LogNameEn { get; set; }
 
         /// <summary>
-        /// <para>The language code of the log, which is used to display multilingual names.</para>
+        /// <para>The log language code used to display multilingual names.</para>
         /// 
         /// <b>Example:</b>
         /// <para>${sas.cloudsiem.prod.cloud_siem_aegis_crack_from_beaver}</para>
@@ -52,8 +52,8 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616.Models
         /// <summary>
         /// <para>The log delivery status. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: Delivery is in progress.  </description></item>
-        /// <item><description>false: Delivery is disabled.</description></item>
+        /// <item><description>true: Delivering.  </description></item>
+        /// <item><description>false: Delivery disabled.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

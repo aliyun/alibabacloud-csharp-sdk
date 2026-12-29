@@ -47,9 +47,9 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before calling this operation to add a data source, complete the following prerequisites in sequence:</para>
+        /// <para>Before you call this operation to add a data source, complete the following prerequisites in sequence:</para>
         /// <ol>
-        /// <item><description>Call the AddCloudVendorAccountAK operation of Security Center (Sas) to add the AccessKey pair configuration for the multi-cloud account.</description></item>
+        /// <item><description>Call the AddCloudVendorAccountAK operation of Security Center to add the AccessKey pair configuration of the multi-cloud account.</description></item>
         /// <item><description>Call the BindAccount operation to bind the multi-cloud account.</description></item>
         /// <item><description>Call this operation (AddDataSource) to add a data source under the bound multi-cloud account.</description></item>
         /// </ol>
@@ -123,9 +123,9 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before calling this operation to add a data source, complete the following prerequisites in sequence:</para>
+        /// <para>Before you call this operation to add a data source, complete the following prerequisites in sequence:</para>
         /// <ol>
-        /// <item><description>Call the AddCloudVendorAccountAK operation of Security Center (Sas) to add the AccessKey pair configuration for the multi-cloud account.</description></item>
+        /// <item><description>Call the AddCloudVendorAccountAK operation of Security Center to add the AccessKey pair configuration of the multi-cloud account.</description></item>
         /// <item><description>Call the BindAccount operation to bind the multi-cloud account.</description></item>
         /// <item><description>Call this operation (AddDataSource) to add a data source under the bound multi-cloud account.</description></item>
         /// </ol>
@@ -199,9 +199,9 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before calling this operation to add a data source, complete the following prerequisites in sequence:</para>
+        /// <para>Before you call this operation to add a data source, complete the following prerequisites in sequence:</para>
         /// <ol>
-        /// <item><description>Call the AddCloudVendorAccountAK operation of Security Center (Sas) to add the AccessKey pair configuration for the multi-cloud account.</description></item>
+        /// <item><description>Call the AddCloudVendorAccountAK operation of Security Center to add the AccessKey pair configuration of the multi-cloud account.</description></item>
         /// <item><description>Call the BindAccount operation to bind the multi-cloud account.</description></item>
         /// <item><description>Call this operation (AddDataSource) to add a data source under the bound multi-cloud account.</description></item>
         /// </ol>
@@ -227,9 +227,9 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before calling this operation to add a data source, complete the following prerequisites in sequence:</para>
+        /// <para>Before you call this operation to add a data source, complete the following prerequisites in sequence:</para>
         /// <ol>
-        /// <item><description>Call the AddCloudVendorAccountAK operation of Security Center (Sas) to add the AccessKey pair configuration for the multi-cloud account.</description></item>
+        /// <item><description>Call the AddCloudVendorAccountAK operation of Security Center to add the AccessKey pair configuration of the multi-cloud account.</description></item>
         /// <item><description>Call the BindAccount operation to bind the multi-cloud account.</description></item>
         /// <item><description>Call this operation (AddDataSource) to add a data source under the bound multi-cloud account.</description></item>
         /// </ol>
@@ -618,7 +618,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Binds a multi-cloud account configured in the multi-cloud assets of Security Center to Threat Analysis.</para>
+        /// <para>Associates the multi-cloud accounts configured in the multi-cloud assets of Security Center with threat analysis.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -684,7 +684,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Binds a multi-cloud account configured in the multi-cloud assets of Security Center to Threat Analysis.</para>
+        /// <para>Associates the multi-cloud accounts configured in the multi-cloud assets of Security Center with threat analysis.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -750,7 +750,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Binds a multi-cloud account configured in the multi-cloud assets of Security Center to Threat Analysis.</para>
+        /// <para>Associates the multi-cloud accounts configured in the multi-cloud assets of Security Center with threat analysis.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -768,7 +768,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Binds a multi-cloud account configured in the multi-cloud assets of Security Center to Threat Analysis.</para>
+        /// <para>Associates the multi-cloud accounts configured in the multi-cloud assets of Security Center with threat analysis.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -786,7 +786,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disables log delivery for an integrated cloud service. After the delivery is disabled, no new logs of the corresponding type are written to the user\&quot;s Logstore.</para>
+        /// <para>Disables log delivery for an integrated cloud service. After the delivery is disabled, no new logs are written to the corresponding Logstore.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -844,7 +844,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disables log delivery for an integrated cloud service. After the delivery is disabled, no new logs of the corresponding type are written to the user\&quot;s Logstore.</para>
+        /// <para>Disables log delivery for an integrated cloud service. After the delivery is disabled, no new logs are written to the corresponding Logstore.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -902,7 +902,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disables log delivery for an integrated cloud service. After the delivery is disabled, no new logs of the corresponding type are written to the user\&quot;s Logstore.</para>
+        /// <para>Disables log delivery for an integrated cloud service. After the delivery is disabled, no new logs are written to the corresponding Logstore.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -920,7 +920,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disables log delivery for an integrated cloud service. After the delivery is disabled, no new logs of the corresponding type are written to the user\&quot;s Logstore.</para>
+        /// <para>Disables log delivery for an integrated cloud service. After the delivery is disabled, no new logs are written to the corresponding Logstore.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2978,7 +2978,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the counts of alerts by severity level.</para>
+        /// <para>Retrieves the counts of alerts at different severity levels.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3040,7 +3040,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the counts of alerts by severity level.</para>
+        /// <para>Retrieves the counts of alerts at different severity levels.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3102,7 +3102,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the counts of alerts by severity level.</para>
+        /// <para>Retrieves the counts of alerts at different severity levels.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3120,7 +3120,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the counts of alerts by severity level.</para>
+        /// <para>Retrieves the counts of alerts at different severity levels.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4858,7 +4858,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves historical simulated data from a test scenario.</para>
+        /// <para>Retrieves historical simulated data for impersonation test scenarios.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4912,7 +4912,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves historical simulated data from a test scenario.</para>
+        /// <para>Retrieves historical simulated data for impersonation test scenarios.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4966,7 +4966,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves historical simulated data from a test scenario.</para>
+        /// <para>Retrieves historical simulated data for impersonation test scenarios.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4984,7 +4984,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves historical simulated data from a test scenario.</para>
+        /// <para>Retrieves historical simulated data for impersonation test scenarios.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5426,7 +5426,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of entities and playbooks to be handled.</para>
+        /// <para>Retrieves the list of entities and playbooks that require remediation.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5452,6 +5452,10 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616
                 query["EntityUuidList"] = request.EntityUuidList;
             }
             Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AlertUuid))
+            {
+                body["AlertUuid"] = request.AlertUuid;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CurrentPage))
             {
                 body["CurrentPage"] = request.CurrentPage;
@@ -5506,7 +5510,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of entities and playbooks to be handled.</para>
+        /// <para>Retrieves the list of entities and playbooks that require remediation.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5532,6 +5536,10 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616
                 query["EntityUuidList"] = request.EntityUuidList;
             }
             Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AlertUuid))
+            {
+                body["AlertUuid"] = request.AlertUuid;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CurrentPage))
             {
                 body["CurrentPage"] = request.CurrentPage;
@@ -5586,7 +5594,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of entities and playbooks to be handled.</para>
+        /// <para>Retrieves the list of entities and playbooks that require remediation.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5604,7 +5612,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of entities and playbooks to be handled.</para>
+        /// <para>Retrieves the list of entities and playbooks that require remediation.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7902,7 +7910,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of alert allowlist rules.</para>
+        /// <para>Retrieves alert whitelist rules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7972,7 +7980,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of alert allowlist rules.</para>
+        /// <para>Retrieves alert whitelist rules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8042,7 +8050,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of alert allowlist rules.</para>
+        /// <para>Retrieves alert whitelist rules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8060,7 +8068,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of alert allowlist rules.</para>
+        /// <para>Retrieves alert whitelist rules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8230,8 +8238,19 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables resource directory authorization for threat analysis. This operation can be called only by a resource directory administrator.</para>
+        /// <para>Grants Resource Directory authorization to Threat Detection and Response. This operation must be called by the Resource Directory management account.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Call this operation to grant Resource Directory authorization to Threat Detection and Response. The management account of the Resource Directory must complete the following preparations:</para>
+        /// <ol>
+        /// <item><description>Log on to the Resource Management console with the management account, activate Resource Directory, and create members or invite Alibaba Cloud accounts to join the Resource Directory.</description></item>
+        /// <item><description>Confirm that the account used to manage Threat Detection and Response has purchased the Cloud Threat Detection and Response (CTDR) service.</description></item>
+        /// <item><description>On the <b>Trusted Services</b> page of the Resource Directory, add the account as a delegated administrator for <b>Security Center - Threat Analysis</b>.
+        /// After the preparations are complete, the Resource Directory management account can call this operation to grant the authorization. You can call DescribeServiceStatus to query whether the Resource Directory has granted authorization to Threat Detection and Response. If the current account is a member of the Resource Directory but has not been added as a delegated administrator, the call returns the error code Forbidden.UserDenied.RdAccount.</description></item>
+        /// </ol>
+        /// </description>
         /// 
         /// <param name="request">
         /// EnableServiceForCloudSiemRequest
@@ -8272,8 +8291,19 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables resource directory authorization for threat analysis. This operation can be called only by a resource directory administrator.</para>
+        /// <para>Grants Resource Directory authorization to Threat Detection and Response. This operation must be called by the Resource Directory management account.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Call this operation to grant Resource Directory authorization to Threat Detection and Response. The management account of the Resource Directory must complete the following preparations:</para>
+        /// <ol>
+        /// <item><description>Log on to the Resource Management console with the management account, activate Resource Directory, and create members or invite Alibaba Cloud accounts to join the Resource Directory.</description></item>
+        /// <item><description>Confirm that the account used to manage Threat Detection and Response has purchased the Cloud Threat Detection and Response (CTDR) service.</description></item>
+        /// <item><description>On the <b>Trusted Services</b> page of the Resource Directory, add the account as a delegated administrator for <b>Security Center - Threat Analysis</b>.
+        /// After the preparations are complete, the Resource Directory management account can call this operation to grant the authorization. You can call DescribeServiceStatus to query whether the Resource Directory has granted authorization to Threat Detection and Response. If the current account is a member of the Resource Directory but has not been added as a delegated administrator, the call returns the error code Forbidden.UserDenied.RdAccount.</description></item>
+        /// </ol>
+        /// </description>
         /// 
         /// <param name="request">
         /// EnableServiceForCloudSiemRequest
@@ -8314,8 +8344,19 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables resource directory authorization for threat analysis. This operation can be called only by a resource directory administrator.</para>
+        /// <para>Grants Resource Directory authorization to Threat Detection and Response. This operation must be called by the Resource Directory management account.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Call this operation to grant Resource Directory authorization to Threat Detection and Response. The management account of the Resource Directory must complete the following preparations:</para>
+        /// <ol>
+        /// <item><description>Log on to the Resource Management console with the management account, activate Resource Directory, and create members or invite Alibaba Cloud accounts to join the Resource Directory.</description></item>
+        /// <item><description>Confirm that the account used to manage Threat Detection and Response has purchased the Cloud Threat Detection and Response (CTDR) service.</description></item>
+        /// <item><description>On the <b>Trusted Services</b> page of the Resource Directory, add the account as a delegated administrator for <b>Security Center - Threat Analysis</b>.
+        /// After the preparations are complete, the Resource Directory management account can call this operation to grant the authorization. You can call DescribeServiceStatus to query whether the Resource Directory has granted authorization to Threat Detection and Response. If the current account is a member of the Resource Directory but has not been added as a delegated administrator, the call returns the error code Forbidden.UserDenied.RdAccount.</description></item>
+        /// </ol>
+        /// </description>
         /// 
         /// <param name="request">
         /// EnableServiceForCloudSiemRequest
@@ -8332,8 +8373,19 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables resource directory authorization for threat analysis. This operation can be called only by a resource directory administrator.</para>
+        /// <para>Grants Resource Directory authorization to Threat Detection and Response. This operation must be called by the Resource Directory management account.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Call this operation to grant Resource Directory authorization to Threat Detection and Response. The management account of the Resource Directory must complete the following preparations:</para>
+        /// <ol>
+        /// <item><description>Log on to the Resource Management console with the management account, activate Resource Directory, and create members or invite Alibaba Cloud accounts to join the Resource Directory.</description></item>
+        /// <item><description>Confirm that the account used to manage Threat Detection and Response has purchased the Cloud Threat Detection and Response (CTDR) service.</description></item>
+        /// <item><description>On the <b>Trusted Services</b> page of the Resource Directory, add the account as a delegated administrator for <b>Security Center - Threat Analysis</b>.
+        /// After the preparations are complete, the Resource Directory management account can call this operation to grant the authorization. You can call DescribeServiceStatus to query whether the Resource Directory has granted authorization to Threat Detection and Response. If the current account is a member of the Resource Directory but has not been added as a delegated administrator, the call returns the error code Forbidden.UserDenied.RdAccount.</description></item>
+        /// </ol>
+        /// </description>
         /// 
         /// <param name="request">
         /// EnableServiceForCloudSiemRequest
@@ -8647,7 +8699,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The JsonConfig request parameter is a complex JSON configuration. A utility class is provided to assist with specific configuration examples. For more information, refer to <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
+        /// <para>The JsonConfig request parameter is a complex JSON configuration. We provide a supporting utility class to help with specific configuration examples. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8742,7 +8794,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The JsonConfig request parameter is a complex JSON configuration. A utility class is provided to assist with specific configuration examples. For more information, refer to <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
+        /// <para>The JsonConfig request parameter is a complex JSON configuration. We provide a supporting utility class to help with specific configuration examples. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8837,7 +8889,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The JsonConfig request parameter is a complex JSON configuration. A utility class is provided to assist with specific configuration examples. For more information, refer to <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
+        /// <para>The JsonConfig request parameter is a complex JSON configuration. We provide a supporting utility class to help with specific configuration examples. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8860,7 +8912,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The JsonConfig request parameter is a complex JSON configuration. A utility class is provided to assist with specific configuration examples. For more information, refer to <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
+        /// <para>The JsonConfig request parameter is a complex JSON configuration. We provide a supporting utility class to help with specific configuration examples. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8880,6 +8932,11 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616
         /// <summary>
         /// <para>Retrieves the storage settings created by the Threat Analysis and Response product in your Simple Log Service (SLS). These settings include the storage duration and storage region.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>调用本接口前，需要已购买威胁分析与响应日志存储容量并开通服务。购买后威胁分析与响应会在您的日志服务中自动创建专属 Project（aliyun-cloudsiem-data-&lt;阿里云账号ID&gt;-<RegionID>）和专属 Logstore（cloud_siem），本接口用于获取该存储的存储天数（Ttl）和存储地域（Region）等设置。可调用 DescribeUserBuyStatus 查询当前账号的购买情况。</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// GetStorageRequest
@@ -8931,6 +8988,11 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616
         /// <para>Retrieves the storage settings created by the Threat Analysis and Response product in your Simple Log Service (SLS). These settings include the storage duration and storage region.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>调用本接口前，需要已购买威胁分析与响应日志存储容量并开通服务。购买后威胁分析与响应会在您的日志服务中自动创建专属 Project（aliyun-cloudsiem-data-&lt;阿里云账号ID&gt;-<RegionID>）和专属 Logstore（cloud_siem），本接口用于获取该存储的存储天数（Ttl）和存储地域（Region）等设置。可调用 DescribeUserBuyStatus 查询当前账号的购买情况。</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// GetStorageRequest
         /// </param>
@@ -8981,6 +9043,11 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616
         /// <para>Retrieves the storage settings created by the Threat Analysis and Response product in your Simple Log Service (SLS). These settings include the storage duration and storage region.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>调用本接口前，需要已购买威胁分析与响应日志存储容量并开通服务。购买后威胁分析与响应会在您的日志服务中自动创建专属 Project（aliyun-cloudsiem-data-&lt;阿里云账号ID&gt;-<RegionID>）和专属 Logstore（cloud_siem），本接口用于获取该存储的存储天数（Ttl）和存储地域（Region）等设置。可调用 DescribeUserBuyStatus 查询当前账号的购买情况。</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// GetStorageRequest
         /// </param>
@@ -8999,6 +9066,11 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616
         /// <para>Retrieves the storage settings created by the Threat Analysis and Response product in your Simple Log Service (SLS). These settings include the storage duration and storage region.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>调用本接口前，需要已购买威胁分析与响应日志存储容量并开通服务。购买后威胁分析与响应会在您的日志服务中自动创建专属 Project（aliyun-cloudsiem-data-&lt;阿里云账号ID&gt;-<RegionID>）和专属 Logstore（cloud_siem），本接口用于获取该存储的存储天数（Ttl）和存储地域（Region）等设置。可调用 DescribeUserBuyStatus 查询当前账号的购买情况。</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// GetStorageRequest
         /// </param>
@@ -9014,15 +9086,17 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of multi-cloud AccessKeyIds that are already bound.</para>
+        /// <para>Queries the list of bound multi-cloud AccessKey IDs.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before calling this operation to view the list of bound multi-cloud AccessKeys, complete the following preparations:</para>
+        /// <para>Before you call this operation to query the list of bound multi-cloud AccessKeys, complete the following prerequisites:</para>
         /// <ol>
-        /// <item><description>Activate the Cloud Threat Detection and Response (CTDR) service in Security Center.</description></item>
-        /// <item><description>Configure the SIEM AccessKey for threat detection and response.</description></item>
+        /// <item><description>Cloud Threat Detection and Response (CTDR) is activated.</description></item>
+        /// <item><description>Call the EnableAccessForCloudSiem operation to create the service-linked role AliyunServiceRoleForSasCloudSiem.</description></item>
+        /// <item><description>Call the AddCloudVendorAccountAK operation of Security Center to register the AccessKey credentials of third-party cloud providers such as Huawei Cloud and Tencent Cloud.</description></item>
+        /// <item><description>Call the BindAccount operation to bind the multi-cloud accounts corresponding to the preceding AccessKeys to CTDR. You can call the ListBindAccount operation to query the BindId of the binding record.</description></item>
         /// </ol>
         /// </description>
         /// 
@@ -9077,15 +9151,17 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of multi-cloud AccessKeyIds that are already bound.</para>
+        /// <para>Queries the list of bound multi-cloud AccessKey IDs.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before calling this operation to view the list of bound multi-cloud AccessKeys, complete the following preparations:</para>
+        /// <para>Before you call this operation to query the list of bound multi-cloud AccessKeys, complete the following prerequisites:</para>
         /// <ol>
-        /// <item><description>Activate the Cloud Threat Detection and Response (CTDR) service in Security Center.</description></item>
-        /// <item><description>Configure the SIEM AccessKey for threat detection and response.</description></item>
+        /// <item><description>Cloud Threat Detection and Response (CTDR) is activated.</description></item>
+        /// <item><description>Call the EnableAccessForCloudSiem operation to create the service-linked role AliyunServiceRoleForSasCloudSiem.</description></item>
+        /// <item><description>Call the AddCloudVendorAccountAK operation of Security Center to register the AccessKey credentials of third-party cloud providers such as Huawei Cloud and Tencent Cloud.</description></item>
+        /// <item><description>Call the BindAccount operation to bind the multi-cloud accounts corresponding to the preceding AccessKeys to CTDR. You can call the ListBindAccount operation to query the BindId of the binding record.</description></item>
         /// </ol>
         /// </description>
         /// 
@@ -9140,15 +9216,17 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of multi-cloud AccessKeyIds that are already bound.</para>
+        /// <para>Queries the list of bound multi-cloud AccessKey IDs.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before calling this operation to view the list of bound multi-cloud AccessKeys, complete the following preparations:</para>
+        /// <para>Before you call this operation to query the list of bound multi-cloud AccessKeys, complete the following prerequisites:</para>
         /// <ol>
-        /// <item><description>Activate the Cloud Threat Detection and Response (CTDR) service in Security Center.</description></item>
-        /// <item><description>Configure the SIEM AccessKey for threat detection and response.</description></item>
+        /// <item><description>Cloud Threat Detection and Response (CTDR) is activated.</description></item>
+        /// <item><description>Call the EnableAccessForCloudSiem operation to create the service-linked role AliyunServiceRoleForSasCloudSiem.</description></item>
+        /// <item><description>Call the AddCloudVendorAccountAK operation of Security Center to register the AccessKey credentials of third-party cloud providers such as Huawei Cloud and Tencent Cloud.</description></item>
+        /// <item><description>Call the BindAccount operation to bind the multi-cloud accounts corresponding to the preceding AccessKeys to CTDR. You can call the ListBindAccount operation to query the BindId of the binding record.</description></item>
         /// </ol>
         /// </description>
         /// 
@@ -9167,15 +9245,17 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of multi-cloud AccessKeyIds that are already bound.</para>
+        /// <para>Queries the list of bound multi-cloud AccessKey IDs.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before calling this operation to view the list of bound multi-cloud AccessKeys, complete the following preparations:</para>
+        /// <para>Before you call this operation to query the list of bound multi-cloud AccessKeys, complete the following prerequisites:</para>
         /// <ol>
-        /// <item><description>Activate the Cloud Threat Detection and Response (CTDR) service in Security Center.</description></item>
-        /// <item><description>Configure the SIEM AccessKey for threat detection and response.</description></item>
+        /// <item><description>Cloud Threat Detection and Response (CTDR) is activated.</description></item>
+        /// <item><description>Call the EnableAccessForCloudSiem operation to create the service-linked role AliyunServiceRoleForSasCloudSiem.</description></item>
+        /// <item><description>Call the AddCloudVendorAccountAK operation of Security Center to register the AccessKey credentials of third-party cloud providers such as Huawei Cloud and Tencent Cloud.</description></item>
+        /// <item><description>Call the BindAccount operation to bind the multi-cloud accounts corresponding to the preceding AccessKeys to CTDR. You can call the ListBindAccount operation to query the BindId of the binding record.</description></item>
         /// </ol>
         /// </description>
         /// 
@@ -9510,7 +9590,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of automated response rules.</para>
+        /// <para>Queries the list of automated response rules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9600,7 +9680,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of automated response rules.</para>
+        /// <para>Queries the list of automated response rules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9690,7 +9770,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of automated response rules.</para>
+        /// <para>Queries the list of automated response rules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9708,7 +9788,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of automated response rules.</para>
+        /// <para>Queries the list of automated response rules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10958,7 +11038,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the products and logs integrated with Threat Analysis for the entire enterprise or regular members, along with the data delivery status of these logs.</para>
+        /// <para>Queries the products and logs connected to Threat Analysis for the entire enterprise or regular members, as well as the data delivery status of these logs.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11008,7 +11088,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the products and logs integrated with Threat Analysis for the entire enterprise or regular members, along with the data delivery status of these logs.</para>
+        /// <para>Queries the products and logs connected to Threat Analysis for the entire enterprise or regular members, as well as the data delivery status of these logs.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11058,7 +11138,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the products and logs integrated with Threat Analysis for the entire enterprise or regular members, along with the data delivery status of these logs.</para>
+        /// <para>Queries the products and logs connected to Threat Analysis for the entire enterprise or regular members, as well as the data delivery status of these logs.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11076,7 +11156,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the products and logs integrated with Threat Analysis for the entire enterprise or regular members, along with the data delivery status of these logs.</para>
+        /// <para>Queries the products and logs connected to Threat Analysis for the entire enterprise or regular members, as well as the data delivery status of these logs.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11094,7 +11174,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of system-recommended response policies.</para>
+        /// <para>Retrieves the list of system-recommended response policies.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -11248,7 +11328,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of system-recommended response policies.</para>
+        /// <para>Retrieves the list of system-recommended response policies.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -11402,7 +11482,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of system-recommended response policies.</para>
+        /// <para>Retrieves the list of system-recommended response policies.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11420,7 +11500,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of system-recommended response policies.</para>
+        /// <para>Retrieves the list of system-recommended response policies.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12291,11 +12371,13 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation to modify a data source, you must complete the following prerequisites in sequence:</para>
+        /// <para>Before calling this operation to update a data source, complete the following prerequisites in sequence:</para>
         /// <ol>
-        /// <item><description>Purchase the Cloud SIEM service.</description></item>
-        /// <item><description>Call the BindAccount operation to bind a third-party cloud account.</description></item>
-        /// <item><description>Call the AddDataSource operation to create a data source instance and obtain the data source ID (DataSourceInstanceId).</description></item>
+        /// <item><description>Purchase and activate Cloud Threat Detection and Response (CTDR).</description></item>
+        /// <item><description>Call the EnableAccessForCloudSiem operation to create the service-linked role AliyunServiceRoleForSasCloudSiem.</description></item>
+        /// <item><description>Call the AddCloudVendorAccountAK operation of Security Center to register the AccessKey credentials of the third-party cloud provider.</description></item>
+        /// <item><description>Call the BindAccount operation to bind the third-party cloud account.</description></item>
+        /// <item><description>Call the AddDataSource operation to create a data source instance and obtain the data source ID (DataSourceInstanceId), and then call this operation to update the data source.</description></item>
         /// </ol>
         /// </description>
         /// 
@@ -12371,11 +12453,13 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation to modify a data source, you must complete the following prerequisites in sequence:</para>
+        /// <para>Before calling this operation to update a data source, complete the following prerequisites in sequence:</para>
         /// <ol>
-        /// <item><description>Purchase the Cloud SIEM service.</description></item>
-        /// <item><description>Call the BindAccount operation to bind a third-party cloud account.</description></item>
-        /// <item><description>Call the AddDataSource operation to create a data source instance and obtain the data source ID (DataSourceInstanceId).</description></item>
+        /// <item><description>Purchase and activate Cloud Threat Detection and Response (CTDR).</description></item>
+        /// <item><description>Call the EnableAccessForCloudSiem operation to create the service-linked role AliyunServiceRoleForSasCloudSiem.</description></item>
+        /// <item><description>Call the AddCloudVendorAccountAK operation of Security Center to register the AccessKey credentials of the third-party cloud provider.</description></item>
+        /// <item><description>Call the BindAccount operation to bind the third-party cloud account.</description></item>
+        /// <item><description>Call the AddDataSource operation to create a data source instance and obtain the data source ID (DataSourceInstanceId), and then call this operation to update the data source.</description></item>
         /// </ol>
         /// </description>
         /// 
@@ -12451,11 +12535,13 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation to modify a data source, you must complete the following prerequisites in sequence:</para>
+        /// <para>Before calling this operation to update a data source, complete the following prerequisites in sequence:</para>
         /// <ol>
-        /// <item><description>Purchase the Cloud SIEM service.</description></item>
-        /// <item><description>Call the BindAccount operation to bind a third-party cloud account.</description></item>
-        /// <item><description>Call the AddDataSource operation to create a data source instance and obtain the data source ID (DataSourceInstanceId).</description></item>
+        /// <item><description>Purchase and activate Cloud Threat Detection and Response (CTDR).</description></item>
+        /// <item><description>Call the EnableAccessForCloudSiem operation to create the service-linked role AliyunServiceRoleForSasCloudSiem.</description></item>
+        /// <item><description>Call the AddCloudVendorAccountAK operation of Security Center to register the AccessKey credentials of the third-party cloud provider.</description></item>
+        /// <item><description>Call the BindAccount operation to bind the third-party cloud account.</description></item>
+        /// <item><description>Call the AddDataSource operation to create a data source instance and obtain the data source ID (DataSourceInstanceId), and then call this operation to update the data source.</description></item>
         /// </ol>
         /// </description>
         /// 
@@ -12479,11 +12565,13 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation to modify a data source, you must complete the following prerequisites in sequence:</para>
+        /// <para>Before calling this operation to update a data source, complete the following prerequisites in sequence:</para>
         /// <ol>
-        /// <item><description>Purchase the Cloud SIEM service.</description></item>
-        /// <item><description>Call the BindAccount operation to bind a third-party cloud account.</description></item>
-        /// <item><description>Call the AddDataSource operation to create a data source instance and obtain the data source ID (DataSourceInstanceId).</description></item>
+        /// <item><description>Purchase and activate Cloud Threat Detection and Response (CTDR).</description></item>
+        /// <item><description>Call the EnableAccessForCloudSiem operation to create the service-linked role AliyunServiceRoleForSasCloudSiem.</description></item>
+        /// <item><description>Call the AddCloudVendorAccountAK operation of Security Center to register the AccessKey credentials of the third-party cloud provider.</description></item>
+        /// <item><description>Call the BindAccount operation to bind the third-party cloud account.</description></item>
+        /// <item><description>Call the AddDataSource operation to create a data source instance and obtain the data source ID (DataSourceInstanceId), and then call this operation to update the data source.</description></item>
         /// </ol>
         /// </description>
         /// 
@@ -13302,7 +13390,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a custom rule for testing.</para>
+        /// <para>Submits a custom rule test.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13364,7 +13452,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a custom rule for testing.</para>
+        /// <para>Submits a custom rule test.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13426,7 +13514,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a custom rule for testing.</para>
+        /// <para>Submits a custom rule test.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13444,7 +13532,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a custom rule for testing.</para>
+        /// <para>Submits a custom rule test.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14758,7 +14846,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds or updates alert whitelist rules.</para>
+        /// <para>Adds or updates an alert whitelist rule.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14820,7 +14908,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds or updates alert whitelist rules.</para>
+        /// <para>Adds or updates an alert whitelist rule.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14882,7 +14970,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds or updates alert whitelist rules.</para>
+        /// <para>Adds or updates an alert whitelist rule.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14900,7 +14988,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20220616
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds or updates alert whitelist rules.</para>
+        /// <para>Adds or updates an alert whitelist rule.</para>
         /// </summary>
         /// 
         /// <param name="request">
