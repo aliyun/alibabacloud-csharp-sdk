@@ -14044,7 +14044,7 @@ namespace AlibabaCloud.SDK.Green20220926
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of keyword libraries.</para>
+        /// <para>Lists keyword libraries.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14094,7 +14094,7 @@ namespace AlibabaCloud.SDK.Green20220926
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of keyword libraries.</para>
+        /// <para>Lists keyword libraries.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14144,7 +14144,7 @@ namespace AlibabaCloud.SDK.Green20220926
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of keyword libraries.</para>
+        /// <para>Lists keyword libraries.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14162,7 +14162,7 @@ namespace AlibabaCloud.SDK.Green20220926
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of keyword libraries.</para>
+        /// <para>Lists keyword libraries.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18024,7 +18024,7 @@ namespace AlibabaCloud.SDK.Green20220926
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Edits a keyword library.</para>
+        /// <para>Updates a keyword library.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18041,6 +18041,18 @@ namespace AlibabaCloud.SDK.Green20220926
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DistanceEnabled))
+            {
+                query["DistanceEnabled"] = request.DistanceEnabled;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DistanceValue))
+            {
+                query["DistanceValue"] = request.DistanceValue;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MatchMode))
+            {
+                query["MatchMode"] = request.MatchMode;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
             {
                 query["RegionId"] = request.RegionId;
@@ -18080,7 +18092,7 @@ namespace AlibabaCloud.SDK.Green20220926
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Edits a keyword library.</para>
+        /// <para>Updates a keyword library.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18097,6 +18109,18 @@ namespace AlibabaCloud.SDK.Green20220926
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DistanceEnabled))
+            {
+                query["DistanceEnabled"] = request.DistanceEnabled;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DistanceValue))
+            {
+                query["DistanceValue"] = request.DistanceValue;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MatchMode))
+            {
+                query["MatchMode"] = request.MatchMode;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
             {
                 query["RegionId"] = request.RegionId;
@@ -18136,7 +18160,7 @@ namespace AlibabaCloud.SDK.Green20220926
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Edits a keyword library.</para>
+        /// <para>Updates a keyword library.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18154,7 +18178,7 @@ namespace AlibabaCloud.SDK.Green20220926
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Edits a keyword library.</para>
+        /// <para>Updates a keyword library.</para>
         /// </summary>
         /// 
         /// <param name="request">

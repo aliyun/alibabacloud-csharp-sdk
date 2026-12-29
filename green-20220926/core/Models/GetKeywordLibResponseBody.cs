@@ -27,6 +27,23 @@ namespace AlibabaCloud.SDK.Green20220926.Models
         public GetKeywordLibResponseBodyData Data { get; set; }
         public class GetKeywordLibResponseBodyData : TeaModel {
             /// <summary>
+            /// <para>Indicates whether the word distance limit for combined words is enabled.</para>
+            /// </summary>
+            [NameInMap("DistanceEnabled")]
+            [Validation(Required=false)]
+            public bool? DistanceEnabled { get; set; }
+
+            /// <summary>
+            /// <para>The word distance for combined words, which is the maximum number of characters allowed between keywords in a combined word (&amp;). Valid values: 1 to 20000. The default value is 20 when the word distance feature is enabled but not explicitly configured. The value is null when the feature is disabled.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>20</para>
+            /// </summary>
+            [NameInMap("DistanceValue")]
+            [Validation(Required=false)]
+            public int? DistanceValue { get; set; }
+
+            /// <summary>
             /// <para>The last modification time.</para>
             /// 
             /// <b>Example:</b>
@@ -57,7 +74,7 @@ namespace AlibabaCloud.SDK.Green20220926.Models
             public string LibId { get; set; }
 
             /// <summary>
-            /// <para>The name of the keyword library.</para>
+            /// <para>The name of the library.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Test keyword library</para>
@@ -67,14 +84,24 @@ namespace AlibabaCloud.SDK.Green20220926.Models
             public string LibName { get; set; }
 
             /// <summary>
-            /// <para>The preprocessing list of the keyword library. If ServiceCode is not specified or no preprocessing is configured, an empty array is returned.</para>
+            /// <para>The match mode. sentence indicates exact match, where a hit occurs when the text is exactly identical to the keyword. contain indicates partial match, where a hit occurs when the text contains the keyword. The default value is contain.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>contain</para>
+            /// </summary>
+            [NameInMap("MatchMode")]
+            [Validation(Required=false)]
+            public string MatchMode { get; set; }
+
+            /// <summary>
+            /// <para>The preprocessing list of the library. An empty array is returned if ServiceCode is not provided or no preprocessing is configured.</para>
             /// </summary>
             [NameInMap("PreprocessList")]
             [Validation(Required=false)]
             public List<string> PreprocessList { get; set; }
 
             /// <summary>
-            /// <para>The ID of the Alibaba Cloud account.</para>
+            /// <para>The ID of the primary account.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1825457112123838</para>
@@ -106,7 +133,7 @@ namespace AlibabaCloud.SDK.Green20220926.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>The success indicator.</para>
         /// 
         /// <b>Example:</b>
         /// <para>True</para>

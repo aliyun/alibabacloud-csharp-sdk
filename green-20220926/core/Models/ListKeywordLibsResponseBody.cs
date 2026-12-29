@@ -27,7 +27,24 @@ namespace AlibabaCloud.SDK.Green20220926.Models
         public List<ListKeywordLibsResponseBodyData> Data { get; set; }
         public class ListKeywordLibsResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The modification time.</para>
+            /// <para>Specifies whether to enable the distance limit for combined words.</para>
+            /// </summary>
+            [NameInMap("DistanceEnabled")]
+            [Validation(Required=false)]
+            public bool? DistanceEnabled { get; set; }
+
+            /// <summary>
+            /// <para>The distance between combined words, which is the maximum number of characters allowed between keywords in a combined word (&amp;). Valid values: 1 to 20000. If the distance limit is enabled but not explicitly set, the default value is 20. If the distance limit is disabled, the value is null.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>20</para>
+            /// </summary>
+            [NameInMap("DistanceValue")]
+            [Validation(Required=false)]
+            public int? DistanceValue { get; set; }
+
+            /// <summary>
+            /// <para>The update time.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2022-11-30 16:30:29</para>
@@ -47,7 +64,7 @@ namespace AlibabaCloud.SDK.Green20220926.Models
             public string KeywordCount { get; set; }
 
             /// <summary>
-            /// <para>The ID of the library.</para>
+            /// <para>The library ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>custom_xxxxx</para>
@@ -57,7 +74,7 @@ namespace AlibabaCloud.SDK.Green20220926.Models
             public string LibId { get; set; }
 
             /// <summary>
-            /// <para>The name of the library.</para>
+            /// <para>The library name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Test</para>
@@ -67,7 +84,17 @@ namespace AlibabaCloud.SDK.Green20220926.Models
             public string LibName { get; set; }
 
             /// <summary>
-            /// <para>The preprocessing list of the library. If ServiceCode is not specified or not configured, an empty array is returned.</para>
+            /// <para>The match mode. A value of sentence indicates an exact match, where a hit occurs only when the text exactly matches the keyword. A value of contain indicates a partial match, where a hit occurs when the text contains the keyword. Default value: contain.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>contain</para>
+            /// </summary>
+            [NameInMap("MatchMode")]
+            [Validation(Required=false)]
+            public string MatchMode { get; set; }
+
+            /// <summary>
+            /// <para>The library preprocessing list. If ServiceCode is not specified or not configured, an empty array is returned.</para>
             /// </summary>
             [NameInMap("PreprocessList")]
             [Validation(Required=false)]
@@ -84,7 +111,7 @@ namespace AlibabaCloud.SDK.Green20220926.Models
             public string ServiceCodes { get; set; }
 
             /// <summary>
-            /// <para>The UID.</para>
+            /// <para>The Alibaba Cloud account UID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>19964*****086772</para>

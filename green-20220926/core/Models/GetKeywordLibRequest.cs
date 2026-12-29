@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Green20220926.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The service code. This parameter is required when you query the preprocessing configurations (PreprocessList) of the library.</para>
+        /// <para>The service code. This parameter is required when querying the preprocessing configurations (PreprocessList) of the library.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ugc_moderation_byllm_pro</para>
@@ -40,9 +40,9 @@ namespace AlibabaCloud.SDK.Green20220926.Models
         public string ServiceCode { get; set; }
 
         /// <summary>
-        /// <para>The code of the keyword library.</para>
+        /// <para>The library code.</para>
         /// <list type="bullet">
-        /// <item><description>desensitize: Desensitization keyword library.</description></item>
+        /// <item><description>desensitize: desensitization library</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

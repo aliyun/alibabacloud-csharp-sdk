@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.Green20220926.Models
         /// <summary>
         /// <para>The library code.</para>
         /// <list type="bullet">
-        /// <item><description>desensitize: Desensitization library</description></item>
+        /// <item><description>desensitize: desensitization keyword library.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
