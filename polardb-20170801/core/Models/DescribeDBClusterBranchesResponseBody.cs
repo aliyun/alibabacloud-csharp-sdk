@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public List<DescribeDBClusterBranchesResponseBodyItems> Items { get; set; }
         public class DescribeDBClusterBranchesResponseBodyItems : TeaModel {
             /// <summary>
-            /// <para>The branch name. The name and letter case returned by the backend are retained.</para>
+            /// <para>The name and letter case returned by the backend are retained.</para>
             /// 
             /// <b>Example:</b>
             /// <para>dev</para>
@@ -89,7 +89,13 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The status of the branch feature. Valid values: ON, OFF, and UNKNOWN. ON indicates that the feature is enabled. OFF indicates that the feature is disabled. UNKNOWN indicates that the control status cannot be determined. The backend status is retained, and UNKNOWN is not converted to OFF.</para>
+        /// <para>The status of the branch feature. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>ON: Enabled.</description></item>
+        /// <item><description>OFF: Disabled.</description></item>
+        /// <item><description>UNKNOWN: The control status cannot be determined.
+        /// The backend status is retained, and UNKNOWN is not converted to OFF.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>ON</para>

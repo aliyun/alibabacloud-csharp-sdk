@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to query only the persistent control status. Default value: true. If this parameter is set to true, the kernel branch list is not queried. If you explicitly set this parameter to false, the branch list and pagination information are returned.</para>
+        /// <para>Specifies whether to query only the persistent control status. Default value: true. If you set this parameter to true, the kernel branch list is not queried. If you explicitly set this parameter to false, the branch list and pagination information are returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

@@ -11,13 +11,16 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
     public class DescribeCostRulesResponseBody : TeaModel {
         /// <summary>
         /// <para>The list of cost rules.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>[{&quot;InputCostPointsPerMillion&quot;:&quot;1000&quot;,&quot;OutputCostPointsPerMillion&quot;:&quot;2000&quot;,&quot;CacheCostPointsPerMillion&quot;:&quot;40&quot;,&quot;ExplicitCacheCostPointsPerMillion&quot;:&quot;100&quot;,&quot;CacheCreationCostPointsPerMillion&quot;:&quot;400&quot;,&quot;ImageCostPointsPerCount&quot;:&quot;5&quot;,&quot;VideoCostPointsPerSecond&quot;:&quot;20&quot;,&quot;InputTokenTier&quot;:&quot;0-32K&quot;,&quot;InputTokenTiers&quot;:[{&quot;Tier&quot;:&quot;0-32K&quot;,&quot;InputCostPointsPerMillion&quot;:&quot;1000&quot;}],&quot;EffectiveStartTime&quot;:&quot;2026-09-01T00:00:00Z&quot;,&quot;EffectiveEndTime&quot;:&quot;2026-10-01T00:00:00Z&quot;,&quot;EffectiveTargetType&quot;:&quot;consumer&quot;,&quot;EffectiveTargetValue&quot;:&quot;c-xxx&quot;,&quot;Model&quot;:&quot;qwen3-max&quot;,&quot;ModelServiceId&quot;:&quot;ms-xxx&quot;,&quot;ModelServiceName&quot;:&quot;qwen-service&quot;,&quot;CostRuleId&quot;:&quot;cr-xxx&quot;,&quot;GwClusterId&quot;:&quot;gw-xxx&quot;,&quot;GmtCreated&quot;:&quot;2026-09-01T12:00:00Z&quot;,&quot;GmtModified&quot;:&quot;2026-09-21T11:23:57Z&quot;}]</para>
         /// </summary>
         [NameInMap("Items")]
         [Validation(Required=false)]
         public List<DescribeCostRulesResponseBodyItems> Items { get; set; }
         public class DescribeCostRulesResponseBodyItems : TeaModel {
             /// <summary>
-            /// <para>The cache read cost points per million tokens. Default value: 0.</para>
+            /// <para>The cache cost points per million tokens. Default value: 0.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -37,7 +40,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
             public string CacheCreationCostPointsPerMillion { get; set; }
 
             /// <summary>
-            /// <para>The ID of the cost rule.</para>
+            /// <para>The cost rule ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>924d450014e64e88ac6e8486f8e990**</para>
@@ -47,7 +50,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
             public string CostRuleId { get; set; }
 
             /// <summary>
-            /// <para>The effective end time. The format is YYYY-MM-DDTHH:mm:ssZ (UTC time).</para>
+            /// <para>The effective end time. The time is displayed in UTC in the YYYY-MM-DDTHH:mm:ssZ format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-10-01T00:00:00Z</para>
@@ -57,7 +60,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
             public string EffectiveEndTime { get; set; }
 
             /// <summary>
-            /// <para>The effective start time. The format is YYYY-MM-DDTHH:mm:ssZ (UTC time).</para>
+            /// <para>The effective start time. The time is displayed in UTC in the YYYY-MM-DDTHH:mm:ssZ format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-09-01T00:00:00Z</para>
@@ -107,7 +110,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
             public string GmtCreated { get; set; }
 
             /// <summary>
-            /// <para>The last update time.</para>
+            /// <para>The update time.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2024-10-16 16:46:20</para>
@@ -157,14 +160,17 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
             public string InputTokenTier { get; set; }
 
             /// <summary>
-            /// <para>The non-cumulative tiered pricing for input tokens. Each element contains Tier and InputCostPointsPerMillion.</para>
+            /// <para>The non-cumulative tiered pricing for input tokens. Each element includes Tier and InputCostPointsPerMillion.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>[{&quot;Tier&quot;:&quot;0-32K&quot;,&quot;InputCostPointsPerMillion&quot;:&quot;1000&quot;}]</para>
             /// </summary>
             [NameInMap("InputTokenTiers")]
             [Validation(Required=false)]
             public List<DescribeCostRulesResponseBodyItemsInputTokenTiers> InputTokenTiers { get; set; }
             public class DescribeCostRulesResponseBodyItemsInputTokenTiers : TeaModel {
                 /// <summary>
-                /// <para>The input cost points per million tokens for this tier.</para>
+                /// <para>The input cost points per million tokens for the tier.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1000</para>
@@ -186,7 +192,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
             }
 
             /// <summary>
-            /// <para>The name of the model.</para>
+            /// <para>The model name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>gpt-4</para>
@@ -196,7 +202,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
             public string Model { get; set; }
 
             /// <summary>
-            /// <para>The ID of the model service.</para>
+            /// <para>The model service ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ms-xxxxxxxxx</para>
@@ -278,7 +284,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of pages.</para>
+        /// <para>The total number of pages calculated based on the total number of filtered logical cost rules and the number of entries per page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>3</para>

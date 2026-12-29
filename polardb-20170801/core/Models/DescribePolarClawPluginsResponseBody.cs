@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public List<DescribePolarClawPluginsResponseBodyDiagnostics> Diagnostics { get; set; }
         public class DescribePolarClawPluginsResponseBodyDiagnostics : TeaModel {
             /// <summary>
-            /// <para>The diagnostic level. Valid values: <c>error</c> and <c>warn</c>.</para>
+            /// <para>The level of the diagnostic information. Valid values: <c>error</c> and <c>warn</c>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>warn</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
             public string Level { get; set; }
 
             /// <summary>
-            /// <para>The details of the diagnostic message.</para>
+            /// <para>The details of the diagnostic information.</para>
             /// 
             /// <b>Example:</b>
             /// <para>loaded without install/load-path provenance; treat as untracked local code</para>
@@ -96,7 +96,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public List<DescribePolarClawPluginsResponseBodyPlugins> Plugins { get; set; }
         public class DescribePolarClawPluginsResponseBodyPlugins : TeaModel {
             /// <summary>
-            /// <para>The list of provided channel IDs. An empty array indicates that no channel IDs are available.</para>
+            /// <para>The list of provided channel IDs. An empty array indicates no channel IDs.</para>
             /// </summary>
             [NameInMap("ChannelIds")]
             [Validation(Required=false)]
@@ -113,7 +113,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>The error message. If this field is missing, no error occurred.</para>
+            /// <para>The error message. A missing value indicates no error.</para>
             /// 
             /// <b>Example:</b>
             /// <para>null</para>
@@ -123,7 +123,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
             public string Error { get; set; }
 
             /// <summary>
-            /// <para>The format of the plugin. This field can be an empty string.</para>
+            /// <para>The format of the plugin. This can be an empty string.</para>
             /// 
             /// <b>Example:</b>
             /// <para>openclaw</para>
@@ -153,7 +153,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The origin of the plugin. Valid values: <c>bundled</c> (built-in), <c>global</c> (global), and <c>user-install</c> (user-installed).</para>
+            /// <para>The origin. Valid values: <c>bundled</c> (built-in), <c>global</c> (global), and <c>user-install</c> (user-installed).</para>
             /// 
             /// <b>Example:</b>
             /// <para>global</para>
@@ -163,7 +163,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
             public string Origin { get; set; }
 
             /// <summary>
-            /// <para>The list of provided provider IDs. An empty array indicates that no provider IDs are available.</para>
+            /// <para>The list of provided provider IDs. An empty array indicates no provider IDs.</para>
             /// </summary>
             [NameInMap("ProviderIds")]
             [Validation(Required=false)]
@@ -180,7 +180,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
             public string Source { get; set; }
 
             /// <summary>
-            /// <para>The status of the plugin. Valid values: <c>loaded</c> (loaded), <c>disabled</c> (disabled), and <c>error</c> (failed to load).</para>
+            /// <para>The status of the plugin. Valid values: <c>loaded</c>, <c>disabled</c>, and <c>error</c>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>loaded</para>

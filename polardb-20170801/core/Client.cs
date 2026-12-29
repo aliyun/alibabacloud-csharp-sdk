@@ -40429,6 +40429,10 @@ namespace AlibabaCloud.SDK.Polardb20170801
             {
                 query["ModelName"] = request.ModelName;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ModelPrefix))
+            {
+                query["ModelPrefix"] = request.ModelPrefix;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ModelServiceId))
             {
                 query["ModelServiceId"] = request.ModelServiceId;
@@ -40506,6 +40510,10 @@ namespace AlibabaCloud.SDK.Polardb20170801
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ModelName))
             {
                 query["ModelName"] = request.ModelName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ModelPrefix))
+            {
+                query["ModelPrefix"] = request.ModelPrefix;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ModelServiceId))
             {
@@ -58979,8 +58987,8 @@ namespace AlibabaCloud.SDK.Polardb20170801
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>Retrieves information about all plugins in a specified application, including built-in and user-installed plugins.</description></item>
-        /// <item><description>You can use the PluginList parameter to request information about specific plugins. If this parameter is not provided, details of all plugins are returned.</description></item>
+        /// <item><description>This API retrieves information about all plugins under a specified application, including built-in and user-installed plugins.</description></item>
+        /// <item><description>You can use the <c>PluginList</c> parameter to selectively request information about specific plugins. If this parameter is not provided, details of all plugins are returned.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -59034,8 +59042,8 @@ namespace AlibabaCloud.SDK.Polardb20170801
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>Retrieves information about all plugins in a specified application, including built-in and user-installed plugins.</description></item>
-        /// <item><description>You can use the PluginList parameter to request information about specific plugins. If this parameter is not provided, details of all plugins are returned.</description></item>
+        /// <item><description>This API retrieves information about all plugins under a specified application, including built-in and user-installed plugins.</description></item>
+        /// <item><description>You can use the <c>PluginList</c> parameter to selectively request information about specific plugins. If this parameter is not provided, details of all plugins are returned.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -59089,8 +59097,8 @@ namespace AlibabaCloud.SDK.Polardb20170801
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>Retrieves information about all plugins in a specified application, including built-in and user-installed plugins.</description></item>
-        /// <item><description>You can use the PluginList parameter to request information about specific plugins. If this parameter is not provided, details of all plugins are returned.</description></item>
+        /// <item><description>This API retrieves information about all plugins under a specified application, including built-in and user-installed plugins.</description></item>
+        /// <item><description>You can use the <c>PluginList</c> parameter to selectively request information about specific plugins. If this parameter is not provided, details of all plugins are returned.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -59116,8 +59124,8 @@ namespace AlibabaCloud.SDK.Polardb20170801
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>Retrieves information about all plugins in a specified application, including built-in and user-installed plugins.</description></item>
-        /// <item><description>You can use the PluginList parameter to request information about specific plugins. If this parameter is not provided, details of all plugins are returned.</description></item>
+        /// <item><description>This API retrieves information about all plugins under a specified application, including built-in and user-installed plugins.</description></item>
+        /// <item><description>You can use the <c>PluginList</c> parameter to selectively request information about specific plugins. If this parameter is not provided, details of all plugins are returned.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -60082,7 +60090,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Before you begin</h2>
-        /// <para>This section explains that the TaskId is returned by asynchronous operation APIs such as LoginPolarClawChannel and provides a complete call chain example: DescribeApplications → DescribePolarClawChannels → LoginPolarClawChannel → DescribePolarClawTask.</para>
+        /// <para>The TaskId is returned by asynchronous operation APIs such as LoginPolarClawChannel. The following is a complete call chain example: DescribeApplications → DescribePolarClawChannels → LoginPolarClawChannel → DescribePolarClawTask.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -60134,7 +60142,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Before you begin</h2>
-        /// <para>This section explains that the TaskId is returned by asynchronous operation APIs such as LoginPolarClawChannel and provides a complete call chain example: DescribeApplications → DescribePolarClawChannels → LoginPolarClawChannel → DescribePolarClawTask.</para>
+        /// <para>The TaskId is returned by asynchronous operation APIs such as LoginPolarClawChannel. The following is a complete call chain example: DescribeApplications → DescribePolarClawChannels → LoginPolarClawChannel → DescribePolarClawTask.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -60186,7 +60194,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Before you begin</h2>
-        /// <para>This section explains that the TaskId is returned by asynchronous operation APIs such as LoginPolarClawChannel and provides a complete call chain example: DescribeApplications → DescribePolarClawChannels → LoginPolarClawChannel → DescribePolarClawTask.</para>
+        /// <para>The TaskId is returned by asynchronous operation APIs such as LoginPolarClawChannel. The following is a complete call chain example: DescribeApplications → DescribePolarClawChannels → LoginPolarClawChannel → DescribePolarClawTask.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -60210,7 +60218,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Before you begin</h2>
-        /// <para>This section explains that the TaskId is returned by asynchronous operation APIs such as LoginPolarClawChannel and provides a complete call chain example: DescribeApplications → DescribePolarClawChannels → LoginPolarClawChannel → DescribePolarClawTask.</para>
+        /// <para>The TaskId is returned by asynchronous operation APIs such as LoginPolarClawChannel. The following is a complete call chain example: DescribeApplications → DescribePolarClawChannels → LoginPolarClawChannel → DescribePolarClawTask.</para>
         /// </description>
         /// 
         /// <param name="request">

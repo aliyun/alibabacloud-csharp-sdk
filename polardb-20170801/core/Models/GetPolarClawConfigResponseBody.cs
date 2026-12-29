@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string ApplicationId { get; set; }
 
         /// <summary>
-        /// <para>The response status code.</para>
+        /// <para>The returned status code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public Dictionary<string, object> Config { get; set; }
 
         /// <summary>
-        /// <para>The configuration hash, which is used as an optimistic lock for subsequent patch operations.</para>
+        /// <para>The configuration hash.</para>
         /// 
         /// <b>Example:</b>
         /// <para>005b55a8e870aaf866598e48a6af0bdbfa3fef704770c5e1cbad99648beaa661</para>
@@ -52,7 +52,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string Hash { get; set; }
 
         /// <summary>
-        /// <para>The response message.</para>
+        /// <para>The returned message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>successful</para>

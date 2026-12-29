@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
 {
     public class DescribeCostRulesRequest : TeaModel {
         /// <summary>
-        /// <para>The cost rule ID.</para>
+        /// <para>The ID of the cost rule.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cr-xxx</para>
@@ -20,7 +20,12 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string CostRuleId { get; set; }
 
         /// <summary>
-        /// <para>The effective target type. Valid values: global, consumerGroup, and consumer.</para>
+        /// <para>The type of the effective target. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>global</description></item>
+        /// <item><description>consumerGroup</description></item>
+        /// <item><description>consumer</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>global</para>
@@ -30,7 +35,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string EffectiveTargetType { get; set; }
 
         /// <summary>
-        /// <para>The effective target value.</para>
+        /// <para>The value of the effective target.</para>
         /// 
         /// <b>Example:</b>
         /// <para>user</para>
@@ -51,7 +56,16 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string GwClusterId { get; set; }
 
         /// <summary>
-        /// <para>The input token tier used for filtering. Returns rules that include this tier. An empty string filters the default tier. Valid values: 0-32K, 32K-64K, 64K-128K, 128K-256K, 256K-512K, 512K-1M, and 1M+.</para>
+        /// <para>The input token tier used for filtering. Rules that include this tier are returned. An empty string specifies the default tier. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>0-32K</description></item>
+        /// <item><description>32K-64K</description></item>
+        /// <item><description>64K-128K</description></item>
+        /// <item><description>128K-256K</description></item>
+        /// <item><description>256K-512K</description></item>
+        /// <item><description>512K-1M</description></item>
+        /// <item><description>1M+</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>0-32K</para>
@@ -69,6 +83,16 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         [NameInMap("ModelName")]
         [Validation(Required=false)]
         public string ModelName { get; set; }
+
+        /// <summary>
+        /// <para>The prefix of the model name. You do not need to add wildcards. The percent sign (%) and underscore (_) are matched as regular characters. If both ModelPrefix and ModelName are specified, the intersection of the two conditions is used.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>qwen3.5-</para>
+        /// </summary>
+        [NameInMap("ModelPrefix")]
+        [Validation(Required=false)]
+        public string ModelPrefix { get; set; }
 
         /// <summary>
         /// <para>The ID of the model service.</para>
