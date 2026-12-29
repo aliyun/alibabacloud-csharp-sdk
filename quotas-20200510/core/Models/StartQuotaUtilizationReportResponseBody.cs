@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Quotas20200510.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The UTC time when the next refresh can be initiated, in the yyyy-MM-dd\&quot;T\&quot;HH:mm:ss\&quot;Z\&quot; format, such as 2026-10-26T08:00:00Z. This parameter is returned when a task is not submitted due to refresh limits. This parameter is empty when a task is successfully submitted.</para>
+        /// <para>The UTC time when the next refresh can be initiated, in the yyyy-MM-dd&quot;T&quot;HH:mm:ss&quot;Z&quot; format, such as 2026-10-26T08:00:00Z. This parameter is returned when a task is not submitted due to refresh limits. This parameter is empty when a task is successfully submitted.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2026-10-26T08:00:00Z</para>

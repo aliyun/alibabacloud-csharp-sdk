@@ -33,7 +33,7 @@ namespace AlibabaCloud.SDK.Quotas20200510.Models
         /// <summary>
         /// <para>The abbreviation of the Alibaba Cloud service name.</para>
         /// <remarks>
-        /// <para>For information about how to obtain the abbreviation of an Alibaba Cloud service name, see the \<c>ProductCode\\</c> parameter in <a href="https://help.aliyun.com/document_detail/440555.html">ListProducts</a>.</para>
+        /// <para>For information about how to obtain the abbreviation of an Alibaba Cloud service name, see the `ProductCode` parameter in <a href="https://help.aliyun.com/document_detail/440555.html">ListProducts</a>.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Quotas20200510.Models
 {
     public class WithdrawQuotaApplicationResponseBody : TeaModel {
         /// <summary>
-        /// <para>The ID of the quota application.</para>
+        /// <para>The ID of the quota increase application.</para>
         /// 
         /// <b>Example:</b>
         /// <para>d314d6ae-867d-484c-9009-3d421a80****</para>
@@ -30,10 +30,10 @@ namespace AlibabaCloud.SDK.Quotas20200510.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the call is successful. Valid values:</para>
+        /// <para>Indicates whether the call is successful. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>true: The call is successful.</description></item>
-        /// <item><description>false: The call fails.</description></item>
+        /// <item><description>false: The call failed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

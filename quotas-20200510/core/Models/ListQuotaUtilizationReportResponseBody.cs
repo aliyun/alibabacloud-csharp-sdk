@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Quotas20200510.Models
         public string ErrorMsg { get; set; }
 
         /// <summary>
-        /// <para>The data generation time or statistical date. For general quotas, the time is in UTC and formatted as yyyy-MM-dd\&quot;T\&quot;HH:mm:ss\&quot;Z\&quot;. For API rate quotas, the date is formatted as yyyy-MM-dd.</para>
+        /// <para>The data generation time or statistical date. For general quotas, the time is in UTC and formatted as yyyy-MM-dd&quot;T&quot;HH:mm:ss&quot;Z&quot;. For API rate quotas, the date is formatted as yyyy-MM-dd.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2026-10-26T06:24:57Z</para>

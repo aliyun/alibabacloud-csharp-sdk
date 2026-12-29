@@ -1862,6 +1862,126 @@ namespace AlibabaCloud.SDK.Quotas20200510
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>获取配额申请流程信息</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetQuotaApplicationProgressInfoRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetQuotaApplicationProgressInfoResponse
+        /// </returns>
+        public GetQuotaApplicationProgressInfoResponse GetQuotaApplicationProgressInfoWithOptions(GetQuotaApplicationProgressInfoRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ApplicationId))
+            {
+                body["ApplicationId"] = request.ApplicationId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetQuotaApplicationProgressInfo",
+                Version = "2020-05-10",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetQuotaApplicationProgressInfoResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>获取配额申请流程信息</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetQuotaApplicationProgressInfoRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetQuotaApplicationProgressInfoResponse
+        /// </returns>
+        public async Task<GetQuotaApplicationProgressInfoResponse> GetQuotaApplicationProgressInfoWithOptionsAsync(GetQuotaApplicationProgressInfoRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ApplicationId))
+            {
+                body["ApplicationId"] = request.ApplicationId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetQuotaApplicationProgressInfo",
+                Version = "2020-05-10",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetQuotaApplicationProgressInfoResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>获取配额申请流程信息</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetQuotaApplicationProgressInfoRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetQuotaApplicationProgressInfoResponse
+        /// </returns>
+        public GetQuotaApplicationProgressInfoResponse GetQuotaApplicationProgressInfo(GetQuotaApplicationProgressInfoRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return GetQuotaApplicationProgressInfoWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>获取配额申请流程信息</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetQuotaApplicationProgressInfoRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetQuotaApplicationProgressInfoResponse
+        /// </returns>
+        public async Task<GetQuotaApplicationProgressInfoResponse> GetQuotaApplicationProgressInfoAsync(GetQuotaApplicationProgressInfoRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await GetQuotaApplicationProgressInfoWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Queries the status of the quota template.</para>
         /// </summary>
         /// 
@@ -4894,7 +5014,7 @@ namespace AlibabaCloud.SDK.Quotas20200510
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Withdraws a quota application.</para>
+        /// <para>Withdraws a quota increase application.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4940,7 +5060,7 @@ namespace AlibabaCloud.SDK.Quotas20200510
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Withdraws a quota application.</para>
+        /// <para>Withdraws a quota increase application.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4986,7 +5106,7 @@ namespace AlibabaCloud.SDK.Quotas20200510
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Withdraws a quota application.</para>
+        /// <para>Withdraws a quota increase application.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5004,7 +5124,7 @@ namespace AlibabaCloud.SDK.Quotas20200510
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Withdraws a quota application.</para>
+        /// <para>Withdraws a quota increase application.</para>
         /// </summary>
         /// 
         /// <param name="request">

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Quotas20200510.Models
 {
     public class WithdrawQuotaApplicationRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the quota application.</para>
+        /// <para>The ID of the quota increase application.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Quotas20200510.Models
         public string ApplicationId { get; set; }
 
         /// <summary>
-        /// <para>The reason for withdrawing the quota increase request.</para>
+        /// <para>The reason for withdrawing the quota increase application.</para>
         /// 
         /// <b>Example:</b>
         /// <para>DesireValue is wrong</para>
