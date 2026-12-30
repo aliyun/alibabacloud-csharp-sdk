@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
 {
     public class Label : TeaModel {
         /// <summary>
-        /// <para>The centric score of the label, which indicates whether the label represents the main subject in the image. Valid values: 0 to 1. A higher value indicates a higher confidence level that the label is the main subject of the image.</para>
+        /// <para>The centrality score of the label, which indicates whether the label represents the main subject in the image. Valid values: 0 to 1. A higher value indicates a higher confidence that the label represents the main subject of the image.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0.877</para>
@@ -19,16 +19,25 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         [Validation(Required=false)]
         public float? CentricScore { get; set; }
 
+        /// <summary>
+        /// <para>The event clips.</para>
+        /// </summary>
         [NameInMap("Clips")]
         [Validation(Required=false)]
         public List<Clip> Clips { get; set; }
 
+        /// <summary>
+        /// <para>The label alias.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>Seat</para>
+        /// </summary>
         [NameInMap("LabelAlias")]
         [Validation(Required=false)]
         public string LabelAlias { get; set; }
 
         /// <summary>
-        /// <para>The confidence level of the label. Valid values: 0 (lowest confidence level) to 1 (highest confidence level).</para>
+        /// <para>The confidence level of the label. Valid values: 0 (lowest confidence) to 1 (highest confidence).</para>
         /// 
         /// <b>Example:</b>
         /// <para>0.95</para>
@@ -38,7 +47,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public float? LabelConfidence { get; set; }
 
         /// <summary>
-        /// <para>The level of the label. Valid values: 1, 2, and 3, which indicate a first-level, second-level, and third-level label, respectively.</para>
+        /// <para>The label level. Valid values: 1, 2, and 3, which indicate the first-level, second-level, and third-level labels, respectively.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>
@@ -48,7 +57,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public long? LabelLevel { get; set; }
 
         /// <summary>
-        /// <para>The name of the label.</para>
+        /// <para>The label name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Chair</para>
@@ -68,7 +77,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string Language { get; set; }
 
         /// <summary>
-        /// <para>The name of the parent label.</para>
+        /// <para>The parent label name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Furniture</para>

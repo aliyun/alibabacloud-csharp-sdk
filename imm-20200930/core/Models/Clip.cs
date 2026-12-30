@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
 {
     public class Clip : TeaModel {
         /// <summary>
-        /// <para>The time range of the event clip</para>
+        /// <para>The time range of the event snippet.</para>
         /// </summary>
         [NameInMap("TimeRange")]
         [Validation(Required=false)]

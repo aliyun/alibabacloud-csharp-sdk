@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
 {
     public class ContextualFile : TeaModel {
         /// <summary>
-        /// <para>ContentType</para>
+        /// <para>The file content type (MIME type).</para>
         /// 
         /// <b>Example:</b>
         /// <para>text/x-imm-faq</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string ContentType { get; set; }
 
         /// <summary>
-        /// <para>DatasetName</para>
+        /// <para>The dataset name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test-dataset</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public List<Element> Elements { get; set; }
 
         /// <summary>
-        /// <para>MediaType</para>
+        /// <para>The media type of the current file.</para>
         /// 
         /// <b>Example:</b>
         /// <para>document</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string MediaType { get; set; }
 
         /// <summary>
-        /// <para>OSSURI</para>
+        /// <para>The URI path of the OSS file. This field is used only when the URI is a PDS address.</para>
         /// 
         /// <b>Example:</b>
         /// <para>oss://test-bucket/test-object.jpg</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string OSSURI { get; set; }
 
         /// <summary>
-        /// <para>ObjectId</para>
+        /// <para>The identifier of the corresponding file in the dataset.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0939d7ed-73fa-4009-bbe6-fbbe07b92b2e</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string ObjectId { get; set; }
 
         /// <summary>
-        /// <para>OwnerId</para>
+        /// <para>The user ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1482910009923706</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string OwnerId { get; set; }
 
         /// <summary>
-        /// <para>ProjectName</para>
+        /// <para>The project name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test-project</para>
@@ -87,7 +87,9 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string ProjectName { get; set; }
 
         /// <summary>
-        /// <para>URI</para>
+        /// <para>The file URI.
+        /// The OSS address format is oss://${bucketname}/${objectname}, where ${bucketname} is the name of the OSS bucket that resides in the same region as the current project, and ${objectname} is the file path.
+        /// The PDS address format is pds://domains/${domain}/drives/${drive}/files/${file}/revisions/${revision}.</para>
         /// 
         /// <b>Example:</b>
         /// <para>oss://test-bucket</para>

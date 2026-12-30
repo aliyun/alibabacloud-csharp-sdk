@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
 {
     public class WebofficeWatermark : TeaModel {
         /// <summary>
-        /// <para>The color and transparency of the text watermark.</para>
+        /// <para>The color and opacity of the text watermark.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rgba(192, 192, 192, 0.6)</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string FillStyle { get; set; }
 
         /// <summary>
-        /// <para>The font of the text watermark.</para>
+        /// <para>The font information of the text watermark.</para>
         /// 
         /// <b>Example:</b>
         /// <para>bold 20px Serif</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string Font { get; set; }
 
         /// <summary>
-        /// <para>The horizontal spacing of the text watermark. Unit: pixel.</para>
+        /// <para>The horizontal spacing of the text watermark, in pixels (px).</para>
         /// 
         /// <b>Example:</b>
         /// <para>50</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public long? Horizontal { get; set; }
 
         /// <summary>
-        /// <para>The rotation of the text watermark. Unit: radian.</para>
+        /// <para>The rotation angle of the text watermark, in radians.</para>
         /// 
         /// <b>Example:</b>
         /// <para>-0.7853982</para>
@@ -52,8 +52,10 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         /// <summary>
         /// <para>The watermark type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>0: no watermark.</description></item>
-        /// <item><description>1: text watermark.</description></item>
+        /// <item><description><para>0: no watermark</para>
+        /// </description></item>
+        /// <item><description><para>1: text watermark</para>
+        /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -64,9 +66,9 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public long? Type { get; set; }
 
         /// <summary>
-        /// <para>The watermark text.</para>
+        /// <para>The text of the text watermark.</para>
         /// <remarks>
-        /// <para> This parameter takes effect only if you set the Type parameter to 1.</para>
+        /// <para>You can specify this parameter only when Type is set to 1.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -77,7 +79,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string Value { get; set; }
 
         /// <summary>
-        /// <para>The vertical spacing of the text watermark. Unit: pixel.</para>
+        /// <para>The vertical spacing of the text watermark, in pixels (px).</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>

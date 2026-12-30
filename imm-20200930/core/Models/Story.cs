@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
 {
     public class Story : TeaModel {
         /// <summary>
-        /// <para>The addresses.</para>
+        /// <para>The list of address information.</para>
         /// </summary>
         [NameInMap("Addresses")]
         [Validation(Required=false)]
@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public File Cover { get; set; }
 
         /// <summary>
-        /// <para>The time when the story was created.</para>
+        /// <para>The creation time of the story.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2022-01-14T10:17:18.102700407+08:00</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public Dictionary<string, object> CustomLabels { get; set; }
 
         /// <summary>
-        /// <para>The name of the dataset.</para>
+        /// <para>The dataset name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>dataset001</para>
@@ -64,21 +64,21 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string DatasetName { get; set; }
 
         /// <summary>
-        /// <para>The fluster IDs.</para>
+        /// <para>The list of figure cluster IDs.</para>
         /// </summary>
         [NameInMap("FigureClusterIds")]
         [Validation(Required=false)]
         public List<string> FigureClusterIds { get; set; }
 
         /// <summary>
-        /// <para>The story files.</para>
+        /// <para>The list of files included in the story.</para>
         /// </summary>
         [NameInMap("Files")]
         [Validation(Required=false)]
         public List<File> Files { get; set; }
 
         /// <summary>
-        /// <para>The ID of the story object.</para>
+        /// <para>The story object ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>id1</para>
@@ -88,7 +88,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string ObjectId { get; set; }
 
         /// <summary>
-        /// <para>The type of the object.</para>
+        /// <para>The story object type.</para>
         /// 
         /// <b>Example:</b>
         /// <para>story</para>
@@ -98,7 +98,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string ObjectType { get; set; }
 
         /// <summary>
-        /// <para>The ID of the owner to which the story belongs.</para>
+        /// <para>The ID of the story owner.</para>
         /// 
         /// <b>Example:</b>
         /// <para>102321002****</para>
@@ -108,7 +108,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The name of the project.</para>
+        /// <para>The project name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>immtest</para>
@@ -118,7 +118,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string ProjectName { get; set; }
 
         /// <summary>
-        /// <para>The time when the story ends.</para>
+        /// <para>The end time of the story.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2022-01-14T10:17:18.102700407+08:00</para>
@@ -128,7 +128,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string StoryEndTime { get; set; }
 
         /// <summary>
-        /// <para>The name of the story.</para>
+        /// <para>The story name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>name1</para>
@@ -138,7 +138,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string StoryName { get; set; }
 
         /// <summary>
-        /// <para>The time when the story starts.</para>
+        /// <para>The start time of the story.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2022-01-14T10:17:18.102700407+08:00</para>
@@ -148,7 +148,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string StoryStartTime { get; set; }
 
         /// <summary>
-        /// <para>The subtype of the story.</para>
+        /// <para>The story subtype.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ImportantPerson</para>
@@ -168,7 +168,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string StoryType { get; set; }
 
         /// <summary>
-        /// <para>The time when the story was updated.</para>
+        /// <para>The update time of the story.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2022-01-14T10:17:18.102700407+08:00</para>

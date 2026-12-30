@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
 {
     public class RocketMQ : TeaModel {
         /// <summary>
-        /// <para>InstanceId</para>
+        /// <para>The ID of the RocketMQ instance. This parameter is required if you use RocketMQ for message notifications.</para>
         /// 
         /// <b>Example:</b>
         /// <para>MQ_INST_11111111111_BYcNy2Nc</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>TopicName</para>
+        /// <para>The name of the RocketMQ topic. This parameter is required if you use RocketMQ for message notifications.</para>
         /// 
         /// <b>Example:</b>
         /// <para>topic1</para>

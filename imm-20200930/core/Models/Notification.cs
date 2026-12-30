@@ -10,12 +10,11 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
 {
     public class Notification : TeaModel {
         /// <summary>
-        /// <para>Use an Object Storage Service (OSS) file to receive task notifications. If you provide the URI of this file, detailed task execution information is written to the file in a JSON structure. Normally, you receive notifications through <a href="https://help.aliyun.com/document_detail/161886.html">EventBridge</a>, <a href="https://help.aliyun.com/document_detail/27412.html">MNS</a>, or <a href="https://help.aliyun.com/document_detail/29530.html">RocketMQ</a>. However, some tasks generate large amounts of information, such as archive previews or decompression tasks. For these tasks, provide this file to get the complete execution results.</para>
-        /// <para>The OSS URI format is oss://${Bucket}/${Object}. <c>${Bucket}</c> is the name of an OSS bucket in the same region as the current project. <c>${Object}</c> is the full path of the file, including the file name extension.</para>
+        /// <para>Uses an OSS file to receive task notifications. After you provide the file URL, detailed task execution information is written to the file in JSON format. In most cases, you only need to receive message notifications through <a href="https://help.aliyun.com/document_detail/161886.html">EventBridge</a>, <a href="https://help.aliyun.com/document_detail/27412.html">MNS</a>, or <a href="https://help.aliyun.com/document_detail/29530.html">RocketMQ</a>. However, if the task execution information is large, such as in compressed file preview or decompression tasks, you can provide this file URL to obtain the specific task execution results.</para>
+        /// <para>The OSS URL format is oss://${Bucket}/${Object}. <c>${Bucket}</c> is the name of the OSS bucket that resides in the same region as the current project. <c>${Object}</c> is the full path of the file, including the file name extension.</para>
         /// <remarks>
-        /// <para>Notice: </para>
+        /// <para>Notice: This file is not used as a message notification method. It serves only as a container for receiving detailed task execution information. Task status information is sent through message notifications. This file contains only the detailed task execution information.</para>
         /// </remarks>
-        /// <para>This file is not a notification method. It only serves as a medium to receive detailed task execution information. Task status is sent through standard message notifications. This file contains only the detailed execution information.</para>
         /// 
         /// <b>Example:</b>
         /// <para>oss://test-bucket/test-object.json</para>

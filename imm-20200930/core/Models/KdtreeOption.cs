@@ -10,17 +10,17 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
 {
     public class KdtreeOption : TeaModel {
         /// <summary>
-        /// <para>The compression level. Valid values: 0 to 10. A greater value specifies a higher compression ratio and ensures better detail effects.</para>
+        /// <para>The compression level. Valid values: 0 to 10. A larger value indicates better detail effects and a higher compression ratio.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>1</para>
+        /// <para>5</para>
         /// </summary>
         [NameInMap("CompressionLevel")]
         [Validation(Required=false)]
         public int? CompressionLevel { get; set; }
 
         /// <summary>
-        /// <para>The name of the library supported by a k-d tree. Set the value to draco. Default value: draco.</para>
+        /// <para>The library name. Currently, Kdtree only supports draco. Default value: draco.</para>
         /// 
         /// <b>Example:</b>
         /// <para>draco</para>
@@ -30,10 +30,10 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string LibraryName { get; set; }
 
         /// <summary>
-        /// <para>The number of bits for quantization. Valid values: 0 to 31. A greater value ensures that more details are retained. A value of 0 specifies that vertex compression is not performed.</para>
+        /// <para>The number of quantization bits. Valid values: 0 to 31. A larger value preserves more details. A value of 0 indicates that vertex compression is not performed.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>1</para>
+        /// <para>10</para>
         /// </summary>
         [NameInMap("QuantizationBits")]
         [Validation(Required=false)]

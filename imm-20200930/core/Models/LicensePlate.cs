@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
 {
     public class LicensePlate : TeaModel {
         /// <summary>
-        /// <para>The boundary information of the license plate.</para>
+        /// <para>The license plate bounding box.</para>
         /// </summary>
         [NameInMap("Boundary")]
         [Validation(Required=false)]
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         /// <para>The license plate number.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>川A0123</para>
+        /// <para>鲁A8***8</para>
         /// </summary>
         [NameInMap("Content")]
         [Validation(Required=false)]

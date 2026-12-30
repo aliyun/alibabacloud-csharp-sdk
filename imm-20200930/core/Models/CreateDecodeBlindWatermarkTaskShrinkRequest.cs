@@ -10,8 +10,8 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
 {
     public class CreateDecodeBlindWatermarkTaskShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>A parameter from the earlier DecodeBlindWatermark API. It specifies the quality of the output image. The default value is 90. The value must be in the range of 70 to 100.</para>
-        /// <para>A higher quality results in a larger image size and better watermark parsing quality.</para>
+        /// <para>A parameter from the legacy DecodeBlindWatermark operation. The quality of the output image. Valid values: 70 to 100. Default value: 90.</para>
+        /// <para>A higher quality value results in a larger image size and better watermark extraction quality.</para>
         /// 
         /// <b>Example:</b>
         /// <para>90</para>
@@ -21,8 +21,8 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public int? ImageQuality { get; set; }
 
         /// <summary>
-        /// <para>A parameter from the earlier DecodeBlindWatermark API. It specifies the watermark algorithm model. Valid values include FFT, FFT_FULL, DWT, and DWT_IBG. The default value is FFT.</para>
-        /// <para>If this parameter is left empty, the new version of the blind watermarking feature is used. Otherwise, the earlier version is used.</para>
+        /// <para>A parameter from the legacy DecodeBlindWatermark operation. The watermark algorithm model. Valid values: FFT, FFT_FULL, DWT, and DWT_IBG. Default value: FFT.</para>
+        /// <para>If this parameter is left empty, the new version is used. Otherwise, the legacy version is used.</para>
         /// 
         /// <b>Example:</b>
         /// <para>FFT</para>
@@ -32,16 +32,16 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string Model { get; set; }
 
         /// <summary>
-        /// <para>The notification configuration. For more information, click Notification. For the format of asynchronous notification messages, see <a href="https://help.aliyun.com/document_detail/2743997.html">Asynchronous notification message format</a>.</para>
+        /// <para>The message notification configuration. For more information, click Notification. For the format of asynchronous notification messages, see <a href="https://help.aliyun.com/document_detail/2743997.html">Asynchronous notification message format</a>.</para>
         /// </summary>
         [NameInMap("Notification")]
         [Validation(Required=false)]
         public string NotificationShrink { get; set; }
 
         /// <summary>
-        /// <para>A parameter from the earlier DecodeBlindWatermark API. It specifies the OSS URI of the image before the blind watermark was added.</para>
-        /// <para>This parameter is not required when Model is set to DWT or DWT_IBG.</para>
-        /// <para>The OSS URI must be in the <c>oss://&lt;bucket&gt;/&lt;object&gt;</c> format. <c>&lt;bucket&gt;</c> is the name of the OSS bucket that is in the same region as the current project. <c>&lt;object&gt;</c> is the full path of the file, including the file name extension.</para>
+        /// <para>A parameter from the legacy DecodeBlindWatermark operation. The OSS URI of the image before the blind watermark is added.</para>
+        /// <para>You do not need to set this parameter when the Model parameter is set to DWT or DWT_IBG.</para>
+        /// <para>The OSS URL format is <c>oss://&lt;bucket&gt;/&lt;object&gt;</c>, where <c>&lt;bucket&gt;</c> is the name of the OSS bucket that resides in the same region as the current project, and <c>&lt;object&gt;</c> is the full path of the file including the file name extension.</para>
         /// 
         /// <b>Example:</b>
         /// <para>oss://imm-test/testcases/watermarktestbefore.jpg</para>
@@ -51,9 +51,9 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string OriginalImageURI { get; set; }
 
         /// <summary>
-        /// <para>The project name. For information about how to obtain the project name, see <a href="https://help.aliyun.com/document_detail/478153.html">Create a project</a>.</para>
+        /// <para>The name of the project. For more information, see <a href="https://help.aliyun.com/document_detail/478153.html">Create a project</a>.</para>
         /// <remarks>
-        /// <para>Notice: The project name must be the same as the one used to add the blind watermark with the <a href="https://help.aliyun.com/document_detail/2743655.html">EncodeBlindWatermark</a> operation. Otherwise, the watermark cannot be extracted.</para>
+        /// <para>Notice: The project name must be the same as the one used when adding the blind watermark (<a href="https://help.aliyun.com/document_detail/2743655.html">EncodeBlindWatermark</a>). Otherwise, the extraction fails.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -65,8 +65,8 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string ProjectName { get; set; }
 
         /// <summary>
-        /// <para>The Object Storage Service (OSS) URI of the image.</para>
-        /// <para>The OSS URI must be in the <c>oss://&lt;bucket&gt;/&lt;object&gt;</c> format. <c>&lt;bucket&gt;</c> is the name of the OSS bucket that is in the same region as the current project. <c>&lt;object&gt;</c> is the full path of the file, including the file name extension.</para>
+        /// <para>The OSS URL of the image.</para>
+        /// <para>The OSS URL format is <c>oss://&lt;bucket&gt;/&lt;object&gt;</c>, where <c>&lt;bucket&gt;</c> is the name of the OSS bucket that resides in the same region as the current project, and <c>&lt;object&gt;</c> is the full path of the file including the file name extension.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -77,14 +77,11 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string SourceURI { get; set; }
 
         /// <summary>
-        /// <para>The watermark extraction level, which controls the extraction precision. A higher level indicates a longer processing time and a better extraction effect. Valid values:</para>
+        /// <para>The extraction level of the watermark, which controls the extraction precision. A higher level increases the processing time but improves the extraction quality. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>low</para>
-        /// </description></item>
-        /// <item><description><para>medium</para>
-        /// </description></item>
-        /// <item><description><para>high</para>
-        /// </description></item>
+        /// <item><description>low</description></item>
+        /// <item><description>medium</description></item>
+        /// <item><description>high</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -95,8 +92,8 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string StrengthLevel { get; set; }
 
         /// <summary>
-        /// <para>A parameter from the earlier DecodeBlindWatermark API. It specifies the OSS URI where the image is saved after the blind watermark is parsed.</para>
-        /// <para>The OSS URI must be in the <c>oss://&lt;bucket&gt;/&lt;object&gt;</c> format. <c>&lt;bucket&gt;</c> is the name of the OSS bucket that is in the same region as the current project. <c>&lt;object&gt;</c> is the full path of the file, including the file name extension.</para>
+        /// <para>A parameter from the legacy DecodeBlindWatermark operation. The OSS URI where the image is saved after the blind watermark is extracted.</para>
+        /// <para>The OSS URL format is <c>oss://&lt;bucket&gt;/&lt;object&gt;</c>, where <c>&lt;bucket&gt;</c> is the name of the OSS bucket that resides in the same region as the current project, and <c>&lt;object&gt;</c> is the full path of the file including the file name extension.</para>
         /// 
         /// <b>Example:</b>
         /// <para>oss://target/targetobject.jpg</para>
@@ -106,8 +103,21 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string TargetURI { get; set; }
 
         /// <summary>
-        /// <para>The type of the embedded watermark. Valid value: text</para>
-        /// <para>(Image watermarks are not supported. Therefore, this parameter can only be set to text.)</para>
+        /// <para>The user-defined data. This data is returned in asynchronous message notifications to help you associate and process the notifications in your system. The maximum length is 2,048 bytes.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>test-data</para>
+        /// </summary>
+        [NameInMap("UserData")]
+        [Validation(Required=false)]
+        public string UserData { get; set; }
+
+        /// <summary>
+        /// <para>The type of the embedded watermark. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>text</description></item>
+        /// </list>
+        /// <para>Image watermarks are not supported. Therefore, you can only set this parameter to text.</para>
         /// 
         /// <b>Example:</b>
         /// <para>text</para>

@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public double? ImageScore { get; set; }
 
         /// <summary>
-        /// <para>The URI of the image.</para>
+        /// <para>The image URI.</para>
         /// 
         /// <b>Example:</b>
         /// <para>oss://test-bucket/test-object</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
 {
     public class PointInt64 : TeaModel {
         /// <summary>
-        /// <para>The distance from the X-coordinate of the vertex to the left edge. Unit: pixel.</para>
+        /// <para>The distance of the vertex X-coordinate from the left edge, in pixels (px).</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public long? X { get; set; }
 
         /// <summary>
-        /// <para>The distance from the Y-coordinate of the vertex to the top. Unit: pixel.</para>
+        /// <para>The distance of the vertex Y-coordinate from the top edge, in pixels (px).</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>

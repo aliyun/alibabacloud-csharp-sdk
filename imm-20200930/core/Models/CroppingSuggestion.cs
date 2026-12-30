@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
 {
     public class CroppingSuggestion : TeaModel {
         /// <summary>
-        /// <para>AspectRatio</para>
+        /// <para>The aspect ratio for image cropping.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2:3</para>
@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string AspectRatio { get; set; }
 
         /// <summary>
-        /// <para>Boundary</para>
+        /// <para>The cropping boundary information.</para>
         /// </summary>
         [NameInMap("Boundary")]
         [Validation(Required=false)]
         public Boundary Boundary { get; set; }
 
         /// <summary>
-        /// <para>Confidence</para>
+        /// <para>The confidence level. Valid values: 0 to 1, where 0 indicates the lowest confidence and 1 indicates the highest confidence.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0.742</para>

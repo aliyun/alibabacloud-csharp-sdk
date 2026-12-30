@@ -1,3 +1,7 @@
+2026-12-30 Version: 5.0.4
+- Update API CreateDecodeBlindWatermarkTask: add request parameters UserData.
+
+
 2026-12-23 Version: 5.0.3
 - Generated csharp 2020-09-30 for imm.
 

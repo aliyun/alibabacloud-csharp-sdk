@@ -21,14 +21,14 @@ namespace AlibabaCloud.SDK.Imm20200930.Models
         public string Bucket { get; set; }
 
         /// <summary>
-        /// <para>The match expressions.</para>
+        /// <para>The filter expression.</para>
         /// </summary>
         [NameInMap("MatchExpressions")]
         [Validation(Required=false)]
         public List<string> MatchExpressions { get; set; }
 
         /// <summary>
-        /// <para>The object key prefix.</para>
+        /// <para>The prefix of the object key.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test-object</para>
